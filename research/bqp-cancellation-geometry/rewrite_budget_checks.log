@@ -1,0 +1,22 @@
+Exhaustive values on 216 random tasks with changes of basis, row operations, splits and intervals
+Random substitution batches verified 24
+Resource stops verified
+1650 simulations, primary {'GAP': 984, 'NO': 401, 'YES': 251, 'UNRESOLVED': 14} with bounded fallback {'GAP': 993, 'NO': 405, 'YES': 252}
+Primary totals {'nodes': 1658, 'terminal plans': 1206, 'rank tests': 173, 'quadratic sums': 2042, 'retired': 339655, 'constants': 444, 'bounded leaves': 12, 'scale stops': 14, 'batch trials': 15, 'substitutions': 65, 'inline': 8, 'reuses': 0, 'cut trials': 167, 'rejected cuts': 167, 'open': 14, 'degree stops': 7}
+Separate fallback totals {'attempts': 14, 'sums': 220, 'rank tests': 28}
+Chain 4 interval ('225/1024', '225/1024') work steps [('inline', 169, 25), ('split', 25, 2), ('terminal', 1, 0), ('terminal', 1, 0)] {'nodes': 4, 'terminal plans': 2, 'scale stops': 1, 'batch trials': 1, 'substitutions': 4, 'inline': 1, 'reuses': 0, 'retired': 165, 'cut trials': 9, 'rejected cuts': 8, 'split': 1, 'constants': 1, 'rank tests': 3, 'quadratic sums': 16}
+Chain 8 interval ('65025/262144', '65025/262144') work steps [('inline', 625, 81), ('split', 81, 2), ('terminal', 1, 0), ('terminal', 1, 0)] {'nodes': 4, 'terminal plans': 2, 'scale stops': 1, 'batch trials': 1, 'substitutions': 8, 'inline': 1, 'reuses': 0, 'retired': 621, 'cut trials': 17, 'rejected cuts': 16, 'split': 1, 'constants': 1, 'rank tests': 7, 'quadratic sums': 4096}
+Chain 16 interval ('3/16', '1/4') work steps [('inline', 2401, 289), ('split', 289, 2), ('terminal', 1, 0), ('terminal', 1, 0)] {'nodes': 4, 'terminal plans': 2, 'scale stops': 1, 'batch trials': 1, 'substitutions': 16, 'inline': 1, 'reuses': 0, 'retired': 2397, 'cut trials': 33, 'rejected cuts': 32, 'split': 1, 'constants': 1, 'rank tests': 15, 'bounded leaves': 1}
+Chain 32 interval ('3/16', '1/4') work steps [('inline', 9409, 1089), ('split', 1089, 2), ('terminal', 1, 0), ('terminal', 1, 0)] {'nodes': 4, 'terminal plans': 2, 'scale stops': 1, 'batch trials': 1, 'substitutions': 32, 'inline': 1, 'reuses': 0, 'retired': 9405, 'cut trials': 65, 'rejected cuts': 64, 'split': 1, 'constants': 1, 'rank tests': 11, 'bounded leaves': 1}
+Three pairs 4 single cut stopped, batch interval ('6475/32768', '6475/32768') {'nodes': 4, 'terminal plans': 2, 'scale stops': 1, 'batch trials': 1, 'substitutions': 24, 'inline': 1, 'reuses': 62, 'retired': 5325, 'cut trials': 129, 'rejected cuts': 129, 'factor rows': 12, 'factor trials': 1, 'slice builds': 126, 'grouped': 1, 'constants': 1, 'rank tests': 3, 'quadratic sums': 16}
+Hidden guards 4 factor trials 1 slice builds 126 reuses 62
+Three pairs 8 single cut stopped, batch interval ('2182075/8388608', '2182075/8388608') {'nodes': 4, 'terminal plans': 2, 'scale stops': 1, 'batch trials': 1, 'substitutions': 48, 'inline': 1, 'reuses': 62, 'retired': 21021, 'cut trials': 249, 'rejected cuts': 249, 'factor rows': 24, 'factor trials': 1, 'slice builds': 126, 'grouped': 1, 'constants': 1, 'rank tests': 7, 'quadratic sums': 256}
+Hidden guards 8 factor trials 1 slice builds 126 reuses 62
+Coordinate search alone, mixed False slices 64 visits 1267
+Coordinate search alone, mixed True slices 0 visits 398569
+Three pairs 16 single cut stopped, batch interval ('111/512', '37/128') {'nodes': 4, 'terminal plans': 2, 'scale stops': 1, 'batch trials': 1, 'substitutions': 96, 'inline': 1, 'reuses': 62, 'retired': 83517, 'cut trials': 489, 'rejected cuts': 489, 'factor rows': 48, 'factor trials': 1, 'slice builds': 126, 'grouped': 1, 'constants': 1, 'rank tests': 10, 'bounded leaves': 1}
+Hidden guards 16 factor trials 1 slice builds 126 reuses 62
+Quadratic minors 5 both labels and perturbations matched
+Quadratic minors 6 both labels and perturbations matched
+Quadratic minors 8 both labels and perturbations matched
+Ten independent cubic checks, explicit open leaf as expected

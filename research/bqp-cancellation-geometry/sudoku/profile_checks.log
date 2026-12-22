@@ -1,0 +1,12 @@
+Twisted side 25 {'rule': 'partial rotation', 'profiles': 3, 'period': 4, 'histograms': 3, 'multisets': 15, 'surviving': 1, 'lower': 3, 'minimum': 3, 'attempts': 1, 'binary': 0, 'free': 0, 'width': 2, 'peak': 3, 'states': 10, 'merges': 3, 'folds': 0, 'forced': 0, 'transposed': False, 'band': 0, 'holes': 12}
+Twisted side 36 {'rule': 'partial rotation', 'profiles': 11, 'period': 5, 'histograms': 7, 'multisets': 3003, 'surviving': 64, 'lower': 4, 'minimum': 4, 'attempts': 1, 'binary': 0, 'free': 0, 'width': 5, 'peak': 8, 'states': 24, 'merges': 4, 'folds': 0, 'forced': 0, 'transposed': False, 'band': 0, 'holes': 20}
+Eight replay checks, 24 damaged certificates rejected
+Shuffled tags 2 axis size 36 {'rule': 'profiles', 'axis': 0, 'blocks': 108, 'largest': 2, 'binary': 108, 'free': 54, 'width': 0, 'peak': 1, 'states': 1, 'merges': 0}
+Sudoku side 4356 occupied band only, checked 287496 cells, 216 holes
+Shuffled tags 3 axis size 392 {'rule': 'profiles', 'axis': 0, 'blocks': 2744, 'largest': 2, 'binary': 2744, 'free': 1372, 'width': 0, 'peak': 1, 'states': 1, 'merges': 0}
+All 512 local graphs on 3+3 vertices, connected chain of 100 binary choices
+200 balanced tables tested in both directions against digit permutations {True: 167, False: 33}
+300 4x4 exact counts verified against 288 completions by capped multiplicity {1: 80, 0: 83, 2: 137}
+Additional archive case 52 peak 1335
+57 after singles, (cell trellis, matching trellis) {(True, True): 47, (False, False): 6, (True, False): 3, (False, True): 1}
+Combined classifier {'singles': 23, 'pairs': 30, 'pair trials': 1, 'integers': 3}

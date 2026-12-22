@@ -1,0 +1,23 @@
+chain 4 capacity cliques 3377 {}
+chain 4 raw squares 3377 {'dimension': 16, 'products': 225, 'calls': 14, 'margin': 0.34311226943834594}
+chain 8 capacity cliques 20843 {}
+chain 8 raw squares 20843 {'dimension': 64, 'products': 1449, 'calls': 20, 'margin': 0.2712912283533996}
+chain 16 capacity cliques 143465 {}
+chain 16 raw squares 143465 {'dimension': 256, 'products': 9945, 'calls': 41, 'margin': 0.2190364009232424}
+cycles 2 5 capacity linear 0 of 20919 {}
+cycles 2 5 raw linear 0 of 20919 {'dimension': 46, 'products': 1415, 'calls': 176, 'margin': -0.43833724510042726}
+cycles 2 5 joined squares 20919 of 20919 {'dimension': 46, 'products': 1475, 'calls': 24, 'margin': 0.7350142242331981}
+cycles 2 5 combined local 20919 of 20919 {}
+cycles 3 7 capacity linear 0 of 62134 {}
+cycles 3 7 raw linear 0 of 62134 {'dimension': 99, 'products': 4256, 'calls': 165, 'margin': -0.30265198255621445}
+cycles 3 7 joined squares 62134 of 62134 {'dimension': 99, 'products': 4620, 'calls': 23, 'margin': 0.14466343179693023}
+cycles 3 7 combined local 62134 of 62134 {}
+cycles 4 10 capacity linear 0 of 169330 {}
+cycles 4 10 raw linear 0 of 169330 {'dimension': 191, 'products': 11730, 'calls': 171, 'margin': -0.22763373560441097}
+cycles 4 10 joined squares 169330 of 169330 {'dimension': 191, 'products': 12900, 'calls': 24, 'margin': 0.17903482600450876}
+cycles 4 10 combined local 169330 of 169330 {}
+cycles 5 11 capacity linear 0 of 256326 {}
+cycles 5 11 combined local 256326 of 256326 {}
+balanced cycles 2 4 no false deduction
+chain exact replay, weights 9945
+cycles exact replay, weights [1045, 1045, 1045, 1045, 1045]

@@ -1,0 +1,8 @@
+300 Boolean phases, all 773 slices and fixed-rank bounds checked
+Earlier 200-circuit seed, caps 0/1/16/1024, axis-first False final cap counts {'outside promise': 117, 'complete': 82, 'partial': 1}
+First early decision (155, Fraction(0, 1), Result(winding=0, lower=0, upper=4096, denominator=4096, pivots=1, evaluated=1, total=2))
+Earlier 200-circuit seed, caps 0/1/16/1024, axis-first True final cap counts {'outside promise': 117, 'complete': 83}
+All 1364 prefix/suffix pairs and Walsh row orthogonality through 5 data bits
+Archived stress 283 gates, reference 16607/65536 pivots 29 slices 1024 of 536870912 winding None
+200 clock determinant and full-lap checks, including conditioning on promised inputs
+254 mixed short clock traces match across opposite answers

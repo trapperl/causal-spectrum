@@ -1,0 +1,6 @@
+regular 11 4 learner sat {'rounds': 2, 'extra_features': 0, 'peak_columns': 34, 'rejected': 165}
+previous sat
+regular 17 4 learner sat {'rounds': 2, 'extra_features': 0, 'peak_columns': 52, 'rejected': 255}
+previous sat
+regular 23 4 learner sat {'rounds': 2, 'extra_features': 0, 'peak_columns': 70, 'rejected': 345}
+previous sat

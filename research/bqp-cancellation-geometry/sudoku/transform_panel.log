@@ -1,0 +1,2 @@
+3-coloring {'total': 120, 'base': 120, 'swaps': 120, 'repairs': 120, 'repairs used repair': 79, 'both': 120, 'both used swap': 73, 'both used repair': 79, 'outcomes 1111': 120}
+3-SAT {'total': 120, 'base': 120, 'swaps': 120, 'swaps used swap': 18, 'repairs': 120, 'repairs used repair': 75, 'both': 120, 'both used swap': 55, 'outcomes 1111': 120, 'both used repair': 57}

@@ -1,0 +1,8 @@
+PASS 175 randomized exact rank-targeted reduction checks
+baseline 307 567 23 20
+size-based preprocess seconds 8.038570827000058 remaining 118 338 best width (19, 75) best rank (18, 60)
+   width selected variables 156 terms 327 width 19 rank 18 scale 76 p 16607/65536 solve sec 0.9493540319999738
+   rank selected variables 186 terms 356 width 21 rank 18 scale 61 p 16607/65536 solve sec 0.9900931729998774
+rank-targeted preprocess seconds 10.04907614700005 remaining 118 365 best width (20, 40) best rank (17, 50)
+   width selected variables 226 terms 422 width 20 rank 19 scale 41 p 16607/65536 solve sec 1.1911122819997217
+   rank selected variables 206 terms 390 width 21 rank 17 scale 51 p 16607/65536 solve sec 1.2465307219999886

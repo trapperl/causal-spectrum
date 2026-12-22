@@ -1,0 +1,9 @@
+$ python cancellation_geometry_v29_stream.py
+PASS 90 phases, 9207 pointwise Gray-chart checks, 1484 individual Gauss sums
+
+$ python cancellation_geometry_v29_update.py
+Passed 75592 signed quadratic queries
+Passed 75592 signed quadratic queries
+
+$ python cancellation_geometry_v29_shared.py
+Direct per-coset comparisons passed: 1200

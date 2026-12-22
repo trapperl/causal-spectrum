@@ -1,0 +1,48 @@
+replay dense 8
+replay dense 12
+replay dense 16
+replay dense 20
+replay control 50
+replay phase 50
+replay stream 50
+replay control 100
+replay phase 100
+replay stream 100
+replay control 200
+replay phase 200
+replay stream 200
+replay control 500
+replay phase 500
+replay stream 500
+replay control 1000
+replay phase 1000
+replay stream 1000
+db0d3c5572f0ff9085b842eaaaa327be872e76a12c7ec8c48e5f757af715779c replay.csv
+replay.csv 440 matching deterministic records
+fresh dense 8
+fresh dense 12
+fresh dense 16
+fresh dense 20
+fresh control 50
+fresh phase 50
+fresh stream 50
+fresh control 100
+fresh phase 100
+fresh stream 100
+fresh control 200
+fresh phase 200
+fresh stream 200
+fresh control 500
+fresh phase 500
+fresh stream 500
+fresh control 1000
+fresh phase 1000
+fresh stream 1000
+ec31fcad6e133cadb58090f3c75233b78df5cd1b0625d4e0f77d88285f78ef28 fresh.csv
+fresh.csv 440 matching deterministic records
+mix mix 10
+mix mix 14
+mix mix 18
+mix mix 20
+2930e1df3e8a2fb72e7e2b4ae42e0a7f15b571d2ff5cc4b6fd80c834892d467a mix.csv
+mix.csv 96 matching deterministic records

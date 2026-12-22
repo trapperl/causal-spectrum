@@ -1,0 +1,12 @@
+144 random networks checked by enumeration and quartic partitions, 24 linear mixtures checked for invariant lower bound
+Nonmembers rejected. Bias limits at ranks 18 and 20: 181657/524288 646981/2097152
+Every graph on five pairs verified, by rank {0: 1, 2: 155, 4: 868}
+Shared guard identity verified through five triples
+100 random conditional matrices checked on every assignment
+Previous obstruction {'route': 'coefficients', 'label': 'NO', 'rank': 4, 'products': 2, 'columns': 42, 'd': 0, 'interval': (Fraction(9895589969927, 35184372088832), Fraction(9895589969927, 35184372088832)), 'sums': 16, 'probability': Fraction(9895589969927, 35184372088832)}
+Previous obstruction {'route': 'coefficients', 'label': 'YES', 'rank': 4, 'products': 2, 'columns': 42, 'd': 0, 'interval': (Fraction(25288782118905, 35184372088832), Fraction(25288782118905, 35184372088832)), 'sums': 16, 'probability': Fraction(25288782118905, 35184372088832)}
+1025 gates, 16384 implicit quartics, 256 column queries, 4 quadratic sums, exact NO
+Disjoint quartics 9 rank 18 no sums UNRESOLVED
+Disjoint quartics 10 rank 20 no sums GAP
+Disjoint quartics 23 rank 46 no sums GAP
+Standalone pass on original panel, all returned labels verified {'UNRESOLVED': 689, 'NO': 333, 'YES': 190, 'GAP': 438}

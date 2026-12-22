@@ -1,0 +1,7 @@
+PASS 2400 image bound checks 303 strict improvements 2223 exact counts; 781 rewrite/tree checks
+TRIANGLES 1 inside bits 3 rank bound 8 reachable 5 ratio 1.6
+TRIANGLES 2 inside bits 6 rank bound 64 reachable 25 ratio 2.56
+TRIANGLES 4 inside bits 12 rank bound 4096 reachable 625 ratio 6.554
+TRIANGLES 8 inside bits 24 rank bound 16777216 reachable 390625 ratio 42.95
+TRIANGLES 16 inside bits 48 rank bound 281474976710656 reachable 152587890625 ratio 1844.674
+TRIANGLES 32 inside bits 96 rank bound 79228162514264337593543950336 reachable 23283064365386962890625 ratio 3402823.669

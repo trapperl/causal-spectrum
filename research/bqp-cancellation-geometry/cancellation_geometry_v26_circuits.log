@@ -1,0 +1,13 @@
+CIRCUIT 912 n 42 width 10
+  atlas width 10 stats {'kernel draws': 32, 'rank probes': 35381, 'skipped large': 19, 'low rank': 1319, 'groups': 0, 'distinct probes': 2155, 'compatible pairs': 0, 'search nodes': 6} prep 0.3713
+  exact probability 0.16015625
+CIRCUIT 914 n 54 width 14
+  atlas width 14 stats {'kernel draws': 32, 'skipped large': 28, 'rank probes': 13247, 'low rank': 2043, 'groups': 1, 'distinct probes': 3491, 'compatible pairs': 0, 'search nodes': 8, 'register checks': 1} prep 0.5547
+  exact probability 0.232421875
+CIRCUIT 1612 n 64 width 17
+  atlas width 17 stats {'kernel draws': 32, 'skipped large': 32, 'low rank': 0, 'groups': 0, 'distinct probes': 2080, 'compatible pairs': 0, 'search nodes': 9} prep 0.1611
+CIRCUIT 1613 n 64 width 17
+  atlas width 17 stats {'kernel draws': 32, 'skipped large': 32, 'low rank': 0, 'groups': 0, 'distinct probes': 2080, 'compatible pairs': 0, 'search nodes': 9} prep 0.1054
+CIRCUIT 1402 n 16 width 5
+  atlas width 5 stats {'kernel draws': 32, 'rank probes': 9191, 'low rank': 5539, 'groups': 129, 'distinct probes': 5568, 'compatible pairs': 0, 'search nodes': 260, 'register checks': 129} prep 0.2622
+  exact probability 0.25

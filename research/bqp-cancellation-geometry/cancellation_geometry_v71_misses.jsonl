@@ -1,0 +1,6 @@
+{"key": "cg71-confirm-v1/18/perturbed reversal/0", "forecasts": {"raw temporal": [353584322, 20], "reduced temporal": [48036060775334286, 52], "reduced min-fill": [11160254742595790, 52]}, "zero": false, "eligible": false}
+{"key": "cg71-confirm-v1/18/perturbed reversal/1", "forecasts": {"raw temporal": [355351766, 20], "reduced temporal": [1887473806, 26], "reduced min-fill": [1340796670, 28]}, "zero": false, "eligible": false}
+{"key": "cg71-confirm-v1/18/perturbed reversal/2", "forecasts": {"raw temporal": [318493982, 20], "reduced temporal": [3138530825870, 38], "reduced min-fill": [908313872158, 38]}, "zero": false, "eligible": false}
+{"key": "cg71-confirm-v1/18/perturbed reversal/3", "forecasts": {"raw temporal": [352945954, 20], "reduced temporal": [9230357429070574, 49], "reduced min-fill": [5351453010445150, 51]}, "zero": false, "eligible": false}
+{"key": "cg71-confirm-v1/18/perturbed reversal/4", "forecasts": {"raw temporal": [376794854, 20], "reduced temporal": [46749092162894, 41], "reduced min-fill": [79889968282670, 45]}, "zero": false, "eligible": false}
+{"key": "cg71-confirm-v1/18/perturbed reversal/5", "forecasts": {"raw temporal": [408059386, 20], "reduced temporal": [1328578718, 27], "reduced min-fill": [80986030, 24]}, "zero": false, "eligible": false}

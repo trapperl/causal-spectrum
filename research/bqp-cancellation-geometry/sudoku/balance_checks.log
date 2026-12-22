@@ -1,0 +1,12 @@
+high 29 triple projections and integer differences verified
+low 64 triple projections and integer differences verified
+high pin None {'tried': 16384, 'zero': 1, 'five_or_more_fixed_ones': 112, 'identity': 1}
+high pin 0 {'tried': 8192, 'zero': 1, 'five_or_more_fixed_ones': 100, 'identity': 1}
+high pin 1 {'tried': 8192, 'zero': 1, 'five_or_more_fixed_ones': 100, 'identity': 1}
+dimension 2 lines 56 raw groups 56 certificates 49 bounds [(29, 19)]
+dimension 3 lines 2793 raw groups 2793 certificates 343 bounds [(225, 145)]
+40 relabeled signed controls, all genuine solutions retained
+400 small boards, all solution sets preserved, combined {'sat': 289, 'unsat': 111}
+side 18014398509481984 holes 364791
+placement variables 748874 distinct long equations 10094 binary rank 9646 forced 0 integer periods {1: 11116}
+verified 49 bounds 29 19 recovered 364791 of 364791

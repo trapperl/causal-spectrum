@@ -1,0 +1,6 @@
+All labeled graphs through six vertices {'sat': 32, 'unknown': 32914, 'unsat': 921}
+Anonymous strip 51 vertices 178392 holes [(51, 'unsat', 0)]
+Anonymous strip 72 vertices 252864 holes [(72, 'sat', 2), (72, 'sat', 2)]
+Indefinite and cap controls abstained
+Graph only 85 vertices {('unsat', 0): 12}
+Graph only 120 vertices {('sat', 2): 12}

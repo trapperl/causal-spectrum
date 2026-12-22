@@ -1,0 +1,17 @@
+{"kind": "forbidden_corner", "translations": 4, "pointwise_checks": true}
+{"kind": "common_mask", "m": 2, "wires": 9, "flip": false, "p": "5/16", "sums": 7, "certified_pairs": 2}
+{"kind": "common_mask", "m": 2, "wires": 9, "flip": true, "p": "11/16", "sums": 7, "certified_pairs": 2}
+{"kind": "common_mask", "m": 3, "wires": 13, "flip": false, "p": "9/32", "sums": 10, "certified_pairs": 3}
+{"kind": "common_mask", "m": 3, "wires": 13, "flip": true, "p": "23/32", "sums": 10, "certified_pairs": 3}
+{"kind": "common_mask", "m": 6, "wires": 25, "flip": false, "p": "65/256", "sums": 19, "certified_pairs": 6}
+{"kind": "common_mask", "m": 6, "wires": 25, "flip": true, "p": "191/256", "sums": 19, "certified_pairs": 6}
+{"kind": "common_mask", "m": 12, "wires": 49, "flip": false, "p": "4097/16384", "sums": 37, "certified_pairs": 12}
+{"kind": "common_mask", "m": 12, "wires": 49, "flip": true, "p": "12287/16384", "sums": 37, "certified_pairs": 12}
+{"kind": "common_mask", "m": 24, "wires": 97, "flip": false, "p": "16777217/67108864", "sums": 73, "certified_pairs": 24}
+{"kind": "common_mask", "m": 24, "wires": 97, "flip": true, "p": "50331647/67108864", "sums": 73, "certified_pairs": 24}
+{"kind": "common_mask", "m": 48, "wires": 193, "flip": false, "p": "281474976710657/1125899906842624", "sums": 145, "certified_pairs": 48}
+{"kind": "common_mask", "m": 48, "wires": 193, "flip": true, "p": "844424930131967/1125899906842624", "sums": 145, "certified_pairs": 48}
+{"kind": "rotated", "m": 2, "wires": 9, "seeds": 12, "cap_zero": {"solved": 5, "declined": 7}, "previous_cap_zero": 0, "exact_with_fallback": 12}
+{"kind": "rotated", "m": 4, "wires": 17, "seeds": 12, "cap_zero": {"declined": 11, "solved": 1}, "previous_cap_zero": 0, "exact_with_fallback": 12}
+{"kind": "rotated", "m": 6, "wires": 25, "seeds": 12, "cap_zero": {"declined": 11, "solved": 1}, "previous_cap_zero": 0, "exact_with_fallback": 12}
+{"kind": "random", "cases": 112, "matched": 112, "branch_methods": {"constant on support": 72, "path differences": 126, "single parity": 8, "local parity marginal": 15, "cancelled differences": 3}}

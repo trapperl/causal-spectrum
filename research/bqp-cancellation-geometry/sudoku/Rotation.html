@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two directions, 34 optima · Quantum Reality</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172f33;--teal:#00776b;--paper:#faf9f4;--line:#cdd6cb;--orange:#b64523}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1090px;margin:auto;padding:22px 36px}
+header{font:600 12px ui-monospace,monospace;letter-spacing:1.6px;display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:0 0 16px}
+h1,h2,p{margin:0}h1{font:normal clamp(38px,5vw,66px)/1.09 Georgia,serif;letter-spacing:-1.8px;margin:20px 0 8px}
+h2{font:normal 25px Georgia,serif;margin:16px 0 8px}
+p{max-width:77ch}section{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(310px,1fr);gap:42px;margin:25px 0}
+nav{display:flex;gap:5px;align-items:center;margin-bottom:10px}
+button{color:inherit;background:transparent;cursor:pointer;border:1px solid #b4c4bc;border-radius:7px;font:600 14px system-ui;padding:8px 14px}
+button[aria-pressed=true],button:hover{background:var(--ink);color:white}
+:focus-visible{outline:3px solid #e78540;outline-offset:2px}
+#board{display:grid;grid-template-columns:repeat(17,1fr);gap:clamp(2px,.31vw,5px);background:#eef0e9;border:1px solid #dfe5db;border-radius:10px;padding:2.5%}
+#board button{line-height:1;font:500 clamp(8px,1vw,12px) monospace;aspect-ratio:1;min-width:0;padding:0;border-radius:50%;color:#365456;background:#d9e1da;border:0}
+#board .on{background:var(--teal);color:white}
+#board .neighbor{box-shadow:inset 0 0 0 2px #e57847}
+#board .picked{outline:2px solid var(--ink);outline-offset:1px}
+caption,small,.muted{font-size:13px;color:#536764}
+aside{align-self:start;border-top:1px solid var(--ink)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:15px;padding:15px 0;border-bottom:1px solid var(--line)}
+strong{font:normal 42px/1.1 Georgia,serif;display:block;color:var(--teal)}
+.line{display:flex;justify-content:space-between;align-items:center;gap:10px}
+input{width:100%;accent-color:var(--teal);margin:14px 0}
+#phase{font:bold 24px monospace}
+#detail{margin:12px 0;background:#f4ebdd;border-radius:7px;padding:12px 14px;font:14px/1.5 monospace}
+#residues{font:15px monospace;color:var(--teal);margin-top:6px}
+#view{margin-left:auto;font-size:12px}footer{padding:14px 0;color:#52615e;font-size:13px;border-top:1px solid var(--line)}
+@media(max-width:790px){main{padding:16px}section{grid-template-columns:1fr;gap:12px}header{font-size:10px}nav button{padding:8px 9px}#board button{font-size:clamp(7px,2vw,12px)}#view{font-size:10px}}
+</style>
+<main>
+<header><span>QUANTUM REALITY</span><span>SUDOKU RESEARCH</span></header>
+<h1>Two directions, 34 optima</h1>
+<p>Each dot represents one of 289 groups in a Sudoku constraint network. Green groups can be left out together. Switch layouts to see how the solver’s coordinates reveal the pattern.</p>
+<section>
+<div>
+<nav><button id="raw" aria-pressed="false">Scrambled</button><button id="grid" aria-pressed="true">Recovered</button><span id="view">Group IDs</span></nav>
+<div id="board" aria-label="Conflict network"></div>
+<div id="detail"></div>
+<small>Pick any dot. The orange rings mark its four conflicting neighbors. In the recovered layout, opposite edges wrap around.</small>
+</div>
+<aside>
+<div class="stats" aria-live="polite"><div><strong id="count"></strong>groups left out</div><div><strong id="bad"></strong>conflicts</div></div>
+<h2>Choose a direction</h2>
+<nav><button id="plus" aria-pressed="true">x + y</button><button id="minus" aria-pressed="false">x − y</button></nav>
+<h2>Rotate the selection</h2>
+<div class="line"><button id="back">← Back</button><span id="phase"></span><button id="next">Next →</button></div>
+<input type="range" min="0" max="16" value="0" id="slider" aria-label="Rotation offset">
+<p class="muted">Selected clock positions</p><div id="residues"></div>
+<h2>How the clock works</h2>
+<p>The solver recovered two coordinates for each dot. Add or subtract them and take the remainder after dividing by 17. Every conflict changes this number by one step around the clock.</p>
+<h2>Why 136 is the maximum</h2>
+<p>A ring of 17 positions holds at most eight nonadjacent choices. The 17 rows give a limit of 17 × 8 = 136. Both directions reach that limit at every rotation, leaving 153 groups to cover every constraint.</p>
+</aside>
+</section>
+<footer>This offline replay uses the recorded shuffled graph and the solver’s recovered coordinates. Each change rechecks all 578 conflicts. The dots are group choices within a constructed network. The count of 34 applies to these selections only.</footer>
+</main>
+<script type="application/json" id="instance">{"edges":[[0,14],[0,40],[0,165],[0,230],[1,26],[1,34],[1,36],[1,120],[2,12],[2,29],[2,166],[2,275],[3,52],[3,66],[3,88],[3,110],[4,19],[4,108],[4,130],[4,228],[5,6],[5,45],[5,84],[5,137],[6,47],[6,85],[6,266],[7,46],[7,98],[7,217],[7,265],[8,55],[8,78],[8,120],[8,262],[9,45],[9,78],[9,137],[9,148],[10,158],[10,190],[10,193],[10,241],[11,41],[11,56],[11,83],[11,164],[12,90],[12,146],[12,183],[13,15],[13,102],[13,224],[13,238],[14,23],[14,189],[14,231],[15,70],[15,194],[15,237],[16,49],[16,95],[16,260],[16,273],[17,53],[17,75],[17,111],[17,256],[18,25],[18,59],[18,163],[18,187],[19,96],[19,129],[19,287],[20,48],[20,50],[20,64],[20,171],[21,51],[21,81],[21,109],[21,139],[22,51],[22,52],[22,88],[22,139],[23,107],[23,179],[23,205],[24,128],[24,180],[24,197],[24,221],[25,57],[25,134],[25,169],[26,79],[26,149],[26,245],[27,28],[27,30],[27,116],[27,141],[28,73],[28,99],[28,203],[29,90],[29,270],[29,271],[30,31],[30,112],[30,203],[31,202],[31,204],[31,254],[32,71],[32,97],[32,199],[32,288],[33,168],[33,175],[33,208],[33,239],[34,68],[34,121],[34,156],[35,70],[35,150],[35,194],[35,200],[36,38],[36,156],[36,245],[37,175],[37,226],[37,239],[37,285],[38,157],[38,279],[38,282],[39,90],[39,180],[39,197],[39,270],[40,105],[40,123],[40,263],[41,81],[41,139],[41,188],[42,44],[42,142],[42,204],[42,259],[43,87],[43,117],[43,125],[43,187],[44,73],[44,203],[44,258],[45,54],[45,92],[46,47],[46,48],[46,196],[47,195],[47,265],[48,98],[48,214],[49,87],[49,147],[49,182],[50,65],[50,82],[50,172],[51,53],[51,130],[52,53],[52,111],[53,129],[54,84],[54,235],[54,251],[55,106],[55,118],[55,136],[56,170],[56,223],[56,248],[57,122],[57,125],[57,187],[58,84],[58,145],[58,220],[58,235],[59,183],[59,186],[59,283],[60,113],[60,127],[60,133],[60,163],[61,102],[61,160],[61,190],[61,193],[62,92],[62,149],[62,242],[62,250],[63,103],[63,174],[63,227],[63,267],[64,65],[64,214],[64,271],[65,155],[65,275],[66,67],[66,106],[66,261],[67,88],[67,107],[67,205],[68,69],[68,151],[68,215],[69,143],[69,156],[69,247],[70,71],[70,212],[71,94],[71,200],[72,99],[72,140],[72,224],[72,238],[73,74],[73,100],[74,177],[74,198],[74,258],[75,76],[75,96],[75,129],[76,93],[76,198],[76,256],[77,131],[77,185],[77,210],[77,249],[78,79],[78,136],[79,120],[79,148],[80,81],[80,109],[80,127],[80,133],[81,83],[82,155],[82,207],[82,267],[83,133],[83,170],[84,85],[85,195],[85,220],[86,91],[86,153],[86,159],[86,174],[87,95],[87,186],[88,206],[89,132],[89,175],[89,184],[89,226],[90,284],[91,104],[91,161],[91,252],[92,148],[92,251],[93,94],[93,96],[93,213],[94,97],[94,212],[95,117],[95,140],[96,97],[97,287],[98,171],[98,218],[99,100],[99,141],[100,177],[100,238],[101,179],[101,217],[101,232],[101,265],[102,194],[102,225],[103,104],[103,162],[103,234],[104,174],[104,253],[105,124],[105,184],[105,264],[106,107],[106,262],[107,118],[108,109],[108,127],[108,222],[109,130],[110,111],[110,216],[110,261],[111,192],[112,116],[112,126],[112,202],[113,128],[113,197],[113,283],[114,196],[114,269],[114,272],[114,278],[115,138],[115,144],[115,181],[115,229],[116,117],[116,125],[117,141],[118,179],[118,232],[119,135],[119,143],[119,173],[119,255],[120,121],[121,215],[121,262],[122,126],[122,131],[122,169],[123,124],[123,211],[123,230],[124,152],[124,176],[125,126],[126,209],[127,128],[128,222],[129,130],[131,209],[131,223],[132,178],[132,185],[132,210],[133,134],[134,163],[134,170],[135,178],[135,254],[135,286],[136,137],[136,232],[137,266],[138,145],[138,220],[138,277],[139,206],[140,141],[140,260],[142,143],[142,247],[142,255],[143,157],[144,145],[144,199],[144,288],[145,244],[146,147],[146,166],[146,182],[147,167],[147,273],[148,149],[149,246],[150,158],[150,193],[150,243],[151,154],[151,216],[151,247],[152,168],[152,172],[152,211],[153,161],[153,167],[153,273],[154,192],[154,257],[154,259],[155,268],[155,276],[156,157],[157,173],[158,219],[158,250],[159,167],[159,268],[159,276],[160,161],[160,225],[160,252],[161,274],[162,233],[162,236],[162,253],[163,283],[164,165],[164,188],[164,248],[165,189],[165,263],[166,167],[166,276],[168,176],[168,207],[169,170],[169,223],[171,172],[171,211],[172,207],[173,279],[173,286],[174,268],[175,176],[176,184],[177,213],[177,237],[178,201],[178,226],[179,231],[180,181],[180,269],[181,221],[181,277],[182,183],[182,186],[183,284],[184,185],[185,264],[186,187],[188,189],[188,206],[189,205],[190,191],[190,252],[191,236],[191,241],[191,253],[192,216],[192,256],[193,194],[195,196],[195,278],[196,214],[197,284],[198,213],[198,257],[199,200],[199,244],[200,243],[201,202],[201,210],[201,254],[202,209],[203,204],[204,255],[205,206],[207,208],[208,227],[208,267],[209,210],[211,218],[212,213],[212,237],[214,272],[215,216],[215,261],[217,218],[217,231],[218,230],[219,235],[219,243],[219,251],[220,278],[221,222],[221,229],[222,228],[223,249],[224,225],[224,260],[225,274],[226,286],[227,234],[227,239],[228,229],[228,287],[229,288],[230,231],[232,266],[233,234],[233,280],[233,281],[234,240],[235,244],[236,242],[236,281],[237,238],[239,240],[240,280],[240,285],[241,242],[241,250],[242,246],[243,244],[245,246],[245,282],[246,281],[247,259],[248,249],[248,263],[249,264],[250,251],[252,253],[254,255],[256,257],[257,258],[258,259],[260,274],[261,262],[263,264],[265,266],[267,268],[269,270],[269,277],[270,272],[271,272],[271,275],[273,274],[275,276],[277,278],[279,280],[279,285],[280,282],[281,282],[283,284],[285,286],[287,288]],"record":{"modulus":17,"orbits":34,"dimension":2,"periods":[17,17],"signs":[1,1],"coordinates":[[0,0],[10,1],[2,7],[13,15],[14,11],[13,4],[14,4],[16,3],[12,1],[12,3],[9,6],[0,14],[2,8],[8,9],[16,0],[9,9],[5,9],[12,13],[2,11],[13,11],[1,4],[15,13],[14,14],[15,0],[16,9],[2,12],[10,2],[6,12],[7,12],[1,7],[6,13],[6,14],[12,9],[4,2],[10,0],[10,8],[9,1],[5,1],[8,1],[0,8],[1,0],[16,14],[8,14],[4,11],[8,13],[12,4],[16,4],[15,4],[0,4],[4,9],[2,4],[14,13],[13,14],[13,13],[12,5],[13,1],[1,14],[3,12],[13,6],[2,10],[0,11],[8,7],[10,4],[5,4],[1,5],[2,5],[13,16],[14,16],[10,16],[9,16],[10,9],[11,9],[7,10],[8,12],[9,12],[12,12],[11,12],[3,15],[12,2],[11,2],[16,12],[16,13],[3,4],[0,13],[13,5],[14,5],[5,6],[4,10],[14,15],[4,0],[1,8],[6,6],[11,4],[11,11],[11,10],[5,10],[12,11],[12,10],[0,3],[7,11],[8,11],[15,2],[8,8],[6,4],[6,5],[2,0],[13,0],[14,0],[15,11],[15,12],[12,15],[12,14],[5,13],[0,10],[16,6],[14,8],[5,12],[5,11],[14,1],[7,16],[11,1],[11,0],[3,13],[1,1],[2,1],[4,12],[4,13],[16,11],[16,10],[13,12],[14,12],[3,14],[4,16],[0,12],[1,12],[6,16],[13,2],[13,3],[14,7],[15,14],[6,10],[6,11],[8,15],[8,16],[13,8],[13,7],[3,8],[4,8],[11,3],[10,3],[10,7],[10,15],[2,2],[5,7],[10,14],[3,5],[9,0],[8,0],[10,6],[4,6],[7,7],[6,7],[7,4],[1,11],[0,15],[0,16],[3,7],[4,7],[3,2],[2,13],[1,13],[1,3],[2,3],[7,0],[5,5],[4,1],[3,1],[9,11],[5,16],[15,1],[16,8],[15,8],[3,9],[2,9],[3,0],[3,16],[3,10],[3,11],[16,15],[16,16],[8,6],[8,5],[11,14],[9,7],[9,8],[15,5],[16,5],[0,9],[10,12],[12,8],[11,8],[5,15],[5,14],[7,13],[7,14],[15,16],[15,15],[3,3],[4,3],[4,14],[4,15],[1,2],[10,10],[10,11],[0,5],[11,16],[11,15],[16,2],[0,2],[11,6],[14,6],[15,9],[15,10],[2,14],[7,9],[7,8],[5,0],[5,3],[14,10],[14,9],[0,1],[16,1],[14,2],[7,3],[6,3],[12,6],[8,4],[9,10],[8,10],[5,2],[6,2],[9,5],[9,4],[11,7],[12,7],[9,2],[9,3],[9,15],[1,15],[2,15],[10,5],[11,5],[7,6],[7,5],[6,15],[7,15],[11,13],[10,13],[9,13],[9,14],[6,9],[12,16],[12,0],[1,16],[2,16],[15,3],[14,3],[4,4],[4,5],[16,7],[0,7],[1,6],[0,6],[5,8],[6,8],[2,6],[3,6],[15,7],[15,6],[7,1],[7,2],[8,3],[8,2],[1,10],[1,9],[6,1],[6,0],[13,10],[13,9]],"values":[0,11,9,11,8,0,1,2,13,15,15,14,10,0,16,1,14,8,13,7,5,11,11,15,8,14,12,1,2,8,2,3,4,6,10,1,10,6,9,8,1,13,5,15,4,16,3,2,4,13,6,10,10,9,0,14,15,15,2,12,11,15,14,9,6,7,12,13,9,8,2,3,0,3,4,7,6,1,14,13,11,12,7,13,1,2,11,14,12,4,9,12,15,5,4,15,6,5,3,1,2,0,16,10,11,2,13,14,9,10,10,9,1,10,5,5,0,16,15,6,12,11,16,2,3,16,0,10,9,8,9,0,3,12,13,5,15,16,4,12,16,0,6,7,4,3,11,12,14,13,0,8,4,12,7,8,9,8,16,10,14,13,11,12,15,16,10,11,5,15,14,4,5,7,10,5,4,3,4,16,7,6,12,11,3,2,13,14,14,15,14,13,8,16,0,3,4,9,5,3,2,3,2,3,4,14,13,6,7,1,2,3,3,4,5,10,9,1,2,0,3,7,8,16,16,15,5,8,7,6,1,0,16,10,9,1,12,2,1,7,8,14,13,1,2,11,12,7,16,0,15,16,13,12,4,5,7,6,5,6,15,11,12,0,1,1,0,8,9,6,7,7,6,13,14,8,9,5,4,8,9,11,10,11,10,7,6,6,5]},"offset":0,"upper":{"layers":[[8,{"degrees":true}],[8,{"degrees":true}],[8,{"degrees":true}],[8,{"degrees":true}],[8,{"degrees":true}],[8,{"degrees":true}],[8,{"degrees":true}],[8,{"degrees":true}],[8,{"degrees":true}],[8,{"degrees":true}],[8,{"degrees":true}],[8,{"degrees":true}],[8,{"degrees":true}],[8,{"degrees":true}],[8,{"degrees":true}],[8,{"degrees":true}],[8,{"degrees":true}],[8,{"degrees":true}],[8,{"degrees":true}],[8,{"degrees":true}],[8,{"degrees":true}],[8,{"degrees":true}],[8,{"degrees":true}],[8,{"degrees":true}],[8,{"degrees":true}],[8,{"degrees":true}],[8,{"degrees":true}],[8,{"degrees":true}],[8,{"degrees":true}],[8,{"degrees":true}],[8,{"degrees":true}],[8,{"degrees":true}],[8,{"degrees":true}],[8,{"degrees":true}]]}}</script>
+<script>
+const byId=id=>document.getElementById(id);
+const {edges,record,offset}=JSON.parse(byId('instance').textContent);
+const {coordinates:coords,values,modulus:q}=record;
+const board=byId('board'), slider=byId('slider');
+const nodes=values.map((v,i)=>{
+  const b=document.createElement('button');
+  b.textContent=i;
+  b.onclick=()=>{chosen=i;update()};
+  board.append(b);
+  return b;
+});
+let chosen=0,grid=true,sign=1;
+function update(){
+  const t=Number(slider.value),clock=coords.map(([x,y])=>(x+sign*y+q)%q);
+  const active=clock.map(x=>(x+q-t)%q%2===0&&(x+q-t)%q!==q-1);
+  byId('plus').setAttribute('aria-pressed',sign===1);
+  byId('minus').setAttribute('aria-pressed',sign===-1);
+  const neighbors=edges.filter(e=>e.includes(chosen)).map(([a,b])=>a===chosen?b:a);
+  const errors=edges.filter(([i,j])=>active[i]&&active[j]).length;
+  byId('count').textContent=active.filter(Boolean).length;
+  byId('bad').textContent=errors;
+  byId('phase').textContent=t+' / 16';
+  byId('residues').textContent=Array.from({length:8},(_,i)=>(t+2*i)%q).join(' · ');
+  byId('raw').setAttribute('aria-pressed',!grid);
+  byId('grid').setAttribute('aria-pressed',grid);
+  nodes.forEach((b,i)=>{
+    const [x,y]=coords[i];
+    b.style.order=grid?x*q+y:i;
+    b.className=[active[i]?'on':'',i===chosen?'picked':'',neighbors.includes(i)?'neighbor':''].join(' ');
+    b.title='Group '+i+' · ('+x+', '+y+') · '+(active[i]?'left out':'kept');
+    b.setAttribute('aria-label',b.title);
+  });
+  const [x,y]=coords[chosen];
+  byId('detail').textContent='Group '+chosen+'   ·   ('+x+(sign===1?' + ':' − ')+y+') mod 17 = '+clock[chosen]+'   ·   '+(active[chosen]?'left out':'kept');
+}
+byId('plus').onclick=()=>{sign=1;update()};
+byId('minus').onclick=()=>{sign=-1;update()};
+byId('grid').onclick=()=>{grid=true;update()};
+byId('raw').onclick=()=>{grid=false;update()};
+byId('back').onclick=()=>{slider.value=(Number(slider.value)+q-1)%q;update()};
+byId('next').onclick=()=>{slider.value=(Number(slider.value)+1)%q;update()};
+slider.oninput=update;slider.value=offset;update();
+</script></html>

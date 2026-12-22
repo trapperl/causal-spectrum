@@ -1,0 +1,10 @@
+paired 1 complement False probability 1/8 d 0 sums 4
+paired 1 complement True probability 7/8 d 0 sums 4
+paired 2 complement False probability 3/16 d 0 sums 4
+paired 2 complement True probability 13/16 d 0 sums 4
+paired 5 complement False probability 31/128 d 0 sums 4
+paired 5 complement True probability 97/128 d 0 sums 4
+paired 10 complement False probability 1023/4096 d 0 sums 4
+paired 10 complement True probability 3073/4096 d 0 sums 4
+two hidden checks Result(probability=Fraction(17, 32), masks=(1, 12), max_difference_dimension=4, quadratic_sums=50)
+exact gate simulation comparisons 41

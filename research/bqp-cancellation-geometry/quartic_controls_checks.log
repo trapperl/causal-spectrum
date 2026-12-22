@@ -1,0 +1,14 @@
+126 random phases, direct signed counts at exponents -1 through 2, ordinary, heavy-pair and product routes
+Two linearly mixed products checked against enumeration
+Groups 1 shared parity {'initial controls': 1, 'controls': 1, 'slices': 2, 'rank tests': 10, 'quadratic sums': 1, 'bounded cubics': 1}
+Groups 2 linear controls {'derivative trials': 159, 'rank tests': 105, 'exceptional directions': 2, 'largest cubic list': 1, 'initial controls': 2, 'controls': 2, 'slices': 4, 'quadratic sums': 1, 'bounded cubics': 3}
+Groups 5 derivative cancellation {'derivative trials': 31, 'rank tests': 775, 'exceptional directions': 5}
+Recovered hidden guard 63 in 2 slices
+Eleven blocks, no sums {'sign': (Fraction(-1, 4), Fraction(1, 4)), 'reason': 'block cancellation', 'forms': None, 'stats': {'derivative trials': 44, 'rank tests': 0, 'largest cubic list': 1, 'blocks': 11}}
+Overlapping quartets and arbitrary lower terms retained the certificate
+Heavy pair rank 60 controls (1, 4611686018427387904)
+Scaled result and discovery, signed-term and sum caps verified
+Gate test NO {'input rank': 40, 'rank comparisons': 11594, 'radius': 2, 'dictionary': 2, 'trials': 5, 'discarded': 2, 'residual rank': 2, 'products': 1} 12 sums
+Gate test YES {'input rank': 40, 'rank comparisons': 11594, 'radius': 2, 'dictionary': 2, 'trials': 5, 'discarded': 2, 'residual rank': 2, 'products': 1} 12 sums
+Two interacting products on 52 bits, exact by independent convolution {'sign': (Fraction(58849259, 268435456), Fraction(58849259, 268435456)), 'discovery': {'input rank': 22, 'rank comparisons': 26497, 'radius': 4, 'dictionary': 4, 'trials': 79, 'discarded': 4, 'residual rank': 2, 'products': 4}, 'stats': {'initial controls': 256, 'controls': 256, 'slices': 512, 'rank tests': 0, 'quadratic sums': 768}, 'terms': 256}
+Standalone pass on original panel, all intervals checked {'UNRESOLVED': 577, 'NO': 356, 'YES': 211, 'GAP': 506} additional promised labels 0

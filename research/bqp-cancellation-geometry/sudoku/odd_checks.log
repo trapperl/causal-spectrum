@@ -1,0 +1,12 @@
+300 small graphs, layers and bounds checked against exhaustive cycles and subsets
+all 16 junction widths, four hidden layers recovered, exact maximum 20
+175 scrambled network rows, labels 43 unsat replayed
+175 scrambled network rows, labels 44 sat replayed
+1280 conflict rows, 256 groups, 32 overlapping layers, refuted 175 constructed 176
+300 conflict rows, 100 groups, 20 overlapping layers, refuted 65 constructed 66
+10 shuffled Petersen products, pair filtering found 34 each time
+9-cycle product, degree bound and pair filtering give 36
+mixed product, certified 17, automatically recovered a ring, matched independent DP
+nine Petersen layers, ring DP certified and constructed 31
+17-cycle product, certified upper bound 136, automatic rotation constructed 136
+compressed Sudoku verified 26335 missing digits, replayed proof, rejected tampering

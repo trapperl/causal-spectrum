@@ -1,0 +1,18 @@
+removed target before affected distinct_images after checked_pairs
+132 127 198 37 2 161 2347
+146 151 161 20 2 141 1612
+153 156 141 15 4 126 1170
+156 161 126 30 2 96 1648
+151 147 96 34 2 62 1709
+53 56 62 8 2 54 961
+57 56 54 8 2 46 961
+127 128 46 28 2 18 1521
+62 66 18 9 9 9 725
+100 97 9 5 2 4 329
+101 97 4 2 2 2 154
+terminal covers 2 two-option cells 4
+three-cover terminal 1 max choices 1
+before one-cell finish 0200000003100000 original solutions 9
+before one-cell finish 4000020000002003 original solutions 4
+before one-cell finish 0431000002100000 original solutions 5
+400 small grids {'sat': 282, 'unsat': 118, 'finished_by_seed': 3}

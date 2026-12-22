@@ -1,0 +1,14 @@
+120 partial 4x4 comparisons against 288 grids, lifted 51
+Inconsistent givens rejected, empty 9x9 unknown
+Additive control, all nine digits distinguished
+Discovered (unit family, first axis, second axis, truth table) ((1, (2,), (3,), 8), (2, (0,), (1,), 8), (3, (1,), (3,), 8))
+Puzzle 3 {'base': 266, 'rounds': [{'limit': 16, 'available': 70, 'selected': 17, 'links': 136, 'added': 498, 'remaining': 81, 'support': 6561}], 'remaining': 81}
+57 verified, ordinary pair support 56 additional completions 1
+Distinct additive classes, number of puzzles [(1, 26), (2, 3), (3, 26), (5, 1), (6, 1)]
+57 integer collision certificates checked by direct line sums
+Seven questions separately, remaining placements 266
+Six joints, auxiliary events 24 all 64 subsets, complete only with all six
+All but one, remaining placements [262, 265, 266, 265, 265, 265]
+Individual joints, remaining placements [266, 266, 265, 266, 266, 266]
+Rejected missing link and invalid question
+Saved proofs and every interactive grid replayed

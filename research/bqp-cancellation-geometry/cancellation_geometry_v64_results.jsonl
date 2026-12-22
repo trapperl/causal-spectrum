@@ -1,0 +1,22 @@
+{"kind": "sampler", "nonbipartite_switches": 6, "offset_checks": 128, "ordinary_chart_rule": "declined", "promised_estimates": ["31/128", "95/128"], "draws_per_branch": 64}
+{"kind": "controls", "old_boundary": "3/4", "triangle_cells": 2, "odd_parity_required": true, "cubic_inside_measured_space": "declined"}
+{"kind": "random", "laws_matched": 64, "cubic_outside_criterion": 56, "gate_probabilities_matched": 120}
+{"kind": "family", "m": 1, "wires": 4, "common": false, "flip": false, "p": "1/4", "cells": [1, 1], "table_entries": 28, "previous_at_zero_cap": "declined"}
+{"kind": "family", "m": 1, "wires": 4, "common": false, "flip": true, "p": "3/4", "cells": [1, 1], "table_entries": 28, "previous_at_zero_cap": null}
+{"kind": "family", "m": 3, "wires": 10, "common": false, "flip": false, "p": "23/64", "cells": [1, 1], "table_entries": 84, "previous_at_zero_cap": "declined"}
+{"kind": "family", "m": 3, "wires": 10, "common": false, "flip": true, "p": "41/64", "cells": [1, 1], "table_entries": 84, "previous_at_zero_cap": null}
+{"kind": "family", "m": 12, "wires": 37, "common": false, "flip": false, "p": "8211461/16777216", "cells": [1, 1], "table_entries": 336, "previous_at_zero_cap": "declined"}
+{"kind": "family", "m": 12, "wires": 37, "common": false, "flip": true, "p": "8565755/16777216", "cells": [1, 1], "table_entries": 336, "previous_at_zero_cap": null}
+{"kind": "family", "m": 48, "wires": 145, "common": false, "flip": false, "p": "39614054668317809839268687381/79228162514264337593543950336", "cells": [1, 1], "table_entries": 1344, "previous_at_zero_cap": null}
+{"kind": "family", "m": 48, "wires": 145, "common": false, "flip": true, "p": "39614107845946527754275262955/79228162514264337593543950336", "cells": [1, 1], "table_entries": 1344, "previous_at_zero_cap": null}
+{"kind": "family", "m": 1, "wires": 4, "common": true, "flip": false, "p": "1/4", "cells": [1, 1], "table_entries": 28, "previous_at_zero_cap": "declined"}
+{"kind": "family", "m": 1, "wires": 4, "common": true, "flip": true, "p": "3/4", "cells": [1, 1], "table_entries": 28, "previous_at_zero_cap": null}
+{"kind": "family", "m": 3, "wires": 8, "common": true, "flip": false, "p": "1/4", "cells": [1, 1], "table_entries": 76, "previous_at_zero_cap": "declined"}
+{"kind": "family", "m": 3, "wires": 8, "common": true, "flip": true, "p": "3/4", "cells": [1, 1], "table_entries": 76, "previous_at_zero_cap": null}
+{"kind": "family", "m": 12, "wires": 26, "common": true, "flip": false, "p": "1/4", "cells": [1, 1], "table_entries": 292, "previous_at_zero_cap": "declined"}
+{"kind": "family", "m": 12, "wires": 26, "common": true, "flip": true, "p": "3/4", "cells": [1, 1], "table_entries": 292, "previous_at_zero_cap": null}
+{"kind": "family", "m": 48, "wires": 98, "common": true, "flip": false, "p": "1/4", "cells": [1, 1], "table_entries": 1156, "previous_at_zero_cap": null}
+{"kind": "family", "m": 48, "wires": 98, "common": true, "flip": true, "p": "3/4", "cells": [1, 1], "table_entries": 1156, "previous_at_zero_cap": null}
+{"kind": "dense_common", "m": 2, "wires": 6, "cases": 4, "methods": {"quadratic cosets": 8}}
+{"kind": "dense_common", "m": 5, "wires": 12, "cases": 4, "methods": {"quadratic cosets": 8}}
+{"kind": "dense_common", "m": 9, "wires": 20, "cases": 4, "methods": {"quadratic cosets": 8}}

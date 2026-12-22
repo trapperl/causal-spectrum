@@ -1,0 +1,26 @@
+Slots 5 costs [4, 2, 2, 2, 2, 2] count/weight/rank/scale/score [0, 1, 1, 1, 1] final mode weight
+Slots 11 costs [6, 6, 6, 6, 2] count/weight/rank/scale/score [0, 0, 1, 1, 1] final mode rank
+Slots 10 costs [7, 7, 7, 4, 4] count/weight/rank/scale/score [0, 0, 0, 1, 1] final mode [2, 7]
+Slots 6 costs [5, 5, 3, 2, 2] count/weight/rank/scale/score [0, 0, 0, 0, 1] final mode {'scores': [2, 1, 5, 3, 5]}
+Four saved proofs replayed, fourteen damaged proofs rejected
+500 breakpoint comparisons, hits 244
+500 score optimizations checked against every subset
+300 random box unions, all 35 positive lower bounds checked exhaustively
+One large item fills a pool, prices alone stalled, 27 products verified, fixed 108073 damaged cover rejected
+Two large items fill a pool, old pass stalled, new reserve rule fixed 240805
+80 small packing cases, feasible 44 refuted 36 false exclusions 0
+Nested, rounds 2 fixed 349 three signed shuffles
+Nested, rounds 3 fixed 3841 three signed shuffles
+Nested, rounds 4 fixed 43801 three signed shuffles
+Uniform, requests 4 slots each 3 rows 292 pool cap 1 fixed 349
+Uniform, requests 7 slots each 5 rows 1435 pool cap 2 fixed 1618
+Uniform, requests 13 slots each 9 rows 8905 pool cap 4 fixed 9556
+Uniform, requests 37 slots each 25 rows 202945 pool cap 12 fixed 208348
+Overlapping resource control, global pass 0, old modular pass 65
+Scrambled Sudoku strip prior 12-hole rows 949 rounds 1 verified digits 65071
+Scrambled Sudoku strip two nested levels rows 3412 rounds 3 verified digits 206373
+Scrambled Sudoku strip uniform rows 4060 rounds 2 verified digits 258987
+Scrambled Sudoku strip scaled rows 12272 rounds 2 verified digits 757475
+Scrambled Sudoku strip scored rows 2504 rounds 2 verified digits 161471
+120 partial 4x4 grids, every completion preserved
+57 ordinary archived grids completed, extra global removals 0

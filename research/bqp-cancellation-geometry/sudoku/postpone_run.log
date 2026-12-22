@@ -1,0 +1,3 @@
+Sudoku {'original': 66, 'probes': 11}
+3-colorability {'original': 72, 'postpone': 48}
+3-SAT {'original': 115, 'postpone': 5}

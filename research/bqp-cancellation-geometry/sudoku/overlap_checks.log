@@ -1,0 +1,15 @@
+13 stochastic support and positive definiteness checked over rationals
+17 stochastic support and positive definiteness checked over rationals
+17 resources, shortest cycles 34 exact capacity 6
+102 resources, shortest cycles 102 exact capacity 40
+187 resources, shortest cycles 187 exact capacity 74
+1 layers, exact capacity 4 certificate conditional
+2 layers, exact capacity 8 certificate parts
+3 layers, exact capacity 12 certificate parts
+12 layers, exact capacity 48 certificate parts
+124 vertices, cycles counted 4611686018427387904 capacity 60
+180 weighted graphs, explicit cycles, edges and independent sets, certificates 227
+shared placement and invalid cover controls passed
+169 vertices, 26 overlapping lines, 2 hits per vertex, exact capacity 52
+diagonal edges added, still at most 52, one group, unresolved as predicted
+100 partial 4x4 boards preserve every completion

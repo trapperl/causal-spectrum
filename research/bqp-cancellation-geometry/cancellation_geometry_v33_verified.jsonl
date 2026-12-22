@@ -1,0 +1,9 @@
+{"seed": 912, "groups": 16, "covered": 4, "covered_unprobed": 1, "discovery_median_s": 0.00041605600017646793, "probes": 5, "rules": {"536870912": [[1, 0], [2, 0]]}, "checks": 1024, "gap": 22806528}
+{"seed": 914, "groups": 32, "covered": 0, "covered_unprobed": 0, "discovery_median_s": 0.000685783999870182, "probes": 6, "rules": {}, "checks": 0, "gap": 4596957184}
+{"seed": 1612, "groups": 32, "covered": 0, "covered_unprobed": 0, "discovery_median_s": 0.0009157350000350561, "probes": 6, "rules": {}, "checks": 0, "gap": 208305913856}
+{"seed": 1613, "groups": 512, "covered": 92, "covered_unprobed": 86, "discovery_median_s": 0.0011284790002719092, "probes": 10, "rules": {"2148008064": [[6, 1], [8, 0], [128, 0]], "35253091573760": [[16, 0], [36, 0], [64, 0], [260, 0]]}, "checks": 24576, "gap": 408424546304}
+{"seed": 1402, "groups": 1, "covered": 0, "covered_unprobed": 0, "discovery_median_s": 1.5100022210390307e-07, "probes": 0, "rules": {}, "checks": 0, "gap": 4096}
+{"seed": 280914, "groups": 256, "covered": 0, "covered_unprobed": 0, "discovery_median_s": 0.0009663400001045375, "probes": 9, "rules": {}, "checks": 0, "gap": 264677359616}
+{"seed": 281612, "groups": 2, "covered": 0, "covered_unprobed": 0, "discovery_median_s": 0.0003539029999046761, "probes": 2, "rules": {}, "checks": 0, "gap": 402653184}
+{"seed": 281613, "groups": 1, "covered": 0, "covered_unprobed": 0, "discovery_median_s": 1.2999998943996616e-07, "probes": 0, "rules": {}, "checks": 0, "gap": 3080192}
+{"seed": 281402, "groups": 1, "covered": 0, "covered_unprobed": 0, "discovery_median_s": 1.6000012692529708e-07, "probes": 0, "rules": {}, "checks": 0, "gap": 1998848}

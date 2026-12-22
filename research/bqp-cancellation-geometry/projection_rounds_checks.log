@@ -1,0 +1,11 @@
+Short run, caps, unsupported mode and constants checked
+Rotating lines (float), tests / first exclusion of NO / sufficient / mean / true sign 4096 59 385 -0.915579 -0.998796
+Second round, data bits / distinct residual nodes / rank-one exclusion of YES 4 3 True
+Second round, data bits / distinct residual nodes / rank-one exclusion of YES 8 15 True
+Second round, data bits / distinct residual nodes / rank-one exclusion of YES 12 63 True
+Minimum defect, first deciding prefix rank 2 of 2
+22 tests NO direct diagram rounds 3 decision diagram reached 100000 nodes invariant rank 2 first certified round 7 sufficient 29
+Minimum defect, first deciding prefix rank 3 of 4
+22 tests YES direct diagram rounds 2 decision diagram reached 100000 nodes invariant rank 4 first certified round 9 sufficient 29
+Native panel, total / with selectors / completed full count / promised and correct 700 523 683 226
+Early resource stops {'decision diagram reached 100000 nodes': 17}

@@ -1,0 +1,13 @@
+PASS {'quadratic': 225, 'no false obstruction': 84, 'recovered': 35, 'hidden coset': 84, 'safe rejection': 49}
+PLANTED 12 k 2 terms 158 axis cover greedy 8 queries 70 cosets 4 recovery 0.0 solve 0.0 gap -32
+PLANTED 16 k 2 terms 351 axis cover greedy 11 queries 98 cosets 4 recovery 0.001 solve 0.001 gap 128
+PLANTED 24 k 3 terms 1136 axis cover greedy 19 queries 313 cosets 8 recovery 0.003 solve 0.006 gap 0
+PLANTED 32 k 3 terms 2711 axis cover greedy 26 queries 428 cosets 8 recovery 0.007 solve 0.014 gap 32768
+PLANTED 48 k 4 terms 9319 axis cover greedy 43 queries 1358 cosets 16 recovery 0.028 solve 0.1 gap -20971520
+PLANTED 64 k 4 terms 21967 axis cover greedy 59 queries 1845 cosets 16 recovery 0.065 solve 0.239 gap -5368709120
+PLANTED 96 k 5 terms 73786 axis cover greedy 91 queries 5709 cosets 32 recovery 0.352 solve 1.93 gap 0
+UNPLANTED 16 k 2 queries 7 no low-rank direction
+UNPLANTED 24 k 3 queries 15 no low-rank direction
+UNPLANTED 32 k 3 queries 15 no low-rank direction
+UNPLANTED 48 k 4 queries 31 no low-rank direction
+UNPLANTED 64 k 4 queries 31 no low-rank direction

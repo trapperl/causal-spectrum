@@ -1,0 +1,80 @@
+
+CASE 912 bits 44 terms 127
+base prep 0.024
+DP bound 20736 rank 10 join exponent 11 depth 37 peak 836 pairs 15224 solve 0.016 complete
+prior history [('rotation', 44, 16632, 0)] counts {'product': 16, 'rotation': 24, 'copy': 11, 'rectangle': 2} search 0.293
+prior bound 16632 rank 9 join exponent 10 depth 38 peak 256 pairs 11400 solve 0.013 complete
+inherited history [('rotation', 44, 16640, 16632, 0)] counts {'candidates': 53, 'reused': 3297, 'updated': 1351, 'fresh': 79, 'winner_dp': 1} search 0.102
+inherited bound 16632 rank 9 join exponent 10 depth 38 peak 256 pairs 11400 solve 0.013 complete
+region history [('rotation', 44, 16640, 16632, 0)] counts {'candidates': 125, 'reused': 4853, 'updated': 1914, 'fresh': 149, 'memo': 4363, 'winner_dp': 1} search 0.117
+region bound 16632 rank 9 join exponent 10 depth 38 peak 256 pairs 11400 solve 0.014 complete
+
+CASE 914 bits 76 terms 174
+base prep 0.133
+DP bound 1130960 rank 16 join exponent 17 depth 61 peak 32768 pairs 513584 solve 0.825 complete
+prior history [('copy', 78, 532944, -1), ('rotation', 78, 418256, -1), ('copy', 80, 356820, -2)] counts {'axis': 12, 'product': 24, 'rectangle': 3, 'rotation': 36, 'copy': 17, 'rankrot': 1} search 2.055
+prior bound 356820 rank 13 join exponent 15 depth 64 peak 3212 pairs 143602 solve 0.158 complete
+inherited history [('copy', 78, 549340, 532944, -1), ('rotation', 78, 418256, 418256, -1), ('copy', 80, 365020, 356820, -2)] counts {'candidates': 93, 'reused': 10473, 'updated': 3832, 'fresh': 122, 'winner_dp': 3} search 0.598
+inherited bound 356820 rank 13 join exponent 15 depth 64 peak 3212 pairs 143602 solve 0.158 complete
+region history [('copy', 78, 549340, 532944, -1), ('rotation', 78, 418256, 418256, -1), ('copy', 80, 365020, 356820, -2)] counts {'candidates': 201, 'reused': 15012, 'updated': 5182, 'fresh': 230, 'memo': 11031, 'winner_dp': 3} search 0.629
+region bound 356820 rank 13 join exponent 15 depth 64 peak 3212 pairs 143602 solve 0.167 complete
+
+CASE 1112 bits 102 terms 245
+base prep 0.26
+DP bound 18249904 rank 19 join exponent 20 depth 79 peak 26624 pairs 261996 solve 0.28 state cap (intermediate)
+prior history [('axis', 100, 17725616, 1)] counts {'axis': 8, 'product': 16, 'rotation': 24, 'copy': 10, 'rectangle': 2} search 3.293
+prior bound 17725616 rank 19 join exponent 20 depth 77 peak 26624 pairs 261996 solve 0.251 state cap (intermediate)
+inherited history [('axis', 100, 16545960, 16545952, 1), ('axis', 98, 16021664, 16021664, 2), ('axis', 96, 15726612, 15661080, 3)] counts {'candidates': 102, 'reused': 13402, 'updated': 6897, 'fresh': 139, 'winner_dp': 3} search 1.525
+inherited bound 15661080 rank 19 join exponent 20 depth 75 peak 34448 pairs 454400 solve 0.566 state cap (intermediate)
+region history [('axis', 100, 16545960, 16545952, 1), ('axis', 98, 16021664, 16021664, 2), ('axis', 96, 15726612, 15661080, 3)] counts {'candidates': 210, 'reused': 18792, 'updated': 9066, 'fresh': 247, 'memo': 14257, 'winner_dp': 3} search 1.684
+region bound 15661080 rank 19 join exponent 20 depth 75 peak 34448 pairs 454400 solve 0.656 state cap (intermediate)
+
+CASE 2027 bits 146 terms 322
+base prep 0.679
+DP bound 22565892 rank 19 join exponent 20 depth 120 peak 17408 pairs 317812 solve 0.323 state cap (intermediate)
+prior history [('axis', 144, 22040436, 1), ('rankrot', 144, 21516140, 1), ('axis', 142, 20205420, 2)] counts {'axis': 14, 'product': 24, 'rotation': 36, 'copy': 13, 'rectangle': 4, 'rankrot': 1} search 11.503
+prior bound 20205420 rank 19 join exponent 20 depth 117 peak 20480 pairs 286292 solve 0.248 state cap (intermediate)
+inherited history [('axis', 144, 22041464, 22040436, 1), ('rankrot', 144, 21516148, 21516140, 1), ('axis', 142, 20729704, 20205420, 2)] counts {'candidates': 92, 'reused': 20804, 'updated': 5721, 'fresh': 115, 'winner_dp': 3} search 3.214
+inherited bound 20205420 rank 19 join exponent 20 depth 117 peak 20480 pairs 286292 solve 0.269 state cap (intermediate)
+region history [('axis', 144, 22041464, 22040436, 1), ('rankrot', 144, 21516148, 21516140, 1), ('axis', 142, 20729704, 20205420, 2)] counts {'candidates': 200, 'reused': 29421, 'updated': 7618, 'fresh': 221, 'memo': 20952, 'winner_dp': 3} search 3.219
+region bound 20205420 rank 19 join exponent 20 depth 117 peak 20480 pairs 286292 solve 0.257 state cap (intermediate)
+
+CASE 1401 bits 34 terms 90
+base prep 0.014
+DP bound 15788 rank 9 join exponent 10 depth 25 peak 372 pairs 8356 solve 0.009 complete
+prior history [('rankrot', 34, 15272, 0), ('copy', 36, 14252, -1), ('axis', 34, 13224, 0)] counts {'product': 24, 'rectangle': 2, 'rotation': 36, 'rankrot': 1, 'copy': 20, 'axis': 4} search 0.262
+prior bound 13224 rank 9 join exponent 10 depth 26 peak 208 pairs 6896 solve 0.008 complete
+inherited history [('rankrot', 34, 15276, 15272, 0), ('rotation', 34, 14760, 14252, 0)] counts {'candidates': 82, 'reused': 3028, 'updated': 2508, 'fresh': 122, 'winner_dp': 2} search 0.102
+inherited bound 14252 rank 9 join exponent 10 depth 25 peak 382 pairs 9184 solve 0.01 complete
+region history [('rankrot', 34, 15276, 15272, 0), ('rotation', 34, 14760, 14252, 0)] counts {'candidates': 190, 'reused': 4770, 'updated': 3379, 'fresh': 230, 'memo': 4947, 'winner_dp': 2} search 0.128
+region bound 14252 rank 9 join exponent 10 depth 25 peak 382 pairs 9184 solve 0.01 complete
+
+CASE 1402 bits 26 terms 64
+base prep 0.006
+DP bound 14876 rank 10 join exponent 12 depth 18 peak 272 pairs 3094 solve 0.003 complete
+prior history [('rankrot', 26, 11804, 0), ('rankrot', 26, 10784, 0), ('rankrot', 26, 9244, 0)] counts {'product': 24, 'rectangle': 24, 'rotation': 36, 'rankrot': 14, 'copy': 15} search 0.161
+prior bound 9244 rank 9 join exponent 10 depth 18 peak 160 pairs 1990 solve 0.002 complete
+inherited history [('rankrot', 26, 12828, 11804, 0), ('rankrot', 26, 9500, 9236, 0), ('rankrot', 26, 7700, 7700, 0)] counts {'candidates': 118, 'reused': 3299, 'updated': 2819, 'fresh': 164, 'winner_dp': 3} search 0.179
+inherited bound 7700 rank 9 join exponent 10 depth 19 peak 168 pairs 1832 solve 0.002 complete
+region history [('rankrot', 26, 12828, 11804, 0), ('rankrot', 26, 9500, 9236, 0), ('rankrot', 26, 7700, 7700, 0)] counts {'candidates': 220, 'reused': 4277, 'updated': 3671, 'fresh': 257, 'memo': 3687, 'winner_dp': 3} search 0.102
+region bound 7700 rank 9 join exponent 10 depth 19 peak 168 pairs 1832 solve 0.002 complete
+
+CASE 1403 bits 110 terms 199
+base prep 0.24
+DP bound 1822620 rank 15 join exponent 16 depth 92 peak 7487 pairs 463970 solve 0.507 complete
+prior history [('copy', 112, 945876, -1), ('axis', 110, 831188, 0), ('rotation', 110, 724692, 0)] counts {'axis': 13, 'product': 24, 'rotation': 36, 'copy': 10, 'rankrot': 2, 'rectangle': 4} search 5.018
+prior bound 724692 rank 13 join exponent 15 depth 95 peak 3901 pairs 401568 solve 0.497 complete
+inherited history [('copy', 112, 946084, 945876, -1), ('axis', 110, 831188, 831188, 0), ('rotation', 110, 732884, 724692, 0)] counts {'candidates': 89, 'reused': 12988, 'updated': 6608, 'fresh': 107, 'winner_dp': 3} search 1.31
+inherited bound 724692 rank 13 join exponent 15 depth 95 peak 3901 pairs 401568 solve 0.465 complete
+region history [('copy', 112, 946084, 945876, -1), ('axis', 110, 831188, 831188, 0), ('rotation', 110, 732884, 724692, 0)] counts {'candidates': 164, 'reused': 17722, 'updated': 7579, 'fresh': 182, 'memo': 11041, 'winner_dp': 3} search 1.282
+region bound 724692 rank 13 join exponent 15 depth 95 peak 3901 pairs 401568 solve 0.463 complete
+
+CASE 1404 bits 196 terms 354
+base prep 1.228
+DP bound 11025528 rank 18 join exponent 20 depth 159 peak 15225 pairs 2490666 solve 2.775 pair cap
+prior history [('copy', 198, 9550968, -1), ('axis', 196, 8730708, 0), ('axis', 194, 7583828, 1)] counts {'axis': 15, 'product': 23, 'rotation': 36, 'rankrot': 2, 'copy': 19} search 22.635
+prior bound 7583828 rank 17 join exponent 18 depth 159 peak 26520 pairs 2495908 solve 3.102 pair cap
+inherited history [('copy', 198, 9026692, 8928384, -1), ('axis', 196, 8206444, 8108124, 0), ('axis', 194, 7190620, 7125084, 1)] counts {'candidates': 96, 'reused': 30034, 'updated': 7619, 'fresh': 127, 'winner_dp': 3} search 5.705
+inherited bound 7125084 rank 17 join exponent 18 depth 158 peak 29176 pairs 2484584 solve 3.087 pair cap
+region history [('copy', 198, 9026692, 8928384, -1), ('axis', 196, 8206444, 8108124, 0), ('axis', 194, 7190620, 7125084, 1)] counts {'candidates': 189, 'reused': 41358, 'updated': 8701, 'fresh': 220, 'memo': 24380, 'winner_dp': 3} search 5.809
+region bound 7125084 rank 17 join exponent 18 depth 158 peak 29176 pairs 2484584 solve 3.066 pair cap

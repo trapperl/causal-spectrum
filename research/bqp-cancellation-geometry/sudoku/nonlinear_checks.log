@@ -1,0 +1,12 @@
+All 128 plane collections match mixed-selector optimization {0: 1, 1: 35, 2: 92}
+Counts, possible and forced placements for all 1820 four-clue subsets of one grid
+Minimum controls by frequency {0: 400, 1: 672, 2: 620, 3: 8, 4: 96, 5: 20, 6: 4}
+Contradiction and insufficient budget distinguished
+Original examples, lower and upper bounds for the fixed product representation
+1 0 0
+2 30 60
+3 44 88
+4 0 0
+5 0 0
+6 26 52
+7 0 0

@@ -1,0 +1,52 @@
+# What the first pass needs to save for a nonlinear readout
+
+**Result.** For distinct initial Hadamards followed by X, CX and CCX gates, the later gates specify a sufficient summary for an exact first-pass average. A polynomial bound on its construction and on the reachable joint states gives a deterministic polynomial-time decision algorithm. This covers a shuffled quadratic readout with 16 weighted rows at every size. A comparison family nevertheless supplies promised inputs on which both the updated solver and the archived Round 75 solver abstain.
+
+## Constructing the summary from gates
+
+Absorb the initial classical permutation acting entirely on the fair register. Its joint distribution stays uniform. The implementation selects the first later gate at which a seed returns after at least one intervening gate that did not touch it. Take the preceding classical gates as the first pass. This is a particular, reproducible cut choice. The following invariant works at any specified cut after the initial Hadamards.
+
+1. Follow the measured wire backwards through the suffix, retaining gates that write a required wire and adding their controls. Use constant propagation on the first pass to substitute known cut values. Order the remaining required cut wires by their last first-pass use, breaking ties by wire label. Untouched fair inputs come last.
+2. Compile the remaining Boolean output in this order. Each wire starts as a constant or a variable. X and CX take a Boolean XOR, and CCX takes the XOR with a product. The reduced ordered decision diagram shares equal restricted functions. This uses the project's existing canonical diagram nodes and an iterative Boolean APPLY. [Bryant, 1986](https://www.cs.cmu.edu/~emc/15414-s14/lecture/ieeetc86.pdf)
+3. Keep an integer count for each pair consisting of the still-live first-pass values and a node for the remaining suffix function. Branch only when a fresh fair bit first appears. After each first-pass gate, feed every retiring cut value into the suffix function and discard its wire. Add counts for identical pairs.
+
+**Invariant.** Each count is the number of exposed seed assignments with exactly that live state and remaining function. Initially there is one empty assignment. Introducing a fair bit extends every assignment in both ways. The gate and the restrictions then act deterministically on each pair. Equal pairs have identical future transitions, so adding their weights preserves the invariant and all correlations. At the end the only unexamined diagram inputs are independent untouched fair bits. Average each remaining node over its two children and take the count-weighted mean. This gives the exact acceptance probability. The earlier [residual-function result](residual_summaries_proof.md) merged histories with equal future outputs. Here the function is compiled directly from reversible suffix gates and carried jointly with the changing first-pass state.
+
+**Cost.** Write L for the gate count and B for the row budget. The implementation limits every Boolean operation to C = max(B, 4(L+1)) distinct operand pairs and the whole diagram arena to O(L C + L) nodes. Each of the O(L) operations memoizes its pairs. Each first-pass gate visits at most B expanded rows before advancing, or the algorithm abstains. Counts and dyadic means use O(L) bits. Wire labels contribute their encoded length to the input size. Thus both successful evaluation and budget exhaustion take polynomial bit work for polynomial B.
+
+A sufficient family-wide condition is that every intermediate gate diagram, including the control product inside CCX, has at most D nodes, and the number of reachable expanded rows at any gate is polynomial. A single Boolean operation then visits at most (D+2)² operand pairs. For example, w simultaneously live bits including newly opened ones and W distinct remaining functions before a gate give at most 2^w W expanded rows. If D and W are polynomial and w is logarithmic, one fixed polynomial budget suffices. Bounding only the final diagram would omit the cost of discovering it.
+
+## An all-size nonlinear example
+
+Take m pairs of independent fair bits after the register permutation. For each pair (xᵢ,yᵢ), compute xᵢyᵢ and increment a two-bit counter. Set a flag when their sum T is 1 modulo 4. The later gates toggle the flag by the parity of the m products in a shuffled order. The final output is precisely the event T = 3 modulo 4. The later question is genuinely nonlinear. For any nonzero shift (a,b), the change in the product parity contains the nonconstant linear form a·y + b·x. Thus any collection of fixed linear parities determining that function must have full rank 2m.
+
+The gate rule splits at the first reread of a pair input in the suffix. In the first-pass pair order, a partially evaluated sum of disjoint pair products needs only its accumulated parity and, inside a pair, its first bit. The flag is the last cut variable. Every intermediate suffix diagram therefore has O(m) nodes even if the products are toggled in a different order. At each suffix gate the updated parity diagram is combined with the current two-variable product, whose diagram has constant size, so each operation fits a linear cap (at most four nodes per level in the accumulated diagram and at most four product nodes including terminals). The arena across gates has O(m²) nodes. At pair boundaries the counter has four values, and its low bit already determines the accumulated product parity. Exposing the next two bits multiplies the joint row count by at most four. The helper, the next residual, and the counter update are deterministic from these rows. Thus **16 expanded rows suffice for every m**. Sixteen measures the streaming table only.
+
+Since T is binomial with parameters (m,1/4), its exact residue probability is the sum of binom(m,j) 3^(m−j) / 4^m over j = 3 modulo 4. The fourth-root filter bounds its deviation from 1/4 by (2(√10/4)^m + 2^(−m))/4, below 1/12 for m ≥ 8. Every such circuit is promised NO, and flipping the output gives YES. At m = 8 the values are 213/1024 and 811/1024. Disabling the two new routes reproduces abstention of the preceding integrated entry at this size. The archived Round 75 entry already solved this example. The gain here is an all-size gate-derived guarantee. Checks reach m = 128 (256 fair inputs).
+
+## Equality shows when the read order matters
+
+The first pass sets F when the total weight of two m-bit words is 1 modulo 4. The suffix toggles F by their equality E. The equality polynomial is the product of the m affine factors 1 + xᵢ + yᵢ over the binary field, with 3^m monomials. With pair-adjacent first-pass reads the residual equality has at most three states at any position: failed, or awaiting one of two bit values (between pairs only failed or still equal). Together with the four counter states and the new fair bit, this gives at most 24 expanded rows. Intermediate suffix diagrams are single pair tests or partial conjunctions of pair tests with O(m) nodes. The final XOR with the flag adds only constant width. The same solver computes the exact mean in polynomial time.
+
+Reading all of x before y gives 2^m different restricted equality functions, one singleton per x. At least 2^m/4 choices of x share a counter residue. Two distinct such choices give the same final F for any common y, and y equal to one of them distinguishes their outputs. Thus an explicit table of pointwise-correct summaries for that fixed cut/order can require exponentially many rows. A symbolic representation or direct probability bound can still be small.
+
+For even m ≥ 4 the fourth-root filter gives P(F) = 1/4, and P(E) = 2^(−m). Equality implies even total weight, so the exact XOR has probability 1/4 + 2^(−m). Even without detecting disjointness, the solver can price F and E in their separate gate cones, each with constant live width. For arbitrary events of probabilities a,b, their XOR lies between |a−b| and min(a+b,2−a−b), by the bounds on their intersection. Here the upper endpoint is already below 1/3. This decides either polarity for all even m ≥ 4, including the separated order.
+
+## A promised family the combined solver still misses on explicit sizes
+
+Prepare two independent uniform m-bit words x and y. Compute A = [x < y]. Permute only the low m−2 bits of y by a reversible network π, leaving its two highest bits untouched, and compute B = [x < π(y)]. Output A XOR B. Whenever the top two bits of x differ as a two-bit word from those of y, these bits settle both comparisons the same way. The tie event has probability 1/4. **Every such permutation gives a promised NO circuit and its output flip gives a promised YES circuit.** Pricing the comparisons separately loses their agreement: both marginals are (1−2^(−m))/2, allowing an XOR as large as 1−2^(−m).
+
+For each fixed y, exactly |π(y)−y| thresholds x change the answer. The independent exact check therefore sums these displacements over the low word, multiplies by four high-word settings, and divides by 4^m. The seeded gate construction gives the following default-budget results for both polarities.
+
+| Bits per word | True NO probability | True YES probability | Updated integrated solver | Archived Round 75 |
+|---|---:|---:|---|---|
+| 10 | 8405/131072 | 122667/131072 | UNRESOLVED | UNRESOLVED |
+| 12 | 19275/262144 | 242869/262144 | UNRESOLVED | UNRESOLVED |
+
+The top-bit proof covers the entire family. Solver abstention was verified at the displayed sizes. The experiment isolates a further proof target: derive from the gates an event outside which two large computations agree, and bound that event without carrying both exact computations through the cut. General circuits with later interfering Hadamards also remain outside this theorem.
+
+## Reproduction
+
+Run `python late_readout_checks.py --portfolio` in this directory. The [checks](late_readout_checks.py) compare every post-preparation cut of 100 seeded random gate lists to independent statevector probabilities, check the two all-size examples through 128 pairs, and run both solver entries on the four missed inputs. See the [suffix compiler and streaming average](late_readout.py), [marginal fallback](live_fair_average.py), and [gate constructors](late_readout_families.py).
+
+The [conditional agreement result](conditional_agreement_proof.md) resolves all four comparison witnesses reported above. The updated checks also reproduce the historical abstentions by disabling the newer certificate.

@@ -1,0 +1,30 @@
+CIRCUIT 912 bits 44 true p 0.16015625
+direct remaining [44] scales [1] radical [0] steps 48 decision NO interval 0.16015625 0.16015625 prep 0.0 total 0.291
+sector remaining [42] scales [2] radical [1] steps 59 decision NO interval 0.16015625 0.16015625 prep 0.0 total 0.249
+bridge remaining [31, 33] scales [64, 32] radical [6, 6] steps 64 decision ? interval 0.0 1.0 prep 0.004 total 0.302
+embed remaining [42] scales [512] radical [17] steps 59 decision NO interval 0.16015625 0.16015625 prep 0.026 total 0.284
+CIRCUIT 914 bits 78 true p 0.232421875
+direct remaining [78] scales [1] radical [0] steps 13 decision NO interval 0.232421875 0.232421875 prep 0.0 total 0.185
+sector remaining [54] scales [4096] radical [13] steps 64 decision ? interval 0.0 1.0 prep 0.001 total 0.549
+bridge remaining [41, 43] scales [262144, 131072] radical [6, 6] steps 23 decision NO interval 0.232421875 0.232421875 prep 0.012 total 0.288
+embed remaining [54] scales [1048576] radical [29] steps 64 decision ? interval 0.0 1.0 prep 0.044 total 0.647
+CIRCUIT 1112 bits 98 true p 0.25420379638671875
+direct remaining [98] scales [1] radical [0] steps 64 decision ? interval 0.0 1.0 prep 0.0 total 1.427
+sector remaining [80] scales [512] radical [9] steps 64 decision ? interval 0.0 1.0 prep 0.002 total 2.133
+bridge remaining [71, 75] scales [8192, 2048] radical [4, 4] steps 64 decision ? interval 0.0 1.0 prep 0.032 total 1.2
+embed remaining [80] scales [131072] radical [25] steps 64 decision ? interval 0.0 1.0 prep 0.08 total 2.194
+CIRCUIT 1612 bits 150 true p 0.12109375
+direct remaining [150] scales [1] radical [0] steps 10 decision NO interval 0.12109375 0.12109375 prep 0.0 total 0.15
+sector remaining [64] scales [8796093022208] radical [63] steps 8 decision NO interval 0.12109375 0.12109375 prep 0.006 total 0.103
+bridge remaining [45, 45] scales [4503599627370496, 4503599627370496] radical [12, 12] steps 10 decision NO interval 0.12109375 0.12109375 prep 0.025 total 0.112
+embed remaining [64] scales [2251799813685248] radical [79] steps 8 decision NO interval 0.12109375 0.12109375 prep 0.104 total 0.199
+CIRCUIT 1613 bits 137 true p 0.1285400390625
+direct remaining [137] scales [1] radical [0] steps 64 decision ? interval 0.0 1.0 prep 0.0 total 0.484
+sector remaining [64] scales [137438953472] radical [57] steps 64 decision ? interval 0.0 1.0 prep 0.004 total 0.453
+bridge remaining [47, 49] scales [35184372088832, 17592186044416] radical [8, 8] steps 64 decision ? interval 0.0 1.0 prep 0.014 total 0.442
+embed remaining [64] scales [35184372088832] radical [73] steps 64 decision ? interval 0.0 1.0 prep 0.086 total 0.548
+CIRCUIT 1402 bits 26 true p 0.25
+direct remaining [26] scales [1] radical [0] steps 1 decision NO interval 0.25 0.25 prep 0.0 total 0.007
+sector remaining [16] scales [32] radical [5] steps 0 decision NO interval 0.25 0.25 prep 0.0 total 0.002
+bridge remaining [8, 0] scales [1024, 0] radical [5, 5] steps 0 decision NO interval 0.25 0.25 prep 0.001 total 0.001
+embed remaining [16] scales [8192] radical [21] steps 0 decision NO interval 0.25 0.25 prep 0.008 total 0.009

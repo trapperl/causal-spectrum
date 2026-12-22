@@ -1,0 +1,50 @@
+circuit 9 75 912 initial 113 199 width/rank 11 11
+  axis selected 92 162 width/rank 10 9 moves {'axis': 34} prep 0.058 solve 0.016 verified
+  rotate selected 92 162 width/rank 10 9 moves {'axis': 34, 'rotate': 1} prep 0.123 solve 0.016 verified
+  shear selected 92 162 width/rank 10 9 moves {'axis': 34, 'rotate': 1, 'shear': 4} prep 0.22 solve 0.016 verified
+  lift selected 92 162 width/rank 10 9 moves {'axis': 34, 'rotate': 1, 'shear': 4} prep 0.286 solve 0.016 verified
+circuit 9 75 913 initial 119 197 width/rank 10 11
+  axis selected 98 162 width/rank 10 10 moves {'axis': 39} prep 0.051 solve 0.018 verified
+  rotate selected 98 162 width/rank 10 10 moves {'axis': 39} prep 0.155 solve 0.018 verified
+  shear selected 98 162 width/rank 10 10 moves {'axis': 39, 'shear': 4} prep 0.219 solve 0.018 verified
+  lift selected 98 162 width/rank 10 10 moves {'axis': 39, 'shear': 4} prep 0.351 solve 0.017 verified
+circuit 9 75 914 initial 107 185 width/rank 11 10
+  axis selected 86 145 width/rank 12 9 moves {'axis': 37} prep 0.045 solve 0.021 verified
+  rotate selected 86 145 width/rank 12 9 moves {'axis': 37} prep 0.138 solve 0.016 verified
+  shear selected 86 145 width/rank 12 9 moves {'axis': 37, 'shear': 4} prep 0.209 solve 0.016 verified
+  lift selected 86 145 width/rank 12 9 moves {'axis': 37, 'shear': 4} prep 0.318 solve 0.015 verified
+circuit 13 140 912 initial 175 317 width/rank 16 16
+  axis selected 64 191 width/rank 18 14 moves {'axis': 55} prep 0.123 solve 0.062 verified
+  rotate selected 64 191 width/rank 18 14 moves {'axis': 55} prep 0.352 solve 0.045 verified
+  shear selected 94 195 width/rank 18 15 moves {'axis': 55, 'shear': 3} prep 0.544 solve 0.055 verified
+  lift selected 94 195 width/rank 18 15 moves {'axis': 56, 'shear': 3, 'rotate/lift': 1} prep 0.936 solve 0.068 verified
+circuit 13 140 913 initial 239 407 width/rank 18 14
+  axis selected 138 242 width/rank 14 13 moves {'axis': 88} prep 0.233 solve 0.066 verified
+  rotate selected 138 242 width/rank 14 13 moves {'axis': 88} prep 0.552 solve 0.052 verified
+  shear selected 138 242 width/rank 14 13 moves {'axis': 88, 'shear': 1} prep 0.736 solve 0.054 verified
+  lift selected 138 242 width/rank 14 13 moves {'axis': 88, 'shear': 1} prep 0.967 solve 0.052 verified
+circuit 13 140 914 initial 217 377 width/rank 15 16
+  axis selected 176 308 width/rank 15 15 moves {'axis': 79} prep 0.233 solve 0.112 verified
+  rotate selected 176 308 width/rank 15 15 moves {'axis': 78} prep 0.513 solve 0.125 verified
+  shear selected 176 308 width/rank 15 15 moves {'axis': 78, 'shear': 5} prep 0.699 solve 0.137 verified
+  lift selected 176 308 width/rank 15 15 moves {'axis': 78, 'shear': 5} prep 0.9 solve 0.113 verified
+circuit 17 230 912 initial 329 597 width/rank 25 20
+  axis selected 308 557 width/rank 21 19 moves {'axis': 99} prep 0.89 solve 1.723 verified
+  rotate selected 308 557 width/rank 21 19 moves {'axis': 97, 'rotate': 2} prep 1.892 solve 1.502 verified
+  shear selected 308 557 width/rank 21 19 moves {'axis': 97, 'rotate': 2, 'shear': 5} prep 2.74 solve 1.409 verified
+  lift selected 308 557 width/rank 21 19 moves {'axis': 97, 'rotate': 2, 'shear': 5} prep 3.39 solve 1.36 verified
+circuit 17 230 913 initial 325 581 width/rank 22 20
+  axis selected 244 471 width/rank 24 18 moves {'axis': 102} prep 0.723 solve 0.0 width cap
+  rotate selected 244 471 width/rank 24 18 moves {'axis': 102} prep 1.84 solve 0.0 width cap
+  shear selected 244 471 width/rank 24 18 moves {'axis': 102, 'shear': 1} prep 2.424 solve 0.0 width cap
+  lift selected 244 471 width/rank 24 18 moves {'axis': 102, 'shear': 1} prep 3.463 solve 0.0 width cap
+circuit 17 230 914 initial 285 489 width/rank 25 20
+  axis selected 164 312 width/rank 22 19 moves {'axis': 106} prep 0.451 solve 0.62 verified
+  rotate selected 164 312 width/rank 22 19 moves {'axis': 106} prep 1.221 solve 0.583 verified
+  shear selected 164 312 width/rank 22 19 moves {'axis': 106, 'shear': 11} prep 1.916 solve 0.567 verified
+  lift selected 164 312 width/rank 22 19 moves {'axis': 106, 'shear': 11} prep 2.768 solve 0.632 verified
+circuit 17 270 2027 initial 307 567 width/rank 23 20
+  axis selected 186 355 width/rank 20 19 moves {'axis': 94} prep 0.508 solve 0.731 verified
+  rotate selected 186 355 width/rank 20 19 moves {'axis': 94} prep 1.328 solve 0.662 verified
+  shear selected 186 355 width/rank 20 19 moves {'axis': 94, 'shear': 5} prep 1.827 solve 0.77 verified
+  lift selected 186 355 width/rank 20 19 moves {'axis': 94, 'shear': 5} prep 2.628 solve 0.678 verified

@@ -1,0 +1,41 @@
+control at cap 40
+control symmetry 40
+control 100 entire expanded plan in parity 0
+control 100 max root bits 14
+control 100 root chain stopped inside parity 8
+control 1000 entire expanded plan in parity 2
+control 1000 max root bits 14
+control 1000 root chain stopped inside parity 8
+control 200 entire expanded plan in parity 0
+control 200 max root bits 14
+control 200 root chain stopped inside parity 8
+control 50 entire expanded plan in parity 0
+control 50 max root bits 14
+control 50 root chain stopped inside parity 8
+control 500 entire expanded plan in parity 0
+control 500 max root bits 14
+control 500 root chain stopped inside parity 8
+dense at cap 0
+dense both sides feasible 10
+phase at cap 120
+phase symmetry 120
+phase 100 entire expanded plan in parity 0
+phase 100 max root bits 14
+phase 100 root chain stopped inside parity 24
+phase 1000 entire expanded plan in parity 11
+phase 1000 max root bits 14
+phase 1000 root chain stopped inside parity 24
+phase 200 entire expanded plan in parity 0
+phase 200 max root bits 14
+phase 200 root chain stopped inside parity 24
+phase 50 entire expanded plan in parity 0
+phase 50 max root bits 14
+phase 50 root chain stopped inside parity 24
+phase 500 entire expanded plan in parity 0
+phase 500 max root bits 14
+phase 500 root chain stopped inside parity 24
+Resource observations
+Zero CPU readings 1
+Total wall time in workers (seconds) 43.304
+Maximum resident memory (KiB) 67912
+Maximum wall ms 321.779

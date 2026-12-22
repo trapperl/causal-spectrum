@@ -1,0 +1,5 @@
+## Confirmation protocol
+
+Freeze the candidate, generator and this protocol before any confirmation run. Score all 72 new circuits under the same four-second subprocess deadline and thresholds as round 70. The gate list, output wire and basis input are the only solver inputs. Use all direct, clean-flag and perturbed-reversal cases across the four widths. Reversals measure an existing data wire after a computation, a three-control perturbation and uncomputation. Ground truth is computed separately after the timed call. Keep the original 96 cases as a separately reported development replay.
+
+The candidate compiles the signed output observable, compares three elimination orders/representations by total table entries, and evaluates the cheapest eligible one. Caps are 19 binary variables per bucket and 130 million cumulative table entries. Intermediate powers of two are removed exactly and integer arithmetic widens on demand. Cases beyond both representation and ordering choices pass to the frozen round-70 solver under the same shared deadline. This method can require exponentially large tables. Success on either finite panel is an empirical coverage result.

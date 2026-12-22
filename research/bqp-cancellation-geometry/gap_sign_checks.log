@@ -1,0 +1,5 @@
+50 dense matrix checks, 100 exact unrestricted minima
+200 capped checks {'abstained': 130, 'trial': 70}
+63 of 64 labels, optimized certificate 0 81431/196570
+63 of 64 labels, optimized certificate 1 842864/1893717
+Equality, empty input, sparse labels and omitted amplitude verified

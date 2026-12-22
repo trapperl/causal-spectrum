@@ -1,0 +1,5 @@
+side 3 relabeled True flag period 2 {'candidates': 21608, 'components': 307, 'periods': {1: 306, 2: 1}, 'initial': 553, 'final': 10525}
+side 3 relabeled True flag period 3 {'candidates': 67634, 'components': 1279, 'periods': {1: 1278, 3: 1}, 'initial': 553, 'final': 32719}
+side 3 relabeled True flag period 4 {'candidates': 156428, 'components': 3223, 'periods': {1: 3222, 4: 1}, 'initial': 553, 'final': 75487}
+side 3 relabeled True flag period 5 {'candidates': 302246, 'components': 6463, 'periods': {1: 6462, 5: 1}, 'initial': 553, 'final': 145687}
+side 13 relabeled False flag period 3 {'candidates': 1270538, 'components': 23999, 'periods': {1: 23998, 3: 1}, 'initial': 10645, 'final': 614651}

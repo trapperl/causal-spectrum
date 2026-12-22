@@ -1,0 +1,15 @@
+checked 3432 sorted profiles, before direction bound 11 after 10 removed {(3, 3, 4, 4, 4, 5, 5)}
+witness counts by missing lines [1, 1, 1, 1, 170, 1246, 4936, 14316]
+200 restricted projections match the full witness list
+order-three and order-five controls retained 412 solutions across 13 menus
+odd cycle stalled as predicted, exactly-one relation checked on all eight inputs
+chain 1 first omissions 3 previous moves 0, fixed points 49 rounds 1 verified Boolean values 3070
+chain 8 first omissions 3 previous moves 0, fixed points 343 rounds 8 verified Boolean values 24112
+chain 32 first omissions 3 previous moves 0, fixed points 1351 rounds 32 verified Boolean values 96256
+chain 8 first omissions 4 previous moves 0, fixed points 0 rounds 1 verified Boolean values 24055
+chain 8 first omissions 7 previous moves 0, fixed points 0 rounds 0 verified Boolean values 22687
+400 small grids, every solution set preserved, combined {'sat': 289, 'unsat': 111}
+omitted 3 side 4503599627370496 holes 399205
+verified digits 399205 previous moves 0, differs from construction in 0 cells
+omitted 4 side 4503599627370496 holes 391585
+verified digits 391585 previous moves 0, differs from construction in 42552 cells

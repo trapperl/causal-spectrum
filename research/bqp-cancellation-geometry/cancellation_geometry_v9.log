@@ -1,0 +1,23 @@
+PASS {'shear identity': 210, 'pipeline axis': 210, 'pipeline rotate': 210, 'pipeline shear': 210, 'pipeline lift': 210, 'rotated': 906, 'lift identity': 176}
+planted groups 2 bits 8 axis moves 0
+  axis bits 8 terms 6 rank 2 peak 3 moves {} time 0.0001
+  rotate bits 0 terms 0 rank 0 peak 1 moves {'rotate': 2} time 0.0002
+  shear bits 0 terms 0 rank 0 peak 1 moves {'rotate': 2} time 0.0003
+planted groups 8 bits 32 axis moves 0
+  axis bits 32 terms 72 rank 6 peak 12 moves {} time 0.001
+  rotate bits 8 terms 6 rank 2 peak 3 moves {'rotate': 8} time 0.0058
+  shear bits 8 terms 6 rank 2 peak 3 moves {'rotate': 8} time 0.0125
+planted groups 24 bits 96 axis moves 0
+  axis bits 96 terms 248 rank 6 peak 12 moves {} time 0.0061
+  rotate bits 24 terms 22 rank 2 peak 3 moves {'rotate': 24} time 0.0867
+  shear bits 24 terms 22 rank 2 peak 3 moves {'rotate': 24, 'shear': 2} time 0.1641
+planted groups 64 bits 256 axis moves 0
+  axis bits 256 terms 688 rank 6 peak 12 moves {} time 0.0373
+  rotate bits 64 terms 62 rank 2 peak 3 moves {'rotate': 64} time 0.9252
+  shear bits 64 terms 62 rank 2 peak 3 moves {'rotate': 64, 'shear': 35} time 1.8002
+scrambled groups 8 bits 32 -> 8 rank 18 -> 3 frontier peak 8 moves {'rotate': 8} time 0.006 completed
+scrambled groups 16 bits 64 -> 16 rank 39 -> 10 frontier peak 126 moves {'rotate': 16} time 0.037 completed
+scrambled groups 24 bits 96 -> 24 rank 64 -> 9 frontier peak 160 moves {'rotate': 24} time 0.089 completed
+scrambled groups 40 bits 160 -> 40 rank 85 -> 22 frontier peak 30184 moves {'rotate': 40} time 0.34 natural order cap
+  greedy reorder rank 9 peak 384 completed True
+expand-rotate-collapse gadget: bits 10 -> 12 -> 10 terms 6 -> 5 rank 3 -> 3 width 4 -> 3 gap 400

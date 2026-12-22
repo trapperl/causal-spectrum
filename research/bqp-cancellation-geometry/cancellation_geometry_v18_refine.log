@@ -1,0 +1,15 @@
+REFINE 912 k 0 steps 64 queue 61 blocks 0 gauss 0 interval (0.0, 1.0) decision ? macro log2 width [18.0, 12.88, 11.0, 9.91, 9.16, 8.69, 7.52, 7.16, 6.72] halved 4 of 8 sec 0.218
+REFINE 912 k 3 steps 64 queue 48 blocks 13 gauss 74 interval (0.0, 1.0) decision ? macro log2 width [18.0, 12.88, 11.0, 9.91, 9.16, 8.69, 7.51, 7.11, 6.64] halved 4 of 8 sec 0.263
+REFINE 912 k 5 steps 64 queue 6 blocks 55 gauss 1194 interval (0.0, 1.0) decision ? macro log2 width [18.0, 12.88, 10.99, 9.89, 9.11, 8.53, 7.05, 6.21, 4.58] halved 5 of 8 sec 0.34
+REFINE 914 k 0 steps 44 queue 17 blocks 0 gauss 0 interval (0.0628662109375, 0.4957275390625) decision NO macro log2 width [23.0, 10.71, 5.65, 2.5, 1.09, 0.31, -0.21] halved 4 of 6 sec 0.139
+REFINE 914 k 3 steps 25 queue 1 blocks 21 gauss 90 interval (0.14453125, 0.3212890625) decision NO macro log2 width [23.0, 10.71, 5.62, 1.23, -1.5] halved 4 of 4 sec 0.163
+REFINE 914 k 5 steps 14 queue 0 blocks 14 gauss 316 interval (0.232421875, 0.232421875) decision NO macro log2 width [23.0, 10.65, '-inf'] halved 2 of 2 sec 0.186
+REFINE 1112 k 0 steps 64 queue 65 blocks 0 gauss 0 interval (0.0, 1.0) decision ? macro log2 width [33.0, 27.39, 24.87, 24.36, 23.09, 21.73, 21.2, 20.96, 20.79] halved 4 of 8 sec 1.782
+REFINE 1112 k 3 steps 64 queue 65 blocks 0 gauss 0 interval (0.0, 1.0) decision ? macro log2 width [33.0, 27.39, 24.87, 24.36, 23.09, 21.73, 21.2, 20.96, 20.79] halved 4 of 8 sec 1.72
+REFINE 1112 k 5 steps 64 queue 65 blocks 0 gauss 0 interval (0.0, 1.0) decision ? macro log2 width [33.0, 27.39, 24.87, 24.36, 23.09, 21.73, 21.2, 20.96, 20.79] halved 4 of 8 sec 1.731
+REFINE 1612 k 0 steps 26 queue 8 blocks 0 gauss 0 interval (0.0, 0.4442138671875) decision NO macro log2 width [20.0, 8.82, 3.13, 0.42, -0.05] halved 3 of 4 sec 0.121
+REFINE 1612 k 3 steps 16 queue 0 blocks 13 gauss 50 interval (0.12109375, 0.12109375) decision NO macro log2 width [20.0, 8.82, '-inf'] halved 2 of 2 sec 0.137
+REFINE 1612 k 5 steps 11 queue 0 blocks 12 gauss 134 interval (0.12109375, 0.12109375) decision NO macro log2 width [20.0, 8.52, '-inf'] halved 2 of 2 sec 0.145
+REFINE 1613 k 0 steps 64 queue 65 blocks 0 gauss 0 interval (0.0, 1.0) decision ? macro log2 width [22.0, 14.04, 12.21, 10.97, 10.59, 10.2, 9.79, 9.37, 8.96] halved 3 of 8 sec 0.357
+REFINE 1613 k 3 steps 64 queue 65 blocks 0 gauss 0 interval (0.0, 1.0) decision ? macro log2 width [22.0, 14.04, 12.21, 10.97, 10.59, 10.2, 9.79, 9.37, 8.96] halved 3 of 8 sec 0.472
+REFINE 1613 k 5 steps 64 queue 56 blocks 9 gauss 224 interval (0.0, 1.0) decision ? macro log2 width [22.0, 14.04, 12.21, 10.97, 10.59, 10.2, 9.79, 9.35, 8.94] halved 3 of 8 sec 0.512

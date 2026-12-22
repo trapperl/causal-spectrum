@@ -1,0 +1,8 @@
+PASS joint restriction 120
+DOUBLE 16 same span False hits {4: 2} checks 45 sizes [10, 12, 12, 0] known sizes [10, 10, 8, 8] gap 256 gauss 12 known None prep 0.023
+DOUBLE 28 same span True hits {4: 17} checks 45 sizes [16, 16, 14, 16] known sizes [16, 14, 16, 16] gap 24576 gauss 16 known 24576 prep 0.163
+DOUBLE 40 same span True hits {4: 31} checks 45 sizes [24, 20, 22, 24] known sizes [24, 20, 22, 24] gap 33554432 gauss 16 known 33554432 prep 0.516
+DOUBLE 56 same span True hits {4: 82} checks 45 sizes [32, 30, 30, 32] known sizes [32, 30, 30, 32] gap 412048424960 gauss 16 known 412048424960 prep 1.672
+RANDOM 16 initial radical 0 axis 0 window 0 rank2 hits 0 rank4 hits {} joint available False
+RANDOM 24 initial radical 0 axis 0 window 0 rank2 hits 0 rank4 hits {} joint available False
+RANDOM 32 initial radical 0 axis 0 window 0 rank2 hits 0 rank4 hits {} joint available False

@@ -1,0 +1,24 @@
+256 polynomials, all cuts and counts, translation witnesses 16320
+1650 exact probabilities at 512 probes per input {'reuse': 1473, 'inconsistent': 170, 'adaptive': 4, 'blocks': 3}
+All attempts including stops {'orders': 1740, 'certified': 1453, 'probes': 23085, 'functions': 13910, 'hits': 2995, 'zero proofs': 6180}
+Independent decision pass intervals verified 41
+Both archived 22-test labels retained
+Guarded path 4 gates 25 peak 4 functions 27 probes 47 certified bound 103
+Same order without translation or zero proofs, peak 16
+Guarded path 6 gates 40 peak 4 functions 59 probes 111 certified bound 279
+Same order without translation or zero proofs, peak 32
+Guarded path 8 gates 55 peak 4 functions 91 probes 175 certified bound 455
+Same order without translation or zero proofs, peak 64
+Guarded path 12 gates 85 peak 4 functions 155 probes 303 certified bound 807
+Same order without translation or zero proofs, peak 256
+Guarded path 16 gates 115 peak 4 functions 219 probes 431 certified bound 1159
+Earlier default solver 16 NO 
+Guarded path 32 gates 235 peak 4 functions 475 probes 943 certified bound 2567
+Earlier default solver 32 UNRESOLVED linear system dimension cap
+Guarded path 64 gates 475 peak 4 functions 987 probes 1967 certified bound 5383
+Unguarded path peak at most two, one cubic summand verified through 16
+Budget stop, fallback and fresh-input checks passed
+Dense 5 minimum ranks 2 3 exact at 1024 probes NO decision pass both signs verified
+Dense 8 minimum ranks 4 5 exact at 1024 probes NO decision pass both signs verified
+Dense 10 minimum ranks 6 6 exact at 1024 probes UNRESOLVED decision pass both signs verified
+Dense 12 minimum ranks 8 7 exact at 1024 probes UNRESOLVED decision pass both signs verified

@@ -1,0 +1,16 @@
+unplanted sparse 12 44 X 2 quadratic rank 2 bits 12 rank 11 -> 11 batches {} sec 0.021 brute verified
+unplanted sparse 12 45 X 2 quadratic rank 2 bits 12 rank 12 -> 12 batches {} sec 0.022 brute verified
+unplanted sparse 12 46 X 2 quadratic rank 2 bits 12 rank 12 -> 12 batches {} sec 0.025 brute verified
+unplanted sparse 24 44 X 5 quadratic rank 5 bits 24 rank 23 -> 23 batches {} sec 0.032 CRT cross-check
+unplanted sparse 24 45 X 5 quadratic rank 5 bits 24 rank 23 -> 23 batches {} sec 0.005 width cap
+unplanted sparse 24 46 X 6 quadratic rank 6 bits 24 rank 23 -> 23 batches {} sec 0.022 CRT cross-check
+unplanted sparse 48 44 X 10 quadratic rank 10 bits 48 rank 45 -> 45 batches {} sec 0.04 width cap
+unplanted sparse 48 45 X 11 quadratic rank 11 bits 48 rank 46 -> 46 batches {} sec 0.044 width cap
+unplanted sparse 48 46 X 11 quadratic rank 11 bits 48 rank 44 -> 44 batches {} sec 0.039 width cap
+unplanted sparse 96 44 X 19 quadratic rank 19 bits 96 rank 87 -> 87 batches {} sec 0.48 width cap
+unplanted sparse 96 45 X 21 quadratic rank 21 bits 96 rank 86 -> 86 batches {} sec 0.391 width cap
+unplanted sparse 96 46 X 19 quadratic rank 19 bits 96 rank 90 -> 90 batches {} sec 0.461 width cap
+unplanted explicit lift bits 12 -> 36 -> 32 occupied slots 12 terms 36 -> 56 rank 11 -> 15 width 10 -> 10 sec 0.009 CRT verified
+unplanted explicit lift bits 24 -> 88 -> 78 occupied slots 32 terms 72 -> 126 rank 23 -> 37 width 16 -> 16 sec 0.062 CRT verified
+unplanted explicit lift bits 48 -> 172 -> 152 occupied slots 62 terms 144 -> 248 rank 45 -> 68 width 30 -> 31 sec 0.141 not solved (width cap)
+unplanted explicit lift bits 96 -> 322 -> 284 occupied slots 113 terms 288 -> 476 rank 87 -> 127 width 59 -> 58 sec 1.295 not solved (width cap)

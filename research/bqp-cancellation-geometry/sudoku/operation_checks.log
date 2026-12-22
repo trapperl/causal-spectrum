@@ -1,0 +1,24 @@
+10 small graphs, exhaustive verification of every possible binary table
+150 random graphs, all matching bounds and returned tables checked
+Petersen, one node inconclusive, exhausted search after 581 nodes, no table
+Clebsch, blank table, 12 nodes, moduli [4, 4] nonidentity elements of order two 3 lifted to 80
+Clebsch, blank table, 14 nodes, moduli [4, 2, 2] nonidentity elements of order two 7 lifted to 80
+Six mutually conflicting labels, learned a noncommutative nonassociative Latin table
+Five-vertex path, learned a nonbijective operation with image 2
+Original scrambled square, 136 selected with no call to the clock solver
+484 conflict rows, 121 groups, optimal omissions 44 refuted 76 constructed 77 labels
+980 conflict rows, 196 groups, optimal omissions 70 refuted 125 constructed 126 labels
+1734 conflict rows, 289 groups, optimal omissions 102 refuted 186 constructed 187 labels
+27 shuffled factors, plus a three-dimensional case, 192 of 512
+Sudoku side 4 clues 6 verified blanks 10
+Sudoku side 9 clues 15 verified blanks 66
+Sudoku side 16 clues 28 verified blanks 228
+Sudoku side 25 clues 45 verified blanks 580
+Sudoku side 36 clues 66 verified blanks 1230
+Sudoku side 49 clues 91 verified blanks 2310
+Sudoku side 81 clues 153 verified blanks 6408
+Sudoku side 256 clues 496 verified blanks 65040
+Same structured family, side 9 random 15/30/50 percent clues, hits per 40 [38, 40, 40]
+Same structured family, side 36 random 15/30/50 percent clues, hits per 40 [40, 40, 40]
+57 archived 9x9 puzzles, standalone table completions 0
+Saved records replayed, damaged coordinates, operations, sets and Sudoku table rejected

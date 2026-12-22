@@ -1,0 +1,16 @@
+pin None legal inputs 57 unit differences and marginals verified {'tested': 16384, 'constant': 57, 'one varying': 210, 'identity': 1}
+pin 0 legal inputs 22 unit differences and marginals verified {'tested': 8192, 'constant': 57, 'one varying': 180, 'identity': 1}
+pin 1 legal inputs 35 unit differences and marginals verified {'tested': 8192, 'constant': 57, 'one varying': 180, 'identity': 1}
+weights 0 4 5 plane totals remaining [0]
+pin None legal inputs 71 unit differences and marginals verified {'tested': 16384, 'constant': 71, 'one varying': 280, 'identity': 1}
+pin 0 legal inputs 36 unit differences and marginals verified {'tested': 8192, 'constant': 71, 'one varying': 240, 'identity': 1}
+pin 1 legal inputs 35 unit differences and marginals verified {'tested': 8192, 'constant': 71, 'one varying': 240, 'pinned flip': 1, 'identity': 1}
+weights 0 3 4 plane totals remaining [0, 21, 24]
+Fano plane and 203 complete designs/menus, all true totals retained
+dimension 2 menu 57 tables 56 old moves 0 proofs 1 point bits 49 total Boolean values recovered 3241
+dimension 3 menu 57 tables 2793 old moves 0 proofs 26 point bits 343 total Boolean values recovered 159544
+dimension 3 menu 71 tables 2793 old moves 0 proofs 399 point bits 343 total Boolean values recovered 198646
+400 small boards, all solution sets preserved, combined {'sat': 289, 'unsat': 111}
+side 4503599627370496 holes 541233
+placement variables 1115282 integer periods {1: 19201} tables 56 old moves 0
+verified proof with 56 tables, excluded 49 recovered 541233 of 541233 digits, rejected three corruptions

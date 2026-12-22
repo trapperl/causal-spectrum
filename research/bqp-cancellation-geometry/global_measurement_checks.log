@@ -1,0 +1,4 @@
+400 quadratic forms and 400 arbitrary sign polynomials matched direct sums
+Noncommutation, budget, sparse labels and malformed gates checked
+Random native circuits including empty programs {'contraction': 2096, 'commuting': 404}
+Rotated commuting programs, aggregate method only {'GAP': 522, 'YES': 46, 'NO': 32}

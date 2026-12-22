@@ -1,0 +1,20 @@
+CIRCUIT 912 n 42 ranks {2: 18, 6: 9, 4: 14, 8: 1} start (-1, 38, 125)
+  original shape (-1, 38, 125) left 40 moves 0 nonlinear 0 work 64 exact False interval 0.0 1.0 prep 0 solve 0.27
+  affine shape (-1, 35, 124) left 40 moves 3 nonlinear 0 work 31 exact True interval 0.16015625 0.16015625 prep 0.022 solve 0.139
+  collective shape (-1, 34, 122) left 40 moves 3 nonlinear 1 work 29 exact True interval 0.16015625 0.16015625 prep 0.076 solve 0.146
+CIRCUIT 914 n 54 ranks {4: 10, 2: 28, 10: 5, 6: 7, 8: 2, 12: 1, 16: 1} start (-2, 89, 220)
+  original shape (-2, 89, 220) left 50 moves 0 nonlinear 0 work 19 exact True interval 0.232421875 0.232421875 prep 0 solve 0.199
+  affine shape (-2, 84, 217) left 50 moves 3 nonlinear 0 work 27 exact True interval 0.232421875 0.232421875 prep 0.047 solve 0.234
+  collective shape (-2, 84, 217) left 50 moves 3 nonlinear 0 work 27 exact True interval 0.232421875 0.232421875 prep 0.15 solve 0.237
+CIRCUIT 1612 n 64 ranks {0: 8, 4: 20, 2: 26, 8: 3, 10: 2, 12: 2, 14: 3} start (-8, 108, 258)
+  original shape (-8, 108, 258) left 52 moves 0 nonlinear 0 work 7 exact True interval 0.12109375 0.12109375 prep 0 solve 0.072
+  affine shape (-8, 108, 257) left 52 moves 1 nonlinear 0 work 7 exact True interval 0.12109375 0.12109375 prep 0.033 solve 0.078
+  collective shape (-9, 108, 257) left 52 moves 2 nonlinear 1 work 7 exact True interval 0.12109375 0.12109375 prep 0.671 solve 0.072
+CIRCUIT 1613 n 64 ranks {0: 2, 2: 40, 4: 10, 6: 6, 10: 1, 12: 1, 8: 4} start (-3, 49, 183)
+  original shape (-3, 49, 183) left 58 moves 0 nonlinear 0 work 64 exact False interval 0.0 1.0 prep 0 solve 0.463
+  affine shape (-3, 49, 183) left 58 moves 0 nonlinear 0 work 64 exact False interval 0.0 1.0 prep 0.014 solve 0.477
+  collective shape (-8, 47, 181) left 54 moves 3 nonlinear 3 work 64 exact False interval 0.0 1.0 prep 0.595 solve 0.44
+CIRCUIT 1402 n 16 ranks {2: 10, 6: 1, 4: 5} start (-2, 17, 26)
+  original shape (-2, 17, 26) left 13 moves 0 nonlinear 0 work 0 exact True interval 0.25 0.25 prep 0 solve 0.0
+  affine shape (-2, 7, 17) left 13 moves 3 nonlinear 0 work 0 exact True interval 0.25 0.25 prep 0.004 solve 0.0
+  collective shape (-3, 7, 17) left 11 moves 3 nonlinear 1 work 0 exact True interval 0.25 0.25 prep 0.011 solve 0.0

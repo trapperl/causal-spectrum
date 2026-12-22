@@ -1,0 +1,90 @@
+Verified replay.csv aa8af1d5a69b13de063004440833e402f9c9844fcb9d9dde5835f9446a864fb4
+Verified fresh.csv a3e764d676ca25b744121dae55b3af189d0de50b2cb32e37b255ac8dc1688f02
+Verified mix.csv ffaecb6ec82e37e50a154fcb852b5886dbe48153c8444f2b59ade002a985e02c
+Small independent state-vector cross-checks {'phase': 24, 'stream': 24, 'control': 24}
+Dense independent cross-checks replay 0
+cohort total promised right missed wrong gap exact invalid failures commuting contraction limit
+replay 440 284 284 0 0 156 419 0 0 160 259 21
+control 40 40 40 0 0 0 40 0 0 40 0 0
+control-50 8 8 8 0 0 0 8 0 0 8 0 0
+control-100 8 8 8 0 0 0 8 0 0 8 0 0
+control-200 8 8 8 0 0 0 8 0 0 8 0 0
+control-500 8 8 8 0 0 0 8 0 0 8 0 0
+control-1000 8 8 8 0 0 0 8 0 0 8 0 0
+dense 160 23 23 0 0 137 139 0 0 0 139 21
+dense-8 40 7 7 0 0 33 40 0 0 0 40 0
+dense-12 40 5 5 0 0 35 38 0 0 0 38 2
+dense-16 40 9 9 0 0 31 32 0 0 0 32 8
+dense-20 40 2 2 0 0 38 29 0 0 0 29 11
+phase 120 120 120 0 0 0 120 0 0 120 0 0
+phase-50 24 24 24 0 0 0 24 0 0 24 0 0
+phase-100 24 24 24 0 0 0 24 0 0 24 0 0
+phase-200 24 24 24 0 0 0 24 0 0 24 0 0
+phase-500 24 24 24 0 0 0 24 0 0 24 0 0
+phase-1000 24 24 24 0 0 0 24 0 0 24 0 0
+stream 120 101 101 0 0 19 120 0 0 0 120 0
+stream-50 24 21 21 0 0 3 24 0 0 0 24 0
+stream-100 24 20 20 0 0 4 24 0 0 0 24 0
+stream-200 24 17 17 0 0 7 24 0 0 0 24 0
+stream-500 24 20 20 0 0 4 24 0 0 0 24 0
+stream-1000 24 23 23 0 0 1 24 0 0 0 24 0
+Complete pass replay True
+metric N median-wall-ms max-wall-ms peak-MiB max-CCX max-checks max-bucket-entries
+replay 440 15.626 721.254 23.91 4001 484620 427014
+control 40 4.936 24.86 11.98 0 0 0
+control-1000 8 21.779 24.86 11.98 0 0 0
+dense 160 2.994 160.065 14.49 48 84 427014
+phase 120 21.43 361.403 17.22 4001 484620 0
+phase-1000 24 208.807 361.403 17.22 4001 484620 0
+stream 120 41.912 721.254 23.91 666 4 245238
+stream-1000 24 328.684 721.254 23.91 666 4 245238
+Dense independent cross-checks fresh 80
+cohort total promised right missed wrong gap exact invalid failures commuting contraction limit
+fresh 440 278 278 0 0 162 425 0 0 161 264 15
+control 40 40 40 0 0 0 40 0 0 40 0 0
+control-50 8 8 8 0 0 0 8 0 0 8 0 0
+control-100 8 8 8 0 0 0 8 0 0 8 0 0
+control-200 8 8 8 0 0 0 8 0 0 8 0 0
+control-500 8 8 8 0 0 0 8 0 0 8 0 0
+control-1000 8 8 8 0 0 0 8 0 0 8 0 0
+dense 160 18 18 0 0 142 145 0 0 1 144 15
+dense-8 40 6 6 0 0 34 40 0 0 0 40 0
+dense-12 40 3 3 0 0 37 40 0 0 1 39 0
+dense-16 40 4 4 0 0 36 33 0 0 0 33 7
+dense-20 40 5 5 0 0 35 32 0 0 0 32 8
+phase 120 120 120 0 0 0 120 0 0 120 0 0
+phase-50 24 24 24 0 0 0 24 0 0 24 0 0
+phase-100 24 24 24 0 0 0 24 0 0 24 0 0
+phase-200 24 24 24 0 0 0 24 0 0 24 0 0
+phase-500 24 24 24 0 0 0 24 0 0 24 0 0
+phase-1000 24 24 24 0 0 0 24 0 0 24 0 0
+stream 120 100 100 0 0 20 120 0 0 0 120 0
+stream-50 24 16 16 0 0 8 24 0 0 0 24 0
+stream-100 24 22 22 0 0 2 24 0 0 0 24 0
+stream-200 24 21 21 0 0 3 24 0 0 0 24 0
+stream-500 24 21 21 0 0 3 24 0 0 0 24 0
+stream-1000 24 20 20 0 0 4 24 0 0 0 24 0
+Complete pass fresh True
+metric N median-wall-ms max-wall-ms peak-MiB max-CCX max-checks max-bucket-entries
+fresh 440 14.755 715.17 24.5 4001 491536 357854
+control 40 5.788 42.151 12.06 0 0 0
+control-1000 8 39.031 42.151 12.06 0 0 0
+dense 160 3.659 199.785 14.53 46 106 357854
+phase 120 23.52 395.245 17.27 4001 491536 0
+phase-1000 24 232.54 395.245 17.27 4001 491536 0
+stream 120 43.012 715.17 24.5 666 4 243958
+stream-1000 24 300.712 715.17 24.5 666 4 243958
+Dense independent cross-checks mix 24
+cohort total promised right missed wrong gap exact invalid failures commuting contraction limit
+mix 96 94 83 11 0 2 85 0 0 0 85 11
+mix 96 94 83 11 0 2 85 0 0 0 85 11
+mix-10 24 23 23 0 0 1 24 0 0 0 24 0
+mix-14 24 23 22 1 0 1 23 0 0 0 23 1
+mix-18 24 24 21 3 0 0 21 0 0 0 21 3
+mix-20 24 24 17 7 0 0 17 0 0 0 17 7
+Complete pass mix False
+metric N median-wall-ms max-wall-ms peak-MiB max-CCX max-checks max-bucket-entries
+mix 96 5.489 196.3 14.67 42 126 428088
+mix 96 5.489 196.3 14.67 42 126 428088
+Paired promised outcomes {('right', 'exact'): 114, ('abstain', 'exact'): 170}
+Number of shared circuit hashes between original and fresh 0

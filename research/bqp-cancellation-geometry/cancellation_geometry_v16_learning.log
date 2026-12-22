@@ -1,0 +1,17 @@
+TRAIN 1667 weights [0.8385, -0.0942, -0.0956, -0.1343, 0.2766, -0.0276, -0.6487, 0.3513]
+HELDOUT synthetic local teacher score {'worse': 33, 'tie': 44, 'better': 22}
+LEARN 912 incidence-degree steps 64 queue 61 interval 0.0 1.0 normalized width 156.1875 decision ? sec 0.177
+LEARN 912 incidence-corr steps 64 queue 61 interval 0.0 1.0 normalized width 105.50714111328125 decision ? sec 0.187
+LEARN 912 learned-corr steps 64 queue 65 interval 0.0 1.0 normalized width 40835.68907356262 decision ? sec 0.25
+LEARN 914 incidence-degree steps 50 queue 17 interval 0.134765625 0.486328125 normalized width 0.703125 decision NO sec 0.139
+LEARN 914 incidence-corr steps 44 queue 17 interval 0.0628662109375 0.4957275390625 normalized width 0.86572265625 decision NO sec 0.146
+LEARN 914 learned-corr steps 64 queue 65 interval 0.0 1.0 normalized width 3104768.0 decision ? sec 0.36
+LEARN 1112 incidence-degree steps 64 queue 65 interval 0.0 1.0 normalized width 2731776.0 decision ? sec 1.693
+LEARN 1112 incidence-corr steps 64 queue 65 interval 0.0 1.0 normalized width 1816519.5404581586 decision ? sec 1.861
+LEARN 1112 learned-corr steps 64 queue 65 interval 0.0 1.0 normalized width 436207616.0 decision ? sec 1.44
+LEARN 1612 incidence-degree steps 26 queue 8 interval 0.0 0.484375 normalized width 1.125 decision NO sec 0.128
+LEARN 1612 incidence-corr steps 26 queue 8 interval 0.0 0.4442138671875 normalized width 0.96435546875 decision NO sec 0.125
+LEARN 1612 learned-corr steps 64 queue 65 interval 0.0 1.0 normalized width 875.0341467857361 decision ? sec 0.37
+LEARN 1613 incidence-degree steps 64 queue 65 interval 0.0 1.0 normalized width 738.0 decision ? sec 0.35
+LEARN 1613 incidence-corr steps 64 queue 65 interval 0.0 1.0 normalized width 497.0581519603729 decision ? sec 0.367
+LEARN 1613 learned-corr steps 64 queue 64 interval 0.0 1.0 normalized width 170740.36096379347 decision ? sec 0.494

@@ -1,0 +1,8 @@
+180 small layered graphs, checked 3139 distinct accepted words against learned laws
+length 80 accepted 604462909807314587353088 representatives 158 inferred modulus 2
+length 80 accepted 402975273204876391568725 representatives 233 inferred modulus 3
+length 80 accepted 241785184867484394069286 representatives 377 inferred modulus 5
+odd cycle stalled locally, integer exchange refuted it
+guarded odd cycle stalled locally, integer exchange recovered the unique port tuple
+individual fractional witnesses for both values of 39 ports
+guarded K4, unique Boolean port assignment, 30 factors, no count or integer label deletion

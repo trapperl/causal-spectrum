@@ -1,0 +1,15 @@
+3 squares rejected [27, 520, 122] unknown 2
+archive {'earlier': 56, 'squares': 1}
+109942.txt squares rejected [77] unknown 1
+130093.txt squares rejected [19] unknown 0
+159541.txt squares rejected [77] unknown 1
+178698.txt stalled rejected [126] unknown 7
+follow-up 178698.txt {'fallback': True} unique [('support', 264, 969), ('products', 264, 1), ('support', 264, 970), ('unknown', 23, 103), ('unknown', 176, 103), ('squares', 126, 85, 55), ('support', 259, 1113), ('unknown', 23, 103), ('unknown', 176, 102), ('unknown', 153, 103), ('unknown', 162, 103), ('unknown', 232, 102), ('one-step', 4)]
+follow-up 178698.txt {'attempts': 24} unique [('support', 264, 969), ('products', 264, 1), ('support', 264, 970), ('unknown', 23, 103), ('unknown', 176, 103), ('squares', 126, 85, 55), ('support', 259, 1113), ('unknown', 23, 103), ('unknown', 176, 102), ('unknown', 153, 103), ('unknown', 162, 103), ('unknown', 232, 102), ('squares', 233, 82, 44), ('support', 252, 1639), ('unknown', 23, 101), ('unknown', 176, 102), ('unknown', 153, 102), ('squares', 162, 78, 94), ('support', 81, 0)]
+218594.txt squares rejected [64] unknown 0
+237599.txt squares rejected [38] unknown 0
+26040.txt squares rejected [77] unknown 0
+45401.txt squares rejected [40] unknown 0
+54851.txt squares rejected [50] unknown 0
+64301.txt squares rejected [77] unknown 1
+Champagne {'earlier': 10, 'squares': 9, 'stalled': 1}

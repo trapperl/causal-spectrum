@@ -1,0 +1,9 @@
+{"seed": 912, "cosets": 4096, "skipped": 2048, "visited": 2048, "skipped_in_all_zero": 1280, "skipped_in_mixed": 768, "blocks_by_number_skipped": {"128": 6, "256": 5}, "gap": 22806528}
+{"seed": 914, "cosets": 8192, "skipped": 3840, "visited": 4352, "skipped_in_all_zero": 0, "skipped_in_mixed": 3840, "blocks_by_number_skipped": {"128": 16, "224": 8}, "gap": 4596957184}
+{"seed": 1612, "cosets": 8192, "skipped": 5632, "visited": 2560, "skipped_in_all_zero": 0, "skipped_in_mixed": 5632, "blocks_by_number_skipped": {"128": 16, "224": 16}, "gap": 208305913856}
+{"seed": 1613, "cosets": 131072, "skipped": 94272, "visited": 36800, "skipped_in_all_zero": 62120, "skipped_in_mixed": 32152, "blocks_by_number_skipped": {"128": 99, "192": 52, "224": 32, "240": 18, "248": 4, "256": 231}, "gap": 408424546304}
+{"seed": 1402, "cosets": 16, "skipped": 0, "visited": 16, "skipped_in_all_zero": 0, "skipped_in_mixed": 0, "blocks_by_number_skipped": {}, "gap": 4096}
+{"seed": 280914, "cosets": 65536, "skipped": 30720, "visited": 34816, "skipped_in_all_zero": 10496, "skipped_in_mixed": 20224, "blocks_by_number_skipped": {"128": 112, "192": 48, "224": 32}, "gap": 264677359616}
+{"seed": 281612, "cosets": 512, "skipped": 0, "visited": 512, "skipped_in_all_zero": 0, "skipped_in_mixed": 0, "blocks_by_number_skipped": {}, "gap": 402653184}
+{"seed": 281613, "cosets": 256, "skipped": 0, "visited": 256, "skipped_in_all_zero": 0, "skipped_in_mixed": 0, "blocks_by_number_skipped": {}, "gap": 3080192}
+{"seed": 281402, "cosets": 256, "skipped": 0, "visited": 256, "skipped_in_all_zero": 0, "skipped_in_mixed": 0, "blocks_by_number_skipped": {}, "gap": 1998848}

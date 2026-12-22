@@ -1,0 +1,10 @@
+Three-test score identity at source probabilities 0, 1, 1/2, 1/4, 3/4
+Source NO score at least 60961/150544 source YES at most 11125/37636
+Recipe overlaps matched expanded diagrams 144 cases with selectors 11
+Flat support, exponent / rank / peak width / scalar queries 64 2 9 2
+Flat support, exponent / rank / peak width / scalar queries 256 2 9 2
+22 tests NO rank 2 queries 50 peak 11 work 1318382 interval 0.2114887237548828 0.2114887237548828
+22 tests YES rank 3 queries 96 peak 15 work 30389064 interval 0.6789367068539894 0.7094740564193924
+Caps preserve the last interval. Default width stops the 22-test YES at rank one.
+Exact score audits 89 including mixed inputs 27
+Native panel, default budgets {'total': 700, 'promise': 415, 'selections': 600, 'mixed': 1, 'promised': 226, 'solved': 226, 'rank 1': 221, 'exact path': 275, 'rank 2': 5, 'rank cap': 2, 'width cap': 6, 'work cap': 2}

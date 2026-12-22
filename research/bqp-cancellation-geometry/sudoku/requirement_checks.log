@@ -1,0 +1,30 @@
+10788 layout checks vs 288 complete grids and 24 digit recodings
+Petersen square, no marker 30, one marker 34, winning trace 13 conflicts, accepted slots [0, 3, 9, 10]
+60 local equations, all 1024 masks checked, 12 safe, 10 optimal
+40 other graph/table pairs, all 1280 marker inputs checked directly
+10 shuffled squares, 34 selected and 35 independently excluded
+Frozen table, points 5 proposals 15 selected 34
+Frozen table, points 6 proposals 26 selected 55
+Frozen table, points 7 proposals 42 selected 81
+Frozen table, points 8 proposals 64 selected 112
+Frozen table, points 9 proposals 93 selected 148
+Frozen table, points 10 proposals 130 selected 189
+Frozen table, points 12 proposals 232 selected 286
+9-cycle square, fixed table 9, refit 24, rotation optimum 36
+Archived grids, 0 of 57 solved, 54 immediately exclude all 21 compact layouts
+228 one-coordinate omissions, 213 immediate contradictions, 15 exhausted
+Nonempty first colorings (case, omitted index, count) [(4, 0, 576), (7, 0, 192), (30, 0, 2)]
+Side 4 clues 10 recovered 6 layout ((1, 2), (0, 1, 3))
+Side 9 clues 33 recovered 48 layout ((0, 1, 2), (0, 2, 3))
+9x9 before search, 1 layout left, two triples of distinct labels
+Side 16 clues 76 recovered 180 layout ((0, 1, 2), (0, 2, 3))
+Side 25 clues 145 recovered 480 layout ((0, 1, 2), (0, 2, 3))
+Side 36 clues 246 recovered 1050 layout ((0, 1, 2), (0, 2, 3))
+Side 64 clues 568 recovered 3528 layout ((0, 1, 2), (0, 2, 3))
+Side 9 random clue probability 0.15 old/new out of 20 0 20
+Side 9 random clue probability 0.3 old/new out of 20 0 20
+Side 9 random clue probability 0.5 old/new out of 20 0 20
+Side 16 random clue probability 0.15 old/new out of 20 0 17
+Side 16 random clue probability 0.3 old/new out of 20 0 20
+Side 16 random clue probability 0.5 old/new out of 20 0 20
+Stored examples replayed and corrupted tables rejected

@@ -1,0 +1,21 @@
+links 0 True {'greedy': (False, {'ties': 1}), 'pairs': (True, {'map_filters': 4, 'map_candidates_cut': 414, 'ties': 3, 'forced_images': 1}), 'exact': (True, {'exact_calls': 1, 'root_tests': 9})}
+links 1 False {'greedy': (False, {'ties': 1}), 'pairs': (False, {'map_filters': 1, 'map_candidates_cut': 363}), 'exact': (False, {'exact_calls': 1, 'root_tests': 11})}
+links 2 True {'greedy': (False, {'ties': 1}), 'pairs': (True, {'map_filters': 4, 'map_candidates_cut': 414, 'ties': 3, 'forced_images': 1}), 'exact': (True, {'exact_calls': 1, 'root_tests': 16})}
+links 3 False {'greedy': (False, {'ties': 1}), 'pairs': (False, {'map_filters': 1, 'map_candidates_cut': 363}), 'exact': (False, {'exact_calls': 1, 'root_tests': 11})}
+links 4 True {'greedy': (False, {'ties': 1}), 'pairs': (True, {'map_filters': 5, 'map_candidates_cut': 606, 'ties': 4, 'forced_images': 1}), 'exact': (True, {'exact_calls': 1, 'root_tests': 7})}
+links 5 False {'greedy': (False, {'ties': 1}), 'pairs': (False, {'map_filters': 1, 'map_candidates_cut': 363}), 'exact': (False, {'exact_calls': 1, 'root_tests': 11})}
+links 6 True {'greedy': (True, {'ties': 3}), 'pairs': (True, {'map_filters': 3, 'map_candidates_cut': 180, 'ties': 3}), 'exact': (True, {'exact_calls': 1, 'root_tests': 4})}
+links 7 False {'greedy': (False, {'ties': 1}), 'pairs': (False, {'map_filters': 1, 'map_candidates_cut': 363}), 'exact': (False, {'exact_calls': 1, 'root_tests': 11})}
+links 8 True {'greedy': (True, {'ties': 1}), 'pairs': (True, {'map_filters': 1, 'map_candidates_cut': 0, 'ties': 1}), 'exact': (True, {'exact_calls': 1, 'root_tests': 1})}
+links 9 False {'greedy': (False, {'ties': 1}), 'pairs': (False, {'map_filters': 1, 'map_candidates_cut': 363}), 'exact': (False, {'exact_calls': 1, 'root_tests': 6})}
+links 10 True {'greedy': (True, {'ties': 2}), 'pairs': (True, {'map_filters': 3, 'map_candidates_cut': 252, 'forced_images': 1, 'ties': 2}), 'exact': (True, {'exact_calls': 1, 'root_tests': 3})}
+links 11 False {'greedy': (False, {'ties': 1}), 'pairs': (False, {'map_filters': 1, 'map_candidates_cut': 363}), 'exact': (False, {'exact_calls': 1, 'root_tests': 11})}
+links 12 True {'greedy': (True, {'ties': 2}), 'pairs': (True, {'map_filters': 3, 'map_candidates_cut': 252, 'forced_images': 1, 'ties': 2}), 'exact': (True, {'exact_calls': 1, 'root_tests': 3})}
+links 13 False {'greedy': (False, {'ties': 1}), 'pairs': (False, {'map_filters': 1, 'map_candidates_cut': 363}), 'exact': (False, {'exact_calls': 1, 'root_tests': 11})}
+links 14 True {'greedy': (False, {'ties': 3}), 'pairs': (True, {'map_filters': 4, 'map_candidates_cut': 522, 'ties': 3, 'forced_images': 1}), 'exact': (True, {'exact_calls': 1, 'root_tests': 7})}
+links 15 False {'greedy': (False, {'ties': 1}), 'pairs': (False, {'map_filters': 1, 'map_candidates_cut': 363}), 'exact': (False, {'exact_calls': 1, 'root_tests': 11})}
+links 16 True {'greedy': (True, {'ties': 2}), 'pairs': (True, {'map_filters': 3, 'map_candidates_cut': 312, 'forced_images': 1, 'ties': 2}), 'exact': (True, {'exact_calls': 1, 'root_tests': 3})}
+links 17 False {'greedy': (False, {'ties': 1}), 'pairs': (False, {'map_filters': 1, 'map_candidates_cut': 363}), 'exact': (False, {'exact_calls': 1, 'root_tests': 11})}
+links 18 True {'greedy': (True, {'ties': 3}), 'pairs': (True, {'map_filters': 4, 'map_candidates_cut': 414, 'ties': 3, 'forced_images': 1}), 'exact': (True, {'exact_calls': 1, 'root_tests': 5})}
+links 19 False {'greedy': (False, {'ties': 1}), 'pairs': (False, {'map_filters': 1, 'map_candidates_cut': 363}), 'exact': (False, {'exact_calls': 1, 'root_tests': 11})}
+TOTAL links 20 {'isomorphic': 10, 'greedy': 6, 'pairs': 10, 'exact': 10}

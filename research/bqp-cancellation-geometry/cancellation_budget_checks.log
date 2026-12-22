@@ -1,0 +1,16 @@
+Alternating matrix pairs checked through dimension four 4090
+400 random cubic counts and bounds against enumeration {'one parity': 190, 'quadratic': 105, 'high ranks': 105}
+Dense 14-bit phase, squared bias bound 63/1024 rank tests 40
+Equality at the threshold retained
+1650 native labels against simulation {'GAP': 993, 'NO': 405, 'YES': 252} {'quadratic evaluation': 1388, 'exact zero': 223, 'energy': 39}
+Contraction rank tests 201 kernel restrictions 201 quadratic sums 2506 peak per input 256
+Independent tests 3 d 0 stages 2 squared bias bound 9/16 terminal one parity
+Independent tests 8 d 0 stages 7 squared bias bound 2187/16384 terminal one parity
+Independent tests 9 d 0 stages 8 squared bias bound 6561/65536 terminal energy
+Independent tests 32 d 0 stages 8 squared bias bound 6561/65536 terminal energy
+Independent tests 64 d 0 stages 8 squared bias bound 6561/65536 terminal energy
+Guarded chain 4 d 4 parities 5 sums scheduled 32 at cap 512 NO
+Guarded chain 8 d 8 parities 9 sums scheduled 512 at cap 512 NO
+Guarded chain 16 d 16 parities 21 sums scheduled 2097152 at cap 512 UNRESOLVED
+Guarded chain 32 d 32 parities 44 sums scheduled 17592186044416 at cap 512 UNRESOLVED
+Both guarded labels settled separately by the earlier decision pass

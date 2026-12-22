@@ -1,0 +1,40 @@
+# Coverage of the cancellation approach
+
+## The research target
+
+Start with a polynomial-size uniform circuit over H, X, CNOT and Toffoli, a designated output bit, and the promise that its acceptance probability p is at most 1/3 or at least 2/3. Deciding this circuit problem is PromiseBQP-complete. Hadamard and Toffoli suffice for universal computation with the usual real simulation and ancillary qubits. For translation from another approximately universal gate set, one can first amplify the bounded-error decision to leave slack and compile accurately enough to retain the stated promise. In this note the gate-to-polynomial identity is exact for the supplied real gate list. [Aharonov, A Simple Proof that Toffoli and Hadamard are Quantum Universal](https://arxiv.org/abs/quant-ph/0301040)
+
+The Round 44 parser recognizes a different domain: three data Hadamard layers separated by two clean phase computations, followed by an affine parity readout. Rounds 60–66 additionally require recoverable cubic-or-lower phases, and the extractor can reject on intermediate degree. We have no polynomial-size, constant-promise-gap reduction of arbitrary circuit value to that particular layout. Failure of the parser is a syntactic fact, not a proof that such a reduction is impossible. The related explicit k-fold Forrelation completeness result allows k to grow polynomially. It supplies no fixed-two-phase compiler. [Aaronson and Ambainis, Theorem 25](https://arxiv.org/pdf/1411.5729)
+
+## An existing universal entry point
+
+Version 5 already contains decision_polynomial. Given a circuit C, put a Z on the measured output and form the observable circuit C† Z C. Its amplitude on the input basis state is 1−2p. Replace each classical flip by H, a diagonal Z/CZ/CCZ, and H on its target. A Hadamard connecting path bits a,b contributes a sign (−1)^(ab) and a factor 1/√2. Each diagonal gate contributes a sign of degree at most three. Input and output endpoints are fixed. Adding the remaining path signs gives one explicit Boolean polynomial F of degree at most three, a mask of v free bits and a total Hadamard count h. The compiler also removes exact gate inverses and gates outside the observable's causal cone. The paired circuit has even h.
+
+    gap(F) = Σ_x (−1)^F(x)
+    1 − 2p = gap(F) / 2^(h/2)
+
+The construction uses polynomial time and description length in the ordinary compact wire encoding. Every gate yields a constant number of phase or Hadamard operations. One keeps only the current symbolic bit per wire and polynomially many monomials. There is no path enumeration in compilation. This is a standard circuit-to-cubic correspondence, already used by the project's older general solvers. Montanaro's Proposition 8 uses the same observable to characterize the relevant approximation scale. [Montanaro, Quantum circuits and low-degree polynomials over F₂](https://arxiv.org/abs/1607.08473)
+
+Thus a **single sufficient proof obligation** is to determine the sign of this sum for every promised compiler output in deterministic polynomial time. Positive means NO, negative means YES. Approximation to error strictly less than 2^(h/2)/3 is sufficient, as is a direct sign certificate. This formulation keeps the originating circuit or its known normalization. No claim about membership of a promise problem for arbitrary bare polynomials with an unverified denominator is needed.
+
+## Why a constant-error estimate of uniform bias can fail
+
+The uniform bias of F is gap(F)/2^v. Converting it to the observable multiplies it by 2^(v−h/2). Multiplication by a large power of two is easy; the issue is how much error was already present in the bias estimate. The original 1/3 decision margin is preserved by the observable formula, but treating F as an unscaled phase oracle need not preserve that margin. For example the raw uniform bias was 2^(−127) on a one-wire identity computation with exactly p=0. The compiler emitted this instance from 128 repeats of the gate pair H,X. Its quadratic sum is exactly tractable. This control isolates normalization loss and says nothing about a lower bound for better compilers or sign algorithms.
+
+More generally, after exact summation over the cubic radical suppose the signed sum is s times a remaining cubic gap on k variables. The known multiplier for its uniform bias is A=s·2^k/2^(h/2). For a fixed polynomial bound on A in the input length, deterministic promised decision follows from Viola's explicit generator for constant-degree Boolean polynomials: approximate the signed bias within 1/(6 max(1,A)), using O(log k + log(max(1,A))) seed bits for fixed degree, and average over all seeds. The observable error is at most 1/6. Choose the generator's probability-error parameter a factor of two smaller to convert to signed bias. This is a sufficient condition, not a requirement for every sign algorithm. The Python audit records A; it does not implement the generator or establish a universal polynomial bound on A. [Viola, The sum of d small-bias generators fools polynomials of degree d](https://www.cs.columbia.edu/~viola/papers/d.pdf)
+
+## What was connected and checked
+
+The [general decision driver](cancellation_geometry_v67.py) takes the gate list, output wire and optional input basis state. It uses Version 5's compiler, Round 50 radical reduction, Round 64 exact quadratic or width-six evaluation, Round 51 tensor decomposition and Round 66 signed boundary cancellation. If the structural route declines, decide runs the existing Version 5 interval search with its default 5,000-node budget and monomial limit. A valid interval may exclude a label before either endpoint passes 1/2 because the input is promised. GAP means the interval excludes both promise ranges. UNRESOLVED means both labels remain possible. The interval and the structural audit are returned separately.
+
+* 72 short general gate lists matched the independent statevector check on interval containment. In 57, direct enumeration of the compiler's small polynomial also verified the scaled identity.
+* Five unchanged archived inputs, tested with both output polarities, fell outside the recent two-phase parser. The combined driver returned the exact probabilities for all ten. The structural route alone settled two. On seed 912, residual dimension 44 and A=2^18, the older search supplied the NO answer 41/256 in 1,991 nodes.
+* The original Round 8 stress input (seed 2027, 283 gates, 17 wires) is a reproducible failure of this combined configuration on a promised instance. The reference probability is 16607/65536. Its compiled polynomial has 307 variables and h=324, hence a raw multiplier of 2^145. Radical reduction leaves 116 variables and A=2^50. The cubic center returns one block, bounded-width evaluation declines, and the bounded interval search returns [0,1]. The reported node count is 140; the fallback also has a monomial limit. Older work already evaluated this particular circuit using a different width-19 order. The archived result is in [Round 11's additional checks](cancellation_geometry_v11_additional.log). Neither the numerical failure nor the prior successful order proves anything about the worst-case complexity class.
+
+## Consequence
+
+The gap in coverage has two parts. The specialized layout lacks a universality reduction. The general circuit compiler already covers BQP computations with their true acceptance margin. At this second entry point the missing theorem is a uniform deterministic polynomial bound for obtaining the sign. A proof could exploit the time-ordered circuit information retained by the compiler, bound the number and cost of conditional eliminations, or certify sign without estimating the underlying uniform bias accurately. A guarantee that merely accepts more structured examples does not discharge the universal quantifier.
+
+[Reproduction script](cancellation_geometry_v67_checks.py) · [Raw audit records](cancellation_geometry_v67_results.jsonl)
+
+Run `OPENBLAS_NUM_THREADS=1 python cancellation_geometry_v67_checks.py` from this directory.

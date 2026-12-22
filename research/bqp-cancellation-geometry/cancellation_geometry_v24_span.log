@@ -1,0 +1,5 @@
+SPAN 6 {'cases': 3, 'strict': 1, 'extra quadratic': 3} extra min/max 0 2
+SPAN 7 {'cases': 24, 'strict': 23, 'extra quadratic': 11} extra min/max 0 23
+SPAN 8 {'cases': 40, 'strict': 38, 'extra quadratic': 1} extra min/max 0 24
+SPAN 9 {'cases': 40, 'strict': 20, 'extra quadratic': 0} extra min/max 0 17
+SPAN 10 {'cases': 40, 'strict': 0, 'extra quadratic': 0} extra min/max 0 0

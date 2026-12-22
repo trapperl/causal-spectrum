@@ -1,0 +1,5 @@
+11 demands on five cycles, exact PSD moment checks passed
+500 matrices checked, certified positive 307
+100 signed cases, SOS proofs 20 integer refutations 13 unknown on impossible 0
+80 partial 4x4 boards preserve every completion
+Empty 4x4 multiple [('support', 64, 0), ('products', 64, 0), ('one-step', 24), ('parity', False), ('shared states', 1050)]

@@ -1,0 +1,9 @@
+{"seed": 912, "block_bits": 8, "blocks": 16, "max_probes_per_block": 37, "certified": 4, "actual_all_zero": 5, "verified_sign_flips": 1024, "example_high_and_translation": [0, 536870912]}
+{"seed": 914, "block_bits": 8, "blocks": 32, "max_probes_per_block": 37, "certified": 0, "actual_all_zero": 0, "verified_sign_flips": 0, "example_high_and_translation": null}
+{"seed": 1612, "block_bits": 8, "blocks": 32, "max_probes_per_block": 37, "certified": 0, "actual_all_zero": 0, "verified_sign_flips": 0, "example_high_and_translation": null}
+{"seed": 1613, "block_bits": 8, "blocks": 512, "max_probes_per_block": 37, "certified": 140, "actual_all_zero": 263, "verified_sign_flips": 35840, "example_high_and_translation": [0, 35253091573760]}
+{"seed": 1402, "block_bits": 4, "blocks": 1, "max_probes_per_block": 11, "certified": 0, "actual_all_zero": 0, "verified_sign_flips": 0, "example_high_and_translation": null}
+{"seed": 280914, "block_bits": 8, "blocks": 256, "max_probes_per_block": 37, "certified": 0, "actual_all_zero": 64, "verified_sign_flips": 0, "example_high_and_translation": null}
+{"seed": 281612, "block_bits": 8, "blocks": 2, "max_probes_per_block": 37, "certified": 0, "actual_all_zero": 0, "verified_sign_flips": 0, "example_high_and_translation": null}
+{"seed": 281613, "block_bits": 8, "blocks": 1, "max_probes_per_block": 37, "certified": 0, "actual_all_zero": 0, "verified_sign_flips": 0, "example_high_and_translation": null}
+{"seed": 281402, "block_bits": 8, "blocks": 1, "max_probes_per_block": 37, "certified": 0, "actual_all_zero": 0, "verified_sign_flips": 0, "example_high_and_translation": null}

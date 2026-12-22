@@ -1,0 +1,9 @@
+scrambled dense 24 -> 28 width 21 -> 7 terms 536 -> 50 bridges [('bridge', 1), ('bridge', 1)] verified True sec 0.068
+scrambled dense 48 -> 52 width 37 -> 7 terms 4144 -> 98 bridges [('bridge', 1), ('bridge', 1)] verified True sec 0.589
+scrambled dense 72 -> 76 width 53 -> 7 terms 13896 -> 146 bridges [('bridge', 1), ('bridge', 1)] verified True sec 1.349
+selective circuit 912 bits 148 -> 152 width 21 -> 19 work 13642366 -> 10054846 moves [('product', 3), ('partial', 4)] sec incl solve 3.316 verified True
+selective circuit 913 bits 124 -> 130 width 20 -> 20 work 14346894 -> 13430990 moves [('product', 3), ('partial', 4), ('partial', 10)] sec incl solve 3.202 verified True
+selective circuit 914 bits 184 -> 186 width 20 -> 20 work 15843862 -> 13746758 moves [('product', 2)] sec incl solve 2.156 verified True
+selective circuit 2027 bits 146 -> 146 width 19 -> 19 work 12733750 -> 12733750 moves [] sec incl solve 1.121 verified True
+selective circuit 1111 bits 238 -> 242 width 21 -> 21 work 20226014 -> 16784030 moves [('product', 4), ('product', 2)] sec incl solve 2.899 verified True
+selective circuit 1112 bits 102 -> 108 width 22 -> 21 work 13508222 -> 13040302 moves [('product', 2), ('product', 2), ('product', 3)] sec incl solve 1.696 verified True

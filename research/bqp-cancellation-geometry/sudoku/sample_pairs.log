@@ -1,0 +1,4 @@
+200 { linear: 92, pairs: 108, lookahead: 0, stalled: 0 } trials {}
+1000 { linear: 459, pairs: 541, lookahead: 0, stalled: 0 } trials {}
+40 { linear: 0, pairs: 40, lookahead: 0, stalled: 0 } trials {}
+100 { linear: 0, pairs: 0, lookahead: 100, stalled: 0 } trials { '2': 17, '3': 68, '4': 15 }

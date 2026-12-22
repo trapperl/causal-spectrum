@@ -1,0 +1,15 @@
+Prediction SHA256 e17d4b93f1c1eab433b27a1b6196e11114a6764d333439cb78a4c28455619a7f
+size cases promised solved abstained gap conditional-on-gap exact median-questions capped
+6 48 12 9 3 36 1 5 99.5 0
+8 48 9 6 3 39 0 9 131.5 0
+10 48 7 5 2 41 1 2 180.0 0
+12 48 6 6 0 42 0 2 230.0 0
+14 48 8 6 2 40 0 4 237.5 0
+16 48 3 3 0 45 0 0 288.5 1
+18 48 7 4 3 41 0 1 327.5 0
+20 48 4 3 1 44 0 1 338.5 2
+all 384 56 42 14 328 2 24 168.0 3
+depth1 192 44 38 6 148 2 24 92.5 0
+depth4 192 12 4 8 180 0 0 481.5 3
+Promised label counts {'NO': 27, 'YES': 29}
+All intervals verified. No incorrect promised labels.

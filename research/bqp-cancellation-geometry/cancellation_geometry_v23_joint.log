@@ -1,0 +1,7 @@
+JOINT WITNESS (6, [frozenset({32, 2, 3, 5, 8, 9, 12, 48, 20, 24}), frozenset({32, 33, 1, 4, 5, 8, 9, 10, 16, 17, 20, 24})], frozenset({3, 11, 20, 21, 22, 25, 26, 28}), frozenset({(0, 24), (0, 20), (1, 3)}), 12, 20, 72)
+JOINT SPAN 6 {'high rank pencil': 9, 8: 5, 6: 4}
+JOINT SPAN 7 {'high rank pencil': 76, 3: 5, 5: 62, 12: 1, 4: 5, 8: 3}
+JOINT SPAN 8 {'high rank pencil': 109, 1: 27, 0: 82}
+JOINT SPAN 9 {'high rank pencil': 119, 0: 119}
+JOINT SPAN 10 {'high rank pencil': 120, 0: 120}
+JOINT SPAN 12 {'high rank pencil': 120, 0: 120}

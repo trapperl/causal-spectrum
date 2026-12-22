@@ -1,0 +1,21 @@
+240 small networks checked exhaustively {'unknown': 57, 'sat': 176, 'mapped': 176, 'unsat': 7}
+11 rows with external restrictions reduced to 3, verified all 18 surviving boundary choices
+frozen 16 rows, every nonidentity change needs at least 4 rows, changed 12 with the same anchors
+frozen 64 rows, every nonidentity change needs at least 16 rows, changed 48 with the same anchors
+frozen 256 rows, every nonidentity change needs at least 64 rows, changed 192 with the same anchors
+sparse_frozen 128 rows, every nonidentity change needs at least 4 rows, changed 96 with the same anchors
+sparse_frozen 704 rows, every nonidentity change needs at least 8 rows, changed 528 with the same anchors
+sparse_frozen 1936 rows, every nonidentity change needs at least 12 rows, changed 1452 with the same anchors
+girth five, minimum degree four, rows 30 reduced to two
+girth five, minimum degree four, rows 46 reduced to two
+girth five, minimum degree four, rows 62 reduced to two
+66-row control remains unknown
+petersen3 verified digits 3852 changed 2022
+petersen4 verified digits 5583 changed 2787
+odd verified digits 20745 changed 8225
+frozen verified digits 29635 changed 10807
+q17 verified digits 120762 changed 0
+400 small grids preserved every solution
+57 archived grids, pair-only 56 after 56 removed 0
+large graph 666 rows 6327 edges, older stall criteria verified
+q37 verified digits 1590241 changed 0

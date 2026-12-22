@@ -1,0 +1,2 @@
+{"key": "cg72-blind-v1/18/spread reversal/2", "label": "NO", "route": "Hadamard block (4)", "lower": "0", "upper": "4019420223/17179869184", "seconds": 1.6299}
+{"key": "cg72-blind-v1/18/spread reversal/3", "label": "YES", "route": "Hadamard block (4)", "lower": "211177930681/274877906944", "upper": "1", "seconds": 1.226}

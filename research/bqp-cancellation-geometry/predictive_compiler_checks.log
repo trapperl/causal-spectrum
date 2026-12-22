@@ -1,0 +1,19 @@
+320 quadratic truth tables, every cut and exact signed sum verified
+Pairs 1 original ranks 1 1 new rank 1 lower bound 2 quadratic sums 16 live bits 13
+Pairs 2 original ranks 2 1 new rank 2 lower bound 4 quadratic sums 16 live bits 17
+Pairs 4 original ranks 4 1 new rank 4 lower bound 16 quadratic sums 16 live bits 25
+Pairs 8 original ranks 8 1 new rank 8 lower bound 256 quadratic sums 16 live bits 41
+Pairs 16 original ranks 16 1 new rank 16 lower bound 65536 quadratic sums 16 live bits 73
+Pairs 32 original ranks 32 1 new rank 32 lower bound 4294967296 quadratic sums 16 live bits 137
+Pairs 64 original ranks 64 1 new rank 64 lower bound 18446744073709551616 quadratic sums 16 live bits 265
+8 split pairs, previous next-use path compiler exhausted 100000 nodes
+Dense 4 edges 3 forecast rank 2 sums 16 sign 169/256
+Dense 8 edges 15 forecast rank 3 sums 16 sign 625/1024
+Dense 12 edges 37 forecast rank 5 sums 16 sign 36481/65536
+18 variables, balanced cuts up to complement 24310 minimum rank 6
+Dense 18 edges 79 forecast rank 8 sums 16 sign 2362369/4194304
+Dense 32 edges 259 forecast rank 16 sums 16 sign 9663873025/17179869184
+Dense 64 edges 1016 forecast rank 31 sums 16 sign 9/16
+1650 replayed circuits against exact native simulation {'quadratic': 1622, 'max checks': 18, 'path': 28}
+Archive False nested NO
+Archive True nested YES

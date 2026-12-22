@@ -1,0 +1,7 @@
+200 known laws {'realized': 108, 'unknown': 92}
+Recovered threshold laws through 31 variables and 32 atoms
+Nontrivial Gram projection recovered both conditional laws
+PSD contradiction, abstention and exact LP refutation controls passed
+4 vertices Even charge: laws 4526 rank 7 holes 1942 placement indicators 3946 completions 8 extractor unknown
+4 vertices Odd charge: laws 4526 rank 7 holes 1942 placement indicators 3946 completions 0 extractor inconsistent
+10 vertices Odd charge: laws 62269 rank 16 holes 4774 placement indicators 9700 completions 0 extractor unknown

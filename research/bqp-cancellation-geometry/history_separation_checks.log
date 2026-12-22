@@ -1,0 +1,8 @@
+17 mixed paths, equality at the interpolated midpoint. 96-wire path and bad final gate checked.
+Two-step reduction, squared HS defects at the amplified endpoint 0.0029227 1.9999989
+16 neighboring mixed-state comparisons against explicit density matrices
+4 reflected unit histories reached the opposite promise
+Duplicated products, 1..4 blocks verified. At 64 blocks, fixed frame row lower bound 8729829534528191 for squared error budget <= 1/9
+At 64 blocks, rows needed at the cut for promise separation alone 3273686075448072
+Panel index 182 {'nonzero scores': 328, 'rows': 23} probability interval 0 127051621339342875897/202914184810805067776 promise-only NO reference 1/4
+1650 panel intervals and reassembled proofs, row cap 24 {'open': 920, 'unconditional': 652, 'exact': 652, 'promise-only on promised input': 63, 'promise-only on gap': 15}

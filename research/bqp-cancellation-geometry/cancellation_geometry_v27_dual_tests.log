@@ -1,0 +1,1 @@
+PASS {'quadratic solver': 168, 'phase interpolation': 48, 'affine restrictions': 48, 'full signed gaps': 6}

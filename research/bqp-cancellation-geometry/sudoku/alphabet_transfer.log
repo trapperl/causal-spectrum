@@ -1,0 +1,14 @@
+test 7 3 sat raw unknown grouped sat quotient sat classes 7 rows 170 72
+test 7 3 unsat raw unknown grouped unsat quotient unsat classes 7 rows 171 72
+test 7 4 sat raw unknown grouped sat quotient sat classes 7 rows 434 128
+test 7 4 unsat raw unsat grouped unsat quotient unsat classes 7 rows 434 128
+test 7 5 sat raw unknown grouped sat quotient sat classes 7 rows 345 200
+test 7 5 unsat raw unknown grouped unsat quotient unsat classes 7 rows 344 200
+test 11 3 sat raw unknown grouped sat quotient sat classes 11 rows 256 108
+test 11 3 unsat raw unknown grouped unsat quotient unsat classes 11 rows 255 108
+test 11 4 sat raw unknown grouped sat quotient sat classes 11 rows 653 192
+test 11 4 unsat raw unsat grouped unsat quotient unsat classes 11 rows 655 192
+test 11 5 sat raw unknown grouped sat quotient sat classes 11 rows 519 300
+test 11 5 unsat raw unknown grouped unsat quotient unsat classes 11 rows 519 300
+noise 7 3 sat raw unknown grouped unknown quotient unknown classes 0 rows 198 198
+noise 7 3 unsat raw unknown grouped unknown quotient unknown classes 0 rows 199 199

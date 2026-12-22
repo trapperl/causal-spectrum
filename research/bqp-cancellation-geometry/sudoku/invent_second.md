@@ -1,0 +1,3 @@
+## Fresh comparison after the integer follow-up
+
+Freeze the public decide function and integer learner plus the original hashes. Use 14 vertices with two sides indexed modulo 7, offset set {0,1,3}. Use three hidden labels on every edge, permuted independently using the SHA-256 of invent_engine.py as seed. At each vertex allow triples whose sum with signs given by edge orientation matches the requested charge modulo three. Test all zero charges and one nonzero charge. Use the same allowed tables for the earlier no-search pipeline, and check every emitted answer. This is a new graph within the flow family already examined, selected for transfer, not a random population sample.

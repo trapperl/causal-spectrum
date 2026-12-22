@@ -1,0 +1,5 @@
+charge 0 engine {'status': 'sat', 'answer': (0, 0, 2, 0, 0, 0, 0, 0, 2, 2, 0, 2, 2, 0, 2, 1, 1, 2, 0, 1, 1), 'trace': [{'field': 2, 'degree': 1, 'status': 'unknown', 'stats': {'rounds': 1, 'extra_features': 0, 'peak_columns': 43, 'rejected': 0}}, {'field': 2, 'degree': 2, 'status': 'unknown', 'stats': {'rounds': 1, 'extra_features': 56, 'peak_columns': 99, 'rejected': 0}}, {'field': 'integers', 'status': 'sat', 'modulus_counts': {3: 14}}]}
+charge 0 previous unknown
+charge 1 engine {'status': 'unsat', 'answer': None, 'trace': [{'field': 2, 'degree': 1, 'status': 'unknown', 'stats': {'rounds': 1, 'extra_features': 0, 'peak_columns': 43, 'rejected': 0}}, {'field': 2, 'degree': 2, 'status': 'unknown', 'stats': {'rounds': 1, 'extra_features': 56, 'peak_columns': 99, 'rejected': 0}}, {'field': 'integers', 'status': 'unsat', 'modulus_counts': {3: 14}}]}
+charge 1 previous unknown
+14 earlier generated cases passed in public pipeline

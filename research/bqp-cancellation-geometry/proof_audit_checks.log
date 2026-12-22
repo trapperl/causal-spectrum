@@ -1,0 +1,9 @@
+Exhaustive parity search cross-checks 100
+Constant, range, size, equation and symmetry corruptions rejected
+Encoding m 2 wide plan questions 55
+Encoding m 3 wide plan questions 280
+Encoding m 4 wide plan questions 1369
+Encoding m 5 wide plan questions 6490
+Width and split configurations 84 plus both source labels with a phase insertion
+First panel case {'verdict': 'both sides feasible', 'outer': (Fraction(1, 16), Fraction(15, 16)), 'inner': (Fraction(1, 16), Fraction(15, 16)), 'tight': True, 'symmetric': False} actual 127/256
+Panel {'audited': 677, 'tight': 677, 'both sides feasible': 505, 'open': 505, 'symmetric open': 35, 'tight open': 505, 'open gap': 475, 'open promised': 30, 'NO under promise': 67, 'YES under promise': 56, 'exact forward': 973, 'GAP': 49}

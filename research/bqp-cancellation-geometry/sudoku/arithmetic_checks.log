@@ -1,0 +1,64 @@
+600 integer matrices passed projection, substitution and feasibility checks
+2x=4y gives x even, y unrestricted
+300 partial 4x4 grids kept every valid completion
+First set, puzzle 2, 216 undecided indicators, 432 integer witnesses verified
+set case singles_left integer_left periods outer inner final
+first 1 81 81 {} 0 0 solved
+first 2 240 240 {} 2 1418 solved
+first 3 275 275 {} 3 2271 solved
+first 4 81 81 {} 0 0 solved
+first 5 81 81 {} 0 0 solved
+first 6 234 234 {} 2 955 solved
+first 7 81 81 {} 0 0 solved
+set case singles_left integer_left periods outer inner final
+fresh 1 222 222 {} 0 193 solved
+fresh 2 174 173 {0: 1} 0 135 solved
+fresh 3 81 81 {} 0 0 solved
+fresh 4 81 81 {} 0 0 solved
+fresh 5 81 81 {} 0 0 solved
+fresh 6 175 174 {0: 1} 0 135 solved
+fresh 7 136 135 {0: 1} 0 87 solved
+fresh 8 81 81 {} 0 0 solved
+fresh 9 133 132 {0: 1} 0 78 solved
+fresh 10 152 81 {0: 4} 0 0 solved
+fresh 11 177 167 {0: 3} 0 129 solved
+fresh 12 81 81 {} 0 0 solved
+fresh 13 81 81 {} 0 0 solved
+fresh 14 146 146 {} 0 96 solved
+fresh 15 81 81 {} 0 0 solved
+fresh 16 81 81 {} 0 0 solved
+fresh 17 81 81 {} 0 0 solved
+fresh 18 81 81 {} 0 0 solved
+fresh 19 193 191 {0: 2} 0 156 solved
+fresh 20 81 81 {} 0 0 solved
+fresh 21 81 81 {} 0 0 solved
+fresh 22 81 81 {} 0 0 solved
+fresh 23 180 173 {0: 4} 0 137 solved
+fresh 24 147 147 {} 0 102 solved
+fresh 25 146 144 {0: 2} 0 97 solved
+fresh 26 172 171 {0: 1} 0 132 solved
+fresh 27 81 81 {} 0 0 solved
+fresh 28 218 218 {} 0 188 solved
+fresh 29 81 81 {} 0 0 solved
+fresh 30 185 185 {} 0 148 solved
+fresh 31 184 182 {0: 2} 0 145 solved
+fresh 32 201 200 {0: 1} 0 168 solved
+fresh 33 150 150 {} 0 105 solved
+fresh 34 177 175 {0: 2} 0 138 solved
+fresh 35 182 181 {0: 1} 0 144 solved
+fresh 36 215 214 {0: 1} 0 182 solved
+fresh 37 81 81 {} 0 0 solved
+fresh 38 81 81 {} 0 0 solved
+fresh 39 136 136 {} 0 88 solved
+fresh 40 81 81 {} 0 0 solved
+fresh 41 192 191 {0: 1} 0 156 solved
+fresh 42 175 171 {0: 4} 0 133 solved
+fresh 43 186 184 {0: 2} 0 147 solved
+fresh 44 81 81 {} 0 0 solved
+fresh 45 220 219 {0: 1} 0 193 solved
+fresh 46 207 205 {0: 2} 0 174 solved
+fresh 47 136 81 {0: 1, 2: 1} 0 0 solved
+fresh 48 216 215 {0: 1} 0 186 solved
+fresh 49 206 203 {0: 3} 0 173 solved
+fresh 50 103 81 {2: 1} 0 0 solved
+Totals {'singles': 23, 'integer': 26, 'combined': 57}

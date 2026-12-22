@@ -1,0 +1,24 @@
+CIRCUIT 912 after sector 42 axis radical 6 window radical 6 form weight 1 queries 903 rank2 32 votes 8 prep 0.014
+axis sizes [31, 33] steps 64 decision ? interval 0.0 1.0 total 0.318
+window sizes [31, 33] steps 64 decision ? interval 0.0 1.0 total 0.363
+lift sizes [31, 33] steps 64 decision ? interval 0.0 1.0 total 0.292
+CIRCUIT 914 after sector 54 axis radical 6 window radical 7 form weight 3 queries 1485 rank2 64 votes 7 prep 0.021
+axis sizes [41, 43] steps 23 decision NO interval 0.232421875 0.232421875 total 0.277
+window sizes [39, 41] steps 17 decision NO interval 0.232421875 0.232421875 total 0.189
+lift sizes [39, 41] steps 17 decision NO interval 0.232421875 0.232421875 total 0.187
+CIRCUIT 1112 after sector 80 axis radical 4 window radical 4 form weight 1 queries 3240 rank2 60 votes 10 prep 0.094
+axis sizes [71, 75] steps 64 decision ? interval 0.0 1.0 total 1.195
+window sizes [71, 75] steps 64 decision ? interval 0.0 1.0 total 1.2
+lift sizes [71, 75] steps 64 decision ? interval 0.0 1.0 total 1.216
+CIRCUIT 1612 after sector 64 axis radical 12 window radical 12 form weight 1 queries 2080 rank2 264 votes 42 prep 0.037
+axis sizes [45, 45] steps 10 decision NO interval 0.12109375 0.12109375 total 0.099
+window sizes [45, 45] steps 10 decision NO interval 0.12109375 0.12109375 total 0.097
+lift sizes [45, 45] steps 10 decision NO interval 0.12109375 0.12109375 total 0.088
+CIRCUIT 1613 after sector 64 axis radical 8 window radical 8 form weight 1 queries 2080 rank2 158 votes 14 prep 0.026
+axis sizes [47, 49] steps 64 decision ? interval 0.0 1.0 total 0.409
+window sizes [47, 49] steps 64 decision ? interval 0.0 1.0 total 0.415
+lift sizes [47, 49] steps 64 decision ? interval 0.0 1.0 total 0.442
+CIRCUIT 1402 after sector 16 axis radical 5 window radical 5 form weight 1 queries 136 rank2 21 votes 4 prep 0.001
+axis sizes [8, 0] steps 0 decision NO interval 0.25 0.25 total 0.0
+window sizes [9, 9] steps 0 decision NO interval 0.25 0.25 total 0.0
+lift sizes [9, 9] steps 0 decision NO interval 0.25 0.25 total 0.0

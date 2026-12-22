@@ -1,0 +1,15 @@
+{"kind": "compiler", "cases": 123, "exact_matches": 123}
+{"kind": "archive_forecast_only", "order": "creation", "width": 39, "entry_bound": 4117675405138}
+{"kind": "archive_forecast_only", "order": "min_fill", "width": 23, "entry_bound": 68783326}
+{"kind": "archived_stress", "flip": false, "gates": 283, "path_bits": 307, "width": 17, "entry_bound": 30718266, "entries": 30718266, "probability": "16607/65536"}
+{"kind": "archived_stress", "flip": true, "gates": 284, "path_bits": 307, "width": 17, "entry_bound": 30718266, "entries": 30718266, "probability": "48929/65536"}
+{"kind": "width_obstruction", "wires": 6, "gates": 77, "flip": false, "proved_p": 0, "clique": 6, "statevector_checked": true, "path_bits": 18, "width": 7, "entry_bound": 1662, "entries": 1662, "probability": "0"}
+{"kind": "width_obstruction", "wires": 6, "gates": 78, "flip": true, "proved_p": 1, "clique": 6, "statevector_checked": true, "path_bits": 18, "width": 7, "entry_bound": 1662, "entries": 1662, "probability": "1"}
+{"kind": "width_obstruction", "wires": 10, "gates": 389, "flip": false, "proved_p": 0, "clique": 10, "statevector_checked": true, "path_bits": 30, "width": 11, "entry_bound": 43006, "entries": 43006, "probability": "0"}
+{"kind": "width_obstruction", "wires": 10, "gates": 390, "flip": true, "proved_p": 1, "clique": 10, "statevector_checked": true, "path_bits": 30, "width": 11, "entry_bound": 43006, "entries": 43006, "probability": "1"}
+{"kind": "width_obstruction", "wires": 14, "gates": 1133, "flip": false, "proved_p": 0, "clique": 14, "statevector_checked": false, "path_bits": 42, "width": 15, "entry_bound": 950270, "entries": null, "probability": null}
+{"kind": "width_obstruction", "wires": 14, "gates": 1134, "flip": true, "proved_p": 1, "clique": 14, "statevector_checked": false, "path_bits": 42, "width": 15, "entry_bound": 950270, "entries": null, "probability": null}
+{"kind": "width_obstruction", "wires": 22, "gates": 4685, "flip": false, "proved_p": 0, "clique": 22, "statevector_checked": false, "path_bits": 66, "width": 23, "entry_bound": 377487358, "entries": null, "probability": null}
+{"kind": "width_obstruction", "wires": 22, "gates": 4686, "flip": true, "proved_p": 1, "clique": 22, "statevector_checked": false, "path_bits": 66, "width": 23, "entry_bound": 377487358, "entries": null, "probability": null}
+{"kind": "width_obstruction", "wires": 30, "gates": 12269, "flip": false, "proved_p": 0, "clique": 30, "statevector_checked": false, "path_bits": 90, "width": 31, "entry_bound": 130996502526, "entries": null, "probability": null}
+{"kind": "width_obstruction", "wires": 30, "gates": 12270, "flip": true, "proved_p": 1, "clique": 30, "statevector_checked": false, "path_bits": 90, "width": 31, "entry_bound": 130996502526, "entries": null, "probability": null}

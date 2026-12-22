@@ -1,0 +1,6 @@
+{"key": "cg71-confirm-v1/18/perturbed reversal/0", "label": "NO", "actual": "NO", "route": "basis witness", "interval": ["0", "62335/262144"], "interval_valid": true, "seconds": 1.3184}
+{"key": "cg71-confirm-v1/18/perturbed reversal/1", "label": "NO", "actual": "NO", "route": "basis witness", "interval": ["0", "3881935/16777216"], "interval_valid": true, "seconds": 1.1853}
+{"key": "cg71-confirm-v1/18/perturbed reversal/2", "label": "NO", "actual": "NO", "route": "basis witness", "interval": ["0", "722633935/4294967296"], "interval_valid": true, "seconds": 1.3022}
+{"key": "cg71-confirm-v1/18/perturbed reversal/3", "label": "UNRESOLVED", "actual": "YES", "route": "no witness", "interval": ["0", "1"], "interval_valid": true, "seconds": 0.0626}
+{"key": "cg71-confirm-v1/18/perturbed reversal/4", "label": "UNRESOLVED", "actual": "NO", "route": "no witness", "interval": ["0", "1"], "interval_valid": true, "seconds": 0.0567}
+{"key": "cg71-confirm-v1/18/perturbed reversal/5", "label": "UNRESOLVED", "actual": "NO", "route": "no witness", "interval": ["0", "1"], "interval_valid": true, "seconds": 0.0662}

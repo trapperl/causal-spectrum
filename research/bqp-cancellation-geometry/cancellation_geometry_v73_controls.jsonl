@@ -1,0 +1,6 @@
+{"key": "cg73-blind-v1/10/direct/0", "n": 10, "actual": "YES", "attempts": []}
+{"key": "cg73-blind-v1/10/sparse H direct/0", "n": 10, "actual": "YES", "attempts": [{"cut": 112, "max_m": "1/32", "minimum_pool_size": 21, "heavy": []}, {"cut": 47, "max_m": "1/16", "minimum_pool_size": 6, "heavy": []}, {"cut": 50, "max_m": "1/16", "minimum_pool_size": 6, "heavy": []}]}
+{"key": "cg73-blind-v1/10/sparse H direct/3", "n": 10, "actual": "YES", "attempts": [{"cut": 47, "max_m": "1/16", "minimum_pool_size": 6, "heavy": []}, {"cut": 50, "max_m": "1/16", "minimum_pool_size": 6, "heavy": []}, {"cut": 53, "max_m": "1/16", "minimum_pool_size": 6, "heavy": []}]}
+{"key": "cg73-blind-v1/18/direct/0", "n": 18, "actual": "YES", "attempts": []}
+{"key": "cg73-blind-v1/18/direct/1", "n": 18, "actual": "YES", "attempts": [{"cut": 58, "max_m": "1/512", "minimum_pool_size": 171, "heavy": []}, {"cut": 61, "max_m": "1/512", "minimum_pool_size": 171, "heavy": []}, {"cut": 23, "max_m": "1/256", "minimum_pool_size": 86, "heavy": []}]}
+{"key": "cg73-blind-v1/18/sparse H direct/3", "n": 18, "actual": "NO", "attempts": [{"cut": 95, "max_m": "1/16", "minimum_pool_size": 6, "heavy": []}, {"cut": 53, "max_m": "1/16", "minimum_pool_size": 6, "heavy": []}, {"cut": 85, "max_m": "1/16", "minimum_pool_size": 6, "heavy": []}]}

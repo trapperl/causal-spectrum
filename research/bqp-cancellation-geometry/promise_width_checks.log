@@ -1,0 +1,66 @@
+All 32768 four-bit ANFs of degree <=3, every affine summation order passed
+1000 native circuits matched reference and 50 affine scramblings passed
+n flip wires gates terms scope_lower_bound V2 remaining ranks probability
+4 0 14 39 71 7 NO 9 [0, 8] 15/64
+4 1 14 40 73 7 YES 9 [0, 8] 49/64
+8 0 26 167 319 15 UNRESOLVED 17 [0, 16] 255/1024
+8 1 26 168 321 15 UNRESOLVED 17 [0, 16] 769/1024
+16 0 50 885 1739 31 UNRESOLVED 33 [0, 32] 65535/262144
+16 1 50 886 1741 31 UNRESOLVED 33 [0, 32] 196609/262144
+32 0 98 5369 10675 63 UNRESOLVED 65 [0, 64] 4294967295/17179869184
+32 1 98 5370 10677 63 UNRESOLVED 65 [0, 64] 12884901889/17179869184
+64 0 194 36043 71959 127 UNRESOLVED 129 [0, 128] 18446744073709551615/73786976294838206464
+64 1 194 36044 71961 127 UNRESOLVED 129 [0, 128] 55340232221128654849/73786976294838206464
+128 0 386 254693 509131 255 UNRESOLVED 257 [0, 256] 340282366920938463463374607431768211455/1361129467683753853853498429727072845824
+128 1 386 254694 509133 255 UNRESOLVED 257 [0, 256] 1020847100762815390390123822295304634369/1361129467683753853853498429727072845824
+cohort n i label core_bits method result width entries
+replay 12 20 GAP 48 limit None 18 186448
+replay 12 28 GAP 50 limit None 17 78208
+replay 16 25 GAP 28 table 63/128 7 974
+replay 16 27 GAP 37 table 1025/2048 12 12358
+replay 16 28 GAP 43 table 141/256 11 7358
+replay 16 29 GAP 45 table 65/128 12 16734
+replay 16 30 GAP 27 table 129/256 10 3902
+replay 16 31 GAP 42 table 127/256 11 9998
+replay 16 33 GAP 18 table 63/128 6 414
+replay 16 36 GAP 0 zero 1/2 - -
+replay 20 21 GAP 18 table 261/512 5 206
+replay 20 23 GAP 54 table 16877/32768 12 18582
+replay 20 25 GAP 50 limit None 17 54984
+replay 20 27 GAP 27 table 511/1024 10 4750
+replay 20 28 GAP 19 table 257/512 6 322
+replay 20 30 GAP 77 limit None 17 165376
+replay 20 31 GAP 64 limit None 17 64304
+replay 20 32 GAP 34 table 1/2 11 10270
+replay 20 35 GAP 26 table 17/32 7 1558
+replay 20 36 GAP 0 zero 1/2 - -
+replay 20 38 GAP 0 zero 1/2 - -
+replay 21 [(('GAP', 'limit'), 5), (('GAP', 'table'), 13), (('GAP', 'zero'), 3)]
+fresh 16 28 GAP 0 zero 1/2 - -
+fresh 16 29 GAP 19 table 121/256 6 214
+fresh 16 30 GAP 40 table 127/256 10 6566
+fresh 16 31 GAP 42 table 557/1024 12 15086
+fresh 16 32 GAP 0 zero 1/2 - -
+fresh 16 35 GAP 0 zero 1/2 - -
+fresh 16 36 GAP 0 zero 1/2 - -
+fresh 20 21 GAP 36 table 2035/4096 11 6542
+fresh 20 25 GAP 45 table 1029/2048 13 27774
+fresh 20 26 GAP 40 table 1/2 12 21718
+fresh 20 28 GAP 47 table 127/256 12 16214
+fresh 20 30 GAP 72 limit None 19 126240
+fresh 20 32 GAP 59 limit None 17 59296
+fresh 20 34 GAP 20 table 513/1024 8 1102
+fresh 20 39 GAP 40 table 513/1024 10 5582
+fresh 15 [(('GAP', 'limit'), 2), (('GAP', 'table'), 9), (('GAP', 'zero'), 4)]
+mix 14 18 YES 41 table 3/4 12 19886
+mix 18 16 NO 46 table 511/2048 14 67278
+mix 18 22 YES 51 table 383/512 15 155630
+mix 18 23 NO 24 table 1/4 7 966
+mix 20 12 YES 41 table 771/1024 10 4838
+mix 20 14 YES 0 quadratic 3/4 - -
+mix 20 15 NO 0 quadratic 1/4 - -
+mix 20 16 YES 0 quadratic 3/4 - -
+mix 20 17 YES 43 table 1535/2048 15 162574
+mix 20 20 YES 47 table 387/512 15 86902
+mix 20 21 YES 44 table 1533/2048 12 17870
+mix 11 [(('NO', 'quadratic'), 1), (('NO', 'table'), 2), (('YES', 'quadratic'), 2), (('YES', 'table'), 6)]

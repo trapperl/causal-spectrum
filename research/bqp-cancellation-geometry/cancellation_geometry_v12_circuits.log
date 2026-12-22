@@ -1,0 +1,20 @@
+circuit 9 912 original bits 113 selected 44 width 10
+circuit balanced bits 44 rank 14 pair exponent bound 20 depth 6 peak 836 live 1814 pairs 354024 nodes 87 / 87 prep 0.001 solve 0.124 complete
+circuit greedy bits 44 rank 11 pair exponent bound 18 depth 6 peak 512 live 1147 pairs 215048 nodes 87 / 87 prep 0.002 solve 0.054 complete
+circuit chain bits 44 rank 10 pair exponent bound 11 depth 43 peak 836 live 1559 pairs 15416 nodes 87 / 87 prep 0.001 solve 0.017 complete
+circuit 13 913 original bits 239 selected 138 width 14
+circuit balanced bits 138 rank 24 pair exponent bound 35 depth 8 peak 512 live 1072 pairs 263312 nodes 34 / 275 prep 0.006 solve 0.047 state cap (intermediate)
+circuit greedy bits 138 rank 20 pair exponent bound 31 depth 10 peak 16384 live 17344 pairs 136688 nodes 78 / 275 prep 0.012 solve 0.055 pair cap
+circuit chain bits 138 rank 13 pair exponent bound 14 depth 137 peak 3994 live 7654 pairs 402842 nodes 275 / 275 prep 0.006 solve 0.553 complete
+circuit 13 914 original bits 217 selected 76 width 13
+circuit balanced bits 76 rank 19 pair exponent bound 31 depth 7 peak 1024 live 1280 pairs 265552 nodes 73 / 151 prep 0.003 solve 0.073 state cap (intermediate)
+circuit greedy bits 76 rank 17 pair exponent bound 28 depth 7 peak 10240 live 17624 pairs 2308808 nodes 149 / 151 prep 0.005 solve 0.751 pair cap
+circuit chain bits 76 rank 17 pair exponent bound 18 depth 75 peak 32768 live 56546 pairs 548906 nodes 151 / 151 prep 0.003 solve 0.953 complete
+circuit 17 1112 original bits 283 selected 102 width 22
+circuit balanced bits 102 rank 28 pair exponent bound 43 depth 7 peak 8192 live 13504 pairs 16888 nodes 50 / 203 prep 0.004 solve 0.01 pair cap
+circuit greedy bits 102 rank 25 pair exponent bound 42 depth 7 peak 1024 live 1568 pairs 132288 nodes 61 / 203 prep 0.01 solve 0.042 state cap (intermediate)
+circuit chain bits 102 rank 19 pair exponent bound 20 depth 101 peak 35328 live 52994 pairs 241020 nodes 48 / 203 prep 0.005 solve 0.327 state cap (intermediate)
+circuit 17 2027 original bits 307 selected 146 width 19
+circuit balanced bits 146 rank 30 pair exponent bound 48 depth 8 peak 512 live 816 pairs 132776 nodes 36 / 291 prep 0.008 solve 0.036 state cap (intermediate)
+circuit greedy bits 146 rank 21 pair exponent bound 38 depth 12 peak 16384 live 18752 pairs 132740 nodes 66 / 291 prep 0.016 solve 0.063 pair cap
+circuit chain bits 146 rank 19 pair exponent bound 20 depth 145 peak 34816 live 52226 pairs 347772 nodes 56 / 291 prep 0.013 solve 0.576 state cap (intermediate)

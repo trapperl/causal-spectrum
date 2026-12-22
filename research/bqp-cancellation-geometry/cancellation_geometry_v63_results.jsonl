@@ -1,0 +1,11 @@
+{"kind": "archived", "m": 2, "wires": 9, "cases": 12, "exact": 12, "planes_checked_per_case": 2, "decision_quadratic_sums": 1}
+{"kind": "fresh_dense", "m": 2, "wires": 9, "cases": 6, "exact": 6, "planes_checked_per_case": 2, "decision_quadratic_sums": 1}
+{"kind": "archived", "m": 4, "wires": 17, "cases": 12, "exact": 12, "planes_checked_per_case": 4, "decision_quadratic_sums": 1}
+{"kind": "fresh_dense", "m": 4, "wires": 17, "cases": 6, "exact": 6, "planes_checked_per_case": 4, "decision_quadratic_sums": 1}
+{"kind": "archived", "m": 6, "wires": 25, "cases": 12, "exact": 12, "planes_checked_per_case": 6, "decision_quadratic_sums": 1}
+{"kind": "fresh_dense", "m": 6, "wires": 25, "cases": 6, "exact": 6, "planes_checked_per_case": 6, "decision_quadratic_sums": 1}
+{"kind": "size", "m": 12, "wires": 49, "p": "4097/16384", "decision_quadratic_sums": 1}
+{"kind": "size", "m": 24, "wires": 97, "p": "16777217/67108864", "decision_quadratic_sums": 1}
+{"kind": "size", "m": 48, "wires": 193, "p": "281474976710657/1125899906842624", "decision_quadratic_sums": 1}
+{"kind": "random", "cases": 112, "statevector_matches": 112, "branch_methods": {"constant derivative readout": 68, "quadratic derivative readout": 21, "path differences": 127, "local parity marginal": 7, "cancelled differences": 1}}
+{"kind": "boundary", "quartic_expectation": "7/8", "mixed_derivative_expectation": "3/4"}

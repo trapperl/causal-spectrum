@@ -1,0 +1,45 @@
+TREE_CASE 914 bits 76
+rank-tree rank_bound 1130960 reach_bound 1010128 tightened cuts 25
+rank-tree bound 1130960 rank 16 join exponent 17 depth 61 peak 32768 pairs 513584 solve 0.782 complete
+reach-tree prep 0.205
+reach-tree rank_bound 1202532 reach_bound 333796 tightened cuts 37
+reach-tree bound 1202532 rank 16 join exponent 18 depth 60 peak 4208 pairs 146960 solve 0.175 complete
+reach-tree local history [('rankrot', 76, 309220, 0), ('axis', 74, 284644, 1), ('axis', 72, 272356, 2)] prep 0.334
+reach-tree local rank_bound 1096036 reach_bound 272356 tightened cuts 32
+reach-tree local bound 1096036 rank 16 join exponent 18 depth 56 peak 3720 pairs 119642 solve 0.12 complete
+TREE_CASE 1112 bits 102
+rank-tree rank_bound 18249904 reach_bound 10422448 tightened cuts 25
+rank-tree bound 18249904 rank 19 join exponent 20 depth 79 peak 26624 pairs 261996 solve 0.264 state cap (intermediate)
+reach-tree prep 0.564
+reach-tree rank_bound 19570396 reach_bound 10333916 tightened cuts 29
+reach-tree bound 19570396 rank 19 join exponent 20 depth 82 peak 26624 pairs 259756 solve 0.245 state cap (intermediate)
+reach-tree local history [('axis', 100, 10006236, 1), ('axis', 98, 9219796, 2), ('axis', 96, 8418000, 3)] prep 0.536
+reach-tree local rank_bound 18309840 reach_bound 8418000 tightened cuts 34
+reach-tree local bound 18309840 rank 19 join exponent 20 depth 78 peak 26624 pairs 259756 solve 0.247 state cap (intermediate)
+TREE_CASE 2027 bits 146
+rank-tree rank_bound 22565892 reach_bound 17732804 tightened cuts 34
+rank-tree bound 22565892 rank 19 join exponent 20 depth 120 peak 17408 pairs 317812 solve 0.284 state cap (intermediate)
+reach-tree prep 1.572
+reach-tree rank_bound 24099072 reach_bound 17465536 tightened cuts 41
+reach-tree bound 24099072 rank 19 join exponent 20 depth 122 peak 17408 pairs 306252 solve 0.252 state cap (intermediate)
+reach-tree local history [('copy', 148, 16154828, -1), ('product', 150, 15120640, -2), ('axis', 148, 14592244, -1)] prep 0.722
+reach-tree local rank_bound 25893192 reach_bound 14592244 tightened cuts 49
+reach-tree local bound 25893192 rank 19 join exponent 20 depth 122 peak 21504 pairs 204422 solve 0.182 state cap (intermediate)
+TREE_CASE 1404 bits 196
+rank-tree rank_bound 11025528 reach_bound 4296824 tightened cuts 93
+rank-tree bound 11025528 rank 18 join exponent 20 depth 159 peak 15225 pairs 2490666 solve 2.721 pair cap
+reach-tree prep 1.993
+reach-tree rank_bound 14293724 reach_bound 3840924 tightened cuts 121
+reach-tree bound 14293724 rank 19 join exponent 20 depth 180 peak 16036 pairs 2495736 solve 3.338 pair cap
+reach-tree local history [('axis', 194, 3791772, 1), ('axis', 192, 3742620, 2), ('axis', 190, 3677084, 3)] prep 0.795
+reach-tree local rank_bound 11557596 reach_bound 3677084 tightened cuts 91
+reach-tree local bound 11557596 rank 18 join exponent 20 depth 174 peak 14942 pairs 2450484 solve 3.185 complete
+TREE_CASE 1502 bits 110
+rank-tree rank_bound 788140 reach_bound 633004 tightened cuts 22
+rank-tree bound 788140 rank 14 join exponent 15 depth 93 peak 5740 pairs 299154 solve 0.343 complete
+reach-tree prep 0.406
+reach-tree rank_bound 827276 reach_bound 630796 tightened cuts 27
+reach-tree bound 827276 rank 14 join exponent 15 depth 97 peak 5740 pairs 293404 solve 0.355 complete
+reach-tree local history [('axis', 108, 589832, 1), ('axis', 106, 561160, 2), ('axis', 104, 524296, 3)] prep 0.383
+reach-tree local rank_bound 671624 reach_bound 524296 tightened cuts 24
+reach-tree local bound 671624 rank 14 join exponent 15 depth 92 peak 5740 pairs 258472 solve 0.326 complete

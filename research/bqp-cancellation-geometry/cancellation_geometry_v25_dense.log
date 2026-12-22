@@ -1,0 +1,4 @@
+RANDOM 12 same True moves 0 stats {'axis batches': 0, 'rank probes': 259, 'kernel draws': 32, 'low rank': 0} prep 0.0023
+RANDOM 16 same True moves 0 stats {'axis batches': 0, 'rank probes': 292, 'kernel draws': 32, 'low rank': 0} prep 0.004
+RANDOM 24 same True moves 0 stats {'axis batches': 0, 'rank probes': 408, 'kernel draws': 32, 'low rank': 0} prep 0.0119
+RANDOM 32 same True moves 0 stats {'axis batches': 0, 'rank probes': 732, 'kernel draws': 32, 'low rank': 0} prep 0.0284

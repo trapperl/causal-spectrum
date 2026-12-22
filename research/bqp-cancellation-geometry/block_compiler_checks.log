@@ -1,0 +1,45 @@
+280 random signed counts against enumeration, splits 393 parity probes 10900 failed local searches 379
+54 scrambled direct sums with extra linear and pair terms, two width settings
+20 scrambled indecomposable forms remained intact
+Native simulation matches 1650 {'adaptive': 519, 'blocks': 10, 'direct': 951, 'inconsistent': 170}
+Combined work 11778 preview visits 1243 abandoned previews 10 matrix rows 14376
+Without preview inputs with hidden splits 6
+Without preview work 29716
+Without preview matrix rows 30950
+Without preview decompositions 146
+Without preview hidden splits 15
+Without preview links 172
+Without preview search attempts 9
+Without preview unsuccessful searches 6
+Without preview parity probes 777
+Without preview splits 12
+Without preview local assignments 19584
+Without preview local quadratic sums 676
+Without preview edge entries 1120
+Without preview bag assignments 1378
+Median seconds for all 1650 inputs over three trials, adaptive 0.716 without preview 0.8522 combined 0.7762
+Both 22-test archives retained via nested route
+Combined 2 blocks work 106
+Links 2 gates 35 matrix rows 443 first width 5 contracted width 5 work 97
+Combined 3 blocks work 82
+Links 3 gates 53 matrix rows 1592 first width 7 contracted width 3 work 73
+Combined 4 blocks work 124
+Links 4 gates 71 matrix rows 3205 first width 8 contracted width 4 work 115
+Earlier adaptive planner 4 sums 10 calls 35
+Combined 6 blocks work 210
+Links 6 gates 107 matrix rows 11181 first width 10 contracted width 4 work 201
+Earlier adaptive planner 6 sums 226 calls 669
+Combined 8 blocks work 294
+Links 8 gates 143 matrix rows 22911 first width 12 contracted width 4 work 285
+Earlier adaptive planner 8 sums 53 calls 219
+Combined 10 blocks work 378
+Links 10 gates 179 matrix rows 43303 first width 14 contracted width 4 work 369
+Earlier adaptive planner 10 declined joint evaluation cap
+Combined 12 blocks work 462
+Links 12 gates 215 matrix rows 76504 first width 16 contracted width 4 work 453
+Combined 16 blocks work 628
+Links 16 gates 287 matrix rows 177946 first width 20 contracted width 4 work 619
+Combined 18 blocks work 714
+Links 18 gates 323 matrix rows 258501 first width 22 contracted width 4 work 705
+Abandoned trial charged, final work 342 of 462
+Budget and dimension exits verified

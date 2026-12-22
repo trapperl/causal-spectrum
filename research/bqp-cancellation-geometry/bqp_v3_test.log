@@ -1,0 +1,72 @@
+PASS: 350 random circuits: Pauli, quotient, hybrid and diagram cross-checked against statevector; 210 also tensor.
+
+Connected 1,000-qubit parity chain: 1999 gates
+  pauli        p=1/2                      peak=       1 work=     1,000  0.010s
+  tensor       p=1/2                      peak=      64 work=    79,924  1.778s
+  diagram      BUDGET EXCEEDED: decision diagram wire limit is 600 (0.003s)
+  statevector  BUDGET EXCEEDED: statevector exceeded 262144 amplitudes (0.454s)
+
+400-qubit biased non-Clifford circuit: 1197 gates
+  pauli        p=3/4                      peak=       4 work=     1,210  0.007s
+  tensor       p=3/4                      peak=      64 work=    38,244  0.628s
+  diagram      BUDGET EXCEEDED: decision diagram reached 100000 nodes (0.437s)
+  statevector  BUDGET EXCEEDED: statevector exceeded 262144 amplitudes (0.517s)
+
+300-qubit structured Toffoli chain: 899 gates
+  pauli        p=1                        peak=       1 work=       600  0.004s
+  tensor       p=1                        peak=     256 work=    95,412  0.215s
+  diagram      p=1                        peak=     302 work=       302  0.002s
+  statevector  BUDGET EXCEEDED: statevector exceeded 262144 amplitudes (0.230s)
+
+22-qubit random mixed-gate stress test: 342 gates
+  pauli        BUDGET EXCEEDED: Pauli expansion exceeded 100000 terms (0.432s)
+  tensor       BUDGET EXCEEDED: tensor needs width 9 (262144 entries) or exceeds work budget (0.269s)
+  diagram      BUDGET EXCEEDED: decision diagram reached 100000 nodes (1.113s)
+  statevector  BUDGET EXCEEDED: statevector exceeded 262144 amplitudes (0.353s)
+
+26-qubit promised stress circuit: exact p in [3/4, 1], answer YES; peak=8; work=47; 0.002s
+
+36-qubit random Toffoli network with hidden +X symmetry: 388 gates
+  pauli        BUDGET EXCEEDED: Pauli expansion exceeded 100000 terms (0.243s)
+  quotient     p=1                        peak=       1 work=         0  0.005s
+  tensor       BUDGET EXCEEDED: tensor needs width 9 (262144 entries) or exceeds work budget (0.280s)
+  diagram      p=1                        peak=      39 work=        38  0.001s
+  certified nullity bound: 0
+
+48-qubit encoded non-stabilizer state: 820 gates
+  pauli        BUDGET EXCEEDED: Pauli expansion exceeded 100000 terms (0.159s)
+  quotient     p=3/4                      peak=       1 work=       809  0.176s
+  tensor       BUDGET EXCEEDED: tensor needs width 9 (262144 entries) or exceeds work budget (0.827s)
+  diagram      BUDGET EXCEEDED: decision diagram reached 100000 nodes (1.051s)
+  certified nullity bound: 3; at most 64 logical Pauli classes
+  promised high-nullity family: 36 true nullity at midpoint, acceptance=16777215/16777216, tensor peak=64
+  promised high-nullity family: 120 true nullity at midpoint, acceptance=1208925819614629174706175/1208925819614629174706176, tensor peak=64
+
+159-wire high-nullity promised family: 474 gates
+  pauli        BUDGET EXCEEDED: Pauli expansion exceeded 100000 terms (0.793s)
+  quotient     BUDGET EXCEEDED: Pauli expansion exceeded 100000 terms (3.236s)
+  hybrid       p=1208925819614629174706175/1208925819614629174706176 peak=       2 work=       423  0.048s
+  hybrid certified decision: [3/4,1], peak=2, work=5
+  product-magic invariant stress: 36 of 36 dimensions untracked
+  unstructured circuit invariant stress: 22 of 22 dimensions untracked
+
+Unstructured stress, quotient engine: 342 gates
+  quotient     BUDGET EXCEEDED: Pauli expansion exceeded 100000 terms (0.473s)
+  hybrid       BUDGET EXCEEDED: Pauli expansion exceeded 100000 terms (2.481s)
+
+Promised mirrored stress circuit, after exact cancellation: 1 gates
+  pauli        p=1                        peak=       1 work=         1  0.000s
+
+Perturbed echo 100: 239 gates, exact p=7/128
+  pauli: Pauli expansion exceeded 100000 terms
+  quotient: certified [1/64,7/64], peak=815
+  hybrid: certified [1/64,7/64], peak=815
+
+Perturbed echo 101: 285 gates, exact p=8363/65536
+  pauli: Pauli expansion exceeded 100000 terms
+  quotient: Pauli expansion exceeded 100000 terms
+  hybrid: Pauli expansion exceeded 100000 terms
+
+Remaining exact methods on promised echo: 285 gates
+  tensor       BUDGET EXCEEDED: tensor needs width 9 (262144 entries) or exceeds work budget (0.223s)
+  diagram      BUDGET EXCEEDED: decision diagram reached 100000 nodes (1.008s)

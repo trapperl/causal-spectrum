@@ -1,0 +1,4 @@
+earlier noise case sat sat {'reasons': 20, 'splits': 0, 'free': 14}
+earlier noise case unsat unsat {'reasons': 20, 'splits': 0, 'free': 14}
+65535 nonempty four-bit tables by factor count {4: 81, 3: 324, 2: 2196, 1: 62934}
+600 random networks {'sat': 461, 'unsat': 132, 'unknown': 7}

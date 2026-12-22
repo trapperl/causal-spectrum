@@ -1,0 +1,69 @@
+PASS 2024 exact DP and candidate checks
+
+CASE dense bits 24 terms 536
+chain bound 880 rank 6 join exponent 7 depth 23 peak 29 pairs 456 solve 0.003 complete
+greedy bound 668 rank 5 join exponent 8 depth 7 peak 14 pairs 496 solve 0.002 complete
+DP prep 0.03
+DP bound 344 rank 5 join exponent 6 depth 7 peak 8 pairs 334 solve 0.002 complete
+targeted history [] proposals {'product': 8, 'rectangle': 7, 'rotation': 12} prep 0.198
+targeted bound 344 rank 5 join exponent 6 depth 7 peak 8 pairs 334 solve 0.002 complete
+random history [] proposals {'product': 8, 'rectangle': 8, 'rotation': 12} prep 0.2
+random bound 344 rank 5 join exponent 6 depth 7 peak 8 pairs 334 solve 0.002 complete
+
+CASE dense bits 48 terms 4144
+chain bound 6368 rank 9 join exponent 10 depth 47 peak 132 pairs 3682 solve 0.053 complete
+greedy bound 88352 rank 8 join exponent 16 depth 6 peak 128 pairs 28268 solve 0.037 complete
+DP prep 1.091
+DP bound 2480 rank 7 join exponent 8 depth 15 peak 94 pairs 1850 solve 0.031 complete
+targeted history [] proposals {'product': 8, 'rectangle': 8, 'rotation': 12} prep 5.869
+targeted bound 2480 rank 7 join exponent 8 depth 15 peak 94 pairs 1850 solve 0.032 complete
+random history [] proposals {'product': 8, 'rectangle': 8, 'rotation': 12} prep 6.764
+random bound 2480 rank 7 join exponent 8 depth 15 peak 94 pairs 1850 solve 0.029 complete
+
+CASE dense bits 72 terms 13896
+chain bound 27104 rank 11 join exponent 12 depth 71 peak 608 pairs 16320 solve 0.497 complete
+greedy bound 4354992 rank 11 join exponent 22 depth 7 peak 1117 pairs 655056 solve 0.355 complete
+DP prep 9.07
+DP bound 7712 rank 8 join exponent 10 depth 21 peak 122 pairs 5324 solve 0.149 complete
+targeted history [('rotation', 72, 6688, 0)] proposals {'product': 16, 'rectangle': 16, 'rotation': 24} prep 64.987
+targeted bound 6688 rank 7 join exponent 9 depth 21 peak 122 pairs 5146 solve 0.145 complete
+
+CASE random sparse bits 12 terms 36
+chain bound 1168 rank 11 join exponent 9 depth 11 peak 198 pairs 1022 solve 0.002 complete
+greedy bound 2376 rank 10 join exponent 11 depth 4 peak 87 pairs 1720 solve 0.001 complete
+DP prep 0.001
+DP bound 612 rank 10 join exponent 8 depth 7 peak 87 pairs 524 solve 0.001 complete
+targeted history [] proposals {'product': 8, 'rectangle': 5, 'rotation': 12} prep 0.01
+targeted bound 612 rank 10 join exponent 8 depth 7 peak 87 pairs 524 solve 0.001 complete
+random history [] proposals {'product': 8, 'rectangle': 4, 'rotation': 12} prep 0.01
+random bound 612 rank 10 join exponent 8 depth 7 peak 87 pairs 524 solve 0.001 complete
+
+CASE random sparse bits 18 terms 54
+chain bound 34960 rank 18 join exponent 14 depth 17 peak 4032 pairs 25872 solve 0.039 complete
+greedy bound 263588 rank 17 join exponent 18 depth 5 peak 830 pairs 213924 solve 0.045 complete
+DP prep 0.003
+DP bound 10032 rank 18 join exponent 13 depth 9 peak 409 pairs 9730 solve 0.006 complete
+targeted history [] proposals {'product': 8, 'rectangle': 1, 'rotation': 12} prep 0.022
+targeted bound 10032 rank 18 join exponent 13 depth 9 peak 409 pairs 9730 solve 0.006 complete
+random history [] proposals {'product': 8, 'rectangle': 2, 'rotation': 12} prep 0.023
+random bound 10032 rank 18 join exponent 13 depth 9 peak 409 pairs 9730 solve 0.006 complete
+
+CASE random sparse bits 24 terms 72
+chain bound 281936 rank 22 join exponent 17 depth 23 peak 27362 pairs 183880 solve 0.348 complete
+greedy bound 16843664 rank 21 join exponent 24 depth 5 peak 25024 pairs 66448 solve 0.047 pair cap
+DP prep 0.006
+DP bound 151476 rank 18 join exponent 16 depth 12 peak 16851 pairs 117876 solve 0.125 complete
+targeted history [] proposals {'product': 8, 'rotation': 12} prep 0.041
+targeted bound 151476 rank 18 join exponent 16 depth 12 peak 16851 pairs 117876 solve 0.124 complete
+random history [] proposals {'product': 8, 'rotation': 12} prep 0.037
+random bound 151476 rank 18 join exponent 16 depth 12 peak 16851 pairs 117876 solve 0.155 complete
+
+CASE random sparse bits 30 terms 90
+chain bound 9521744 rank 27 join exponent 22 depth 29 peak 30208 pairs 124156 solve 0.182 state cap (intermediate)
+greedy bound 1073824748 rank 26 join exponent 30 depth 5 peak 256 pairs 66144 solve 0.03 state cap (intermediate)
+DP prep 0.012
+DP bound 2384748 rank 23 join exponent 20 depth 15 peak 1024 pairs 1050816 solve 0.143 state cap (intermediate)
+targeted history [] proposals {'product': 8, 'rotation': 12} prep 0.067
+targeted bound 2384748 rank 23 join exponent 20 depth 15 peak 1024 pairs 1050816 solve 0.144 state cap (intermediate)
+random history [] proposals {'product': 8, 'rotation': 12} prep 0.068
+random bound 2384748 rank 23 join exponent 20 depth 15 peak 1024 pairs 1050816 solve 0.142 state cap (intermediate)

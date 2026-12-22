@@ -1,0 +1,2 @@
+{"test": "conditional", "target": 32, "found": 0, "elapsed_with_verification_s": 2.7138131720003003, "witnesses": {}}
+{"test": "unrestricted_degree_three_on_remainder", "target": 32, "found": 0, "elapsed_with_verification_s": 0.7882145169996875, "witnesses": {}}

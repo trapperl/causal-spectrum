@@ -1,0 +1,30 @@
+CHAIN 1 n 8 truth -16 start (2, 0, 16, 28) known (2, 0, 16, 28)
+  original shape (2, 0, 16, 28) eligible 1 cleared 1 left 8 work 0 exact True moves 0 external 0 prep 0 solve 0.0006
+  R23 shape (0, 0, 11, 20) eligible 1 cleared 1 left 8 work 0 exact True moves 2 external 0 prep 0.0032 solve 0.0004
+  shear shape (0, -3, 3, 23) eligible 1 cleared 1 left 4 work 0 exact True moves 3 external 0 prep 0.0217 solve 0.0002
+  ideal shape (0, -3, 4, 20) eligible 1 cleared 1 left 4 work 0 exact True moves 3 external 2 prep 0.0209 solve 0.0001
+CHAIN 2 n 16 truth 384 start (12, 0, 33, 60) known (8, 0, 32, 58)
+  original shape (12, 0, 33, 60) eligible 1 cleared 1 left 16 work 0 exact True moves 0 external 0 prep 0 solve 0.0023
+  R23 shape (6, 0, 22, 49) eligible 1 cleared 1 left 16 work 0 exact True moves 4 external 0 prep 0.0187 solve 0.002
+  shear shape (0, 0, 15, 44) eligible 1 cleared 1 left 16 work 0 exact True moves 6 external 0 prep 0.0704 solve 0.0026
+  ideal shape (0, -6, 12, 43) eligible 2 cleared 2 left 8 work 0 exact True moves 6 external 2 prep 0.112 solve 0.0004
+CHAIN 3 n 24 truth -2048 start (18, 0, 50, 87) known (10, 0, 48, 83)
+  original shape (18, 0, 50, 87) eligible 1 cleared 1 left 24 work 1 exact True moves 0 external 0 prep 0 solve 0.013
+  R23 shape (13, 0, 37, 71) eligible 1 cleared 1 left 24 work 3 exact True moves 6 external 0 prep 0.0491 solve 0.0141
+  shear shape (2, -1, 28, 60) eligible 1 cleared 1 left 22 work 1 exact True moves 9 external 0 prep 0.2234 solve 0.0089
+  ideal shape (0, -2, 20, 60) eligible 2 cleared 2 left 22 work 2 exact True moves 9 external 5 prep 0.2286 solve 0.0112
+CHAIN 4 n 32 truth 0 start (26, 0, 67, 121) known (14, 0, 64, 115)
+  original shape (26, 0, 67, 121) eligible 1 cleared 1 left 32 work 5 exact True moves 0 external 0 prep 0 solve 0.0221
+  R23 shape (20, 0, 52, 96) eligible 1 cleared 1 left 32 work 5 exact True moves 8 external 0 prep 0.11 solve 0.0091
+  shear shape (6, -2, 35, 102) eligible 1 cleared 1 left 28 work 4 exact True moves 12 external 0 prep 0.345 solve 0.0109
+  ideal shape (4, -10, 29, 98) eligible 2 cleared 2 left 22 work 3 exact True moves 12 external 7 prep 0.592 solve 0.0055
+CHAIN 6 n 48 truth 0 start (44, 0, 101, 183) known (24, 0, 96, 173)
+  original shape (44, 0, 101, 183) eligible 1 cleared 1 left 48 work 54 exact True moves 0 external 0 prep 0 solve 0.2172
+  R23 shape (40, -2, 78, 157) eligible 1 cleared 1 left 46 work 64 exact False moves 12 external 0 prep 0.9783 solve 0.1295
+  shear shape (11, -2, 57, 129) eligible 1 cleared 1 left 46 work 64 exact False moves 18 external 0 prep 0.9112 solve 0.1404
+  ideal shape (3, -5, 49, 122) eligible 5 cleared 5 left 40 work 14 exact True moves 18 external 11 prep 1.2921 solve 0.0398
+CHAIN 8 n 64 truth 0 start (64, 0, 135, 243) known (36, 0, 128, 229)
+  original shape (64, 0, 135, 243) eligible 1 cleared 1 left 64 work 64 exact False moves 0 external 0 prep 0 solve 0.2188
+  R23 shape (52, 0, 105, 216) eligible 1 cleared 1 left 64 work 64 exact False moves 16 external 0 prep 0.9607 solve 0.2273
+  shear shape (25, -1, 87, 180) eligible 1 cleared 1 left 62 work 64 exact False moves 23 external 0 prep 1.5689 solve 0.229
+  ideal shape (2, -9, 62, 176) eligible 7 cleared 8 left 52 work 64 exact False moves 24 external 13 prep 2.7028 solve 0.1654

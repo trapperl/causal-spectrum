@@ -1,0 +1,5 @@
+development 5 before unknown, after sat {'blocks': 5, 'patterns': 20, 'symbols': 15, 'splits': 10}
+first block Alphabet(positions=(0, 1), classes=(((0, 0), (0, 1)), ((1, 0),), ((1, 1),)), tests=((0, (0, 0, 0, 0), (0, 0), (1, 0)), (0, (0, 0, 0, 1), (1, 0), (1, 1))))
+development 8 before unknown, after sat {'blocks': 8, 'patterns': 32, 'symbols': 24, 'splits': 16}
+development 11 before unknown, after sat {'blocks': 11, 'patterns': 44, 'symbols': 33, 'splits': 22}
+1000 enumerated networks {('original', 'unsat'): 150, ('original', 'sat'): 826, ('alphabet', 'sat'): 12, ('events', 'unknown'): 11, ('events', 'sat'): 1}

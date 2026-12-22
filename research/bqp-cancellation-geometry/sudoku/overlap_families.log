@@ -1,0 +1,22 @@
+thirteen 471 before 0 of 41170
+thirteen 471 overlap 0 of 41170
+thirteen 471 combined 41170 of 41170 conditional cases 13
+thirteen 714 counts 41170 of 41170 conditional cases 13
+thirteen feasible control 4 no moves
+seventeen 471 before 0 of 109912
+seventeen 471 combined 109912 of 109912 shortest length, count, multiplicity (5, 34, 10)
+seventeen 714 counts 109912 of 109912 shortest length, count, multiplicity (5, 34, 10)
+seventeen feasible control 6 no moves
+layers 471 conditional 0 of 336005
+layers 471 counts 336005 of 336005 parts region sizes [13, 13]
+layers 714 counts 336005 of 336005 parts region sizes [13, 13]
+bridge 471 conditional 293260 of 293260 weighted terms, odd lengths (18, [5, 7])
+bridge 714 conditional 293260 of 293260 weighted terms, odd lengths (14, [5, 7])
+thirteen verified, tamper rejected cases 13
+seventeen verified, tamper rejected length, count, multiplicity (5, 34, 10)
+layers verified, tamper rejected region sizes [13, 13]
+bridge verified, tamper rejected terms, odd lengths (18, [5, 7])
+thirteen counts only conditional 41170 of 41170
+seventeen counts only shortest 109912 of 109912
+layers counts only parts 336005 of 336005
+bridge counts only peel 293260 of 293260

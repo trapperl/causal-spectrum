@@ -1,0 +1,30 @@
+CIRCUIT 912 n 42 start (25, -1, 38, 125)
+  original score (25, -1, 38, 125) left 40 moves 0 external 0 work 64 exact False interval 0.0 1.0 prep 0 solve 0.289
+  R23 score (15, -1, 34, 122) left 40 moves 3 external 0 work 29 exact True interval 0.16015625 0.16015625 prep 0.081 solve 0.152
+  propagate score (25, -1, 38, 125) left 40 moves 0 external 0 work 64 exact False interval 0.0 1.0 prep 0.009 solve 0.275
+  shear score (21, -1, 36, 122) left 40 moves 3 external 0 work 47 exact True interval 0.16015625 0.16015625 prep 0.047 solve 0.201
+  ideal score (20, -1, 35, 126) left 40 moves 3 external 1 work 32 exact True interval 0.16015625 0.16015625 prep 0.111 solve 0.169
+CIRCUIT 914 n 54 start (106, -2, 89, 220)
+  original score (106, -2, 89, 220) left 50 moves 0 external 0 work 19 exact True interval 0.232421875 0.232421875 prep 0 solve 0.197
+  R23 score (105, -2, 84, 217) left 50 moves 3 external 0 work 27 exact True interval 0.232421875 0.232421875 prep 0.149 solve 0.244
+  propagate score (103, -2, 87, 218) left 50 moves 1 external 1 work 19 exact True interval 0.232421875 0.232421875 prep 0.05 solve 0.195
+  shear score (102, -2, 85, 215) left 50 moves 3 external 0 work 64 exact False interval 0.0 1.0 prep 0.067 solve 0.488
+  ideal score (91, -4, 81, 216) left 48 moves 3 external 3 work 19 exact True interval 0.232421875 0.232421875 prep 0.264 solve 0.184
+CIRCUIT 1612 n 64 start (191, -8, 108, 258)
+  original score (191, -8, 108, 258) left 52 moves 0 external 0 work 7 exact True interval 0.12109375 0.12109375 prep 0 solve 0.076
+  R23 score (191, -9, 108, 257) left 52 moves 2 external 0 work 7 exact True interval 0.12109375 0.12109375 prep 0.686 solve 0.086
+  propagate score (179, -8, 106, 243) left 52 moves 8 external 8 work 6 exact True interval 0.12109375 0.12109375 prep 0.384 solve 0.068
+  shear score (190, -8, 107, 256) left 52 moves 3 external 0 work 12 exact True interval 0.12109375 0.12109375 prep 0.042 solve 0.094
+  ideal score (145, -9, 100, 242) left 52 moves 3 external 3 work 7 exact True interval 0.12109375 0.12109375 prep 0.441 solve 0.071
+CIRCUIT 1613 n 64 start (83, -3, 49, 183)
+  original score (83, -3, 49, 183) left 58 moves 0 external 0 work 64 exact False interval 0.0 1.0 prep 0 solve 0.48
+  R23 score (80, -8, 47, 181) left 54 moves 3 external 0 work 64 exact False interval 0.0 1.0 prep 0.635 solve 0.475
+  propagate score (70, -3, 48, 175) left 58 moves 3 external 3 work 64 exact False interval 0.0 1.0 prep 0.112 solve 0.47
+  shear score (81, -3, 49, 182) left 58 moves 1 external 0 work 64 exact False interval 0.0 1.0 prep 0.015 solve 0.46
+  ideal score (77, -5, 50, 181) left 56 moves 3 external 3 work 64 exact False interval 0.0 1.0 prep 0.119 solve 0.456
+CIRCUIT 1402 n 16 start (0, -2, 17, 26)
+  original score (0, -2, 17, 26) left 13 moves 0 external 0 work 0 exact True interval 0.25 0.25 prep 0 solve 0.0
+  R23 score (0, -3, 7, 17) left 11 moves 3 external 0 work 0 exact True interval 0.25 0.25 prep 0.01 solve 0.0
+  propagate score (0, -5, 7, 14) left 9 moves 6 external 6 work 0 exact True interval 0.25 0.25 prep 0.035 solve 0.0
+  shear score (0, -2, 16, 25) left 13 moves 1 external 0 work 0 exact True interval 0.25 0.25 prep 0.012 solve 0.0
+  ideal score (0, -9, 5, 16) left 5 moves 3 external 3 work 0 exact True interval 0.25 0.25 prep 0.025 solve 0.0

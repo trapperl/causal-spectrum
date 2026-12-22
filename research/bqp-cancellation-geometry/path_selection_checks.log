@@ -1,0 +1,13 @@
+Rank, node, work and prefix limits, unsupported circuits and constants checked
+One active label, wires / splits / rank 8 8 2
+One active label, wires / splits / rank 32 32 2
+One active label, wires / splits / rank 64 64 2
+One active label, wires / splits / rank 128 128 2
+Flat support, exponent / certified support floor / hybrid rank 8 7 2
+Flat support, exponent / certified support floor / hybrid rank 32 111429954 2
+Flat support, exponent / certified support floor / hybrid rank 64 478588005199832894 2
+Exhaustive coordinate maxima and all leaves, nonzero gradients / with selectors 33 33
+22 tests NO rank 2 probes 34 nodes 17964 interval 0.2114887237548828 0.2114887237548828 choices [('extension', 0, 0)]
+22 tests YES rank 3 probes 51 nodes 88149 interval 0.6789367068539894 0.7094740564193924 choices [('extension', 0, 0), ('extension', 5, 1)]
+Weighted family, 12 data bits, rank 1 nodes 68616
+Native panel {'total': 700, 'splits': 1192, 'extension': 524, 'promised': 226, 'solved': 226, 'rank1': 221, 'maxrank': 2, 'nonpoint': 108, 'coordinate': 4}

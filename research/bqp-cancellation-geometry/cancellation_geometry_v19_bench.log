@@ -1,0 +1,23 @@
+FAMILY 12 4 inferred sizes [12, 12, 12, 12] correct groups True
+MANUFACTURED 12 4 mode False bits 54 lift 3 details [(5, 1), (5, 1), (5, 1)] gap -15728640 hits 0 miss 4 gauss 1536 pairs 16 peak 4 prep 0.008 sec 0.102 reason complete
+MANUFACTURED 12 4 mode True bits 54 lift 3 details [(5, 1), (5, 1), (5, 1)] gap -15728640 hits 1 miss 3 gauss 1024 pairs 16 peak 4 prep 0.008 sec 0.07 reason complete
+ORIGINAL 12 4 reason complete hits 1 gauss 1024 pairs 16 sec 0.067
+FAMILY 16 4 inferred sizes [16, 16, 16, 16] correct groups True
+MANUFACTURED 16 4 mode False bits 70 lift 3 details [(7, 1), (7, 1), (7, 1)] gap 21743271936 hits 0 miss 1 gauss 8 pairs 396531 peak 512 prep 0.017 sec 0.169 reason complete
+MANUFACTURED 16 4 mode True bits 70 lift 3 details [(7, 1), (7, 1), (7, 1)] gap 21743271936 hits 0 miss 1 gauss 8 pairs 396531 peak 512 prep 0.017 sec 0.167 reason complete
+ORIGINAL 16 4 reason complete hits 1 gauss 32 pairs 3 sec 0.091
+FAMILY 20 4 inferred sizes [20, 20, 20, 20] correct groups True
+MANUFACTURED 20 4 mode False bits 86 lift 3 details [(9, 1), (9, 1), (9, 1)] gap None hits 0 miss 0 gauss 0 pairs 4368 peak 2048 prep 0.041 sec 0.095 reason pair cap
+MANUFACTURED 20 4 mode True bits 86 lift 3 details [(9, 1), (9, 1), (9, 1)] gap None hits 0 miss 0 gauss 0 pairs 4368 peak 2048 prep 0.041 sec 0.088 reason pair cap
+ORIGINAL 20 4 reason complete hits 1 gauss 32 pairs 8 sec 0.193
+FAMILY 24 8 inferred sizes [24, 24, 24, 24, 24, 24, 24, 24] correct groups True
+MANUFACTURED 24 8 mode False bits 206 lift 7 details [(11, 1), (11, 1), (11, 1), (11, 1), (11, 1), (11, 1), (11, 1)] gap None hits 0 miss 0 gauss 0 pairs 16888 peak 8192 prep 0.349 sec 0.431 reason pair cap
+MANUFACTURED 24 8 mode True bits 206 lift 7 details [(11, 1), (11, 1), (11, 1), (11, 1), (11, 1), (11, 1), (11, 1)] gap None hits 0 miss 0 gauss 0 pairs 16888 peak 8192 prep 0.349 sec 0.414 reason pair cap
+ORIGINAL 24 8 reason complete hits 5 gauss 32 pairs 58 sec 1.312
+FAMILY 32 8 inferred sizes [32, 32, 32, 32, 32, 32, 32, 32] correct groups True
+MANUFACTURED 32 8 mode False bits 270 lift 7 details [(15, 1), (15, 1), (15, 1), (15, 1), (15, 1), (15, 1), (15, 1)] gap None hits 0 miss 0 gauss 0 pairs 131960 peak 512 prep 1.072 sec 1.242 reason state cap (intermediate)
+MANUFACTURED 32 8 mode True bits 270 lift 7 details [(15, 1), (15, 1), (15, 1), (15, 1), (15, 1), (15, 1), (15, 1)] gap None hits 0 miss 0 gauss 0 pairs 131960 peak 512 prep 1.072 sec 1.194 reason state cap (intermediate)
+ORIGINAL 32 8 reason complete hits 5 gauss 32 pairs 46 sec 3.756
+REUSE 16 8 gap 472769874482845188096 hits 7 misses 1 gauss 8 without 64 reason complete
+REUSE 24 12 gap 5444517870735015415413993718908291383296 hits 11 misses 1 gauss 8 without 96 reason complete
+REUSE 32 16 gap -2114998978351770626574697523371808380615742116303269046962594338438726625001472 hits 15 misses 1 gauss 8 without 128 reason complete

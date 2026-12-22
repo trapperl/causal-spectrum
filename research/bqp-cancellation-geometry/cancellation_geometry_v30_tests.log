@@ -1,0 +1,6 @@
+all_zero_without_selector = 3
+block_comparisons = 8843
+phases = 1101
+selector_only = 27
+signed_values = 14952
+witness_member_checks = 4148

@@ -1,0 +1,36 @@
+CASE pivot 2 n 16 start width 8 terms 77
+  axis width 8 terms 77 moves 0 stats {'windows': 2} exact True time 0.0006
+  hidden width 7 terms 51 moves 1 stats {'axis batches': 0, 'rank probes': 272, 'pairs proposed': 101, 'charts': 78, 'hidden batches': 1, 'hidden targets': 1} exact True time 0.0285
+CASE pivot 3 n 24 start width 9 terms 135
+  axis width 9 terms 135 moves 0 stats {'windows': 1} exact True time 0.0007
+  hidden width 7 terms 77 moves 2 stats {'axis batches': 0, 'rank probes': 900, 'pairs proposed': 213, 'charts': 116, 'hidden batches': 2, 'hidden targets': 6} exact True time 0.0756
+CASE pivot 4 n 32 start width 9 terms 167
+  axis width 9 terms 167 moves 0 stats {'windows': 6} exact True time 0.0015
+  hidden width 7 terms 103 moves 2 stats {'axis batches': 1, 'rank probes': 1584, 'pairs proposed': 261, 'charts': 115, 'hidden batches': 2, 'hidden targets': 8} exact True time 0.1432
+CASE pivot 6 n 48 start width 11 terms 301
+  axis width 11 terms 301 moves 0 stats {'windows': 1} exact True time 0.0017
+  hidden width 7 terms 155 moves 4 stats {'axis batches': 1, 'rank probes': 5880, 'pairs proposed': 539, 'charts': 186, 'hidden batches': 4, 'hidden targets': 22} exact True time 0.4656
+CASE cross 2 n 16 start width 7 terms 54
+  axis width 7 terms 50 moves 1 stats {'windows': 26, 'external moves': 2} exact True time 0.0025
+  hidden width 7 terms 50 moves 0 stats {'axis batches': 1, 'rank probes': 136, 'pairs proposed': 54, 'charts': 38} exact True time 0.0157
+CASE cross 3 n 24 start width 8 terms 95
+  axis width 7 terms 75 moves 2 stats {'windows': 61, 'external moves': 6} exact True time 0.0058
+  hidden width 7 terms 75 moves 0 stats {'axis batches': 2, 'rank probes': 300, 'pairs proposed': 78, 'charts': 37} exact True time 0.0314
+CASE cross 4 n 32 start width 11 terms 204
+  axis width 7 terms 114 moves 3 stats {'windows': 61, 'external moves': 12} exact True time 0.0087
+  hidden width 7 terms 114 moves 0 stats {'axis batches': 3, 'rank probes': 528, 'pairs proposed': 109, 'charts': 36} exact True time 0.0563
+CASE cross 6 n 48 start width 17 terms 361
+  axis width 7 terms 181 moves 5 stats {'windows': 90, 'external moves': 30} exact True time 0.0199
+  hidden width 7 terms 181 moves 0 stats {'axis batches': 5, 'rank probes': 1176, 'pairs proposed': 111, 'charts': 34} exact True time 0.1088
+CASE dense 2 n 16 start width 15 terms 331
+  axis width 15 terms 331 moves 0 stats {'windows': 0} exact True time 0.001
+  hidden width 15 terms 331 moves 0 stats {'axis batches': 0, 'rank probes': 136, 'pairs proposed': 0, 'charts': 4} exact True time 0.0062
+CASE dense 3 n 24 start width 22 terms 1078
+  axis width 22 terms 1078 moves 0 stats {'windows': 0} exact False time 0.0036
+  hidden width 22 terms 1078 moves 0 stats {'axis batches': 0, 'rank probes': 300, 'pairs proposed': 0, 'charts': 2} exact False time 0.0131
+CASE dense 4 n 32 start width 27 terms 2249
+  axis width 27 terms 2249 moves 0 stats {'windows': 0} exact False time 0.0086
+  hidden width 27 terms 2249 moves 0 stats {'axis batches': 0, 'rank probes': 528, 'pairs proposed': 0, 'charts': 6} exact False time 0.058
+CASE dense 6 n 48 start width 43 terms 7985
+  axis width 43 terms 7985 moves 0 stats {'windows': 0} exact False time 0.0353
+  hidden width 43 terms 8094 moves 1 stats {'axis batches': 0, 'rank probes': 2352, 'pairs proposed': 0, 'charts': 15, 'hidden batches': 1, 'hidden targets': 1} exact False time 0.5764

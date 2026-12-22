@@ -1,0 +1,2 @@
+PASS: 272 exhaustive support masks, 720 small signed sums, 8 planted sign/substitution checks and 2 large signed checks.
+Random comparisons exercised 30 equal and 6 opposite substitutions.

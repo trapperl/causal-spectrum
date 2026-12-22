@@ -1,0 +1,12 @@
+3 charge 1 frozen unknown
+3 charge 1 integer unsat
+3 charge 1 previous unknown
+3 charge 0 frozen unknown
+3 charge 0 integer unknown
+3 charge 0 previous unknown
+4 charge 1 frozen unsat
+4 charge 1 integer unsat
+4 charge 1 previous unsat
+4 charge 0 frozen unknown
+4 charge 0 integer unknown
+4 charge 0 previous unknown

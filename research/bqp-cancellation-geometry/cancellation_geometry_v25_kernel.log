@@ -1,0 +1,8 @@
+KERNEL 2 n 16 {'kernel draws': 192, 'rank probes': 6626, 'low rank': 310} pairs 285 probe 0.1602
+  15 -> 15 terms 331 -> 331 stats {'axis batches': 0, 'rank probes': 6479, 'pairs proposed': 0, 'charts': 4, 'kernel draws': 192, 'low rank': 292, 'pairs kernel': 283, 'kernel charts': 56} exact True time 0.2125
+KERNEL 3 n 24 {'kernel draws': 192, 'rank probes': 37682, 'low rank': 381} pairs 306 probe 0.4921
+  22 -> 18 terms 1078 -> 634 stats {'axis batches': 0, 'rank probes': 116954, 'pairs proposed': 33, 'charts': 52, 'kernel draws': 576, 'low rank': 962, 'pairs kernel': 618, 'kernel charts': 168, 'kernel batches': 2, 'kernel targets': 2, 'hidden batches': 1, 'hidden targets': 1} exact False time 1.6924
+KERNEL 4 n 32 {'kernel draws': 183, 'rank probes': 100000, 'skipped large': 7, 'low rank': 467} pairs 303 probe 1.3671
+  27 -> 25 terms 2249 -> 1750 stats {'axis batches': 0, 'rank probes': 201056, 'pairs proposed': 3, 'charts': 16, 'kernel draws': 367, 'skipped large': 8, 'low rank': 903, 'pairs kernel': 516, 'kernel charts': 112, 'kernel batches': 1, 'kernel targets': 1} exact False time 3.7512
+KERNEL 6 n 48 {'kernel draws': 66, 'skipped large': 17, 'rank probes': 100000, 'low rank': 329} pairs 282 probe 2.5252
+  43 -> 40 terms 7985 -> 6499 stats {'axis batches': 0, 'rank probes': 304704, 'pairs proposed': 10, 'charts': 39, 'hidden batches': 1, 'hidden targets': 1, 'kernel draws': 231, 'skipped large': 59, 'low rank': 936, 'pairs kernel': 538, 'kernel charts': 168, 'kernel batches': 2, 'kernel targets': 3} exact False time 16.2624

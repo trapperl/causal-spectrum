@@ -1,0 +1,100 @@
+
+CASE 912 bits 44
+base rank_bound 20736 reach_bound 20608 tightened cuts 1
+base bound 20736 rank 10 join exponent 11 depth 37 peak 836 pairs 15224 solve 0.016 complete
+rank history [('rotation', 44, 16640, 16640, 0)] prep 0.083 counts {'candidates': 127, 'reused': 5009, 'updated': 2007, 'fresh': 149, 'memo': 4288}
+rank rank_bound 16640 reach_bound 16512 tightened cuts 1
+rank bound 16640 rank 9 join exponent 11 depth 37 peak 256 pairs 11872 solve 0.012 complete
+reachable history [('rotation', 44, 16512, 0)] prep 0.105 counts {'candidates': 127, 'reused': 5009, 'updated': 2007, 'fresh': 149, 'memo': 4288}
+reachable rank_bound 16640 reach_bound 16512 tightened cuts 1
+reachable bound 16640 rank 9 join exponent 11 depth 37 peak 256 pairs 11872 solve 0.012 complete
+
+CASE 914 bits 76
+base rank_bound 1130960 reach_bound 1010128 tightened cuts 25
+base bound 1130960 rank 16 join exponent 17 depth 61 peak 32768 pairs 513584 solve 0.747 complete
+rank history [('copy', 78, 549340, 549340, -1), ('rotation', 78, 434652, 434652, -1), ('product', 80, 393704, 393704, -2)] prep 0.32 counts {'candidates': 201, 'reused': 14962, 'updated': 5213, 'fresh': 225, 'memo': 11051}
+rank rank_bound 393704 reach_bound 320744 tightened cuts 18
+rank bound 393704 rank 13 join exponent 15 depth 61 peak 3212 pairs 146942 solve 0.152 complete
+reachable history [('copy', 78, 388580, -1), ('rankrot', 78, 290276, -1), ('axis', 76, 285792, 0)] prep 0.451 counts {'candidates': 203, 'reused': 14690, 'updated': 5813, 'fresh': 228, 'memo': 11026}
+reachable rank_bound 540128 reach_bound 285792 tightened cuts 41
+reachable bound 540128 rank 14 join exponent 15 depth 60 peak 2232 pairs 93948 solve 0.107 complete
+
+CASE 1112 bits 102
+base rank_bound 18249904 reach_bound 10422448 tightened cuts 25
+base bound 18249904 rank 19 join exponent 20 depth 79 peak 26624 pairs 261996 solve 0.304 state cap (intermediate)
+rank history [('axis', 100, 16545960, 16545960, 1), ('axis', 98, 16021672, 16021672, 2), ('axis', 96, 15726620, 15726620, 3)] prep 0.779 counts {'candidates': 210, 'reused': 18846, 'updated': 9012, 'fresh': 247, 'memo': 14257}
+rank rank_bound 15726620 reach_bound 8867868 tightened cuts 27
+rank bound 15726620 rank 19 join exponent 20 depth 75 peak 34448 pairs 463100 solve 0.589 state cap (intermediate)
+reachable history [('axis', 100, 9541800, 1), ('axis', 98, 9017512, 2), ('axis', 96, 8867868, 3)] prep 1.223 counts {'candidates': 221, 'reused': 19872, 'updated': 9654, 'fresh': 265, 'memo': 14804}
+reachable rank_bound 15726620 reach_bound 8867868 tightened cuts 27
+reachable bound 15726620 rank 19 join exponent 20 depth 75 peak 34448 pairs 463100 solve 0.594 state cap (intermediate)
+
+CASE 2027 bits 146
+base rank_bound 22565892 reach_bound 17732804 tightened cuts 34
+base bound 22565892 rank 19 join exponent 20 depth 120 peak 17408 pairs 317812 solve 0.396 state cap (intermediate)
+rank history [('axis', 144, 22041464, 22041464, 1), ('rankrot', 144, 21517176, 21517176, 1), ('axis', 142, 20730740, 20730740, 2)] prep 1.474 counts {'candidates': 200, 'reused': 29401, 'updated': 7638, 'fresh': 221, 'memo': 20952}
+rank rank_bound 20730740 reach_bound 16319764 tightened cuts 34
+rank bound 20730740 rank 19 join exponent 20 depth 118 peak 20480 pairs 283624 solve 0.353 state cap (intermediate)
+reachable history [('copy', 148, 16684240, -1), ('axis', 146, 15824072, 0), ('product', 148, 14781308, -1)] prep 1.508 counts {'candidates': 201, 'reused': 31076, 'updated': 6743, 'fresh': 230, 'memo': 21262}
+reachable rank_bound 24134480 reach_bound 14781308 tightened cuts 41
+reachable bound 24134480 rank 19 join exponent 20 depth 121 peak 21504 pairs 209026 solve 0.261 state cap (intermediate)
+
+CASE 1401 bits 34
+base rank_bound 15788 reach_bound 13484 tightened cuts 8
+base bound 15788 rank 9 join exponent 10 depth 25 peak 372 pairs 8356 solve 0.01 complete
+rank history [('rankrot', 34, 15276, 15276, 0), ('rotation', 34, 14764, 14764, 0)] prep 0.109 counts {'candidates': 199, 'reused': 5122, 'updated': 3649, 'fresh': 256, 'memo': 4938}
+rank rank_bound 14764 reach_bound 13996 tightened cuts 5
+rank bound 14764 rank 9 join exponent 10 depth 25 peak 512 pairs 9620 solve 0.011 complete
+reachable history [('copy', 36, 12548, -1), ('axis', 34, 11520, 0), ('rotation', 34, 10592, 0)] prep 0.179 counts {'candidates': 198, 'reused': 5431, 'updated': 3471, 'fresh': 251, 'memo': 5009}
+reachable rank_bound 17840 reach_bound 10592 tightened cuts 9
+reachable bound 17840 rank 10 join exponent 12 depth 24 peak 208 pairs 6792 solve 0.007 complete
+
+CASE 1402 bits 26
+base rank_bound 14876 reach_bound 14268 tightened cuts 2
+base bound 14876 rank 10 join exponent 12 depth 18 peak 272 pairs 3094 solve 0.003 complete
+rank history [('rankrot', 26, 12828, 12828, 0), ('rankrot', 26, 10780, 10780, 0), ('rankrot', 26, 9244, 9244, 0)] prep 0.098 counts {'candidates': 218, 'reused': 4244, 'updated': 3606, 'fresh': 253, 'memo': 3679}
+rank rank_bound 9244 reach_bound 8636 tightened cuts 2
+rank bound 9244 rank 9 join exponent 11 depth 18 peak 128 pairs 2048 solve 0.002 complete
+reachable history [('copy', 28, 12132, -1), ('axis', 26, 9396, 0), ('rankrot', 26, 8244, 0)] prep 0.217 counts {'candidates': 189, 'reused': 3823, 'updated': 3424, 'fresh': 227, 'memo': 2965}
+reachable rank_bound 10228 reach_bound 8244 tightened cuts 4
+reachable bound 10228 rank 10 join exponent 11 depth 18 peak 136 pairs 2512 solve 0.002 complete
+
+CASE 1403 bits 110
+base rank_bound 1822620 reach_bound 685964 tightened cuts 37
+base bound 1822620 rank 15 join exponent 16 depth 92 peak 7487 pairs 463970 solve 0.572 complete
+rank history [('copy', 112, 946084, 946084, -1), ('axis', 110, 839580, 839580, 0), ('rotation', 110, 733084, 733084, 0)] prep 0.57 counts {'candidates': 189, 'reused': 20065, 'updated': 7832, 'fresh': 217, 'memo': 14061}
+rank rank_bound 733084 reach_bound 698252 tightened cuts 9
+rank bound 733084 rank 13 join exponent 15 depth 91 peak 7844 pairs 526330 solve 0.637 complete
+reachable history [('axis', 108, 640908, 1), ('axis', 106, 608128, 2), ('axis', 104, 587644, 3)] prep 0.888 counts {'candidates': 172, 'reused': 18487, 'updated': 7461, 'fresh': 204, 'memo': 11256}
+reachable rank_bound 1724300 reach_bound 587644 tightened cuts 36
+reachable bound 1724300 rank 15 join exponent 16 depth 89 peak 5400 pairs 391616 solve 0.526 complete
+
+CASE 1404 bits 196
+base rank_bound 11025528 reach_bound 4296824 tightened cuts 93
+base bound 11025528 rank 18 join exponent 20 depth 159 peak 15225 pairs 2490666 solve 3.228 pair cap
+rank history [('copy', 198, 9026692, 9026692, -1), ('axis', 196, 8304752, 8304752, 0), ('axis', 194, 7682144, 7682144, 1)] prep 1.966 counts {'candidates': 208, 'reused': 43161, 'updated': 10573, 'fresh': 245, 'memo': 28193}
+rank rank_bound 7682144 reach_bound 3640416 tightened cuts 89
+rank bound 7682144 rank 17 join exponent 19 depth 157 peak 14942 pairs 2265182 solve 2.83 complete
+reachable history [('axis', 194, 4033636, 1), ('axis', 192, 3837004, 2), ('axis', 190, 3771468, 3)] prep 2.124 counts {'candidates': 184, 'reused': 39054, 'updated': 10063, 'fresh': 219, 'memo': 22420}
+reachable rank_bound 10401868 reach_bound 3771468 tightened cuts 97
+reachable bound 10401868 rank 18 join exponent 20 depth 156 peak 14942 pairs 2404366 solve 3.143 complete
+
+CASE 1501 bits 19
+base rank_bound 2136 reach_bound 1960 tightened cuts 2
+base bound 2136 rank 7 join exponent 9 depth 13 peak 94 pairs 1182 solve 0.002 complete
+rank history [('rotation', 19, 2008, 2008, 0), ('rotation', 19, 1944, 1944, 0), ('rotation', 19, 1832, 1832, 0)] prep 0.065 counts {'candidates': 200, 'reused': 2503, 'updated': 2526, 'fresh': 253, 'memo': 2774}
+rank rank_bound 1832 reach_bound 1656 tightened cuts 2
+rank bound 1832 rank 7 join exponent 9 depth 13 peak 94 pairs 998 solve 0.001 complete
+reachable history [('rotation', 19, 1832, 0), ('rotation', 19, 1752, 0), ('region-copy', 21, 1708, -1)] prep 0.096 counts {'candidates': 212, 'reused': 2726, 'updated': 2766, 'fresh': 282, 'memo': 2774}
+reachable rank_bound 2460 reach_bound 1708 tightened cuts 5
+reachable bound 2460 rank 7 join exponent 9 depth 14 peak 94 pairs 1250 solve 0.001 complete
+
+CASE 1502 bits 110
+base rank_bound 788140 reach_bound 633004 tightened cuts 22
+base bound 788140 rank 14 join exponent 15 depth 93 peak 5740 pairs 299154 solve 0.384 complete
+rank history [('axis', 108, 681640, 681640, 1), ('rankrot', 108, 648872, 648872, 1), ('axis', 106, 640676, 640676, 2)] prep 0.485 counts {'candidates': 200, 'reused': 22985, 'updated': 4661, 'fresh': 228, 'memo': 15946}
+rank rank_bound 640676 reach_bound 567460 tightened cuts 17
+rank bound 640676 rank 13 join exponent 14 depth 91 peak 7220 pairs 288324 solve 0.368 complete
+reachable history [('axis', 108, 592040, 1), ('axis', 106, 563368, 2), ('axis', 104, 526504, 3)] prep 0.611 counts {'candidates': 203, 'reused': 23441, 'updated': 4606, 'fresh': 234, 'memo': 15920}
+reachable rank_bound 640680 reach_bound 526504 tightened cuts 19
+reachable bound 640680 rank 14 join exponent 15 depth 88 peak 5740 pairs 264222 solve 0.337 complete

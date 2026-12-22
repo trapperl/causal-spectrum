@@ -1,0 +1,21 @@
+2648 count congruences checked, 482 nonzero residues
+All 2651 equal-size nonempty supports at periods 3 to 5 {'residues': 418, 'no invariant cover': 2151, 'ranks': 82}
+200 independently relabeled circular interval tables solved
+Irregular support, period 7, kernel free bits 1
+Sudoku 16 width 3 period 3 representatives 4 for 12 placements residues two grids checked
+Sudoku 25 width 4 period 5 representatives 4 for 20 placements residues two grids checked
+Sudoku 36 width 5 period 5 representatives 6 for 30 placements residues two grids checked
+Sudoku 49 width 6 period 7 representatives 6 for 42 placements residues two grids checked
+Sudoku 64 width 7 period 7 representatives 8 for 56 placements residues two grids checked
+Sudoku 81 width 8 period 9 representatives 8 for 72 placements residues two grids checked
+Sudoku 100 width 9 period 9 representatives 10 for 90 placements residues two grids checked
+Sudoku 121 width 10 period 11 representatives 10 for 110 placements residues two grids checked
+Sudoku 144 width 11 period 11 representatives 12 for 132 placements residues two grids checked
+Sudoku 225 width 14 period 15 representatives 14 for 210 placements residues two grids checked
+Sudoku 625 width 24 period 25 representatives 24 for 600 placements residues two grids checked
+Sudoku 81 width 3 period 9 representatives 3 for 27 placements ranks two grids checked
+Sudoku 225 width 5 period 15 representatives 5 for 75 placements ranks two grids checked
+Sudoku 441 width 7 period 21 representatives 7 for 147 placements ranks two grids checked
+Three certificates serialized and 12 damaged certificates rejected
+Witnesses by number of relative row patterns {4: 50, 5: 30}
+Twisted 36 by 36, 80 reduced witnesses, zero invariant, current solver projection + partial rotation

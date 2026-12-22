@@ -1,0 +1,22 @@
+CHAIN CRT 2 raw width 7 solve 0.0032 gap 384
+CHAIN CRT 2 propagated width 7 solve 0.0028 gap 384
+CHAIN CRT 4 raw width 7 solve 0.0083 gap 0
+CHAIN CRT 4 propagated width 7 solve 0.0079 gap 0
+CHAIN CRT 8 raw width 7 solve 0.0171 gap 0
+CHAIN CRT 8 propagated width 7 solve 0.0159 gap 0
+CHAIN CRT 12 raw width 7 solve 0.0305 gap 0
+CHAIN CRT 12 propagated width 7 solve 0.0294 gap 0
+CHAIN CRT 16 raw width 7 solve 0.0577 gap 0
+CHAIN CRT 16 propagated width 7 solve 0.0529 gap 0
+DENSE LINKS 4 n 32 width 7 -> 7 moves 6 hidden terms 12 restored True prep 0.0228 gap 249856
+  raw exact 249856 time 0.0059
+  propagated exact 249856 time 0.0055
+DENSE LINKS 8 n 64 width 11 -> 7 moves 28 hidden terms 56 restored True prep 0.3942 gap 58300825600
+  raw exact 58300825600 time 0.0208
+  propagated exact 58300825600 time 0.0166
+DENSE LINKS 12 n 96 width 15 -> 7 moves 66 hidden terms 132 restored True prep 1.8931 gap 11165609299542016
+  raw exact 11165609299542016 time 0.0595
+  propagated exact 11165609299542016 time 0.0292
+DENSE LINKS 16 n 128 width 19 -> 7 moves 120 hidden terms 240 restored True prep 6.6461 gap 25956013722764794920960
+  raw skipped: width cap
+  propagated exact 25956013722764794920960 time 0.0507

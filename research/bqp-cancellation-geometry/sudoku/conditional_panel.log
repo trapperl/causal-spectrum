@@ -1,0 +1,9 @@
+(4, 0) direct binary branch False combined sat repairs 11 refutations 0 terminal seed None
+(4, 1) direct binary branch False combined sat repairs 11 refutations 0 terminal seed 99
+(4, 2) direct binary branch False combined sat repairs 10 refutations 0 terminal seed 94
+(4, 3) direct binary branch True combined sat repairs 5 refutations 0 terminal seed None
+(4, 4) direct binary branch True combined sat repairs 8 refutations 0 terminal seed 44
+(4, 5) direct binary branch False combined sat repairs 10 refutations 0 terminal seed None
+(3, 1) direct binary branch True combined sat repairs 1 refutations 0 terminal seed 70
+(3, 2) direct binary branch True combined sat repairs 1 refutations 0 terminal seed 74
+unique archive case 3 direct binary branch True combined sat repairs 0 refutations 1 terminal seed None

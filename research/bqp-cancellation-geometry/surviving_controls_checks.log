@@ -1,0 +1,11 @@
+64 local CCX support checks and 300 quadratic period and histogram tests passed
+200 earlier circuits, promised / fair / removed / beat cleanup 83 10 7 0
+500 targeted random circuits, assignments / removed / beat cleanup / promised 3860 223 172 149
+Targeted promised decisions by mass / with positive unknown mass 42 13
+Separate targets, n = 1024 gates 3072 -> 3 p 1/4
+Interference, n = 64 gates 517 -> 327 peak direction rows 130
+Separate targets, n = 1024 gates 3073 -> 4 p 3/4
+Interference, n = 64 gates 518 -> 328 peak direction rows 130
+Full polar rank, fair bits 256 removed 0 weighted cases 2 child probabilities ['0', '1/2']
+Promised mass decisions, original / complement NO YES without resolving the H case
+Distinct-probability construction checked n = 1..7, rank cap honored

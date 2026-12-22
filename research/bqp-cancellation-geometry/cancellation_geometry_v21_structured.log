@@ -1,0 +1,5 @@
+STRUCTURED 20 chosen 19 planted 19 remaining [12, 11] gauss 8 gap 512 independent construction 512 prep 0.015 total 0.018
+STRUCTURED 28 chosen 27 planted 27 remaining [16, 15] gauss 8 gap 0 independent construction 0 prep 0.052 total 0.057
+STRUCTURED 40 chosen 39 planted 39 remaining [24, 23] gauss 8 gap -67633152 independent construction -67633152 prep 0.264 total 0.281
+STRUCTURED 52 chosen 51 planted 51 remaining [32, 29] gauss 8 gap -33554432 independent construction -33554432 prep 0.85 total 0.889
+STRUCTURED 64 chosen 63 planted 63 remaining [40, 39] gauss 8 gap -4395899027456 independent construction -4395899027456 prep 2.132 total 2.218

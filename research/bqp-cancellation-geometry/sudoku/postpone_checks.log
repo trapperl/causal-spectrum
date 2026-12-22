@@ -1,0 +1,14 @@
+1200 binary networks {'unconditional': 975, 'extensions': 3375, 'audited': 1029, 'dropped': 1029, 'one_row': 52, 'queries': 3, 'joint': 2}
+500 random cycle certificates {'peak': 28, 'accepted': 250, 'restored': 2250}
+1500 raw XOR systems {'unknown': 691, 'unsat': 490, 'sat': 319}
+complete bipartite 3 sat {'auxiliary': 9, 'one_row': 3, 'dropped': 6, 'queries': 2, 'joint': 1, 'unconditional': 2}
+complete bipartite 5 sat {'auxiliary': 25, 'one_row': 7, 'dropped': 10, 'queries': 4, 'joint': 1, 'unconditional': 2}
+complete bipartite 8 sat {'auxiliary': 64, 'one_row': 13, 'dropped': 16, 'queries': 7, 'joint': 1, 'unconditional': 2}
+complete bipartite 16 sat {'auxiliary': 256, 'one_row': 29, 'dropped': 32, 'queries': 15, 'joint': 1, 'unconditional': 2}
+complete bipartite 32 sat {'auxiliary': 1024, 'one_row': 61, 'dropped': 64, 'queries': 31, 'joint': 1, 'unconditional': 2}
+cubic bipartite 7 unknown sat {'auxiliary': 21, 'queries': 22, 'peak': 48, 'cycles': 1, 'cycle_rows': 6, 'joint': 4, 'dropped': 8, 'one_row': 1, 'unconditional': 3}
+cubic bipartite 11 unknown sat {'auxiliary': 33, 'queries': 55, 'peak': 48, 'cycles': 1, 'cycle_rows': 6, 'joint': 8, 'dropped': 16, 'one_row': 5, 'unconditional': 3}
+cubic bipartite 16 unknown sat {'auxiliary': 48, 'queries': 120, 'peak': 48, 'cycles': 1, 'cycle_rows': 6, 'joint': 13, 'dropped': 26, 'one_row': 10, 'unconditional': 3}
+cubic bipartite 32 unknown sat {'auxiliary': 96, 'queries': 496, 'peak': 48, 'cycles': 1, 'cycle_rows': 6, 'joint': 29, 'dropped': 58, 'one_row': 26, 'unconditional': 3}
+Petersen unknown verified coloring (0, 0, 0, 0, 1, 1, 1, 2, 2, 2)
+K4 unknown impossible with three colors

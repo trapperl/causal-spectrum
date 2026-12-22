@@ -1,0 +1,11 @@
+Duplicated 0 {'gates': 384, 'wires': 257, 'blocked': 8001, 'questions': 36992, 'partitions': 24003} exact, no splits gives [0,1]
+Duplicated 1 {'gates': 385, 'wires': 257, 'blocked': 8001, 'questions': 36993, 'partitions': 24003} exact, no splits gives [0,1]
+Every syndrome of the threshold construction checked on both signs, m=1..5
+Swap encoding 128 pairs, source 1/4 recovered (Fraction(1, 4), Fraction(1, 4))
+Swap encoding 128 pairs, source 3/4 recovered (Fraction(3, 4), Fraction(3, 4))
+Local phase obstruction and the scalar bridge checked
+160 compressed moments against independent dense calculations {'scalar': 57, 'non-scalar': 103}
+Fresh and old compression distinguished. Negative relative phase checked.
+120 end-to-end conditional Clifford suffixes checked
+First panel case (Fraction(3, 128), Fraction(253, 256)) joint (Fraction(1, 16), Fraction(15, 16)) reference 127/256
+1650 independent reference checks, width three {'questions': 101859, 'joint tightened': 298, 'additional exact': 43, 'open': 505, 'conditional on gap': 67, 'conditional on promise': 49, 'exact forward': 973, 'unconditional': 1029}

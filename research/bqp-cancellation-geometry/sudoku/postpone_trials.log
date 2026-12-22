@@ -1,0 +1,12 @@
+2 sat {'trials': 2, 'auxiliary': 0}
+58 sat {'trials': 3, 'auxiliary': 0}
+60 sat {'trials': 1, 'auxiliary': 0}
+63 sat {'trials': 2, 'auxiliary': 0}
+65 sat {'trials': 11, 'auxiliary': 0}
+69 sat {'trials': 1, 'auxiliary': 0}
+71 sat {'trials': 1, 'auxiliary': 0}
+72 sat {'trials': 3, 'auxiliary': 0}
+74 sat {'trials': 1, 'auxiliary': 0}
+75 sat {'trials': 1, 'auxiliary': 0}
+76 sat {'trials': 2, 'auxiliary': 0}
+{'sat': 77}

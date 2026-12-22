@@ -1,0 +1,26 @@
+400 small graphs checked against exhaustive search, 176 cyclic maps, Petersen rejected
+200 random winding systems checked against every sign assignment
+5 by 5 row enumeration agreed on all 10 optima
+7 by 7 row enumeration agreed on all 14 optima
+5 positions, 1 dimensions, 5 vertices, constructed 2
+5 positions, 3 dimensions, 125 vertices, constructed 50
+7 positions, 3 dimensions, 343 vertices, constructed 147
+9 positions, 2 dimensions, 81 vertices, constructed 36
+15 positions, 2 dimensions, 225 vertices, constructed 105
+17 positions, 2 dimensions, 289 vertices, constructed 136
+21 positions, 2 dimensions, 441 vertices, constructed 210
+10 scrambled 17 by 17 inputs, both unit translations preserved every edge
+5 by 5 all 5 seam shifts solved, maximum 10
+5 by 6 all 5 seam shifts solved, maximum 12
+7 by 10 all 7 seam shifts solved, maximum 30
+9 by 9 all 9 seam shifts solved, maximum 36
+9 by 12 all 9 seam shifts solved, maximum 48
+17 by 17 all 17 seam shifts solved, maximum 136
+17 by 19 all 17 seam shifts solved, maximum 152
+7 by 9 reflected seam, global coordinate failed, local rotations constructed 27
+17 by 18 reflected seam, global coordinate failed, local rotations constructed 144
+17 by 19 reflected seam, global coordinate failed, local rotations constructed 152
+all 34 optimal omission sets lift to verified 153-label assignments
+578 conflict rows, 289 groups, 34 orientations, periods [17, 17] refuted 152, constructed 153
+saved chart verified, corrupted coordinates and corrupted phase rejected
+compressed Sudoku, cyclic witness, verified 89098 missing digits, 19364 changed, replayed

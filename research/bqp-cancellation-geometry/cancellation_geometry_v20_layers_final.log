@@ -1,0 +1,40 @@
+FAMILY 8 4 defect False terms 56
+raw counts [1, 2, 4, 8, 16] transitions 30 terminal 16 sec 0.01
+shift counts [1, 1, 1, 1, 1] transitions 8 terminal 1 sec 0.001
+direct quotient remaining 8 factor 16 sec 0.0
+FAMILY 8 4 defect True terms 62
+raw counts [1, 2, 4, 8, 16] transitions 30 terminal 16 sec 0.001
+shift counts [1, 2, 3, 5, 9] transitions 22 terminal 9 sec 0.002
+direct quotient remaining 12 factor 1 sec 0.0
+FAMILY 10 6 defect False terms 207
+raw counts [1, 2, 4, 8, 16, 32, 64] transitions 126 terminal 64 sec 0.016
+shift counts [1, 1, 1, 1, 1, 1, 1] transitions 12 terminal 1 sec 0.005
+direct quotient remaining 10 factor 64 sec 0.001
+FAMILY 10 6 defect True terms 216
+raw counts [1, 2, 4, 8, 16, 32, 64] transitions 126 terminal 64 sec 0.015
+shift counts [1, 2, 3, 5, 9, 17, 33] transitions 74 terminal 33 sec 0.017
+direct quotient remaining 16 factor 1 sec 0.001
+FAMILY 12 8 defect False terms 256
+raw counts [1, 2, 4, 8, 16, 32, 64, 128, 256] transitions 510 terminal 256 sec 0.073
+shift counts [1, 1, 1, 1, 1, 1, 1, 1, 1] transitions 16 terminal 1 sec 0.007
+direct quotient remaining 12 factor 256 sec 0.001
+FAMILY 12 8 defect True terms 272
+raw counts [1, 2, 4, 8, 16, 32, 64, 128, 256] transitions 510 terminal 256 sec 0.071
+shift counts [1, 2, 3, 5, 9, 17, 33, 65, 129] transitions 270 terminal 129 sec 0.058
+direct quotient remaining 20 factor 1 sec 0.001
+FAMILY 12 10 defect False terms 334
+raw counts [1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024] transitions 2046 terminal 1024 sec 0.298
+shift counts [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] transitions 20 terminal 1 sec 0.012
+direct quotient remaining 12 factor 1024 sec 0.001
+FAMILY 12 10 defect True terms 350
+raw counts [1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024] transitions 2046 terminal 1024 sec 0.317
+shift counts [1, 2, 3, 5, 9, 17, 33, 65, 129, 257, 513] transitions 1042 terminal 513 sec 0.254
+direct quotient remaining 22 factor 1 sec 0.001
+FAMILY 16 12 defect False terms 767
+raw counts [1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096] transitions 8190 terminal 4096 sec 2.928
+shift counts [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] transitions 24 terminal 1 sec 0.041
+direct quotient remaining 16 factor 4096 sec 0.004
+FAMILY 16 12 defect True terms 793
+raw counts [1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096] transitions 8190 terminal 4096 sec 2.776
+shift counts [1, 2, 3, 5, 9, 17, 33, 65, 129, 257, 513, 1025, 2049] transitions 4118 terminal 2049 sec 2.23
+direct quotient remaining 28 factor -1 sec 0.003

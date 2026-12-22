@@ -1,0 +1,4 @@
+original family, reduced Round 65 expectations: 3/4, 9/16, 27/64, 81/256
+original, translated and shared-switch gate statevector checks: 36
+translated example: full Fourier support, all single-parity cells mixed, exact 5/16
+independent affine-hull mass checks: 48

@@ -1,0 +1,12 @@
+small Walsh comparisons 30 declines 0
+pairs 1 data wires 17 hidden False gates 183 max width 5 p 11/64 old hull UNRESOLVED
+pairs 1 data wires 17 hidden True gates 530 max width 5 p 11/64 old hull UNRESOLVED
+pairs 2 data wires 20 hidden False gates 208 max width 5 p 53/256 old hull UNRESOLVED
+pairs 2 data wires 20 hidden True gates 617 max width 5 p 53/256 old hull UNRESOLVED
+pairs 4 data wires 26 hidden False gates 258 max width 5 p 1037/4096 old hull UNRESOLVED
+pairs 4 data wires 26 hidden True gates 778 max width 5 p 1037/4096 old hull UNRESOLVED
+pairs 8 data wires 38 hidden False gates 358 max width 5 p 307997/1048576 old hull UNRESOLVED
+pairs 8 data wires 38 hidden True gates 1129 max width 5 p 307997/1048576 old hull UNRESOLVED
+prior quartic plan 2 selectors 2 D 12 quadratic sums 10880
+prior quartic plan 4 selectors 2 D 16 quadratic sums 164480
+prior quartic plan 8 selectors 2 D 24 quadratic sums 41943680

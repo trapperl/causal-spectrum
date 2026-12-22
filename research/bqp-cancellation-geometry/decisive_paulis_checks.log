@@ -1,0 +1,28 @@
+previous miss 139 gates, exact 0 peak suffix 4
+previous miss 140 gates, exact 1 peak suffix 4
+larger parity 1063 gates, exact 0 peak suffix 4
+larger parity 1064 gates, exact 1 peak suffix 4
+subset tests 510 and strict promise endpoints
+coherent selector reference cases 8
+random interval regressions {'abstained': 19, 'exact': 180, 'pruned': 1}
+selector 83 gates 29 wires 5 code bits 1 of 5 peak 128 22 interval 0.220735 0.341765 NO
+selector 84 gates 29 wires 5 code bits 1 of 5 peak 128 22 interval 0.658235 0.779265 YES
+selector 230 gates 63 wires 12 code bits 1 of 9 peak 512 22 interval 0.238459 0.324041 NO
+selector 231 gates 63 wires 12 code bits 1 of 9 peak 512 22 interval 0.675959 0.761541 YES
+selector 779 gates 188 wires 32 code bits 1 of 17 peak 2048 22 interval 0.250992 0.311508 NO
+selector 780 gates 188 wires 32 code bits 1 of 17 peak 2048 22 interval 0.688492 0.749008 YES
+unpruned source 1 pairs, terms 4
+unpruned source 2 pairs, terms 16
+unpruned source 3 pairs, terms 64
+unpruned source 4 pairs, terms 256
+unpruned source 5 pairs, terms 1024
+flat 2 4 hidden answers, opposite sign means -3/8 3/8
+flat 3 8 hidden answers, opposite sign means -7/16 7/16
+flat 4 16 hidden answers, opposite sign means -15/32 15/32
+flat 5 32 hidden answers, opposite sign means -31/64 31/64
+hidden choice 1 bits per parity, source 1/4 coefficients 5/32 27/32
+hidden choice 5 bits per parity, source 1/4 coefficients 5/32 27/32
+hidden choice 17 bits per parity, source 1/4 coefficients 5/32 27/32
+hidden choice 1 bits per parity, source 3/4 coefficients 27/32 5/32
+hidden choice 5 bits per parity, source 3/4 coefficients 27/32 5/32
+hidden choice 17 bits per parity, source 3/4 coefficients 27/32 5/32

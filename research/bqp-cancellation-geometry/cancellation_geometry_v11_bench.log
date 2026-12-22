@@ -1,0 +1,40 @@
+case 13 913 initial 239 407 width 18 rank 14
+  axis-baseline bits 138 terms 242 width 14 rank 13 work 280086 moves [] prep 0.509 solve 0.045 verified True
+  local-axis bits 126 terms 232 width 14 rank 13 work 250502 moves [('axis', 1), ('axis', 1), ('axis', 1), ('axis', 1), ('axis', 1), ('axis', 1)] prep 1.331 solve 0.046 verified True
+  local-mixed bits 74 terms 193 width 14 rank 14 work 169022 moves [('batch', 9), ('batch', 8), ('batch', 8), ('batch', 5), ('axis', 1), ('axis', 1)] prep 1.16 solve 0.023 verified True
+  bridge bits 138 terms 242 width 14 rank 13 work 280086 moves [] prep 0.537 solve 0.05 verified True
+case 13 914 initial 217 377 width 15 rank 16
+  axis-baseline bits 76 terms 174 width 13 rank 17 work 90038 moves [] prep 0.41 solve 0.02 verified True
+  local-axis bits 64 terms 176 width 13 rank 17 work 70446 moves [('axis', 1), ('axis', 1), ('axis', 1), ('axis', 1), ('axis', 1), ('axis', 1)] prep 0.694 solve 0.016 verified True
+  local-mixed bits 56 terms 175 width 13 rank 17 work 62974 moves [('batch', 3), ('batch', 2), ('batch', 2), ('axis', 1), ('axis', 1), ('axis', 1)] prep 0.745 solve 0.014 verified True
+  bridge bits 76 terms 174 width 13 rank 17 work 90038 moves [] prep 0.422 solve 0.018 verified True
+case 17 912 initial 329 597 width 25 rank 20
+  axis-baseline bits 148 terms 389 width 21 rank 21 work 13642366 moves [] prep 1.505 solve 0.459 verified True
+  local-axis bits 138 terms 395 width 20 rank 21 work 11212974 moves [('axis', 1), ('axis', 1), ('axis', 1), ('axis', 1), ('axis', 1), ('axis', 1)] prep 2.993 solve 0.439 verified True
+  local-mixed bits 140 terms 393 width 20 rank 21 work 11243406 moves [('axis', 1), ('axis', 1), ('axis', 1), ('axis', 1), ('axis', 1), ('axis', 1)] prep 3.135 solve 0.396 verified True
+  bridge bits 148 terms 389 width 21 rank 21 work 13642366 moves [] prep 1.558 solve 0.365 verified True
+case 17 913 initial 325 581 width 22 rank 20
+  axis-baseline bits 124 terms 367 width 20 rank 21 work 14346894 moves [] prep 1.428 solve 0.428 verified True
+  local-axis bits 122 terms 372 width 19 rank 21 work 12382270 moves [('axis', 1), ('axis', 1)] prep 1.856 solve 0.394 verified True
+  local-mixed bits 124 terms 367 width 20 rank 21 work 14346894 moves [('axis', 1), ('axis', 1)] prep 1.89 solve 0.424 verified True
+  bridge bits 124 terms 367 width 20 rank 21 work 14346894 moves [] prep 1.473 solve 0.424 verified True
+case 17 914 initial 285 489 width 25 rank 20
+  axis-baseline bits 184 terms 338 width 20 rank 20 work 15843862 moves [] prep 1.007 solve 0.601 verified True
+  local-axis bits 172 terms 328 width 20 rank 19 work 13088622 moves [('axis', 1), ('axis', 1), ('axis', 1), ('axis', 1), ('axis', 1), ('axis', 1)] prep 2.56 solve 0.496 verified True
+  local-mixed bits 168 terms 334 width 20 rank 19 work 14557102 moves [('axis', 1), ('batch', 7), ('batch', 3), ('batch', 4)] prep 2.361 solve 0.449 verified True
+  bridge bits 184 terms 338 width 20 rank 20 work 15843862 moves [] prep 1.071 solve 0.479 verified True
+case 17 2027 initial 307 567 width 23 rank 20
+  axis-baseline bits 146 terms 322 width 19 rank 19 work 12733750 moves [] prep 1.296 solve 0.357 verified True
+  local-axis bits 144 terms 321 width 19 rank 19 work 12732686 moves [('axis', 1), ('axis', 1), ('axis', 1)] prep 1.997 solve 0.391 verified True
+  local-mixed bits 146 terms 322 width 19 rank 19 work 12733750 moves [('axis', 1), ('batch', 2)] prep 1.901 solve 0.358 verified True
+  bridge bits 146 terms 322 width 19 rank 19 work 12733750 moves [] prep 1.348 solve 0.351 verified True
+case 17 1111 initial 319 593 width 21 rank 20
+  axis-baseline bits 238 terms 425 width 21 rank 19 work 20226014 moves [] prep 1.2 solve 0.993 verified True
+  local-axis bits 226 terms 414 width 20 rank 19 work 16314878 moves [('axis', 1), ('axis', 1), ('axis', 1), ('axis', 1), ('axis', 1), ('axis', 1)] prep 3.771 solve 0.68 verified True
+  local-mixed bits 238 terms 425 width 21 rank 19 work 20226014 moves [('batch', 8), ('batch', 2)] prep 2.335 solve 1.001 verified True
+  bridge bits 238 terms 425 width 21 rank 19 work 20226014 moves [] prep 1.317 solve 1.215 verified True
+case 17 1112 initial 283 509 width 24 rank 20
+  axis-baseline bits 102 terms 245 width 22 rank 19 work 13508222 moves [] prep 1.149 solve 0.314 verified True
+  local-axis bits 96 terms 261 width 20 rank 19 work 9214206 moves [('axis', 1), ('axis', 1), ('axis', 1), ('axis', 1), ('axis', 1)] prep 1.801 solve 0.21 verified True
+  local-mixed bits 92 terms 263 width 20 rank 19 work 6743518 moves [('batch', 2), ('axis', 1), ('axis', 1), ('axis', 1), ('axis', 1), ('axis', 1)] prep 1.974 solve 0.147 verified True
+  bridge bits 102 terms 245 width 22 rank 19 work 13508222 moves [] prep 1.175 solve 0.315 verified True

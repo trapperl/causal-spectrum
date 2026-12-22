@@ -1,0 +1,26 @@
+250 small networks audited, all label classes covered, outcomes {'sat': 220, 'unsat': 10, 'unknown': 20}
+300 nonlinear covers, every optimum and minimum control rank verified
+greedy missed, six shared parities gave a verified six-label assignment
+points 6 rows 15 groups 26 refuted 3 constructed 4
+points 7 rows 21 groups 42 refuted 4 constructed 5
+points 8 rows 28 groups 64 refuted 5 constructed 6
+points 10 rows 45 groups 130 refuted 7 constructed 8
+points 13 rows 78 groups 299 refuted 10 constructed 11
+points 20 rows 190 groups 1160 refuted 17 constructed 18
+22-row control, all uniform thresholds failed, learned weights [1, 2, 2, 2, 0, 2, 2, 2, 2, 0, 2, 2, 2, 2, 2, 2, 3, 2, 2, 2, 2, 2]
+linked components 1 rows 40 refuted, maximum omissions 5
+linked components 2 rows 81 refuted, maximum omissions 10
+linked components 3 rows 122 refuted, maximum omissions 15
+linked components 4 rows 163 refuted, maximum omissions 20
+2 links per junction, 166 rows, four parts recovered and refuted
+3 links per junction, 169 rows, four parts recovered and refuted
+4 links per junction, 172 rows, four parts recovered and refuted
+five links per junction, 175 rows, odd cycles refuted 43 and constructed 44
+pairs4 verified 28858 digits, changed 0
+pairs5 verified 36772 digits, changed 11364
+unequal verified 32187 digits, changed 0
+petersen verified 26290 digits, changed 0
+clebsch verified 381049 digits, changed 0
+five records replayed, five damaged records rejected
+400 small grids preserved every solution
+57 archived grids, pair-only 56 after 56 removed 0

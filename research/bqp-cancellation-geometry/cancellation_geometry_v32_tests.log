@@ -1,0 +1,5 @@
+PASS 7260 subcubes against exhaustive original-phase truth tables
+planted k=10, groups=4, opened=0, node tests=3
+planted k=14, groups=64, opened=0, node tests=3
+planted k=20, groups=4096, opened=0, node tests=3
+planted k=28, groups=1048576, opened=0, node tests=3

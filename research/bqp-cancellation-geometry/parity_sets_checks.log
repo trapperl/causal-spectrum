@@ -1,0 +1,38 @@
+Independent truth tables and minimum dimensions 1156 {0: 1, 1: 1025, 2: 96, 3: 34}
+Complete recursive searches entered 192
+Mixed 1 gates 38 checks 6 minimum 2 rank tests 17 fixed cases 4 adaptive sums 1
+Mixed 2 gates 78 checks 12 minimum 3 rank tests 43 fixed cases 8 adaptive sums 3
+Mixed 3 gates 195 checks 28 minimum 4 rank tests 112 fixed cases 16 adaptive sums 7
+Mixed 4 gates 233 checks 30 minimum 5 rank tests 171 fixed cases 32 adaptive sums 15
+Mixed 5 gates 534 checks 62 minimum 6 rank tests 365 fixed cases 64 adaptive sums 31
+Mixed 6 gates 1207 checks 126 minimum 7 rank tests 737 fixed cases 128 adaptive sums 63
+Case 678 minimum fixed cases 16 probes 2276 parity set
+Case 746 absent fixed cases None probes 167 joint
+Case 819 minimum fixed cases 16 probes 198 parity set
+Case 822 absent fixed cases None probes 123 joint
+Case 869 absent fixed cases None probes 131 joint
+Case 881 minimum fixed cases 16 probes 704 parity set
+Case 882 minimum fixed cases 16 probes 2450 parity set
+Case 889 absent fixed cases None probes 245 joint
+Case 1054 minimum fixed cases 16 probes 1880 parity set
+Case 1163 minimum fixed cases 16 probes 1862 parity set
+Case 1271 absent fixed cases None probes 117 joint
+Case 1319 absent fixed cases None probes 172 joint
+Case 1350 minimum fixed cases 8 probes 143 parity set
+Case 1370 absent fixed cases None probes 131 joint
+Case 1396 absent fixed cases None probes 133 joint
+Case 1398 absent fixed cases None probes 116 joint
+Case 1413 absent fixed cases None probes 157 joint
+Case 1453 minimum fixed cases 8 probes 117 parity set
+Case 1474 absent fixed cases None probes 144 joint
+Case 1482 absent fixed cases None probes 137 joint
+Case 1549 absent fixed cases None probes 135 joint
+Case 1568 absent fixed cases None probes 111 joint
+Case 1572 absent fixed cases None probes 135 joint
+Case 1578 absent fixed cases None probes 146 joint
+Case 1610 absent fixed cases None probes 88 joint
+Case 1611 absent fixed cases None probes 148 joint
+Case 1637 absent fixed cases None probes 142 joint
+Case 1646 absent fixed cases None probes 137 joint
+1650 exact against native simulation, through four parities {'minimum': 1447, 'zero by inconsistent checks': 170, 'absent': 33}
+28 earlier inputs, fixed cases (None means absent through four) {16: 6, None: 20, 8: 2} probes 12445

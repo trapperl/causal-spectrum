@@ -1,0 +1,4 @@
+Sudoku archive {'sat': 57, 'without splits': 56, 'splits': 2, 'max depth': 2}
+Sudoku external {'sat': 20, 'without splits': 10, 'splits': 12, 'max depth': 3}
+3-colorability {'sat': 81, 'without splits': 72, 'splits': 50, 'max depth': 2, 'unsat': 39}
+3-SAT {'sat': 89, 'without splits': 115, 'splits': 5, 'max depth': 1, 'unsat': 31}

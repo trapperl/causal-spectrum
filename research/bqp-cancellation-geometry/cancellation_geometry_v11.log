@@ -1,0 +1,6 @@
+PASS {'factorization': 210, 'order': 210, 'bridge': 150, 'local': 210, 'selective': 150}
+dense bits 12 -> 20 terms 76 -> 42 width 12 -> 8 work proxy 8190 -> 1246 bridges [('bridge', 4)] verified True sec 0.007
+dense bits 24 -> 40 terms 536 -> 62 width 21 -> 7 work proxy 10485758 -> 1646 bridges [('bridge', 6), ('bridge', 1), ('bridge', 1)] verified True sec 0.046
+dense bits 48 -> 64 terms 4144 -> 110 width 37 -> 7 work proxy 1786706395134 -> 3694 bridges [('bridge', 6), ('bridge', 1), ('bridge', 1)] verified True sec 0.361
+dense bits 72 -> 88 terms 13896 -> 158 width 53 -> 7 work proxy 189151184349560830 -> 5742 bridges [('bridge', 6), ('bridge', 1), ('bridge', 1)] verified True sec 1.218
+dense bits 96 -> 112 terms 32864 -> 206 width 69 -> 7 work proxy 17118578500402463899646 -> 7790 bridges [('bridge', 6), ('bridge', 1), ('bridge', 1)] verified True sec 3.149

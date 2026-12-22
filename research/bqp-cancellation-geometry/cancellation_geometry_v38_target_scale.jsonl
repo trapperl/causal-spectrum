@@ -1,0 +1,10 @@
+{"seed": 280914, "h": 4, "degree": 1, "group_size": 16, "groups": 1024, "certified": 852, "checks": 13632, "total_probes": 14432, "discovery_s": 2.410500953999872}
+{"seed": 280914, "h": 4, "degree": 2, "group_size": 16, "groups": 1024, "certified": 1024, "checks": 16384, "total_probes": 16384, "discovery_s": 3.578858267999749}
+{"seed": 280914, "h": 5, "degree": 1, "group_size": 32, "groups": 512, "certified": 362, "checks": 11584, "total_probes": 11304, "discovery_s": 1.748702494999634}
+{"seed": 280914, "h": 5, "degree": 2, "group_size": 32, "groups": 512, "certified": 480, "checks": 15360, "total_probes": 15980, "discovery_s": 3.1898441519997505}
+{"seed": 280914, "h": 6, "degree": 1, "group_size": 64, "groups": 256, "certified": 154, "checks": 9856, "total_probes": 8144, "discovery_s": 1.074544873999912}
+{"seed": 280914, "h": 6, "degree": 2, "group_size": 64, "groups": 256, "certified": 224, "checks": 14336, "total_probes": 14960, "discovery_s": 2.7692315960002816}
+{"seed": 280914, "h": 7, "degree": 1, "group_size": 128, "groups": 128, "certified": 26, "checks": 3328, "total_probes": 3973, "discovery_s": 0.6034566919997815}
+{"seed": 280914, "h": 7, "degree": 2, "group_size": 128, "groups": 128, "certified": 96, "checks": 12288, "total_probes": 12748, "discovery_s": 2.061237511999934}
+{"seed": 280914, "h": 8, "degree": 1, "group_size": 256, "groups": 64, "certified": 0, "checks": 0, "total_probes": 1746, "discovery_s": 0.2979732960002366}
+{"seed": 280914, "h": 8, "degree": 2, "group_size": 256, "groups": 64, "certified": 32, "checks": 8192, "total_probes": 8560, "discovery_s": 1.3336565830004474}

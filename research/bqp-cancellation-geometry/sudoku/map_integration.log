@@ -1,0 +1,3 @@
+graphs {('maps', 'sat'): 9, ('events', 'unsat'): 10, ('representation', 'sat'): 2, ('maps', 'unknown'): 3}
+grids 3 {'maps': 4, 'witness': 2}
+grids 4 {'witness': 6}

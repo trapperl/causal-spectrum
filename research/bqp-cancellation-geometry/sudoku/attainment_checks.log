@@ -1,0 +1,10 @@
+1200 group tables agreed with exhaustive enumeration
+100 values, cap 50, recovered the sole filling among 100891344545564193334812497256 subsets
+600 mixed-arity systems, all conclusions and forced choices checked
+200 binary filling systems decided, feasible 100
+100 coupled groups with two fillings each, found one cover of 300 positions
+11-vertex graph, impossible by enumeration, 31 groups reduced to 11 then 5, refuted
+Equality gadget, triangle and four-clique checked after degree reduction
+Six groups, 48012 bans, all 36 fillings survived pair checks, refuted modulo 2
+Shared exception, verified 78889 Sudoku digits, differences from generator 0
+Disjoint exception, verified 78889 Sudoku digits, differences from generator 40533

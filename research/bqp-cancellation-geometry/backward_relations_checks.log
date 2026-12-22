@@ -1,0 +1,34 @@
+encoded Counter({1: 61, 0: 23, 8: 12, 92: 1, 32: 1, 5: 1, 91: 1}) max temporary entries 92
+ordinary Counter({1: 186, 32: 41, 0: 37, 'stop': 31, 8: 22, 13: 7, 5: 7, 4: 7, 20: 6, 3: 6, 16: 6, 38: 4, 10: 4, 9: 3, 26: 3, 40: 3, 11: 3, 50: 2, 64: 2, 42: 2, 48: 2, 22: 2, 17: 2, 60: 1, 12: 1, 36: 1, 41: 1, 45: 1, 52: 1, 24: 1, 46: 1, 7: 1, 29: 1, 30: 1, 53: 1}) max temporary entries 260
+encoded example 49 1/4 {'peak_cut': 1, 'peak_temp': 8, 'cuts': 50, 'frame': 135}
+groups 1 p 1/4 quadratic peak 1 scheduled cubic peak 8
+groups 2 p 1/4 quadratic peak 1 scheduled cubic peak 8
+groups 3 p 1/4 quadratic peak 1 scheduled cubic peak 8
+groups 4 p 1/4 quadratic peak 1 scheduled cubic peak 8
+groups 8 p 1/4 quadratic peak 1 scheduled cubic peak 8
+groups 16 p 1/4 quadratic peak 1 scheduled cubic peak 8
+groups 32 p 1/4 quadratic peak 1 scheduled cubic peak 8
+linked 2 1/8 peak monomials 13 split (0, 1)
+linked 3 1/8 peak monomials 21 split (0, 1)
+linked 4 1/8 peak monomials 29 split (0, 1)
+linked 8 1/8 peak monomials 61 split (0, 1)
+linked 16 1/8 peak monomials 125 split (0, 1)
+linked 32 1/8 peak monomials 253 split (0, 1)
+linked 128 1/8 peak monomials 1021 split (0, 1)
+encoded example 50 3/4 {'peak_cut': 1, 'peak_temp': 8, 'cuts': 51, 'frame': 138}
+groups 1 p 3/4 quadratic peak 1 scheduled cubic peak 8
+groups 2 p 3/4 quadratic peak 1 scheduled cubic peak 8
+groups 3 p 3/4 quadratic peak 1 scheduled cubic peak 8
+groups 4 p 3/4 quadratic peak 1 scheduled cubic peak 8
+groups 8 p 3/4 quadratic peak 1 scheduled cubic peak 8
+groups 16 p 3/4 quadratic peak 1 scheduled cubic peak 8
+groups 32 p 3/4 quadratic peak 1 scheduled cubic peak 8
+linked 2 7/8 peak monomials 14 split (0, 1)
+linked 3 7/8 peak monomials 22 split (0, 1)
+linked 4 7/8 peak monomials 30 split (0, 1)
+linked 8 7/8 peak monomials 62 split (0, 1)
+linked 16 7/8 peak monomials 126 split (0, 1)
+linked 32 7/8 peak monomials 254 split (0, 1)
+linked 128 7/8 peak monomials 1022 split (0, 1)
+archive 200 None {'peak_cut': 416, 'peak_temp': 1152, 'cuts': 100, 'frame': 328}
+archive 201 None {'peak_cut': 416, 'peak_temp': 1152, 'cuts': 101, 'frame': 331}

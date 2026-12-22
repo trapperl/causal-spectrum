@@ -1,0 +1,7 @@
+WITNESS 1620 p 0.125 old (0.0234375, 0.6953125) old_exact_attempts_successful 24 new (0.125, 0.375) attempts 8 suffix 0
+WITNESS 1621 p 0.4375 old (0.03515625, 0.984375) old_exact_attempts_successful 32 new (0.0625, 0.84375) attempts 48 suffix 0
+WITNESS 912 p 0.265625 old (0.00732421875, 0.9736328125) old_exact_attempts_successful 36 new (0.04248046875, 0.953125) attempts 48 suffix 0
+WITNESS 1623 p 0.2734375 old (0.01300048828125, 0.98321533203125) old_exact_attempts_successful 44 new (0.0084228515625, 0.990478515625) attempts 48 suffix 0
+PLANTED witness 12 interval (1.0, 1.0) attempts 51 suffix 36
+PLANTED witness 20 interval (1.0, 1.0) attempts 51 suffix 60
+PLANTED witness 40 interval (1.0, 1.0) attempts 51 suffix 120

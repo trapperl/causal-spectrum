@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ninefold · Sudoku</title>
+<style>
+:root{--ink:#172f30;--teal:#09695c;--paper:#faf8f1;--mist:#e9f2ea;--line:#cbd1c5;--red:#ac4036;--gold:#f6c85b}
+*{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+button,textarea{font:inherit;color:inherit}button{touch-action:manipulation;cursor:pointer;border:1px solid var(--line);border-radius:10px;background:#fffefa;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 14px}
+button:disabled{opacity:.4;cursor:default}button:focus-visible,textarea:focus-visible{outline:3px solid #bc7320;outline-offset:2px;z-index:2}
+button:hover:enabled{filter:brightness(.95)}.main{background:var(--teal);color:white;border-color:var(--teal)}
+svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8}
+header,main,footer{max-width:940px;margin:auto;padding-inline:26px}
+header,footer,.spread{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{height:94px;border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:11px;font:bold 34px Georgia,serif;letter-spacing:-1.8px}
+.mark{width:36px;height:36px;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;transform:rotate(-7deg)}
+.mark i{background:var(--teal);border-radius:62% 4%}.mark i:nth-child(even){transform:rotate(90deg);background:#78ab93}.mark i:nth-child(5){background:#eab043;border-radius:50%}
+main{padding-block:32px 24px;display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:clamp(24px,4vw,54px)}
+h1,h2,p{margin:0}h1,h2{font:normal 32px Georgia,serif;letter-spacing:-1px}h2{font-size:28px}
+.sub{font-size:13px;color:#526965}.label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--teal);font-weight:750}
+#grid{width:100%;aspect-ratio:1;display:grid;grid-template:repeat(9,1fr)/repeat(9,1fr);border:3px solid var(--ink);background:white;user-select:none;container-type:inline-size}
+.cell{display:grid;place-items:center;border:0;border-radius:0;min-height:0;min-width:0;padding:0;background:#fffefa;color:#10796d;font-size:22px;font:500 5.9cqw/1 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.cell:not(:nth-child(9n)){border-right:1px solid #b2c0b7}.cell:nth-child(3n):not(:nth-child(9n)){border-right:2px solid var(--ink)}
+.cell:nth-child(-n+72){border-bottom:1px solid #b2c0b7}.cell:nth-child(n+19):nth-child(-n+27),.cell:nth-child(n+46):nth-child(-n+54){border-bottom:2px solid var(--ink)}
+.cell.fixed{color:var(--ink);font-weight:650}.cell.near{background:#ecf3ed}.cell.same{background:#c4e3d4}.cell.bad{background:#fae2da;color:var(--red)}
+.cell.active{background:var(--gold);color:var(--ink);box-shadow:inset 0 0 0 2px #9b6915}
+.cell:focus-visible{outline-offset:-3px}.marks{display:grid;width:100%;height:100%;grid-template:repeat(3,1fr)/repeat(3,1fr);font:550 2.75cqw/1 system-ui,sans-serif;color:#47605d;align-items:center;text-align:center}
+#digits,.tools,.pair{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+#digits button{font:550 26px/1 system-ui,sans-serif;min-height:60px;color:var(--teal);border-color:#c3d4c9;box-shadow:0 2px #dce3da}
+#digits button.done{color:#82988f;background:#ecf1e9;box-shadow:none}
+.tools button{flex-direction:column;gap:4px;font-size:12px;background:transparent;padding:9px 0}
+.tools button.on{background:var(--ink);color:white}.pair{grid-template-columns:1fr 1fr}.pair button{padding-inline:6px}
+aside{display:flex;flex-direction:column;gap:15px}#solve{min-height:50px;font-size:16px}
+#message{padding:14px;background:#e5efe6;border-radius:10px;font-size:14px;min-height:68px;display:flex;align-items:center}
+#message.warn{background:#fae7df;color:#8c372c}.meta{padding-bottom:14px}
+#progress{font:600 13px system-ui,sans-serif;color:#49665f;font-variant-numeric:tabular-nums}
+#bar{height:5px;border-radius:9px;background:#e2e7dd;overflow:hidden;margin-top:14px}#bar div{background:var(--teal);height:100%;transition:width .2s}
+footer{border-top:1px solid var(--line);padding-block:15px;flex-wrap:wrap}footer button,.link{font-size:13px;color:var(--teal);background:none;border:0;min-height:34px;padding:5px}
+dialog{color:var(--ink);background:var(--paper);border:0;border-radius:18px;padding:24px;max-width:min(430px,94vw);width:100%;box-shadow:0 24px 80px #14271d35}
+dialog::backdrop{background:#11292566}dialog button{width:100%;margin-top:10px}dialog .spread button{margin:0;width:34px;min-height:34px}
+textarea{resize:vertical;display:block;width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:white;margin:12px 0;font:16px/1.35 monospace;letter-spacing:2px}
+#err{color:var(--red);font-size:14px}#list{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:14px 0}#list button{padding:4px;margin:0;min-height:36px}dialog p{margin-top:12px;font-size:14px}
+@media(max-width:720px){header,main,footer{max-width:560px;padding-inline:16px}header{height:70px}.logo{font-size:29px}.mark{width:29px;height:29px}main{display:flex;flex-direction:column;gap:14px;padding-block:16px}aside{gap:10px}h1{font-size:27px}.meta{padding-bottom:10px}#digits{grid-template-columns:repeat(9,1fr);gap:4px}#digits button{font-size:21px;padding:0;min-height:45px}.tools button{flex-direction:row;min-height:40px}.label{display:none}#bar{margin-top:10px}#message{min-height:50px;padding:11px}#solve{min-height:44px}.sub{font-size:12px}footer{gap:5px}header button{font-size:13px;padding:9px}.tools{order:2}#message{order:3}.pair{order:4}#deduce{order:5}#solve{order:6}}
+@media(max-width:350px){header,main,footer{padding-inline:9px}.tools button{font-size:11px}.logo{font-size:25px}}
+</style>
+</head>
+<body>
+<header><div class="logo"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>Ninefold</div>
+<button id="new"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg>New puzzle</button></header>
+<main>
+<section>
+<div class="spread meta"><h1 id="title">Sudoku</h1><span id="progress"></span></div>
+<div id="grid" role="group" aria-label="Sudoku board"></div>
+<div id="bar"><div></div></div>
+</section>
+<aside>
+<div class="label">Number pad</div>
+<div id="digits"></div>
+<div class="tools">
+<button id="undo"><svg viewBox="0 0 24 24"><path d="m9 4-6 6 6 6M4 10h10a6 6 0 0 1 0 12h-3"/></svg>Undo</button>
+<button id="erase"><svg viewBox="0 0 24 24"><path d="M4 16a2 2 0 0 1 0-3L14 3a2 2 0 0 1 3 0l4 4a2 2 0 0 1 0 3L11 20H8zM8 9l8 6M10 20h11"/></svg>Erase</button>
+<button id="pencil" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m3 21 5-1L21 7l-4-4L4 16zM14 6l4 4"/></svg>Notes</button>
+</div>
+<p id="message" role="status"></p>
+<div class="pair"><button id="hint"><svg viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zM10 21h4"/></svg>Hint</button>
+<button id="check"><svg viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>Check</button></div>
+<button id="deduce" title="Use single choices, integer equations, shared pairs and up to 24 one-step trials">Deduce forced digits</button>
+<button id="solve" class="main">Solve puzzle <svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+</aside>
+</main>
+<footer><button id="import">Enter your own puzzle</button><span class="sub">9 × 9 Sudoku · Plays offline</span><button id="reset">Restart</button></footer>
+<dialog id="chooser"><div class="spread"><h2 id="head">New puzzle</h2><button class="link" id="close" aria-label="Close">✕</button></div>
+<div id="levels"><p>Pick a puzzle or bring your own.</p><button data-level="0">Gentle</button><button data-level="1">Tricky</button><button data-level="2">Expert</button><button id="challenge">Try the 21-clue puzzle</button><button id="library">Explore 50 puzzles</button><button id="blank">Start with a blank grid</button><button id="paste" class="main">Paste a puzzle</button></div>
+<div id="collection" hidden><p>These 50 puzzles were made for the Sudoku experiment. Each has one solution.</p><div id="list"></div></div>
+<div id="input" hidden><p>Paste 81 digits, using zeros or dots for blanks. Spaces and line breaks are fine.</p>
+<textarea rows="5" id="code" spellcheck="false" aria-label="Puzzle digits"></textarea><p id="err" role="alert"></p>
+<button class="main" id="load">Load puzzle</button><button id="empty">Enter clues on a blank grid</button></div>
+<div id="confirm" hidden><p id="question"></p><button id="yes" class="main"></button><button id="no">Cancel</button></div></dialog>
+<dialog id="working" aria-labelledby="workTitle"><h2 id="workTitle">Checking completions</h2><p id="workInfo"></p><button id="cancelSearch">Stop and keep my grid</button></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), indices=Array.from({length:81},(_,i)=>i);
+const units=[], group=Array.from({length:81},()=>[]);
+for(let i=0;i<9;i++){
+ units.push(indices.filter(j=>Math.floor(j/9)===i),indices.filter(j=>j%9===i),
+ indices.filter(j=>Math.floor(j/27)*3+Math.floor(j%9/3)===i));
+}
+units.forEach(u=>u.forEach(i=>group[i].push(u)));
+const peers=group.map((a,i)=>[...new Set(a.flat())].filter(j=>i!==j));
+const samples=[
+ ['530070000600195000098000060800060003400803001700020006060000280000419005000080079','000000907000420180000705026100904000050000040000507009920108000034059000507000000'],
+ ['000000010400000000020000000000050407008000300001090000300400200050100000000806000','000000000000003085001020000000507000004000100090000000500000073002010000000040009'],
+ ['100007090030020008009600500005300900010080002600004000300000010040000007007000300','800000000003600000070090200050007000000045700000100030001000068008500010090000400','005300000800000020070010500400005300010070006003200080060500009004000030000009700']
+];
+const collection=[["000100004020000000004200083180000000000500001790080060900000000000069000240030700",222,193],["003200006000003050005001400000074500501000000000000900070305860900008000200010090",174,136],["004000030070003004000062705100000000000500009500920068600000200900080006001030000",81,0],["070006400400800053005010900760900008000005004000300000000000000900020000210004609",81,0],["900010004030087020000900510571060000000000008003004000000030000002001003060509080",81,0],["006008050500300080090040006400600008002000000000870403007920000901050007020000000",175,136],["000003210006100090000620000000000040060000075013060000030000750500032000020008000",136,88],["400050000000070308000030092000300000030000025700000806020008400300062080064000009",81,0],["000160270015000800000000095006010030000090010000000407098004020060000008001950000",133,79],["904000700006007000000240009000010000600450800000602300040100008203008001080000093",152,108],["208000000040001005000408206560003800074000500003006070080000000000095032000630000",177,140],["000010000007600040021570000000800000080059000002400500000300005906000702800000460",81,0],["000000000002065371000900605005040103900710000030000000109800540000000002300000008",81,0],["000100000900370600000006027500030004000052308201000070050000000017000002008000030",146,96],["030600780005040020004007000450001600900000201003000050006700000000200090000413070",81,0],["000073200930060000000200010005030700000008062780600001050800006800050090300000000",81,0],["070940000100000002059000401040073000000000000000890030001000093002109068000600000",81,0],["030000000000004850902100004058030010000000608060408000090000002000800031000006000",81,0],["000000489468230000170000300000000007003450006600000900000021070030040000000700800",193,158],["008050000900002080730600050060900001000380002090000065400000000000800000002010038",81,0],["097002001000081060004000009300000000002700680070010000000497000005006007000300000",81,0],["006000000071005600000092014000000405190500006008400000000030040783009000000000800",81,0],["000001305007040080900000000230080040100200000000060100025000000090002800010430700",180,145],["002905000000000402065070080090041200001000000000600700100734090007000003009000000",147,102],["740100080005000001000800400100000050200060003500004007000007600007982000008010004",146,99],["080600040070000008452000000000500070000000256000900004009007000060003809340008060",172,133],["001000500390800000000070410000300080000005020609000705530100000000000100080400000",81,0],["000020301050006908000801050400002600200000000075040009000090100000208400000100096",218,188],["003000085000923600000000000056030900002006008000091260007600000000000500060370009",81,0],["100800200700005000065740000400589070087000030050000000090060300002000040000400080",185,148],["010090000005000097800000003001800000200604000900000741000208030030905200008000000",184,147],["082000005000090010000300900003000000500002004000674000608003001000000586100005400",201,169],["600040301020300070070000500050800062010067800000000000004000000000036000000210005",150,105],["002100506056000000800000900000008010008540020049003000300004000000080094200070800",177,140],["004061730000020000000704006000005041009000000003240005600000100200000503050006020",182,145],["000004000305900700000020006000050032200008400000000000004000000007030805018790200",215,183],["500000800007002009006007500000000460010960030000020000930045700700000000000090002",81,0],["870526004090000000020000600000300029000084000000090083000640900009000000001000035",81,0],["090008000270000300040001090007300005000246000000800009600470003008000607000000000",136,88],["900000200000074000000309008000000130000483000607020000206000000075000093010000400",81,0],["650010970001000800970050020710000000300200100040006009000500768000000000060703500",192,157],["097040080302000005005000170800003456000007000500010700000000360000090502026000000",175,137],["640001000000073000090000710000005030000000600270000105900200080300064009002000004",186,149],["060080050280100004004000103746001000090000020000908400900000600000002000620000019",81,0],["080030000016900500002000700000700000401800000000005198009020001030000040000056900",220,194],["000000900250000000007004053003000010000980007010005400900300682008000040300000000",207,176],["070020000000005800000043070000509001004300000308000020000004009400600300709000508",136,87],["500100060000020003000090200007000030600900705409000000006001008800340000010000640",216,187],["000300000000070012760008000850000000470000100002430000000092600000005093040080070",206,176],["600000003000000400713009850000100000000000500081002670007030092000040000500800000",103,43]];
+const names=['Gentle','Tricky','Expert'];
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function fresh(level){
+ const arr=samples[level],s=arr[Math.floor(Math.random()*arr.length)];
+ const axes=()=>shuffle([0,1,2]).flatMap(k=>shuffle([0,1,2]).map(t=>3*k+t));
+ const r=axes(),c=axes(),digits=[0,...shuffle([1,2,3,4,5,6,7,8,9])],flip=Math.random()<.5;
+ return indices.map(i=>{let a=r[Math.floor(i/9)],b=c[i%9];return digits[s[flip?9*b+a:9*a+b]]});
+}
+function conflict(v,i){return v[i]&&peers[i].some(j=>v[i]===v[j])}
+function candidates(v,i){let mask=1022;for(const j of peers[i])mask&=~(1<<v[j]);return mask}
+const digit=m=>31-Math.clz32(m);
+const pop=x=>{let n=0;while(x){n++;x&=x-1}return n};
+// Consider cell choices and digit placements in each unit. Count through two solutions.
+function decide(v){
+ let moves=[],size=10,why='';
+ const masks=v.map((d,i)=>d?0:candidates(v,i));
+ for(let i of indices)if(!v[i]){
+  const n=pop(masks[i]);if(!n)return {moves:[]};
+  if(n<size){size=n;moves=[];for(let m=masks[i];m;m&=m-1)moves.push([i,digit(m&-m)]);why='the only digit that fits this cell'}
+ }
+ for(let u=0;u<27;u++){
+  const row=units[u];let missing=1022;for(const i of row)missing&=~(1<<v[i]);
+  for(let m=missing;m;m&=m-1){
+   const bit=m&-m;let spots=[];
+   for(const j of row)if(masks[j]&bit)spots.push(j);
+   if(!spots.length)return {moves:[]};
+   if(spots.length<size){size=spots.length;moves=spots.map(j=>[j,digit(bit)]);why='the only place for this digit in the '+['row','column','box'][u%3]}
+  }
+ }
+ return {moves,why,full:size===10};
+}
+function solver(board,limit=2){
+ const a=[],pending=indices.some(i=>conflict(board,i))?[]:[board.slice()];
+ let branches=0,visits=0;
+ return function advance(batch){
+  while(pending.length&&a.length<limit&&batch-->0){
+   const v=pending.pop();visits++;
+   for(;;){
+    const step=decide(v);
+    if(step.full){a.push(v);break}
+    if(!step.moves.length)break;
+    if(step.moves.length===1){let [i,d]=step.moves[0];v[i]=d;continue}
+    branches++;
+    for(let k=step.moves.length-1;k>=0;k--){
+     const [i,d]=step.moves[k],w=v.slice();w[i]=d;pending.push(w);
+    }
+    break;
+   }
+  }
+  return {a,branches,visits,cut:pending.length>0&&a.length<limit};
+ };
+}
+function answers(board,limit=2){
+ return solver(board,limit)(Infinity);
+}
+let running=null;
+function stopSearch(){
+ if(!running)return;
+ running=null;
+ $('working').close();
+ say('Search stopped. Your grid is unchanged.');
+}
+$('cancelSearch').onclick=stopSearch;
+$('working').oncancel=e=>{e.preventDefault();stopSearch()};
+function continueSearch(values,done,batch=512){
+ const advance=solver(values);
+ running=advance;
+ function step(){
+  if(running!==advance)return;
+  const result=advance(batch);
+  if(!result.cut){
+   running=null;
+   if($('working').open)$('working').close();
+   done(result);
+   return;
+  }
+  $('workInfo').textContent=result.visits.toLocaleString()+' positions checked. '+
+    (result.a.length?'One solution found. Checking for a second.':'Looking for a solution.');
+  if(!$('working').open)$('working').showModal();
+  setTimeout(step,0);
+ }
+ step();
+}
+let fixed,board,notes,sel,mode=false,historyStack=[],title,entry=false;
+const cells=indices.map(i=>{let el=document.createElement('button');el.className='cell';el.onclick=()=>select(i);$('grid').append(el);return el});
+for(let d=1;d<=9;d++){let el=document.createElement('button');el.textContent=d;el.onclick=()=>put(d);$('digits').append(el)}
+function pos(i){return 'Row '+(1+Math.floor(i/9))+', column '+(1+i%9)}
+function say(s,bad=false){$('message').textContent=s;$('message').className=bad?'warn':''}
+function select(i){sel=i;draw();cells[i].focus({preventScroll:true})}
+function draw(){
+ $('title').textContent=title;
+ const filled=board.filter(Boolean).length;
+ $('progress').textContent=filled+' / 81 filled';
+ $('bar').firstChild.style.width=(filled*100/81)+'%';
+ $('pencil').classList.toggle('on',mode);$('pencil').setAttribute('aria-pressed',String(mode));
+ $('undo').disabled=!historyStack.length;
+ $('solve').disabled=filled===81&&!indices.some(i=>conflict(board,i));
+ $('hint').disabled=$('deduce').disabled=$('solve').disabled;
+ $('erase').disabled=!!fixed[sel]||!(notes[sel]||board[sel]);
+ for(let i of indices){
+  let el=cells[i],v=board[i],bad=conflict(board,i);
+  el.className='cell'+(fixed[i]?' fixed':'')+(peers[sel].includes(i)?' near':'')+(v&&v===board[sel]?' same':'')+(i===sel?' active':'')+(bad?' bad':'');
+  el.tabIndex=i===sel?0:-1;
+  el.setAttribute('aria-label',pos(i)+', '+(v||'blank')+(fixed[i]?', clue':'')+(bad?', conflict':''));
+  if(v||!notes[i])el.textContent=v||'';
+  else el.innerHTML='<span class="marks">'+Array.from({length:9},(_,j)=>'<span>'+((notes[i]&(2<<j))?j+1:'')+'</span>').join('')+'</span>';
+ }
+ for(let d=1;d<=9;d++)$('digits').children[d-1].classList.toggle('done',board.filter(x=>x===d).length===9);
+ try{localStorage.setItem('ninefold-pairs-v1',JSON.stringify({fixed,board,notes,sel,title,entry,historyStack:historyStack.slice(-20)}))}catch{}
+}
+function load(v,name,free=false){
+ fixed=free?Array(81).fill(0):v.slice();board=v.slice();notes=Array(81).fill(0);sel=Math.max(0,board.indexOf(0));title=name;entry=free;
+ mode=false;historyStack=[];$('chooser').close();draw();
+ say(free?'Enter your clues, then press Solve puzzle.':'Choose a cell and enter a digit. Use Notes to pencil in possibilities.');
+}
+function remember(){historyStack.push([board.slice(),notes.slice(),sel,mode]);if(historyStack.length>250)historyStack.shift()}
+function status(){
+ if(indices.some(i=>conflict(board,i)))say('Two matching digits share a row, column or box. Check the red cells.',true);
+ else if(board.every(Boolean))say('Solved! Every row, column and box checks out.');
+ else say(mode?'Notes on. Tap a digit to add or remove a pencil mark.':entry?'Enter your clues, then press Solve puzzle.':'Select a cell or try a hint for one move.');
+}
+function put(d,force=false){
+ if(fixed[sel]){say('This digit is a starting clue. Select an open cell.');return}
+ if(mode&&d&&!force&&board[sel]){say('Use Notes in an empty cell.');return}
+ remember();
+ if(mode&&d&&!force)notes[sel]^=1<<d;
+ else{board[sel]=d;notes[sel]=0;if(d)for(let j of peers[sel])notes[j]&=~(1<<d)}
+ draw();status()
+}
+$('undo').onclick=()=>{if(historyStack.length){[board,notes,sel,mode]=historyStack.pop();draw();status()}};
+$('erase').onclick=()=>put(0);
+$('pencil').onclick=()=>{mode=!mode;draw();status()};
+// Exact integer projection. A variable ranges over a constant plus g times
+// an arbitrary integer, where g is the gcd of its free coefficients.
+function integerFacts(groups,work){
+ const abs=a=>a<0n?-a:a;
+ const gcd=(a,b)=>{a=abs(a);b=abs(b);while(b)[a,b]=[b,a%b];return a};
+ function update(row,j,v){if(v)row.set(j,v);else row.delete(j)}
+ function add(row,base,k){
+  if((work.left-=base.size)<0)throw Error('budget');
+  for(const [j,x] of base)update(row,j,(row.get(j)||0n)+k*x);
+ }
+ const ids=[...new Set(groups.flat())].sort((a,b)=>a-b);
+ const piv=new Map(),forms=new Map();
+ for(const group of groups){
+  let r=new Map(group.map(j=>[j,1n])),b=1n;
+  while(r.size){
+   const i=Math.min(...r.keys());
+   if(r.get(i)<0n){for(const [j,v] of r)r.set(j,-v);b=-b}
+   if(!piv.has(i)){piv.set(i,[r,b]);break}
+   let [s,t]=piv.get(i);
+   if(r.get(i)<s.get(i)){piv.set(i,[r,b]);[r,b,s,t]=[s,t,r,b]}
+   const q=r.get(i)/s.get(i);add(r,s,-q);b-=q*t;
+  }
+  if(!r.size&&b)throw Error('conflict');
+ }
+ for(const i of ids.reverse()){
+  forms.set(i,[new Map([[i,1n]]),0n]);
+  if(!piv.has(i))continue;
+  let [old,b]=piv.get(i),row=new Map();
+  for(const [j,v] of old){const [f,c]=forms.get(j);add(row,f,v);b-=c*v}
+  let div=0n;
+  for(const v of row.values())div=gcd(div,v);
+  if(b%div)throw Error('conflict');
+  b/=div;for(const [j,v] of row)row.set(j,v/div);
+  let p=i;
+  if(row.get(i)!==1n){
+   for(const [j,v] of row)if(abs(v)<abs(row.get(p)))p=j;
+   for(const j of [...row.keys()]){
+    if(abs(row.get(p))===1n)break;
+    if(j===p)continue;
+    let a=row.get(p),c=row.get(j),u=a,v=c,s=1n,t=0n,h=0n,k=1n;
+    while(v){let q=u/v;[u,v,s,h,t,k]=[v,u-q*v,h,s-q*h,k,t-q*k]}
+    if(u<0n){u=-u;s=-s;t=-t}
+    for(const [f] of forms.values()){
+     if(!f.has(p)&&!f.has(j))continue;
+     let x=f.get(p)||0n,y=f.get(j)||0n;
+     update(f,p,s*x+t*y);update(f,j,(a*y-c*x)/u);
+    }
+    row.set(p,u);row.delete(j);
+   }
+  }
+  const sign=row.get(p);row.delete(p);
+  if(abs(sign)!==1n)throw Error('budget');
+  for(const entry of forms.values()){
+   const f=entry[0];
+   if(!f.has(p))continue;
+   const v=f.get(p)*sign;f.delete(p);add(f,row,-v);entry[1]+=b*v;
+  }
+ }
+ const facts=[];
+ for(const [id,[f,c]] of forms){
+  let g=0n;
+  for(const v of f.values()){g=gcd(g,v);if(g===1n)break}
+  if(g===1n)continue;
+  const val=g?((c%g)+g)%g:c;
+  if(val!==0n&&val!==1n)throw Error('conflict');
+  facts.push([id,Number(val),g]);
+ }
+ return facts;
+}
+// A bit in row x means y is still allowed alongside x. Rows are symmetric.
+// When a pair disappears it suffices to recheck its endpoints. All witnesses
+// for an unchanged row are tested from the other endpoint as well.
+function sharedPairs(open,live,maxTrials=24){
+ const ids=[...new Set(open.flat())].sort((a,b)=>a-b);
+ const index=new Map(ids.map((id,i)=>[id,i]));
+ const size=ids.length, words=Math.ceil(size/32);
+ const gs=open.map(g=>g.map(id=>index.get(id)));
+ const bit=i=>1<<(i&31);
+ const root=ids.map(()=>new Uint32Array(words).fill(0xffffffff));
+ for(const g of gs)for(const i of g)for(const j of g)if(i!==j)root[i][j>>>5]&=~bit(j);
+ const scratch=new Uint32Array(words);
+ let budget=180000000,trials=0,rejected=0,limited=false;
+ function filter(rows,pinned=-1){
+  const queue=new Set(index.values());
+  while(queue.size){
+   const x=queue.values().next().value;
+   queue.delete(x);
+   const row=rows[x];
+   if(!(row[x>>>5]&bit(x)))continue;
+   budget-=gs.length*words;
+   if(budget<0)return null;
+   for(const g of gs){
+    scratch.fill(0);
+    for(const z of g)if(row[z>>>5]&bit(z)){
+     const other=rows[z];
+     for(let w=0;w<words;w++)scratch[w]|=other[w];
+    }
+    for(let w=0;w<words;w++){
+     let lost=row[w]&~scratch[w];
+     if(!lost)continue;
+     row[w]&=scratch[w];
+     queue.add(x);
+     while(lost){
+      const y=32*w+31-Math.clz32(lost&-lost);
+      lost&=lost-1;
+      if(y>=size)continue;
+      rows[y][x>>>5]&=~bit(x);
+      queue.add(y);
+     }
+    }
+    if(!(row[x>>>5]&bit(x)))break;
+   }
+   if(!(row[x>>>5]&bit(x))){
+    if(x===pinned)return false;
+    for(let j=0;j<size;j++)if(row[j>>>5]&bit(j)){
+     rows[j][x>>>5]&=~bit(x);queue.add(j);
+    }
+    row.fill(0);
+   }
+  }
+  return gs.every(g=>g.some(i=>rows[i][i>>>5]&bit(i)));
+ }
+ const present=i=>!!(root[i][i>>>5]&bit(i));
+ let complete=false;
+ while(true){
+  const ok=filter(root);
+  if(ok===false)throw Error('conflict');
+  if(ok===null){limited=true;break}
+  const choices=gs.map(g=>g.filter(present)).filter(g=>g.length>1).sort((a,b)=>a.length-b.length);
+  if(!choices.length){complete=true;break}
+  if(!maxTrials||size>350)break;
+  let changed=false;
+  for(const x of new Set(choices.flat())){
+   if(trials>=maxTrials){limited=true;break}
+   trials++;
+   // Test one placement at a time, copying the already reduced table.
+   const allowed=root[x];
+   const sub=root.map((r,i)=>{
+    const copy=new Uint32Array(words);
+    if(allowed[i>>>5]&bit(i))for(let w=0;w<words;w++)copy[w]=r[w]&allowed[w];
+    return copy;
+   });
+   const result=filter(sub,x);
+   if(result===null){limited=true;break}
+   if(!result){
+    rejected++;
+    for(const r of root)r[x>>>5]&=~bit(x);
+    root[x].fill(0);
+    changed=true;break;
+   }
+  }
+  if(!changed)break;
+ }
+ let removed=0;
+ for(let i=0;i<size;i++)if(!present(i)){live[ids[i]]=0;removed++}
+ return {trials,rejected,removed,limited,complete};
+}
+
+function deduce(v,maxTrials=24){
+ const work={left:2000000},groups=[],links=Array.from({length:729},()=>[]);
+ function groupOf(ids){
+  const index=groups.length;groups.push(ids);
+  for(const id of ids)links[id].push(index);
+ }
+ for(const i of indices)groupOf(indices.slice(0,9).map(d=>i*9+d));
+ for(const unit of units)for(let d=0;d<9;d++)groupOf(unit.map(i=>i*9+d));
+ const live=new Uint8Array(729).fill(1);
+ function choose(id){
+  if(!live[id])throw Error('conflict');
+  for(const k of links[id])for(const j of groups[k])if(j!==id)live[j]=0;
+ }
+ for(const i of indices)if(v[i])choose(i*9+v[i]-1);
+ let example=null,pairs=null;
+ for(;;){
+  let size;
+  do{
+   size=live.reduce((a,b)=>a+b,0);
+   for(const ids of groups){
+    const open=ids.filter(id=>live[id]);
+    if(!open.length)throw Error('conflict');
+    if(open.length===1)choose(open[0]);
+   }
+  }while(live.reduce((a,b)=>a+b,0)!==size);
+  const open=groups.map(ids=>ids.filter(j=>live[j])).filter(s=>s.length>1);
+  if(!open.length)break;
+  const facts=integerFacts(open,work);
+  if(!facts.length){
+   pairs=sharedPairs(open,live,maxTrials);
+   break;
+  }
+  for(const [id,val,g] of facts){
+   if(val)choose(id);else live[id]=0;
+   if(!example||(!example[2]&&g))example=[id,val,g];
+  }
+ }
+ let values=indices.map(i=>{
+  const ids=groups[i].filter(j=>live[j]);
+  return ids.length===1?ids[0]%9+1:0;
+ });
+ return {values,example,pairs};
+}
+$('deduce').onclick=()=>{
+ if(indices.some(i=>conflict(board,i))||board.every(Boolean)){status();return}
+ let result;
+ try{result=deduce(board)}catch(e){
+  if(e.message==='conflict')say('No completion fits these entries. Check your moves.',true);
+  else if(e.message==='budget')say('Deduction limit reached. Your grid is unchanged.');
+  else throw e;
+  return;
+ }
+ const {values,example,pairs}=result;
+ const count=values.filter(Boolean).length-board.filter(Boolean).length;
+ if(!count){say((pairs?.limited?'Deduction limit reached. ':'No new digits forced. ')+(pairs?.trials?'Tested '+pairs.trials+' placements. ':'')+'Solve puzzle can try search.');return}
+ remember();mode=false;
+ for(const i of indices)if(!board[i]&&values[i]){
+  board[i]=values[i];notes[i]=0;
+  for(const j of peers[i])notes[j]&=~(1<<values[i]);
+ }
+ let detail='Only single choices were needed.';
+ if(example){
+  let [id,val,g]=example;
+  sel=Math.floor(id/9);
+  detail=pos(sel)+(val?' must be ':' can’t be ')+(id%9+1)+'. ';
+  if(g===2n)detail+='Counting modulo 2 forces this choice to be '+(val?'odd (1).':'even (0).');
+  else if(g)detail+='The equations force this choice to equal '+val+' modulo '+g+'.';
+  else detail+='The equations fix this directly.';
+ }
+ if(pairs){
+  detail=(example?detail+' ':'')+'Pair checks removed '+pairs.removed+' candidates.';
+  if(pairs.trials)detail+=' Tested '+pairs.trials+' placements and ruled out '+pairs.rejected+'.';
+  if(pairs.limited)detail+=' Deduction limit reached.';
+ }
+ draw();say((board.every(Boolean)?'Solved':'Filled '+count)+(pairs?.trials?' with lookahead. ':' without guesses. ')+detail+' Undo to go back.');
+};
+
+function run(action){
+ if(running)return;
+ if(indices.some(i=>conflict(board,i))){status();return}
+ if(board.every(Boolean)){status();return}
+ let result;
+ if(action!=='check'){
+  try{result=deduce(board)}catch(e){
+   if(e.message==='conflict'){say('No solution fits these entries. Try Undo or check your clues.',true);return}
+   if(e.message!=='budget')throw e;
+  }
+ }
+ const reduced=result?.values||board;
+ const direct=reduced.every(Boolean)&&!indices.some(i=>conflict(reduced,i));
+ const method=result?.pairs?(result.pairs.trials?'pair checks with '+result.pairs.trials+' one-step trials':'shared pair checks'):
+              result?.example?'integer equations':'single choices';
+ if(direct)finish({a:[reduced],branches:0});
+ else continueSearch(reduced,finish);
+ function finish({a,branches}){
+  if(!a.length){say('No solution fits these entries. Try Undo or check your clues.',true);return}
+  if(action==='check'){say(a.length>1?'Several solutions fit so far.':'Your entries fit a unique solution.');return}
+  if(action==='hint'){
+   let step=decide(board),[i,d]=step.moves[0],why=step.why;
+   if(step.moves.length>1){
+    const forced=!board[sel]&&reduced[sel]?sel:indices.find(j=>!board[j]&&reduced[j]);
+    if(forced!==undefined){
+     i=forced;d=reduced[i];why='forced by '+method;
+    }else{
+     if(a.length>1){say('Several completions fit. Add a clue to narrow the choices.');return}
+     i=!board[sel]?sel:i;d=a[0][i];why='the value in the unique solution, verified by search';
+    }
+   }
+   const previous=sel;sel=i;put(d,true);historyStack[historyStack.length-1][2]=previous;say(pos(i)+' takes '+d+'. It’s '+why+'.');return;
+  }
+  remember();board=a[0];mode=false;notes.fill(0);draw();
+  say(a.length>1?'Showing one of several solutions. Undo restores your entries.':
+  'Unique solution. '+(direct?'Solved by '+method+'.':branches?'Search checked '+branches+' branching '+(branches===1?'point.':'points.'):'Single choices finished the remaining cells.')+' Undo to go back.');
+ }
+}
+for(const op of ['solve','hint','check'])$(op).onclick=()=>run(op);
+function dialog(which,heading){
+ for(const key of ['levels','input','confirm','collection'])$(key).hidden=which!==key;
+ $('head').textContent=heading;
+ if(!$('chooser').open)$('chooser').showModal();
+}
+$('challenge').onclick=()=>{
+ load([...samples[2][1]].map(Number),'21-clue puzzle');
+ say('Try Deduce forced digits to see how many placements need a one-step test.');
+};
+$('library').onclick=()=>dialog('collection','Puzzle collection');
+collection.forEach(([s,remaining,probes],i)=>{
+ const btn=document.createElement('button');btn.textContent=String(i+1).padStart(2,'0');
+ btn.onclick=()=>{
+  load([...s].map(Number),'Puzzle '+btn.textContent);
+  say(remaining===81?'Our test solved this puzzle using only single choices.':'Our test checked '+probes+' possible moves with the algebra solver. Can you solve it by hand?');
+ };
+ $('list').append(btn);
+});
+$('new').onclick=()=>dialog('levels','New puzzle');
+$('close').onclick=$('no').onclick=()=>$('chooser').close();
+$('import').onclick=$('paste').onclick=()=>{$('err').textContent='';dialog('input','Your puzzle');$('code').focus()};
+$('empty').onclick=$('blank').onclick=()=>load(Array(81).fill(0),'Your puzzle',true);
+$('load').onclick=()=>{
+ let s=$('code').value.replace(/\s/g,'').replaceAll('.','0');
+ if(!/^[0-9]{81}$/.test(s)){$('err').textContent='Use exactly 81 digits or dots. Found '+s.length+' characters.';return}
+ let v=[...s].map(Number);
+ if(indices.some(i=>conflict(v,i))){$('err').textContent='Repeated digit in a row, column or box. Please check your clues.';return}
+ load(v,'Your puzzle');status();
+};
+for(const el of document.querySelectorAll('[data-level]'))el.onclick=()=>load(fresh(+el.dataset.level),names[+el.dataset.level]);
+$('reset').onclick=()=>{dialog('confirm','Restart puzzle?');$('question').textContent=entry?'This clears all entries on your custom board.':'This clears your moves and notes.';$('yes').textContent='Restart';$('yes').onclick=()=>load(fixed,title,entry)};
+document.addEventListener('keydown',e=>{
+ if(running||$('chooser').open||e.altKey)return;
+ if(e.ctrlKey||e.metaKey){if(e.key.toLowerCase()==='z'){e.preventDefault();$('undo').click()}return}
+ if(/^[1-9]$/.test(e.key))put(+e.key);
+ else if(['0','Delete','Backspace'].includes(e.key))put(0);
+ else if(e.key.toLowerCase()==='n')$('pencil').click();
+ else if(e.key.startsWith('Arrow')){
+  let r=Math.floor(sel/9),c=sel%9;
+  if(e.key==='ArrowUp')r-=1;if(e.key==='ArrowDown')r+=1;
+  if(e.key==='ArrowRight')c+=1;if(e.key==='ArrowLeft')c-=1;
+  select((r+9)%9*9+(c+9)%9)
+ }else return;
+ e.preventDefault();
+});
+try{
+ const data=JSON.parse(localStorage.getItem('ninefold-pairs-v1')||localStorage.getItem('ninefold-v1'));
+ ({fixed,board,notes,sel,title,entry,historyStack=[]}=data);
+ if(![fixed,board,notes].every(v=>v.length===81))throw Error();
+ draw();status()
+}catch{load([...samples[0][0]].map(Number),'Gentle')}
+</script>
+</body>
+</html>

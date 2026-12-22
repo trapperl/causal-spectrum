@@ -1,0 +1,10 @@
+JOINT CIRCUIT 912 two axes weights [1, 1] sizes [28, 28, 30, 28] steps 64 decision ? interval 0.0 1.0 prep joint 0.009 solve 0.353
+JOINT CIRCUIT 912 joint weights [1, 1] sizes [26, 28, 28, 30] steps 24 decision NO interval 0.16015625 0.16015625 prep joint 0.009 solve 0.13
+JOINT CIRCUIT 914 two axes weights [1, 1] sizes [33, 30, 35, 34] steps 12 decision NO interval 0.232421875 0.232421875 prep joint 0.023 solve 0.13
+JOINT CIRCUIT 914 joint weights [1, 1] sizes [33, 35, 30, 34] steps 12 decision NO interval 0.232421875 0.232421875 prep joint 0.023 solve 0.122
+JOINT CIRCUIT 1112 two axes weights [1, 1] sizes [62, 64, 66, 68] steps 64 decision ? interval 0.0 1.0 prep joint 0.063 solve 1.149
+JOINT CIRCUIT 1112 joint weights [1, 1] sizes [66, 66, 68, 70] steps 64 decision ? interval 0.0 1.0 prep joint 0.063 solve 0.85
+JOINT CIRCUIT 1612 two axes weights [1, 1] sizes [38, 38, 38, 38] steps 9 decision NO interval 0.12109375 0.12109375 prep joint 0.036 solve 0.088
+JOINT CIRCUIT 1612 joint weights [1, 1] sizes [38, 38, 38, 38] steps 9 decision NO interval 0.12109375 0.12109375 prep joint 0.036 solve 0.086
+JOINT CIRCUIT 1613 two axes weights [1, 1] sizes [42, 42, 44, 44] steps 64 decision ? interval 0.0 1.0 prep joint 0.028 solve 0.37
+JOINT CIRCUIT 1613 joint weights [1, 1] sizes [42, 42, 44, 44] steps 64 decision ? interval 0.0 1.0 prep joint 0.028 solve 0.466

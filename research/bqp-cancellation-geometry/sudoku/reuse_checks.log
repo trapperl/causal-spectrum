@@ -1,0 +1,9 @@
+100 random boundary tables, all operations match brute force
+100 integer positivity tests agree with rational elimination
+208 vertices, walk power 1 13 groups, capacity <= 73, altered graph rejected
+diagonals, shuffled, 26 groups, cover 2, cost 104 < 106
+262 maps after deduplication, reweighted cover 2 terms, scale 1
+cycle 5 width 1 states 121 inequalities 895 verified strict upper bound below 3
+cycle 3 width 2 states 817 inequalities 17058 verified strict upper bound below 2
+cycle 5 width 2 states 3661 inequalities 76940 verified strict upper bound below 3
+cycle 7 width 2 states 9913 inequalities 208782 verified strict upper bound below 4

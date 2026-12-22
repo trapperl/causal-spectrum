@@ -1,0 +1,13 @@
+CIRCUIT 912 n 42 width 10
+  global width 10 stats {'rank tests': 3820, 'annihilator draws': 183, 'low rank directions': 826, 'low span': 36, 'bracket rank': 28, 'no complementary space': 1} prep 0.036
+  exact probability 0.16015625
+CIRCUIT 914 n 54 width 14
+  global width 14 stats {'rank tests': 9127, 'annihilator draws': 203, 'low rank directions': 4039, 'low span': 43, 'bracket rank': 17, 'no complementary space': 1} prep 0.1054
+  exact probability 0.232421875
+CIRCUIT 1612 n 64 width 17
+  global width 17 stats {'rank tests': 9603, 'annihilator draws': 275, 'large kernels skipped': 30, 'low rank directions': 8112, 'low span': 54, 'bracket rank': 23, 'no complementary space': 1} prep 0.1377
+CIRCUIT 1613 n 64 width 17
+  global width 17 stats {'rank tests': 12466, 'annihilator draws': 223, 'low rank directions': 6354, 'low span': 53, 'bracket rank': 29, 'no complementary space': 1} prep 0.1706
+CIRCUIT 1402 n 16 width 5
+  global width 5 stats {'rank tests': 7899, 'annihilator draws': 113, 'low rank directions': 1390, 'low span': 16, 'bracket rank': 14, 'no complementary space': 1} prep 0.0267
+  exact probability 0.25

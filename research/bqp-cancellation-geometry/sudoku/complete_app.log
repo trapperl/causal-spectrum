@@ -1,0 +1,40 @@
+sample 53007000 0
+sample 00000090 0
+sample 00000001 0
+sample 00000000 0
+sample 10000709 71
+sample 80000000 160
+sample 00530000 28
+Row 5, column 5 takes 5. It’s the only digit that fits this cell.
+Unique solution. Solved by pair checks with 3 one-step trials. Undo to go back.
+JS checks passed
+50 collection puzzles verified against Python answers
+deduction 53007000 81 null
+deduction 00000090 81 null
+deduction 00000001 81 null
+deduction 00000000 81 null
+deduction 10000709 81 {
+  trials: 0,
+  rejected: 0,
+  removed: 159,
+  limited: false,
+  complete: true
+}
+deduction 80000000 81 {
+  trials: 3,
+  rejected: 2,
+  removed: 194,
+  limited: false,
+  complete: true
+}
+deduction 00530000 81 {
+  trials: 0,
+  rejected: 0,
+  removed: 153,
+  limited: false,
+  complete: true
+}
+Solved without guesses. Row 2, column 2 must be 2. Counting modulo 2 forces this choice to be odd (1). Undo to go back.
+50 deduction results checked, completed 50
+Challenge, hint, undo, impossible and ambiguous controls passed
+Cooperative solving, cancellation and all three outcomes verified

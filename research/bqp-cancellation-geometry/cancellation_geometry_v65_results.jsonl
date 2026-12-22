@@ -1,0 +1,41 @@
+{"kind": "coupled_readout", "m": 4, "links": "path", "new_certificate": true, "analytic_bias": "81/256", "entries": 238}
+{"kind": "coupled_readout", "m": 4, "links": "clique", "new_certificate": false, "analytic_bias": "81/256", "entries": null}
+{"kind": "coupled_readout", "m": 6, "links": "path", "new_certificate": true, "analytic_bias": "729/4096", "entries": 366}
+{"kind": "coupled_readout", "m": 6, "links": "clique", "new_certificate": false, "analytic_bias": "729/4096", "entries": null}
+{"kind": "coupled_readout", "m": 8, "links": "path", "new_certificate": true, "analytic_bias": "6561/65536", "entries": 494}
+{"kind": "coupled_readout", "m": 8, "links": "clique", "new_certificate": false, "analytic_bias": "6561/65536", "entries": null}
+{"kind": "single_block", "reduced_dimension": 5, "cubic_center_dimension": 1}
+{"kind": "archived_family", "m": 1, "branch_wires": 5, "bias": "3/4", "entries": 46, "reduced_bits": 5}
+{"kind": "archived_family", "m": 2, "branch_wires": 10, "bias": "9/16", "entries": 92, "reduced_bits": 10}
+{"kind": "archived_family", "m": 6, "branch_wires": 30, "bias": "729/4096", "entries": 276, "reduced_bits": 30}
+{"kind": "archived_family", "m": 12, "branch_wires": 60, "bias": "531441/16777216", "entries": 552, "reduced_bits": 60}
+{"kind": "archived_family", "m": 24, "branch_wires": 120, "bias": "282429536481/281474976710656", "entries": 1104, "reduced_bits": 120}
+{"kind": "dense_archived", "m": 2, "seed": 65010, "bias": "9/16", "entries": 108, "center_sizes": [5, 5], "previous": null}
+{"kind": "dense_archived", "m": 2, "seed": 65011, "bias": "9/16", "entries": 124, "center_sizes": [5, 5], "previous": null}
+{"kind": "dense_archived", "m": 2, "seed": 65012, "bias": "9/16", "entries": 108, "center_sizes": [5, 5], "previous": null}
+{"kind": "dense_archived", "m": 2, "seed": 65013, "bias": "9/16", "entries": 92, "center_sizes": [5, 5], "previous": null}
+{"kind": "dense_archived", "m": 4, "seed": 65010, "bias": "81/256", "entries": 176, "center_sizes": [5, 5, 5, 5], "previous": null}
+{"kind": "dense_archived", "m": 4, "seed": 65011, "bias": "81/256", "entries": 200, "center_sizes": [5, 5, 5, 5], "previous": null}
+{"kind": "dense_archived", "m": 4, "seed": 65012, "bias": "81/256", "entries": 176, "center_sizes": [5, 5, 5, 5], "previous": null}
+{"kind": "dense_archived", "m": 4, "seed": 65013, "bias": "81/256", "entries": 200, "center_sizes": [5, 5, 5, 5], "previous": null}
+{"kind": "dense_archived", "m": 6, "seed": 65010, "bias": "729/4096", "entries": 292, "center_sizes": [5, 5, 5, 5, 5, 5], "previous": "declined"}
+{"kind": "dense_archived", "m": 6, "seed": 65011, "bias": "729/4096", "entries": 260, "center_sizes": [5, 5, 5, 5, 5, 5], "previous": "declined"}
+{"kind": "dense_archived", "m": 6, "seed": 65012, "bias": "729/4096", "entries": 308, "center_sizes": [5, 5, 5, 5, 5, 5], "previous": "declined"}
+{"kind": "dense_archived", "m": 6, "seed": 65013, "bias": "729/4096", "entries": 284, "center_sizes": [5, 5, 5, 5, 5, 5], "previous": "declined"}
+{"kind": "promised", "m": 1, "wires": 6, "seed": null, "flip": false, "p": "1/4", "methods": ["doubled phase", "doubled phase"], "sums": 1, "entries": 0}
+{"kind": "promised", "m": 1, "wires": 6, "seed": null, "flip": true, "p": "3/4", "methods": ["doubled phase", "doubled phase"], "sums": 1, "entries": 0}
+{"kind": "promised", "m": 1, "wires": 6, "seed": 65101, "flip": false, "p": "1/4", "methods": ["doubled phase", "doubled phase"], "sums": 1, "entries": 0}
+{"kind": "promised", "m": 1, "wires": 6, "seed": 65101, "flip": true, "p": "3/4", "methods": ["doubled phase", "doubled phase"], "sums": 1, "entries": 0}
+{"kind": "promised", "m": 2, "wires": 11, "seed": null, "flip": false, "p": "1/4", "methods": ["doubled phase", "doubled phase"], "sums": 1, "entries": 0}
+{"kind": "promised", "m": 2, "wires": 11, "seed": null, "flip": true, "p": "3/4", "methods": ["doubled phase", "doubled phase"], "sums": 1, "entries": 0}
+{"kind": "promised", "m": 2, "wires": 11, "seed": 65102, "flip": false, "p": "1/4", "methods": ["doubled phase", "doubled phase"], "sums": 1, "entries": 0}
+{"kind": "promised", "m": 2, "wires": 11, "seed": 65102, "flip": true, "p": "3/4", "methods": ["doubled phase", "doubled phase"], "sums": 1, "entries": 0}
+{"kind": "promised", "m": 6, "wires": 31, "seed": null, "flip": false, "p": "1/4", "methods": ["doubled phase", "doubled phase"], "sums": 1, "entries": 0}
+{"kind": "promised", "m": 6, "wires": 31, "seed": null, "flip": true, "p": "3/4", "methods": ["doubled phase", "doubled phase"], "sums": 1, "entries": 0}
+{"kind": "promised", "m": 6, "wires": 31, "seed": 65103, "flip": false, "p": "1/4", "methods": ["doubled phase", "doubled phase"], "sums": 1, "entries": 0}
+{"kind": "promised", "m": 6, "wires": 31, "seed": 65103, "flip": true, "p": "3/4", "methods": ["doubled phase", "doubled phase"], "sums": 1, "entries": 0}
+{"kind": "promised", "m": 6, "wires": 31, "seed": 65104, "flip": false, "p": "1/4", "methods": ["doubled phase", "doubled phase"], "sums": 1, "entries": 0}
+{"kind": "promised", "m": 6, "wires": 31, "seed": 65104, "flip": true, "p": "3/4", "methods": ["doubled phase", "doubled phase"], "sums": 1, "entries": 0}
+{"kind": "promised", "m": 24, "wires": 121, "seed": null, "flip": false, "p": "1/4", "methods": ["doubled phase", "doubled phase"], "sums": 1, "entries": 0}
+{"kind": "promised", "m": 24, "wires": 121, "seed": null, "flip": true, "p": "3/4", "methods": ["doubled phase", "doubled phase"], "sums": 1, "entries": 0}
+{"kind": "controls", "random_branch_certified": 88, "random_branch_declined": 40, "random_gate_matches": 128, "branch_methods": {"doubled phase": 183, "zero cubic sum": 1, "path differences": 70, "quadratic cosets": 2}, "fully_measured_cubic_bias": "1/2"}

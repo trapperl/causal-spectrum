@@ -1,0 +1,20 @@
+CIRCUIT 912 n 42 width 10
+  axis width 10 left 40 stats {'windows': 22} work 64 exact False interval 0.0 1.0 prep 0.003 solve 0.317
+  rotated width 10 left 40 stats {'axis batches': 0, 'rank probes': 903, 'pairs proposed': 11, 'charts': 19} work 64 exact False interval 0.0 1.0 prep 0.105 solve 0.328
+  quotient width 10 left 40 stats {'axis batches': 0, 'rank probes': 1806, 'charts': 34, 'quotient moves': 1, 'coefficients': 2} work 22 exact True interval 0.16015625 0.16015625 prep 0.275 solve 0.168
+CIRCUIT 914 n 54 width 14
+  axis width 14 left 50 stats {'windows': 77, 'external moves': 1} work 19 exact True interval 0.232421875 0.232421875 prep 0.011 solve 0.248
+  rotated width 14 left 50 stats {'axis batches': 1, 'rank probes': 1485, 'pairs proposed': 4, 'charts': 12} work 19 exact True interval 0.232421875 0.232421875 prep 0.262 solve 0.264
+  quotient width 14 left 50 stats {'axis batches': 1, 'rank probes': 1485, 'charts': 12} work 19 exact True interval 0.232421875 0.232421875 prep 0.217 solve 0.25
+CIRCUIT 1612 n 64 width 17
+  axis width 17 left 52 stats {'windows': 218, 'external moves': 11} work 6 exact True interval 0.12109375 0.12109375 prep 0.042 solve 0.086
+  rotated width 16 left 52 stats {'axis batches': 6, 'rank probes': 4160, 'pairs proposed': 80, 'charts': 48, 'hidden batches': 1, 'hidden targets': 1} work 4 exact True interval 0.12109375 0.12109375 prep 0.861 solve 0.135
+  quotient width 16 left 52 stats {'axis batches': 4, 'rank probes': 4160, 'charts': 48, 'quotient moves': 1, 'coefficients': 3} work 15 exact True interval 0.12109375 0.12109375 prep 0.758 solve 0.116
+CIRCUIT 1613 n 64 width 17
+  axis width 17 left 58 stats {'windows': 154, 'external moves': 2} work 64 exact False interval 0.0 1.0 prep 0.018 solve 0.458
+  rotated width 17 left 58 stats {'axis batches': 2, 'rank probes': 2080, 'pairs proposed': 4, 'charts': 12} work 64 exact False interval 0.0 1.0 prep 0.279 solve 0.46
+  quotient width 17 left 58 stats {'axis batches': 2, 'rank probes': 2080, 'charts': 12} work 64 exact False interval 0.0 1.0 prep 0.301 solve 0.462
+CIRCUIT 1402 n 16 width 5
+  axis width 4 left 9 stats {'windows': 159, 'external moves': 6} work 0 exact True interval 0.25 0.25 prep 0.009 solve 0.0
+  rotated width 4 left 9 stats {'axis batches': 4, 'rank probes': 272, 'pairs proposed': 3366, 'charts': 48, 'hidden batches': 1, 'hidden targets': 1} work 0 exact True interval 0.25 0.25 prep 0.054 solve 0.0
+  quotient width 3 left 4 stats {'axis batches': 9, 'rank probes': 408, 'charts': 72, 'quotient moves': 2, 'coefficients': 3} work 0 exact True interval 0.25 0.25 prep 0.066 solve 0.0

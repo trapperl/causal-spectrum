@@ -1,0 +1,64 @@
+{"polar": 0, "group": 4, "common_obstructions": []}
+{"polar": 0, "group": 5, "common_obstructions": []}
+{"polar": 0, "group": 6, "common_obstructions": []}
+{"polar": 0, "group": 7, "common_obstructions": []}
+{"polar": 0, "group": 8, "common_obstructions": []}
+{"polar": 0, "group": 9, "common_obstructions": []}
+{"polar": 0, "group": 10, "common_obstructions": []}
+{"polar": 0, "group": 11, "common_obstructions": []}
+{"polar": 0, "group": 52, "common_obstructions": []}
+{"polar": 0, "group": 53, "common_obstructions": []}
+{"polar": 0, "group": 54, "common_obstructions": []}
+{"polar": 0, "group": 55, "common_obstructions": []}
+{"polar": 0, "group": 56, "common_obstructions": []}
+{"polar": 0, "group": 57, "common_obstructions": []}
+{"polar": 0, "group": 58, "common_obstructions": []}
+{"polar": 0, "group": 59, "common_obstructions": []}
+{"polar": 0, "group": 68, "common_obstructions": [1, 4, 5]}
+{"polar": 0, "group": 69, "common_obstructions": [65, 68, 69]}
+{"polar": 0, "group": 70, "common_obstructions": []}
+{"polar": 0, "group": 71, "common_obstructions": []}
+{"polar": 0, "group": 72, "common_obstructions": [1, 4, 5]}
+{"polar": 0, "group": 73, "common_obstructions": [65, 68, 69]}
+{"polar": 0, "group": 74, "common_obstructions": []}
+{"polar": 0, "group": 75, "common_obstructions": []}
+{"polar": 0, "group": 116, "common_obstructions": [1, 4, 5]}
+{"polar": 0, "group": 117, "common_obstructions": [65, 68, 69]}
+{"polar": 0, "group": 118, "common_obstructions": []}
+{"polar": 0, "group": 119, "common_obstructions": []}
+{"polar": 0, "group": 120, "common_obstructions": [1, 4, 5]}
+{"polar": 0, "group": 121, "common_obstructions": [65, 68, 69]}
+{"polar": 0, "group": 122, "common_obstructions": []}
+{"polar": 0, "group": 123, "common_obstructions": []}
+{"polar": 1, "group": 4, "common_obstructions": [0, 4, 9, 12, 32, 36, 41, 44]}
+{"polar": 1, "group": 5, "common_obstructions": [64, 68, 69, 73, 76, 77, 96, 100, 101, 105, 108, 109]}
+{"polar": 1, "group": 6, "common_obstructions": [0, 9, 32, 41]}
+{"polar": 1, "group": 7, "common_obstructions": [64, 68, 69, 73, 76, 77, 96, 100, 101, 105, 108, 109]}
+{"polar": 1, "group": 8, "common_obstructions": [0, 9, 32, 41]}
+{"polar": 1, "group": 9, "common_obstructions": [64, 68, 69, 73, 76, 77, 96, 100, 101, 105, 108, 109]}
+{"polar": 1, "group": 10, "common_obstructions": [0, 5, 9, 12, 32, 37, 41, 44]}
+{"polar": 1, "group": 11, "common_obstructions": [64, 68, 69, 73, 76, 77, 96, 100, 101, 105, 108, 109]}
+{"polar": 1, "group": 52, "common_obstructions": [0, 4, 9, 12, 32, 36, 41, 44]}
+{"polar": 1, "group": 53, "common_obstructions": [64, 68, 69, 73, 76, 77, 96, 100, 101, 105, 108, 109]}
+{"polar": 1, "group": 54, "common_obstructions": [0, 9, 32, 41]}
+{"polar": 1, "group": 55, "common_obstructions": [64, 68, 69, 73, 76, 77, 96, 100, 101, 105, 108, 109]}
+{"polar": 1, "group": 56, "common_obstructions": [0, 9, 32, 41]}
+{"polar": 1, "group": 57, "common_obstructions": [64, 68, 69, 73, 76, 77, 96, 100, 101, 105, 108, 109]}
+{"polar": 1, "group": 58, "common_obstructions": [0, 4, 9, 13, 32, 36, 41, 45]}
+{"polar": 1, "group": 59, "common_obstructions": [64, 68, 69, 73, 76, 77, 96, 100, 101, 105, 108, 109]}
+{"polar": 1, "group": 68, "common_obstructions": [1, 4, 5, 33, 36, 37]}
+{"polar": 1, "group": 69, "common_obstructions": [65, 68, 69, 97, 100, 101]}
+{"polar": 1, "group": 70, "common_obstructions": []}
+{"polar": 1, "group": 71, "common_obstructions": []}
+{"polar": 1, "group": 72, "common_obstructions": [1, 4, 5]}
+{"polar": 1, "group": 73, "common_obstructions": [65, 68, 69]}
+{"polar": 1, "group": 74, "common_obstructions": [1, 4]}
+{"polar": 1, "group": 75, "common_obstructions": [65, 68, 69]}
+{"polar": 1, "group": 116, "common_obstructions": [1, 4, 5, 33, 36, 37]}
+{"polar": 1, "group": 117, "common_obstructions": [65, 68, 69, 97, 100, 101]}
+{"polar": 1, "group": 118, "common_obstructions": []}
+{"polar": 1, "group": 119, "common_obstructions": []}
+{"polar": 1, "group": 120, "common_obstructions": [1, 4, 5]}
+{"polar": 1, "group": 121, "common_obstructions": [65, 68, 69]}
+{"polar": 1, "group": 122, "common_obstructions": [1, 4]}
+{"polar": 1, "group": 123, "common_obstructions": [65, 68, 69]}

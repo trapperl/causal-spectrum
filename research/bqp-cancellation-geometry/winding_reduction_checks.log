@@ -1,0 +1,12 @@
+28 -> 5 gates, p 5/16 -> 1/4, cut 1, sign error bound 1/12
+29 -> 8 gates, p 11/16 -> 3/4, cut 1, sign error bound 1/12
+Correlated reuse gives p = 1/2
+Seed 42997, outside promise / unchanged / exact only / other reductions = 117 / 2 / 81 / 0
+Reached cuts checked against direct simulation, panel and selectors = 3677
+Signed Pauli readout comparisons = 576
+Candidate boundary checks passed. Independent triples on the 1/96 grid = 912673
+Without folding no change, with folding 2n+1 -> 3 for shared-control parity family, n = 2 through 96
+Fold alone, all 200, proposed / strictly shorter = 15 / 8
+Combined, 83 promised, shortened / used fold / beat baseline / used nonexact rule = 81 / 0 / 0 / 0
+250 interleaved tests preserved p, strictly shorter = 249
+Separate product targets, neither rule shortens, n = 2 through 48

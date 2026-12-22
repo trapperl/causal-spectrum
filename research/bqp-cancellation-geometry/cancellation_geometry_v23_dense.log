@@ -1,0 +1,16 @@
+DENSE 12 start (0, 100, 100)
+  affine (0, 84, 93) moves 2 time 0.0084
+  single (0, 86, 92) moves 2 time 0.0258
+  collective (0, 84, 93) moves 2 time 0.008
+DENSE 16 start (0, 272, 272)
+  affine (0, 231, 265) moves 2 time 0.0332
+  single (0, 251, 260) moves 2 time 0.0923
+  collective (0, 231, 265) moves 2 time 0.0315
+DENSE 20 start (0, 578, 578)
+  affine (0, 526, 591) moves 2 time 0.0758
+  single (0, 549, 564) moves 2 time 0.2605
+  collective (0, 526, 591) moves 2 time 0.075
+DENSE 24 start (0, 1001, 1001)
+  affine (0, 955, 973) moves 2 time 0.1376
+  single (0, 955, 973) moves 2 time 0.5798
+  collective (0, 955, 973) moves 2 time 0.1336

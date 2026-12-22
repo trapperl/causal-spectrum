@@ -1,0 +1,16 @@
+Four tests, aggregate interval only YES 0.40892795 0.67282355
+No scalar queries, repeated three-test pattern 6 upper probability 0.55174235
+No scalar queries, repeated three-test pattern 12 upper probability 0.5293347
+No scalar queries, repeated three-test pattern 24 upper probability 0.5221973
+Nonuniform skip rates, enumerated subchains for verification only 232
+22 tests NO mean 0.42792800700772204 work 610422 width 11
+22 tests YES mean -0.2207268076341775 work 6552206 width 15
+One aggregate, native panel including width-18 retries {'total': 700, 'aggregate': 695, 'certified at default': 225, 'promised': 226, 'certified': 226, 'width cap': 5, 'completed on retry': 5}
+Rotating lines, tests / cutoff / radius / coefficient norm 4 4 0.09375 1.23154
+Rotating lines, tests / cutoff / radius / coefficient norm 9 9 0.1309 2.34139
+Rotating lines, tests / cutoff / radius / coefficient norm 22 17 0.1800632 7.69599
+Rotating lines, tests / cutoff / radius / coefficient norm 64 40 0.1855428 51.85381
+Rotating lines, tests / cutoff / radius / coefficient norm 128 67 0.2040896 281.77726
+Rotating lines, tests / cutoff / radius / coefficient norm 256 115 0.1996216 1792.57786
+Rotating lines, tests / cutoff / radius / coefficient norm 512 197 0.2100435 12211.24916
+Rotating lines, tests / cutoff / radius / coefficient norm 1024 343 0.2139192 83675.08638

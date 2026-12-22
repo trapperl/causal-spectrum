@@ -1,0 +1,14 @@
+Rational pivots 1 10, 49/10, 165/49, 205/33, 1239/1640, 471/3304, 0
+Rational pivots -1 231/2, 22811/1848, 663325/22811, 3676794/663325, 5910884339/58828704, 363489677/23643537356, 18221887/6068697216
+Boundary, score -17/256 label YES pair queries 2 peak terms 909
+Full energy audit, interval 687/1024 687/1024 queries 10
+Repeated tests 8 blocks (2, 2, 2, 2) score -17/256
+Repeated tests 64 blocks (16, 16, 16, 16) score -17/256
+Repeated tests 256 blocks (64, 64, 64, 64) score -17/256
+Earlier abstention 56 1/4 NO joint queries 6 peak 90 exact True
+Earlier abstention 74 43/64 YES four queries 4 peak 20 exact False
+Earlier abstention 127 3/4 YES four queries 4 peak 53 exact False
+Earlier abstention 153 1/4 NO four queries 2 peak 76 exact False
+Previous 700, promised / old / combined 226 222 226
+Additional 300, scores / energy / promised / decisions 222 203 70 70
+Same 22 projected inputs, opposite answers. Signs 151263/262144 -14030227030640625/36028797018963968

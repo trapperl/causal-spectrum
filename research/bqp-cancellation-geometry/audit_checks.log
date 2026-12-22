@@ -1,0 +1,6 @@
+Fixed point Lipschitz upper bound 425/2048 and conservative squared distance bound 17/256
+m=1, 1 CCZ gates, all 7 nonzero derivative ranks equal 2
+m=2, 6 CCZ gates, all 63 nonzero derivative ranks equal 4
+m=4, 41 CCZ gates, all 4095 nonzero derivative ranks equal 8
+12-wire small two-stage inversion error 3.2e-16, max shifted Pauli mean 0.28125 (bound 0.5)
+Pure state interpolation, 2 means. Original difference 0.0625, final error 1.73e-16, fidelity to opposite state 0.99804304

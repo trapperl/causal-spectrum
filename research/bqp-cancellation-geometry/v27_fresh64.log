@@ -1,0 +1,4 @@
+seed 270001, width 58 -> 13, register 16, terms 17823 -> 443, prep seconds 3.5922, exact gap 5049942016, solve seconds 0.0415
+seed 270002, width 57 -> 12, register 16, terms 18522 -> 457, prep seconds 4.4196, exact gap 52965670912, solve seconds 0.0367
+seed 270003, width 58 -> 10, register 16, terms 18098 -> 338, prep seconds 4.3676, exact gap 156850192384, solve seconds 0.0277
+seed 270004, width 54 -> 10, register 16, terms 16596 -> 311, prep seconds 4.2315, exact gap 4278190080, solve seconds 0.0245

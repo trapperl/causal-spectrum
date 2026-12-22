@@ -1,0 +1,40 @@
+
+CASE circuit (9, 912) bits 44 terms 127
+chain bound 22696 rank 10 join exponent 11 depth 43 peak 836 pairs 15416 solve 0.051 complete
+greedy bound 464392 rank 11 join exponent 18 depth 6 peak 512 pairs 215048 solve 0.065 complete
+DP prep 0.025
+DP bound 20736 rank 10 join exponent 11 depth 37 peak 836 pairs 15224 solve 0.016 complete
+targeted history [('rotation', 44, 16632, 0)] proposals {'product': 16, 'rotation': 24, 'rectangle': 2} prep 0.265
+targeted bound 16632 rank 9 join exponent 10 depth 38 peak 256 pairs 11400 solve 0.012 complete
+
+CASE circuit (13, 913) bits 138 terms 242
+chain bound 845880 rank 13 join exponent 14 depth 137 peak 3994 pairs 402842 solve 0.454 complete
+greedy bound 3368981604 rank 20 join exponent 31 depth 10 peak 16384 pairs 136688 solve 0.047 pair cap
+DP prep 0.439
+DP bound 787072 rank 13 join exponent 14 depth 118 peak 7336 pairs 467966 solve 0.491 complete
+targeted history [('axis', 136, 770684, 1), ('axis', 134, 737912, 2)] proposals {'axis': 8, 'product': 16, 'rotation': 24} prep 4.54
+targeted bound 737912 rank 13 join exponent 14 depth 116 peak 3978 pairs 413410 solve 0.591 complete
+
+CASE circuit (13, 914) bits 76 terms 174
+chain bound 1421136 rank 17 join exponent 18 depth 75 peak 32768 pairs 548906 solve 1.067 complete
+greedy bound 571022024 rank 17 join exponent 28 depth 7 peak 10240 pairs 2308808 solve 0.827 pair cap
+DP prep 0.102
+DP bound 1130960 rank 16 join exponent 17 depth 61 peak 32768 pairs 513584 solve 0.977 complete
+targeted history [('rotation', 76, 754128, 0), ('axis', 74, 737744, 1)] proposals {'axis': 8, 'product': 16, 'rectangle': 1, 'rotation': 24} prep 1.217
+targeted bound 737744 rank 15 join exponent 16 depth 59 peak 12288 pairs 305360 solve 0.489 complete
+
+CASE circuit (17, 1112) bits 102 terms 245
+chain bound 21520280 rank 19 join exponent 20 depth 101 peak 35328 pairs 241020 solve 0.335 state cap (intermediate)
+greedy bound 4430263307932 rank 25 join exponent 42 depth 7 peak 1024 pairs 132288 solve 0.042 state cap (intermediate)
+DP prep 0.263
+DP bound 18249904 rank 19 join exponent 20 depth 79 peak 26624 pairs 261996 solve 0.258 state cap (intermediate)
+targeted history [('axis', 100, 17725616, 1)] proposals {'axis': 8, 'product': 16, 'rotation': 24, 'rectangle': 2} prep 3.323
+targeted bound 17725616 rank 19 join exponent 20 depth 77 peak 26624 pairs 261996 solve 0.306 state cap (intermediate)
+
+CASE circuit (17, 2027) bits 146 terms 322
+chain bound 26236520 rank 19 join exponent 20 depth 145 peak 34816 pairs 347772 solve 0.535 state cap (intermediate)
+greedy bound 298769455268 rank 21 join exponent 38 depth 12 peak 16384 pairs 132740 solve 0.056 pair cap
+DP prep 0.797
+DP bound 22565892 rank 19 join exponent 20 depth 120 peak 17408 pairs 317812 solve 0.32 state cap (intermediate)
+targeted history [('axis', 144, 22040436, 1), ('axis', 142, 21770104, 2)] proposals {'axis': 10, 'product': 16, 'rotation': 24, 'rectangle': 2} prep 7.182
+targeted bound 21770104 rank 19 join exponent 20 depth 115 peak 29312 pairs 469752 solve 0.722 state cap (intermediate)

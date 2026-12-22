@@ -1,0 +1,19 @@
+Hidden turns False gates 5482 rank 2 probes 34 p 110881/524288 NO basis [(), (1,)]
+Hidden turns True gates 5722 rank 3 probes 51 p 50059024049604593/72057594037927936 YES basis [(), (1,), (1, 6)]
+Same tests with middle first NO p 110881/524288
+Four tests, shortest-word search, rank 2 p 687/1024
+Rank, node, and work caps abstained safely
+Hidden depth 1 K 8 steps per link 13 total tests 38
+Hidden depth 2 K 16 steps per link 26 total tests 116
+Hidden depth 4 K 32 steps per link 51 total tests 420
+Hidden depth 8 K 64 steps per link 101 total tests 1628
+Hidden depth 16 K 128 steps per link 202 total tests 6476
+Hidden depth 32 K 256 steps per link 403 total tests 25804
+Depth cutoff on 48 projections, first missing depth 24 sign difference 1/281474976710656
+Rare triggers 4 gates 52 old UNRESOLVED rank 1 bound 3/7 nodes 859
+Rare triggers 8 gates 136 old UNRESOLVED rank 1 bound 3/7 nodes 6992
+Rare triggers 16 gates 336 old UNRESOLVED rank 1 bound 3/7 nodes 47412
+Rare triggers 32 gates 800 old UNRESOLVED rank 1 bound 3/7 nodes 289823
+Retry index 170 p 5/16 rank 10 result NO
+General reflection total / promised / decided at rank <= 8 / of these inexact / extra at <= 16 200 83 82 18 1
+Masked total / promised / decided at rank <= 8 / of these inexact / extra at <= 16 700 226 226 62 0

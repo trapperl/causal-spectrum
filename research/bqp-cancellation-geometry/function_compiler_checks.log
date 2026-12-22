@@ -1,0 +1,21 @@
+150 randomly wired nested cases matched full native simulation
+500 unstructured private-mask cases {'exact': 84, 'unrestored permutation before H': 414, 'unmatched outer supports': 2}
+Equality 2 raw 4 folded factors 2 predicate nodes 18
+Equality 3 raw 8 folded factors 2 predicate nodes 32
+Equality 4 raw 16 folded factors 2 predicate nodes 50
+Equality 5 raw 32 folded factors 2 predicate nodes 72
+Equality 6 raw 64 folded factors 2 predicate nodes 98
+Equality 7 raw interface class cap folded factors 2 predicate nodes 128
+Equality 16 raw local width cap folded factors 2 predicate nodes 578
+Equality 32 raw local width cap folded factors 2 predicate nodes 2178
+Equality 64 raw local width cap folded factors 2 predicate nodes 8450
+Archive 22 turn False widths (3,) sign 151263/262144
+Archive 22 turn True widths (3, 4) sign -14030227030640625/36028797018963968
+Links 1 turn False gates 3205 tests 38 widths (6,) classes 1 nodes 51 sign 0.82410759
+Links 1 turn True gates 3733 tests 38 widths (6, 4) classes 2 nodes 63 sign -0.55616808
+Links 2 turn False gates 17767 tests 116 widths (8, 8) classes 2 nodes 137 sign 0.82217593
+Links 2 turn True gates 18487 tests 116 widths (8, 8, 4) classes 2 nodes 153 sign -0.55486446
+Links 4 turn False gates 94193 tests 420 widths (10, 10, 10, 10) classes 2 nodes 375 sign 0.82228632
+Links 4 turn True gates 95105 tests 420 widths (10, 10, 10, 10, 4) classes 2 nodes 395 sign -0.55493896
+Links 8 turn False gates 469615 tests 1628 widths (12, 12, 12, 12, 12, 12, 12, 12) classes 2 nodes 995 sign 0.82211205
+Links 8 turn True gates 470719 tests 1628 widths (12, 12, 12, 12, 12, 12, 12, 12, 4) classes 2 nodes 1019 sign -0.55482135

@@ -1,0 +1,25 @@
+PASS 700 within-side rank invariance checks
+RANKROT_CASE 9 912 44
+DP bound 20736 rank 10 join exponent 11 depth 37 peak 836 pairs 15224 solve 0.02 complete
+targeted history [('rotation', 44, 16632, 0)] proposals {'product': 16, 'rotation': 24, 'copy': 11, 'rectangle': 2} prep 0.305
+targeted bound 16632 rank 9 join exponent 10 depth 38 peak 256 pairs 11400 solve 0.013 complete
+random history [] proposals {'product': 8, 'rectangle': 8, 'rotation': 12, 'rankrot': 9, 'copy': 7} prep 0.216
+random bound 20736 rank 10 join exponent 11 depth 37 peak 836 pairs 15224 solve 0.018 complete
+RANKROT_CASE 13 914 76
+DP bound 1130960 rank 16 join exponent 17 depth 61 peak 32768 pairs 513584 solve 0.812 complete
+targeted history [('copy', 78, 532944, -1), ('rotation', 78, 418256, -1), ('copy', 80, 356820, -2)] proposals {'axis': 12, 'product': 24, 'rectangle': 3, 'rotation': 36, 'copy': 17, 'rankrot': 1} prep 2.158
+targeted bound 356820 rank 13 join exponent 15 depth 64 peak 3212 pairs 143602 solve 0.16 complete
+random history [('axis', 74, 1115500, 1), ('copy', 76, 1072504, 0), ('axis', 74, 533872, 1)] proposals {'axis': 12, 'product': 24, 'rectangle': 15, 'rotation': 36, 'rankrot': 12, 'copy': 23} prep 2.801
+random bound 533872 rank 14 join exponent 16 depth 57 peak 8192 pairs 222494 solve 0.255 complete
+RANKROT_CASE 17 1112 102
+DP bound 18249904 rank 19 join exponent 20 depth 79 peak 26624 pairs 261996 solve 0.278 state cap (intermediate)
+targeted history [('axis', 100, 17725616, 1)] proposals {'axis': 8, 'product': 16, 'rotation': 24, 'copy': 10, 'rectangle': 2} prep 3.352
+targeted bound 17725616 rank 19 join exponent 20 depth 77 peak 26624 pairs 261996 solve 0.274 state cap (intermediate)
+random history [('axis', 100, 17725608, 1), ('axis', 98, 17397928, 2), ('axis', 96, 15693976, 3)] proposals {'axis': 12, 'product': 24, 'rectangle': 20, 'rotation': 36, 'rankrot': 12, 'copy': 24} prep 6.548
+random bound 15693976 rank 19 join exponent 20 depth 76 peak 34448 pairs 515976 solve 0.604 state cap (intermediate)
+RANKROT_CASE 17 2027 146
+DP bound 22565892 rank 19 join exponent 20 depth 120 peak 17408 pairs 317812 solve 0.295 state cap (intermediate)
+targeted history [('axis', 144, 22040436, 1), ('rankrot', 144, 21516140, 1), ('axis', 142, 20205420, 2)] proposals {'axis': 14, 'product': 24, 'rotation': 36, 'copy': 13, 'rectangle': 4, 'rankrot': 1} prep 11.54
+targeted bound 20205420 rank 19 join exponent 20 depth 117 peak 20480 pairs 286292 solve 0.253 state cap (intermediate)
+random history [('axis', 144, 20984828, 1), ('axis', 142, 20591604, 2), ('axis', 140, 20312096, 3)] proposals {'axis': 12, 'product': 24, 'rectangle': 10, 'rotation': 36, 'rankrot': 17, 'copy': 24} prep 17.804
+random bound 20312096 rank 19 join exponent 20 depth 114 peak 17408 pairs 246640 solve 0.151 state cap (intermediate)

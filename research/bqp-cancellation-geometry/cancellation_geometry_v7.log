@@ -1,0 +1,40 @@
+PASS: 300 random cubic exact counts and per-cut rank bounds
+scrambled n=24: rank 17 -> 6, peak=34, exact gap=819200, ordering+solve=0.016
+scrambled n=48: rank 35 -> 8, peak=128, exact gap=645318836224, ordering+solve=0.477
+scrambled n=72: rank 43 -> 11, peak=608, exact gap=539738904782176256, ordering+solve=3.793
+structured contiguous: n=12, terms=76, max_rank=4, peak_completed=4, cuts=12/12, gap=512, sec=0.000
+  interleaved order maximum rank: 6
+structured contiguous: n=24, terms=536, max_rank=6, peak_completed=22, cuts=24/24, gap=819200, sec=0.004
+  interleaved order maximum rank: 14
+structured contiguous: n=36, terms=1764, max_rank=6, peak_completed=23, cuts=36/36, gap=727986176, sec=0.019
+  interleaved order maximum rank: 18
+structured contiguous: n=48, terms=4144, max_rank=6, peak_completed=27, cuts=48/48, gap=645318836224, sec=0.078
+  interleaved order maximum rank: 22
+structured contiguous: n=72, terms=13896, max_rank=6, peak_completed=27, cuts=72/72, gap=539738904782176256, sec=0.334
+  interleaved order maximum rank: 30
+structured contiguous: n=96, terms=32864, max_rank=6, peak_completed=27, cuts=96/96, gap=466919585730609624907776, sec=1.002
+  interleaved order maximum rank: 38
+random sparse natural: n=12, terms=36, max_rank=11, peak_completed=123, cuts=12/12, gap=240, sec=0.001
+random sparse min-fill: n=12, terms=36, max_rank=11, peak_completed=123, cuts=12/12, gap=240, sec=0.001
+random sparse natural: n=18, terms=54, max_rank=18, peak_completed=3488, cuts=18/18, gap=6528, sec=0.030
+random sparse min-fill: n=18, terms=54, max_rank=17, peak_completed=3488, cuts=18/18, gap=6528, sec=0.032
+random sparse natural: n=24, terms=72, max_rank=23, peak_completed=15504, cuts=14/24, gap=None, sec=0.117
+random sparse min-fill: n=24, terms=72, max_rank=23, peak_completed=15832, cuts=14/24, gap=None, sec=0.089
+random sparse natural: n=36, terms=108, max_rank=34, peak_completed=16384, cuts=14/36, gap=None, sec=0.246
+random sparse min-fill: n=36, terms=108, max_rank=35, peak_completed=16384, cuts=14/36, gap=None, sec=0.189
+random sparse natural: n=48, terms=144, max_rank=44, peak_completed=16384, cuts=14/48, gap=None, sec=0.287
+random sparse min-fill: n=48, terms=144, max_rank=46, peak_completed=16384, cuts=14/48, gap=None, sec=0.214
+random sparse natural: n=72, terms=216, max_rank=68, peak_completed=16384, cuts=14/72, gap=None, sec=0.284
+random sparse min-fill: n=72, terms=216, max_rank=65, peak_completed=16384, cuts=14/72, gap=None, sec=0.219
+circuit 7q natural: n=69, terms=125, max_rank=9, peak_completed=68, cuts=69/69, gap=137438953472, sec=0.005
+  packed natural: peak=68, cuts=69/69, result=137438953472, sec=0.002
+circuit 7q min-fill: n=69, terms=125, max_rank=27, peak_completed=4096, cuts=19/69, gap=None, sec=0.024
+circuit 11q natural: n=121, terms=193, max_rank=15, peak_completed=1024, cuts=121/121, gap=36893488147419103232, sec=0.032
+  packed natural: peak=1024, cuts=121/121, result=36893488147419103232, sec=0.009
+circuit 11q min-fill: n=121, terms=193, max_rank=44, peak_completed=4096, cuts=24/121, gap=None, sec=0.029
+circuit 15q natural: n=243, terms=431, max_rank=17, peak_completed=4284, cuts=68/243, gap=None, sec=0.261
+  packed natural: peak=32062, cuts=243/243, result=360355786576034107075273506240533102592, sec=2.434
+circuit 15q min-fill: n=243, terms=431, max_rank=99, peak_completed=4096, cuts=18/243, gap=None, sec=0.037
+circuit 17q natural: n=307, terms=567, max_rank=20, peak_completed=4096, cuts=40/307, gap=None, sec=0.138
+  packed natural: peak=126876, cuts=161/307, result=None, sec=7.406
+circuit 17q min-fill: n=307, terms=567, max_rank=158, peak_completed=4096, cuts=16/307, gap=None, sec=0.060

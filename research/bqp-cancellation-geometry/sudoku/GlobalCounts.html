@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nine pools · Sudoku lab</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f3ed;color:#162f39;font:16px/1.5 system-ui,sans-serif;margin:0}
+main{max-width:900px;width:calc(100% - 32px);margin:32px auto 55px;border-top:4px solid #162f39}
+.tag,small{font:600 12px/1.6 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.07em;color:#14695e}
+.tag{display:flex;justify-content:space-between;padding:12px 0}h1,h2{font:normal 43px/1.08 Georgia,serif;letter-spacing:-.025em;margin:14px 0}
+h2{font-size:26px}p{margin:7px 0 16px;max-width:80ch}button,select{font:inherit;cursor:pointer;color:inherit}
+button{padding:8px 14px;background:white;border:1px solid #a8bdbb;border-radius:6px;font-size:15px}button[aria-pressed=true]{background:#155c55;color:white;border-color:#155c55}
+button:focus-visible,select:focus-visible{outline:3px solid #cc812c}button:hover{border-color:#152e36}
+nav{display:flex;gap:7px;flex-wrap:wrap;margin:21px 0 12px}.panel{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+article{background:white;padding:14px;border:1px solid #d2d9d5;border-radius:9px}
+.pools{display:flex;gap:10px;margin:14px 0}.pool{flex:1;text-align:center;font-size:14px}
+.meter{border:1px solid #bdd0cf;border-radius:5px;height:74px;background:#f1f5f4;display:flex;flex-direction:column-reverse;overflow:hidden}
+.meter span{display:block;background:#20816e;border-top:1px solid white}.full .meter span{background:#b44529}
+.full{color:#a03620;font-weight:700}label{font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:3px;margin-top:6px}
+select{width:47%;font-size:15px;border:1px solid #9db9b8;background:white;border-radius:4px;padding:4px}
+#result{margin:18px 0;padding:16px 20px;background:#f9e6dd;border-left:4px solid #ab3b22;border-radius:0 7px 7px 0}
+#result h2{margin:0 0 6px}#result p{margin:0}aside{border-top:1px solid #c3ccc8;margin-top:24px;padding-top:15px}
+.note{font-size:14px;color:#445f66}a{color:#18584e}
+@media(max-width:600px){main{width:calc(100% - 22px);margin-top:17px}h1{font-size:32px}.tag,small{font-size:10px}.panel{gap:6px}
+article{padding:7px}.pools{gap:4px}.pool{font-size:12px}label{display:block;font-size:12px}select{width:100%}button{font-size:13px;padding:8px}.meter{height:55px}}
+</style></head>
+<body><main>
+<div class="tag"><span>Sudoku lab / Global counts</span><span>Nine pools</span></div>
+<h1>Which request gets locked out?</h1>
+<p>Each pool has 18 slots. Three blocks hold three pools each. The large requests choose a pool inside their own block. Then 27 small requests need two slots each. There is one small request for every possible triple of pools, one from each block. It must use one of those three pools.</p>
+<nav><button id="single">One full-size request per block</button><button id="double">Four half-size requests per block</button></nav>
+<p id="intro"></p><div class="panel" id="panel"></div>
+<div id="result" role="status"><h2 id="verdict"></h2><p id="why"></p></div>
+<button id="next">Try another placement</button> <button id="reset">Reset</button>
+<aside><small>Why the proof changes</small><h2 id="heading"></h2><p id="proof"></p>
+<p class="note">These are the constraints recovered from two constructed examples. The display computes the blockage for your choices. It illustrates the counting argument independently of the solver. Pool numbers here follow the construction, while the solver receives shuffled signed equations.</p></aside>
+</main><script>
+const get=id=>document.getElementById(id),names=['A','B','C'];
+let two=false, picks=[];
+function selected(block){return picks[block].reduce((s,x)=>(s[x]+=two?9:18,s),[0,0,0]);}
+function setup(half){
+ two=half;
+ picks=names.map(()=>two?[0,0,1,2]:[0]);
+ get('single').setAttribute('aria-pressed',String(!two));get('double').setAttribute('aria-pressed',String(two));
+ get('intro').textContent=two?'Choose a pool for each 9-slot request. Every block has four requests and only three pools. At least one pool must take two.':'Choose a pool for each 18-slot request. A filled pool turns red.';
+ get('heading').textContent=two?'Two choices together can fill a pool':'A single choice can fill a pool';
+ get('proof').textContent=two?'Could every pool save two slots for a small request? Each would have 16 slots left, enough for just one 9-slot request. Three pools could take only three of the four requests. The solver therefore marks at least one pool per block as blocked. Whichever three it marks, one small request has nowhere to go.':'The solver found three questions with three answers each. Each of the 27 small requests rules out one combination. Together they cover all 27 combinations, so this branch is impossible.';
+ render();
+}
+function render(){
+ const fills=names.map((_,i)=>selected(i));
+ get('panel').replaceChildren();
+ names.forEach((name,i)=>{
+  const card=document.createElement('article');
+  const title=document.createElement('small');title.textContent='Block '+name;card.append(title);
+  const pools=document.createElement('div');pools.className='pools';card.append(pools);
+  fills[i].forEach((n,j)=>{
+   const pool=document.createElement('div');pool.className='pool'+(n>=18?' full':'');
+   const meter=document.createElement('div');meter.className='meter';
+   for(let k=0;k<picks[i].length;k++)if(picks[i][k]===j){
+     const item=document.createElement('span');item.style.height=(two?50:100)+'%';meter.append(item);
+   }
+   pool.append(meter,name+(j+1),document.createElement('br'),String(n));pools.append(pool);
+  });
+  picks[i].forEach((x,k)=>{
+   const lab=document.createElement('label'),el=document.createElement('select');lab.append('Job '+(k+1),el);
+   el.setAttribute('aria-label','Block '+name+' job '+(k+1));
+   for(let j=0;j<3;j++){
+    const opt=document.createElement('option');opt.value=j;opt.textContent=name+(j+1);opt.selected=x===j;el.append(opt);
+   }
+   el.onchange=()=>{picks[i][k]=Number(el.value);render();get('panel').querySelectorAll('select')[i*picks[i].length+k].focus();};
+   card.append(lab);
+  });
+  get('panel').append(card);
+ });
+ const overload=fills.findIndex(row=>row.some(n=>n>18));
+ if(overload!==-1){
+  const col=fills[overload].findIndex(n=>n>18);
+  get('verdict').textContent=names[overload]+(col+1)+' exceeds its capacity';
+  get('why').textContent='The large requests alone need '+fills[overload][col]+' of 18 slots here. Move one to a different pool.';
+ }else{
+  const first=fills.map((row,i)=>names[i]+(row.indexOf(18)+1)),n=fills.reduce((p,row)=>p*row.filter(x=>x===18).length,1);
+  get('verdict').textContent=n+(n===1?' small request is blocked':' small requests are blocked');
+  get('why').textContent='The request for '+first.join(', ')+' cannot fit. Each of its three possible pools is full.';
+ }
+}
+get('single').onclick=()=>setup(false);get('double').onclick=()=>setup(true);get('reset').onclick=()=>setup(two);
+get('next').onclick=()=>{let v=picks.reduce((a,row,i)=>a+row[0]*3**i,0)+1;
+ picks=names.map((_,i)=>{const x=Math.floor(v/3**i)%3;return two?[x,x,(x+1)%3,(x+2)%3]:[x];});render();};
+setup(false);
+</script></body></html>

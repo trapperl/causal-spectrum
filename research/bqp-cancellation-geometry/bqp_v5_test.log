@@ -1,0 +1,2 @@
+PASS: 30 randomized reflection and generic witness certificates.
+PASS: 350 random circuits: Pauli, quotient, hybrid, gap and diagram cross-checked against statevector; 210 also tensor.

@@ -1,0 +1,20 @@
+{"key": "cg75-direct-v1/10/all-to-all/0", "analysis": "abstention", "eligible_positions": 0, "cap_exceeded_at": null, "reason": "unchanged readout"}
+{"key": "cg75-direct-v1/10/all-to-all/1", "analysis": "abstention", "eligible_positions": 0, "cap_exceeded_at": null, "reason": "unchanged readout"}
+{"key": "cg75-direct-v1/10/all-to-all/5", "analysis": "abstention", "eligible_positions": 8, "cap_exceeded_at": 83, "reason": "unresolved with candidates"}
+{"key": "cg75-direct-v1/10/sparse H/0", "analysis": "abstention", "eligible_positions": 0, "cap_exceeded_at": null, "reason": "unchanged readout"}
+{"key": "cg75-direct-v1/10/sparse H/1", "analysis": "abstention", "eligible_positions": 0, "cap_exceeded_at": null, "reason": "unchanged readout"}
+{"key": "cg75-direct-v1/10/local/0", "analysis": "abstention", "eligible_positions": 0, "cap_exceeded_at": null, "reason": "unchanged readout"}
+{"key": "cg75-direct-v1/16/all-to-all/1", "analysis": "abstention", "eligible_positions": 0, "cap_exceeded_at": null, "reason": "unchanged readout"}
+{"key": "cg75-direct-v1/16/local/1", "analysis": "abstention", "eligible_positions": 0, "cap_exceeded_at": null, "reason": "unchanged readout"}
+{"key": "cg75-direct-v1/20/all-to-all/0", "analysis": "abstention", "eligible_positions": 0, "cap_exceeded_at": null, "reason": "unchanged readout"}
+{"key": "cg75-direct-v1/20/all-to-all/1", "analysis": "abstention", "eligible_positions": 0, "cap_exceeded_at": null, "reason": "unchanged readout"}
+{"key": "cg75-direct-v1/20/sparse H/0", "analysis": "abstention", "eligible_positions": 0, "cap_exceeded_at": null, "reason": "unchanged readout"}
+{"key": "cg75-direct-v1/20/sparse H/1", "analysis": "abstention", "eligible_positions": 0, "cap_exceeded_at": null, "reason": "unchanged readout"}
+{"key": "cg75-direct-v1/20/local/0", "analysis": "abstention", "eligible_positions": 3, "cap_exceeded_at": null, "reason": "unresolved with candidates"}
+{"key": "cg75-direct-v1/20/local/3", "analysis": "example", "cut": 73, "output": 2, "mask_bits": [1, 2, 3], "sign_terms": {"4": "1/2", "6": "1/2", "12": "-1/2", "14": "1/2"}, "sector_strings": 262144, "sector_mass": "3/8", "populated": 4096, "sector_populated": 1536, "largest_string_mass": "1/4096", "all_local_single_parities_mixed": true}
+{"key": "cg73-blind-v1/10/direct/0", "analysis": "archived", "label": "UNRESOLVED", "evidence": {}}
+{"key": "cg73-blind-v1/10/sparse H direct/0", "analysis": "archived", "label": "YES", "evidence": {"cut": 53, "masks": [4, 256], "terms": 4, "moments": 12, "sectors": [["1/2", "1", "1"], ["1/4", "0", "1"], ["0", "0", "0"], ["1/4", "0", "1"]], "commuting": true, "last_interval": ["1/2", "1"]}}
+{"key": "cg73-blind-v1/10/sparse H direct/3", "analysis": "archived", "label": "UNRESOLVED", "evidence": {}}
+{"key": "cg73-blind-v1/18/direct/0", "analysis": "archived", "label": "UNRESOLVED", "evidence": {}}
+{"key": "cg73-blind-v1/18/direct/1", "analysis": "archived", "label": "YES", "evidence": {"cut": 35, "masks": [131080], "terms": 1, "moments": 1, "sectors": [["0", "0", "0"], ["1", "1", "1"]], "commuting": true, "last_interval": ["1", "1"]}}
+{"key": "cg73-blind-v1/18/sparse H direct/3", "analysis": "archived", "label": "UNRESOLVED", "evidence": {}}

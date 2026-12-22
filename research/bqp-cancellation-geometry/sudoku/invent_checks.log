@@ -1,0 +1,11 @@
+parity extra 0 a + b + c = 0
+one of three extra 1 1 + a + b + c = 0 and a*b = 0
+ first counterexample, XOR witness, new feature ((1, 1, 1), ((0, 0, 1), (0, 1, 0), (1, 0, 0)), ((0, 1), (1, 1)))
+product extra 1 c + a*b = 0
+ first counterexample, XOR witness, new feature ((0, 0, 1), ((0, 1, 0), (1, 0, 0), (1, 1, 1)), ((0, 1), (1, 1)))
+at least one extra 4 1 + a + b + c + b*c + a*c + a*b + a*b*c = 0
+ first counterexample, XOR witness, new feature ((0, 0, 0), ((0, 0, 1), (0, 1, 0), (0, 1, 1)), ((1, 1), (2, 1)))
+exactly one extra 3 1 + a + b + c + d = 0 and b*c = 0 and a*c = 0 and a*b = 0
+ first counterexample, XOR witness, new feature ((0, 1, 1, 1), ((0, 0, 0, 1), (0, 0, 1, 0), (0, 1, 0, 0)), ((1, 1), (2, 1)))
+exact descriptions among all 256 Boolean ternary relations {1: 52, 2: 248, 3: 256}
+400 small networks in three settings {'unsat': 390, 'sat': 327, 'unknown': 483}

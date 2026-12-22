@@ -1,0 +1,4 @@
+7 sat first unknown 0 revised sat 7 {'reasons': 50, 'splits': 8, 'private': 8, 'free': 8}
+7 unsat first unknown 0 revised unsat 7 {'reasons': 50, 'splits': 8, 'private': 8, 'free': 8}
+11 sat first unknown 0 revised sat 11 {'reasons': 76, 'splits': 12, 'private': 12, 'free': 12}
+11 unsat first unknown 0 revised unsat 11 {'reasons': 76, 'splits': 12, 'private': 12, 'free': 12}

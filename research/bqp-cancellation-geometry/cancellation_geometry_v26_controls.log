@@ -1,0 +1,5 @@
+RANDOM 8 unchanged False width 7 -> 6 stats {'kernel draws': 32, 'rank probes': 255, 'low rank': 255, 'groups': 71, 'distinct probes': 255, 'valid atlases': 1, 'compatible pairs': 0, 'search nodes': 2, 'register checks': 1, 'blocks': 1, 'local equations': 2, 'passes': 1, 'core terms detached': 0, 'core quotient delta': 1, 'unlocalized equations': 0, 'blocks with constraints': 1} prep 0.0125
+RANDOM 12 unchanged True width 11 -> 11 stats {'kernel draws': 32, 'rank probes': 139, 'low rank': 1, 'groups': 0, 'distinct probes': 79, 'compatible pairs': 0, 'search nodes': 1} prep 0.0018
+RANDOM 16 unchanged True width 16 -> 16 stats {'kernel draws': 32, 'rank probes': 153, 'low rank': 0, 'groups': 0, 'distinct probes': 136, 'compatible pairs': 0, 'search nodes': 2} prep 0.0023
+RANDOM 24 unchanged True width 24 -> 24 stats {'kernel draws': 32, 'rank probes': 192, 'low rank': 0, 'groups': 0, 'distinct probes': 300, 'compatible pairs': 0, 'search nodes': 3} prep 0.006
+RANDOM 32 unchanged True width 32 -> 32 stats {'kernel draws': 32, 'rank probes': 132, 'low rank': 0, 'groups': 0, 'distinct probes': 528, 'compatible pairs': 0, 'search nodes': 4} prep 0.0137

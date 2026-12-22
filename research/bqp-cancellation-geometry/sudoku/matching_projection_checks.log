@@ -1,0 +1,13 @@
+All 576 Latin squares of order 4, exact projections on all 16 graphs
+Graph side 1 Sudoku side 4 verified all 1 lifts
+Graph side 2 Sudoku side 16 verified all 2 lifts
+Graph side 3 Sudoku side 36 verified all 6 lifts
+Graph side 4 Sudoku side 64 verified all 24 lifts
+Graph side 5 Sudoku side 100 verified all 120 lifts
+Graph side 6 Sudoku side 144 verified all 720 lifts
+Original graph side 1 {'unsupported': 1, 'supported': 1} all outside-promise cases covered
+Original graph side 2 {'outside promise': 1, 'unsupported': 8, 'supported': 7} all outside-promise cases covered
+Original graph side 3 {'outside promise': 34, 'unsupported': 231, 'supported': 247} all outside-promise cases covered
+Sudoku side 484 deficit 0 solvable True query feasible True
+Sudoku side 484 deficit 1 solvable True query feasible False
+Sudoku side 484 deficit 2 solvable False query feasible False

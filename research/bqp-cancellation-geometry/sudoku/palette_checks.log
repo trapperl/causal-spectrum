@@ -1,0 +1,18 @@
+shift 3 colors, constructed at 8 refuted at 9 three shuffles
+symmetric 3 colors, constructed at 3 refuted at 4 three shuffles
+shift 4 colors, constructed at 16 refuted at 17 three shuffles
+symmetric 4 colors, constructed at 6 refuted at 7 three shuffles
+shift 5 colors, constructed at 32 refuted at 33 three shuffles
+symmetric 5 colors, constructed at 10 refuted at 11 three shuffles
+Recovered layers [12, 4]
+Recovered layers [60, 12, 4]
+Recovered layers [540, 60, 12, 4]
+Set reduction to a cycle with copies, 40 rows, refuted by the earlier maps
+Set reduction to a cycle with copies, 48 rows, witness checked
+500 small networks compared with an exact solver {'unknown': 278, 'unsat': 138, 'sat': 84}
+Sudoku shift 9 verified 18866 digits, changed 0
+Sudoku shift 8 verified 13096 digits, changed 6587
+Sudoku symmetric 4 verified 6436 digits, changed 0
+Sudoku symmetric 3 verified 2329 digits, changed 1206
+Mixed directions 4 indices, 9 rows, feasible relation pass sat
+Mixed directions 5 indices, 14 rows, impossible relation pass unsat

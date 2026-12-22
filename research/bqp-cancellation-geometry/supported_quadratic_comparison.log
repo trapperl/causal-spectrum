@@ -1,0 +1,8 @@
+four-second comparison 1 R75 {'label': 'NO', 'route': 'reduced min-fill', 'lower': Fraction(11, 64), 'upper': Fraction(11, 64), 'seconds': 0.379}
+four-second comparison 1 support {'label': 'NO', 'route': 'quadratic on populated disagreements', 'lower': Fraction(11, 64), 'upper': Fraction(11, 64), 'seconds': 0.0495}
+four-second comparison 2 support {'label': 'NO', 'route': 'quadratic on populated disagreements', 'lower': Fraction(53, 256), 'upper': Fraction(53, 256), 'seconds': 0.0856}
+four-second comparison 2 R75 {'label': 'NO', 'route': 'reduced min-fill', 'lower': Fraction(53, 256), 'upper': Fraction(53, 256), 'seconds': 0.5141}
+four-second comparison 4 R75 {'label': 'NO', 'route': 'reduced min-fill', 'lower': Fraction(1037, 4096), 'upper': Fraction(1037, 4096), 'seconds': 0.7368}
+four-second comparison 4 support {'label': 'NO', 'route': 'quadratic on populated disagreements', 'lower': Fraction(1037, 4096), 'upper': Fraction(1037, 4096), 'seconds': 0.5521}
+four-second comparison 8 support {'label': 'TIMEOUT', 'route': 'wall clock', 'lower': Fraction(0, 1), 'upper': Fraction(1, 1), 'seconds': 4.0084}
+four-second comparison 8 R75 {'label': 'NO', 'route': 'reduced min-fill', 'lower': Fraction(307997, 1048576), 'upper': Fraction(307997, 1048576), 'seconds': 2.1357}

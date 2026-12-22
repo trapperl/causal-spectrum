@@ -1,0 +1,13 @@
+DEFECT 8 4 bits 12 radical 0 chosen 11 planted 11 child radical 3 remaining [8, 7] weights [8, 4] prep 0.0008
+exact combined 32
+DEFECT 10 6 bits 16 radical 0 chosen 15 planted 15 child radical 5 remaining [10, 9] weights [32, 8] prep 0.0041
+exact combined 2560
+DEFECT 12 8 bits 20 radical 0 chosen 19 planted 19 child radical 7 remaining [12, 11] weights [128, 16] prep 0.0061
+exact combined -7424
+DEFECT 12 10 bits 22 radical 0 chosen 21 planted 21 child radical 9 remaining [12, 11] weights [512, 32] prep 0.0088
+exact combined -32256
+DEFECT 16 12 bits 28 radical 0 chosen 27 planted 27 child radical 11 remaining [16, 15] weights [2048, 64] prep 0.0304
+exact combined 245760
+DEFECT 20 16 bits 36 radical 0 chosen 35 planted 35 child radical 15 remaining [20, 19] weights [32768, 256] prep 0.1019
+DEFECT 32 24 bits 56 radical 0 chosen 55 planted 55 child radical 23 remaining [32, 31] weights [8388608, 4096] prep 0.7695
+DEFECT 48 32 bits 80 radical 0 chosen 79 planted 79 child radical 31 remaining [48, 47] weights [2147483648, 65536] prep 3.5421

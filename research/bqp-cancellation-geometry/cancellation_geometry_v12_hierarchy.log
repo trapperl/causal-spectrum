@@ -1,0 +1,16 @@
+inferred hierarchy bits 7 terms 11 rank 2 pair bound 3 depth 4 peak 3 live 9 pairs 28 prep 0.0 solve 0.0
+tree-ordered hierarchy chain bits 7 rank 3 pair exponent bound 4 depth 6 peak 5 live 11 pairs 38 nodes 13 / 13 prep 0.0 solve 0.0 complete
+same scrambled hierarchy chain bits 7 rank 3 pair exponent bound 4 depth 6 peak 5 live 11 pairs 36 nodes 13 / 13 prep 0.0 solve 0.0 complete
+inferred hierarchy bits 15 terms 71 rank 2 pair bound 3 depth 6 peak 3 live 11 pairs 68 prep 0.001 solve 0.0
+tree-ordered hierarchy chain bits 15 rank 5 pair exponent bound 5 depth 14 peak 11 live 21 pairs 152 nodes 29 / 29 prep 0.0 solve 0.0 complete
+same scrambled hierarchy chain bits 15 rank 9 pair exponent bound 10 depth 14 peak 196 live 374 pairs 1516 nodes 29 / 29 prep 0.0 solve 0.002 complete
+inferred hierarchy bits 31 terms 367 rank 2 pair bound 3 depth 8 peak 3 live 13 pairs 148 prep 0.003 solve 0.002
+tree-ordered hierarchy chain bits 31 rank 7 pair exponent bound 7 depth 30 peak 23 live 44 pairs 586 nodes 61 / 61 prep 0.002 solve 0.003 complete
+same scrambled hierarchy chain bits 31 rank 22 pair exponent bound 21 depth 30 peak 28224 live 52418 pairs 162252 nodes 36 / 61 prep 0.003 solve 0.64 state cap (intermediate)
+inferred hierarchy bits 63 terms 1695 rank 2 pair bound 3 depth 10 peak 3 live 15 pairs 308 prep 0.023 solve 0.016
+tree-ordered hierarchy chain bits 63 rank 9 pair exponent bound 9 depth 62 peak 52 live 96 pairs 2240 nodes 125 / 125 prep 0.024 solve 0.023 complete
+same scrambled hierarchy chain bits 63 rank 42 pair exponent bound 38 depth 62 peak 36864 live 55298 pairs 150780 nodes 32 / 125 prep 0.028 solve 0.425 state cap (intermediate)
+inferred hierarchy bits 127 terms 7359 rank 2 pair bound 3 depth 12 peak 3 live 17 pairs 628 prep 0.182 solve 0.135
+tree-ordered hierarchy chain bits 127 rank 11 pair exponent bound 11 depth 126 peak 116 live 206 pairs 8546 nodes 253 / 253 prep 0.24 solve 0.219 complete
+inferred hierarchy bits 255 terms 30847 rank 2 pair bound 3 depth 14 peak 3 live 19 pairs 1268 prep 2.092 solve 1.48
+tree-ordered hierarchy chain bits 255 rank 13 pair exponent bound 13 depth 254 peak 248 live 442 pairs 32592 nodes 509 / 509 prep 2.927 solve 2.016 complete

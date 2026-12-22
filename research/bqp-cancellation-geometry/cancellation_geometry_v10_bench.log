@@ -1,0 +1,30 @@
+circuit 9 912 initial 113 199 width 11 rank 11
+  axis selected 92 162 width 10 rank 9 batches {} prep 0.088 solve 0.02 verified
+  collective+axis selected 52 147 width 10 rank 9 batches {'rows': 2} prep 0.076 solve 0.015 verified
+circuit 9 913 initial 119 197 width 10 rank 11
+  axis selected 98 162 width 10 rank 10 batches {} prep 0.106 solve 0.02 verified
+  collective+axis selected 119 197 width 10 rank 11 batches {'rows': 2} prep 0.068 solve 0.032 verified
+circuit 9 914 initial 107 185 width 11 rank 10
+  axis selected 32 95 width 10 rank 10 batches {} prep 0.087 solve 0.006 verified
+  collective+axis selected 32 118 width 10 rank 9 batches {'rows': 2} prep 0.071 solve 0.005 verified
+circuit 13 912 initial 175 317 width 16 rank 16
+  axis selected 175 317 width 16 rank 16 batches {} prep 0.442 solve 0.135 verified
+  collective+axis selected 175 317 width 16 rank 16 batches {'rows': 3} prep 0.256 solve 0.145 verified
+circuit 13 913 initial 239 407 width 18 rank 14
+  axis selected 138 242 width 14 rank 13 batches {} prep 0.733 solve 0.063 verified
+  collective+axis selected 86 316 width 16 rank 17 batches {'rows': 5} prep 0.494 solve 0.073 verified
+circuit 13 914 initial 217 377 width 15 rank 16
+  axis selected 76 174 width 13 rank 17 batches {} prep 0.555 solve 0.023 verified
+  collective+axis selected 84 257 width 15 rank 15 batches {'rows': 4, 'columns': 1} prep 0.344 solve 0.043 verified
+circuit 17 912 initial 329 597 width 25 rank 20
+  axis selected 308 557 width 21 rank 19 batches {} prep 2.516 solve 1.5 verified
+  collective+axis selected 154 550 width 24 rank 21 batches {'rows': 2} prep 1.206 solve 0.0 width cap
+circuit 17 913 initial 325 581 width 22 rank 20
+  axis selected 184 384 width 20 rank 20 batches {} prep 2.942 solve 0.742 verified
+  collective+axis selected 325 581 width 22 rank 20 batches {'rows': 6} prep 2.088 solve 3.559 verified
+circuit 17 914 initial 285 489 width 25 rank 20
+  axis selected 184 338 width 20 rank 20 batches {} prep 1.573 solve 0.516 verified
+  collective+axis selected 100 344 width 22 rank 23 batches {'rows': 4} prep 0.86 solve 0.575 verified
+circuit 17 2027 initial 307 567 width 23 rank 20
+  axis selected 146 322 width 19 rank 19 batches {} prep 2.248 solve 0.407 verified
+  collective+axis selected 126 404 width 21 rank 22 batches {'rows': 6} prep 1.641 solve 1.861 verified

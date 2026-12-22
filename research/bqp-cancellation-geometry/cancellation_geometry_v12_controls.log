@@ -1,0 +1,15 @@
+random sparse balanced bits 12 rank 11 pair exponent bound 12 depth 4 peak 64 live 142 pairs 4144 nodes 23 / 23 prep 0.0 solve 0.002 complete
+random sparse greedy bits 12 rank 8 pair exponent bound 11 depth 4 peak 92 live 124 pairs 1800 nodes 23 / 23 prep 0.0 solve 0.001 complete
+random sparse chain bits 12 rank 11 pair exponent bound 8 depth 11 peak 116 live 210 pairs 738 nodes 23 / 23 prep 0.0 solve 0.002 complete
+random sparse balanced bits 18 rank 16 pair exponent bound 18 depth 5 peak 512 live 960 pairs 205968 nodes 35 / 35 prep 0.001 solve 0.045 complete
+random sparse greedy bits 18 rank 15 pair exponent bound 18 depth 5 peak 992 live 1224 pairs 199844 nodes 35 / 35 prep 0.001 solve 0.046 complete
+random sparse chain bits 18 rank 16 pair exponent bound 12 depth 17 peak 1115 live 2170 pairs 10008 nodes 35 / 35 prep 0.0 solve 0.017 complete
+random sparse balanced bits 24 rank 23 pair exponent bound 24 depth 5 peak 4096 live 8240 pairs 8544 nodes 46 / 47 prep 0.0 solve 0.011 pair cap
+random sparse greedy bits 24 rank 17 pair exponent bound 23 depth 5 peak 15080 live 15592 pairs 66448 nodes 46 / 47 prep 0.001 solve 0.048 pair cap
+random sparse chain bits 24 rank 24 pair exponent bound 17 depth 23 peak 16369 live 32259 pairs 128636 nodes 47 / 47 prep 0.001 solve 0.269 complete
+random sparse balanced bits 36 rank 34 pair exponent bound 36 depth 6 peak 512 live 1072 pairs 263312 nodes 34 / 71 prep 0.001 solve 0.025 state cap (intermediate)
+random sparse greedy bits 36 rank 34 pair exponent bound 36 depth 6 peak 4096 live 4368 pairs 791160 nodes 38 / 71 prep 0.002 solve 0.039 state cap (intermediate)
+random sparse chain bits 36 rank 34 pair exponent bound 25 depth 35 peak 16128 live 24194 pairs 64764 nodes 28 / 71 prep 0.001 solve 0.138 state cap (intermediate)
+random sparse balanced bits 48 rank 43 pair exponent bound 48 depth 6 peak 4096 live 8320 pairs 8544 nodes 46 / 95 prep 0.002 solve 0.007 pair cap
+random sparse greedy bits 48 rank 37 pair exponent bound 48 depth 6 peak 256 live 544 pairs 66144 nodes 30 / 95 prep 0.004 solve 0.027 state cap (intermediate)
+random sparse chain bits 48 rank 43 pair exponent bound 35 depth 47 peak 16384 live 24578 pairs 65532 nodes 28 / 95 prep 0.002 solve 0.113 state cap (intermediate)

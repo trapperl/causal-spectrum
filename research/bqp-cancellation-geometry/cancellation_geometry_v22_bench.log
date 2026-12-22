@@ -1,0 +1,24 @@
+FAMILY False 12 axis radical 3 window radical 4 known radical 4 found True queries 78 rank2 4 votes 2 axis sizes [8, 7] window sizes [6, 5] lifted sizes [6, 5] prep 0.0017
+brute residual truth -96
+FAMILY False 20 axis radical 1 window radical 7 known radical 7 found True queries 210 rank2 3 votes 3 axis sizes [18, 17] window sizes [12, 9] lifted sizes [12, 9] prep 0.0126
+brute residual truth -512
+FAMILY False 28 axis radical 0 window radical 11 known radical 11 found True queries 406 rank2 8 votes 8 axis sizes [27, 27] window sizes [16, 15] lifted sizes [16, 15] prep 0.0594
+brute residual truth 407552
+FAMILY False 40 axis radical 0 window radical 15 known radical 15 found True queries 820 rank2 12 votes 12 axis sizes [39, 39] window sizes [24, 23] lifted sizes [24, 23] prep 0.2925
+FAMILY False 56 axis radical 0 window radical 23 known radical 23 found True queries 1596 rank2 18 votes 18 axis sizes [55, 55] window sizes [32, 31] lifted sizes [32, 31] prep 1.161
+FAMILY False 64 axis radical 0 window radical 23 known radical 23 found True queries 2080 rank2 22 votes 22 axis sizes [63, 63] window sizes [40, 39] lifted sizes [40, 39] prep 2.0348
+FAMILY True 12 axis radical 1 window radical 3 known radical 3 found True queries 78 rank2 2 votes 1 axis sizes [10, 10] window sizes [8, 6] lifted sizes [8, 6] prep 0.0022
+brute residual truth -160
+EXACT None gauss 0 known None lifted None lifted gauss 0
+FAMILY True 20 axis radical 1 window radical 7 known radical 7 found True queries 210 rank2 3 votes 3 axis sizes [18, 18] window sizes [12, 12] lifted sizes [12, 12] prep 0.0191
+brute residual truth -13312
+EXACT -13312 gauss 8 known -13312 lifted -26624 lifted gauss 8
+FAMILY True 28 axis radical 1 window radical 11 known radical 11 found True queries 406 rank2 8 votes 8 axis sizes [26, 25] window sizes [16, 15] lifted sizes [16, 15] prep 0.0793
+brute residual truth 1048576
+EXACT 1048576 gauss 8 known 1048576 lifted 2097152 lifted gauss 8
+FAMILY True 40 axis radical 0 window radical 15 known radical 15 found True queries 820 rank2 12 votes 12 axis sizes [39, 39] window sizes [24, 23] lifted sizes [24, 23] prep 0.3805
+EXACT 201326592 gauss 8 known 201326592 lifted 402653184 lifted gauss 8
+FAMILY True 56 axis radical 0 window radical 23 known radical 23 found True queries 1596 rank2 18 votes 18 axis sizes [55, 55] window sizes [32, 29] lifted sizes [32, 29] prep 1.5067
+EXACT -275146342400 gauss 8 known -275146342400 lifted -550292684800 lifted gauss 8
+FAMILY True 64 axis radical 0 window radical 23 known radical 23 found True queries 2080 rank2 22 votes 22 axis sizes [63, 63] window sizes [40, 37] lifted sizes [40, 37] prep 3.3951
+EXACT -8793945538560 gauss 8 known -8793945538560 lifted -17587891077120 lifted gauss 8

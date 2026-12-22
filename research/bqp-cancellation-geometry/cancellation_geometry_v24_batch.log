@@ -1,0 +1,6 @@
+BATCH 4 n 32 width 7 -> 7 rounds 3 removed dependencies 6 restored True prep 0.0144 solve 0.0077 gap 249856
+BATCH 8 n 64 width 11 -> 7 rounds 7 removed dependencies 28 restored True prep 0.0612 solve 0.0158 gap 58300825600
+BATCH 12 n 96 width 15 -> 7 rounds 11 removed dependencies 66 restored True prep 0.1599 solve 0.0304 gap 11165609299542016
+BATCH 16 n 128 width 19 -> 7 rounds 15 removed dependencies 120 restored True prep 0.3834 solve 0.0504 gap 25956013722764794920960
+BATCH 24 n 192 width 30 -> 7 rounds 23 removed dependencies 276 restored True prep 0.9731 solve 0.118 gap -3388805969478098108650033774592
+BATCH 32 n 256 width 41 -> 7 rounds 31 removed dependencies 496 restored True prep 2.2699 solve 0.2308 gap 76551626419512685620818441769243943895040

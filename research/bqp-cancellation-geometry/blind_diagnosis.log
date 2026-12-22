@@ -1,0 +1,15 @@
+wires 6 case 23 actual 1/4 uncapped (Fraction(1, 4), Fraction(3, 4)) both sides feasible
+wires 6 case 44 actual 3/4 uncapped (Fraction(0, 1), Fraction(1, 1)) both sides feasible
+wires 6 case 46 actual 1/8 uncapped (Fraction(0, 1), Fraction(1, 1)) both sides feasible
+wires 8 case 15 actual 1/4 uncapped (Fraction(0, 1), Fraction(1, 1)) both sides feasible
+wires 8 case 28 actual 1/4 uncapped (Fraction(0, 1), Fraction(1, 1)) both sides feasible
+wires 8 case 35 actual 1/4 uncapped (Fraction(0, 1), Fraction(1, 1)) both sides feasible
+wires 10 case 11 actual 3/4 uncapped (Fraction(0, 1), Fraction(1, 1)) both sides feasible
+wires 10 case 44 actual 49/64 uncapped (Fraction(0, 1), Fraction(1, 1)) both sides feasible
+wires 14 case 16 actual 11/16 uncapped (Fraction(0, 1), Fraction(1, 1)) both sides feasible
+wires 14 case 40 actual 5/16 uncapped (Fraction(0, 1), Fraction(1, 1)) both sides feasible
+wires 18 case 17 actual 11/16 uncapped (Fraction(1, 8), Fraction(1, 1)) both sides feasible
+wires 18 case 23 actual 11/16 uncapped (Fraction(1, 4), Fraction(1, 1)) both sides feasible
+wires 18 case 38 actual 3/4 uncapped (Fraction(0, 1), Fraction(1, 1)) both sides feasible
+wires 20 case 42 actual 377/512 uncapped (Fraction(0, 1), Fraction(1, 1)) both sides feasible
+{'both sides feasible': 14, 'exact extrema': 14, 'originally capped': 0}

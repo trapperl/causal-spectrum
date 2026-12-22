@@ -1,0 +1,17 @@
+PASS exact checks {'row': 320, 'column': 320, 'pipeline': 320, 'explicit lift': 160}
+shared quadratic bits 8 terms 16 -> 0 remaining 0 rank 5 -> 0 virtual pairs 6 occupied 2 quadratic rank 1 affine rows 3 automatic batches {'rows': 1, 'columns': 1} frontier peak 1 sec 0.0
+  R9 remaining 0 terms 0 moves {'rotate': 1, 'axis': 3} sec 0.001
+shared quadratic bits 16 terms 48 -> 0 remaining 0 rank 8 -> 0 virtual pairs 28 occupied 4 quadratic rank 1 affine rows 7 automatic batches {'rows': 1, 'columns': 1} frontier peak 1 sec 0.001
+  R9 remaining 0 terms 0 moves {'rotate': 3, 'axis': 5} sec 0.004
+shared quadratic bits 32 terms 160 -> 0 remaining 0 rank 16 -> 0 virtual pairs 120 occupied 8 quadratic rank 1 affine rows 15 automatic batches {'rows': 1, 'columns': 1} frontier peak 1 sec 0.005
+  R9 remaining 0 terms 0 moves {'rotate': 10, 'axis': 6} sec 0.033
+shared quadratic bits 64 terms 576 -> 0 remaining 0 rank 30 -> 0 virtual pairs 496 occupied 16 quadratic rank 1 affine rows 31 automatic batches {'rows': 1, 'columns': 1} frontier peak 1 sec 0.027
+shared quadratic bits 128 terms 2176 -> 0 remaining 0 rank 53 -> 0 virtual pairs 2016 occupied 32 quadratic rank 1 affine rows 63 automatic batches {'rows': 1, 'columns': 1} frontier peak 1 sec 0.194
+shared quadratic bits 256 terms 8448 -> 0 remaining 0 rank 111 -> 0 virtual pairs 8128 occupied 64 quadratic rank 1 affine rows 127 automatic batches {'rows': 1, 'columns': 1} frontier peak 1 sec 1.617
+triangle family 32 -> 8 rank 3 peak 6 batches {'columns': 1, 'rows': 1} sec 0.004
+triangle family 96 -> 25 rank 4 peak 12 batches {'columns': 1, 'rows': 2} sec 0.018
+triangle family 256 -> 64 rank 13 peak 6144 batches {'columns': 1, 'rows': 3} sec 0.154
+explicit lift 8 -> 12 -> 4 product pairs 2 full pair slots 6 terms 16 -> 3 rank 2 peak 2
+explicit lift 16 -> 24 -> 8 product pairs 4 full pair slots 28 terms 48 -> 9 rank 3 peak 8
+explicit lift 32 -> 48 -> 16 product pairs 8 full pair slots 120 terms 160 -> 21 rank 3 peak 8
+explicit lift 64 -> 96 -> 32 product pairs 16 full pair slots 496 terms 576 -> 45 rank 3 peak 8

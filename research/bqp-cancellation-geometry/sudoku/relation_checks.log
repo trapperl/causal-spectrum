@@ -1,0 +1,13 @@
+200 exact distinct-set comparisons, 200 signed systems, 9089 supported tuples retained
+One forced strict superset and three disjoint partners
+Two references refute the last position, one leaves it open
+Two refutations replayed, six damaged records or inputs rejected
+3 colors, threshold 3 verified 15 cases
+4 colors, threshold 9 verified 33 cases
+5 colors, threshold 21 verified 69 cases
+6 colors, threshold 49 verified 2 cases
+Sudoku m 3 h 0 verified 3880 digits, changed 1987
+Sudoku m 4 h 0 verified 7250 digits, changed 0
+Sudoku m 4 h 3 verified 6225 digits, changed 3186
+Sudoku m 4 h 4 verified 6384 digits, changed 0
+Missing interior pair (1,4), impossible, current pass unknown

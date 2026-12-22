@@ -1,0 +1,4 @@
+empty, duplicate, contradictory, loop and repeated variable cases passed
+1500 raw problems, with and without pair preprocessing, {'unsat': 530, 'sat': 970}
+1500 forward/reverse closure comparisons, all spaces and lifted witnesses checked
+160 enumerated affine spaces, tight trees 103 exact polynomials 103

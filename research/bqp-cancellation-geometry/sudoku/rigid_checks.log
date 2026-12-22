@@ -1,0 +1,9 @@
+size 32 rank 32 connected free bits 27
+size 64 rank 64 connected free bits 59
+size 128 rank 128 connected free bits 123
+size 256 rank 256 connected free bits 251
+all 16 pins up to translation, bit images 59 rank 58 kernel consists of zero and identity
+local tables verified for all 278656 placement events
+marker sizes first and last (2865, 2855) (3237, 3227) largest unmarked class 137
+side 70368744177664 recovered and verified 137760 of 137760 {'placements': 278656, 'variables': 1920, 'rank': 1568, 'forced': 64, 'propagated': 1856}
+400 small grids, all sets preserved in parity prepass, combined {'sat': 295, 'unsat': 105}

@@ -1,0 +1,29 @@
+220 exhaustive small networks {'sat': 59, 'unsat': 75, 'unknown': 86} 100 compared with all Boolean truth tables
+11 rows, all 33 pins survived ordinary pair support and one-input parity
+two-input parity refuted all pivot cases, links [7, 7, 7]
+extra conflict, no two-way step, parity fallback fixed 163 Boolean values
+23 rows, one label at all 23 pivots, no one-stage width-two parity contradiction
+10-row feasible Petersen control, no reduction or forced values
+network 11 rows 3 options, steps 1 active unsat
+  shuffled signed groups, old 0, verified values 116
+  forced count ports 116
+network 23 rows 4 options, steps 2 active unsat
+  shuffled signed groups, old 0, verified values 469
+network 47 rows 5 options, steps 3 active unsat
+  shuffled signed groups, old 0, verified values 1698
+network 95 rows 6 options, steps 4 active unsat
+network 13 rows 3 options, steps 1 active sat
+  shuffled signed groups, old 0, verified values 138
+  forced count ports 0
+network 27 rows 4 options, steps 2 active sat
+  shuffled signed groups, old 0, verified values 557
+network 55 rows 5 options, steps 3 active sat
+  shuffled signed groups, old 0, verified values 2016
+network 111 rows 6 options, steps 4 active sat
+strip 5-1 verified digits 4796 of 4796 different from construction 0
+strip 5-2 verified digits 20706 of 20706 different from construction 0
+strip 6-1 verified digits 5694 of 5694 different from construction 2726
+strip 6-2 verified digits 24756 of 24756 different from construction 9418
+replayed five certificates, rejected thirteen corruptions
+400 small grids, every solution set preserved
+57 archived grids, pair-only solved 56 after fallback 56 extra removals 0

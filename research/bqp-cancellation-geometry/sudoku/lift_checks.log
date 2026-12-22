@@ -1,0 +1,10 @@
+500 compact vs expanded integer projections agree
+Candidates 185 learned exclusions in force 0
+('r3c6=3',) residue 0 period 0 GF(2) verified
+('r6c1=3',) residue 0 period 0 GF(2) verified
+('r6c3=3',) residue 0 period 0 GF(2) verified
+Candidates 182 learned exclusions in force 441
+('r2c2=3', 'r5c5=1') residue 1 period 2 GF(2) verified
+('r3c1=2', 'r5c5=1') residue 1 period 2 GF(2) verified
+('r3c6=1', 'r5c5=1') residue 1 period 2 GF(2) verified
+('r4c2=2', 'r5c5=1') residue 1 period 2 GF(2) verified

@@ -1,0 +1,16 @@
+PASS 945 exact tree counts; 945 rank checks
+scrambled dense balanced bits 24 rank 8 pair exponent bound 12 depth 5 peak 56 live 113 pairs 1761 nodes 47 / 47 prep 0.002 solve 0.003 complete
+scrambled dense greedy bits 24 rank 6 pair exponent bound 7 depth 8 peak 16 live 35 pairs 436 nodes 47 / 47 prep 0.004 solve 0.002 complete
+scrambled dense chain bits 24 rank 6 pair exponent bound 7 depth 23 peak 30 live 57 pairs 462 nodes 47 / 47 prep 0.003 solve 0.003 complete
+scrambled dense balanced bits 48 rank 13 pair exponent bound 17 depth 6 peak 1312 live 1594 pairs 93936 nodes 95 / 95 prep 0.038 solve 0.074 complete
+scrambled dense greedy bits 48 rank 7 pair exponent bound 14 depth 9 peak 102 live 230 pairs 14162 nodes 95 / 95 prep 0.083 solve 0.034 complete
+scrambled dense chain bits 48 rank 9 pair exponent bound 10 depth 47 peak 148 live 272 pairs 3940 nodes 95 / 95 prep 0.056 solve 0.06 complete
+unrefined dense balanced bits 72 rank 22 pair exponent bound 27 depth 7 peak 71424 live 72574 pairs 284960 nodes 70 / 143 prep 0.187 solve 0.243 pair cap
+scrambled dense balanced bits 72 rank 15 pair exponent bound 22 depth 7 peak 15488 live 16728 pairs 2618456 nodes 143 / 143 prep 0.196 solve 1.461 complete
+scrambled dense greedy bits 72 rank 11 pair exponent bound 22 depth 8 peak 1135 live 1888 pairs 664596 nodes 143 / 143 prep 0.392 solve 0.341 complete
+scrambled dense chain bits 72 rank 11 pair exponent bound 12 depth 71 peak 736 live 1394 pairs 17854 nodes 143 / 143 prep 0.284 solve 0.396 complete
+scrambled dense balanced bits 96 rank 18 pair exponent bound 27 depth 7 peak 37440 live 39216 pairs 959706 nodes 94 / 191 prep 0.698 solve 0.563 pair cap
+scrambled dense greedy bits 96 rank 10 pair exponent bound 18 depth 10 peak 512 live 1547 pairs 546592 nodes 191 / 191 prep 1.459 solve 0.686 complete
+scrambled dense chain bits 96 rank 12 pair exponent bound 13 depth 95 peak 1920 live 3842 pairs 82442 nodes 191 / 191 prep 1.303 solve 2.575 complete
+scrambled dense balanced bits 144 rank 28 pair exponent bound 42 depth 8 peak 65536 live 76011 pairs 251310 nodes 70 / 287 prep 4.343 solve 0.775 pair cap
+scrambled dense greedy bits 144 rank 18 pair exponent bound 28 depth 10 peak 18424 live 30706 pairs 1562821 nodes 182 / 287 prep 8.312 solve 2.573 pair cap

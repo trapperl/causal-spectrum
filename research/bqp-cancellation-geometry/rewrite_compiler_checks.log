@@ -1,0 +1,12 @@
+150 nested cases retained, exact against native simulation
+Original 500 cases, exact against native simulation {'original': 84, 'unrestored permutation before H': 414, 'recovered': 416, 'recovered YES': 60, 'no final nodes': 405, 'peak allocated': 1354, 'peak final': 27, 'recovered GAP': 298, 'recovered NO': 58, 'unmatched outer supports': 2}
+Additional native simulation checks {'ordinary': 800, 'ordinary nontrivial probability': 497, 'two possible accumulators': 200}
+Both 22-test results retained on nested route
+Pairs 1 native gates 23 path bits 18 remaining 6 allocated 107 final nodes 10
+Pairs 2 native gates 33 path bits 26 remaining 8 allocated 229 final nodes 14
+Pairs 4 native gates 53 path bits 42 remaining 12 allocated 515 final nodes 22
+Pairs 8 native gates 93 path bits 74 remaining 20 allocated 1255 final nodes 38
+Pairs 16 native gates 173 path bits 138 remaining 36 allocated 3407 final nodes 70
+Pairs 32 native gates 333 path bits 266 remaining 68 allocated 10399 final nodes 134
+Pairs 64 native gates 653 path bits 522 remaining 132 allocated 35135 final nodes 262
+8 pairs, original order exhausted 100000 nodes, reordered fit

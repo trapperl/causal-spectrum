@@ -1,0 +1,13 @@
+200 small networks checked exhaustively {'sat': 128, 'unknown': 67, 'unsat': 5}
+500 integer matrix checks
+whole template missed, joined 121 blocks, 194 rows reduced to 2, all six inputs lift
+21-row obstruction to every weighted square certificate
+wheel, old square failed on all 511 nonempty subsets, weighted proof on 8 of 9 rows
+shuffled signed equations, grouping fixed 0, weighted test fixed 94
+wheel strip verified 4042 digits, weighted proof replayed
+attached 264 rows, 3 blocks, whole test blocked, certified 136 rows
+woven 544 rows, 1 blocks, whole test blocked, certified 136 rows
+400 small grids preserved every solution
+57 archived grids, pair-only 56 after 56 removed 0
+attached 1370 rows, 3 blocks, whole test blocked, certified 666 rows
+woven 2664 rows, 1 blocks, whole test blocked, certified 666 rows

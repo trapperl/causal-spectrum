@@ -1,0 +1,15 @@
+n=1, k=4, distinct off-target eigenvalues=1, trace leakage=0
+n=2, k=5, distinct off-target eigenvalues=2, trace leakage=1.9073e-06
+n=3, k=4, distinct off-target eigenvalues=3, trace leakage=8.3819e-09
+n=4, k=4, distinct off-target eigenvalues=4, trace leakage=5.4017e-08
+n=5, k=4, distinct off-target eigenvalues=5, trace leakage=3.4645e-07
+n=6, k=4, distinct off-target eigenvalues=6, trace leakage=1.4454e-06
+n=7, k=4, distinct off-target eigenvalues=7, trace leakage=4.5598e-06
+n=8, k=4, distinct off-target eigenvalues=8, trace leakage=1.1727e-05
+32 circuits checked with projector, code constraints, spectral and trace tests
+m=1, all 2 symmetric matrices, max fraction revealing flip=1
+m=2, all 8 symmetric matrices, max fraction revealing flip=1/2
+m=3, all 64 symmetric matrices, max fraction revealing flip=1/4
+m=4, all 1024 symmetric matrices, max fraction revealing flip=1/8
+Coherent source and opposite extension, p=1/4 and p=3/4, mixed traces agree
+Borrowed-wire toggle for 1 through 8 controls verified on all basis states

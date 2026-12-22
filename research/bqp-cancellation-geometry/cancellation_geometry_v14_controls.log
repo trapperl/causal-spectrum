@@ -1,0 +1,13 @@
+CONTROL 0 base 1420 1392 new 1420 1392 history []
+CONTROL 1 base 1428 1384 new 1300 1298 history [('rankrot', 14, 1300, 1300, 0)]
+CONTROL 2 base 1708 1600 new 1452 1406 history [('rankrot', 14, 1452, 1452, 0)]
+CONTROL 3 base 1428 1300 new 1428 1300 history []
+CONTROL 4 base 1332 1326 new 1332 1326 history []
+CONTROL 5 base 1460 1430 new 1460 1430 history []
+CONTROL 6 base 1204 1014 new 948 892 history [('rankrot', 14, 948, 948, 0)]
+CONTROL 7 base 2220 1596 new 1676 1550 history [('rankrot', 14, 1676, 1676, 0)]
+CONTROL 8 base 1452 1368 new 1204 1008 history [('rankrot', 14, 1324, 1292, 0), ('rankrot', 14, 1228, 1204, 0)]
+CONTROL 9 base 1420 1318 new 1292 1288 history [('rotation', 14, 1292, 1292, 0)]
+CONTROL 10 base 1524 1486 new 1332 1332 history [('rankrot', 14, 1332, 1332, 0)]
+CONTROL 11 base 1420 1394 new 1420 1394 history []
+CONTROL_TOTAL {'base pairs': 16608, 'base bound': 18016, 'new pairs': 15616, 'new bound': 16264, 'bound improved': 7, 'pairs improved': 7, 'region moves': 0}

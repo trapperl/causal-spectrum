@@ -1,0 +1,26 @@
+graph 40 0 6 sat {'events': 'unknown', 'maps': 'sat', 'previous': 'unknown', 'extended': 'sat'} {'seeds': 8, 'rounds': 4, 'maps': 8, 'noninvolutions': 2, 'breaks_groups': 0}
+graph 40 1 6 sat {'events': 'unknown', 'maps': 'sat', 'previous': 'unknown', 'extended': 'sat'} {'seeds': 6, 'rounds': 2, 'maps': 6, 'noninvolutions': 2, 'breaks_groups': 0}
+graph 40 2 9 sat {'events': 'unknown', 'maps': 'sat', 'previous': 'unknown', 'extended': 'sat'} {'seeds': 5, 'rounds': 1, 'maps': 5, 'noninvolutions': 0, 'breaks_groups': 0}
+graph 40 3 6 sat {'events': 'unknown', 'maps': 'sat', 'previous': 'unknown', 'extended': 'sat'} {'seeds': 8, 'ties': 4, 'rounds': 4, 'maps': 8, 'noninvolutions': 3, 'breaks_groups': 0}
+graph 40 4 13 unsat {'events': 'unsat', 'maps': 'unsat', 'previous': 'unsat', 'extended': 'unsat'} {}
+graph 40 5 8 sat {'events': 'unknown', 'maps': 'unknown', 'previous': 'sat', 'extended': 'sat'} {'seeds': 8, 'rounds': 4, 'maps': 8, 'noninvolutions': 2, 'breaks_groups': 0}
+graph 40 6 8 sat {'events': 'unknown', 'maps': 'sat', 'previous': 'unknown', 'extended': 'sat'} {'seeds': 8, 'rounds': 4, 'maps': 8, 'noninvolutions': 2, 'breaks_groups': 0}
+graph 40 7 8 sat {'events': 'unknown', 'maps': 'unknown', 'previous': 'unknown', 'extended': 'unknown'} {'seeds': 8, 'rounds': 4, 'maps': 8, 'noninvolutions': 2, 'breaks_groups': 0}
+graph 40 8 7 sat {'events': 'unknown', 'maps': 'unknown', 'previous': 'unknown', 'extended': 'unknown'} {'seeds': 9, 'rounds': 5, 'maps': 9, 'noninvolutions': 2, 'breaks_groups': 0}
+graph 40 9 10 unsat {'events': 'unsat', 'maps': 'unsat', 'previous': 'unsat', 'extended': 'unsat'} {}
+graph 40 10 6 sat {'events': 'unknown', 'maps': 'sat', 'previous': 'sat', 'extended': 'sat'} {'seeds': 10, 'map_filters': 4, 'map_candidates_cut': 0, 'ties': 4, 'rounds': 6, 'maps': 10, 'noninvolutions': 2, 'breaks_groups': 0}
+graph 40 11 9 sat {'events': 'unknown', 'maps': 'unknown', 'previous': 'unknown', 'extended': 'unknown'} {'seeds': 6, 'rounds': 2, 'maps': 6, 'noninvolutions': 2, 'breaks_groups': 0}
+TOTAL graph 40 12 {'sat_truth': 10, 'events': 2, 'maps': 8, 'previous': 4, 'extended': 9}
+graph 65 0 14 unsat {'events': 'unsat', 'maps': 'unsat', 'previous': 'unsat', 'extended': 'unsat'} {}
+graph 65 1 16 sat {'events': 'unknown', 'maps': 'sat', 'previous': 'unknown', 'extended': 'sat'} {'seeds': 5, 'rounds': 1, 'maps': 5, 'noninvolutions': 0, 'breaks_groups': 0}
+graph 65 2 11 sat {'events': 'unknown', 'maps': 'sat', 'previous': 'unknown', 'extended': 'sat'} {'seeds': 6, 'ties': 88, 'rounds': 2, 'maps': 6, 'noninvolutions': 3, 'breaks_groups': 0}
+graph 65 3 11 unsat {'events': 'unsat', 'maps': 'unsat', 'previous': 'unsat', 'extended': 'unsat'} {}
+graph 65 4 13 unsat {'events': 'unsat', 'maps': 'unsat', 'previous': 'unsat', 'extended': 'unsat'} {}
+graph 65 5 14 unsat {'events': 'unsat', 'maps': 'unsat', 'previous': 'unsat', 'extended': 'unsat'} {}
+graph 65 6 10 sat {'events': 'unknown', 'maps': 'sat', 'previous': 'unknown', 'extended': 'sat'} {'seeds': 6, 'ties': 112, 'rounds': 2, 'maps': 6, 'noninvolutions': 3, 'breaks_groups': 0}
+graph 65 7 13 unsat {'events': 'unsat', 'maps': 'unsat', 'previous': 'unsat', 'extended': 'unsat'} {}
+graph 65 8 10 sat {'events': 'unknown', 'maps': 'sat', 'previous': 'unknown', 'extended': 'sat'} {'seeds': 6, 'ties': 70, 'rounds': 2, 'maps': 6, 'noninvolutions': 3, 'breaks_groups': 0}
+graph 65 9 14 unsat {'events': 'unsat', 'maps': 'unsat', 'previous': 'unsat', 'extended': 'unsat'} {}
+graph 65 10 16 unsat {'events': 'unsat', 'maps': 'unsat', 'previous': 'unsat', 'extended': 'unsat'} {}
+graph 65 11 15 unsat {'events': 'unsat', 'maps': 'unsat', 'previous': 'unsat', 'extended': 'unsat'} {}
+TOTAL graph 65 12 {'sat_truth': 4, 'events': 8, 'maps': 12, 'previous': 8, 'extended': 12}

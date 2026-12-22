@@ -1,0 +1,12 @@
+Matching found the four-request shortage within a connected five-request group
+200 shuffled systems checked exhaustively, 112 active assignments lifted
+Chain, 100 blocks, threshold 100, requests 31575 impossible peak 27 total table volume 2655
+Chain, 100 blocks, threshold 100, requests 31572 possible peak 27 total table volume 2658
+Dense, 15 blocks, learned 455 equations modulo 3, contradiction uses 4
+No monochromatic triple, 9 blocks, inferred capacities [2, 2, 2]
+Original two-request case, fixed 240805 axes 3 forbidden triples 27 five corruptions rejected
+Exception sets of size 3 shared refuted, disjoint lifted, prior tests undecided
+Exception sets of size 5 shared refuted, disjoint lifted, prior tests undecided
+Scrambled Sudoku strip, verified 1617220 digits, differences from generator 0
+Scrambled Sudoku strip, verified 222892 digits, differences from generator 59748
+1000 mixed-weight controls, feasible 283 refuted 276 false exclusions 0

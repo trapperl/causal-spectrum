@@ -1,0 +1,5 @@
+archive 57 {'singles': 23, 'pairs': 30, 'pair trials': 1, 'integers': 3} peak 4096 pair trials 3 fallback nodes 0
+external 20 {'pairs': 10, 'pair trials': 10} peak 4096 pair trials 18 fallback nodes 0
+holdout.txt 200 {'singles': 76, 'pairs': 108, 'integers': 16} peak 0 pair trials 0 fallback nodes 0
+all.txt 1000 {'integers': 64, 'pairs': 541, 'singles': 395} peak 0 pair trials 0 fallback nodes 0
+distinct boards verified 1277

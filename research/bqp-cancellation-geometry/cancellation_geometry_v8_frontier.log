@@ -1,0 +1,3 @@
+rank 17 variables 206 pivot step 50 preprocess+rank scan sec 4.804177686000003
+frontier peak 65536 cuts 206 of 206 solve sec 8.853729588000078
+verified 16607/65536

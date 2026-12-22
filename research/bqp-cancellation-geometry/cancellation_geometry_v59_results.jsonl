@@ -1,0 +1,19 @@
+{"kind": "small_gate_checks", "cases": 144, "d_histogram": {"None": 60, "0": 18, "2": 17, "1": 10, "4": 26, "3": 4, "6": 8, "5": 1}}
+{"kind": "scrambled_pairing", "blocks": 1, "wires": 6, "gates": 158, "probability": "1/4", "d": 0, "quadratic_sums": 1}
+{"kind": "scrambled_pairing", "blocks": 1, "wires": 6, "gates": 156, "probability": "3/4", "d": 0, "quadratic_sums": 1}
+{"kind": "scrambled_pairing", "blocks": 2, "wires": 12, "gates": 868, "probability": "1/4", "d": 0, "quadratic_sums": 1}
+{"kind": "scrambled_pairing", "blocks": 2, "wires": 12, "gates": 870, "probability": "3/4", "d": 0, "quadratic_sums": 1}
+{"kind": "scrambled_pairing", "blocks": 4, "wires": 24, "gates": 5620, "probability": "1/4", "d": 0, "quadratic_sums": 1}
+{"kind": "scrambled_pairing", "blocks": 4, "wires": 24, "gates": 5622, "probability": "3/4", "d": 0, "quadratic_sums": 1}
+{"kind": "scrambled_pairing", "blocks": 8, "wires": 48, "gates": 52286, "probability": "1/4", "d": 0, "quadratic_sums": 1}
+{"kind": "scrambled_pairing", "blocks": 8, "wires": 48, "gates": 52284, "probability": "3/4", "d": 0, "quadratic_sums": 1}
+{"kind": "large_d", "wires": 5, "d": 4, "quadratic_sums_required": 16, "analytic_probability": "5/16", "statevector_checked": true}
+{"kind": "large_d", "wires": 5, "d": 4, "quadratic_sums_required": 16, "analytic_probability": "11/16", "statevector_checked": true}
+{"kind": "large_d", "wires": 7, "d": 6, "quadratic_sums_required": 64, "analytic_probability": "9/32", "statevector_checked": true}
+{"kind": "large_d", "wires": 7, "d": 6, "quadratic_sums_required": 64, "analytic_probability": "23/32", "statevector_checked": true}
+{"kind": "large_d", "wires": 9, "d": 8, "quadratic_sums_required": 256, "analytic_probability": "17/64", "statevector_checked": true}
+{"kind": "large_d", "wires": 9, "d": 8, "quadratic_sums_required": 256, "analytic_probability": "47/64", "statevector_checked": true}
+{"kind": "large_d", "wires": 25, "d": 24, "quadratic_sums_required": 16777216, "analytic_probability": "4097/16384", "statevector_checked": false}
+{"kind": "large_d", "wires": 25, "d": 24, "quadratic_sums_required": 16777216, "analytic_probability": "12287/16384", "statevector_checked": false}
+{"kind": "large_d", "wires": 97, "d": 96, "quadratic_sums_required": 79228162514264337593543950336, "analytic_probability": "281474976710657/1125899906842624", "statevector_checked": false}
+{"kind": "large_d", "wires": 97, "d": 96, "quadratic_sums_required": 79228162514264337593543950336, "analytic_probability": "844424930131967/1125899906842624", "statevector_checked": false}

@@ -1,0 +1,8 @@
+Local moves checked at interval endpoints and on grids 216
+Repeated coarse updates, tests / moves before readout 2 51
+Repeated coarse updates, tests / moves before readout 3 64
+Repeated coarse updates, tests / moves before readout 3 88
+22 tests, default budgets NO rank 2 queries 32 peak 10 work 556476 forced 16 open 1 interval 0.1542635884390669 0.6263676606846047
+22 tests, default budgets YES rank 3 queries 51 peak 14 work 3005390 forced 40 open 5 interval 0.6753938076193449 0.7125755104377918
+One width failure, one other overlap resolved, upper probability 0.6601886205085203
+Native panel {'total': 700, 'refits': 7034, 'promised': 226, 'solved': 226, 'rank 1': 221, 'with open diagonals': 132, 'rank 2': 5} stops {'rank cap': 2, 'width cap': 3, 'unresolved diagonal budget': 4}

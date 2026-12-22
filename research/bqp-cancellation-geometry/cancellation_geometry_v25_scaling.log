@@ -1,0 +1,8 @@
+SCALE 4 seed 25104 n 32 9 -> 7 terms 167 -> 103 stats {'axis batches': 1, 'rank probes': 1584, 'pairs proposed': 261, 'charts': 115, 'hidden batches': 2, 'hidden targets': 8} exact True prep 0.1827 solve 0.0078
+SCALE 4 seed 25204 n 32 9 -> 7 terms 167 -> 103 stats {'axis batches': 1, 'rank probes': 1584, 'pairs proposed': 261, 'charts': 115, 'hidden batches': 2, 'hidden targets': 8} exact True prep 0.2108 solve 0.0091
+SCALE 8 seed 25108 n 64 14 -> 7 terms 403 -> 207 stats {'axis batches': 2, 'rank probes': 12480, 'pairs proposed': 500, 'charts': 218, 'hidden batches': 5, 'hidden targets': 31} exact True prep 1.0462 solve 0.0161
+SCALE 8 seed 25208 n 64 14 -> 7 terms 403 -> 207 stats {'axis batches': 2, 'rank probes': 12480, 'pairs proposed': 548, 'charts': 218, 'hidden batches': 5, 'hidden targets': 31} exact True prep 0.9546 solve 0.0146
+SCALE 12 seed 25112 n 96 23 -> 7 terms 723 -> 311 stats {'axis batches': 3, 'rank probes': 41904, 'pairs proposed': 386, 'charts': 312, 'hidden batches': 8, 'hidden targets': 84} exact True prep 3.0806 solve 0.0434
+SCALE 12 seed 25212 n 96 23 -> 7 terms 723 -> 311 stats {'axis batches': 3, 'rank probes': 41904, 'pairs proposed': 324, 'charts': 310, 'hidden batches': 8, 'hidden targets': 84} exact True prep 3.2354 solve 0.0353
+SCALE 16 seed 25116 n 128 28 -> 7 terms 1035 -> 415 stats {'axis batches': 5, 'rank probes': 90816, 'pairs proposed': 337, 'charts': 313, 'hidden batches': 10, 'hidden targets': 140} exact True prep 7.3529 solve 0.0543
+SCALE 16 seed 25216 n 128 29 -> 7 terms 1035 -> 415 stats {'axis batches': 5, 'rank probes': 90816, 'pairs proposed': 369, 'charts': 338, 'hidden batches': 10, 'hidden targets': 140} exact True prep 6.0657 solve 0.0516

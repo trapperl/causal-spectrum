@@ -1,0 +1,15 @@
+2000 exact-one systems, including repetitions and units, matched brute force
+40 formulas, exact source assignments vs all edge colorings, both strip counts, shuffled decisions {True: 36, False: 4}
+Materialized side 576 cells 331776 holes 31 all domains verified sat
+Materialized side 1296 cells 1679616 holes 59 all domains verified unsat
+Checked cap versus contradiction, disjoint impossible blocks take 3, 9, 27, 81 attempts
+Grid 2 holes 234 {'bits': 8, 'rules': 4, 'private': 4, 'packing': 0, 'attempts': 1}
+  Matching count 7 peak 6 minimum parities 2
+Grid 3 holes 528 {'bits': 15, 'rules': 9, 'private': 9, 'packing': 0, 'attempts': 1}
+  Matching count 15 peak 12 minimum parities 3
+Grid 4 holes 832 {'bits': 24, 'rules': 16, 'private': 16, 'packing': 0, 'attempts': 1}
+  Matching count 31 peak 24 minimum parities 4
+Grid 6 holes 2118 {'bits': 48, 'rules': 36, 'private': 36, 'packing': 0, 'attempts': 1}
+  Matching count 127 peak 96 minimum parities 6
+Grid 12 holes 8484 {'bits': 168, 'rules': 144, 'private': 144, 'packing': 0, 'attempts': 1}
+Grid 24 holes 33960 {'bits': 624, 'rules': 576, 'private': 576, 'packing': 0, 'attempts': 1}

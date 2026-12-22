@@ -1,0 +1,11 @@
+triangle unknown (0, 1, 2) {'stage': 'maps', 'status': 'sat', 'stats': {'seeds': 5, 'rounds': 1, 'maps': 5, 'noninvolutions': 0, 'breaks_groups': 0}}
+all 1024 five-vertex graphs {'queries': 10240, 'links': 2240, 'missed': 0}
+1000 enumerated networks {'sat': 845, 'unsat': 137, 'batches': 317, 'images': 574, 'unknown': 18}
+stall 3 1 events 99 classes 6 same-group candidates 0 same-color conflicts 0 completions 5
+stall 3 2 events 99 classes 6 same-group candidates 0 same-color conflicts 0 completions 5
+stall 4 0 events 149 classes 50 same-group candidates 0 same-color conflicts 0 completions 198
+stall 4 1 events 149 classes 50 same-group candidates 0 same-color conflicts 0 completions 198
+stall 4 2 events 146 classes 67 same-group candidates 0 same-color conflicts 0 completions 312
+stall 4 3 events 152 classes 68 same-group candidates 0 same-color conflicts 0 completions 24
+stall 4 4 events 151 classes 83 same-group candidates 0 same-color conflicts 0 completions 32
+stall 4 5 events 146 classes 58 same-group candidates 0 same-color conflicts 1 completions 312

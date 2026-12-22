@@ -1,0 +1,10 @@
+11 free pigeons, 10 free holes, tables 562 checked marginals 1936
+Signed square values [-10, 1, 1, 1, 1, 1, 1, 1, 1, 1] sum -1
+300 signed systems, satisfying assignments 578 facts 150
+h 4 box side 65536 linear fixed 0 demand/capacity [(5, 4)] without joining 2667 with joining 2667
+h 8 box side 524288 linear fixed 0 demand/capacity [(9, 8)] without joining 17009 with joining 17009
+h 16 box side 8388608 linear fixed 0 demand/capacity [(17, 16)] without joining 126567 with joining 126567
+Chained 8 width 3 without joining 0 after joining [(9, 8)] all blanks verified 20843
+Chained 16 width 3 without joining 0 after joining [(17, 16)] all blanks verified 143465
+Balanced 4 no capacity move
+Balanced 8 no capacity move

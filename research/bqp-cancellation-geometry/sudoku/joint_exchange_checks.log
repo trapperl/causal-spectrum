@@ -1,0 +1,7 @@
+Exhaustive controls {(False, 'fractional'): 50, (True, 'survives'): 30}
+Divisibility control and three invalid support certificates checked
+Indicators 126 triples 142 tests 31500 symmetries 120
+Orbits {'survives': 501, 'fractional': 23, 'integer': 14} totals {'survives': 30042, 'fractional': 738, 'integer': 720}
+Control after closure {'literals': 252, 'pairs': 31074}
+Fractional after closure {'literals': 252, 'pairs': 30762}
+Joint after closure contradiction

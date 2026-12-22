@@ -1,0 +1,12 @@
+side 4 count 4 states 15 merges 2
+side 16 count 256 states 57 merges 8
+side 64 count 4294967296 states 225 merges 32
+side 256 count 340282366920938463463374607431768211456 states 897 merges 128
+Both modes match filtering 288 completions on 200 partial grids
+archive 1 states 1 merges 0 direct conflicts 0 peak 1
+archive 2 states 1223 merges 7 direct conflicts 59 peak 58
+archive 3 states 2632 merges 4 direct conflicts 151 peak 106
+archive 4 states 1 merges 0 direct conflicts 0 peak 1
+archive 5 states 1 merges 0 direct conflicts 0 peak 1
+archive 6 states 653 merges 0 direct conflicts 28 peak 24
+archive 7 states 1 merges 0 direct conflicts 0 peak 1

@@ -1,0 +1,21 @@
+prior miss 38 interval 0 1/2 NO independent p 1/4 [{'center': 0, 'bound': Fraction(1, 2), 'gram_terms': 2, 'cut': 1, 'end': 7, 'free': 1, 'tries': 6, 'weights': {11: 1}, 'flip': 0, 'terms': 5}]
+prior miss 39 interval 1/2 1 YES independent p 3/4 [{'center': 1, 'bound': Fraction(1, 2), 'gram_terms': 2, 'cut': 1, 'end': 8, 'free': 1, 'tries': 7, 'weights': {11: 1}, 'flip': 0, 'terms': 5}]
+active fraction 1 identical pair laws, parity extremes 0 and 1
+active fraction 1/2 identical pair laws, parity extremes 0 and 1/2
+active fraction 1/4 identical pair laws, parity extremes 0 and 1/4
+240 seeded random circuits, all intervals valid {'gap': 186, 'NO': 21, 'YES': 11, 'nonpoint': 6, 'UNRESOLVED': 22}
+48 small statevector cases verified
+active 1/2 gates 178 wires 41 counted 3 interval 0 1/2 NO skipped 101 gates, 13 count terms, 74 candidates
+active 1/2 gates 177 wires 41 counted 3 interval 1/2 1 YES skipped 101 gates, 13 count terms, 74 candidates
+active 1/2 gates 424 wires 105 counted 11 interval 0 1/2 NO skipped 101 gates, 21 count terms, 313 candidates
+active 1/2 gates 425 wires 105 counted 11 interval 1/2 1 YES skipped 101 gates, 21 count terms, 313 candidates
+active 1/2 gates 1164 wires 297 counted 35 interval 0 1/2 NO skipped 101 gates, 45 count terms, 1029 candidates
+active 1/2 gates 1165 wires 297 counted 35 interval 1/2 1 YES skipped 101 gates, 45 count terms, 1029 candidates
+active 1/4 gates 180 wires 43 counted 3 interval 0 1/4 NO skipped 101 gates, 31 count terms, 76 candidates
+active 1/4 gates 179 wires 43 counted 3 interval 3/4 1 YES skipped 101 gates, 31 count terms, 76 candidates
+active 1/4 gates 426 wires 107 counted 11 interval 0 1/4 NO skipped 101 gates, 39 count terms, 315 candidates
+active 1/4 gates 427 wires 107 counted 11 interval 3/4 1 YES skipped 101 gates, 39 count terms, 315 candidates
+active 1/4 gates 1166 wires 299 counted 35 interval 0 1/4 NO skipped 101 gates, 63 count terms, 1031 candidates
+active 1/4 gates 1167 wires 299 counted 35 interval 3/4 1 YES skipped 101 gates, 63 count terms, 1031 candidates
+always active, source 0 interval 0 1 actual 0
+always active, source 1 interval 0 1 actual 1

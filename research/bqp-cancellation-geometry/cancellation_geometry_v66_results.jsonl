@@ -1,0 +1,35 @@
+{"kind": "all_boundaries_live", "m": 2, "analytic_bias": "7/16", "modulo_four_blocks": 2, "charts_checked": 2}
+{"kind": "all_boundaries_live", "m": 4, "analytic_bias": "17/256", "modulo_four_blocks": 4, "charts_checked": 2}
+{"kind": "all_boundaries_live", "m": 6, "analytic_bias": "-73/4096", "modulo_four_blocks": 6, "charts_checked": 2}
+{"kind": "incomplete_graph", "m": 6, "missing_edges": 1, "new_certificate": false, "branch_bounds": ["729/4096", "729/4096"], "gate_interval": ["3367/8192", "4825/8192"]}
+{"kind": "arbitrary_graph_bound", "tested_shifts": 8, "promise_excluded_from_m": 4}
+{"kind": "random_signed_tables", "certified": 89, "declined": 71, "zero": 65, "negative": 4}
+{"kind": "complete_graph", "m": 2, "seed": null, "bias": "9/16", "pinned": 2, "local_assignments": 64, "residual_table_entries": 0, "previous_certificate": null}
+{"kind": "complete_graph", "m": 4, "seed": null, "bias": "81/256", "pinned": 4, "local_assignments": 128, "residual_table_entries": 0, "previous_certificate": false}
+{"kind": "complete_graph", "m": 4, "seed": 66001, "bias": "81/256", "pinned": 4, "local_assignments": 128, "residual_table_entries": 0, "previous_certificate": null}
+{"kind": "complete_graph", "m": 4, "seed": 66002, "bias": "81/256", "pinned": 4, "local_assignments": 128, "residual_table_entries": 0, "previous_certificate": null}
+{"kind": "complete_graph", "m": 4, "seed": 66003, "bias": "81/256", "pinned": 4, "local_assignments": 128, "residual_table_entries": 0, "previous_certificate": null}
+{"kind": "complete_graph", "m": 4, "seed": 66004, "bias": "81/256", "pinned": 4, "local_assignments": 128, "residual_table_entries": 0, "previous_certificate": null}
+{"kind": "complete_graph", "m": 6, "seed": null, "bias": "729/4096", "pinned": 6, "local_assignments": 192, "residual_table_entries": 0, "previous_certificate": false}
+{"kind": "complete_graph", "m": 6, "seed": 66001, "bias": "729/4096", "pinned": 6, "local_assignments": 192, "residual_table_entries": 0, "previous_certificate": null}
+{"kind": "complete_graph", "m": 6, "seed": 66002, "bias": "729/4096", "pinned": 6, "local_assignments": 192, "residual_table_entries": 0, "previous_certificate": null}
+{"kind": "complete_graph", "m": 6, "seed": 66003, "bias": "729/4096", "pinned": 6, "local_assignments": 192, "residual_table_entries": 0, "previous_certificate": null}
+{"kind": "complete_graph", "m": 6, "seed": 66004, "bias": "729/4096", "pinned": 6, "local_assignments": 192, "residual_table_entries": 0, "previous_certificate": null}
+{"kind": "complete_graph", "m": 8, "seed": null, "bias": "6561/65536", "pinned": 8, "local_assignments": 256, "residual_table_entries": 0, "previous_certificate": false}
+{"kind": "complete_graph", "m": 8, "seed": 66001, "bias": "6561/65536", "pinned": 8, "local_assignments": 256, "residual_table_entries": 0, "previous_certificate": null}
+{"kind": "complete_graph", "m": 8, "seed": 66002, "bias": "6561/65536", "pinned": 8, "local_assignments": 256, "residual_table_entries": 0, "previous_certificate": null}
+{"kind": "complete_graph", "m": 8, "seed": 66003, "bias": "6561/65536", "pinned": 8, "local_assignments": 256, "residual_table_entries": 0, "previous_certificate": null}
+{"kind": "complete_graph", "m": 8, "seed": 66004, "bias": "6561/65536", "pinned": 8, "local_assignments": 256, "residual_table_entries": 0, "previous_certificate": null}
+{"kind": "complete_graph", "m": 12, "seed": null, "bias": "531441/16777216", "pinned": 12, "local_assignments": 384, "residual_table_entries": 0, "previous_certificate": null}
+{"kind": "gate", "wires": 11, "seed": null, "flip": false, "p": "5/16", "local_assignments": [64, 96], "eliminated": [2, 2]}
+{"kind": "gate", "wires": 11, "seed": null, "flip": true, "p": "11/16", "local_assignments": [64, 96], "eliminated": [2, 2]}
+{"kind": "gate", "wires": 11, "seed": 66102, "flip": false, "p": "5/16", "local_assignments": [64, 96], "eliminated": [2, 2]}
+{"kind": "gate", "wires": 11, "seed": 66102, "flip": true, "p": "11/16", "local_assignments": [64, 96], "eliminated": [2, 2]}
+{"kind": "gate", "wires": 21, "seed": null, "flip": false, "p": "101/256", "local_assignments": [128, 160], "eliminated": [4, 4]}
+{"kind": "gate", "wires": 21, "seed": null, "flip": true, "p": "155/256", "local_assignments": [128, 160], "eliminated": [4, 4]}
+{"kind": "gate", "wires": 21, "seed": 66104, "flip": false, "p": "101/256", "local_assignments": [128, 160], "eliminated": [4, 4]}
+{"kind": "gate", "wires": 21, "seed": 66104, "flip": true, "p": "155/256", "local_assignments": [128, 160], "eliminated": [4, 4]}
+{"kind": "gate", "wires": 31, "seed": null, "flip": false, "p": "1805/4096", "local_assignments": [192, 224], "eliminated": [6, 6]}
+{"kind": "gate", "wires": 31, "seed": null, "flip": true, "p": "2291/4096", "local_assignments": [192, 224], "eliminated": [6, 6]}
+{"kind": "gate", "wires": 31, "seed": 66106, "flip": false, "p": "1805/4096", "local_assignments": [192, 224], "eliminated": [6, 6]}
+{"kind": "gate", "wires": 31, "seed": 66106, "flip": true, "p": "2291/4096", "local_assignments": [192, 224], "eliminated": [6, 6]}

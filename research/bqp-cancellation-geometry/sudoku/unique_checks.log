@@ -1,0 +1,7 @@
+All edge colorings matched satisfying assignments once each on 7 small systems
+Full 256 x 256 padding example verified, exactly two completions for a two-color cycle
+Fourier orthogonality and local charge cancellations passed over F4
+1500 normalized difference checks and all torus incidences passed
+m 13 variables 5747 clauses 2366 vertices per side 259358
+box 33554432 side 1125899906842624 holes 614651
+zero-based flag coordinates 9275520 563879948058624 solution digit 1, active digit 33554433

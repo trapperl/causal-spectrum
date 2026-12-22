@@ -1,0 +1,17 @@
+PASS: 100 randomized parity/product lift pairs and two full dense family checks
+PASS: 100 randomized binary rank-lift checks
+ring k=4: variables 12 -> 24, terms 76 -> 30, width 12 -> 6, lifts=6, gap=512, CRT bits=31, lift+solve=0.002s
+ring k=6: variables 18 -> 40, terms 234 -> 50, width 17 -> 7, lifts=11, gap=20928, CRT bits=31, lift+solve=0.005s
+ring k=8: variables 24 -> 52, terms 536 -> 66, width 21 -> 7, lifts=14, gap=819200, CRT bits=31, lift+solve=0.011s
+ring k=12: variables 36 -> 80, terms 1764 -> 102, width 29 -> 7, lifts=22, gap=727986176, CRT bits=62, lift+solve=0.058s
+ring k=16: variables 48 -> 108, terms 4144 -> 138, width 37 -> 7, lifts=30, gap=645318836224, CRT bits=62, lift+solve=0.181s
+  v5 interval: 645318836224, nodes=1725, time=2.436s
+ring k=24: variables 72 -> 164, terms 13896 -> 210, width 53 -> 8, lifts=46, gap=539738904782176256, CRT bits=93, lift+solve=1.660s
+  v5 interval: IntInterval(lo=-3528470576518316163072, hi=3528545047501722353664), nodes=3000, time=3.181s
+automatic rank lift k=8: 24 -> 30 variables, terms 536 -> 52, width=6, lifts=3, lift+solve=0.004s
+automatic rank lift k=16: 48 -> 54 variables, terms 4144 -> 100, width=6, lifts=3, lift+solve=0.028s
+automatic rank lift k=24: 72 -> 78 variables, terms 13896 -> 148, width=6, lifts=3, lift+solve=0.139s
+stress rank cut probe: (23, 62, 0)
+stress parity_factorize: 307 -> 307 variables; width 23 -> 23; lifts=0
+  exact p=16607/65536; seconds=5.964
+stress repeated_products: 307 -> 341 variables; width 23 -> 24; lifts=17

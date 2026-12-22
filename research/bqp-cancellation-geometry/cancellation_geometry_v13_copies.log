@@ -1,0 +1,62 @@
+PASS 2557 exact DP and candidate checks
+COPY_CONTROL 0 base 1420 pairs 1338
+targeted bound 1420 rank 11 join exponent 10 depth 8 peak 91 pairs 1338 solve 0.001 complete
+history [] proposals {'product': 8, 'rectangle': 5, 'rotation': 12, 'copy': 8}
+random bound 1420 rank 11 join exponent 10 depth 8 peak 91 pairs 1338 solve 0.001 complete
+history [] proposals {'product': 8, 'rectangle': 7, 'rotation': 12, 'copy': 8}
+COPY_CONTROL 1 base 1428 pairs 1404
+targeted bound 1300 rank 10 join exponent 10 depth 8 peak 64 pairs 1300 solve 0.001 complete
+history [('rotation', 14, 1300, 0)] proposals {'product': 16, 'rectangle': 13, 'rotation': 24, 'copy': 16}
+random bound 1300 rank 10 join exponent 10 depth 8 peak 64 pairs 1300 solve 0.001 complete
+history [('rotation', 14, 1300, 0)] proposals {'product': 16, 'rectangle': 10, 'rotation': 24, 'copy': 16}
+COPY_CONTROL 2 base 1716 pairs 1590
+targeted bound 1716 rank 10 join exponent 10 depth 8 peak 193 pairs 1590 solve 0.001 complete
+history [] proposals {'product': 8, 'rectangle': 2, 'rotation': 12, 'copy': 8}
+random bound 1716 rank 10 join exponent 10 depth 8 peak 193 pairs 1590 solve 0.001 complete
+history [] proposals {'product': 8, 'rectangle': 4, 'rotation': 12, 'copy': 8}
+COPY_CONTROL 3 base 1420 pairs 1390
+targeted bound 1420 rank 12 join exponent 10 depth 8 peak 113 pairs 1390 solve 0.001 complete
+history [] proposals {'product': 8, 'rectangle': 6, 'rotation': 12, 'copy': 7}
+random bound 1420 rank 12 join exponent 10 depth 8 peak 113 pairs 1390 solve 0.001 complete
+history [] proposals {'product': 8, 'rectangle': 8, 'rotation': 12, 'copy': 8}
+COPY_CONTROL 4 base 1716 pairs 1608
+targeted bound 1524 rank 13 join exponent 10 depth 8 peak 111 pairs 1480 solve 0.001 complete
+history [('rotation', 14, 1524, 0)] proposals {'product': 16, 'rectangle': 7, 'rotation': 24, 'copy': 15}
+random bound 1524 rank 13 join exponent 10 depth 8 peak 111 pairs 1480 solve 0.001 complete
+history [('rotation', 14, 1524, 0)] proposals {'product': 16, 'rectangle': 8, 'rotation': 24, 'copy': 16}
+COPY_CONTROL 5 base 1420 pairs 1390
+targeted bound 1420 rank 11 join exponent 10 depth 8 peak 114 pairs 1390 solve 0.001 complete
+history [] proposals {'product': 8, 'rectangle': 3, 'rotation': 12, 'copy': 6}
+random bound 1420 rank 11 join exponent 10 depth 8 peak 114 pairs 1390 solve 0.001 complete
+history [] proposals {'product': 8, 'rectangle': 2, 'rotation': 12, 'copy': 8}
+COPY_CONTROL 6 base 956 pairs 896
+targeted bound 940 rank 12 join exponent 9 depth 9 peak 102 pairs 882 solve 0.001 complete
+history [('rotation', 14, 940, 0)] proposals {'product': 16, 'rectangle': 10, 'rotation': 24, 'copy': 16}
+random bound 940 rank 12 join exponent 9 depth 9 peak 102 pairs 882 solve 0.001 complete
+history [('rotation', 14, 940, 0)] proposals {'product': 16, 'rectangle': 16, 'rotation': 24, 'copy': 16}
+COPY_CONTROL 7 base 1268 pairs 1006
+targeted bound 1268 rank 12 join exponent 9 depth 9 peak 154 pairs 1006 solve 0.001 complete
+history [] proposals {'product': 8, 'rectangle': 3, 'rotation': 12, 'copy': 8}
+random bound 1268 rank 12 join exponent 9 depth 9 peak 154 pairs 1006 solve 0.001 complete
+history [] proposals {'product': 8, 'rectangle': 4, 'rotation': 12, 'copy': 8}
+COPY_CONTROL 8 base 1460 pairs 1384
+targeted bound 1276 rank 12 join exponent 9 depth 9 peak 158 pairs 1052 solve 0.001 complete
+history [('rotation', 14, 1276, 0)] proposals {'product': 16, 'rectangle': 11, 'rotation': 24, 'copy': 14}
+random bound 1276 rank 12 join exponent 9 depth 9 peak 158 pairs 1052 solve 0.001 complete
+history [('rotation', 14, 1276, 0)] proposals {'product': 16, 'rectangle': 11, 'rotation': 24, 'copy': 16}
+COPY_CONTROL 9 base 1428 pairs 1342
+targeted bound 1428 rank 10 join exponent 10 depth 8 peak 117 pairs 1342 solve 0.001 complete
+history [] proposals {'product': 8, 'rectangle': 8, 'rotation': 12, 'copy': 7}
+random bound 1428 rank 10 join exponent 10 depth 8 peak 117 pairs 1342 solve 0.001 complete
+history [] proposals {'product': 8, 'rectangle': 7, 'rotation': 12, 'copy': 8}
+COPY_CONTROL 10 base 1452 pairs 1354
+targeted bound 1452 rank 11 join exponent 10 depth 8 peak 111 pairs 1354 solve 0.001 complete
+history [] proposals {'product': 8, 'rectangle': 4, 'rotation': 12, 'copy': 7}
+random bound 1452 rank 11 join exponent 10 depth 8 peak 111 pairs 1354 solve 0.001 complete
+history [] proposals {'product': 8, 'rectangle': 5, 'rotation': 12, 'copy': 8}
+COPY_CONTROL 11 base 1276 pairs 1080
+targeted bound 1276 rank 11 join exponent 9 depth 9 peak 168 pairs 1080 solve 0.001 complete
+history [] proposals {'product': 8, 'rectangle': 6, 'rotation': 12, 'copy': 8}
+random bound 1276 rank 11 join exponent 9 depth 9 peak 168 pairs 1080 solve 0.001 complete
+history [] proposals {'product': 8, 'rectangle': 5, 'rotation': 12, 'copy': 8}
+COPY_CONTROL_TOTAL {'targeted improved': 4, 'targeted pair improved': 4, 'targeted pair total': 15204, 'targeted bound total': 16440, 'random improved': 4, 'random pair improved': 4, 'random pair total': 15204, 'random bound total': 16440, 'base pair total': 15782, 'base bound total': 16960, 'targeted rotation': 4, 'random rotation': 4}

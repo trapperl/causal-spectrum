@@ -1,0 +1,15 @@
+NO_REOPT_CASE 914 bits 76
+local-only history [('copy', 78, 549340, 549340, -1), ('rotation', 78, 434652, 434652, -1), ('product', 80, 393704, 393704, -2)] counts {'candidates': 201, 'reused': 14962, 'updated': 5213, 'fresh': 225, 'memo': 11051} search 0.302
+local-only bound 393704 rank 13 join exponent 15 depth 61 peak 3212 pairs 146942 solve 0.153 complete
+NO_REOPT_CASE 1401 bits 34
+local-only history [('rankrot', 34, 15276, 15276, 0), ('rotation', 34, 14764, 14764, 0)] counts {'candidates': 199, 'reused': 5122, 'updated': 3649, 'fresh': 256, 'memo': 4938} search 0.125
+local-only bound 14764 rank 9 join exponent 10 depth 25 peak 512 pairs 9620 solve 0.013 complete
+NO_REOPT_CASE 1402 bits 26
+local-only history [('rankrot', 26, 12828, 12828, 0), ('rankrot', 26, 10780, 10780, 0), ('rankrot', 26, 9244, 9244, 0)] counts {'candidates': 218, 'reused': 4244, 'updated': 3606, 'fresh': 253, 'memo': 3679} search 0.083
+local-only bound 9244 rank 9 join exponent 11 depth 18 peak 128 pairs 2048 solve 0.002 complete
+NO_REOPT_CASE 1403 bits 110
+local-only history [('copy', 112, 946084, 946084, -1), ('axis', 110, 839580, 839580, 0), ('rotation', 110, 733084, 733084, 0)] counts {'candidates': 189, 'reused': 20065, 'updated': 7832, 'fresh': 217, 'memo': 14061} search 0.53
+local-only bound 733084 rank 13 join exponent 15 depth 91 peak 7844 pairs 526330 solve 0.629 complete
+NO_REOPT_CASE 1404 bits 196
+local-only history [('copy', 198, 9026692, 9026692, -1), ('axis', 196, 8304752, 8304752, 0), ('axis', 194, 7682144, 7682144, 1)] counts {'candidates': 208, 'reused': 43161, 'updated': 10573, 'fresh': 245, 'memo': 28193} search 1.846
+local-only bound 7682144 rank 17 join exponent 19 depth 157 peak 14942 pairs 2265182 solve 2.728 complete

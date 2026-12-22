@@ -1,0 +1,11 @@
+160 exact modular signed-count checks passed
+600 direct exhaustive affine-direction checks passed
+Hidden cancellation: 235 terms; old IntInterval(lo=-9784896, hi=9823168) nodes 3000 new 0 nodes 1
+  modulus 31 bits: positive=True, negative=True
+  modulus 62 bits: positive=True, negative=True
+  modulus 93 bits: positive=True, negative=True
+  modulus 124 bits: positive=True, negative=True
+  modulus 155 bits: positive=True, negative=True
+  modulus 186 bits: positive=True, negative=False
+decision False stats Stats(engine='modular', gates=283, peak=8388608, work=186) time 4.821680419000131
+independent exact probability 16607/65536

@@ -1,0 +1,25 @@
+{"kind": "previous_width_obstruction", "n": 6, "flip": 0, "method": "symbolic observable", "lower": "0", "upper": "0", "cut": null, "wire": null, "value": null}
+{"kind": "previous_width_obstruction", "n": 6, "flip": 1, "method": "symbolic observable", "lower": "1", "upper": "1", "cut": null, "wire": null, "value": null}
+{"kind": "previous_width_obstruction", "n": 14, "flip": 0, "method": "symbolic observable", "lower": "0", "upper": "0", "cut": null, "wire": null, "value": null}
+{"kind": "previous_width_obstruction", "n": 14, "flip": 1, "method": "symbolic observable", "lower": "1", "upper": "1", "cut": null, "wire": null, "value": null}
+{"kind": "previous_width_obstruction", "n": 30, "flip": 0, "method": "symbolic observable", "lower": "0", "upper": "0", "cut": null, "wire": null, "value": null}
+{"kind": "previous_width_obstruction", "n": 30, "flip": 1, "method": "symbolic observable", "lower": "1", "upper": "1", "cut": null, "wire": null, "value": null}
+{"kind": "walsh_tail", "r": 1, "coefficients_checked": 9, "squared_mass": "9/64"}
+{"kind": "walsh_tail", "r": 2, "coefficients_checked": 225, "squared_mass": "225/1024"}
+{"kind": "walsh_tail", "r": 3, "coefficients_checked": 3969, "squared_mass": "3969/16384"}
+{"kind": "decision_only", "input_bits": 4, "r": 1, "probability": "1/16", "flip": false, "label": "NO", "method": "forced sector", "lower": "0", "upper": "1/2", "cut": 4, "wire": 0, "value": 0}
+{"kind": "decision_only", "input_bits": 4, "r": 1, "probability": "15/16", "flip": true, "label": "YES", "method": "forced sector", "lower": "1/2", "upper": "1", "cut": 4, "wire": 0, "value": 0}
+{"kind": "decision_only", "input_bits": 8, "r": 2, "probability": "9/64", "flip": false, "label": "NO", "method": "forced sector", "lower": "0", "upper": "3/8", "cut": 12, "wire": 8, "value": 0}
+{"kind": "decision_only", "input_bits": 8, "r": 2, "probability": "55/64", "flip": true, "label": "YES", "method": "forced sector", "lower": "5/8", "upper": "1", "cut": 12, "wire": 8, "value": 0}
+{"kind": "decision_only", "input_bits": 12, "r": 3, "probability": "49/256", "flip": false, "label": "NO", "method": "forced sector", "lower": "0", "upper": "7/16", "cut": 18, "wire": 12, "value": 0}
+{"kind": "decision_only", "input_bits": 12, "r": 3, "probability": "207/256", "flip": true, "label": "YES", "method": "forced sector", "lower": "9/16", "upper": "1", "cut": 18, "wire": 12, "value": 0}
+{"kind": "decision_only", "input_bits": 32, "r": 8, "probability": "65025/262144", "flip": false, "label": "NO", "method": "forced sector", "lower": "0", "upper": "255/512", "cut": 48, "wire": 32, "value": 0}
+{"kind": "decision_only", "input_bits": 32, "r": 8, "probability": "197119/262144", "flip": true, "label": "YES", "method": "forced sector", "lower": "257/512", "upper": "1", "cut": 48, "wire": 32, "value": 0}
+{"kind": "decision_only", "input_bits": 64, "r": 16, "probability": "4294836225/17179869184", "flip": false, "label": "NO", "method": "forced sector", "lower": "0", "upper": "65535/131072", "cut": 96, "wire": 64, "value": 0}
+{"kind": "decision_only", "input_bits": 64, "r": 16, "probability": "12885032959/17179869184", "flip": true, "label": "YES", "method": "forced sector", "lower": "65537/131072", "upper": "1", "cut": 96, "wire": 64, "value": 0}
+{"kind": "decision_only", "input_bits": 128, "r": 32, "probability": "18446744065119617025/73786976294838206464", "flip": false, "label": "NO", "method": "forced sector", "lower": "0", "upper": "4294967295/8589934592", "cut": 192, "wire": 128, "value": 0}
+{"kind": "decision_only", "input_bits": 128, "r": 32, "probability": "55340232229718589439/73786976294838206464", "flip": true, "label": "YES", "method": "forced sector", "lower": "4294967297/8589934592", "upper": "1", "cut": 192, "wire": 128, "value": 0}
+{"kind": "straddles_half", "flip": false, "reference": "63/256", "label": "NO", "method": "forced sector", "lower": "0", "upper": "9/16", "cut": 19, "wire": 12, "value": 0}
+{"kind": "straddles_half", "flip": true, "reference": "193/256", "label": "YES", "method": "forced sector", "lower": "7/16", "upper": "1", "cut": 19, "wire": 12, "value": 0}
+{"kind": "gate_controls", "matched_intervals": 192, "routes": {"unresolved": 159, "forced sector": 11, "symbolic observable": 22}}
+{"kind": "archive", "seed": 2027, "known_probability": "16607/65536", "label": "UNRESOLVED"}

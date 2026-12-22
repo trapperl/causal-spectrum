@@ -1,0 +1,27 @@
+Frozen sudoku.complete.solve 9caf016ed9566422cbca96b7efa4b94838a43596 57 Git blobs matched
+Structural checks only: side, blanks, max choices in first, min in second
+64 377 8 11
+144 2149 24 29
+324 2149 24 29
+361 2149 24 29
+400 2149 24 29
+441 4103 35 41
+Unmodified solve(grid): side, rectangles, blanks, nodes, predicted, result
+64 4 259 175 175 impossible
+64 5 263 351 351 impossible
+64 6 267 703 703 impossible
+64 7 271 1407 1407 impossible
+64 8 275 2815 2815 impossible
+144 0 1263 10 10 impossible
+144 1 1267 21 21 impossible
+144 2 1271 43 43 impossible
+144 3 1275 87 87 impossible
+144 4 1279 175 175 impossible
+144 5 1283 351 351 impossible
+144 6 1287 703 703 impossible
+144 7 1291 1407 1407 impossible
+144 8 1295 2815 2815 impossible
+144 9 1299 5631 5631 impossible
+144 10 1303 11263 11263 impossible
+Compact strip 4 3 holes 711 ternary cells 28 peak 12 count 0
+Compact strip 4 26 holes 40041 ternary cells 1362 peak 4096 count None

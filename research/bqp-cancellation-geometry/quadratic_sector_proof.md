@@ -1,0 +1,53 @@
+# When to select a guard before expanding the observable
+
+On the [57-wire gate list](quadratic_sector_witness.json), the new rule finds a cut after gate 248 of 255 with acceptance interval [0,1/2]. That certifies NO under the 1/3 versus 2/3 promise. The frozen Round 75 portfolio completed and returned UNRESOLVED, with interval [0,1−7/2³⁵]. The exact probability is 97576081/536870912. On the previous 60-wire witness the new symmetry bound alone gives [0,1]. The combined solver proceeds to the earlier charge calculation, which returns exactly 1/4.
+
+## The selection rule
+
+Use the [cut identity](transported_charge_proof.md). Pull the output sign backward while it is diagonal and equal to (−1)^Q for a Boolean polynomial Q of degree at most two. Keep the polynomial as a list of its monomials. Its Pauli expansion can be exponentially larger. At each eligible cut, take the signed Pauli stabilizer subgroup S already certified by the forward gate tracker. The prefix may be coherent and need not have a phase-oracle layout.
+
+**Theorem.** In deterministic polynomial time, Q and S determine the sharp minimum and maximum acceptance probabilities over all quantum states stabilized by S at this cut. The algorithm also constructs the simultaneous affine parity conditions on which the averaged readout sign survives, and the residual quadratic sign there. No guards, their number, or their coordinate system are supplied. A sharp interval excluding one promised side gives a decision without computing any sector probability.
+
+This uses existing stabilizer tracking, binary elimination and quadratic sign algebra. Round 64 used related algebra on projected Fourier distributions of a verified two-phase layout. Round 75 searched one- and two-parity sectors. The statement here uses a signed stabilizer subgroup at an ordinary circuit cut and gives the full attainable interval for precisely that information. The forward tracker can lose symmetries after non-Clifford gates. [Project tracker](bqp_experiment_v5.py) · [Round 64](cancellation_geometry_v64_proof.md) · [Round 75](cancellation_geometry_v75_results.md) · [Dehaene and De Moor on stabilizers and binary quadratic forms](https://doi.org/10.1103/PhysRevA.68.042318)
+
+### Why the interval is sharp
+
+Write a stabilizer as a signed XˣZᶻ. The pure Z members give affine equations defining T, the permitted computational strings. Let D be the span of the X masks of all subgroup members. Then D preserves T. For any state stabilized by S, every string in a coset v+D has the same measurement probability. A stabilizer translates by its X mask while changing amplitudes only by phases.
+
+Every such coset is attainable. Apply the joint +1 projector Π, the average of all group elements, to |v⟩ for v in T. Its diagonal entry is 1/|D|: exactly the kernel of the X projection contributes, with positive sign. Thus Π|v⟩ is nonzero, supported on the coset, and after normalization its computational probabilities are uniform there. The extrema of the orbit means of (−1)^Q are attained by these pure states. Mixtures realize the intermediate values as well. This argument accounts for the phase information in S. Sharpness refers to S and Q at this cut; the actual prefix may supply additional information.
+
+### Computing the guard and the sign
+
+Parameterize T by physical free coordinates using reduced pure-Z equations. Write the uniform point on an orbit as v+Du for independent fair binary coordinates u in a basis of D. Expand Q(v+Du) as a binary quadratic. For each coupled pair a,b among the u coordinates, write the phase as ab+aL+bR+K, where L,R are affine and K is quadratic in the remaining coordinates. Its sign averaged over a,b equals (−1)^(K+LR)/2. Eliminate such pairs until none remain. Let s be their number.
+
+Each remaining fair coordinate occurs linearly. Averaging it kills the sign unless its affine coefficient vanishes. Reduce all these equations together. If inconsistent, the sign is zero everywhere. Otherwise they give a system Mv=b of rank k on the free coordinates of T. Substitute its pivot equations into the remaining quadratic to obtain R(v). Exactly,
+
+    orbit mean at v = 2^(−s) · 1{Mv=b} · (−1)^R(v).
+
+If k>0 there are allowed orbits with zero sign. On the survivors, the reduced Boolean polynomial R is either constant or takes both values. This gives the attainable signs and their extrema without enumerating the orbits, even when k grows linearly. Convert the sign interval to an acceptance interval by p=(1−sign mean)/2. In particular, s≥2 proves a gap input since |sign mean|≤1/4.
+
+### When more information is needed
+
+If a range still admits both promised answers, the formula tells the next routine what to measure. When R is affine, multiplying out the k parity indicators uses at most 2ᵏ prefix parity moments. For quadratic R of polar rank r, its Walsh spectrum has 2ʳ terms, so at most 2^(k+r) moments suffice. Their signs, normalized Walsh weights and the factor 2^(−s−k) are retained. The solver computes the cost before expanding. It tries qualifying cuts in order of forecast moment count, using Round 75's bounded exact parity evaluator. If a requested moment exceeds that routine's work limit, that exact calculation is abandoned.
+
+For gate discovery, a reversible controlled flip with control monomial C transforms Q into Q+C·DₜQ, where Dₜ is the Boolean difference in its target. Cancellations are applied before the degree test. A Hadamard touching a variable absent from Q commutes through. A Hadamard touching a variable present in Q ends this diagonal trajectory. The procedure checks every cut reachable along this trajectory until a sufficient certificate is found. The stabilizer tracker operates on a polynomial-size basis. Pair elimination, affine reduction, degree tests and the count of cuts have polynomial cost. With the default polynomial moment budget and fixed Pauli term cap, unsuccessful attempts also cost polynomial time. The decision entry point next tries [bounded-weight charge transport and conserved expectations](transported_charge.py) if needed. For fixed transport width this gives a polynomial-time procedure that may return UNRESOLVED.
+
+## What happened on the circuits
+
+- **The 57-wire portfolio miss.** Prepare 14 independent Bernoulli(1/4) data bits using disjoint pairs of Hadamard helpers. Apply 64 controlled swaps on the data. These preserve its product distribution by Hamming-weight conservation. Form seven guard bits by ANDing disjoint pairs of the resulting data bits. The last seven Toffolis XOR their products with seven fresh fair payload bits into a zero target. Conditional on any nonzero guard pattern the target is fair. On the all-zero pattern it is zero. The selection rule therefore needs no individual guard mass. For independent verification, the guard bits have probability 1/16 each, so p=(1−(15/16)⁷)/2. A separate calculation executed the primitive gates on all 2¹⁴ weighted data inputs and all 2⁷ payloads and reproduced the fraction above. The previous charge transport at default width declined; its standalone diagonal-charge bound was [0,1]. Round 75 took about 58 seconds on the recorded completed run. The new decision call took about 0.018 seconds in a separate run. This is a constructed separation and the timings depend on the host.
+- **Hidden shared guard.** On the original 80-switch bank the interval [0,1/2] decides NO; one nontrivial parity moment recovers p=1/8. Complementing gives 7/8. A separate ten-switch test mixes the cut bits by an invertible linear circuit and synthesizes the final quadratic directly in the mixed coordinates. At that cut the surviving condition found by elimination is a parity on five physical wires. Exact refinement gives 1/8. Round 75 also solved this 287-gate encoding by reduced temporal contraction.
+- **Many overlapping guards.** Prepare m independent rare bits eᵢ, each the AND of k=ceil(log₂m)+2 fair bits. Use bᵢ=eᵢ+eᵢ₊₁ with the final b equal to the final e. The b labels overlap and their linear map is invertible. With m independent fair payloads, p=(1−(1−2⁻ᵏ)ᵐ)/2≤1/8. At m=24 the solver found 24 independent surviving equations and certified NO with no parity queries or enumeration of the 2²⁴ sectors. The circuit has 337 wires and 383 gates. The readout on the freely supported payload and guard coordinates is the inner product a·b, with polar rank 2m. Even on the full certified affine support a restriction by fewer than m parities cannot make this quadratic constant, since deleting a direction lowers polar rank by at most two. Averaging gives information unavailable from searching such slices for a forced output.
+- **A genuine limit of the bound.** Two gate inputs have the same subgroup information relevant to the readout and the same sharp interval [1/4,3/4]. Their actual probabilities are 5/16 and 11/16. Both contain the readout g+a₁a₂ for independent fair payloads, with g a three-fair-bit AND or its complement. The test asks for the parity moment of g and distinguishes them. This illustrates why the sharp range, on its own, must sometimes abstain.
+
+## Why stopping at a bound matters
+
+Take any quantum circuit V with acceptance p. Preserve its output bit, prepare two fresh independent fair bits, and compute the AND of all three into a new zero target using clean workspace. Its acceptance is p/4, so every transformed circuit is a promised NO. The last independent fair payload gives the one-sided symmetry bound even when V is arbitrary. An exact probability evaluator for all these transformed circuits would recover any original acceptance by multiplying its answer by four. Even additive error strictly below 1/24 on the transformed inputs suffices to distinguish the original 1/3 versus 2/3 promise. This reduction explains why demanding exact guard masses can reintroduce the original problem after a decision is already available. Universal coverage of all promised circuits remains open.
+
+## Reproduce
+
+From this directory, run the following. The second command replays the two frozen Round 75 comparisons.
+
+    OPENBLAS_NUM_THREADS=1 python quadratic_sector_checks.py
+    OPENBLAS_NUM_THREADS=1 python quadratic_sector_checks.py --archived
+
+Checks include 2,048 exact comparisons with compressed measurement operators on three wires, arbitrary mixtures of coset states, 36 small gate-list comparisons with full statevectors, 36 masked quantum controls, a rank-four gap certificate and the larger constructions. [Solver](quadratic_sector.py) · [Checks and generators](quadratic_sector_checks.py) · [57-wire gate list](quadratic_sector_witness.json)

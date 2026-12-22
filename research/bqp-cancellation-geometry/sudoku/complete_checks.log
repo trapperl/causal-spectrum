@@ -1,0 +1,19 @@
+all 65536 clue subsets of one 4x4 solution, exact counts {'multiple': 24135, 'unique': 41401}
+1000 additional boards at three budgets {'multiple': 466, 'impossible': 284, 'unique': 250}
+invalid shapes and values rejected, singleton and input formats verified
+side 4 binary cells 8 free bits 2 completions 4 stored trellis states 1
+side 16 binary cells 32 free bits 8 completions 256 stored trellis states 1
+side 64 binary cells 128 free bits 32 completions 4294967296 stored trellis states 1
+side 256 binary cells 512 free bits 128 completions 340282366920938463463374607431768211456 stored trellis states 1
+empty 4x4, width 9 peak 336 states 1318 without suffix test hit layer cap 16384
+side 4 band and stack extensions 4 verified
+side 9 band and stack extensions 6 verified
+side 16 band and stack extensions 8 verified
+side 25 band and stack extensions 10 verified
+side 36 band and stack extensions 12 verified
+side 64 band and stack extensions 16 verified
+60 partly filled bands plus blank bands verified
+low budget unique exact cover nodes 321
+low budget multiple exact cover nodes 47
+low budget impossible singles nodes 0
+impossible after branching 800010000003600000070090200050007000000045700000100030001000068008500010090000400 nodes 53

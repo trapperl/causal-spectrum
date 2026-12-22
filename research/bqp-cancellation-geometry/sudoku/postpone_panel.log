@@ -1,0 +1,4 @@
+3-colorability {'total': 120, 'original': 72, 'postpone': 120, 'combined': 120, 'used joint': 79, 'new via postponement': 48, 'pairs': 41}
+3-SAT {'total': 120, 'original': 115, 'postpone': 120, 'combined': 120, 'used joint': 57, 'pairs': 45, 'new via postponement': 5}
+archive {'total': 57, 'original': 56, 'pairs': 56, 'postpone': 56, 'combined': 56}
+Champagne {'total': 20, 'original': 10, 'pairs': 10, 'postpone': 10, 'combined': 10}

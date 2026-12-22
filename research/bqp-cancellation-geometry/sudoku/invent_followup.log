@@ -1,0 +1,41 @@
+600 independent small networks {(False, 'unknown'): 334, (True, 'unknown'): 89, (False, 'sat'): 133, (True, 'sat'): 378, (False, 'unsat'): 133, (True, 'unsat'): 133}
+A 11 3 unique sat integer
+ integer only, learned moduli and counts {3: 12}
+A 11 3 impossible unsat integer
+ integer only, learned moduli and counts {3: 12}
+A 11 4 unique sat binary
+ integer only, learned moduli and counts {2: 4, 4: 12}
+A 11 4 impossible unsat binary
+ integer only, learned moduli and counts {2: 4, 4: 12}
+A 11 8 unique sat binary
+ integer only, learned moduli and counts {8: 12, 4: 1, 2: 3}
+A 11 8 impossible unsat binary
+ integer only, learned moduli and counts {8: 12, 4: 1, 2: 3}
+A 41 4 unique sat binary
+ integer only, learned moduli and counts {2: 21, 4: 42}
+A 41 4 impossible unsat binary
+ integer only, learned moduli and counts {2: 21, 4: 42}
+B 9 2 unique sat binary
+B 9 2 impossible unsat binary
+B 13 2 unique sat binary
+B 13 2 impossible unsat binary
+B 25 2 unique sat binary
+B 25 2 impossible unsat binary
+flow 3 0 sat {3: 10}
+flow 3 1 unsat {3: 10}
+flow 4 0 sat {4: 10}
+flow 4 1 unsat {4: 10}
+flow 5 0 sat {5: 10}
+flow 5 1 unsat {5: 10}
+flow 6 0 sat {3: 5, 2: 5, 6: 6}
+flow 6 1 unsat {3: 5, 2: 5, 6: 6}
+flow 7 0 sat {7: 10}
+flow 7 1 unsat {7: 10}
+flow 8 0 sat {8: 10, 2: 6, 4: 3}
+flow 8 1 unsat {8: 10, 2: 6, 4: 3}
+flow 9 0 sat {9: 10, 3: 1}
+flow 9 1 unsat {9: 10, 3: 1}
+flow 10 0 sat {2: 4, 10: 7, 5: 3}
+flow 10 1 unsat {2: 4, 10: 7, 5: 3}
+flow 12 0 sat {12: 9, 3: 4, 2: 4, 4: 1}
+flow 12 1 unsat {12: 9, 3: 4, 2: 4, 4: 1}

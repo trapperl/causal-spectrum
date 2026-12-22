@@ -1,0 +1,6 @@
+Checked CCX expansion, empty and sparse labels, invalid sign and residual charge
+Parity replay 40 gates, bit 0 upper on opposite event 5/8 nonzero multipliers 58
+Parity replay 39 gates, bit 1 upper on opposite event 5/8 nonzero multipliers 57
+31806 row checks across 30 small trajectories
+200 prior seeded circuits, cap 4 {'outside_promise': 117, 'promised': 83, 'exact': 63, 'one_sided': 14, 'needed_joint_rows': 8, 'abstained': 6}
+Exact ambiguity checked on all abstentions and on joint-row ablations

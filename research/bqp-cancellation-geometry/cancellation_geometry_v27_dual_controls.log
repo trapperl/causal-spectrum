@@ -1,0 +1,5 @@
+RANDOM 8 width 7 -> 7 unchanged True stats {'rank tests': 160, 'annihilator draws': 64, 'low rank directions': 21, 'low span': 8, 'bracket rank': 8, 'no complementary space': 1} prep 0.0009
+RANDOM 12 width 11 -> 11 unchanged True stats {'rank tests': 336, 'annihilator draws': 64, 'low rank directions': 0, 'low span': 0, 'bracket rank': 0, 'no complementary space': 1} prep 0.0018
+RANDOM 16 width 16 -> 16 unchanged True stats {'rank tests': 411, 'annihilator draws': 64, 'low rank directions': 0, 'low span': 0, 'bracket rank': 0, 'no complementary space': 1} prep 0.0024
+RANDOM 24 width 24 -> 24 unchanged True stats {'rank tests': 600, 'annihilator draws': 64, 'low rank directions': 0, 'low span': 0, 'bracket rank': 0, 'no complementary space': 1} prep 0.0049
+RANDOM 32 width 32 -> 32 unchanged True stats {'rank tests': 840, 'annihilator draws': 64, 'low rank directions': 0, 'low span': 0, 'bracket rank': 0, 'no complementary space': 1} prep 0.0097

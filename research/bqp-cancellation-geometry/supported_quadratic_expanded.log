@@ -1,0 +1,4 @@
+four-second comparison 1 R75 {'label': 'TIMEOUT', 'route': 'wall clock', 'lower': Fraction(0, 1), 'upper': Fraction(1, 1), 'seconds': 4.0099}
+four-second comparison 1 support {'label': 'NO', 'route': 'quadratic on populated disagreements', 'lower': Fraction(11, 64), 'upper': Fraction(11, 64), 'seconds': 0.1007}
+four-second comparison 2 support {'label': 'NO', 'route': 'quadratic on populated disagreements', 'lower': Fraction(53, 256), 'upper': Fraction(53, 256), 'seconds': 0.5083}
+four-second comparison 2 R75 {'label': 'TIMEOUT', 'route': 'wall clock', 'lower': Fraction(0, 1), 'upper': Fraction(1, 1), 'seconds': 4.0276}

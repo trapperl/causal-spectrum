@@ -1,0 +1,49 @@
+420 cubic sums verified by complete enumeration, parity and cover checks 356
+Independent checks 4 direct 16 joint 4
+Independent checks 16 direct 65536 joint 16
+Independent checks 64 direct 18446744073709551616 joint 64
+Static cover fallback verified
+Case 678 checks 9 direct 512 joint 1 calls 1 YES
+Case 746 checks 14 direct 16384 joint 2 calls 3 NO
+Case 819 checks 9 direct 512 joint 2 calls 3 GAP
+Case 822 checks 10 direct 1024 joint 5 calls 9 GAP
+Case 869 checks 9 direct 512 joint 0 calls 1 NO
+Case 881 checks 9 direct 512 joint 1 calls 1 GAP
+Case 882 checks 10 direct 1024 joint 4 calls 7 GAP
+Case 889 checks 9 direct 512 joint 1 calls 1 GAP
+Case 1054 checks 9 direct 512 joint 2 calls 3 YES
+Case 1163 checks 10 direct 1024 joint 1 calls 1 GAP
+Case 1271 checks 11 direct 2048 joint 1 calls 1 GAP
+Case 1319 checks 14 direct 16384 joint 8 calls 17 NO
+Case 1350 checks 9 direct 512 joint 2 calls 3 GAP
+Case 1370 checks 9 direct 512 joint 2 calls 3 YES
+Case 1396 checks 9 direct 512 joint 1 calls 1 GAP
+Case 1398 checks 11 direct 2048 joint 2 calls 3 YES
+Case 1413 checks 11 direct 2048 joint 1 calls 1 GAP
+Case 1453 checks 12 direct 4096 joint 1 calls 3 GAP
+Case 1474 checks 9 direct 512 joint 2 calls 3 GAP
+Case 1482 checks 14 direct 16384 joint 0 calls 1 GAP
+Case 1549 checks 18 direct 262144 joint 3 calls 5 GAP
+Case 1568 checks 9 direct 512 joint 0 calls 1 GAP
+Case 1572 checks 11 direct 2048 joint 0 calls 1 GAP
+Case 1578 checks 9 direct 512 joint 1 calls 3 GAP
+Case 1610 checks 12 direct 4096 joint 0 calls 1 GAP
+Case 1611 checks 12 direct 4096 joint 9 calls 19 GAP
+Case 1637 checks 13 direct 8192 joint 0 calls 1 GAP
+Case 1646 checks 10 direct 1024 joint 4 calls 15 GAP
+1650 exact native comparisons {'joint': 492, 'direct': 1158}
+28 cases over previous budget {'YES': 4, 'NO': 3, 'GAP': 21}
+Direct price 350208 joint price 56 maximum joint 9
+Discovery over these 28 {'calls': 112, 'axis pairs': 461, 'single bit': 21, 'pairings': 34, 'branches': 21}
+Hidden parity 2 gates 16 direct 4 joint 1 joint variables 6
+Hidden parity 4 gates 48 direct 16 joint 1 joint variables 12
+Hidden parity 8 gates 160 direct 256 joint 1 joint variables 24
+Hidden parity 16 gates 576 direct 65536 joint 1 joint variables 48
+Hidden parity 32 gates 2176 direct 4294967296 joint 1 joint variables 96
+Hidden parity 64 gates 8448 direct 18446744073709551616 joint 1 joint variables 192
+Previous split pairs 4 direct 16 joint 6
+Previous split pairs 16 direct 16 joint 6
+Previous split pairs 64 direct 16 joint 6
+Previous archive False nested NO
+Previous archive True nested YES
+Median seconds per batch of 28 over 10 alternating trials previous 0.36617 joint 0.08803

@@ -1,0 +1,15 @@
+180 products with overlaps and lower terms, each also linearly mixed, direct enumeration {'linear factor': 46, 'degree below four': 8, 'small support': 31, 'four sums': 95}
+Intervals against enumeration {'cubic remainders': 72, 'arbitrary certified': 36, 'arbitrary declined': 36}
+Extra cubic triples 4 bias radius 0 bounded cubics 0
+Extra cubic triples 16 bias radius 1/4 bounded cubics 4
+Row and candidate stops verified
+n 2 gates 28 old with fallback NO new exact both labels, rows 32 sums 48
+n 4 gates 96 old with fallback NO new exact both labels, rows 184 sums 4
+n 6 gates 204 old with fallback UNRESOLVED new exact both labels, rows 468 sums 4
+n 8 gates 352 old with fallback UNRESOLVED new exact both labels, rows 880 sums 4
+n 12 gates 768 old with fallback UNRESOLVED new exact both labels, rows 2088 sums 4
+n 20 gates 2080 old with fallback UNRESOLVED new exact both labels, rows 6040 sums 4
+n 32 gates 5248 old with fallback UNRESOLVED new exact both labels, rows 15808 sums 4
+All 255 nonzero parities at n=2 retained degree four on both slices
+Additional independent quartic, n=20, both promised labels still unresolved
+1650 original simulations {'GAP': 993, 'NO': 405, 'YES': 252} bounded fallbacks 12

@@ -1,0 +1,9 @@
+{'seed': 912, 'inner_dimension': 30, 'update_ranks': [2, 2, 2, 2, 2, 4, 4, 4, 4, 4, 6, 8], 'distinct_matrices': 4096, 'gray_steps': 4095, 'gray_rank_two_steps': 3968}
+{'seed': 914, 'inner_dimension': 41, 'update_ranks': [2, 2, 2, 2, 4, 4, 4, 4, 4, 4, 6, 6, 8], 'distinct_matrices': 8192, 'gray_steps': 8191, 'gray_rank_two_steps': 7680}
+{'seed': 1612, 'inner_dimension': 51, 'update_ranks': [2, 4, 4, 6, 6, 6, 6, 8, 8, 8, 8, 10, 10], 'distinct_matrices': 8192, 'gray_steps': 8191, 'gray_rank_two_steps': 4096}
+{'seed': 1613, 'inner_dimension': 47, 'update_ranks': [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 4, 6, 6, 6], 'distinct_matrices': 131072, 'gray_steps': 131071, 'gray_rank_two_steps': 130944}
+{'seed': 1402, 'inner_dimension': 12, 'update_ranks': [2, 2, 4, 4], 'distinct_matrices': 16, 'gray_steps': 15, 'gray_rank_two_steps': 12}
+{'seed': 280914, 'inner_dimension': 50, 'update_ranks': [2, 2, 2, 2, 4, 4, 4, 4, 4, 4, 6, 6, 8, 8, 8, 10], 'distinct_matrices': 65536, 'gray_steps': 65535, 'gray_rank_two_steps': 61440}
+{'seed': 281612, 'inner_dimension': 37, 'update_ranks': [2, 2, 2, 2, 4, 4, 4, 6, 14], 'distinct_matrices': 512, 'gray_steps': 511, 'gray_rank_two_steps': 480}
+{'seed': 281613, 'inner_dimension': 24, 'update_ranks': [2, 2, 2, 2, 2, 4, 4, 4], 'distinct_matrices': 256, 'gray_steps': 255, 'gray_rank_two_steps': 248}
+{'seed': 281402, 'inner_dimension': 26, 'update_ranks': [2, 2, 4, 4, 4, 6, 8, 10], 'distinct_matrices': 256, 'gray_steps': 255, 'gray_rank_two_steps': 192}

@@ -1,0 +1,14 @@
+All 1575 balanced 2 by 2 systems with capacities up to two, 1215 feasible
+250 integer tables, opposite orders give identical classes, 1696 merges per order
+530 shuffled clue patterns, no search nodes {('projection + flow', 'impossible'): 1, ('projection + flow', 'multiple'): 3, ('projection + pivot', 'impossible'): 274, ('projection + pivot', 'multiple'): 252}
+All 392 matching sections verified for graph sides two and three
+Side 484, 224081 blanks, reduced by {'rule': 'flow', 'shape': (12, 12, 2), 'folds': 40, 'forced': 0, 'transposed': True, 'band': 18, 'holes': 473} result sat
+Side 484, 224071 blanks, reduced by {'rule': 'pivot', 'pivot': (2, 323), 'size': 11, 'edges': 111, 'spares': (11, 11), 'repair': True, 'folds': 0, 'forced': 0, 'transposed': False, 'band': 13, 'holes': 463} result sat
+Side 484, 224061 blanks, reduced by {'rule': 'pivot', 'pivot': (2, 223), 'size': 11, 'edges': 101, 'spares': (11, 11), 'repair': True, 'folds': 0, 'forced': 0, 'transposed': True, 'band': 3, 'holes': 453} result unsat
+120 recolored and shuffled examples, graph sides 3 through 6 {'unsat': 59, 'sat': 61}
+Independent 9 by 9 seed 273 {'unknown': 233, 'unsat': 420, 'sat': 347} decisions using forced triples 400
+Independent 9 by 9 seed 8441 {'unsat': 445, 'sat': 337, 'unknown': 218} decisions using forced triples 399
+Independent 16 by 16 seed 8442 {'unsat': 113, 'unknown': 73, 'sat': 14} decisions using forced triples 71
+Diagonal side 25 feasible, old pass unknown, rotation succeeds, verified nonliftable merged table
+Diagonal side 225 feasible, old pass unknown, rotation succeeds, verified nonliftable merged table
+Diagonal side 625 feasible, old pass unknown, rotation succeeds, verified nonliftable merged table

@@ -1,0 +1,27 @@
+two aperiodic lists together release two bits
+cycle 8 7 sat {'nodes': 1, 'depth': 0, 'period_rank': 0, 'initial_cost': '7/8', 'rounded_bits': 3}
+cycle 8 8 sat {'nodes': 1, 'depth': 0, 'period_rank': 0, 'initial_cost': '1', 'tree_cost': '7/8', 'tree_bits': 3}
+cycle 8 9 sat {'nodes': 1, 'depth': 0, 'period_rank': 0, 'initial_cost': '9/8', 'tree_cost': '7/8', 'tree_bits': 3}
+cycle all forbidden 8 unsat {'nodes': 1, 'depth': 0, 'period_rank': 0, 'initial_cost': '1', 'tree_cost': '1', 'tree_refutations': 1}
+cycle 16 15 sat {'nodes': 1, 'depth': 0, 'period_rank': 0, 'initial_cost': '15/16', 'rounded_bits': 4}
+cycle 16 16 sat {'nodes': 1, 'depth': 0, 'period_rank': 0, 'initial_cost': '1', 'tree_cost': '15/16', 'tree_bits': 4}
+cycle 16 17 sat {'nodes': 1, 'depth': 0, 'period_rank': 0, 'initial_cost': '17/16', 'tree_cost': '15/16', 'tree_bits': 4}
+cycle all forbidden 16 unsat {'nodes': 1, 'depth': 0, 'period_rank': 0, 'initial_cost': '1', 'tree_cost': '1', 'tree_refutations': 1}
+cycle 32 31 sat {'nodes': 1, 'depth': 0, 'period_rank': 0, 'initial_cost': '31/32', 'rounded_bits': 5}
+cycle 32 32 sat {'nodes': 1, 'depth': 0, 'period_rank': 0, 'initial_cost': '1', 'tree_cost': '31/32', 'tree_bits': 5}
+cycle 32 33 sat {'nodes': 1, 'depth': 0, 'period_rank': 0, 'initial_cost': '33/32', 'tree_cost': '31/32', 'tree_bits': 5}
+cycle all forbidden 32 unsat {'nodes': 1, 'depth': 0, 'period_rank': 0, 'initial_cost': '1', 'tree_cost': '1', 'tree_refutations': 1}
+shared flag 4 both False sat {'nodes': 1, 'depth': 0, 'period_rank': 0, 'initial_cost': '2', 'tree_cost': '9/8', 'success_probability': '1/2', 'terms': 2, 'exact_unions': 1}
+shared flag 4 both True unsat {'nodes': 1, 'depth': 0, 'period_rank': 0, 'initial_cost': '4', 'tree_cost': '9/4', 'success_probability': '0', 'terms': 4, 'exact_unions': 1}
+shared flag 8 both False sat {'nodes': 1, 'depth': 0, 'period_rank': 0, 'initial_cost': '4', 'tree_cost': '17/8', 'success_probability': '1/2', 'terms': 2, 'exact_unions': 1}
+shared flag 8 both True unsat {'nodes': 1, 'depth': 0, 'period_rank': 0, 'initial_cost': '8', 'tree_cost': '17/4', 'success_probability': '0', 'terms': 4, 'exact_unions': 1}
+shared flag 16 both False sat {'nodes': 1, 'depth': 0, 'period_rank': 0, 'initial_cost': '8', 'tree_cost': '33/8', 'success_probability': '1/2', 'terms': 2, 'exact_unions': 1}
+shared flag 16 both True unsat {'nodes': 1, 'depth': 0, 'period_rank': 0, 'initial_cost': '16', 'tree_cost': '33/4', 'success_probability': '0', 'terms': 4, 'exact_unions': 1}
+independent flags 2 first exact degree 2 success fraction 1/4
+independent flags 3 first exact degree 3 success fraction 1/8
+independent flags 4 degree-one slices {'nodes': 1, 'depth': 0, 'period_rank': 0, 'initial_cost': '4', 'tree_cost': '25/16', 'slice_deletions': 16, 'rounded_bits': 4}
+independent flags 8 degree-one slices {'nodes': 1, 'depth': 0, 'period_rank': 0, 'initial_cost': '8', 'tree_cost': '49/16', 'slice_deletions': 32, 'rounded_bits': 8}
+independent flags 16 degree-one slices {'nodes': 1, 'depth': 0, 'period_rank': 0, 'initial_cost': '16', 'tree_cost': '97/16', 'slice_deletions': 64, 'rounded_bits': 16}
+complete bipartite 3 by 3 linear and tree pass unknown {'nodes': 1, 'depth': 0, 'period_rank': 0, 'initial_cost': '15/4', 'tree_cost': '23/8'}
+complete bipartite 5 by 5 linear and tree pass unknown {'nodes': 1, 'depth': 0, 'period_rank': 0, 'initial_cost': '35/4', 'tree_cost': '53/8'}
+complete bipartite 8 by 8 linear and tree pass unknown {'nodes': 1, 'depth': 0, 'period_rank': 0, 'initial_cost': '20', 'tree_cost': '241/16'}

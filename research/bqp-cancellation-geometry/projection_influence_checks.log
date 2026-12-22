@@ -1,0 +1,14 @@
+Sharp three-block example, upper bound attained at 5/8
+Separate accumulators regression, one target 3/8, two targets 5/16
+Forced boundaries and rejection of unsupported inputs passed
+Turning example, tests / p / bound status 1 3/16 NO
+Turning example, tests / p / bound status 2 27/64 NO
+Turning example, tests / p / bound status 3 153/256 NO
+Turning example, tests / p / bound status 4 687/1024 UNRESOLVED
+Controlled version verified at q = 0, 1, 1/2. Five majority levels pass both thresholds.
+Distinct family, masks / earlier rank / new blocks / bound / label 8 8 1 1/2 NO
+Distinct family, masks / earlier rank / new blocks / bound / label 32 32 1 1/2 NO
+Distinct family, masks / earlier rank / new blocks / bound / label 128 128 1 1/2 NO
+Distinct family, masks / earlier rank / new blocks / bound / label 256 256 1 1/2 NO
+Random mask circuits, Clifford data only total / promised / decided among promised / abstentions overall 350 108 108 0
+Random mask circuits, CCX data allowed total / promised / decided among promised / abstentions overall 350 118 114 76

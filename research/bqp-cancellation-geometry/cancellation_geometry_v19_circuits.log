@@ -1,0 +1,20 @@
+CIRCUIT 912 bits 44
+CIRCUIT BASE 912 complete pairs 11872 sec 0.038
+CIRCUIT NORMALIZED 912 complete pairs 11872 hits 0 gauss 0 absorbed 0 sec 0.099
+CIRCUIT MANUFACTURE 912 groups [42, 14] details [(7, 6)] reason pair cap pairs 2333136 hits 0 gauss 0 absorbed 0 prep 0.002 total 0.59
+CIRCUIT 914 bits 78
+CIRCUIT BASE 914 complete pairs 128638 sec 0.189
+CIRCUIT NORMALIZED 914 complete pairs 128638 hits 0 gauss 0 absorbed 0 sec 0.58
+CIRCUIT MANUFACTURE 914 groups [69, 21, 8] details [(16, 9), (1, 1)] reason state cap (intermediate) pairs 214768 hits 0 gauss 0 absorbed 0 prep 0.004 total 0.274
+CIRCUIT 1112 bits 98
+CIRCUIT BASE 1112 state cap (intermediate) pairs 516020 sec 0.751
+CIRCUIT NORMALIZED 1112 state cap (intermediate) pairs 516020 hits 0 gauss 0 absorbed 0 sec 1.82
+manufacture budget exceeded groups [70, 19, 9]
+CIRCUIT 1402 bits 26
+CIRCUIT BASE 1402 complete pairs 0 sec 0.017
+CIRCUIT NORMALIZED 1402 complete pairs 0 hits 0 gauss 32 absorbed 0 sec 0.01
+CIRCUIT MANUFACTURE 1402 groups [21, 11] details [(7, 3)] reason complete pairs 0 hits 0 gauss 16 absorbed 7 prep 0.001 total 0.005
+CIRCUIT 1404 bits 192
+CIRCUIT BASE 1404 complete pairs 2450430 sec 5.97
+CIRCUIT NORMALIZED 1404 complete pairs 2450430 hits 0 gauss 128 absorbed 1 sec 15.511
+CIRCUIT MANUFACTURE 1404 groups [189, 19] details [(11, 8)] reason state cap (intermediate) pairs 1188492 hits 0 gauss 0 absorbed 0 prep 0.012 total 1.329

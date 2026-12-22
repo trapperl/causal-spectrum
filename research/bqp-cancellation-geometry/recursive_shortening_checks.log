@@ -1,0 +1,22 @@
+Nested subset enumeration matched every terminal coefficient
+m  stop  longest  replacements  error budget  final one-norm
+64 40 40 1 0.185543 51.853808
+64 27 27 14 1.896779 162.440269
+64 0 9 32 21.320705 27.375672
+128 67 67 1 0.20409 281.777257
+128 39 39 29 20.912902 3006.506737
+128 0 9 59 594.846256 1131.300162
+256 115 115 1 0.199622 1792.577864
+256 62 62 54 177.736046 60191.050969
+256 0 9 107 17942.307867 31504.978283
+Direct 256 limit 256 used 94 radius 0.21227
+Direct 512 limit 384 used 144 radius 0.218847
+Direct 1024 limit 512 used 205 radius 0.237848
+Merged weights, single residual radius 30.00621163
+Refit lengths [0, 2, 7, 15, 26, 36, 46, 55, 60, 62]
+Numerators over 2^24 [-34067, 634897, -11032734, 154071070, -2116803533, 13566098653, -54836140150, 180972296491, -337430603819, 199717160484]
+Refit radius 0.2595162051 one-norm 47016.434425
+Pair 1 m 38 full signs 0.824108 -0.556168 additional words 84
+Pair 2 m 116 full signs 0.822176 -0.554864 additional words 86
+Pair 3 m 318 full signs 0.86351 -0.58276 additional words 88
+Pair 4 m 420 full signs 0.822286 -0.554939 additional words 90

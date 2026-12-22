@@ -1,0 +1,23 @@
+all subset check on 8192 matching systems
+300 modular systems checked by enumeration, moduli 2 through 9
+old count exchange 0/39, new pass 39/39 on ten shuffles, old capacity rule also succeeds after decoding
+count exchange order 4 old 0, new 81 of 81
+count exchange order 5 old 0, new 0 of 156
+count exchange order 9 old 0, new 1180 of 1180
+160 randomized signed list systems, all off witnesses and 1516 active witnesses preserved across 151 multiple-solution cases
+order 5 directions 2 groups 10 fixed 0 verified modular coefficients 0
+order 9 directions 2 groups 18 fixed 0 verified modular coefficients 0
+order 7 directions 3 groups 21 fixed 0 verified modular coefficients 0
+order 4 directions 2 groups 8 fixed 81 verified modular coefficients 10
+order 8 directions 2 groups 16 fixed 609 verified modular coefficients 22
+order 9 directions 3 groups 27 fixed 1180 verified modular coefficients 28
+order 16 directions 2 groups 32 fixed 4545 verified modular coefficients 46
+order 25 directions 5 groups 125 fixed 39276 verified modular coefficients 117
+order 27 directions 3 groups 81 fixed 30511 verified modular coefficients 98
+modulus cutoff verified on 74 order/modulus pairs including composite moduli
+11 vertices, 20 edges, unique off solution, no discovered tight count or shortage
+strip 8 rows, selected 5 resources 4 old whole count 0, recovered 6334 of 6334
+strip 9 rows, selected 9 resources 27 old whole count 0, recovered 61087 of 61087
+replayed saved proof, rejected two corruptions
+400 small grids, every solution set preserved
+57 archived grids, pair-only solved 56 after new pass 56 extra removals 0
