@@ -67,7 +67,7 @@ Let $Z$ contain the normalized history embeddings, $H$ center rows across the ba
 
 The [world](world.py) has independent switches. A hand-written observer can sum the signed change in each quadrant and recover every visible response perfectly, even at quarter contrast. This makes the task a cue retention check, with a straightforward shortcut. Individual lamp positions recur across splits. Whole layouts are held out. The model has a finite stack of frames and one-step action heads. It does not infer unknown causal graphs or plan action sequences.
 
-The next test should require **interactions**. For example, make the same button brighten or dim a lamp depending on whether two past cues agree. Keep the current arms and train-only readouts, and ask whether the lower-rank representation discards the combination that matters.
+The [three-action relay](RELAY.md) tests interactions. Two earlier cues jointly determine the response of a selected lamp. It compares learning from scratch with transferring the representations learned here.
 
 ## Reproduce
 

@@ -2,6 +2,10 @@
 
 **Which differences can a predictive model safely ignore?** Two observations can look different and behave identically. Others look identical until an action reveals what changed. This project studies how training pairs, eigenvectors and predictive memory affect that distinction.
 
+## Three-action relay
+
+Can the model compare two earlier flashes and predict the response on a third display? Training from scratch stayed near 50%. In an exploratory follow-up, we froze the four-switch encoders and trained a predictor that multiplies two learned signals. On withheld action combinations, the baseline reached **50.13%**, exact grouping **82.12%** and spectral grouping **84.85%** across five seeds. See the [relay experiment and reproduction instructions](jepa/RELAY.md).
+
 ## Four switches
 
 A [1,009,088-parameter JEPA](jepa/README.md) predicts the response of a switch after its cue disappears. Spectral grouping improved early accuracy from 97.60% to 99.79%. All methods reached 100% at the final checkpoint. A separate exploratory test found a larger advantage when the cue was dimmed. See the [protocol](jepa/PROTOCOL.md) and [all 15 runs](jepa/results/four-switches.json).
