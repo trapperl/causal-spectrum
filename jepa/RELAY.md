@@ -79,7 +79,7 @@ The sample standard deviations of the two paired differences were 4.17 and 0.79 
 
 ### What to take forward
 
-Use the grouping loss when learning the individual effects, then give the predictor a way to combine them. Most of the gain over baseline also appeared with exact grouping. The smaller spectral advantage merits a repeat on another interaction rule. Multiplication is particularly well matched to equality between two signs. A useful next test would make the first lamp choose which of two other lamps controls the display, so that swapping the first two actions changes the answer.
+Use the grouping loss when learning the individual effects, then give the predictor a way to combine them. Most of the gain over baseline also appeared with exact grouping. The smaller spectral advantage merits a repeat on another interaction rule. Multiplication is particularly well matched to equality between two signs. The [selector curriculum experiment](CURRICULUM.md) follows up by making the first lamp choose which of two other lamps controls the display.
 
 The transfer experiment adds an earlier training stage, freezes the encoder and teacher, and uses a new panel. Comparisons across stages cannot isolate any one of those changes. The five matched seeds measure variation in training within a single synthetic world. The outcome appears after three specified actions with no intervening observations. This leaves open whether the same approach helps with long delays, unfamiliar rules or real videos.
 

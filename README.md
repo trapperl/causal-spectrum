@@ -2,6 +2,10 @@
 
 **Which differences can a predictive model safely ignore?** Two observations can look different and behave identically. Others look identical until an action reveals what changed. This project studies how training pairs, eigenvectors and predictive memory affect that distinction.
 
+## Does teaching easy cases first help?
+
+In a [conditional choice experiment](jepa/CURRICULUM.md), one lamp determines which of two others to copy. With the spectral encoder, easy-first training beat shuffling the same examples by 4.86 percentage points halfway through on cases where the candidates disagreed. The lead shrank to 0.26 points after 160 more identical updates. The report includes 60 runs and a check on fresh layouts.
+
 ## Three-action relay
 
 Can the model compare two earlier flashes and predict the response on a third display? Training from scratch stayed near 50%. In an exploratory follow-up, we froze the four-switch encoders and trained a predictor that multiplies two learned signals. On withheld action combinations, the baseline reached **50.13%**, exact grouping **82.12%** and spectral grouping **84.85%** across five seeds. See the [relay experiment and reproduction instructions](jepa/RELAY.md).

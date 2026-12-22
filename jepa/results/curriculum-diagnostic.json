@@ -1,0 +1,1764 @@
+{
+  "train_seed": 7012,
+  "panel_seed": 7013,
+  "new_layouts": 128,
+  "seeds": [
+    11,
+    22,
+    33,
+    44,
+    55
+  ],
+  "means": {
+    "160": {
+      "easy_first": {
+        "baseline": {
+          "choice": 50.607096354166664,
+          "calibrated": 50.259602864583336,
+          "correct_cosine": 0.4763300955295563,
+          "other_cosine": 0.4733377516269684,
+          "margin": 0.002992371004074812
+        },
+        "exact": {
+          "choice": 72.30794270833333,
+          "calibrated": 79.32291666666667,
+          "correct_cosine": 0.38718435168266296,
+          "other_cosine": 0.26711459159851075,
+          "margin": 0.12006974518299103
+        },
+        "spectral": {
+          "choice": 89.0283203125,
+          "calibrated": 97.07275390625,
+          "correct_cosine": 0.36954216957092284,
+          "other_cosine": 0.11624423265457154,
+          "margin": 0.2532979309558868
+        }
+      },
+      "hard_first": {
+        "baseline": {
+          "choice": 50.47037760416667,
+          "calibrated": 50.14567057291667,
+          "correct_cosine": 0.48248896598815916,
+          "other_cosine": 0.47988480925559995,
+          "margin": 0.0026041553588584065
+        },
+        "exact": {
+          "choice": 61.206461588541664,
+          "calibrated": 65.77311197916666,
+          "correct_cosine": 0.3883439481258392,
+          "other_cosine": 0.32984870076179507,
+          "margin": 0.05849522016942501
+        },
+        "spectral": {
+          "choice": 75.16764322916667,
+          "calibrated": 85.51432291666666,
+          "correct_cosine": 0.3606288075447083,
+          "other_cosine": 0.222221976518631,
+          "margin": 0.138406839966774
+        }
+      },
+      "shuffled": {
+        "baseline": {
+          "choice": 50.54443359375,
+          "calibrated": 50.14648437499999,
+          "correct_cosine": 0.47963104844093324,
+          "other_cosine": 0.4768404483795166,
+          "margin": 0.0027906215167604388
+        },
+        "exact": {
+          "choice": 66.77652994791666,
+          "calibrated": 72.57080078125,
+          "correct_cosine": 0.38889082074165343,
+          "other_cosine": 0.3011275589466095,
+          "margin": 0.08776324614882469
+        },
+        "spectral": {
+          "choice": 84.19677734375,
+          "calibrated": 93.82080078125,
+          "correct_cosine": 0.3719520092010498,
+          "other_cosine": 0.16916685700416564,
+          "margin": 0.20278514921665192
+        }
+      },
+      "direct": {
+        "baseline": {
+          "choice": 50.50374348958333,
+          "calibrated": 50.23030598958333,
+          "correct_cosine": 0.48135262727737427,
+          "other_cosine": 0.47849926352500916,
+          "margin": 0.002853372599929571
+        },
+        "exact": {
+          "choice": 68.291015625,
+          "calibrated": 74.83154296875,
+          "correct_cosine": 0.40472925901412965,
+          "other_cosine": 0.3061380982398987,
+          "margin": 0.09859116822481155
+        },
+        "spectral": {
+          "choice": 84.14998372395833,
+          "calibrated": 94.02913411458333,
+          "correct_cosine": 0.3964683711528778,
+          "other_cosine": 0.19104228615760804,
+          "margin": 0.20542606711387634
+        }
+      }
+    },
+    "320": {
+      "easy_first": {
+        "baseline": {
+          "choice": 51.11490885416667,
+          "calibrated": 51.31510416666667,
+          "correct_cosine": 0.6504651308059692,
+          "other_cosine": 0.6448790669441223,
+          "margin": 0.005586063582450151
+        },
+        "exact": {
+          "choice": 74.96337890625,
+          "calibrated": 89.72981770833334,
+          "correct_cosine": 0.640851366519928,
+          "other_cosine": 0.49932827353477477,
+          "margin": 0.14152306616306304
+        },
+        "spectral": {
+          "choice": 77.74088541666667,
+          "calibrated": 92.95654296875,
+          "correct_cosine": 0.6164719104766846,
+          "other_cosine": 0.45739001631736753,
+          "margin": 0.15908189117908478
+        }
+      },
+      "hard_first": {
+        "baseline": {
+          "choice": 51.09537760416667,
+          "calibrated": 51.289876302083336,
+          "correct_cosine": 0.6532439112663269,
+          "other_cosine": 0.647749388217926,
+          "margin": 0.005494489800184965
+        },
+        "exact": {
+          "choice": 72.84423828125,
+          "calibrated": 88.49527994791667,
+          "correct_cosine": 0.6483774781227112,
+          "other_cosine": 0.5205323815345764,
+          "margin": 0.12784508913755416
+        },
+        "spectral": {
+          "choice": 76.71061197916667,
+          "calibrated": 93.36832682291667,
+          "correct_cosine": 0.6274476766586303,
+          "other_cosine": 0.476074743270874,
+          "margin": 0.15137293040752411
+        }
+      },
+      "shuffled": {
+        "baseline": {
+          "choice": 51.01888020833333,
+          "calibrated": 51.267903645833336,
+          "correct_cosine": 0.6519933938980103,
+          "other_cosine": 0.6464731574058533,
+          "margin": 0.0055202255491167305
+        },
+        "exact": {
+          "choice": 74.07633463541666,
+          "calibrated": 89.23502604166667,
+          "correct_cosine": 0.6453726172447205,
+          "other_cosine": 0.5096603333950043,
+          "margin": 0.1357123151421547
+        },
+        "spectral": {
+          "choice": 77.50325520833333,
+          "calibrated": 93.53841145833333,
+          "correct_cosine": 0.6238056302070618,
+          "other_cosine": 0.46655223369598386,
+          "margin": 0.15725337564945222
+        }
+      },
+      "direct": {
+        "baseline": {
+          "choice": 51.04736328125,
+          "calibrated": 51.31998697916667,
+          "correct_cosine": 0.6532575368881226,
+          "other_cosine": 0.6475079178810119,
+          "margin": 0.005749618541449309
+        },
+        "exact": {
+          "choice": 74.64029947916666,
+          "calibrated": 90.22542317708334,
+          "correct_cosine": 0.6556778669357299,
+          "other_cosine": 0.516107577085495,
+          "margin": 0.1395702838897705
+        },
+        "spectral": {
+          "choice": 77.44547526041667,
+          "calibrated": 93.91764322916666,
+          "correct_cosine": 0.6390021085739136,
+          "other_cosine": 0.48224398493766785,
+          "margin": 0.15675811171531678
+        }
+      }
+    }
+  },
+  "runs": [
+    {
+      "seed": 11,
+      "arm": "baseline",
+      "schedule": "easy_first",
+      "step": 160,
+      "scores": {
+        "choice": 50.675455729166664,
+        "calibrated": 50.09765625,
+        "correct_cosine": 0.48929962515830994,
+        "other_cosine": 0.4880671203136444,
+        "margin": 0.00123252859339118
+      }
+    },
+    {
+      "seed": 11,
+      "arm": "baseline",
+      "schedule": "easy_first",
+      "step": 320,
+      "scores": {
+        "choice": 50.8544921875,
+        "calibrated": 50.870768229166664,
+        "correct_cosine": 0.6519637107849121,
+        "other_cosine": 0.6483823657035828,
+        "margin": 0.0035813339054584503
+      }
+    },
+    {
+      "seed": 11,
+      "arm": "baseline",
+      "schedule": "hard_first",
+      "step": 160,
+      "scores": {
+        "choice": 50.362141927083336,
+        "calibrated": 49.59716796875,
+        "correct_cosine": 0.4946940839290619,
+        "other_cosine": 0.494261771440506,
+        "margin": 0.00043228804133832455
+      }
+    },
+    {
+      "seed": 11,
+      "arm": "baseline",
+      "schedule": "hard_first",
+      "step": 320,
+      "scores": {
+        "choice": 50.691731770833336,
+        "calibrated": 50.675455729166664,
+        "correct_cosine": 0.6546595692634583,
+        "other_cosine": 0.6516892910003662,
+        "margin": 0.0029703036416321993
+      }
+    },
+    {
+      "seed": 11,
+      "arm": "baseline",
+      "schedule": "shuffled",
+      "step": 160,
+      "scores": {
+        "choice": 50.406901041666664,
+        "calibrated": 49.63785807291667,
+        "correct_cosine": 0.4920683801174164,
+        "other_cosine": 0.49129483103752136,
+        "margin": 0.0007735767285339534
+      }
+    },
+    {
+      "seed": 11,
+      "arm": "baseline",
+      "schedule": "shuffled",
+      "step": 320,
+      "scores": {
+        "choice": 50.634765625,
+        "calibrated": 50.809733072916664,
+        "correct_cosine": 0.6532801985740662,
+        "other_cosine": 0.6501138210296631,
+        "margin": 0.003166327951475978
+      }
+    },
+    {
+      "seed": 11,
+      "arm": "baseline",
+      "schedule": "direct",
+      "step": 160,
+      "scores": {
+        "choice": 50.272623697916664,
+        "calibrated": 49.90641276041667,
+        "correct_cosine": 0.4944537580013275,
+        "other_cosine": 0.49373888969421387,
+        "margin": 0.0007149481680244207
+      }
+    },
+    {
+      "seed": 11,
+      "arm": "baseline",
+      "schedule": "direct",
+      "step": 320,
+      "scores": {
+        "choice": 50.716145833333336,
+        "calibrated": 50.911458333333336,
+        "correct_cosine": 0.6550914645195007,
+        "other_cosine": 0.6516737937927246,
+        "margin": 0.003417716361582279
+      }
+    },
+    {
+      "seed": 11,
+      "arm": "exact",
+      "schedule": "easy_first",
+      "step": 160,
+      "scores": {
+        "choice": 68.85172526041666,
+        "calibrated": 74.24723307291666,
+        "correct_cosine": 0.3937954604625702,
+        "other_cosine": 0.29786577820777893,
+        "margin": 0.09592965245246887
+      }
+    },
+    {
+      "seed": 11,
+      "arm": "exact",
+      "schedule": "easy_first",
+      "step": 320,
+      "scores": {
+        "choice": 77.04671223958334,
+        "calibrated": 90.46630859375,
+        "correct_cosine": 0.6513661742210388,
+        "other_cosine": 0.5025986433029175,
+        "margin": 0.14876748621463776
+      }
+    },
+    {
+      "seed": 11,
+      "arm": "exact",
+      "schedule": "hard_first",
+      "step": 160,
+      "scores": {
+        "choice": 55.423990885416664,
+        "calibrated": 58.207194010416664,
+        "correct_cosine": 0.3946106433868408,
+        "other_cosine": 0.3680906295776367,
+        "margin": 0.026519978418946266
+      }
+    },
+    {
+      "seed": 11,
+      "arm": "exact",
+      "schedule": "hard_first",
+      "step": 320,
+      "scores": {
+        "choice": 73.681640625,
+        "calibrated": 88.83056640625,
+        "correct_cosine": 0.6581853032112122,
+        "other_cosine": 0.5299155116081238,
+        "margin": 0.1282697468996048
+      }
+    },
+    {
+      "seed": 11,
+      "arm": "exact",
+      "schedule": "shuffled",
+      "step": 160,
+      "scores": {
+        "choice": 61.90185546875,
+        "calibrated": 65.95865885416666,
+        "correct_cosine": 0.39608705043792725,
+        "other_cosine": 0.3374854624271393,
+        "margin": 0.05860157683491707
+      }
+    },
+    {
+      "seed": 11,
+      "arm": "exact",
+      "schedule": "shuffled",
+      "step": 320,
+      "scores": {
+        "choice": 76.00504557291666,
+        "calibrated": 90.12451171875,
+        "correct_cosine": 0.6560664772987366,
+        "other_cosine": 0.5134084820747375,
+        "margin": 0.1426580399274826
+      }
+    },
+    {
+      "seed": 11,
+      "arm": "exact",
+      "schedule": "direct",
+      "step": 160,
+      "scores": {
+        "choice": 62.935384114583336,
+        "calibrated": 67.45198567708334,
+        "correct_cosine": 0.4141000211238861,
+        "other_cosine": 0.34899482131004333,
+        "margin": 0.06510517001152039
+      }
+    },
+    {
+      "seed": 11,
+      "arm": "exact",
+      "schedule": "direct",
+      "step": 320,
+      "scores": {
+        "choice": 76.64794921875,
+        "calibrated": 91.09700520833334,
+        "correct_cosine": 0.6680633425712585,
+        "other_cosine": 0.5212967395782471,
+        "margin": 0.14676661789417267
+      }
+    },
+    {
+      "seed": 11,
+      "arm": "spectral",
+      "schedule": "easy_first",
+      "step": 160,
+      "scores": {
+        "choice": 90.53955078125,
+        "calibrated": 96.98079427083334,
+        "correct_cosine": 0.3781791031360626,
+        "other_cosine": 0.12744610011577606,
+        "margin": 0.25073301792144775
+      }
+    },
+    {
+      "seed": 11,
+      "arm": "spectral",
+      "schedule": "easy_first",
+      "step": 320,
+      "scores": {
+        "choice": 81.5185546875,
+        "calibrated": 94.51497395833334,
+        "correct_cosine": 0.627496063709259,
+        "other_cosine": 0.4514905512332916,
+        "margin": 0.17600548267364502
+      }
+    },
+    {
+      "seed": 11,
+      "arm": "spectral",
+      "schedule": "hard_first",
+      "step": 160,
+      "scores": {
+        "choice": 67.51302083333334,
+        "calibrated": 76.63981119791666,
+        "correct_cosine": 0.3634166717529297,
+        "other_cosine": 0.27560433745384216,
+        "margin": 0.08781236410140991
+      }
+    },
+    {
+      "seed": 11,
+      "arm": "spectral",
+      "schedule": "hard_first",
+      "step": 320,
+      "scores": {
+        "choice": 80.44026692708334,
+        "calibrated": 95.751953125,
+        "correct_cosine": 0.6409184336662292,
+        "other_cosine": 0.47094857692718506,
+        "margin": 0.1699698567390442
+      }
+    },
+    {
+      "seed": 11,
+      "arm": "spectral",
+      "schedule": "shuffled",
+      "step": 160,
+      "scores": {
+        "choice": 84.06168619791666,
+        "calibrated": 92.19563802083334,
+        "correct_cosine": 0.3823509216308594,
+        "other_cosine": 0.195621058344841,
+        "margin": 0.18672986328601837
+      }
+    },
+    {
+      "seed": 11,
+      "arm": "spectral",
+      "schedule": "shuffled",
+      "step": 320,
+      "scores": {
+        "choice": 81.60400390625,
+        "calibrated": 95.67057291666666,
+        "correct_cosine": 0.6365545392036438,
+        "other_cosine": 0.45984527468681335,
+        "margin": 0.17670924961566925
+      }
+    },
+    {
+      "seed": 11,
+      "arm": "spectral",
+      "schedule": "direct",
+      "step": 160,
+      "scores": {
+        "choice": 83.69547526041666,
+        "calibrated": 92.38688151041666,
+        "correct_cosine": 0.41152915358543396,
+        "other_cosine": 0.2235613614320755,
+        "margin": 0.18796777725219727
+      }
+    },
+    {
+      "seed": 11,
+      "arm": "spectral",
+      "schedule": "direct",
+      "step": 320,
+      "scores": {
+        "choice": 81.28662109375,
+        "calibrated": 95.947265625,
+        "correct_cosine": 0.65337735414505,
+        "other_cosine": 0.47796130180358887,
+        "margin": 0.1754159927368164
+      }
+    },
+    {
+      "seed": 22,
+      "arm": "baseline",
+      "schedule": "easy_first",
+      "step": 160,
+      "scores": {
+        "choice": 51.2451171875,
+        "calibrated": 50.105794270833336,
+        "correct_cosine": 0.462557315826416,
+        "other_cosine": 0.45793214440345764,
+        "margin": 0.004625188652426004
+      }
+    },
+    {
+      "seed": 22,
+      "arm": "baseline",
+      "schedule": "easy_first",
+      "step": 320,
+      "scores": {
+        "choice": 51.5380859375,
+        "calibrated": 51.37939453125,
+        "correct_cosine": 0.644385814666748,
+        "other_cosine": 0.6372792720794678,
+        "margin": 0.007106568664312363
+      }
+    },
+    {
+      "seed": 22,
+      "arm": "baseline",
+      "schedule": "hard_first",
+      "step": 160,
+      "scores": {
+        "choice": 51.057942708333336,
+        "calibrated": 50.044759114583336,
+        "correct_cosine": 0.4703179895877838,
+        "other_cosine": 0.4660567045211792,
+        "margin": 0.004261322319507599
+      }
+    },
+    {
+      "seed": 22,
+      "arm": "baseline",
+      "schedule": "hard_first",
+      "step": 320,
+      "scores": {
+        "choice": 51.55029296875,
+        "calibrated": 51.493326822916664,
+        "correct_cosine": 0.6479889750480652,
+        "other_cosine": 0.6408083438873291,
+        "margin": 0.007180598098784685
+      }
+    },
+    {
+      "seed": 22,
+      "arm": "baseline",
+      "schedule": "shuffled",
+      "step": 160,
+      "scores": {
+        "choice": 51.106770833333336,
+        "calibrated": 50.13427734375,
+        "correct_cosine": 0.4640273153781891,
+        "other_cosine": 0.45961520075798035,
+        "margin": 0.004412129055708647
+      }
+    },
+    {
+      "seed": 22,
+      "arm": "baseline",
+      "schedule": "shuffled",
+      "step": 320,
+      "scores": {
+        "choice": 51.468912760416664,
+        "calibrated": 51.505533854166664,
+        "correct_cosine": 0.645477294921875,
+        "other_cosine": 0.6382942795753479,
+        "margin": 0.0071829818189144135
+      }
+    },
+    {
+      "seed": 22,
+      "arm": "baseline",
+      "schedule": "direct",
+      "step": 160,
+      "scores": {
+        "choice": 51.11083984375,
+        "calibrated": 50.191243489583336,
+        "correct_cosine": 0.46838295459747314,
+        "other_cosine": 0.46377134323120117,
+        "margin": 0.004611624870449305
+      }
+    },
+    {
+      "seed": 22,
+      "arm": "baseline",
+      "schedule": "direct",
+      "step": 320,
+      "scores": {
+        "choice": 51.46484375,
+        "calibrated": 51.497395833333336,
+        "correct_cosine": 0.6475847363471985,
+        "other_cosine": 0.6400819420814514,
+        "margin": 0.007502835709601641
+      }
+    },
+    {
+      "seed": 22,
+      "arm": "exact",
+      "schedule": "easy_first",
+      "step": 160,
+      "scores": {
+        "choice": 70.849609375,
+        "calibrated": 76.94905598958334,
+        "correct_cosine": 0.3839435577392578,
+        "other_cosine": 0.2730523347854614,
+        "margin": 0.1108912006020546
+      }
+    },
+    {
+      "seed": 22,
+      "arm": "exact",
+      "schedule": "easy_first",
+      "step": 320,
+      "scores": {
+        "choice": 72.20052083333334,
+        "calibrated": 87.451171875,
+        "correct_cosine": 0.633984386920929,
+        "other_cosine": 0.5079910159111023,
+        "margin": 0.12599335610866547
+      }
+    },
+    {
+      "seed": 22,
+      "arm": "exact",
+      "schedule": "hard_first",
+      "step": 160,
+      "scores": {
+        "choice": 61.70654296875,
+        "calibrated": 65.10823567708334,
+        "correct_cosine": 0.3897586762905121,
+        "other_cosine": 0.329679012298584,
+        "margin": 0.06007964536547661
+      }
+    },
+    {
+      "seed": 22,
+      "arm": "exact",
+      "schedule": "hard_first",
+      "step": 320,
+      "scores": {
+        "choice": 70.78043619791666,
+        "calibrated": 86.77164713541666,
+        "correct_cosine": 0.6423026919364929,
+        "other_cosine": 0.5265002250671387,
+        "margin": 0.11580246686935425
+      }
+    },
+    {
+      "seed": 22,
+      "arm": "exact",
+      "schedule": "shuffled",
+      "step": 160,
+      "scores": {
+        "choice": 66.03190104166666,
+        "calibrated": 70.61767578125,
+        "correct_cosine": 0.3845386505126953,
+        "other_cosine": 0.3023569881916046,
+        "margin": 0.08218162506818771
+      }
+    },
+    {
+      "seed": 22,
+      "arm": "exact",
+      "schedule": "shuffled",
+      "step": 320,
+      "scores": {
+        "choice": 71.58610026041666,
+        "calibrated": 87.21516927083334,
+        "correct_cosine": 0.6379778981208801,
+        "other_cosine": 0.5168444514274597,
+        "margin": 0.12113345414400101
+      }
+    },
+    {
+      "seed": 22,
+      "arm": "exact",
+      "schedule": "direct",
+      "step": 160,
+      "scores": {
+        "choice": 67.578125,
+        "calibrated": 73.38460286458334,
+        "correct_cosine": 0.40229859948158264,
+        "other_cosine": 0.3076765239238739,
+        "margin": 0.09462211281061172
+      }
+    },
+    {
+      "seed": 22,
+      "arm": "exact",
+      "schedule": "direct",
+      "step": 320,
+      "scores": {
+        "choice": 72.15576171875,
+        "calibrated": 88.43180338541666,
+        "correct_cosine": 0.64815354347229,
+        "other_cosine": 0.5223055481910706,
+        "margin": 0.1258479803800583
+      }
+    },
+    {
+      "seed": 22,
+      "arm": "spectral",
+      "schedule": "easy_first",
+      "step": 160,
+      "scores": {
+        "choice": 85.05859375,
+        "calibrated": 95.10904947916666,
+        "correct_cosine": 0.3672928810119629,
+        "other_cosine": 0.14873939752578735,
+        "margin": 0.21855346858501434
+      }
+    },
+    {
+      "seed": 22,
+      "arm": "spectral",
+      "schedule": "easy_first",
+      "step": 320,
+      "scores": {
+        "choice": 73.86881510416666,
+        "calibrated": 90.42154947916666,
+        "correct_cosine": 0.6063492894172668,
+        "other_cosine": 0.4688358008861542,
+        "margin": 0.13751347362995148
+      }
+    },
+    {
+      "seed": 22,
+      "arm": "spectral",
+      "schedule": "hard_first",
+      "step": 160,
+      "scores": {
+        "choice": 74.30013020833334,
+        "calibrated": 85.24169921875,
+        "correct_cosine": 0.3655349314212799,
+        "other_cosine": 0.23332786560058594,
+        "margin": 0.13220705091953278
+      }
+    },
+    {
+      "seed": 22,
+      "arm": "spectral",
+      "schedule": "hard_first",
+      "step": 320,
+      "scores": {
+        "choice": 73.29915364583334,
+        "calibrated": 91.14583333333334,
+        "correct_cosine": 0.6178100109100342,
+        "other_cosine": 0.4849427044391632,
+        "margin": 0.13286729156970978
+      }
+    },
+    {
+      "seed": 22,
+      "arm": "spectral",
+      "schedule": "shuffled",
+      "step": 160,
+      "scores": {
+        "choice": 80.41585286458334,
+        "calibrated": 91.55680338541666,
+        "correct_cosine": 0.3679782450199127,
+        "other_cosine": 0.1932218074798584,
+        "margin": 0.1747564822435379
+      }
+    },
+    {
+      "seed": 22,
+      "arm": "spectral",
+      "schedule": "shuffled",
+      "step": 320,
+      "scores": {
+        "choice": 73.89729817708334,
+        "calibrated": 91.27604166666666,
+        "correct_cosine": 0.6130619049072266,
+        "other_cosine": 0.4761829376220703,
+        "margin": 0.13687892258167267
+      }
+    },
+    {
+      "seed": 22,
+      "arm": "spectral",
+      "schedule": "direct",
+      "step": 160,
+      "scores": {
+        "choice": 80.44026692708334,
+        "calibrated": 91.85384114583334,
+        "correct_cosine": 0.39302459359169006,
+        "other_cosine": 0.2146199345588684,
+        "margin": 0.17840462923049927
+      }
+    },
+    {
+      "seed": 22,
+      "arm": "spectral",
+      "schedule": "direct",
+      "step": 320,
+      "scores": {
+        "choice": 73.84440104166666,
+        "calibrated": 91.75211588541666,
+        "correct_cosine": 0.6276180148124695,
+        "other_cosine": 0.4915400445461273,
+        "margin": 0.13607798516750336
+      }
+    },
+    {
+      "seed": 33,
+      "arm": "baseline",
+      "schedule": "easy_first",
+      "step": 160,
+      "scores": {
+        "choice": 50.3662109375,
+        "calibrated": 50.146484375,
+        "correct_cosine": 0.4866192638874054,
+        "other_cosine": 0.4844593107700348,
+        "margin": 0.0021599873434752226
+      }
+    },
+    {
+      "seed": 33,
+      "arm": "baseline",
+      "schedule": "easy_first",
+      "step": 320,
+      "scores": {
+        "choice": 50.809733072916664,
+        "calibrated": 51.106770833333336,
+        "correct_cosine": 0.6564792394638062,
+        "other_cosine": 0.6523339152336121,
+        "margin": 0.004145365208387375
+      }
+    },
+    {
+      "seed": 33,
+      "arm": "baseline",
+      "schedule": "hard_first",
+      "step": 160,
+      "scores": {
+        "choice": 50.435384114583336,
+        "calibrated": 50.15869140625,
+        "correct_cosine": 0.49118176102638245,
+        "other_cosine": 0.48928678035736084,
+        "margin": 0.0018950026715174317
+      }
+    },
+    {
+      "seed": 33,
+      "arm": "baseline",
+      "schedule": "hard_first",
+      "step": 320,
+      "scores": {
+        "choice": 50.712076822916664,
+        "calibrated": 51.200358072916664,
+        "correct_cosine": 0.6583958864212036,
+        "other_cosine": 0.6544978022575378,
+        "margin": 0.003898029448464513
+      }
+    },
+    {
+      "seed": 33,
+      "arm": "baseline",
+      "schedule": "shuffled",
+      "step": 160,
+      "scores": {
+        "choice": 50.423177083333336,
+        "calibrated": 50.276692708333336,
+        "correct_cosine": 0.4902864992618561,
+        "other_cosine": 0.4881855249404907,
+        "margin": 0.0021009992342442274
+      }
+    },
+    {
+      "seed": 33,
+      "arm": "baseline",
+      "schedule": "shuffled",
+      "step": 320,
+      "scores": {
+        "choice": 50.712076822916664,
+        "calibrated": 51.094563802083336,
+        "correct_cosine": 0.6580068469047546,
+        "other_cosine": 0.653901994228363,
+        "margin": 0.004104850813746452
+      }
+    },
+    {
+      "seed": 33,
+      "arm": "baseline",
+      "schedule": "direct",
+      "step": 160,
+      "scores": {
+        "choice": 50.5615234375,
+        "calibrated": 49.99593098958333,
+        "correct_cosine": 0.4913962781429291,
+        "other_cosine": 0.48926159739494324,
+        "margin": 0.0021346677094697952
+      }
+    },
+    {
+      "seed": 33,
+      "arm": "baseline",
+      "schedule": "direct",
+      "step": 320,
+      "scores": {
+        "choice": 50.687662760416664,
+        "calibrated": 51.127115885416664,
+        "correct_cosine": 0.6587819457054138,
+        "other_cosine": 0.6545782685279846,
+        "margin": 0.004203690681606531
+      }
+    },
+    {
+      "seed": 33,
+      "arm": "exact",
+      "schedule": "easy_first",
+      "step": 160,
+      "scores": {
+        "choice": 73.3154296875,
+        "calibrated": 82.79215494791666,
+        "correct_cosine": 0.39511653780937195,
+        "other_cosine": 0.2706920802593231,
+        "margin": 0.12442442029714584
+      }
+    },
+    {
+      "seed": 33,
+      "arm": "exact",
+      "schedule": "easy_first",
+      "step": 320,
+      "scores": {
+        "choice": 72.66438802083334,
+        "calibrated": 90.23030598958334,
+        "correct_cosine": 0.6461477875709534,
+        "other_cosine": 0.5207168459892273,
+        "margin": 0.12543095648288727
+      }
+    },
+    {
+      "seed": 33,
+      "arm": "exact",
+      "schedule": "hard_first",
+      "step": 160,
+      "scores": {
+        "choice": 64.12760416666666,
+        "calibrated": 72.72135416666666,
+        "correct_cosine": 0.3960443437099457,
+        "other_cosine": 0.3226388990879059,
+        "margin": 0.07340540736913681
+      }
+    },
+    {
+      "seed": 33,
+      "arm": "exact",
+      "schedule": "hard_first",
+      "step": 320,
+      "scores": {
+        "choice": 71.142578125,
+        "calibrated": 89.60774739583334,
+        "correct_cosine": 0.6526924967765808,
+        "other_cosine": 0.5354509949684143,
+        "margin": 0.11724153906106949
+      }
+    },
+    {
+      "seed": 33,
+      "arm": "exact",
+      "schedule": "shuffled",
+      "step": 160,
+      "scores": {
+        "choice": 69.4580078125,
+        "calibrated": 78.38541666666666,
+        "correct_cosine": 0.3978534936904907,
+        "other_cosine": 0.2965307831764221,
+        "margin": 0.1013227105140686
+      }
+    },
+    {
+      "seed": 33,
+      "arm": "exact",
+      "schedule": "shuffled",
+      "step": 320,
+      "scores": {
+        "choice": 72.06217447916666,
+        "calibrated": 90.13671875,
+        "correct_cosine": 0.6499772667884827,
+        "other_cosine": 0.527576744556427,
+        "margin": 0.12240058183670044
+      }
+    },
+    {
+      "seed": 33,
+      "arm": "exact",
+      "schedule": "direct",
+      "step": 160,
+      "scores": {
+        "choice": 70.76009114583334,
+        "calibrated": 80.79427083333334,
+        "correct_cosine": 0.41124334931373596,
+        "other_cosine": 0.30109405517578125,
+        "margin": 0.11014930158853531
+      }
+    },
+    {
+      "seed": 33,
+      "arm": "exact",
+      "schedule": "direct",
+      "step": 320,
+      "scores": {
+        "choice": 72.58707682291666,
+        "calibrated": 91.17024739583334,
+        "correct_cosine": 0.6591867804527283,
+        "other_cosine": 0.5335522294044495,
+        "margin": 0.12563449144363403
+      }
+    },
+    {
+      "seed": 33,
+      "arm": "spectral",
+      "schedule": "easy_first",
+      "step": 160,
+      "scores": {
+        "choice": 88.73291015625,
+        "calibrated": 97.01334635416666,
+        "correct_cosine": 0.37089070677757263,
+        "other_cosine": 0.1337292343378067,
+        "margin": 0.23716147243976593
+      }
+    },
+    {
+      "seed": 33,
+      "arm": "spectral",
+      "schedule": "easy_first",
+      "step": 320,
+      "scores": {
+        "choice": 74.29606119791666,
+        "calibrated": 91.76025390625,
+        "correct_cosine": 0.6213740706443787,
+        "other_cosine": 0.48759695887565613,
+        "margin": 0.13377714157104492
+      }
+    },
+    {
+      "seed": 33,
+      "arm": "spectral",
+      "schedule": "hard_first",
+      "step": 160,
+      "scores": {
+        "choice": 76.38753255208334,
+        "calibrated": 89.09912109375,
+        "correct_cosine": 0.36397895216941833,
+        "other_cosine": 0.22255933284759521,
+        "margin": 0.1414196491241455
+      }
+    },
+    {
+      "seed": 33,
+      "arm": "spectral",
+      "schedule": "hard_first",
+      "step": 320,
+      "scores": {
+        "choice": 73.40901692708334,
+        "calibrated": 92.5537109375,
+        "correct_cosine": 0.6306941509246826,
+        "other_cosine": 0.5022057890892029,
+        "margin": 0.1284884214401245
+      }
+    },
+    {
+      "seed": 33,
+      "arm": "spectral",
+      "schedule": "shuffled",
+      "step": 160,
+      "scores": {
+        "choice": 83.86637369791666,
+        "calibrated": 94.56380208333334,
+        "correct_cosine": 0.3736632764339447,
+        "other_cosine": 0.17964501678943634,
+        "margin": 0.19401824474334717
+      }
+    },
+    {
+      "seed": 33,
+      "arm": "spectral",
+      "schedule": "shuffled",
+      "step": 320,
+      "scores": {
+        "choice": 74.05192057291666,
+        "calibrated": 92.63102213541666,
+        "correct_cosine": 0.627810537815094,
+        "other_cosine": 0.49508023262023926,
+        "margin": 0.13273029029369354
+      }
+    },
+    {
+      "seed": 33,
+      "arm": "spectral",
+      "schedule": "direct",
+      "step": 160,
+      "scores": {
+        "choice": 83.49405924479167,
+        "calibrated": 94.6533203125,
+        "correct_cosine": 0.39512601494789124,
+        "other_cosine": 0.20338691771030426,
+        "margin": 0.19173908233642578
+      }
+    },
+    {
+      "seed": 33,
+      "arm": "spectral",
+      "schedule": "direct",
+      "step": 320,
+      "scores": {
+        "choice": 74.12516276041666,
+        "calibrated": 93.22509765625,
+        "correct_cosine": 0.6413081884384155,
+        "other_cosine": 0.5080909132957458,
+        "margin": 0.13321729004383087
+      }
+    },
+    {
+      "seed": 44,
+      "arm": "baseline",
+      "schedule": "easy_first",
+      "step": 160,
+      "scores": {
+        "choice": 50.18310546875,
+        "calibrated": 49.88606770833333,
+        "correct_cosine": 0.4619569778442383,
+        "other_cosine": 0.4590786397457123,
+        "margin": 0.0028783457819372416
+      }
+    },
+    {
+      "seed": 44,
+      "arm": "baseline",
+      "schedule": "easy_first",
+      "step": 320,
+      "scores": {
+        "choice": 50.923665364583336,
+        "calibrated": 50.923665364583336,
+        "correct_cosine": 0.6431294083595276,
+        "other_cosine": 0.6380122303962708,
+        "margin": 0.005117177497595549
+      }
+    },
+    {
+      "seed": 44,
+      "arm": "baseline",
+      "schedule": "hard_first",
+      "step": 160,
+      "scores": {
+        "choice": 50.06103515625,
+        "calibrated": 50.01220703125,
+        "correct_cosine": 0.4702244699001312,
+        "other_cosine": 0.46761563420295715,
+        "margin": 0.00260880496352911
+      }
+    },
+    {
+      "seed": 44,
+      "arm": "baseline",
+      "schedule": "hard_first",
+      "step": 320,
+      "scores": {
+        "choice": 50.9765625,
+        "calibrated": 50.899251302083336,
+        "correct_cosine": 0.6467546224594116,
+        "other_cosine": 0.6414747834205627,
+        "margin": 0.005279784556478262
+      }
+    },
+    {
+      "seed": 44,
+      "arm": "baseline",
+      "schedule": "shuffled",
+      "step": 160,
+      "scores": {
+        "choice": 50.20751953125,
+        "calibrated": 49.73958333333333,
+        "correct_cosine": 0.4695345163345337,
+        "other_cosine": 0.46682843565940857,
+        "margin": 0.0027060743886977434
+      }
+    },
+    {
+      "seed": 44,
+      "arm": "baseline",
+      "schedule": "shuffled",
+      "step": 320,
+      "scores": {
+        "choice": 50.882975260416664,
+        "calibrated": 50.728352864583336,
+        "correct_cosine": 0.6458235383033752,
+        "other_cosine": 0.6406309604644775,
+        "margin": 0.005192590411752462
+      }
+    },
+    {
+      "seed": 44,
+      "arm": "baseline",
+      "schedule": "direct",
+      "step": 160,
+      "scores": {
+        "choice": 50.016276041666664,
+        "calibrated": 50.048828125,
+        "correct_cosine": 0.4660210609436035,
+        "other_cosine": 0.4632331430912018,
+        "margin": 0.002787913428619504
+      }
+    },
+    {
+      "seed": 44,
+      "arm": "baseline",
+      "schedule": "direct",
+      "step": 320,
+      "scores": {
+        "choice": 50.81787109375,
+        "calibrated": 50.911458333333336,
+        "correct_cosine": 0.6459274888038635,
+        "other_cosine": 0.6405485272407532,
+        "margin": 0.005378892179578543
+      }
+    },
+    {
+      "seed": 44,
+      "arm": "exact",
+      "schedule": "easy_first",
+      "step": 160,
+      "scores": {
+        "choice": 71.68782552083334,
+        "calibrated": 78.02327473958334,
+        "correct_cosine": 0.3673199713230133,
+        "other_cosine": 0.24811755120754242,
+        "margin": 0.11920243501663208
+      }
+    },
+    {
+      "seed": 44,
+      "arm": "exact",
+      "schedule": "easy_first",
+      "step": 320,
+      "scores": {
+        "choice": 74.8291015625,
+        "calibrated": 89.78271484375,
+        "correct_cosine": 0.627672016620636,
+        "other_cosine": 0.47836729884147644,
+        "margin": 0.14930470287799835
+      }
+    },
+    {
+      "seed": 44,
+      "arm": "exact",
+      "schedule": "hard_first",
+      "step": 160,
+      "scores": {
+        "choice": 59.942626953125,
+        "calibrated": 63.46435546875,
+        "correct_cosine": 0.36864402890205383,
+        "other_cosine": 0.3147379457950592,
+        "margin": 0.05390608310699463
+      }
+    },
+    {
+      "seed": 44,
+      "arm": "exact",
+      "schedule": "hard_first",
+      "step": 320,
+      "scores": {
+        "choice": 72.31038411458334,
+        "calibrated": 87.92724609375,
+        "correct_cosine": 0.6361305117607117,
+        "other_cosine": 0.5037599205970764,
+        "margin": 0.13237057626247406
+      }
+    },
+    {
+      "seed": 44,
+      "arm": "exact",
+      "schedule": "shuffled",
+      "step": 160,
+      "scores": {
+        "choice": 64.6728515625,
+        "calibrated": 69.38883463541666,
+        "correct_cosine": 0.3713769018650055,
+        "other_cosine": 0.29236891865730286,
+        "margin": 0.07900797575712204
+      }
+    },
+    {
+      "seed": 44,
+      "arm": "exact",
+      "schedule": "shuffled",
+      "step": 320,
+      "scores": {
+        "choice": 73.45784505208334,
+        "calibrated": 88.77360026041666,
+        "correct_cosine": 0.6342683434486389,
+        "other_cosine": 0.4949822425842285,
+        "margin": 0.1392861008644104
+      }
+    },
+    {
+      "seed": 44,
+      "arm": "exact",
+      "schedule": "direct",
+      "step": 160,
+      "scores": {
+        "choice": 66.54866536458334,
+        "calibrated": 71.71630859375,
+        "correct_cosine": 0.38142791390419006,
+        "other_cosine": 0.28988683223724365,
+        "margin": 0.09154108911752701
+      }
+    },
+    {
+      "seed": 44,
+      "arm": "exact",
+      "schedule": "direct",
+      "step": 320,
+      "scores": {
+        "choice": 73.88916015625,
+        "calibrated": 89.38802083333334,
+        "correct_cosine": 0.6422753930091858,
+        "other_cosine": 0.4994222819805145,
+        "margin": 0.14285312592983246
+      }
+    },
+    {
+      "seed": 44,
+      "arm": "spectral",
+      "schedule": "easy_first",
+      "step": 160,
+      "scores": {
+        "choice": 89.04215494791666,
+        "calibrated": 97.65218098958334,
+        "correct_cosine": 0.35196736454963684,
+        "other_cosine": 0.08710560947656631,
+        "margin": 0.2648617625236511
+      }
+    },
+    {
+      "seed": 44,
+      "arm": "spectral",
+      "schedule": "easy_first",
+      "step": 320,
+      "scores": {
+        "choice": 77.77506510416666,
+        "calibrated": 93.8232421875,
+        "correct_cosine": 0.6015836000442505,
+        "other_cosine": 0.43270060420036316,
+        "margin": 0.16888298094272614
+      }
+    },
+    {
+      "seed": 44,
+      "arm": "spectral",
+      "schedule": "hard_first",
+      "step": 160,
+      "scores": {
+        "choice": 75.22379557291666,
+        "calibrated": 85.9619140625,
+        "correct_cosine": 0.34304872155189514,
+        "other_cosine": 0.20018965005874634,
+        "margin": 0.1428590565919876
+      }
+    },
+    {
+      "seed": 44,
+      "arm": "spectral",
+      "schedule": "hard_first",
+      "step": 320,
+      "scores": {
+        "choice": 75.75276692708334,
+        "calibrated": 93.310546875,
+        "correct_cosine": 0.6121609210968018,
+        "other_cosine": 0.45938840508461,
+        "margin": 0.1527724415063858
+      }
+    },
+    {
+      "seed": 44,
+      "arm": "spectral",
+      "schedule": "shuffled",
+      "step": 160,
+      "scores": {
+        "choice": 83.9111328125,
+        "calibrated": 93.8720703125,
+        "correct_cosine": 0.3574627935886383,
+        "other_cosine": 0.151133194565773,
+        "margin": 0.20632953941822052
+      }
+    },
+    {
+      "seed": 44,
+      "arm": "spectral",
+      "schedule": "shuffled",
+      "step": 320,
+      "scores": {
+        "choice": 76.88395182291666,
+        "calibrated": 93.78662109375,
+        "correct_cosine": 0.6110514998435974,
+        "other_cosine": 0.44913244247436523,
+        "margin": 0.1619189977645874
+      }
+    },
+    {
+      "seed": 44,
+      "arm": "spectral",
+      "schedule": "direct",
+      "step": 160,
+      "scores": {
+        "choice": 84.78597005208334,
+        "calibrated": 94.873046875,
+        "correct_cosine": 0.3764067590236664,
+        "other_cosine": 0.15598441660404205,
+        "margin": 0.22042231261730194
+      }
+    },
+    {
+      "seed": 44,
+      "arm": "spectral",
+      "schedule": "direct",
+      "step": 320,
+      "scores": {
+        "choice": 76.96940104166666,
+        "calibrated": 94.12027994791666,
+        "correct_cosine": 0.6238425374031067,
+        "other_cosine": 0.46130821108818054,
+        "margin": 0.16253437101840973
+      }
+    },
+    {
+      "seed": 55,
+      "arm": "baseline",
+      "schedule": "easy_first",
+      "step": 160,
+      "scores": {
+        "choice": 50.565592447916664,
+        "calibrated": 51.06201171875,
+        "correct_cosine": 0.48121729493141174,
+        "other_cosine": 0.4771515429019928,
+        "margin": 0.004065804649144411
+      }
+    },
+    {
+      "seed": 55,
+      "arm": "baseline",
+      "schedule": "easy_first",
+      "step": 320,
+      "scores": {
+        "choice": 51.448567708333336,
+        "calibrated": 52.294921875,
+        "correct_cosine": 0.6563674807548523,
+        "other_cosine": 0.6483875513076782,
+        "margin": 0.00797987263649702
+      }
+    },
+    {
+      "seed": 55,
+      "arm": "baseline",
+      "schedule": "hard_first",
+      "step": 160,
+      "scores": {
+        "choice": 50.435384114583336,
+        "calibrated": 50.91552734375,
+        "correct_cosine": 0.4860265254974365,
+        "other_cosine": 0.4822031557559967,
+        "margin": 0.0038233587983995676
+      }
+    },
+    {
+      "seed": 55,
+      "arm": "baseline",
+      "schedule": "hard_first",
+      "step": 320,
+      "scores": {
+        "choice": 51.546223958333336,
+        "calibrated": 52.180989583333336,
+        "correct_cosine": 0.6584205031394958,
+        "other_cosine": 0.6502767205238342,
+        "margin": 0.008143733255565166
+      }
+    },
+    {
+      "seed": 55,
+      "arm": "baseline",
+      "schedule": "shuffled",
+      "step": 160,
+      "scores": {
+        "choice": 50.577799479166664,
+        "calibrated": 50.944010416666664,
+        "correct_cosine": 0.4822385311126709,
+        "other_cosine": 0.478278249502182,
+        "margin": 0.003960328176617622
+      }
+    },
+    {
+      "seed": 55,
+      "arm": "baseline",
+      "schedule": "shuffled",
+      "step": 320,
+      "scores": {
+        "choice": 51.395670572916664,
+        "calibrated": 52.201334635416664,
+        "correct_cosine": 0.6573790907859802,
+        "other_cosine": 0.6494247317314148,
+        "margin": 0.007954376749694347
+      }
+    },
+    {
+      "seed": 55,
+      "arm": "baseline",
+      "schedule": "direct",
+      "step": 160,
+      "scores": {
+        "choice": 50.557454427083336,
+        "calibrated": 51.009114583333336,
+        "correct_cosine": 0.4865090847015381,
+        "other_cosine": 0.4824913442134857,
+        "margin": 0.004017708823084831
+      }
+    },
+    {
+      "seed": 55,
+      "arm": "baseline",
+      "schedule": "direct",
+      "step": 320,
+      "scores": {
+        "choice": 51.55029296875,
+        "calibrated": 52.152506510416664,
+        "correct_cosine": 0.6589020490646362,
+        "other_cosine": 0.650657057762146,
+        "margin": 0.008244957774877548
+      }
+    },
+    {
+      "seed": 55,
+      "arm": "exact",
+      "schedule": "easy_first",
+      "step": 160,
+      "scores": {
+        "choice": 76.83512369791666,
+        "calibrated": 84.60286458333334,
+        "correct_cosine": 0.39574623107910156,
+        "other_cosine": 0.24584521353244781,
+        "margin": 0.14990101754665375
+      }
+    },
+    {
+      "seed": 55,
+      "arm": "exact",
+      "schedule": "easy_first",
+      "step": 320,
+      "scores": {
+        "choice": 78.076171875,
+        "calibrated": 90.71858723958334,
+        "correct_cosine": 0.6450864672660828,
+        "other_cosine": 0.4869675636291504,
+        "margin": 0.1581188291311264
+      }
+    },
+    {
+      "seed": 55,
+      "arm": "exact",
+      "schedule": "hard_first",
+      "step": 160,
+      "scores": {
+        "choice": 64.83154296875,
+        "calibrated": 69.36442057291666,
+        "correct_cosine": 0.39266204833984375,
+        "other_cosine": 0.31409701704978943,
+        "margin": 0.07856498658657074
+      }
+    },
+    {
+      "seed": 55,
+      "arm": "exact",
+      "schedule": "hard_first",
+      "step": 320,
+      "scores": {
+        "choice": 76.30615234375,
+        "calibrated": 89.33919270833334,
+        "correct_cosine": 0.6525763869285583,
+        "other_cosine": 0.5070352554321289,
+        "margin": 0.14554111659526825
+      }
+    },
+    {
+      "seed": 55,
+      "arm": "exact",
+      "schedule": "shuffled",
+      "step": 160,
+      "scores": {
+        "choice": 71.81803385416666,
+        "calibrated": 78.50341796875,
+        "correct_cosine": 0.39459800720214844,
+        "other_cosine": 0.2768956422805786,
+        "margin": 0.11770234256982803
+      }
+    },
+    {
+      "seed": 55,
+      "arm": "exact",
+      "schedule": "shuffled",
+      "step": 320,
+      "scores": {
+        "choice": 77.2705078125,
+        "calibrated": 89.92513020833334,
+        "correct_cosine": 0.648573100566864,
+        "other_cosine": 0.4954897463321686,
+        "margin": 0.15308339893817902
+      }
+    },
+    {
+      "seed": 55,
+      "arm": "exact",
+      "schedule": "direct",
+      "step": 160,
+      "scores": {
+        "choice": 73.6328125,
+        "calibrated": 80.810546875,
+        "correct_cosine": 0.4145764112472534,
+        "other_cosine": 0.28303825855255127,
+        "margin": 0.13153816759586334
+      }
+    },
+    {
+      "seed": 55,
+      "arm": "exact",
+      "schedule": "direct",
+      "step": 320,
+      "scores": {
+        "choice": 77.92154947916666,
+        "calibrated": 91.0400390625,
+        "correct_cosine": 0.6607102751731873,
+        "other_cosine": 0.5039610862731934,
+        "margin": 0.1567492038011551
+      }
+    },
+    {
+      "seed": 55,
+      "arm": "spectral",
+      "schedule": "easy_first",
+      "step": 160,
+      "scores": {
+        "choice": 91.76839192708334,
+        "calibrated": 98.6083984375,
+        "correct_cosine": 0.3793807923793793,
+        "other_cosine": 0.08420082181692123,
+        "margin": 0.29517993330955505
+      }
+    },
+    {
+      "seed": 55,
+      "arm": "spectral",
+      "schedule": "easy_first",
+      "step": 320,
+      "scores": {
+        "choice": 81.24593098958334,
+        "calibrated": 94.2626953125,
+        "correct_cosine": 0.6255565285682678,
+        "other_cosine": 0.4463261663913727,
+        "margin": 0.17923037707805634
+      }
+    },
+    {
+      "seed": 55,
+      "arm": "spectral",
+      "schedule": "hard_first",
+      "step": 160,
+      "scores": {
+        "choice": 82.41373697916666,
+        "calibrated": 90.62906901041666,
+        "correct_cosine": 0.3671647608280182,
+        "other_cosine": 0.17942869663238525,
+        "margin": 0.18773607909679413
+      }
+    },
+    {
+      "seed": 55,
+      "arm": "spectral",
+      "schedule": "hard_first",
+      "step": 320,
+      "scores": {
+        "choice": 80.65185546875,
+        "calibrated": 94.07958984375,
+        "correct_cosine": 0.635654866695404,
+        "other_cosine": 0.462888240814209,
+        "margin": 0.17276664078235626
+      }
+    },
+    {
+      "seed": 55,
+      "arm": "spectral",
+      "schedule": "shuffled",
+      "step": 160,
+      "scores": {
+        "choice": 88.72884114583334,
+        "calibrated": 96.91569010416666,
+        "correct_cosine": 0.3783048093318939,
+        "other_cosine": 0.1262132078409195,
+        "margin": 0.2520916163921356
+      }
+    },
+    {
+      "seed": 55,
+      "arm": "spectral",
+      "schedule": "shuffled",
+      "step": 320,
+      "scores": {
+        "choice": 81.0791015625,
+        "calibrated": 94.32779947916666,
+        "correct_cosine": 0.6305496692657471,
+        "other_cosine": 0.4525202810764313,
+        "margin": 0.17802941799163818
+      }
+    },
+    {
+      "seed": 55,
+      "arm": "spectral",
+      "schedule": "direct",
+      "step": 160,
+      "scores": {
+        "choice": 88.33414713541666,
+        "calibrated": 96.37858072916666,
+        "correct_cosine": 0.4062553346157074,
+        "other_cosine": 0.15765880048274994,
+        "margin": 0.24859653413295746
+      }
+    },
+    {
+      "seed": 55,
+      "arm": "spectral",
+      "schedule": "direct",
+      "step": 320,
+      "scores": {
+        "choice": 81.00179036458334,
+        "calibrated": 94.54345703125,
+        "correct_cosine": 0.6488644480705261,
+        "other_cosine": 0.47231945395469666,
+        "margin": 0.1765449196100235
+      }
+    }
+  ]
+}
