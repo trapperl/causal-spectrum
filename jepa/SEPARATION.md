@@ -92,7 +92,7 @@ The 1,009,088-parameter predictor uses a frozen 975,808-parameter [four-switch e
 
 There are 24,576 disagreement decisions per model on a panel. They share layouts, flash patterns and reversed candidate orders. Five paired training seeds describe variation within this simulated task. They cannot establish performance on natural video or other architectures.
 
-The next test should learn response groups from ordinary observations without the brightness rule. Compare that approach with the hand-defined groups and matched future pairs. Keep a separate validation panel, measure faint cues and track both correct-future similarity and choice accuracy. Those two metrics can move in different directions.
+The [context discovery study](DISCOVERY.md) learns response groups from ordinary observations and compares them with the hand-defined brightness rule at both training stages.
 
 ## Reproduce
 

@@ -2,6 +2,10 @@
 
 **Which differences can a predictive model safely ignore?** Two observations can look different and behave identically. Others look identical until an action reveals what changed. This project studies how training pairs, eigenvectors and predictive memory affect that distinction.
 
+## Can the model discover the groups?
+
+On clean images, an [unsupervised spectral graph](jepa/DISCOVERY.md) learned the same response groups as the hand-written brightness rule. Both reached **94.16%** on hard selector cases with validation-based stopping and **84.69%** at the fixed endpoint. A separate stress test found that slight noise merged the graph components. The report compares discovery from pixels and two neural layers.
+
 ## Distinguishing possible futures
 
 On the selector task, adding a penalty for confusing two possible futures raised hard-case accuracy from **78.25% to 88.23%** with spectral pretraining and identical paired examples. A version that used response groups from ordinary observations reached **86.06%**. The [90-run comparison](jepa/SEPARATION.md) includes the baseline, exact grouping, spectral grouping and a separate validation study.

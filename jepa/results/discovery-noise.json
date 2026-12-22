@@ -1,0 +1,278 @@
+{
+  "0.0": {
+    "means": {
+      "axis_pct": 100.0,
+      "brightness_pct": 100.0,
+      "two_groups": 20
+    },
+    "runs": [
+      {
+        "seed": 11,
+        "sigma": 0.0,
+        "graph_counts": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "axis_pct": 100.0,
+        "brightness_pct": 100.0
+      },
+      {
+        "seed": 22,
+        "sigma": 0.0,
+        "graph_counts": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "axis_pct": 100.0,
+        "brightness_pct": 100.0
+      },
+      {
+        "seed": 33,
+        "sigma": 0.0,
+        "graph_counts": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "axis_pct": 100.0,
+        "brightness_pct": 100.0
+      },
+      {
+        "seed": 44,
+        "sigma": 0.0,
+        "graph_counts": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "axis_pct": 100.0,
+        "brightness_pct": 100.0
+      },
+      {
+        "seed": 55,
+        "sigma": 0.0,
+        "graph_counts": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "axis_pct": 100.0,
+        "brightness_pct": 100.0
+      }
+    ]
+  },
+  "0.01": {
+    "means": {
+      "axis_pct": 100.0,
+      "brightness_pct": 100.0,
+      "two_groups": 0
+    },
+    "runs": [
+      {
+        "seed": 11,
+        "sigma": 0.01,
+        "graph_counts": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "axis_pct": 100.0,
+        "brightness_pct": 100.0
+      },
+      {
+        "seed": 22,
+        "sigma": 0.01,
+        "graph_counts": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "axis_pct": 100.0,
+        "brightness_pct": 100.0
+      },
+      {
+        "seed": 33,
+        "sigma": 0.01,
+        "graph_counts": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "axis_pct": 100.0,
+        "brightness_pct": 100.0
+      },
+      {
+        "seed": 44,
+        "sigma": 0.01,
+        "graph_counts": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "axis_pct": 100.0,
+        "brightness_pct": 100.0
+      },
+      {
+        "seed": 55,
+        "sigma": 0.01,
+        "graph_counts": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "axis_pct": 100.0,
+        "brightness_pct": 100.0
+      }
+    ]
+  },
+  "0.1": {
+    "means": {
+      "axis_pct": 99.8291015625,
+      "brightness_pct": 99.39697265625,
+      "two_groups": 0
+    },
+    "runs": [
+      {
+        "seed": 11,
+        "sigma": 0.1,
+        "graph_counts": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "axis_pct": 99.90234375,
+        "brightness_pct": 99.31640625
+      },
+      {
+        "seed": 22,
+        "sigma": 0.1,
+        "graph_counts": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "axis_pct": 99.86572265625,
+        "brightness_pct": 99.49951171875
+      },
+      {
+        "seed": 33,
+        "sigma": 0.1,
+        "graph_counts": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "axis_pct": 99.7314453125,
+        "brightness_pct": 99.40185546875
+      },
+      {
+        "seed": 44,
+        "sigma": 0.1,
+        "graph_counts": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "axis_pct": 99.89013671875,
+        "brightness_pct": 99.42626953125
+      },
+      {
+        "seed": 55,
+        "sigma": 0.1,
+        "graph_counts": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "axis_pct": 99.755859375,
+        "brightness_pct": 99.3408203125
+      }
+    ]
+  },
+  "0.25": {
+    "means": {
+      "axis_pct": 97.48046875,
+      "brightness_pct": 84.2919921875,
+      "two_groups": 0
+    },
+    "runs": [
+      {
+        "seed": 11,
+        "sigma": 0.25,
+        "graph_counts": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "axis_pct": 97.2412109375,
+        "brightness_pct": 84.47265625
+      },
+      {
+        "seed": 22,
+        "sigma": 0.25,
+        "graph_counts": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "axis_pct": 97.9248046875,
+        "brightness_pct": 84.716796875
+      },
+      {
+        "seed": 33,
+        "sigma": 0.25,
+        "graph_counts": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "axis_pct": 97.13134765625,
+        "brightness_pct": 84.36279296875
+      },
+      {
+        "seed": 44,
+        "sigma": 0.25,
+        "graph_counts": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "axis_pct": 98.046875,
+        "brightness_pct": 84.326171875
+      },
+      {
+        "seed": 55,
+        "sigma": 0.25,
+        "graph_counts": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "axis_pct": 97.05810546875,
+        "brightness_pct": 83.58154296875
+      }
+    ]
+  }
+}

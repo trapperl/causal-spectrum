@@ -1,0 +1,2224 @@
+{
+  "held_out_per_seed": 8192,
+  "omitted_fits": 320,
+  "means": {
+    "graph": 100.0,
+    "latent": 78.671875,
+    "hidden": 97.96875,
+    "zero_sum": 100.0,
+    "omitted_position": 100.0,
+    "brightness_ties": 100.0
+  },
+  "runs": [
+    {
+      "seed": 11,
+      "scores": {
+        "graph": {
+          "calibration": [
+            100.0,
+            100.0,
+            100.0,
+            100.0
+          ],
+          "held_out": [
+            100.0,
+            100.0,
+            100.0,
+            100.0
+          ]
+        },
+        "latent": {
+          "calibration": [
+            88.8671875,
+            77.9296875,
+            99.8046875,
+            99.8046875
+          ],
+          "held_out": [
+            90.234375,
+            81.640625,
+            99.609375,
+            100.0
+          ]
+        },
+        "hidden": {
+          "calibration": [
+            100.0,
+            91.6015625,
+            100.0,
+            100.0
+          ],
+          "held_out": [
+            100.0,
+            91.015625,
+            100.0,
+            100.0
+          ]
+        },
+        "zero_sum": {
+          "held_out": [
+            100.0,
+            100.0,
+            100.0,
+            100.0
+          ],
+          "brightness_tie_pct": 100.0
+        }
+      },
+      "omitted": [
+        {
+          "display": 0,
+          "position": 0,
+          "count": 30,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 1,
+          "count": 36,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 2,
+          "count": 41,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 3,
+          "count": 40,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 4,
+          "count": 17,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 5,
+          "count": 37,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 6,
+          "count": 28,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 7,
+          "count": 20,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 8,
+          "count": 11,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 9,
+          "count": 41,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 10,
+          "count": 38,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 11,
+          "count": 36,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 12,
+          "count": 38,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 13,
+          "count": 24,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 14,
+          "count": 39,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 15,
+          "count": 36,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 0,
+          "count": 22,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 1,
+          "count": 28,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 2,
+          "count": 11,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 3,
+          "count": 42,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 4,
+          "count": 34,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 5,
+          "count": 27,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 6,
+          "count": 20,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 7,
+          "count": 37,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 8,
+          "count": 38,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 9,
+          "count": 11,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 10,
+          "count": 51,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 11,
+          "count": 29,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 12,
+          "count": 49,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 13,
+          "count": 34,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 14,
+          "count": 44,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 15,
+          "count": 35,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 0,
+          "count": 22,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 1,
+          "count": 36,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 2,
+          "count": 32,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 3,
+          "count": 28,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 4,
+          "count": 45,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 5,
+          "count": 30,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 6,
+          "count": 41,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 7,
+          "count": 30,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 8,
+          "count": 31,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 9,
+          "count": 24,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 10,
+          "count": 33,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 11,
+          "count": 22,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 12,
+          "count": 27,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 13,
+          "count": 40,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 14,
+          "count": 39,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 15,
+          "count": 32,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 0,
+          "count": 11,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 1,
+          "count": 24,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 2,
+          "count": 27,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 3,
+          "count": 41,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 4,
+          "count": 27,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 5,
+          "count": 35,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 6,
+          "count": 53,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 7,
+          "count": 34,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 8,
+          "count": 44,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 9,
+          "count": 58,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 10,
+          "count": 34,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 11,
+          "count": 10,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 12,
+          "count": 37,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 13,
+          "count": 28,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 14,
+          "count": 33,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 15,
+          "count": 16,
+          "accuracy": 100.0
+        }
+      ]
+    },
+    {
+      "seed": 22,
+      "scores": {
+        "graph": {
+          "calibration": [
+            100.0,
+            100.0,
+            100.0,
+            100.0
+          ],
+          "held_out": [
+            100.0,
+            100.0,
+            100.0,
+            100.0
+          ]
+        },
+        "latent": {
+          "calibration": [
+            61.328125,
+            80.46875,
+            72.8515625,
+            58.3984375
+          ],
+          "held_out": [
+            67.1875,
+            79.296875,
+            69.140625,
+            52.734375
+          ]
+        },
+        "hidden": {
+          "calibration": [
+            97.265625,
+            100.0,
+            96.2890625,
+            100.0
+          ],
+          "held_out": [
+            98.4375,
+            100.0,
+            94.921875,
+            100.0
+          ]
+        },
+        "zero_sum": {
+          "held_out": [
+            100.0,
+            100.0,
+            100.0,
+            100.0
+          ],
+          "brightness_tie_pct": 100.0
+        }
+      },
+      "omitted": [
+        {
+          "display": 0,
+          "position": 0,
+          "count": 34,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 1,
+          "count": 53,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 2,
+          "count": 40,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 3,
+          "count": 33,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 4,
+          "count": 19,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 5,
+          "count": 29,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 6,
+          "count": 24,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 7,
+          "count": 31,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 8,
+          "count": 21,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 9,
+          "count": 31,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 10,
+          "count": 33,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 11,
+          "count": 34,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 12,
+          "count": 42,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 13,
+          "count": 19,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 14,
+          "count": 32,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 15,
+          "count": 37,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 0,
+          "count": 21,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 1,
+          "count": 30,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 2,
+          "count": 24,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 3,
+          "count": 43,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 4,
+          "count": 38,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 5,
+          "count": 23,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 6,
+          "count": 23,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 7,
+          "count": 36,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 8,
+          "count": 34,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 9,
+          "count": 17,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 10,
+          "count": 43,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 11,
+          "count": 30,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 12,
+          "count": 39,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 13,
+          "count": 38,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 14,
+          "count": 43,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 15,
+          "count": 30,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 0,
+          "count": 29,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 1,
+          "count": 35,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 2,
+          "count": 29,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 3,
+          "count": 21,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 4,
+          "count": 45,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 5,
+          "count": 22,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 6,
+          "count": 30,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 7,
+          "count": 32,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 8,
+          "count": 38,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 9,
+          "count": 28,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 10,
+          "count": 23,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 11,
+          "count": 26,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 12,
+          "count": 17,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 13,
+          "count": 41,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 14,
+          "count": 44,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 15,
+          "count": 52,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 0,
+          "count": 9,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 1,
+          "count": 30,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 2,
+          "count": 22,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 3,
+          "count": 36,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 4,
+          "count": 25,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 5,
+          "count": 33,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 6,
+          "count": 65,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 7,
+          "count": 32,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 8,
+          "count": 36,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 9,
+          "count": 63,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 10,
+          "count": 33,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 11,
+          "count": 7,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 12,
+          "count": 43,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 13,
+          "count": 29,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 14,
+          "count": 29,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 15,
+          "count": 20,
+          "accuracy": 100.0
+        }
+      ]
+    },
+    {
+      "seed": 33,
+      "scores": {
+        "graph": {
+          "calibration": [
+            100.0,
+            100.0,
+            100.0,
+            100.0
+          ],
+          "held_out": [
+            100.0,
+            100.0,
+            100.0,
+            100.0
+          ]
+        },
+        "latent": {
+          "calibration": [
+            54.4921875,
+            73.828125,
+            75.0,
+            86.1328125
+          ],
+          "held_out": [
+            65.625,
+            61.71875,
+            75.0,
+            89.0625
+          ]
+        },
+        "hidden": {
+          "calibration": [
+            100.0,
+            97.0703125,
+            100.0,
+            100.0
+          ],
+          "held_out": [
+            100.0,
+            91.40625,
+            100.0,
+            100.0
+          ]
+        },
+        "zero_sum": {
+          "held_out": [
+            100.0,
+            100.0,
+            100.0,
+            100.0
+          ],
+          "brightness_tie_pct": 100.0
+        }
+      },
+      "omitted": [
+        {
+          "display": 0,
+          "position": 0,
+          "count": 48,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 1,
+          "count": 46,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 2,
+          "count": 41,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 3,
+          "count": 34,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 4,
+          "count": 28,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 5,
+          "count": 34,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 6,
+          "count": 22,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 7,
+          "count": 19,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 8,
+          "count": 15,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 9,
+          "count": 48,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 10,
+          "count": 29,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 11,
+          "count": 17,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 12,
+          "count": 31,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 13,
+          "count": 25,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 14,
+          "count": 37,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 15,
+          "count": 38,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 0,
+          "count": 15,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 1,
+          "count": 22,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 2,
+          "count": 25,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 3,
+          "count": 54,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 4,
+          "count": 28,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 5,
+          "count": 29,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 6,
+          "count": 25,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 7,
+          "count": 34,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 8,
+          "count": 31,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 9,
+          "count": 24,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 10,
+          "count": 42,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 11,
+          "count": 31,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 12,
+          "count": 35,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 13,
+          "count": 50,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 14,
+          "count": 36,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 15,
+          "count": 31,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 0,
+          "count": 30,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 1,
+          "count": 39,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 2,
+          "count": 21,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 3,
+          "count": 22,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 4,
+          "count": 50,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 5,
+          "count": 38,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 6,
+          "count": 50,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 7,
+          "count": 31,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 8,
+          "count": 34,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 9,
+          "count": 24,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 10,
+          "count": 32,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 11,
+          "count": 14,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 12,
+          "count": 17,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 13,
+          "count": 37,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 14,
+          "count": 34,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 15,
+          "count": 39,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 0,
+          "count": 20,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 1,
+          "count": 23,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 2,
+          "count": 32,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 3,
+          "count": 41,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 4,
+          "count": 23,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 5,
+          "count": 35,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 6,
+          "count": 66,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 7,
+          "count": 30,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 8,
+          "count": 40,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 9,
+          "count": 43,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 10,
+          "count": 22,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 11,
+          "count": 19,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 12,
+          "count": 51,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 13,
+          "count": 19,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 14,
+          "count": 29,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 15,
+          "count": 19,
+          "accuracy": 100.0
+        }
+      ]
+    },
+    {
+      "seed": 44,
+      "scores": {
+        "graph": {
+          "calibration": [
+            100.0,
+            100.0,
+            100.0,
+            100.0
+          ],
+          "held_out": [
+            100.0,
+            100.0,
+            100.0,
+            100.0
+          ]
+        },
+        "latent": {
+          "calibration": [
+            67.1875,
+            93.9453125,
+            81.25,
+            75.1953125
+          ],
+          "held_out": [
+            64.453125,
+            91.40625,
+            87.5,
+            69.53125
+          ]
+        },
+        "hidden": {
+          "calibration": [
+            92.578125,
+            100.0,
+            100.0,
+            95.703125
+          ],
+          "held_out": [
+            91.40625,
+            100.0,
+            100.0,
+            92.1875
+          ]
+        },
+        "zero_sum": {
+          "held_out": [
+            100.0,
+            100.0,
+            100.0,
+            100.0
+          ],
+          "brightness_tie_pct": 100.0
+        }
+      },
+      "omitted": [
+        {
+          "display": 0,
+          "position": 0,
+          "count": 22,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 1,
+          "count": 55,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 2,
+          "count": 27,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 3,
+          "count": 40,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 4,
+          "count": 29,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 5,
+          "count": 29,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 6,
+          "count": 26,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 7,
+          "count": 26,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 8,
+          "count": 12,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 9,
+          "count": 37,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 10,
+          "count": 43,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 11,
+          "count": 21,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 12,
+          "count": 50,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 13,
+          "count": 30,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 14,
+          "count": 27,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 15,
+          "count": 38,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 0,
+          "count": 21,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 1,
+          "count": 20,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 2,
+          "count": 16,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 3,
+          "count": 46,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 4,
+          "count": 32,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 5,
+          "count": 37,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 6,
+          "count": 28,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 7,
+          "count": 38,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 8,
+          "count": 44,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 9,
+          "count": 18,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 10,
+          "count": 43,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 11,
+          "count": 21,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 12,
+          "count": 46,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 13,
+          "count": 37,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 14,
+          "count": 34,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 15,
+          "count": 31,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 0,
+          "count": 43,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 1,
+          "count": 33,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 2,
+          "count": 23,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 3,
+          "count": 24,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 4,
+          "count": 30,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 5,
+          "count": 29,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 6,
+          "count": 47,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 7,
+          "count": 30,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 8,
+          "count": 32,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 9,
+          "count": 28,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 10,
+          "count": 32,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 11,
+          "count": 25,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 12,
+          "count": 23,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 13,
+          "count": 39,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 14,
+          "count": 38,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 15,
+          "count": 36,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 0,
+          "count": 22,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 1,
+          "count": 23,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 2,
+          "count": 30,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 3,
+          "count": 48,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 4,
+          "count": 23,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 5,
+          "count": 33,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 6,
+          "count": 59,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 7,
+          "count": 30,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 8,
+          "count": 38,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 9,
+          "count": 56,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 10,
+          "count": 25,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 11,
+          "count": 5,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 12,
+          "count": 47,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 13,
+          "count": 19,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 14,
+          "count": 41,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 15,
+          "count": 13,
+          "accuracy": 100.0
+        }
+      ]
+    },
+    {
+      "seed": 55,
+      "scores": {
+        "graph": {
+          "calibration": [
+            100.0,
+            100.0,
+            100.0,
+            100.0
+          ],
+          "held_out": [
+            100.0,
+            100.0,
+            100.0,
+            100.0
+          ]
+        },
+        "latent": {
+          "calibration": [
+            50.1953125,
+            100.0,
+            99.8046875,
+            85.9375
+          ],
+          "held_out": [
+            46.09375,
+            100.0,
+            99.609375,
+            83.59375
+          ]
+        },
+        "hidden": {
+          "calibration": [
+            100.0,
+            100.0,
+            100.0,
+            100.0
+          ],
+          "held_out": [
+            100.0,
+            100.0,
+            100.0,
+            100.0
+          ]
+        },
+        "zero_sum": {
+          "held_out": [
+            100.0,
+            100.0,
+            100.0,
+            100.0
+          ],
+          "brightness_tie_pct": 100.0
+        }
+      },
+      "omitted": [
+        {
+          "display": 0,
+          "position": 0,
+          "count": 44,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 1,
+          "count": 51,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 2,
+          "count": 29,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 3,
+          "count": 38,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 4,
+          "count": 24,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 5,
+          "count": 26,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 6,
+          "count": 22,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 7,
+          "count": 21,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 8,
+          "count": 26,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 9,
+          "count": 39,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 10,
+          "count": 41,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 11,
+          "count": 23,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 12,
+          "count": 38,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 13,
+          "count": 20,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 14,
+          "count": 32,
+          "accuracy": 100.0
+        },
+        {
+          "display": 0,
+          "position": 15,
+          "count": 38,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 0,
+          "count": 8,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 1,
+          "count": 19,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 2,
+          "count": 25,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 3,
+          "count": 34,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 4,
+          "count": 34,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 5,
+          "count": 28,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 6,
+          "count": 27,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 7,
+          "count": 50,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 8,
+          "count": 49,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 9,
+          "count": 10,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 10,
+          "count": 46,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 11,
+          "count": 36,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 12,
+          "count": 46,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 13,
+          "count": 39,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 14,
+          "count": 32,
+          "accuracy": 100.0
+        },
+        {
+          "display": 1,
+          "position": 15,
+          "count": 29,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 0,
+          "count": 22,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 1,
+          "count": 35,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 2,
+          "count": 24,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 3,
+          "count": 36,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 4,
+          "count": 43,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 5,
+          "count": 35,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 6,
+          "count": 34,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 7,
+          "count": 28,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 8,
+          "count": 40,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 9,
+          "count": 30,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 10,
+          "count": 22,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 11,
+          "count": 19,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 12,
+          "count": 25,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 13,
+          "count": 35,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 14,
+          "count": 45,
+          "accuracy": 100.0
+        },
+        {
+          "display": 2,
+          "position": 15,
+          "count": 39,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 0,
+          "count": 14,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 1,
+          "count": 22,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 2,
+          "count": 25,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 3,
+          "count": 47,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 4,
+          "count": 25,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 5,
+          "count": 28,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 6,
+          "count": 55,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 7,
+          "count": 28,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 8,
+          "count": 33,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 9,
+          "count": 53,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 10,
+          "count": 33,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 11,
+          "count": 14,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 12,
+          "count": 48,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 13,
+          "count": 22,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 14,
+          "count": 41,
+          "accuracy": 100.0
+        },
+        {
+          "display": 3,
+          "position": 15,
+          "count": 24,
+          "accuracy": 100.0
+        }
+      ]
+    }
+  ]
+}
