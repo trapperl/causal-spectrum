@@ -2,6 +2,18 @@
 
 **Which differences can a predictive model safely ignore?** Two observations can look different and behave identically. Others look identical until an action reveals what changed. This project studies how training pairs, eigenvectors and predictive memory affect that distinction.
 
+## Binary Causal Spectrum
+
+This branch preserves the [binary motion pilot](binary/README.md), its [implementation](binary/bitmotion.py), [tests](binary/test_bits.py), [results](binary/results.json) and [floating-point comparisons](binary/baseline.json). From the repository root, run the tests with Python 3.12 and NumPy 2.3.5.
+
+~~~sh
+python -m unittest discover -s binary -v
+~~~
+
+The learner matches binary answers across clean pairs to discover how locations move. It recovered four moves and composed them into 16 transformations across five runs. The simulator and input thresholds use floating point. The learner uses bits and integer counts. Confidence under noise remains a limitation.
+
+The two masks in this experiment record strong positive and negative changes. A separate idea for future work is to track evidence for and against a prediction independently, so a learner can distinguish an untested prediction from one with conflicting evidence.
+
 ## Can a model learn motion and revise a prediction?
 
 The [motion study](jepa/MOTION.md) learned four operations from paired examples and combined them into 16 transformations. On 240 transformed returns, frozen JEPA features yielded 166 correct links using learned maps and 165 using programmed maps in the same coordinates. The pixel version made 181 correct links and one false link on 80 decoys. A separate test asks how quickly a prediction should change after a surprise.
