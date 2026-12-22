@@ -6,6 +6,8 @@
 
 ![Recovery under different scheduling rules and six separately restarted rounds.](results/when-to-revisit.png)
 
+The [associative memory follow-up](ASSOCIATION.md) tests whether new, anonymous batches can find and resolve cases from this queue.
+
 ## What the model remembered
 
 The [previous controller](ACTIVE.md) left 225 of 540 synthetic cases open. Each case contains 512 matched events. In 16 cases sensor A could reveal eight groups, in 29 sensor B could reveal eight, and in 180 neither sensor had discrete groups. These were known cases from the earlier experiment. The new readings use independent noise. None of these case labels entered the selection policy.

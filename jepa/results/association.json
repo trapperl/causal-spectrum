@@ -1,0 +1,1980 @@
+{
+  "thresholds": {
+    "phase": 0.16088108433802562,
+    "plane": 0.9639554664165474,
+    "magnitude": 0.1826374713191048,
+    "angular": 0.4920606309702492,
+    "mean": 0.39623307949468567,
+    "pixel": 0.13509685444077224
+  },
+  "fit": {
+    "phase": {
+      "return": {
+        "n": 80,
+        "correct": 60,
+        "false": 0,
+        "withheld": 20,
+        "first": 78,
+        "gate": 80
+      },
+      "novel": {
+        "n": 80,
+        "correct": 0,
+        "false": 0,
+        "withheld": 80,
+        "first": 0,
+        "gate": 80
+      },
+      "conflict": {
+        "n": 80,
+        "correct": 0,
+        "false": 0,
+        "withheld": 80,
+        "first": 0,
+        "gate": 80
+      },
+      "smooth_source": {
+        "n": 80,
+        "correct": 0,
+        "false": 0,
+        "withheld": 80,
+        "first": 0,
+        "gate": 80
+      },
+      "all_negatives": {
+        "n": 240,
+        "correct": 0,
+        "false": 0,
+        "withheld": 240,
+        "first": 0,
+        "gate": 240
+      },
+      "count_5": {
+        "n": 40,
+        "correct": 40,
+        "false": 0,
+        "withheld": 0,
+        "first": 40,
+        "gate": 40
+      },
+      "count_7": {
+        "n": 40,
+        "correct": 20,
+        "false": 0,
+        "withheld": 20,
+        "first": 38,
+        "gate": 40
+      },
+      "seed_11": {
+        "n": 16,
+        "correct": 12,
+        "false": 0,
+        "withheld": 4,
+        "first": 16,
+        "gate": 16
+      },
+      "seed_22": {
+        "n": 16,
+        "correct": 12,
+        "false": 0,
+        "withheld": 4,
+        "first": 16,
+        "gate": 16
+      },
+      "seed_33": {
+        "n": 16,
+        "correct": 12,
+        "false": 0,
+        "withheld": 4,
+        "first": 15,
+        "gate": 16
+      },
+      "seed_44": {
+        "n": 16,
+        "correct": 12,
+        "false": 0,
+        "withheld": 4,
+        "first": 16,
+        "gate": 16
+      },
+      "seed_55": {
+        "n": 16,
+        "correct": 12,
+        "false": 0,
+        "withheld": 4,
+        "first": 15,
+        "gate": 16
+      }
+    },
+    "plane": {
+      "return": {
+        "n": 80,
+        "correct": 0,
+        "false": 0,
+        "withheld": 80,
+        "first": 33,
+        "gate": 80
+      },
+      "novel": {
+        "n": 80,
+        "correct": 0,
+        "false": 0,
+        "withheld": 80,
+        "first": 0,
+        "gate": 80
+      },
+      "conflict": {
+        "n": 80,
+        "correct": 0,
+        "false": 0,
+        "withheld": 80,
+        "first": 0,
+        "gate": 80
+      },
+      "smooth_source": {
+        "n": 80,
+        "correct": 0,
+        "false": 0,
+        "withheld": 80,
+        "first": 0,
+        "gate": 80
+      },
+      "all_negatives": {
+        "n": 240,
+        "correct": 0,
+        "false": 0,
+        "withheld": 240,
+        "first": 0,
+        "gate": 240
+      },
+      "count_5": {
+        "n": 40,
+        "correct": 0,
+        "false": 0,
+        "withheld": 40,
+        "first": 15,
+        "gate": 40
+      },
+      "count_7": {
+        "n": 40,
+        "correct": 0,
+        "false": 0,
+        "withheld": 40,
+        "first": 18,
+        "gate": 40
+      },
+      "seed_11": {
+        "n": 16,
+        "correct": 0,
+        "false": 0,
+        "withheld": 16,
+        "first": 4,
+        "gate": 16
+      },
+      "seed_22": {
+        "n": 16,
+        "correct": 0,
+        "false": 0,
+        "withheld": 16,
+        "first": 7,
+        "gate": 16
+      },
+      "seed_33": {
+        "n": 16,
+        "correct": 0,
+        "false": 0,
+        "withheld": 16,
+        "first": 9,
+        "gate": 16
+      },
+      "seed_44": {
+        "n": 16,
+        "correct": 0,
+        "false": 0,
+        "withheld": 16,
+        "first": 7,
+        "gate": 16
+      },
+      "seed_55": {
+        "n": 16,
+        "correct": 0,
+        "false": 0,
+        "withheld": 16,
+        "first": 6,
+        "gate": 16
+      }
+    },
+    "magnitude": {
+      "return": {
+        "n": 80,
+        "correct": 58,
+        "false": 0,
+        "withheld": 22,
+        "first": 77,
+        "gate": 80
+      },
+      "novel": {
+        "n": 80,
+        "correct": 0,
+        "false": 0,
+        "withheld": 80,
+        "first": 0,
+        "gate": 80
+      },
+      "conflict": {
+        "n": 80,
+        "correct": 0,
+        "false": 0,
+        "withheld": 80,
+        "first": 0,
+        "gate": 80
+      },
+      "smooth_source": {
+        "n": 80,
+        "correct": 0,
+        "false": 0,
+        "withheld": 80,
+        "first": 0,
+        "gate": 80
+      },
+      "all_negatives": {
+        "n": 240,
+        "correct": 0,
+        "false": 0,
+        "withheld": 240,
+        "first": 0,
+        "gate": 240
+      },
+      "count_5": {
+        "n": 40,
+        "correct": 39,
+        "false": 0,
+        "withheld": 1,
+        "first": 40,
+        "gate": 40
+      },
+      "count_7": {
+        "n": 40,
+        "correct": 19,
+        "false": 0,
+        "withheld": 21,
+        "first": 37,
+        "gate": 40
+      },
+      "seed_11": {
+        "n": 16,
+        "correct": 12,
+        "false": 0,
+        "withheld": 4,
+        "first": 16,
+        "gate": 16
+      },
+      "seed_22": {
+        "n": 16,
+        "correct": 12,
+        "false": 0,
+        "withheld": 4,
+        "first": 16,
+        "gate": 16
+      },
+      "seed_33": {
+        "n": 16,
+        "correct": 11,
+        "false": 0,
+        "withheld": 5,
+        "first": 15,
+        "gate": 16
+      },
+      "seed_44": {
+        "n": 16,
+        "correct": 11,
+        "false": 0,
+        "withheld": 5,
+        "first": 15,
+        "gate": 16
+      },
+      "seed_55": {
+        "n": 16,
+        "correct": 12,
+        "false": 0,
+        "withheld": 4,
+        "first": 15,
+        "gate": 16
+      }
+    },
+    "angular": {
+      "return": {
+        "n": 80,
+        "correct": 0,
+        "false": 0,
+        "withheld": 80,
+        "first": 10,
+        "gate": 80
+      },
+      "novel": {
+        "n": 80,
+        "correct": 0,
+        "false": 0,
+        "withheld": 80,
+        "first": 0,
+        "gate": 80
+      },
+      "conflict": {
+        "n": 80,
+        "correct": 0,
+        "false": 0,
+        "withheld": 80,
+        "first": 0,
+        "gate": 80
+      },
+      "smooth_source": {
+        "n": 80,
+        "correct": 0,
+        "false": 0,
+        "withheld": 80,
+        "first": 0,
+        "gate": 80
+      },
+      "all_negatives": {
+        "n": 240,
+        "correct": 0,
+        "false": 0,
+        "withheld": 240,
+        "first": 0,
+        "gate": 240
+      },
+      "count_5": {
+        "n": 40,
+        "correct": 0,
+        "false": 0,
+        "withheld": 40,
+        "first": 5,
+        "gate": 40
+      },
+      "count_7": {
+        "n": 40,
+        "correct": 0,
+        "false": 0,
+        "withheld": 40,
+        "first": 5,
+        "gate": 40
+      },
+      "seed_11": {
+        "n": 16,
+        "correct": 0,
+        "false": 0,
+        "withheld": 16,
+        "first": 2,
+        "gate": 16
+      },
+      "seed_22": {
+        "n": 16,
+        "correct": 0,
+        "false": 0,
+        "withheld": 16,
+        "first": 2,
+        "gate": 16
+      },
+      "seed_33": {
+        "n": 16,
+        "correct": 0,
+        "false": 0,
+        "withheld": 16,
+        "first": 2,
+        "gate": 16
+      },
+      "seed_44": {
+        "n": 16,
+        "correct": 0,
+        "false": 0,
+        "withheld": 16,
+        "first": 2,
+        "gate": 16
+      },
+      "seed_55": {
+        "n": 16,
+        "correct": 0,
+        "false": 0,
+        "withheld": 16,
+        "first": 2,
+        "gate": 16
+      }
+    },
+    "mean": {
+      "return": {
+        "n": 80,
+        "correct": 0,
+        "false": 0,
+        "withheld": 80,
+        "first": 8,
+        "gate": 80
+      },
+      "novel": {
+        "n": 80,
+        "correct": 0,
+        "false": 0,
+        "withheld": 80,
+        "first": 0,
+        "gate": 80
+      },
+      "conflict": {
+        "n": 80,
+        "correct": 0,
+        "false": 0,
+        "withheld": 80,
+        "first": 0,
+        "gate": 80
+      },
+      "smooth_source": {
+        "n": 80,
+        "correct": 0,
+        "false": 0,
+        "withheld": 80,
+        "first": 0,
+        "gate": 80
+      },
+      "all_negatives": {
+        "n": 240,
+        "correct": 0,
+        "false": 0,
+        "withheld": 240,
+        "first": 0,
+        "gate": 240
+      },
+      "count_5": {
+        "n": 40,
+        "correct": 0,
+        "false": 0,
+        "withheld": 40,
+        "first": 3,
+        "gate": 40
+      },
+      "count_7": {
+        "n": 40,
+        "correct": 0,
+        "false": 0,
+        "withheld": 40,
+        "first": 5,
+        "gate": 40
+      },
+      "seed_11": {
+        "n": 16,
+        "correct": 0,
+        "false": 0,
+        "withheld": 16,
+        "first": 3,
+        "gate": 16
+      },
+      "seed_22": {
+        "n": 16,
+        "correct": 0,
+        "false": 0,
+        "withheld": 16,
+        "first": 2,
+        "gate": 16
+      },
+      "seed_33": {
+        "n": 16,
+        "correct": 0,
+        "false": 0,
+        "withheld": 16,
+        "first": 1,
+        "gate": 16
+      },
+      "seed_44": {
+        "n": 16,
+        "correct": 0,
+        "false": 0,
+        "withheld": 16,
+        "first": 1,
+        "gate": 16
+      },
+      "seed_55": {
+        "n": 16,
+        "correct": 0,
+        "false": 0,
+        "withheld": 16,
+        "first": 1,
+        "gate": 16
+      }
+    },
+    "pixel": {
+      "return": {
+        "n": 80,
+        "correct": 80,
+        "false": 0,
+        "withheld": 0,
+        "first": 80,
+        "gate": 80
+      },
+      "novel": {
+        "n": 80,
+        "correct": 0,
+        "false": 1,
+        "withheld": 79,
+        "first": 0,
+        "gate": 80
+      },
+      "conflict": {
+        "n": 80,
+        "correct": 0,
+        "false": 1,
+        "withheld": 79,
+        "first": 0,
+        "gate": 80
+      },
+      "smooth_source": {
+        "n": 80,
+        "correct": 0,
+        "false": 0,
+        "withheld": 80,
+        "first": 0,
+        "gate": 80
+      },
+      "all_negatives": {
+        "n": 240,
+        "correct": 0,
+        "false": 2,
+        "withheld": 238,
+        "first": 0,
+        "gate": 240
+      },
+      "count_5": {
+        "n": 40,
+        "correct": 40,
+        "false": 0,
+        "withheld": 0,
+        "first": 40,
+        "gate": 40
+      },
+      "count_7": {
+        "n": 40,
+        "correct": 40,
+        "false": 0,
+        "withheld": 0,
+        "first": 40,
+        "gate": 40
+      },
+      "seed_11": {
+        "n": 16,
+        "correct": 16,
+        "false": 0,
+        "withheld": 0,
+        "first": 16,
+        "gate": 16
+      },
+      "seed_22": {
+        "n": 16,
+        "correct": 16,
+        "false": 0,
+        "withheld": 0,
+        "first": 16,
+        "gate": 16
+      },
+      "seed_33": {
+        "n": 16,
+        "correct": 16,
+        "false": 0,
+        "withheld": 0,
+        "first": 16,
+        "gate": 16
+      },
+      "seed_44": {
+        "n": 16,
+        "correct": 16,
+        "false": 0,
+        "withheld": 0,
+        "first": 16,
+        "gate": 16
+      },
+      "seed_55": {
+        "n": 16,
+        "correct": 16,
+        "false": 0,
+        "withheld": 0,
+        "first": 16,
+        "gate": 16
+      }
+    }
+  },
+  "queue": {
+    "phase": {
+      "return": {
+        "n": 45,
+        "correct": 35,
+        "false": 0,
+        "withheld": 10,
+        "first": 45,
+        "gate": 45
+      },
+      "novel": {
+        "n": 45,
+        "correct": 0,
+        "false": 0,
+        "withheld": 45,
+        "first": 0,
+        "gate": 45
+      },
+      "conflict": {
+        "n": 45,
+        "correct": 0,
+        "false": 0,
+        "withheld": 45,
+        "first": 0,
+        "gate": 45
+      },
+      "smooth_source": {
+        "n": 45,
+        "correct": 0,
+        "false": 0,
+        "withheld": 45,
+        "first": 0,
+        "gate": 45
+      },
+      "continuous": {
+        "n": 45,
+        "correct": 0,
+        "false": 0,
+        "withheld": 45,
+        "first": 0,
+        "gate": 0
+      },
+      "moved": {
+        "n": 45,
+        "correct": 0,
+        "false": 0,
+        "withheld": 45,
+        "first": 0,
+        "gate": 45
+      },
+      "rotated": {
+        "n": 45,
+        "correct": 0,
+        "false": 0,
+        "withheld": 45,
+        "first": 13,
+        "gate": 45
+      },
+      "all_negatives": {
+        "n": 180,
+        "correct": 0,
+        "false": 0,
+        "withheld": 180,
+        "first": 0,
+        "gate": 135
+      },
+      "count_8": {
+        "n": 45,
+        "correct": 35,
+        "false": 0,
+        "withheld": 10,
+        "first": 45,
+        "gate": 45
+      },
+      "seed_11": {
+        "n": 8,
+        "correct": 7,
+        "false": 0,
+        "withheld": 1,
+        "first": 8,
+        "gate": 8
+      },
+      "seed_22": {
+        "n": 8,
+        "correct": 6,
+        "false": 0,
+        "withheld": 2,
+        "first": 8,
+        "gate": 8
+      },
+      "seed_33": {
+        "n": 11,
+        "correct": 9,
+        "false": 0,
+        "withheld": 2,
+        "first": 11,
+        "gate": 11
+      },
+      "seed_44": {
+        "n": 9,
+        "correct": 7,
+        "false": 0,
+        "withheld": 2,
+        "first": 9,
+        "gate": 9
+      },
+      "seed_55": {
+        "n": 9,
+        "correct": 6,
+        "false": 0,
+        "withheld": 3,
+        "first": 9,
+        "gate": 9
+      }
+    },
+    "plane": {
+      "return": {
+        "n": 45,
+        "correct": 12,
+        "false": 11,
+        "withheld": 22,
+        "first": 21,
+        "gate": 45
+      },
+      "novel": {
+        "n": 45,
+        "correct": 0,
+        "false": 0,
+        "withheld": 45,
+        "first": 0,
+        "gate": 45
+      },
+      "conflict": {
+        "n": 45,
+        "correct": 0,
+        "false": 23,
+        "withheld": 22,
+        "first": 0,
+        "gate": 45
+      },
+      "smooth_source": {
+        "n": 45,
+        "correct": 0,
+        "false": 33,
+        "withheld": 12,
+        "first": 0,
+        "gate": 45
+      },
+      "continuous": {
+        "n": 45,
+        "correct": 0,
+        "false": 0,
+        "withheld": 45,
+        "first": 0,
+        "gate": 0
+      },
+      "moved": {
+        "n": 45,
+        "correct": 0,
+        "false": 0,
+        "withheld": 45,
+        "first": 0,
+        "gate": 45
+      },
+      "rotated": {
+        "n": 45,
+        "correct": 10,
+        "false": 12,
+        "withheld": 23,
+        "first": 19,
+        "gate": 45
+      },
+      "all_negatives": {
+        "n": 180,
+        "correct": 0,
+        "false": 56,
+        "withheld": 124,
+        "first": 0,
+        "gate": 135
+      },
+      "count_8": {
+        "n": 45,
+        "correct": 12,
+        "false": 11,
+        "withheld": 22,
+        "first": 21,
+        "gate": 45
+      },
+      "seed_11": {
+        "n": 8,
+        "correct": 2,
+        "false": 3,
+        "withheld": 3,
+        "first": 2,
+        "gate": 8
+      },
+      "seed_22": {
+        "n": 8,
+        "correct": 3,
+        "false": 1,
+        "withheld": 4,
+        "first": 4,
+        "gate": 8
+      },
+      "seed_33": {
+        "n": 11,
+        "correct": 4,
+        "false": 2,
+        "withheld": 5,
+        "first": 5,
+        "gate": 11
+      },
+      "seed_44": {
+        "n": 9,
+        "correct": 1,
+        "false": 3,
+        "withheld": 5,
+        "first": 4,
+        "gate": 9
+      },
+      "seed_55": {
+        "n": 9,
+        "correct": 2,
+        "false": 2,
+        "withheld": 5,
+        "first": 6,
+        "gate": 9
+      }
+    },
+    "magnitude": {
+      "return": {
+        "n": 45,
+        "correct": 29,
+        "false": 0,
+        "withheld": 16,
+        "first": 44,
+        "gate": 45
+      },
+      "novel": {
+        "n": 45,
+        "correct": 0,
+        "false": 0,
+        "withheld": 45,
+        "first": 0,
+        "gate": 45
+      },
+      "conflict": {
+        "n": 45,
+        "correct": 0,
+        "false": 0,
+        "withheld": 45,
+        "first": 0,
+        "gate": 45
+      },
+      "smooth_source": {
+        "n": 45,
+        "correct": 0,
+        "false": 0,
+        "withheld": 45,
+        "first": 0,
+        "gate": 45
+      },
+      "continuous": {
+        "n": 45,
+        "correct": 0,
+        "false": 0,
+        "withheld": 45,
+        "first": 0,
+        "gate": 0
+      },
+      "moved": {
+        "n": 45,
+        "correct": 0,
+        "false": 0,
+        "withheld": 45,
+        "first": 0,
+        "gate": 45
+      },
+      "rotated": {
+        "n": 45,
+        "correct": 28,
+        "false": 0,
+        "withheld": 17,
+        "first": 44,
+        "gate": 45
+      },
+      "all_negatives": {
+        "n": 180,
+        "correct": 0,
+        "false": 0,
+        "withheld": 180,
+        "first": 0,
+        "gate": 135
+      },
+      "count_8": {
+        "n": 45,
+        "correct": 29,
+        "false": 0,
+        "withheld": 16,
+        "first": 44,
+        "gate": 45
+      },
+      "seed_11": {
+        "n": 8,
+        "correct": 6,
+        "false": 0,
+        "withheld": 2,
+        "first": 8,
+        "gate": 8
+      },
+      "seed_22": {
+        "n": 8,
+        "correct": 5,
+        "false": 0,
+        "withheld": 3,
+        "first": 8,
+        "gate": 8
+      },
+      "seed_33": {
+        "n": 11,
+        "correct": 7,
+        "false": 0,
+        "withheld": 4,
+        "first": 11,
+        "gate": 11
+      },
+      "seed_44": {
+        "n": 9,
+        "correct": 6,
+        "false": 0,
+        "withheld": 3,
+        "first": 8,
+        "gate": 9
+      },
+      "seed_55": {
+        "n": 9,
+        "correct": 5,
+        "false": 0,
+        "withheld": 4,
+        "first": 9,
+        "gate": 9
+      }
+    },
+    "angular": {
+      "return": {
+        "n": 45,
+        "correct": 0,
+        "false": 0,
+        "withheld": 45,
+        "first": 5,
+        "gate": 45
+      },
+      "novel": {
+        "n": 45,
+        "correct": 0,
+        "false": 0,
+        "withheld": 45,
+        "first": 0,
+        "gate": 45
+      },
+      "conflict": {
+        "n": 45,
+        "correct": 0,
+        "false": 0,
+        "withheld": 45,
+        "first": 0,
+        "gate": 45
+      },
+      "smooth_source": {
+        "n": 45,
+        "correct": 0,
+        "false": 0,
+        "withheld": 45,
+        "first": 0,
+        "gate": 45
+      },
+      "continuous": {
+        "n": 45,
+        "correct": 0,
+        "false": 0,
+        "withheld": 45,
+        "first": 0,
+        "gate": 0
+      },
+      "moved": {
+        "n": 45,
+        "correct": 0,
+        "false": 0,
+        "withheld": 45,
+        "first": 5,
+        "gate": 45
+      },
+      "rotated": {
+        "n": 45,
+        "correct": 0,
+        "false": 0,
+        "withheld": 45,
+        "first": 5,
+        "gate": 45
+      },
+      "all_negatives": {
+        "n": 180,
+        "correct": 0,
+        "false": 0,
+        "withheld": 180,
+        "first": 0,
+        "gate": 135
+      },
+      "count_8": {
+        "n": 45,
+        "correct": 0,
+        "false": 0,
+        "withheld": 45,
+        "first": 5,
+        "gate": 45
+      },
+      "seed_11": {
+        "n": 8,
+        "correct": 0,
+        "false": 0,
+        "withheld": 8,
+        "first": 1,
+        "gate": 8
+      },
+      "seed_22": {
+        "n": 8,
+        "correct": 0,
+        "false": 0,
+        "withheld": 8,
+        "first": 1,
+        "gate": 8
+      },
+      "seed_33": {
+        "n": 11,
+        "correct": 0,
+        "false": 0,
+        "withheld": 11,
+        "first": 1,
+        "gate": 11
+      },
+      "seed_44": {
+        "n": 9,
+        "correct": 0,
+        "false": 0,
+        "withheld": 9,
+        "first": 1,
+        "gate": 9
+      },
+      "seed_55": {
+        "n": 9,
+        "correct": 0,
+        "false": 0,
+        "withheld": 9,
+        "first": 1,
+        "gate": 9
+      }
+    },
+    "mean": {
+      "return": {
+        "n": 45,
+        "correct": 1,
+        "false": 0,
+        "withheld": 44,
+        "first": 5,
+        "gate": 45
+      },
+      "novel": {
+        "n": 45,
+        "correct": 0,
+        "false": 1,
+        "withheld": 44,
+        "first": 0,
+        "gate": 45
+      },
+      "conflict": {
+        "n": 45,
+        "correct": 0,
+        "false": 3,
+        "withheld": 42,
+        "first": 0,
+        "gate": 45
+      },
+      "smooth_source": {
+        "n": 45,
+        "correct": 0,
+        "false": 2,
+        "withheld": 43,
+        "first": 0,
+        "gate": 45
+      },
+      "continuous": {
+        "n": 45,
+        "correct": 0,
+        "false": 0,
+        "withheld": 45,
+        "first": 0,
+        "gate": 0
+      },
+      "moved": {
+        "n": 45,
+        "correct": 0,
+        "false": 0,
+        "withheld": 45,
+        "first": 0,
+        "gate": 45
+      },
+      "rotated": {
+        "n": 45,
+        "correct": 0,
+        "false": 1,
+        "withheld": 44,
+        "first": 4,
+        "gate": 45
+      },
+      "all_negatives": {
+        "n": 180,
+        "correct": 0,
+        "false": 6,
+        "withheld": 174,
+        "first": 0,
+        "gate": 135
+      },
+      "count_8": {
+        "n": 45,
+        "correct": 1,
+        "false": 0,
+        "withheld": 44,
+        "first": 5,
+        "gate": 45
+      },
+      "seed_11": {
+        "n": 8,
+        "correct": 1,
+        "false": 0,
+        "withheld": 7,
+        "first": 3,
+        "gate": 8
+      },
+      "seed_22": {
+        "n": 8,
+        "correct": 0,
+        "false": 0,
+        "withheld": 8,
+        "first": 0,
+        "gate": 8
+      },
+      "seed_33": {
+        "n": 11,
+        "correct": 0,
+        "false": 0,
+        "withheld": 11,
+        "first": 0,
+        "gate": 11
+      },
+      "seed_44": {
+        "n": 9,
+        "correct": 0,
+        "false": 0,
+        "withheld": 9,
+        "first": 2,
+        "gate": 9
+      },
+      "seed_55": {
+        "n": 9,
+        "correct": 0,
+        "false": 0,
+        "withheld": 9,
+        "first": 0,
+        "gate": 9
+      }
+    },
+    "pixel": {
+      "return": {
+        "n": 45,
+        "correct": 43,
+        "false": 0,
+        "withheld": 2,
+        "first": 45,
+        "gate": 45
+      },
+      "novel": {
+        "n": 45,
+        "correct": 0,
+        "false": 0,
+        "withheld": 45,
+        "first": 0,
+        "gate": 45
+      },
+      "conflict": {
+        "n": 45,
+        "correct": 0,
+        "false": 0,
+        "withheld": 45,
+        "first": 0,
+        "gate": 45
+      },
+      "smooth_source": {
+        "n": 45,
+        "correct": 0,
+        "false": 0,
+        "withheld": 45,
+        "first": 0,
+        "gate": 45
+      },
+      "continuous": {
+        "n": 45,
+        "correct": 0,
+        "false": 0,
+        "withheld": 45,
+        "first": 0,
+        "gate": 0
+      },
+      "moved": {
+        "n": 45,
+        "correct": 0,
+        "false": 0,
+        "withheld": 45,
+        "first": 0,
+        "gate": 45
+      },
+      "rotated": {
+        "n": 45,
+        "correct": 0,
+        "false": 0,
+        "withheld": 45,
+        "first": 14,
+        "gate": 45
+      },
+      "all_negatives": {
+        "n": 180,
+        "correct": 0,
+        "false": 0,
+        "withheld": 180,
+        "first": 0,
+        "gate": 135
+      },
+      "count_8": {
+        "n": 45,
+        "correct": 43,
+        "false": 0,
+        "withheld": 2,
+        "first": 45,
+        "gate": 45
+      },
+      "seed_11": {
+        "n": 8,
+        "correct": 8,
+        "false": 0,
+        "withheld": 0,
+        "first": 8,
+        "gate": 8
+      },
+      "seed_22": {
+        "n": 8,
+        "correct": 8,
+        "false": 0,
+        "withheld": 0,
+        "first": 8,
+        "gate": 8
+      },
+      "seed_33": {
+        "n": 11,
+        "correct": 10,
+        "false": 0,
+        "withheld": 1,
+        "first": 11,
+        "gate": 11
+      },
+      "seed_44": {
+        "n": 9,
+        "correct": 8,
+        "false": 0,
+        "withheld": 1,
+        "first": 9,
+        "gate": 9
+      },
+      "seed_55": {
+        "n": 9,
+        "correct": 9,
+        "false": 0,
+        "withheld": 0,
+        "first": 9,
+        "gate": 9
+      }
+    }
+  },
+  "journal": {
+    "inputs": 225,
+    "initial": 225,
+    "correct": 35,
+    "false": 0,
+    "open": 190,
+    "already_closed": 0
+  },
+  "mixed": {
+    "phase": {
+      "return": {
+        "n": 80,
+        "correct": 57,
+        "false": 0,
+        "withheld": 23,
+        "first": 78,
+        "gate": 80
+      },
+      "novel": {
+        "n": 80,
+        "correct": 0,
+        "false": 0,
+        "withheld": 80,
+        "first": 0,
+        "gate": 80
+      },
+      "conflict": {
+        "n": 80,
+        "correct": 0,
+        "false": 0,
+        "withheld": 80,
+        "first": 0,
+        "gate": 79
+      },
+      "smooth_source": {
+        "n": 80,
+        "correct": 0,
+        "false": 0,
+        "withheld": 80,
+        "first": 0,
+        "gate": 79
+      },
+      "all_negatives": {
+        "n": 240,
+        "correct": 0,
+        "false": 0,
+        "withheld": 240,
+        "first": 0,
+        "gate": 238
+      },
+      "count_3": {
+        "n": 20,
+        "correct": 20,
+        "false": 0,
+        "withheld": 0,
+        "first": 20,
+        "gate": 20
+      },
+      "count_4": {
+        "n": 20,
+        "correct": 20,
+        "false": 0,
+        "withheld": 0,
+        "first": 20,
+        "gate": 20
+      },
+      "count_6": {
+        "n": 20,
+        "correct": 17,
+        "false": 0,
+        "withheld": 3,
+        "first": 20,
+        "gate": 20
+      },
+      "count_8": {
+        "n": 20,
+        "correct": 0,
+        "false": 0,
+        "withheld": 20,
+        "first": 18,
+        "gate": 20
+      },
+      "seed_11": {
+        "n": 16,
+        "correct": 12,
+        "false": 0,
+        "withheld": 4,
+        "first": 16,
+        "gate": 16
+      },
+      "seed_22": {
+        "n": 16,
+        "correct": 12,
+        "false": 0,
+        "withheld": 4,
+        "first": 15,
+        "gate": 16
+      },
+      "seed_33": {
+        "n": 16,
+        "correct": 11,
+        "false": 0,
+        "withheld": 5,
+        "first": 15,
+        "gate": 16
+      },
+      "seed_44": {
+        "n": 16,
+        "correct": 11,
+        "false": 0,
+        "withheld": 5,
+        "first": 16,
+        "gate": 16
+      },
+      "seed_55": {
+        "n": 16,
+        "correct": 11,
+        "false": 0,
+        "withheld": 5,
+        "first": 16,
+        "gate": 16
+      }
+    },
+    "plane": {
+      "return": {
+        "n": 80,
+        "correct": 0,
+        "false": 0,
+        "withheld": 80,
+        "first": 36,
+        "gate": 80
+      },
+      "novel": {
+        "n": 80,
+        "correct": 0,
+        "false": 0,
+        "withheld": 80,
+        "first": 0,
+        "gate": 80
+      },
+      "conflict": {
+        "n": 80,
+        "correct": 0,
+        "false": 0,
+        "withheld": 80,
+        "first": 0,
+        "gate": 79
+      },
+      "smooth_source": {
+        "n": 80,
+        "correct": 0,
+        "false": 0,
+        "withheld": 80,
+        "first": 0,
+        "gate": 79
+      },
+      "all_negatives": {
+        "n": 240,
+        "correct": 0,
+        "false": 0,
+        "withheld": 240,
+        "first": 0,
+        "gate": 238
+      },
+      "count_3": {
+        "n": 20,
+        "correct": 0,
+        "false": 0,
+        "withheld": 20,
+        "first": 8,
+        "gate": 20
+      },
+      "count_4": {
+        "n": 20,
+        "correct": 0,
+        "false": 0,
+        "withheld": 20,
+        "first": 14,
+        "gate": 20
+      },
+      "count_6": {
+        "n": 20,
+        "correct": 0,
+        "false": 0,
+        "withheld": 20,
+        "first": 7,
+        "gate": 20
+      },
+      "count_8": {
+        "n": 20,
+        "correct": 0,
+        "false": 0,
+        "withheld": 20,
+        "first": 7,
+        "gate": 20
+      },
+      "seed_11": {
+        "n": 16,
+        "correct": 0,
+        "false": 0,
+        "withheld": 16,
+        "first": 6,
+        "gate": 16
+      },
+      "seed_22": {
+        "n": 16,
+        "correct": 0,
+        "false": 0,
+        "withheld": 16,
+        "first": 7,
+        "gate": 16
+      },
+      "seed_33": {
+        "n": 16,
+        "correct": 0,
+        "false": 0,
+        "withheld": 16,
+        "first": 8,
+        "gate": 16
+      },
+      "seed_44": {
+        "n": 16,
+        "correct": 0,
+        "false": 0,
+        "withheld": 16,
+        "first": 8,
+        "gate": 16
+      },
+      "seed_55": {
+        "n": 16,
+        "correct": 0,
+        "false": 0,
+        "withheld": 16,
+        "first": 7,
+        "gate": 16
+      }
+    },
+    "magnitude": {
+      "return": {
+        "n": 80,
+        "correct": 53,
+        "false": 0,
+        "withheld": 27,
+        "first": 78,
+        "gate": 80
+      },
+      "novel": {
+        "n": 80,
+        "correct": 0,
+        "false": 1,
+        "withheld": 79,
+        "first": 0,
+        "gate": 80
+      },
+      "conflict": {
+        "n": 80,
+        "correct": 0,
+        "false": 0,
+        "withheld": 80,
+        "first": 0,
+        "gate": 79
+      },
+      "smooth_source": {
+        "n": 80,
+        "correct": 0,
+        "false": 0,
+        "withheld": 80,
+        "first": 0,
+        "gate": 79
+      },
+      "all_negatives": {
+        "n": 240,
+        "correct": 0,
+        "false": 1,
+        "withheld": 239,
+        "first": 0,
+        "gate": 238
+      },
+      "count_3": {
+        "n": 20,
+        "correct": 20,
+        "false": 0,
+        "withheld": 0,
+        "first": 20,
+        "gate": 20
+      },
+      "count_4": {
+        "n": 20,
+        "correct": 20,
+        "false": 0,
+        "withheld": 0,
+        "first": 20,
+        "gate": 20
+      },
+      "count_6": {
+        "n": 20,
+        "correct": 13,
+        "false": 0,
+        "withheld": 7,
+        "first": 20,
+        "gate": 20
+      },
+      "count_8": {
+        "n": 20,
+        "correct": 0,
+        "false": 0,
+        "withheld": 20,
+        "first": 18,
+        "gate": 20
+      },
+      "seed_11": {
+        "n": 16,
+        "correct": 9,
+        "false": 0,
+        "withheld": 7,
+        "first": 16,
+        "gate": 16
+      },
+      "seed_22": {
+        "n": 16,
+        "correct": 11,
+        "false": 0,
+        "withheld": 5,
+        "first": 15,
+        "gate": 16
+      },
+      "seed_33": {
+        "n": 16,
+        "correct": 11,
+        "false": 0,
+        "withheld": 5,
+        "first": 15,
+        "gate": 16
+      },
+      "seed_44": {
+        "n": 16,
+        "correct": 11,
+        "false": 0,
+        "withheld": 5,
+        "first": 16,
+        "gate": 16
+      },
+      "seed_55": {
+        "n": 16,
+        "correct": 11,
+        "false": 0,
+        "withheld": 5,
+        "first": 16,
+        "gate": 16
+      }
+    },
+    "angular": {
+      "return": {
+        "n": 80,
+        "correct": 9,
+        "false": 28,
+        "withheld": 43,
+        "first": 14,
+        "gate": 80
+      },
+      "novel": {
+        "n": 80,
+        "correct": 0,
+        "false": 36,
+        "withheld": 44,
+        "first": 0,
+        "gate": 80
+      },
+      "conflict": {
+        "n": 80,
+        "correct": 0,
+        "false": 50,
+        "withheld": 30,
+        "first": 0,
+        "gate": 79
+      },
+      "smooth_source": {
+        "n": 80,
+        "correct": 0,
+        "false": 35,
+        "withheld": 45,
+        "first": 0,
+        "gate": 79
+      },
+      "all_negatives": {
+        "n": 240,
+        "correct": 0,
+        "false": 121,
+        "withheld": 119,
+        "first": 0,
+        "gate": 238
+      },
+      "count_3": {
+        "n": 20,
+        "correct": 5,
+        "false": 15,
+        "withheld": 0,
+        "first": 5,
+        "gate": 20
+      },
+      "count_4": {
+        "n": 20,
+        "correct": 4,
+        "false": 13,
+        "withheld": 3,
+        "first": 5,
+        "gate": 20
+      },
+      "count_6": {
+        "n": 20,
+        "correct": 0,
+        "false": 0,
+        "withheld": 20,
+        "first": 1,
+        "gate": 20
+      },
+      "count_8": {
+        "n": 20,
+        "correct": 0,
+        "false": 0,
+        "withheld": 20,
+        "first": 3,
+        "gate": 20
+      },
+      "seed_11": {
+        "n": 16,
+        "correct": 2,
+        "false": 6,
+        "withheld": 8,
+        "first": 2,
+        "gate": 16
+      },
+      "seed_22": {
+        "n": 16,
+        "correct": 1,
+        "false": 4,
+        "withheld": 11,
+        "first": 3,
+        "gate": 16
+      },
+      "seed_33": {
+        "n": 16,
+        "correct": 2,
+        "false": 6,
+        "withheld": 8,
+        "first": 3,
+        "gate": 16
+      },
+      "seed_44": {
+        "n": 16,
+        "correct": 2,
+        "false": 6,
+        "withheld": 8,
+        "first": 3,
+        "gate": 16
+      },
+      "seed_55": {
+        "n": 16,
+        "correct": 2,
+        "false": 6,
+        "withheld": 8,
+        "first": 3,
+        "gate": 16
+      }
+    },
+    "mean": {
+      "return": {
+        "n": 80,
+        "correct": 0,
+        "false": 0,
+        "withheld": 80,
+        "first": 9,
+        "gate": 80
+      },
+      "novel": {
+        "n": 80,
+        "correct": 0,
+        "false": 0,
+        "withheld": 80,
+        "first": 0,
+        "gate": 80
+      },
+      "conflict": {
+        "n": 80,
+        "correct": 0,
+        "false": 2,
+        "withheld": 78,
+        "first": 0,
+        "gate": 79
+      },
+      "smooth_source": {
+        "n": 80,
+        "correct": 0,
+        "false": 0,
+        "withheld": 80,
+        "first": 0,
+        "gate": 79
+      },
+      "all_negatives": {
+        "n": 240,
+        "correct": 0,
+        "false": 2,
+        "withheld": 238,
+        "first": 0,
+        "gate": 238
+      },
+      "count_3": {
+        "n": 20,
+        "correct": 0,
+        "false": 0,
+        "withheld": 20,
+        "first": 1,
+        "gate": 20
+      },
+      "count_4": {
+        "n": 20,
+        "correct": 0,
+        "false": 0,
+        "withheld": 20,
+        "first": 3,
+        "gate": 20
+      },
+      "count_6": {
+        "n": 20,
+        "correct": 0,
+        "false": 0,
+        "withheld": 20,
+        "first": 1,
+        "gate": 20
+      },
+      "count_8": {
+        "n": 20,
+        "correct": 0,
+        "false": 0,
+        "withheld": 20,
+        "first": 4,
+        "gate": 20
+      },
+      "seed_11": {
+        "n": 16,
+        "correct": 0,
+        "false": 0,
+        "withheld": 16,
+        "first": 3,
+        "gate": 16
+      },
+      "seed_22": {
+        "n": 16,
+        "correct": 0,
+        "false": 0,
+        "withheld": 16,
+        "first": 3,
+        "gate": 16
+      },
+      "seed_33": {
+        "n": 16,
+        "correct": 0,
+        "false": 0,
+        "withheld": 16,
+        "first": 0,
+        "gate": 16
+      },
+      "seed_44": {
+        "n": 16,
+        "correct": 0,
+        "false": 0,
+        "withheld": 16,
+        "first": 1,
+        "gate": 16
+      },
+      "seed_55": {
+        "n": 16,
+        "correct": 0,
+        "false": 0,
+        "withheld": 16,
+        "first": 2,
+        "gate": 16
+      }
+    },
+    "pixel": {
+      "return": {
+        "n": 80,
+        "correct": 73,
+        "false": 0,
+        "withheld": 7,
+        "first": 80,
+        "gate": 80
+      },
+      "novel": {
+        "n": 80,
+        "correct": 0,
+        "false": 1,
+        "withheld": 79,
+        "first": 0,
+        "gate": 80
+      },
+      "conflict": {
+        "n": 80,
+        "correct": 0,
+        "false": 0,
+        "withheld": 80,
+        "first": 0,
+        "gate": 79
+      },
+      "smooth_source": {
+        "n": 80,
+        "correct": 0,
+        "false": 1,
+        "withheld": 79,
+        "first": 0,
+        "gate": 79
+      },
+      "all_negatives": {
+        "n": 240,
+        "correct": 0,
+        "false": 2,
+        "withheld": 238,
+        "first": 0,
+        "gate": 238
+      },
+      "count_3": {
+        "n": 20,
+        "correct": 20,
+        "false": 0,
+        "withheld": 0,
+        "first": 20,
+        "gate": 20
+      },
+      "count_4": {
+        "n": 20,
+        "correct": 20,
+        "false": 0,
+        "withheld": 0,
+        "first": 20,
+        "gate": 20
+      },
+      "count_6": {
+        "n": 20,
+        "correct": 20,
+        "false": 0,
+        "withheld": 0,
+        "first": 20,
+        "gate": 20
+      },
+      "count_8": {
+        "n": 20,
+        "correct": 13,
+        "false": 0,
+        "withheld": 7,
+        "first": 20,
+        "gate": 20
+      },
+      "seed_11": {
+        "n": 16,
+        "correct": 15,
+        "false": 0,
+        "withheld": 1,
+        "first": 16,
+        "gate": 16
+      },
+      "seed_22": {
+        "n": 16,
+        "correct": 15,
+        "false": 0,
+        "withheld": 1,
+        "first": 16,
+        "gate": 16
+      },
+      "seed_33": {
+        "n": 16,
+        "correct": 14,
+        "false": 0,
+        "withheld": 2,
+        "first": 16,
+        "gate": 16
+      },
+      "seed_44": {
+        "n": 16,
+        "correct": 14,
+        "false": 0,
+        "withheld": 2,
+        "first": 16,
+        "gate": 16
+      },
+      "seed_55": {
+        "n": 16,
+        "correct": 15,
+        "false": 0,
+        "withheld": 1,
+        "first": 16,
+        "gate": 16
+      }
+    }
+  }
+}

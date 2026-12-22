@@ -1,0 +1,1058 @@
+{
+  "thresholds": {
+    "projected": 0.16380520057770886,
+    "shift": 0.16380520057770886,
+    "shift_magnitude": 0.18628267657522907,
+    "pixel_shift": 0.16779888265815762
+  },
+  "fit": {
+    "projected": {
+      "conflict": {
+        "n": 80,
+        "correct": 0,
+        "false": 0,
+        "withheld": 80,
+        "first": 0,
+        "gate": 80
+      },
+      "novel": {
+        "n": 80,
+        "correct": 0,
+        "false": 0,
+        "withheld": 80,
+        "first": 0,
+        "gate": 80
+      },
+      "return": {
+        "n": 80,
+        "correct": 60,
+        "false": 0,
+        "withheld": 20,
+        "first": 78,
+        "gate": 80
+      },
+      "smooth_source": {
+        "n": 80,
+        "correct": 0,
+        "false": 0,
+        "withheld": 80,
+        "first": 0,
+        "gate": 80
+      },
+      "negatives": {
+        "n": 240,
+        "correct": 0,
+        "false": 0,
+        "withheld": 240,
+        "first": 0,
+        "gate": 240
+      }
+    },
+    "shift": {
+      "conflict": {
+        "n": 80,
+        "correct": 0,
+        "false": 0,
+        "withheld": 80,
+        "first": 0,
+        "gate": 80
+      },
+      "novel": {
+        "n": 80,
+        "correct": 0,
+        "false": 0,
+        "withheld": 80,
+        "first": 0,
+        "gate": 80
+      },
+      "return": {
+        "n": 80,
+        "correct": 60,
+        "false": 0,
+        "withheld": 20,
+        "first": 78,
+        "gate": 80
+      },
+      "smooth_source": {
+        "n": 80,
+        "correct": 0,
+        "false": 0,
+        "withheld": 80,
+        "first": 0,
+        "gate": 80
+      },
+      "negatives": {
+        "n": 240,
+        "correct": 0,
+        "false": 0,
+        "withheld": 240,
+        "first": 0,
+        "gate": 240
+      }
+    },
+    "shift_magnitude": {
+      "conflict": {
+        "n": 80,
+        "correct": 0,
+        "false": 0,
+        "withheld": 80,
+        "first": 0,
+        "gate": 80
+      },
+      "novel": {
+        "n": 80,
+        "correct": 0,
+        "false": 0,
+        "withheld": 80,
+        "first": 0,
+        "gate": 80
+      },
+      "return": {
+        "n": 80,
+        "correct": 57,
+        "false": 0,
+        "withheld": 23,
+        "first": 75,
+        "gate": 80
+      },
+      "smooth_source": {
+        "n": 80,
+        "correct": 0,
+        "false": 0,
+        "withheld": 80,
+        "first": 0,
+        "gate": 80
+      },
+      "negatives": {
+        "n": 240,
+        "correct": 0,
+        "false": 0,
+        "withheld": 240,
+        "first": 0,
+        "gate": 240
+      }
+    },
+    "pixel_shift": {
+      "conflict": {
+        "n": 80,
+        "correct": 0,
+        "false": 1,
+        "withheld": 79,
+        "first": 0,
+        "gate": 80
+      },
+      "novel": {
+        "n": 80,
+        "correct": 0,
+        "false": 2,
+        "withheld": 78,
+        "first": 0,
+        "gate": 80
+      },
+      "return": {
+        "n": 80,
+        "correct": 72,
+        "false": 0,
+        "withheld": 8,
+        "first": 80,
+        "gate": 80
+      },
+      "smooth_source": {
+        "n": 80,
+        "correct": 0,
+        "false": 0,
+        "withheld": 80,
+        "first": 0,
+        "gate": 80
+      },
+      "negatives": {
+        "n": 240,
+        "correct": 0,
+        "false": 3,
+        "withheld": 237,
+        "first": 0,
+        "gate": 240
+      }
+    }
+  },
+  "queue": {
+    "projected": {
+      "conflict": {
+        "n": 45,
+        "correct": 0,
+        "false": 0,
+        "withheld": 45,
+        "first": 0,
+        "gate": 45
+      },
+      "continuous": {
+        "n": 45,
+        "correct": 0,
+        "false": 0,
+        "withheld": 45,
+        "first": 0,
+        "gate": 0
+      },
+      "moved": {
+        "n": 45,
+        "correct": 0,
+        "false": 0,
+        "withheld": 45,
+        "first": 0,
+        "gate": 45
+      },
+      "novel": {
+        "n": 45,
+        "correct": 0,
+        "false": 0,
+        "withheld": 45,
+        "first": 0,
+        "gate": 45
+      },
+      "return": {
+        "n": 45,
+        "correct": 35,
+        "false": 0,
+        "withheld": 10,
+        "first": 45,
+        "gate": 45
+      },
+      "rotated": {
+        "n": 45,
+        "correct": 0,
+        "false": 0,
+        "withheld": 45,
+        "first": 10,
+        "gate": 45
+      },
+      "smooth_source": {
+        "n": 45,
+        "correct": 0,
+        "false": 0,
+        "withheld": 45,
+        "first": 0,
+        "gate": 45
+      },
+      "negatives": {
+        "n": 180,
+        "correct": 0,
+        "false": 0,
+        "withheld": 180,
+        "first": 0,
+        "gate": 135
+      },
+      "moved_8": {
+        "n": 45,
+        "correct": 0,
+        "false": 0,
+        "withheld": 45,
+        "first": 0,
+        "gate": 45
+      }
+    },
+    "shift": {
+      "conflict": {
+        "n": 45,
+        "correct": 0,
+        "false": 0,
+        "withheld": 45,
+        "first": 0,
+        "gate": 45
+      },
+      "continuous": {
+        "n": 45,
+        "correct": 0,
+        "false": 0,
+        "withheld": 45,
+        "first": 0,
+        "gate": 0
+      },
+      "moved": {
+        "n": 45,
+        "correct": 34,
+        "false": 0,
+        "withheld": 11,
+        "first": 44,
+        "gate": 45
+      },
+      "novel": {
+        "n": 45,
+        "correct": 0,
+        "false": 0,
+        "withheld": 45,
+        "first": 0,
+        "gate": 45
+      },
+      "return": {
+        "n": 45,
+        "correct": 35,
+        "false": 0,
+        "withheld": 10,
+        "first": 44,
+        "gate": 45
+      },
+      "rotated": {
+        "n": 45,
+        "correct": 0,
+        "false": 0,
+        "withheld": 45,
+        "first": 3,
+        "gate": 45
+      },
+      "smooth_source": {
+        "n": 45,
+        "correct": 0,
+        "false": 0,
+        "withheld": 45,
+        "first": 0,
+        "gate": 45
+      },
+      "negatives": {
+        "n": 180,
+        "correct": 0,
+        "false": 0,
+        "withheld": 180,
+        "first": 0,
+        "gate": 135
+      },
+      "moved_8": {
+        "n": 45,
+        "correct": 34,
+        "false": 0,
+        "withheld": 11,
+        "first": 44,
+        "gate": 45
+      }
+    },
+    "shift_magnitude": {
+      "conflict": {
+        "n": 45,
+        "correct": 0,
+        "false": 0,
+        "withheld": 45,
+        "first": 0,
+        "gate": 45
+      },
+      "continuous": {
+        "n": 45,
+        "correct": 0,
+        "false": 0,
+        "withheld": 45,
+        "first": 0,
+        "gate": 0
+      },
+      "moved": {
+        "n": 45,
+        "correct": 29,
+        "false": 0,
+        "withheld": 16,
+        "first": 44,
+        "gate": 45
+      },
+      "novel": {
+        "n": 45,
+        "correct": 0,
+        "false": 0,
+        "withheld": 45,
+        "first": 0,
+        "gate": 45
+      },
+      "return": {
+        "n": 45,
+        "correct": 29,
+        "false": 0,
+        "withheld": 16,
+        "first": 44,
+        "gate": 45
+      },
+      "rotated": {
+        "n": 45,
+        "correct": 26,
+        "false": 0,
+        "withheld": 19,
+        "first": 44,
+        "gate": 45
+      },
+      "smooth_source": {
+        "n": 45,
+        "correct": 0,
+        "false": 0,
+        "withheld": 45,
+        "first": 0,
+        "gate": 45
+      },
+      "negatives": {
+        "n": 180,
+        "correct": 0,
+        "false": 0,
+        "withheld": 180,
+        "first": 0,
+        "gate": 135
+      },
+      "moved_8": {
+        "n": 45,
+        "correct": 29,
+        "false": 0,
+        "withheld": 16,
+        "first": 44,
+        "gate": 45
+      }
+    },
+    "pixel_shift": {
+      "conflict": {
+        "n": 45,
+        "correct": 0,
+        "false": 0,
+        "withheld": 45,
+        "first": 0,
+        "gate": 45
+      },
+      "continuous": {
+        "n": 45,
+        "correct": 0,
+        "false": 0,
+        "withheld": 45,
+        "first": 0,
+        "gate": 0
+      },
+      "moved": {
+        "n": 45,
+        "correct": 43,
+        "false": 0,
+        "withheld": 2,
+        "first": 45,
+        "gate": 45
+      },
+      "novel": {
+        "n": 45,
+        "correct": 0,
+        "false": 0,
+        "withheld": 45,
+        "first": 0,
+        "gate": 45
+      },
+      "return": {
+        "n": 45,
+        "correct": 43,
+        "false": 0,
+        "withheld": 2,
+        "first": 45,
+        "gate": 45
+      },
+      "rotated": {
+        "n": 45,
+        "correct": 0,
+        "false": 0,
+        "withheld": 45,
+        "first": 1,
+        "gate": 45
+      },
+      "smooth_source": {
+        "n": 45,
+        "correct": 0,
+        "false": 0,
+        "withheld": 45,
+        "first": 0,
+        "gate": 45
+      },
+      "negatives": {
+        "n": 180,
+        "correct": 0,
+        "false": 0,
+        "withheld": 180,
+        "first": 0,
+        "gate": 135
+      },
+      "moved_8": {
+        "n": 45,
+        "correct": 43,
+        "false": 0,
+        "withheld": 2,
+        "first": 45,
+        "gate": 45
+      }
+    }
+  },
+  "transfer": {
+    "projected": {
+      "conflict": {
+        "n": 80,
+        "correct": 0,
+        "false": 0,
+        "withheld": 80,
+        "first": 0,
+        "gate": 80
+      },
+      "moved": {
+        "n": 80,
+        "correct": 0,
+        "false": 0,
+        "withheld": 80,
+        "first": 0,
+        "gate": 80
+      },
+      "negatives": {
+        "n": 80,
+        "correct": 0,
+        "false": 0,
+        "withheld": 80,
+        "first": 0,
+        "gate": 80
+      },
+      "moved_3": {
+        "n": 20,
+        "correct": 0,
+        "false": 0,
+        "withheld": 20,
+        "first": 0,
+        "gate": 20
+      },
+      "moved_4": {
+        "n": 20,
+        "correct": 0,
+        "false": 0,
+        "withheld": 20,
+        "first": 0,
+        "gate": 20
+      },
+      "moved_6": {
+        "n": 20,
+        "correct": 0,
+        "false": 0,
+        "withheld": 20,
+        "first": 0,
+        "gate": 20
+      },
+      "moved_8": {
+        "n": 20,
+        "correct": 0,
+        "false": 0,
+        "withheld": 20,
+        "first": 0,
+        "gate": 20
+      }
+    },
+    "shift": {
+      "conflict": {
+        "n": 80,
+        "correct": 0,
+        "false": 0,
+        "withheld": 80,
+        "first": 0,
+        "gate": 80
+      },
+      "moved": {
+        "n": 80,
+        "correct": 55,
+        "false": 0,
+        "withheld": 25,
+        "first": 79,
+        "gate": 80
+      },
+      "negatives": {
+        "n": 80,
+        "correct": 0,
+        "false": 0,
+        "withheld": 80,
+        "first": 0,
+        "gate": 80
+      },
+      "moved_3": {
+        "n": 20,
+        "correct": 20,
+        "false": 0,
+        "withheld": 0,
+        "first": 20,
+        "gate": 20
+      },
+      "moved_4": {
+        "n": 20,
+        "correct": 20,
+        "false": 0,
+        "withheld": 0,
+        "first": 20,
+        "gate": 20
+      },
+      "moved_6": {
+        "n": 20,
+        "correct": 15,
+        "false": 0,
+        "withheld": 5,
+        "first": 20,
+        "gate": 20
+      },
+      "moved_8": {
+        "n": 20,
+        "correct": 0,
+        "false": 0,
+        "withheld": 20,
+        "first": 19,
+        "gate": 20
+      }
+    },
+    "shift_magnitude": {
+      "conflict": {
+        "n": 80,
+        "correct": 0,
+        "false": 0,
+        "withheld": 80,
+        "first": 0,
+        "gate": 80
+      },
+      "moved": {
+        "n": 80,
+        "correct": 52,
+        "false": 0,
+        "withheld": 28,
+        "first": 79,
+        "gate": 80
+      },
+      "negatives": {
+        "n": 80,
+        "correct": 0,
+        "false": 0,
+        "withheld": 80,
+        "first": 0,
+        "gate": 80
+      },
+      "moved_3": {
+        "n": 20,
+        "correct": 20,
+        "false": 0,
+        "withheld": 0,
+        "first": 20,
+        "gate": 20
+      },
+      "moved_4": {
+        "n": 20,
+        "correct": 20,
+        "false": 0,
+        "withheld": 0,
+        "first": 20,
+        "gate": 20
+      },
+      "moved_6": {
+        "n": 20,
+        "correct": 12,
+        "false": 0,
+        "withheld": 8,
+        "first": 20,
+        "gate": 20
+      },
+      "moved_8": {
+        "n": 20,
+        "correct": 0,
+        "false": 0,
+        "withheld": 20,
+        "first": 19,
+        "gate": 20
+      }
+    },
+    "pixel_shift": {
+      "conflict": {
+        "n": 80,
+        "correct": 0,
+        "false": 1,
+        "withheld": 79,
+        "first": 0,
+        "gate": 80
+      },
+      "moved": {
+        "n": 80,
+        "correct": 68,
+        "false": 0,
+        "withheld": 12,
+        "first": 80,
+        "gate": 80
+      },
+      "negatives": {
+        "n": 80,
+        "correct": 0,
+        "false": 1,
+        "withheld": 79,
+        "first": 0,
+        "gate": 80
+      },
+      "moved_3": {
+        "n": 20,
+        "correct": 20,
+        "false": 0,
+        "withheld": 0,
+        "first": 20,
+        "gate": 20
+      },
+      "moved_4": {
+        "n": 20,
+        "correct": 20,
+        "false": 0,
+        "withheld": 0,
+        "first": 20,
+        "gate": 20
+      },
+      "moved_6": {
+        "n": 20,
+        "correct": 20,
+        "false": 0,
+        "withheld": 0,
+        "first": 20,
+        "gate": 20
+      },
+      "moved_8": {
+        "n": 20,
+        "correct": 8,
+        "false": 0,
+        "withheld": 12,
+        "first": 20,
+        "gate": 20
+      }
+    },
+    "phase": {
+      "conflict": {
+        "n": 80,
+        "correct": 0,
+        "false": 0,
+        "withheld": 80,
+        "first": 0,
+        "gate": 80
+      },
+      "moved": {
+        "n": 80,
+        "correct": 0,
+        "false": 0,
+        "withheld": 80,
+        "first": 0,
+        "gate": 80
+      },
+      "negatives": {
+        "n": 80,
+        "correct": 0,
+        "false": 0,
+        "withheld": 80,
+        "first": 0,
+        "gate": 80
+      },
+      "moved_3": {
+        "n": 20,
+        "correct": 0,
+        "false": 0,
+        "withheld": 20,
+        "first": 0,
+        "gate": 20
+      },
+      "moved_4": {
+        "n": 20,
+        "correct": 0,
+        "false": 0,
+        "withheld": 20,
+        "first": 0,
+        "gate": 20
+      },
+      "moved_6": {
+        "n": 20,
+        "correct": 0,
+        "false": 0,
+        "withheld": 20,
+        "first": 0,
+        "gate": 20
+      },
+      "moved_8": {
+        "n": 20,
+        "correct": 0,
+        "false": 0,
+        "withheld": 20,
+        "first": 0,
+        "gate": 20
+      }
+    },
+    "plane": {
+      "conflict": {
+        "n": 80,
+        "correct": 0,
+        "false": 0,
+        "withheld": 80,
+        "first": 0,
+        "gate": 80
+      },
+      "moved": {
+        "n": 80,
+        "correct": 0,
+        "false": 0,
+        "withheld": 80,
+        "first": 0,
+        "gate": 80
+      },
+      "negatives": {
+        "n": 80,
+        "correct": 0,
+        "false": 0,
+        "withheld": 80,
+        "first": 0,
+        "gate": 80
+      },
+      "moved_3": {
+        "n": 20,
+        "correct": 0,
+        "false": 0,
+        "withheld": 20,
+        "first": 0,
+        "gate": 20
+      },
+      "moved_4": {
+        "n": 20,
+        "correct": 0,
+        "false": 0,
+        "withheld": 20,
+        "first": 0,
+        "gate": 20
+      },
+      "moved_6": {
+        "n": 20,
+        "correct": 0,
+        "false": 0,
+        "withheld": 20,
+        "first": 0,
+        "gate": 20
+      },
+      "moved_8": {
+        "n": 20,
+        "correct": 0,
+        "false": 0,
+        "withheld": 20,
+        "first": 0,
+        "gate": 20
+      }
+    },
+    "magnitude": {
+      "conflict": {
+        "n": 80,
+        "correct": 0,
+        "false": 0,
+        "withheld": 80,
+        "first": 0,
+        "gate": 80
+      },
+      "moved": {
+        "n": 80,
+        "correct": 0,
+        "false": 1,
+        "withheld": 79,
+        "first": 0,
+        "gate": 80
+      },
+      "negatives": {
+        "n": 80,
+        "correct": 0,
+        "false": 0,
+        "withheld": 80,
+        "first": 0,
+        "gate": 80
+      },
+      "moved_3": {
+        "n": 20,
+        "correct": 0,
+        "false": 1,
+        "withheld": 19,
+        "first": 0,
+        "gate": 20
+      },
+      "moved_4": {
+        "n": 20,
+        "correct": 0,
+        "false": 0,
+        "withheld": 20,
+        "first": 0,
+        "gate": 20
+      },
+      "moved_6": {
+        "n": 20,
+        "correct": 0,
+        "false": 0,
+        "withheld": 20,
+        "first": 0,
+        "gate": 20
+      },
+      "moved_8": {
+        "n": 20,
+        "correct": 0,
+        "false": 0,
+        "withheld": 20,
+        "first": 0,
+        "gate": 20
+      }
+    },
+    "angular": {
+      "conflict": {
+        "n": 80,
+        "correct": 0,
+        "false": 58,
+        "withheld": 22,
+        "first": 0,
+        "gate": 80
+      },
+      "moved": {
+        "n": 80,
+        "correct": 10,
+        "false": 29,
+        "withheld": 41,
+        "first": 15,
+        "gate": 80
+      },
+      "negatives": {
+        "n": 80,
+        "correct": 0,
+        "false": 58,
+        "withheld": 22,
+        "first": 0,
+        "gate": 80
+      },
+      "moved_3": {
+        "n": 20,
+        "correct": 5,
+        "false": 15,
+        "withheld": 0,
+        "first": 5,
+        "gate": 20
+      },
+      "moved_4": {
+        "n": 20,
+        "correct": 5,
+        "false": 14,
+        "withheld": 1,
+        "first": 5,
+        "gate": 20
+      },
+      "moved_6": {
+        "n": 20,
+        "correct": 0,
+        "false": 0,
+        "withheld": 20,
+        "first": 2,
+        "gate": 20
+      },
+      "moved_8": {
+        "n": 20,
+        "correct": 0,
+        "false": 0,
+        "withheld": 20,
+        "first": 3,
+        "gate": 20
+      }
+    },
+    "mean": {
+      "conflict": {
+        "n": 80,
+        "correct": 0,
+        "false": 0,
+        "withheld": 80,
+        "first": 0,
+        "gate": 80
+      },
+      "moved": {
+        "n": 80,
+        "correct": 0,
+        "false": 0,
+        "withheld": 80,
+        "first": 3,
+        "gate": 80
+      },
+      "negatives": {
+        "n": 80,
+        "correct": 0,
+        "false": 0,
+        "withheld": 80,
+        "first": 0,
+        "gate": 80
+      },
+      "moved_3": {
+        "n": 20,
+        "correct": 0,
+        "false": 0,
+        "withheld": 20,
+        "first": 0,
+        "gate": 20
+      },
+      "moved_4": {
+        "n": 20,
+        "correct": 0,
+        "false": 0,
+        "withheld": 20,
+        "first": 1,
+        "gate": 20
+      },
+      "moved_6": {
+        "n": 20,
+        "correct": 0,
+        "false": 0,
+        "withheld": 20,
+        "first": 0,
+        "gate": 20
+      },
+      "moved_8": {
+        "n": 20,
+        "correct": 0,
+        "false": 0,
+        "withheld": 20,
+        "first": 2,
+        "gate": 20
+      }
+    },
+    "pixel": {
+      "conflict": {
+        "n": 80,
+        "correct": 0,
+        "false": 1,
+        "withheld": 79,
+        "first": 0,
+        "gate": 80
+      },
+      "moved": {
+        "n": 80,
+        "correct": 0,
+        "false": 2,
+        "withheld": 78,
+        "first": 0,
+        "gate": 80
+      },
+      "negatives": {
+        "n": 80,
+        "correct": 0,
+        "false": 1,
+        "withheld": 79,
+        "first": 0,
+        "gate": 80
+      },
+      "moved_3": {
+        "n": 20,
+        "correct": 0,
+        "false": 2,
+        "withheld": 18,
+        "first": 0,
+        "gate": 20
+      },
+      "moved_4": {
+        "n": 20,
+        "correct": 0,
+        "false": 0,
+        "withheld": 20,
+        "first": 0,
+        "gate": 20
+      },
+      "moved_6": {
+        "n": 20,
+        "correct": 0,
+        "false": 0,
+        "withheld": 20,
+        "first": 0,
+        "gate": 20
+      },
+      "moved_8": {
+        "n": 20,
+        "correct": 0,
+        "false": 0,
+        "withheld": 20,
+        "first": 0,
+        "gate": 20
+      }
+    }
+  }
+}

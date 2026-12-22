@@ -2,6 +2,10 @@
 
 **Which differences can a predictive model safely ignore?** Two observations can look different and behave identically. Others look identical until an action reveals what changed. This project studies how training pairs, eigenvectors and predictive memory affect that distinction.
 
+## Can a new observation resolve an old question without an ID?
+
+The [associative memory experiment](jepa/ASSOCIATION.md) ranked the intended memory first on 45 of 45 returning patterns. The JEPA matcher accepted 35 links, rejected all 180 decoys and left ten returns open. The report compares the same math on pixel changes, tests different group counts and investigates location shifts.
+
 ## Which open questions deserve a second look?
 
 A [persistent observation memory](jepa/MEMORY.md) retained 225 unresolved cases across process restarts. With 45 new readings it recovered 32.39 of 45 missing counts on average over all 720 orders of six opportunities. The strongest rule waited for the clearest conditions and used the learned ranking, recovering 37 on average. The report compares timing, angular features, the length of stored history and the cost of a larger budget.
