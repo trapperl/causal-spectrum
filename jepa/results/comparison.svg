@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="617" viewBox="0 0 980 617">
+<title>Choosing the correct future on held-out layouts</title>
+<desc>For each method and condition the line spans the seed range. Dots show averages. All models tie at the final full cue.</desc>
+<rect width="980" height="617" rx="12" fill="#f8fafc"/>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="32" y="41" font-size="26" font-weight="700" fill="#182b41" text-anchor="start">Choosing the correct future on unseen layouts</text>
+<text x="32" y="71" font-size="16" font-weight="400" fill="#182b41" text-anchor="start">Accuracy (%)   ·   Dots show means. Lines span the five initializations.</text>
+<path stroke="#d6dee9" d="M235,113 V552"/>
+<text x="235" y="103" font-size="14" font-weight="500" fill="#526476" text-anchor="middle">88</text>
+<path stroke="#d6dee9" d="M335,113 V552"/>
+<text x="335" y="103" font-size="14" font-weight="500" fill="#526476" text-anchor="middle">90</text>
+<path stroke="#d6dee9" d="M435,113 V552"/>
+<text x="435" y="103" font-size="14" font-weight="500" fill="#526476" text-anchor="middle">92</text>
+<path stroke="#d6dee9" d="M535,113 V552"/>
+<text x="535" y="103" font-size="14" font-weight="500" fill="#526476" text-anchor="middle">94</text>
+<path stroke="#d6dee9" d="M635,113 V552"/>
+<text x="635" y="103" font-size="14" font-weight="500" fill="#526476" text-anchor="middle">96</text>
+<path stroke="#d6dee9" d="M735,113 V552"/>
+<text x="735" y="103" font-size="14" font-weight="500" fill="#526476" text-anchor="middle">98</text>
+<path stroke="#d6dee9" d="M835,113 V552"/>
+<text x="835" y="103" font-size="14" font-weight="500" fill="#526476" text-anchor="middle">100</text>
+<text x="948" y="103" font-size="14" font-weight="500" fill="#526476" text-anchor="end">Mean</text>
+<rect x="23" y="113" width="934" height="29" rx="5" fill="#e8eef5"/>
+<text x="33" y="133" font-size="16" font-weight="700" fill="#182b41" text-anchor="start">Step 80   /   full cue</text>
+<text x="33" y="173" font-size="16" font-weight="600" fill="#65768E" text-anchor="start">Baseline</text>
+<path d="M676.9189453125,167 H759.31640625" stroke="#65768E" stroke-width="4" stroke-linecap="round"/>
+<circle cx="714.8828125" cy="167" r="7" fill="#65768E" stroke="#fff" stroke-width="1.5"/>
+<text x="948" y="173" font-size="17" font-weight="700" fill="#65768E" text-anchor="end">97.60%</text>
+<text x="33" y="207" font-size="16" font-weight="600" fill="#BA5707" text-anchor="start">Exact grouping</text>
+<path d="M756.875,201 H798.37890625" stroke="#BA5707" stroke-width="4" stroke-linecap="round"/>
+<circle cx="778.2373046875" cy="201" r="7" fill="#BA5707" stroke="#fff" stroke-width="1.5"/>
+<text x="948" y="207" font-size="17" font-weight="700" fill="#BA5707" text-anchor="end">98.86%</text>
+<text x="33" y="241" font-size="16" font-weight="600" fill="#006E67" text-anchor="start">Spectral grouping</text>
+<path d="M816.689453125,235 H830.1171875" stroke="#006E67" stroke-width="4" stroke-linecap="round"/>
+<circle cx="824.2578125" cy="235" r="7" fill="#006E67" stroke="#fff" stroke-width="1.5"/>
+<text x="948" y="241" font-size="17" font-weight="700" fill="#006E67" text-anchor="end">99.79%</text>
+<rect x="23" y="263" width="934" height="29" rx="5" fill="#e8eef5"/>
+<text x="33" y="283" font-size="16" font-weight="700" fill="#182b41" text-anchor="start">Step 320   /   full cue</text>
+<text x="33" y="323" font-size="16" font-weight="600" fill="#65768E" text-anchor="start">Baseline</text>
+<path d="M835.0,317 H835.0" stroke="#65768E" stroke-width="4" stroke-linecap="round"/>
+<circle cx="835.0" cy="317" r="7" fill="#65768E" stroke="#fff" stroke-width="1.5"/>
+<text x="948" y="323" font-size="17" font-weight="700" fill="#65768E" text-anchor="end">100.00%</text>
+<text x="33" y="357" font-size="16" font-weight="600" fill="#BA5707" text-anchor="start">Exact grouping</text>
+<path d="M835.0,351 H835.0" stroke="#BA5707" stroke-width="4" stroke-linecap="round"/>
+<circle cx="835.0" cy="351" r="7" fill="#BA5707" stroke="#fff" stroke-width="1.5"/>
+<text x="948" y="357" font-size="17" font-weight="700" fill="#BA5707" text-anchor="end">100.00%</text>
+<text x="33" y="391" font-size="16" font-weight="600" fill="#006E67" text-anchor="start">Spectral grouping</text>
+<path d="M835.0,385 H835.0" stroke="#006E67" stroke-width="4" stroke-linecap="round"/>
+<circle cx="835.0" cy="385" r="7" fill="#006E67" stroke="#fff" stroke-width="1.5"/>
+<text x="948" y="391" font-size="17" font-weight="700" fill="#006E67" text-anchor="end">100.00%</text>
+<rect x="23" y="413" width="934" height="29" rx="5" fill="#e8eef5"/>
+<text x="33" y="433" font-size="16" font-weight="700" fill="#182b41" text-anchor="start">Step 320   /   quarter cue · exploratory</text>
+<text x="33" y="473" font-size="16" font-weight="600" fill="#65768E" text-anchor="start">Baseline</text>
+<path d="M331.4599609375,467 H374.794921875" stroke="#65768E" stroke-width="4" stroke-linecap="round"/>
+<circle cx="357.3388671875" cy="467" r="7" fill="#65768E" stroke="#fff" stroke-width="1.5"/>
+<text x="948" y="473" font-size="17" font-weight="700" fill="#65768E" text-anchor="end">90.45%</text>
+<text x="33" y="507" font-size="16" font-weight="600" fill="#BA5707" text-anchor="start">Exact grouping</text>
+<path d="M539.58984375,501 H595.1318359375" stroke="#BA5707" stroke-width="4" stroke-linecap="round"/>
+<circle cx="562.783203125" cy="501" r="7" fill="#BA5707" stroke="#fff" stroke-width="1.5"/>
+<text x="948" y="507" font-size="17" font-weight="700" fill="#BA5707" text-anchor="end">94.56%</text>
+<text x="33" y="541" font-size="16" font-weight="600" fill="#006E67" text-anchor="start">Spectral grouping</text>
+<path d="M643.9599609375,535 H738.564453125" stroke="#006E67" stroke-width="4" stroke-linecap="round"/>
+<circle cx="701.5771484375" cy="535" r="7" fill="#006E67" stroke="#fff" stroke-width="1.5"/>
+<text x="948" y="541" font-size="17" font-weight="700" fill="#006E67" text-anchor="end">97.33%</text>
+<text x="32" y="588" font-size="15" font-weight="400" fill="#526476" text-anchor="start">The axis starts at 88%. With the cue removed, all three methods scored 50% (chance).</text>
+</g></svg>

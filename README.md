@@ -2,18 +2,23 @@
 
 **Which differences can a predictive model safely ignore?** Two observations can look different and behave identically. Others look identical until an action reveals what changed. This project studies how training pairs, eigenvectors and predictive memory affect that distinction.
 
+## Four switches
+
+A [1,009,088-parameter JEPA](jepa/README.md) predicts the response of a switch after its cue disappears. Spectral grouping improved early accuracy from 97.60% to 99.79%. All methods reached 100% at the final checkpoint. A separate exploratory test found a larger advantage when the cue was dimmed. See the [protocol](jepa/PROTOCOL.md) and [all 15 runs](jepa/results/four-switches.json).
+
 ## Start here
 
 | Goal | Open |
 |---|---|
-| Run the small JEPA experiment | [Notebook with recorded outputs](jepa_context_experiment.ipynb) |
+| Train and evaluate the million-parameter model | [CPU instructions and results](jepa/README.md) |
+| Run the four-pattern experiment | [Notebook with recorded outputs](jepa_context_experiment.ipynb) |
 | Follow the proof from contexts to eigenvectors | [Contextual equivalence](docs/context.md) |
 | Find an earlier proof, study, or experiment | [Index of 233 research documents](RESEARCH_INDEX.md) |
 | Look up an R-number | [Quantum study register](docs/quantum-index.md) and [four proof notes](docs/quantum.md) |
 | Compare DINOv2 with JEPA | [Visual features, PCA and alignment](docs/dinov2.md) |
 | Check archive provenance | [Inventory and publication edits](ARCHIVE.md) |
 
-## Reproduce the experiment
+## Reproduce the four-pattern experiment
 
 Use Python 3.12 with NumPy and Jupyter. From the repository root run
 
@@ -28,6 +33,6 @@ The spectral method recovered the intended grouping in all 24 constructed tables
 
 ## Mathematical archive
 
-The [quantum-computation collection](research/bqp-cancellation-geometry/README.md) and [Sudoku and exact-one collection](research/bqp-cancellation-geometry/sudoku/README.md) preserve the earlier proof drafts, experiments, software and results with their original directory structure. The notebook dependencies cover only the JEPA experiment. Individual archive documents describe their own environments.
+The [quantum-computation collection](research/bqp-cancellation-geometry/README.md) and [Sudoku and exact-one collection](research/bqp-cancellation-geometry/sudoku/README.md) preserve the earlier proof drafts, experiments, software and results with their original directory structure. The root requirements cover the two JEPA experiments. Individual archive documents describe their own environments.
 
 Read the [joint proof audit](research/bqp-cancellation-geometry/joint_proof_audit.md) and [latest universal proof attempt](research/bqp-cancellation-geometry/sudoku/universal_attempt.md) alongside the individual results. Neither P versus NP nor P versus BQP is settled by this work.
