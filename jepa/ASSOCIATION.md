@@ -92,6 +92,8 @@ We added an [exploratory location search](assoc_shift.py) without rereading old 
 
 The [fresh location test](assoc_transfer.py) used another 80 sources with 3, 4, 6 and 8 groups. The destination differed from the original location and was hidden from the matcher. Shift search on JEPA directions put the right memory first in 79/80 cases. Its 55 accepted answers were correct. All 20 fresh eight-group examples were withheld. This search only covers the four quadrant positions in the simulator.
 
+The [motion follow-up](MOTION.md) replaces the fixed search with learned transformations and tests how predictions change after conflicting evidence.
+
 ## What this establishes
 
 The experiment demonstrates content-based lookup and selective updates from new batches of events in a controlled setting. The system needs an encoder-specific memory bank, a clean reference for each event, a response pattern that persists and enough samples to estimate its geometry. It has not demonstrated recognition of single unrelated observations, natural images or semantic connections between different domains.

@@ -2,6 +2,10 @@
 
 **Which differences can a predictive model safely ignore?** Two observations can look different and behave identically. Others look identical until an action reveals what changed. This project studies how training pairs, eigenvectors and predictive memory affect that distinction.
 
+## Can a model learn motion and revise a prediction?
+
+The [motion study](jepa/MOTION.md) learned four operations from paired examples and combined them into 16 transformations. On 240 transformed returns, frozen JEPA features yielded 166 correct links using learned maps and 165 using programmed maps in the same coordinates. The pixel version made 181 correct links and one false link on 80 decoys. A separate test asks how quickly a prediction should change after a surprise.
+
 ## Can a new observation resolve an old question without an ID?
 
 The [associative memory experiment](jepa/ASSOCIATION.md) ranked the intended memory first on 45 of 45 returning patterns. The JEPA matcher accepted 35 links, rejected all 180 decoys and left ten returns open. The report compares the same math on pixel changes, tests different group counts and investigates location shifts.
