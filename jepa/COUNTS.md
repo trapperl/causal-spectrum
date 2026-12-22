@@ -51,7 +51,7 @@ With four views the eight-outcome models assigned 98.66% of new events to the co
 ## Where the estimator can mislead
 
 - **Uneven responses.** We varied the angular spacings and made the most frequent group four times as likely as the rarest. At 0.25, exact counts fell to 13/20, 20/20 and 13/20 for three, four and eight outcomes. At 0.50 these fell to 0/20, 3/20 and 0/20. This follow-up changed both spacing and frequency.
-- **Continuous variation.** When every angle was possible, there were no discrete groups. At 0.25 the algorithm returned three groups six times and five groups fourteen times. The largest eigenvalue gap can reflect smooth geometry. A reliable future model needs a way to decline to report a discrete count.
+- **Continuous variation.** When every angle was possible, there were no discrete groups. At 0.25 the algorithm returned three groups six times and five groups fourteen times. The largest eigenvalue gap can reflect smooth geometry. The [adaptive observation experiment](STOPPING.md) tests whether repeatability can teach the system when to withhold a count.
 - **Raw images.** At 0.25 the same estimator on pixel changes found the correct count in 19/20, 20/20 and 20/20 trials. At 0.50 both pixels and hidden features missed eight every time. These trials provide little evidence that the frozen network improves counting over pixels.
 
 ## How the project mathematics enters
