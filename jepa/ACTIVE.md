@@ -4,6 +4,8 @@
 
 [Protocol](ACTIVE_PROTOCOL.md) · [All comparisons](results/active.json) · [Decisions](results/active-decisions.json) · [Audit](results/active-audit.json) · [Later observations](results/active-revisit.json) · [Reproduce](#reproduce)
 
+The [persistent memory experiment](MEMORY.md) follows the 225 unresolved cases across six later opportunities with a limited measurement budget.
+
 ## A test where one sensor cannot settle the question
 
 Each of 180 simulated scenes contains 512 different events. A sensor shows either each event's precise angle on a circle, or the center of the sector the angle falls in. The latter gives 3, 4 or 8 discrete outcomes. Sensor B uses a different visual pattern and location. We ran three matched versions of every scene.

@@ -2,6 +2,10 @@
 
 **Which differences can a predictive model safely ignore?** Two observations can look different and behave identically. Others look identical until an action reveals what changed. This project studies how training pairs, eigenvectors and predictive memory affect that distinction.
 
+## Which open questions deserve a second look?
+
+A [persistent observation memory](jepa/MEMORY.md) retained 225 unresolved cases across process restarts. With 45 new readings it recovered 32.39 of 45 missing counts on average over all 720 orders of six opportunities. The strongest rule waited for the clearest conditions and used the learned ranking, recovering 37 on average. The report compares timing, angular features, the length of stored history and the cost of a larger budget.
+
 ## When should the model change perspective?
 
 In the [two-sensor experiment](jepa/ACTIVE.md), a learned controller chose when to repeat a measurement, switch sensors or pause. It recovered **315 of 360** discrete counts and withheld a count on all 180 continuous controls. The experiment traces all 45 unresolved cases to premature pauses or sensor choices. A later session with clearer readings recovered those 45 at additional cost.
