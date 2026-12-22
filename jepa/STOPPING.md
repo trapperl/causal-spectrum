@@ -8,6 +8,8 @@
 
 For the middle example, the system proposed **3, 3, then 8** groups. It rejected the first two proposals because the evidence was weak. On the fourth view the score reached 0.45, clearing the learned cutoff of 0.4300. All three examples use teacher seed 11 and display 0.
 
+The [two-sensor follow-up](ACTIVE.md) lets the system change perspective or stop spending its budget while a count remains unresolved.
+
 ## What did it learn?
 
 We supplied the [shared-context mathematics](../docs/context.md), a frozen JEPA encoder, and a schedule for checking the evidence. The system learned **one stopping threshold** from the repeatability of its own groupings. The encoder weights stayed fixed.

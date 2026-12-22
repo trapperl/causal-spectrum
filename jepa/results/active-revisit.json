@@ -1,0 +1,4501 @@
+{
+  "sigma": 0.1,
+  "threshold": 0.43001548218836866,
+  "fresh_stream": 75206,
+  "summary": {
+    "direct": {
+      "n": 16,
+      "recovered": 16,
+      "failed": 0,
+      "false": 0,
+      "withheld": 0,
+      "extra_cost": 16,
+      "mean_extra_cost": 1.0,
+      "switches": 0
+    },
+    "hidden": {
+      "n": 29,
+      "recovered": 29,
+      "failed": 0,
+      "false": 0,
+      "withheld": 0,
+      "extra_cost": 87,
+      "mean_extra_cost": 3.0,
+      "switches": 29
+    },
+    "continuous": {
+      "n": 180,
+      "recovered": 0,
+      "failed": 0,
+      "false": 0,
+      "withheld": 180,
+      "extra_cost": 540,
+      "mean_extra_cost": 3.0,
+      "switches": 180
+    },
+    "all": {
+      "n": 225,
+      "recovered": 45,
+      "failed": 0,
+      "false": 0,
+      "withheld": 180,
+      "extra_cost": 643,
+      "mean_extra_cost": 2.8577777777777778,
+      "switches": 209
+    }
+  },
+  "records": [
+    {
+      "seed": 11,
+      "display": 0,
+      "k": 3,
+      "sigma_a": 0.15,
+      "family": "continuous",
+      "prior_cost": 3,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.15041797813174534,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.14605505915838074,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 11,
+      "display": 0,
+      "k": 3,
+      "sigma_a": 0.38,
+      "family": "continuous",
+      "prior_cost": 5,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.15058741121635977,
+        "proposed": 9
+      },
+      "b": {
+        "strength": 0.1541848271840126,
+        "proposed": 9
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 11,
+      "display": 0,
+      "k": 3,
+      "sigma_a": 0.5,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.1638837424029726,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.1485021685677944,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 11,
+      "display": 0,
+      "k": 4,
+      "sigma_a": 0.15,
+      "family": "continuous",
+      "prior_cost": 3,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.1521119009929066,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.15584836676991431,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 11,
+      "display": 0,
+      "k": 4,
+      "sigma_a": 0.38,
+      "family": "continuous",
+      "prior_cost": 5,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.17038522370484777,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.1752496371404828,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 11,
+      "display": 0,
+      "k": 4,
+      "sigma_a": 0.5,
+      "family": "continuous",
+      "prior_cost": 5,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.15266928339894553,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.1574098916684843,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 11,
+      "display": 0,
+      "k": 8,
+      "sigma_a": 0.15,
+      "family": "continuous",
+      "prior_cost": 3,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.14730250607418932,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.17706784621096222,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 11,
+      "display": 0,
+      "k": 8,
+      "sigma_a": 0.38,
+      "family": "hidden",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "recovered",
+      "a": {
+        "strength": 0.14687244053948068,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.8215447429405928,
+        "proposed": 8
+      },
+      "decision": 8,
+      "extra_cost": 3
+    },
+    {
+      "seed": 11,
+      "display": 0,
+      "k": 8,
+      "sigma_a": 0.38,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.14687244053948068,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.1400522295563541,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 11,
+      "display": 0,
+      "k": 8,
+      "sigma_a": 0.5,
+      "family": "direct",
+      "prior_cost": 6,
+      "prior_early": true,
+      "outcome": "recovered",
+      "a": {
+        "strength": 0.8284118046472113,
+        "proposed": 8
+      },
+      "b": null,
+      "decision": 8,
+      "extra_cost": 1
+    },
+    {
+      "seed": 11,
+      "display": 0,
+      "k": 8,
+      "sigma_a": 0.5,
+      "family": "hidden",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "recovered",
+      "a": {
+        "strength": 0.1393263253988068,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.8227475372785972,
+        "proposed": 8
+      },
+      "decision": 8,
+      "extra_cost": 3
+    },
+    {
+      "seed": 11,
+      "display": 0,
+      "k": 8,
+      "sigma_a": 0.5,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.1393263253988068,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.12706150265363125,
+        "proposed": 9
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 11,
+      "display": 1,
+      "k": 3,
+      "sigma_a": 0.15,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.14828785064768962,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.15837700198979543,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 11,
+      "display": 1,
+      "k": 3,
+      "sigma_a": 0.38,
+      "family": "continuous",
+      "prior_cost": 3,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.14291963497547955,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.12755221215367674,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 11,
+      "display": 1,
+      "k": 3,
+      "sigma_a": 0.5,
+      "family": "continuous",
+      "prior_cost": 5,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.13360027313774475,
+        "proposed": 9
+      },
+      "b": {
+        "strength": 0.139583861154013,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 11,
+      "display": 1,
+      "k": 4,
+      "sigma_a": 0.15,
+      "family": "continuous",
+      "prior_cost": 3,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.16763570122896676,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.1612093264751846,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 11,
+      "display": 1,
+      "k": 4,
+      "sigma_a": 0.38,
+      "family": "continuous",
+      "prior_cost": 5,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.12320251695589868,
+        "proposed": 9
+      },
+      "b": {
+        "strength": 0.11175301008000205,
+        "proposed": 6
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 11,
+      "display": 1,
+      "k": 4,
+      "sigma_a": 0.5,
+      "family": "continuous",
+      "prior_cost": 3,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.18075932215221374,
+        "proposed": 9
+      },
+      "b": {
+        "strength": 0.18544681131336777,
+        "proposed": 9
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 11,
+      "display": 1,
+      "k": 8,
+      "sigma_a": 0.15,
+      "family": "continuous",
+      "prior_cost": 3,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.14052182599348073,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.14075301070625124,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 11,
+      "display": 1,
+      "k": 8,
+      "sigma_a": 0.38,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.14462019243721025,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.1523918555528362,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 11,
+      "display": 1,
+      "k": 8,
+      "sigma_a": 0.5,
+      "family": "hidden",
+      "prior_cost": 5,
+      "prior_early": true,
+      "outcome": "recovered",
+      "a": {
+        "strength": 0.15518369464803172,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.8081671741526324,
+        "proposed": 8
+      },
+      "decision": 8,
+      "extra_cost": 3
+    },
+    {
+      "seed": 11,
+      "display": 1,
+      "k": 8,
+      "sigma_a": 0.5,
+      "family": "continuous",
+      "prior_cost": 5,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.15518369464803172,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.14751444419559157,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 11,
+      "display": 2,
+      "k": 3,
+      "sigma_a": 0.15,
+      "family": "continuous",
+      "prior_cost": 5,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.13858225728563944,
+        "proposed": 6
+      },
+      "b": {
+        "strength": 0.12879982016893687,
+        "proposed": 6
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 11,
+      "display": 2,
+      "k": 3,
+      "sigma_a": 0.38,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.11723906628759806,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.14642435180336666,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 11,
+      "display": 2,
+      "k": 3,
+      "sigma_a": 0.5,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.17664696432642824,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.1738306366400535,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 11,
+      "display": 2,
+      "k": 4,
+      "sigma_a": 0.15,
+      "family": "continuous",
+      "prior_cost": 3,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.1571108233117673,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.13518942860789596,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 11,
+      "display": 2,
+      "k": 4,
+      "sigma_a": 0.38,
+      "family": "continuous",
+      "prior_cost": 3,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.14211010329576834,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.1590289208762809,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 11,
+      "display": 2,
+      "k": 4,
+      "sigma_a": 0.5,
+      "family": "continuous",
+      "prior_cost": 5,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.17006886046803532,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.15363631028523916,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 11,
+      "display": 2,
+      "k": 8,
+      "sigma_a": 0.15,
+      "family": "hidden",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "recovered",
+      "a": {
+        "strength": 0.17750054428456452,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.8259691013715029,
+        "proposed": 8
+      },
+      "decision": 8,
+      "extra_cost": 3
+    },
+    {
+      "seed": 11,
+      "display": 2,
+      "k": 8,
+      "sigma_a": 0.15,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.17750054428456452,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.1711839706752052,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 11,
+      "display": 2,
+      "k": 8,
+      "sigma_a": 0.38,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.11779916744003144,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.13115400946743183,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 11,
+      "display": 2,
+      "k": 8,
+      "sigma_a": 0.5,
+      "family": "direct",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "recovered",
+      "a": {
+        "strength": 0.8276565510355142,
+        "proposed": 8
+      },
+      "b": null,
+      "decision": 8,
+      "extra_cost": 1
+    },
+    {
+      "seed": 11,
+      "display": 2,
+      "k": 8,
+      "sigma_a": 0.5,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.13700586522495806,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.1400768201470488,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 11,
+      "display": 3,
+      "k": 3,
+      "sigma_a": 0.15,
+      "family": "continuous",
+      "prior_cost": 5,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.14335786471640222,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.16193840713340402,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 11,
+      "display": 3,
+      "k": 3,
+      "sigma_a": 0.38,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.11241801384032857,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.1267891302794985,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 11,
+      "display": 3,
+      "k": 3,
+      "sigma_a": 0.5,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.14333637535598764,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.137990436826109,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 11,
+      "display": 3,
+      "k": 4,
+      "sigma_a": 0.15,
+      "family": "continuous",
+      "prior_cost": 3,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.16000907163900924,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.16752260514242956,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 11,
+      "display": 3,
+      "k": 4,
+      "sigma_a": 0.38,
+      "family": "continuous",
+      "prior_cost": 5,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.16526162514335657,
+        "proposed": 9
+      },
+      "b": {
+        "strength": 0.13821462206427937,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 11,
+      "display": 3,
+      "k": 4,
+      "sigma_a": 0.5,
+      "family": "continuous",
+      "prior_cost": 5,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.1362285515384094,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.13981584865883417,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 11,
+      "display": 3,
+      "k": 8,
+      "sigma_a": 0.15,
+      "family": "continuous",
+      "prior_cost": 5,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.1716431785954528,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.16439099424344444,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 11,
+      "display": 3,
+      "k": 8,
+      "sigma_a": 0.38,
+      "family": "hidden",
+      "prior_cost": 5,
+      "prior_early": true,
+      "outcome": "recovered",
+      "a": {
+        "strength": 0.13273838303177832,
+        "proposed": 9
+      },
+      "b": {
+        "strength": 0.8224555044170557,
+        "proposed": 8
+      },
+      "decision": 8,
+      "extra_cost": 3
+    },
+    {
+      "seed": 11,
+      "display": 3,
+      "k": 8,
+      "sigma_a": 0.38,
+      "family": "continuous",
+      "prior_cost": 5,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.13273838303177832,
+        "proposed": 9
+      },
+      "b": {
+        "strength": 0.13321318840133978,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 11,
+      "display": 3,
+      "k": 8,
+      "sigma_a": 0.5,
+      "family": "direct",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "recovered",
+      "a": {
+        "strength": 0.8350701840692794,
+        "proposed": 8
+      },
+      "b": null,
+      "decision": 8,
+      "extra_cost": 1
+    },
+    {
+      "seed": 11,
+      "display": 3,
+      "k": 8,
+      "sigma_a": 0.5,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.17301361829052386,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.18015511972301074,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 22,
+      "display": 0,
+      "k": 3,
+      "sigma_a": 0.15,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.1425853729905311,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.13561824905578412,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 22,
+      "display": 0,
+      "k": 3,
+      "sigma_a": 0.38,
+      "family": "continuous",
+      "prior_cost": 3,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.1553717833874334,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.17882502045165294,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 22,
+      "display": 0,
+      "k": 3,
+      "sigma_a": 0.5,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.12238686221918216,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.12811676425852137,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 22,
+      "display": 0,
+      "k": 4,
+      "sigma_a": 0.15,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.14697432910066693,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.12938438851324924,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 22,
+      "display": 0,
+      "k": 4,
+      "sigma_a": 0.38,
+      "family": "continuous",
+      "prior_cost": 5,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.12979990786148704,
+        "proposed": 9
+      },
+      "b": {
+        "strength": 0.1293950795984375,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 22,
+      "display": 0,
+      "k": 4,
+      "sigma_a": 0.5,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.14142823666010834,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.15720878037761676,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 22,
+      "display": 0,
+      "k": 8,
+      "sigma_a": 0.15,
+      "family": "hidden",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "recovered",
+      "a": {
+        "strength": 0.13558604238227173,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.8123736810674134,
+        "proposed": 8
+      },
+      "decision": 8,
+      "extra_cost": 3
+    },
+    {
+      "seed": 22,
+      "display": 0,
+      "k": 8,
+      "sigma_a": 0.15,
+      "family": "continuous",
+      "prior_cost": 5,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.13558604238227173,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.15812954518100097,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 22,
+      "display": 0,
+      "k": 8,
+      "sigma_a": 0.38,
+      "family": "hidden",
+      "prior_cost": 5,
+      "prior_early": true,
+      "outcome": "recovered",
+      "a": {
+        "strength": 0.14306012254944805,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.8212936331833272,
+        "proposed": 8
+      },
+      "decision": 8,
+      "extra_cost": 3
+    },
+    {
+      "seed": 22,
+      "display": 0,
+      "k": 8,
+      "sigma_a": 0.38,
+      "family": "continuous",
+      "prior_cost": 5,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.14306012254944805,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.14172483931435648,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 22,
+      "display": 0,
+      "k": 8,
+      "sigma_a": 0.5,
+      "family": "direct",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "recovered",
+      "a": {
+        "strength": 0.8046208013552871,
+        "proposed": 8
+      },
+      "b": null,
+      "decision": 8,
+      "extra_cost": 1
+    },
+    {
+      "seed": 22,
+      "display": 0,
+      "k": 8,
+      "sigma_a": 0.5,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.14703223014334976,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.1638346935990973,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 22,
+      "display": 1,
+      "k": 3,
+      "sigma_a": 0.15,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.1539475895044734,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.14305828584495367,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 22,
+      "display": 1,
+      "k": 3,
+      "sigma_a": 0.38,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.11445003067517706,
+        "proposed": 11
+      },
+      "b": {
+        "strength": 0.11797723025962256,
+        "proposed": 11
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 22,
+      "display": 1,
+      "k": 3,
+      "sigma_a": 0.5,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.1435248483907139,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.13650201303164755,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 22,
+      "display": 1,
+      "k": 4,
+      "sigma_a": 0.15,
+      "family": "continuous",
+      "prior_cost": 3,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.12178570347437023,
+        "proposed": 9
+      },
+      "b": {
+        "strength": 0.13401427391527226,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 22,
+      "display": 1,
+      "k": 4,
+      "sigma_a": 0.38,
+      "family": "continuous",
+      "prior_cost": 5,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.16802839537351488,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.14221172357766726,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 22,
+      "display": 1,
+      "k": 4,
+      "sigma_a": 0.5,
+      "family": "continuous",
+      "prior_cost": 5,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.16776443679819342,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.15013219405359524,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 22,
+      "display": 1,
+      "k": 8,
+      "sigma_a": 0.15,
+      "family": "hidden",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "recovered",
+      "a": {
+        "strength": 0.15063304142522782,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.807724656564912,
+        "proposed": 8
+      },
+      "decision": 8,
+      "extra_cost": 3
+    },
+    {
+      "seed": 22,
+      "display": 1,
+      "k": 8,
+      "sigma_a": 0.15,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.15063304142522782,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.14882569738727813,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 22,
+      "display": 1,
+      "k": 8,
+      "sigma_a": 0.38,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.1219119920657421,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.12902592298440319,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 22,
+      "display": 1,
+      "k": 8,
+      "sigma_a": 0.5,
+      "family": "hidden",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "recovered",
+      "a": {
+        "strength": 0.15240370434055295,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.8145939658293552,
+        "proposed": 8
+      },
+      "decision": 8,
+      "extra_cost": 3
+    },
+    {
+      "seed": 22,
+      "display": 1,
+      "k": 8,
+      "sigma_a": 0.5,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.15240370434055295,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.1472608068432531,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 22,
+      "display": 2,
+      "k": 3,
+      "sigma_a": 0.15,
+      "family": "continuous",
+      "prior_cost": 3,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.15199009195458468,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.12161934426287202,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 22,
+      "display": 2,
+      "k": 3,
+      "sigma_a": 0.38,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.15069336204851214,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.13210190830730872,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 22,
+      "display": 2,
+      "k": 3,
+      "sigma_a": 0.5,
+      "family": "continuous",
+      "prior_cost": 5,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.11723825321317916,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.1503212998834098,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 22,
+      "display": 2,
+      "k": 4,
+      "sigma_a": 0.15,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.1429671390122187,
+        "proposed": 6
+      },
+      "b": {
+        "strength": 0.12585792640326954,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 22,
+      "display": 2,
+      "k": 4,
+      "sigma_a": 0.38,
+      "family": "continuous",
+      "prior_cost": 3,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.19046582416380897,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.17411577554637359,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 22,
+      "display": 2,
+      "k": 4,
+      "sigma_a": 0.5,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.1379254278013471,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.14492224277106885,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 22,
+      "display": 2,
+      "k": 8,
+      "sigma_a": 0.15,
+      "family": "hidden",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "recovered",
+      "a": {
+        "strength": 0.15177024762092778,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.8110755017383722,
+        "proposed": 8
+      },
+      "decision": 8,
+      "extra_cost": 3
+    },
+    {
+      "seed": 22,
+      "display": 2,
+      "k": 8,
+      "sigma_a": 0.15,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.15177024762092778,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.14619058314109257,
+        "proposed": 9
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 22,
+      "display": 2,
+      "k": 8,
+      "sigma_a": 0.38,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.1363096485402353,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.1297263217360819,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 22,
+      "display": 2,
+      "k": 8,
+      "sigma_a": 0.5,
+      "family": "direct",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "recovered",
+      "a": {
+        "strength": 0.8204140351900886,
+        "proposed": 8
+      },
+      "b": null,
+      "decision": 8,
+      "extra_cost": 1
+    },
+    {
+      "seed": 22,
+      "display": 2,
+      "k": 8,
+      "sigma_a": 0.5,
+      "family": "hidden",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "recovered",
+      "a": {
+        "strength": 0.14849967912559597,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.8363980871319521,
+        "proposed": 8
+      },
+      "decision": 8,
+      "extra_cost": 3
+    },
+    {
+      "seed": 22,
+      "display": 2,
+      "k": 8,
+      "sigma_a": 0.5,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.14849967912559597,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.14720864007090118,
+        "proposed": 9
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 22,
+      "display": 3,
+      "k": 3,
+      "sigma_a": 0.15,
+      "family": "continuous",
+      "prior_cost": 3,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.15026113806234337,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.13984471982450403,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 22,
+      "display": 3,
+      "k": 3,
+      "sigma_a": 0.38,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.13850399702664912,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.14761774313237197,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 22,
+      "display": 3,
+      "k": 3,
+      "sigma_a": 0.5,
+      "family": "continuous",
+      "prior_cost": 5,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.1477805805340553,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.1396338271864116,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 22,
+      "display": 3,
+      "k": 4,
+      "sigma_a": 0.15,
+      "family": "continuous",
+      "prior_cost": 3,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.13650769960392795,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.14439267399832145,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 22,
+      "display": 3,
+      "k": 4,
+      "sigma_a": 0.38,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.13181084963180978,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.12597165084813716,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 22,
+      "display": 3,
+      "k": 4,
+      "sigma_a": 0.5,
+      "family": "continuous",
+      "prior_cost": 5,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.14679903810796713,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.1450407323114694,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 22,
+      "display": 3,
+      "k": 8,
+      "sigma_a": 0.15,
+      "family": "continuous",
+      "prior_cost": 3,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.1302151138171077,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.12875189159323885,
+        "proposed": 6
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 22,
+      "display": 3,
+      "k": 8,
+      "sigma_a": 0.38,
+      "family": "continuous",
+      "prior_cost": 5,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.11486939971386667,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.11560968454530518,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 22,
+      "display": 3,
+      "k": 8,
+      "sigma_a": 0.5,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.138931914986698,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.1755661894284467,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 33,
+      "display": 0,
+      "k": 3,
+      "sigma_a": 0.15,
+      "family": "continuous",
+      "prior_cost": 3,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.17565479238378984,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.15632095756392267,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 33,
+      "display": 0,
+      "k": 3,
+      "sigma_a": 0.38,
+      "family": "continuous",
+      "prior_cost": 5,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.14857632549936362,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.14317616461323512,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 33,
+      "display": 0,
+      "k": 3,
+      "sigma_a": 0.5,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.14327540583116016,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.15693099685789397,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 33,
+      "display": 0,
+      "k": 4,
+      "sigma_a": 0.15,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.1409350917115103,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.14289736084416083,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 33,
+      "display": 0,
+      "k": 4,
+      "sigma_a": 0.38,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.14253430852504256,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.13299356788939493,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 33,
+      "display": 0,
+      "k": 4,
+      "sigma_a": 0.5,
+      "family": "continuous",
+      "prior_cost": 5,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.1250242725005805,
+        "proposed": 9
+      },
+      "b": {
+        "strength": 0.14423278913169363,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 33,
+      "display": 0,
+      "k": 8,
+      "sigma_a": 0.15,
+      "family": "hidden",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "recovered",
+      "a": {
+        "strength": 0.1572066545233703,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.8208225338341811,
+        "proposed": 8
+      },
+      "decision": 8,
+      "extra_cost": 3
+    },
+    {
+      "seed": 33,
+      "display": 0,
+      "k": 8,
+      "sigma_a": 0.15,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.1572066545233703,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.15595470574587988,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 33,
+      "display": 0,
+      "k": 8,
+      "sigma_a": 0.38,
+      "family": "hidden",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "recovered",
+      "a": {
+        "strength": 0.16669550338307848,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.8184882484969955,
+        "proposed": 8
+      },
+      "decision": 8,
+      "extra_cost": 3
+    },
+    {
+      "seed": 33,
+      "display": 0,
+      "k": 8,
+      "sigma_a": 0.38,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.16669550338307848,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.15453763688378352,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 33,
+      "display": 0,
+      "k": 8,
+      "sigma_a": 0.5,
+      "family": "direct",
+      "prior_cost": 6,
+      "prior_early": true,
+      "outcome": "recovered",
+      "a": {
+        "strength": 0.8221768655920311,
+        "proposed": 8
+      },
+      "b": null,
+      "decision": 8,
+      "extra_cost": 1
+    },
+    {
+      "seed": 33,
+      "display": 0,
+      "k": 8,
+      "sigma_a": 0.5,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.13661133647226414,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.14333353073456184,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 33,
+      "display": 1,
+      "k": 3,
+      "sigma_a": 0.15,
+      "family": "continuous",
+      "prior_cost": 3,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.14564657806132297,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.13325322831356423,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 33,
+      "display": 1,
+      "k": 3,
+      "sigma_a": 0.38,
+      "family": "continuous",
+      "prior_cost": 3,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.1490955562514958,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.15275644035296337,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 33,
+      "display": 1,
+      "k": 3,
+      "sigma_a": 0.5,
+      "family": "continuous",
+      "prior_cost": 5,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.1414912576233751,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.1572533244049824,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 33,
+      "display": 1,
+      "k": 4,
+      "sigma_a": 0.15,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.1579083516077875,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.11706498054741166,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 33,
+      "display": 1,
+      "k": 4,
+      "sigma_a": 0.38,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.14348103079483587,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.1475106106554433,
+        "proposed": 9
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 33,
+      "display": 1,
+      "k": 4,
+      "sigma_a": 0.5,
+      "family": "continuous",
+      "prior_cost": 6,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.16102644693114748,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.15904327806489404,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 33,
+      "display": 1,
+      "k": 8,
+      "sigma_a": 0.15,
+      "family": "hidden",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "recovered",
+      "a": {
+        "strength": 0.1446853113367591,
+        "proposed": 9
+      },
+      "b": {
+        "strength": 0.8074893668992547,
+        "proposed": 8
+      },
+      "decision": 8,
+      "extra_cost": 3
+    },
+    {
+      "seed": 33,
+      "display": 1,
+      "k": 8,
+      "sigma_a": 0.15,
+      "family": "continuous",
+      "prior_cost": 6,
+      "prior_early": false,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.1446853113367591,
+        "proposed": 9
+      },
+      "b": {
+        "strength": 0.14924616432680204,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 33,
+      "display": 1,
+      "k": 8,
+      "sigma_a": 0.38,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.11651083695299436,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.13410254689111145,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 33,
+      "display": 1,
+      "k": 8,
+      "sigma_a": 0.5,
+      "family": "direct",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "recovered",
+      "a": {
+        "strength": 0.8240535123635345,
+        "proposed": 8
+      },
+      "b": null,
+      "decision": 8,
+      "extra_cost": 1
+    },
+    {
+      "seed": 33,
+      "display": 1,
+      "k": 8,
+      "sigma_a": 0.5,
+      "family": "hidden",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "recovered",
+      "a": {
+        "strength": 0.1478121662747694,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.814158941760916,
+        "proposed": 8
+      },
+      "decision": 8,
+      "extra_cost": 3
+    },
+    {
+      "seed": 33,
+      "display": 1,
+      "k": 8,
+      "sigma_a": 0.5,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.1478121662747694,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.15856668956170072,
+        "proposed": 9
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 33,
+      "display": 2,
+      "k": 3,
+      "sigma_a": 0.15,
+      "family": "continuous",
+      "prior_cost": 3,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.14758597825022668,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.14574115760466433,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 33,
+      "display": 2,
+      "k": 3,
+      "sigma_a": 0.38,
+      "family": "continuous",
+      "prior_cost": 3,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.11540317819128676,
+        "proposed": 9
+      },
+      "b": {
+        "strength": 0.1439862866089608,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 33,
+      "display": 2,
+      "k": 3,
+      "sigma_a": 0.5,
+      "family": "continuous",
+      "prior_cost": 5,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.1595551813089836,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.13865592211029493,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 33,
+      "display": 2,
+      "k": 4,
+      "sigma_a": 0.15,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.12197510104798875,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.1256570434314629,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 33,
+      "display": 2,
+      "k": 4,
+      "sigma_a": 0.38,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.18080737429330068,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.16795876057635956,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 33,
+      "display": 2,
+      "k": 4,
+      "sigma_a": 0.5,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.13199637170171097,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.12868984738130285,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 33,
+      "display": 2,
+      "k": 8,
+      "sigma_a": 0.15,
+      "family": "hidden",
+      "prior_cost": 3,
+      "prior_early": true,
+      "outcome": "recovered",
+      "a": {
+        "strength": 0.15199354868102144,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.8194486801124262,
+        "proposed": 8
+      },
+      "decision": 8,
+      "extra_cost": 3
+    },
+    {
+      "seed": 33,
+      "display": 2,
+      "k": 8,
+      "sigma_a": 0.15,
+      "family": "continuous",
+      "prior_cost": 3,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.15199354868102144,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.16249781203488955,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 33,
+      "display": 2,
+      "k": 8,
+      "sigma_a": 0.38,
+      "family": "direct",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "recovered",
+      "a": {
+        "strength": 0.8160429664383987,
+        "proposed": 8
+      },
+      "b": null,
+      "decision": 8,
+      "extra_cost": 1
+    },
+    {
+      "seed": 33,
+      "display": 2,
+      "k": 8,
+      "sigma_a": 0.38,
+      "family": "continuous",
+      "prior_cost": 5,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.14820218913481653,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.16273842531276422,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 33,
+      "display": 2,
+      "k": 8,
+      "sigma_a": 0.5,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.13838878934911436,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.15252689686461196,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 33,
+      "display": 3,
+      "k": 3,
+      "sigma_a": 0.15,
+      "family": "continuous",
+      "prior_cost": 5,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.16016883232959134,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.16966648397621914,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 33,
+      "display": 3,
+      "k": 3,
+      "sigma_a": 0.38,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.15563328788028352,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.13372317292339686,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 33,
+      "display": 3,
+      "k": 3,
+      "sigma_a": 0.5,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.15113587199565626,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.14036429709030745,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 33,
+      "display": 3,
+      "k": 4,
+      "sigma_a": 0.15,
+      "family": "continuous",
+      "prior_cost": 3,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.15791146967593328,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.1314113450496247,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 33,
+      "display": 3,
+      "k": 4,
+      "sigma_a": 0.38,
+      "family": "continuous",
+      "prior_cost": 5,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.1774167972080709,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.15309029591223433,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 33,
+      "display": 3,
+      "k": 4,
+      "sigma_a": 0.5,
+      "family": "continuous",
+      "prior_cost": 3,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.1416074559692998,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.14288111677156323,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 33,
+      "display": 3,
+      "k": 8,
+      "sigma_a": 0.15,
+      "family": "hidden",
+      "prior_cost": 5,
+      "prior_early": true,
+      "outcome": "recovered",
+      "a": {
+        "strength": 0.11741434115606464,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.812288134016975,
+        "proposed": 8
+      },
+      "decision": 8,
+      "extra_cost": 3
+    },
+    {
+      "seed": 33,
+      "display": 3,
+      "k": 8,
+      "sigma_a": 0.15,
+      "family": "continuous",
+      "prior_cost": 5,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.11741434115606464,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.15086964884254778,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 33,
+      "display": 3,
+      "k": 8,
+      "sigma_a": 0.38,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.1427154418198191,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.14942571170866314,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 33,
+      "display": 3,
+      "k": 8,
+      "sigma_a": 0.5,
+      "family": "direct",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "recovered",
+      "a": {
+        "strength": 0.8109210704651605,
+        "proposed": 8
+      },
+      "b": null,
+      "decision": 8,
+      "extra_cost": 1
+    },
+    {
+      "seed": 33,
+      "display": 3,
+      "k": 8,
+      "sigma_a": 0.5,
+      "family": "hidden",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "recovered",
+      "a": {
+        "strength": 0.13343654302538488,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.825289445606461,
+        "proposed": 8
+      },
+      "decision": 8,
+      "extra_cost": 3
+    },
+    {
+      "seed": 33,
+      "display": 3,
+      "k": 8,
+      "sigma_a": 0.5,
+      "family": "continuous",
+      "prior_cost": 5,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.13343654302538488,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.1411956169742502,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 44,
+      "display": 0,
+      "k": 3,
+      "sigma_a": 0.15,
+      "family": "continuous",
+      "prior_cost": 3,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.14065655327481907,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.1445148690751203,
+        "proposed": 9
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 44,
+      "display": 0,
+      "k": 3,
+      "sigma_a": 0.38,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.1553146501801591,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.1646250078778551,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 44,
+      "display": 0,
+      "k": 3,
+      "sigma_a": 0.5,
+      "family": "continuous",
+      "prior_cost": 5,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.16187379179774297,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.15983082708515906,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 44,
+      "display": 0,
+      "k": 4,
+      "sigma_a": 0.15,
+      "family": "continuous",
+      "prior_cost": 5,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.1295041673925531,
+        "proposed": 9
+      },
+      "b": {
+        "strength": 0.1394856280637473,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 44,
+      "display": 0,
+      "k": 4,
+      "sigma_a": 0.38,
+      "family": "continuous",
+      "prior_cost": 5,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.1450599360934085,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.142832070079302,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 44,
+      "display": 0,
+      "k": 4,
+      "sigma_a": 0.5,
+      "family": "continuous",
+      "prior_cost": 5,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.1110292078584667,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.13695307017846314,
+        "proposed": 9
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 44,
+      "display": 0,
+      "k": 8,
+      "sigma_a": 0.15,
+      "family": "continuous",
+      "prior_cost": 5,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.11089440071399032,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.10044186592450732,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 44,
+      "display": 0,
+      "k": 8,
+      "sigma_a": 0.38,
+      "family": "hidden",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "recovered",
+      "a": {
+        "strength": 0.15565857829536156,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.8247377650551139,
+        "proposed": 8
+      },
+      "decision": 8,
+      "extra_cost": 3
+    },
+    {
+      "seed": 44,
+      "display": 0,
+      "k": 8,
+      "sigma_a": 0.38,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.15565857829536156,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.1632299455129244,
+        "proposed": 9
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 44,
+      "display": 0,
+      "k": 8,
+      "sigma_a": 0.5,
+      "family": "direct",
+      "prior_cost": 3,
+      "prior_early": true,
+      "outcome": "recovered",
+      "a": {
+        "strength": 0.8120300039830426,
+        "proposed": 8
+      },
+      "b": null,
+      "decision": 8,
+      "extra_cost": 1
+    },
+    {
+      "seed": 44,
+      "display": 0,
+      "k": 8,
+      "sigma_a": 0.5,
+      "family": "continuous",
+      "prior_cost": 6,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.14023137998553747,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.1465569882600921,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 44,
+      "display": 1,
+      "k": 3,
+      "sigma_a": 0.15,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.13500673721815165,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.13714619976077552,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 44,
+      "display": 1,
+      "k": 3,
+      "sigma_a": 0.38,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.15054526396827772,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.17456593762955808,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 44,
+      "display": 1,
+      "k": 3,
+      "sigma_a": 0.5,
+      "family": "continuous",
+      "prior_cost": 5,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.1382585691757089,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.14264293337935163,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 44,
+      "display": 1,
+      "k": 4,
+      "sigma_a": 0.15,
+      "family": "continuous",
+      "prior_cost": 3,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.1557070767244212,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.172050062489848,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 44,
+      "display": 1,
+      "k": 4,
+      "sigma_a": 0.38,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.13318237520747012,
+        "proposed": 6
+      },
+      "b": {
+        "strength": 0.12171759447133823,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 44,
+      "display": 1,
+      "k": 4,
+      "sigma_a": 0.5,
+      "family": "continuous",
+      "prior_cost": 5,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.153693629801834,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.16380595261921993,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 44,
+      "display": 1,
+      "k": 8,
+      "sigma_a": 0.15,
+      "family": "continuous",
+      "prior_cost": 3,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.15264875043776804,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.14986421056142096,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 44,
+      "display": 1,
+      "k": 8,
+      "sigma_a": 0.38,
+      "family": "hidden",
+      "prior_cost": 5,
+      "prior_early": true,
+      "outcome": "recovered",
+      "a": {
+        "strength": 0.13664429714098641,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.7971494306079178,
+        "proposed": 8
+      },
+      "decision": 8,
+      "extra_cost": 3
+    },
+    {
+      "seed": 44,
+      "display": 1,
+      "k": 8,
+      "sigma_a": 0.38,
+      "family": "continuous",
+      "prior_cost": 5,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.13664429714098641,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.12277003395807393,
+        "proposed": 11
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 44,
+      "display": 1,
+      "k": 8,
+      "sigma_a": 0.5,
+      "family": "direct",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "recovered",
+      "a": {
+        "strength": 0.8120082623245578,
+        "proposed": 8
+      },
+      "b": null,
+      "decision": 8,
+      "extra_cost": 1
+    },
+    {
+      "seed": 44,
+      "display": 1,
+      "k": 8,
+      "sigma_a": 0.5,
+      "family": "hidden",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "recovered",
+      "a": {
+        "strength": 0.1353676967515926,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.8127725469544812,
+        "proposed": 8
+      },
+      "decision": 8,
+      "extra_cost": 3
+    },
+    {
+      "seed": 44,
+      "display": 1,
+      "k": 8,
+      "sigma_a": 0.5,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.1353676967515926,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.13887634994433512,
+        "proposed": 9
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 44,
+      "display": 2,
+      "k": 3,
+      "sigma_a": 0.15,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.13885494026349177,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.13881535444283272,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 44,
+      "display": 2,
+      "k": 3,
+      "sigma_a": 0.38,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.12838438866665658,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.12277989533874756,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 44,
+      "display": 2,
+      "k": 3,
+      "sigma_a": 0.5,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.1829193748574024,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.18573812508727472,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 44,
+      "display": 2,
+      "k": 4,
+      "sigma_a": 0.15,
+      "family": "continuous",
+      "prior_cost": 3,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.16730647788160669,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.16382465291838155,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 44,
+      "display": 2,
+      "k": 4,
+      "sigma_a": 0.38,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.1431173687053346,
+        "proposed": 9
+      },
+      "b": {
+        "strength": 0.1434895680706436,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 44,
+      "display": 2,
+      "k": 4,
+      "sigma_a": 0.5,
+      "family": "continuous",
+      "prior_cost": 5,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.12276887882318988,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.12330044539405371,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 44,
+      "display": 2,
+      "k": 8,
+      "sigma_a": 0.15,
+      "family": "hidden",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "recovered",
+      "a": {
+        "strength": 0.13844939129750355,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.8181728667503383,
+        "proposed": 8
+      },
+      "decision": 8,
+      "extra_cost": 3
+    },
+    {
+      "seed": 44,
+      "display": 2,
+      "k": 8,
+      "sigma_a": 0.15,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.13844939129750355,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.1346505319577147,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 44,
+      "display": 2,
+      "k": 8,
+      "sigma_a": 0.38,
+      "family": "continuous",
+      "prior_cost": 3,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.1347237462769555,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.13375734525022087,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 44,
+      "display": 2,
+      "k": 8,
+      "sigma_a": 0.5,
+      "family": "direct",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "recovered",
+      "a": {
+        "strength": 0.8268720798456812,
+        "proposed": 8
+      },
+      "b": null,
+      "decision": 8,
+      "extra_cost": 1
+    },
+    {
+      "seed": 44,
+      "display": 2,
+      "k": 8,
+      "sigma_a": 0.5,
+      "family": "hidden",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "recovered",
+      "a": {
+        "strength": 0.1441778012538813,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.8095087146041607,
+        "proposed": 8
+      },
+      "decision": 8,
+      "extra_cost": 3
+    },
+    {
+      "seed": 44,
+      "display": 2,
+      "k": 8,
+      "sigma_a": 0.5,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.1441778012538813,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.14976673093634085,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 44,
+      "display": 3,
+      "k": 3,
+      "sigma_a": 0.15,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.16517543346422492,
+        "proposed": 9
+      },
+      "b": {
+        "strength": 0.14603125597681665,
+        "proposed": 9
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 44,
+      "display": 3,
+      "k": 3,
+      "sigma_a": 0.38,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.15449222789040618,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.14919604958865018,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 44,
+      "display": 3,
+      "k": 3,
+      "sigma_a": 0.5,
+      "family": "continuous",
+      "prior_cost": 5,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.13581397234918247,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.16560993928528756,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 44,
+      "display": 3,
+      "k": 4,
+      "sigma_a": 0.15,
+      "family": "continuous",
+      "prior_cost": 3,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.13252254783162937,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.1515152461359765,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 44,
+      "display": 3,
+      "k": 4,
+      "sigma_a": 0.38,
+      "family": "continuous",
+      "prior_cost": 5,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.13435694812951693,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.15244450940412235,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 44,
+      "display": 3,
+      "k": 4,
+      "sigma_a": 0.5,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.15727310771304048,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.1391418118325421,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 44,
+      "display": 3,
+      "k": 8,
+      "sigma_a": 0.15,
+      "family": "continuous",
+      "prior_cost": 3,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.14133405368206298,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.14083882722886543,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 44,
+      "display": 3,
+      "k": 8,
+      "sigma_a": 0.38,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.15114057010823279,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.1604962812607439,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 44,
+      "display": 3,
+      "k": 8,
+      "sigma_a": 0.5,
+      "family": "hidden",
+      "prior_cost": 5,
+      "prior_early": true,
+      "outcome": "recovered",
+      "a": {
+        "strength": 0.15903211246130505,
+        "proposed": 9
+      },
+      "b": {
+        "strength": 0.8139872353754156,
+        "proposed": 8
+      },
+      "decision": 8,
+      "extra_cost": 3
+    },
+    {
+      "seed": 44,
+      "display": 3,
+      "k": 8,
+      "sigma_a": 0.5,
+      "family": "continuous",
+      "prior_cost": 5,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.15903211246130505,
+        "proposed": 9
+      },
+      "b": {
+        "strength": 0.15844414855382571,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 55,
+      "display": 0,
+      "k": 3,
+      "sigma_a": 0.15,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.1430442793078721,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.13813726258530995,
+        "proposed": 9
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 55,
+      "display": 0,
+      "k": 3,
+      "sigma_a": 0.38,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.1366394228786752,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.12915159980161012,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 55,
+      "display": 0,
+      "k": 3,
+      "sigma_a": 0.5,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.15392745337757097,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.14972484325682311,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 55,
+      "display": 0,
+      "k": 4,
+      "sigma_a": 0.15,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.13557030399635717,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.14211878553153812,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 55,
+      "display": 0,
+      "k": 4,
+      "sigma_a": 0.38,
+      "family": "continuous",
+      "prior_cost": 5,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.15281560355556417,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.15146615172611094,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 55,
+      "display": 0,
+      "k": 4,
+      "sigma_a": 0.5,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.13105280450059126,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.1662319602152439,
+        "proposed": 9
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 55,
+      "display": 0,
+      "k": 8,
+      "sigma_a": 0.15,
+      "family": "continuous",
+      "prior_cost": 3,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.14886929307968477,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.14762679621496877,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 55,
+      "display": 0,
+      "k": 8,
+      "sigma_a": 0.38,
+      "family": "hidden",
+      "prior_cost": 5,
+      "prior_early": true,
+      "outcome": "recovered",
+      "a": {
+        "strength": 0.1224233169004954,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.8221244299922307,
+        "proposed": 8
+      },
+      "decision": 8,
+      "extra_cost": 3
+    },
+    {
+      "seed": 55,
+      "display": 0,
+      "k": 8,
+      "sigma_a": 0.38,
+      "family": "continuous",
+      "prior_cost": 7,
+      "prior_early": false,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.1224233169004954,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.1277475791641811,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 55,
+      "display": 0,
+      "k": 8,
+      "sigma_a": 0.5,
+      "family": "direct",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "recovered",
+      "a": {
+        "strength": 0.8220958832659052,
+        "proposed": 8
+      },
+      "b": null,
+      "decision": 8,
+      "extra_cost": 1
+    },
+    {
+      "seed": 55,
+      "display": 0,
+      "k": 8,
+      "sigma_a": 0.5,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.13965483213154206,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.13381939751116,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 55,
+      "display": 1,
+      "k": 3,
+      "sigma_a": 0.15,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.15995900627111115,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.17550716743691674,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 55,
+      "display": 1,
+      "k": 3,
+      "sigma_a": 0.38,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.16612459262484613,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.1787380198598313,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 55,
+      "display": 1,
+      "k": 3,
+      "sigma_a": 0.5,
+      "family": "continuous",
+      "prior_cost": 5,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.14983706347104653,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.14745273264367387,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 55,
+      "display": 1,
+      "k": 4,
+      "sigma_a": 0.15,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.13185206194854482,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.1318912771115699,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 55,
+      "display": 1,
+      "k": 4,
+      "sigma_a": 0.38,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.14757090700197484,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.1434546171899696,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 55,
+      "display": 1,
+      "k": 4,
+      "sigma_a": 0.5,
+      "family": "continuous",
+      "prior_cost": 7,
+      "prior_early": false,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.17019271451451268,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.17042927131178565,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 55,
+      "display": 1,
+      "k": 8,
+      "sigma_a": 0.15,
+      "family": "hidden",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "recovered",
+      "a": {
+        "strength": 0.14129697160696952,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.8372493639633091,
+        "proposed": 8
+      },
+      "decision": 8,
+      "extra_cost": 3
+    },
+    {
+      "seed": 55,
+      "display": 1,
+      "k": 8,
+      "sigma_a": 0.15,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.14129697160696952,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.15630146505931902,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 55,
+      "display": 1,
+      "k": 8,
+      "sigma_a": 0.38,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.16774791037942455,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.14594299716632664,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 55,
+      "display": 1,
+      "k": 8,
+      "sigma_a": 0.5,
+      "family": "direct",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "recovered",
+      "a": {
+        "strength": 0.8044911892484466,
+        "proposed": 8
+      },
+      "b": null,
+      "decision": 8,
+      "extra_cost": 1
+    },
+    {
+      "seed": 55,
+      "display": 1,
+      "k": 8,
+      "sigma_a": 0.5,
+      "family": "continuous",
+      "prior_cost": 3,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.13095743316878572,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.14364467786719637,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 55,
+      "display": 2,
+      "k": 3,
+      "sigma_a": 0.15,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.1409738715692076,
+        "proposed": 9
+      },
+      "b": {
+        "strength": 0.1314573508592905,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 55,
+      "display": 2,
+      "k": 3,
+      "sigma_a": 0.38,
+      "family": "continuous",
+      "prior_cost": 5,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.13635336702959566,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.12275607113342546,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 55,
+      "display": 2,
+      "k": 3,
+      "sigma_a": 0.5,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.15783460972801094,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.14287751903912904,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 55,
+      "display": 2,
+      "k": 4,
+      "sigma_a": 0.15,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.12784795214447214,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.12497477068304569,
+        "proposed": 9
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 55,
+      "display": 2,
+      "k": 4,
+      "sigma_a": 0.38,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.151392347334528,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.15794454874575337,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 55,
+      "display": 2,
+      "k": 4,
+      "sigma_a": 0.5,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.11828541123376823,
+        "proposed": 6
+      },
+      "b": {
+        "strength": 0.14063665760139304,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 55,
+      "display": 2,
+      "k": 8,
+      "sigma_a": 0.15,
+      "family": "continuous",
+      "prior_cost": 3,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.12362786147401983,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.11597188221781551,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 55,
+      "display": 2,
+      "k": 8,
+      "sigma_a": 0.38,
+      "family": "hidden",
+      "prior_cost": 5,
+      "prior_early": true,
+      "outcome": "recovered",
+      "a": {
+        "strength": 0.13842568015774986,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.8133890252191653,
+        "proposed": 8
+      },
+      "decision": 8,
+      "extra_cost": 3
+    },
+    {
+      "seed": 55,
+      "display": 2,
+      "k": 8,
+      "sigma_a": 0.38,
+      "family": "continuous",
+      "prior_cost": 5,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.13842568015774986,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.14937636982822067,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 55,
+      "display": 2,
+      "k": 8,
+      "sigma_a": 0.5,
+      "family": "direct",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "recovered",
+      "a": {
+        "strength": 0.8267050142465069,
+        "proposed": 8
+      },
+      "b": null,
+      "decision": 8,
+      "extra_cost": 1
+    },
+    {
+      "seed": 55,
+      "display": 2,
+      "k": 8,
+      "sigma_a": 0.5,
+      "family": "hidden",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "recovered",
+      "a": {
+        "strength": 0.13543791087065393,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.8234162163949033,
+        "proposed": 8
+      },
+      "decision": 8,
+      "extra_cost": 3
+    },
+    {
+      "seed": 55,
+      "display": 2,
+      "k": 8,
+      "sigma_a": 0.5,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.13543791087065393,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.14525573045178208,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 55,
+      "display": 3,
+      "k": 3,
+      "sigma_a": 0.15,
+      "family": "continuous",
+      "prior_cost": 3,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.16639539845233647,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.16177412672711283,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 55,
+      "display": 3,
+      "k": 3,
+      "sigma_a": 0.38,
+      "family": "continuous",
+      "prior_cost": 5,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.15611575019947455,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.16207110380631917,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 55,
+      "display": 3,
+      "k": 3,
+      "sigma_a": 0.5,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.14346922623158626,
+        "proposed": 9
+      },
+      "b": {
+        "strength": 0.13952816452797556,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 55,
+      "display": 3,
+      "k": 4,
+      "sigma_a": 0.15,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.162088413088798,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.12639581702152397,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 55,
+      "display": 3,
+      "k": 4,
+      "sigma_a": 0.38,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.13277900033515722,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.13310110055408286,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 55,
+      "display": 3,
+      "k": 4,
+      "sigma_a": 0.5,
+      "family": "continuous",
+      "prior_cost": 5,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.13757346155128303,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.1713969523307527,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 55,
+      "display": 3,
+      "k": 8,
+      "sigma_a": 0.15,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.1514686017753305,
+        "proposed": 5
+      },
+      "b": {
+        "strength": 0.13945414857122773,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 55,
+      "display": 3,
+      "k": 8,
+      "sigma_a": 0.38,
+      "family": "continuous",
+      "prior_cost": 4,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.15717353183220212,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.16016069702859637,
+        "proposed": 7
+      },
+      "decision": null,
+      "extra_cost": 3
+    },
+    {
+      "seed": 55,
+      "display": 3,
+      "k": 8,
+      "sigma_a": 0.5,
+      "family": "direct",
+      "prior_cost": 5,
+      "prior_early": true,
+      "outcome": "recovered",
+      "a": {
+        "strength": 0.8187083778204057,
+        "proposed": 8
+      },
+      "b": null,
+      "decision": 8,
+      "extra_cost": 1
+    },
+    {
+      "seed": 55,
+      "display": 3,
+      "k": 8,
+      "sigma_a": 0.5,
+      "family": "hidden",
+      "prior_cost": 5,
+      "prior_early": true,
+      "outcome": "recovered",
+      "a": {
+        "strength": 0.1621349191994742,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.8185232796758107,
+        "proposed": 8
+      },
+      "decision": 8,
+      "extra_cost": 3
+    },
+    {
+      "seed": 55,
+      "display": 3,
+      "k": 8,
+      "sigma_a": 0.5,
+      "family": "continuous",
+      "prior_cost": 5,
+      "prior_early": true,
+      "outcome": "withheld",
+      "a": {
+        "strength": 0.1621349191994742,
+        "proposed": 7
+      },
+      "b": {
+        "strength": 0.16223136601754018,
+        "proposed": 5
+      },
+      "decision": null,
+      "extra_cost": 3
+    }
+  ]
+}

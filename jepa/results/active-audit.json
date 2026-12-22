@@ -1,0 +1,143 @@
+{
+  "repeat_after_pause": {
+    "all": {
+      "early_pauses": 222,
+      "recovered": 29,
+      "false": 0,
+      "still_unresolved": 193,
+      "extra_cost": 542,
+      "cost_per_recovery": 18.689655172413794
+    },
+    "direct": {
+      "early_pauses": 16,
+      "recovered": 0,
+      "false": 0,
+      "still_unresolved": 16,
+      "extra_cost": 41,
+      "cost_per_recovery": null
+    },
+    "hidden": {
+      "early_pauses": 29,
+      "recovered": 29,
+      "false": 0,
+      "still_unresolved": 0,
+      "extra_cost": 46,
+      "cost_per_recovery": 1.5862068965517242
+    },
+    "continuous": {
+      "early_pauses": 177,
+      "recovered": 0,
+      "false": 0,
+      "still_unresolved": 177,
+      "extra_cost": 455,
+      "cost_per_recovery": null
+    }
+  },
+  "paired_bound": {
+    "hidden_solved": 151,
+    "continuous_switches": 180,
+    "unavoidable_continuous_switches": 151
+  },
+  "by_seed": {
+    "11": {
+      "learned": {
+        "n": 108,
+        "correct": 64,
+        "wrong": 0,
+        "total_cost": 350
+      },
+      "static": {
+        "n": 108,
+        "correct": 63,
+        "wrong": 0,
+        "total_cost": 350
+      },
+      "calibrated_fixed": {
+        "n": 108,
+        "correct": 59,
+        "wrong": 0,
+        "total_cost": 400
+      }
+    },
+    "22": {
+      "learned": {
+        "n": 108,
+        "correct": 64,
+        "wrong": 0,
+        "total_cost": 345
+      },
+      "static": {
+        "n": 108,
+        "correct": 65,
+        "wrong": 0,
+        "total_cost": 354
+      },
+      "calibrated_fixed": {
+        "n": 108,
+        "correct": 60,
+        "wrong": 0,
+        "total_cost": 401
+      }
+    },
+    "33": {
+      "learned": {
+        "n": 108,
+        "correct": 61,
+        "wrong": 0,
+        "total_cost": 351
+      },
+      "static": {
+        "n": 108,
+        "correct": 60,
+        "wrong": 0,
+        "total_cost": 345
+      },
+      "calibrated_fixed": {
+        "n": 108,
+        "correct": 60,
+        "wrong": 0,
+        "total_cost": 400
+      }
+    },
+    "44": {
+      "learned": {
+        "n": 108,
+        "correct": 63,
+        "wrong": 0,
+        "total_cost": 353
+      },
+      "static": {
+        "n": 108,
+        "correct": 62,
+        "wrong": 0,
+        "total_cost": 354
+      },
+      "calibrated_fixed": {
+        "n": 108,
+        "correct": 60,
+        "wrong": 0,
+        "total_cost": 400
+      }
+    },
+    "55": {
+      "learned": {
+        "n": 108,
+        "correct": 63,
+        "wrong": 0,
+        "total_cost": 358
+      },
+      "static": {
+        "n": 108,
+        "correct": 63,
+        "wrong": 0,
+        "total_cost": 358
+      },
+      "calibrated_fixed": {
+        "n": 108,
+        "correct": 59,
+        "wrong": 0,
+        "total_cost": 401
+      }
+    }
+  }
+}

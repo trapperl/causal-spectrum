@@ -2,6 +2,10 @@
 
 **Which differences can a predictive model safely ignore?** Two observations can look different and behave identically. Others look identical until an action reveals what changed. This project studies how training pairs, eigenvectors and predictive memory affect that distinction.
 
+## When should the model change perspective?
+
+In the [two-sensor experiment](jepa/ACTIVE.md), a learned controller chose when to repeat a measurement, switch sensors or pause. It recovered **315 of 360** discrete counts and withheld a count on all 180 continuous controls. The experiment traces all 45 unresolved cases to premature pauses or sensor choices. A later session with clearer readings recovered those 45 at additional cost.
+
 ## When should the model look again?
 
 A [stopping rule learned from repeated observations](jepa/STOPPING.md) recovered all 180 evenly spaced counts using **1.50 views per event** on average, matching four fixed views. It recovered 117 of 120 uneven counts, made two errors and withheld one answer. It also withheld a count on all 60 continuous controls. The report separates deciding how many groups exist from assigning individual events.
