@@ -79,7 +79,7 @@ A separate stress test added independent Gaussian noise to the change images dur
 
 Every noisy graph collapsed to one connected component. Tiny positive similarities can bridge otherwise separate groups. The last column uses the same two-group spectral split as the neural variants, applied directly to noisy image changes. It handles noise well here at the cost of supplying the group count. [Noise code](discovery_noise.py)
 
-**The next question is how to estimate the group count under noise.** Test whether groups persist across a range of edge thresholds on worlds containing different numbers of outcomes. Keep the binary spectral split as a control where two groups are correct. The current clean-image result relies on a stable reference frame, overlapping local responses and known displays. It does not establish unsupervised discovery in natural video.
+The [group-count experiment](COUNTS.md) follows up with three, four and eight possible outcomes. It replaces the exact component count with a spectral gap and checks uneven and continuous outcomes.
 
 ## Reproduce
 

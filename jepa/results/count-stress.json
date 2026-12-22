@@ -1,0 +1,2689 @@
+{
+  "seeds": [
+    11,
+    22,
+    33,
+    44,
+    55
+  ],
+  "summary": [
+    {
+      "outcomes": 3,
+      "noise": 0.1,
+      "trials": 20,
+      "guesses": {
+        "3": 19,
+        "4": 1
+      },
+      "mean_gap": 0.6077640988353951,
+      "hits": 19,
+      "ari": 0.9839248853778981,
+      "accuracy": 100.0
+    },
+    {
+      "outcomes": 3,
+      "noise": 0.25,
+      "trials": 20,
+      "guesses": {
+        "3": 13,
+        "4": 1,
+        "10": 1,
+        "11": 1,
+        "12": 1,
+        "13": 1,
+        "15": 2
+      },
+      "mean_gap": 0.44136702971935227,
+      "hits": 13,
+      "ari": 0.7656497761304892,
+      "accuracy": 99.23828125
+    },
+    {
+      "outcomes": 3,
+      "noise": 0.5,
+      "trials": 20,
+      "guesses": {
+        "1": 6,
+        "6": 1,
+        "8": 3,
+        "10": 3,
+        "14": 3,
+        "15": 2,
+        "16": 2
+      },
+      "mean_gap": 0.10356263832960606,
+      "hits": 0,
+      "ari": 0.17679954127437844,
+      "accuracy": 78.8818359375
+    },
+    {
+      "outcomes": 4,
+      "noise": 0.1,
+      "trials": 20,
+      "guesses": {
+        "4": 20
+      },
+      "mean_gap": 0.7175415048039488,
+      "hits": 20,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "outcomes": 4,
+      "noise": 0.25,
+      "trials": 20,
+      "guesses": {
+        "4": 20
+      },
+      "mean_gap": 0.7179905364338679,
+      "hits": 20,
+      "ari": 0.9997776792053369,
+      "accuracy": 99.99267578125
+    },
+    {
+      "outcomes": 4,
+      "noise": 0.5,
+      "trials": 20,
+      "guesses": {
+        "1": 16,
+        "4": 3,
+        "16": 1
+      },
+      "mean_gap": 0.33807510316673844,
+      "hits": 3,
+      "ari": 0.14839411599332114,
+      "accuracy": 50.6298828125
+    },
+    {
+      "outcomes": 8,
+      "noise": 0.1,
+      "trials": 20,
+      "guesses": {
+        "8": 20
+      },
+      "mean_gap": 0.8731559516761671,
+      "hits": 20,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "outcomes": 8,
+      "noise": 0.25,
+      "trials": 20,
+      "guesses": {
+        "6": 4,
+        "7": 3,
+        "8": 13
+      },
+      "mean_gap": 0.3426067814674647,
+      "hits": 13,
+      "ari": 0.9237934793197689,
+      "accuracy": 94.62646484375
+    },
+    {
+      "outcomes": 8,
+      "noise": 0.5,
+      "trials": 20,
+      "guesses": {
+        "1": 14,
+        "3": 6
+      },
+      "mean_gap": 0.2596327210010554,
+      "hits": 0,
+      "ari": 0.11281769306435523,
+      "accuracy": 26.42578125
+    },
+    {
+      "outcomes": null,
+      "noise": 0.1,
+      "trials": 20,
+      "guesses": {
+        "5": 12,
+        "7": 8
+      },
+      "mean_gap": 0.14901531630779571
+    },
+    {
+      "outcomes": null,
+      "noise": 0.25,
+      "trials": 20,
+      "guesses": {
+        "3": 6,
+        "5": 14
+      },
+      "mean_gap": 0.21993316308577357
+    },
+    {
+      "outcomes": null,
+      "noise": 0.5,
+      "trials": 20,
+      "guesses": {
+        "1": 5,
+        "3": 15
+      },
+      "mean_gap": 0.2955957802159766
+    }
+  ],
+  "runs": [
+    {
+      "seed": 11,
+      "display": 0,
+      "outcomes": 3,
+      "noise": 0.1,
+      "predicted": 3,
+      "gap": 0.550138559512699,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 11,
+      "display": 0,
+      "outcomes": 3,
+      "noise": 0.25,
+      "predicted": 13,
+      "gap": 0.06096925337726078,
+      "rank": 1,
+      "ari": 0.27918799579277603,
+      "accuracy": 98.4375
+    },
+    {
+      "seed": 11,
+      "display": 0,
+      "outcomes": 3,
+      "noise": 0.5,
+      "predicted": 14,
+      "gap": 0.07985274105756246,
+      "rank": 1,
+      "ari": 0.19069535771280335,
+      "accuracy": 91.357421875
+    },
+    {
+      "seed": 11,
+      "display": 0,
+      "outcomes": 4,
+      "noise": 0.1,
+      "predicted": 4,
+      "gap": 0.6539264805439782,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 11,
+      "display": 0,
+      "outcomes": 4,
+      "noise": 0.25,
+      "predicted": 4,
+      "gap": 0.6832305326695522,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 11,
+      "display": 0,
+      "outcomes": 4,
+      "noise": 0.5,
+      "predicted": 16,
+      "gap": 0.11549907388073194,
+      "rank": 1,
+      "ari": 0.19509955823439276,
+      "accuracy": 80.6640625
+    },
+    {
+      "seed": 11,
+      "display": 0,
+      "outcomes": 8,
+      "noise": 0.1,
+      "predicted": 8,
+      "gap": 0.8652244737947703,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 11,
+      "display": 0,
+      "outcomes": 8,
+      "noise": 0.25,
+      "predicted": 8,
+      "gap": 0.36212247979522416,
+      "rank": 2,
+      "ari": 0.947695685574358,
+      "accuracy": 97.75390625
+    },
+    {
+      "seed": 11,
+      "display": 0,
+      "outcomes": 8,
+      "noise": 0.5,
+      "predicted": 1,
+      "gap": null,
+      "rank": 0,
+      "ari": 0.0,
+      "accuracy": 18.212890625
+    },
+    {
+      "seed": 11,
+      "display": 0,
+      "outcomes": null,
+      "noise": 0.1,
+      "predicted": 5,
+      "gap": 0.1893387516146211,
+      "rank": 2
+    },
+    {
+      "seed": 11,
+      "display": 0,
+      "outcomes": null,
+      "noise": 0.25,
+      "predicted": 5,
+      "gap": 0.2507466054646413,
+      "rank": 2
+    },
+    {
+      "seed": 11,
+      "display": 0,
+      "outcomes": null,
+      "noise": 0.5,
+      "predicted": 3,
+      "gap": 0.3078158880091619,
+      "rank": 2
+    },
+    {
+      "seed": 11,
+      "display": 1,
+      "outcomes": 3,
+      "noise": 0.1,
+      "predicted": 3,
+      "gap": 0.5997119126534118,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 11,
+      "display": 1,
+      "outcomes": 3,
+      "noise": 0.25,
+      "predicted": 10,
+      "gap": 0.08487188784301558,
+      "rank": 1,
+      "ari": 0.34723212378964147,
+      "accuracy": 99.365234375
+    },
+    {
+      "seed": 11,
+      "display": 1,
+      "outcomes": 3,
+      "noise": 0.5,
+      "predicted": 8,
+      "gap": 0.12443702621254571,
+      "rank": 1,
+      "ari": 0.36313427581080354,
+      "accuracy": 92.822265625
+    },
+    {
+      "seed": 11,
+      "display": 1,
+      "outcomes": 4,
+      "noise": 0.1,
+      "predicted": 4,
+      "gap": 0.7230888523976775,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 11,
+      "display": 1,
+      "outcomes": 4,
+      "noise": 0.25,
+      "predicted": 4,
+      "gap": 0.7321027840951722,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 11,
+      "display": 1,
+      "outcomes": 4,
+      "noise": 0.5,
+      "predicted": 1,
+      "gap": null,
+      "rank": 0,
+      "ari": 0.0,
+      "accuracy": 39.404296875
+    },
+    {
+      "seed": 11,
+      "display": 1,
+      "outcomes": 8,
+      "noise": 0.1,
+      "predicted": 8,
+      "gap": 0.8832725639682516,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 11,
+      "display": 1,
+      "outcomes": 8,
+      "noise": 0.25,
+      "predicted": 8,
+      "gap": 0.29401158169637603,
+      "rank": 2,
+      "ari": 0.9704988821318073,
+      "accuracy": 98.681640625
+    },
+    {
+      "seed": 11,
+      "display": 1,
+      "outcomes": 8,
+      "noise": 0.5,
+      "predicted": 3,
+      "gap": 0.25594581941619926,
+      "rank": 2,
+      "ari": 0.3651004680303143,
+      "accuracy": 43.017578125
+    },
+    {
+      "seed": 11,
+      "display": 1,
+      "outcomes": null,
+      "noise": 0.1,
+      "predicted": 7,
+      "gap": 0.13571082136986956,
+      "rank": 2
+    },
+    {
+      "seed": 11,
+      "display": 1,
+      "outcomes": null,
+      "noise": 0.25,
+      "predicted": 3,
+      "gap": 0.19917614712856058,
+      "rank": 2
+    },
+    {
+      "seed": 11,
+      "display": 1,
+      "outcomes": null,
+      "noise": 0.5,
+      "predicted": 3,
+      "gap": 0.32890468138515705,
+      "rank": 2
+    },
+    {
+      "seed": 11,
+      "display": 2,
+      "outcomes": 3,
+      "noise": 0.1,
+      "predicted": 3,
+      "gap": 0.6484962663520129,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 11,
+      "display": 2,
+      "outcomes": 3,
+      "noise": 0.25,
+      "predicted": 12,
+      "gap": 0.07639290894585071,
+      "rank": 1,
+      "ari": 0.21137444173642086,
+      "accuracy": 91.748046875
+    },
+    {
+      "seed": 11,
+      "display": 2,
+      "outcomes": 3,
+      "noise": 0.5,
+      "predicted": 16,
+      "gap": 0.09861512012395063,
+      "rank": 1,
+      "ari": 0.15406917430101538,
+      "accuracy": 86.767578125
+    },
+    {
+      "seed": 11,
+      "display": 2,
+      "outcomes": 4,
+      "noise": 0.1,
+      "predicted": 4,
+      "gap": 0.7209545001379983,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 11,
+      "display": 2,
+      "outcomes": 4,
+      "noise": 0.25,
+      "predicted": 4,
+      "gap": 0.7158551828600858,
+      "rank": 2,
+      "ari": 0.9983691565480244,
+      "accuracy": 99.951171875
+    },
+    {
+      "seed": 11,
+      "display": 2,
+      "outcomes": 4,
+      "noise": 0.5,
+      "predicted": 1,
+      "gap": null,
+      "rank": 0,
+      "ari": 0.0,
+      "accuracy": 40.33203125
+    },
+    {
+      "seed": 11,
+      "display": 2,
+      "outcomes": 8,
+      "noise": 0.1,
+      "predicted": 8,
+      "gap": 0.873835655466255,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 11,
+      "display": 2,
+      "outcomes": 8,
+      "noise": 0.25,
+      "predicted": 8,
+      "gap": 0.3730568495395229,
+      "rank": 2,
+      "ari": 0.9587268971781784,
+      "accuracy": 97.8515625
+    },
+    {
+      "seed": 11,
+      "display": 2,
+      "outcomes": 8,
+      "noise": 0.5,
+      "predicted": 1,
+      "gap": null,
+      "rank": 0,
+      "ari": 0.0,
+      "accuracy": 21.6796875
+    },
+    {
+      "seed": 11,
+      "display": 2,
+      "outcomes": null,
+      "noise": 0.1,
+      "predicted": 5,
+      "gap": 0.15047981223195295,
+      "rank": 2
+    },
+    {
+      "seed": 11,
+      "display": 2,
+      "outcomes": null,
+      "noise": 0.25,
+      "predicted": 3,
+      "gap": 0.21244978149896343,
+      "rank": 2
+    },
+    {
+      "seed": 11,
+      "display": 2,
+      "outcomes": null,
+      "noise": 0.5,
+      "predicted": 1,
+      "gap": null,
+      "rank": 0
+    },
+    {
+      "seed": 11,
+      "display": 3,
+      "outcomes": 3,
+      "noise": 0.1,
+      "predicted": 3,
+      "gap": 0.6047997597943229,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 11,
+      "display": 3,
+      "outcomes": 3,
+      "noise": 0.25,
+      "predicted": 3,
+      "gap": 0.5945081001610146,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 11,
+      "display": 3,
+      "outcomes": 3,
+      "noise": 0.5,
+      "predicted": 14,
+      "gap": 0.1303599568283731,
+      "rank": 1,
+      "ari": 0.16950735096146066,
+      "accuracy": 86.81640625
+    },
+    {
+      "seed": 11,
+      "display": 3,
+      "outcomes": 4,
+      "noise": 0.1,
+      "predicted": 4,
+      "gap": 0.6582009726802012,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 11,
+      "display": 3,
+      "outcomes": 4,
+      "noise": 0.25,
+      "predicted": 4,
+      "gap": 0.6353670219156022,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 11,
+      "display": 3,
+      "outcomes": 4,
+      "noise": 0.5,
+      "predicted": 1,
+      "gap": null,
+      "rank": 0,
+      "ari": 0.0,
+      "accuracy": 42.578125
+    },
+    {
+      "seed": 11,
+      "display": 3,
+      "outcomes": 8,
+      "noise": 0.1,
+      "predicted": 8,
+      "gap": 0.8260038287807359,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 11,
+      "display": 3,
+      "outcomes": 8,
+      "noise": 0.25,
+      "predicted": 8,
+      "gap": 0.362364219983875,
+      "rank": 2,
+      "ari": 0.9612374122133699,
+      "accuracy": 98.291015625
+    },
+    {
+      "seed": 11,
+      "display": 3,
+      "outcomes": 8,
+      "noise": 0.5,
+      "predicted": 1,
+      "gap": null,
+      "rank": 0,
+      "ari": 0.0,
+      "accuracy": 21.38671875
+    },
+    {
+      "seed": 11,
+      "display": 3,
+      "outcomes": null,
+      "noise": 0.1,
+      "predicted": 5,
+      "gap": 0.16518713581494782,
+      "rank": 2
+    },
+    {
+      "seed": 11,
+      "display": 3,
+      "outcomes": null,
+      "noise": 0.25,
+      "predicted": 5,
+      "gap": 0.24858992766587973,
+      "rank": 2
+    },
+    {
+      "seed": 11,
+      "display": 3,
+      "outcomes": null,
+      "noise": 0.5,
+      "predicted": 1,
+      "gap": null,
+      "rank": 0
+    },
+    {
+      "seed": 22,
+      "display": 0,
+      "outcomes": 3,
+      "noise": 0.1,
+      "predicted": 4,
+      "gap": 0.34925575794550595,
+      "rank": 2,
+      "ari": 0.6784977075579631,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 22,
+      "display": 0,
+      "outcomes": 3,
+      "noise": 0.25,
+      "predicted": 4,
+      "gap": 0.3569078895536423,
+      "rank": 2,
+      "ari": 0.6799344794466501,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 22,
+      "display": 0,
+      "outcomes": 3,
+      "noise": 0.5,
+      "predicted": 6,
+      "gap": 0.08185581850970303,
+      "rank": 1,
+      "ari": 0.4324376057756939,
+      "accuracy": 91.748046875
+    },
+    {
+      "seed": 22,
+      "display": 0,
+      "outcomes": 4,
+      "noise": 0.1,
+      "predicted": 4,
+      "gap": 0.7633005359781533,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 22,
+      "display": 0,
+      "outcomes": 4,
+      "noise": 0.25,
+      "predicted": 4,
+      "gap": 0.7762402317741585,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 22,
+      "display": 0,
+      "outcomes": 4,
+      "noise": 0.5,
+      "predicted": 4,
+      "gap": 0.4300263918767503,
+      "rank": 2,
+      "ari": 0.9331156154646506,
+      "accuracy": 97.16796875
+    },
+    {
+      "seed": 22,
+      "display": 0,
+      "outcomes": 8,
+      "noise": 0.1,
+      "predicted": 8,
+      "gap": 0.8986672422389419,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 22,
+      "display": 0,
+      "outcomes": 8,
+      "noise": 0.25,
+      "predicted": 8,
+      "gap": 0.3559945910647185,
+      "rank": 2,
+      "ari": 0.9569807505728972,
+      "accuracy": 97.998046875
+    },
+    {
+      "seed": 22,
+      "display": 0,
+      "outcomes": 8,
+      "noise": 0.5,
+      "predicted": 3,
+      "gap": 0.31890204230356956,
+      "rank": 2,
+      "ari": 0.3722739647198483,
+      "accuracy": 42.333984375
+    },
+    {
+      "seed": 22,
+      "display": 0,
+      "outcomes": null,
+      "noise": 0.1,
+      "predicted": 7,
+      "gap": 0.13927138554419738,
+      "rank": 2
+    },
+    {
+      "seed": 22,
+      "display": 0,
+      "outcomes": null,
+      "noise": 0.25,
+      "predicted": 5,
+      "gap": 0.21600034733691548,
+      "rank": 2
+    },
+    {
+      "seed": 22,
+      "display": 0,
+      "outcomes": null,
+      "noise": 0.5,
+      "predicted": 3,
+      "gap": 0.28975696885695257,
+      "rank": 2
+    },
+    {
+      "seed": 22,
+      "display": 1,
+      "outcomes": 3,
+      "noise": 0.1,
+      "predicted": 3,
+      "gap": 0.6645873400678954,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 22,
+      "display": 1,
+      "outcomes": 3,
+      "noise": 0.25,
+      "predicted": 3,
+      "gap": 0.6825113891151051,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 22,
+      "display": 1,
+      "outcomes": 3,
+      "noise": 0.5,
+      "predicted": 1,
+      "gap": null,
+      "rank": 0,
+      "ari": 0.0,
+      "accuracy": 53.369140625
+    },
+    {
+      "seed": 22,
+      "display": 1,
+      "outcomes": 4,
+      "noise": 0.1,
+      "predicted": 4,
+      "gap": 0.7813178452229177,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 22,
+      "display": 1,
+      "outcomes": 4,
+      "noise": 0.25,
+      "predicted": 4,
+      "gap": 0.785826079627559,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 22,
+      "display": 1,
+      "outcomes": 4,
+      "noise": 0.5,
+      "predicted": 1,
+      "gap": null,
+      "rank": 0,
+      "ari": 0.0,
+      "accuracy": 40.4296875
+    },
+    {
+      "seed": 22,
+      "display": 1,
+      "outcomes": 8,
+      "noise": 0.1,
+      "predicted": 8,
+      "gap": 0.8904343949678291,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 22,
+      "display": 1,
+      "outcomes": 8,
+      "noise": 0.25,
+      "predicted": 6,
+      "gap": 0.26501502997944393,
+      "rank": 2,
+      "ari": 0.8752676092908147,
+      "accuracy": 88.28125
+    },
+    {
+      "seed": 22,
+      "display": 1,
+      "outcomes": 8,
+      "noise": 0.5,
+      "predicted": 3,
+      "gap": 0.24576422169144213,
+      "rank": 2,
+      "ari": 0.4001127472979395,
+      "accuracy": 45.263671875
+    },
+    {
+      "seed": 22,
+      "display": 1,
+      "outcomes": null,
+      "noise": 0.1,
+      "predicted": 5,
+      "gap": 0.11363634537279543,
+      "rank": 2
+    },
+    {
+      "seed": 22,
+      "display": 1,
+      "outcomes": null,
+      "noise": 0.25,
+      "predicted": 3,
+      "gap": 0.2135853533122054,
+      "rank": 2
+    },
+    {
+      "seed": 22,
+      "display": 1,
+      "outcomes": null,
+      "noise": 0.5,
+      "predicted": 3,
+      "gap": 0.2730032485431717,
+      "rank": 2
+    },
+    {
+      "seed": 22,
+      "display": 2,
+      "outcomes": 3,
+      "noise": 0.1,
+      "predicted": 3,
+      "gap": 0.6199429524106113,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 22,
+      "display": 2,
+      "outcomes": 3,
+      "noise": 0.25,
+      "predicted": 11,
+      "gap": 0.0874265385695101,
+      "rank": 1,
+      "ari": 0.28812966432830356,
+      "accuracy": 97.900390625
+    },
+    {
+      "seed": 22,
+      "display": 2,
+      "outcomes": 3,
+      "noise": 0.5,
+      "predicted": 10,
+      "gap": 0.11090116338659406,
+      "rank": 1,
+      "ari": 0.2551245187982141,
+      "accuracy": 91.650390625
+    },
+    {
+      "seed": 22,
+      "display": 2,
+      "outcomes": 4,
+      "noise": 0.1,
+      "predicted": 4,
+      "gap": 0.6533533435656165,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 22,
+      "display": 2,
+      "outcomes": 4,
+      "noise": 0.25,
+      "predicted": 4,
+      "gap": 0.6321438234621705,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 22,
+      "display": 2,
+      "outcomes": 4,
+      "noise": 0.5,
+      "predicted": 4,
+      "gap": 0.38616940392618226,
+      "rank": 2,
+      "ari": 0.8996308440225629,
+      "accuracy": 95.458984375
+    },
+    {
+      "seed": 22,
+      "display": 2,
+      "outcomes": 8,
+      "noise": 0.1,
+      "predicted": 8,
+      "gap": 0.8919103688640497,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 22,
+      "display": 2,
+      "outcomes": 8,
+      "noise": 0.25,
+      "predicted": 7,
+      "gap": 0.42398158939095765,
+      "rank": 2,
+      "ari": 0.9002314505809308,
+      "accuracy": 93.310546875
+    },
+    {
+      "seed": 22,
+      "display": 2,
+      "outcomes": 8,
+      "noise": 0.5,
+      "predicted": 3,
+      "gap": 0.2610838806480812,
+      "rank": 2,
+      "ari": 0.3831351795513772,
+      "accuracy": 41.357421875
+    },
+    {
+      "seed": 22,
+      "display": 2,
+      "outcomes": null,
+      "noise": 0.1,
+      "predicted": 5,
+      "gap": 0.12691735466982923,
+      "rank": 2
+    },
+    {
+      "seed": 22,
+      "display": 2,
+      "outcomes": null,
+      "noise": 0.25,
+      "predicted": 5,
+      "gap": 0.21058558626173363,
+      "rank": 2
+    },
+    {
+      "seed": 22,
+      "display": 2,
+      "outcomes": null,
+      "noise": 0.5,
+      "predicted": 3,
+      "gap": 0.3059123881775817,
+      "rank": 2
+    },
+    {
+      "seed": 22,
+      "display": 3,
+      "outcomes": 3,
+      "noise": 0.1,
+      "predicted": 3,
+      "gap": 0.63587735894355,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 22,
+      "display": 3,
+      "outcomes": 3,
+      "noise": 0.25,
+      "predicted": 3,
+      "gap": 0.6404136127278999,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 22,
+      "display": 3,
+      "outcomes": 3,
+      "noise": 0.5,
+      "predicted": 15,
+      "gap": 0.11893973319926493,
+      "rank": 1,
+      "ari": 0.21960455048150285,
+      "accuracy": 92.724609375
+    },
+    {
+      "seed": 22,
+      "display": 3,
+      "outcomes": 4,
+      "noise": 0.1,
+      "predicted": 4,
+      "gap": 0.7302919440544804,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 22,
+      "display": 3,
+      "outcomes": 4,
+      "noise": 0.25,
+      "predicted": 4,
+      "gap": 0.7405426614638285,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 22,
+      "display": 3,
+      "outcomes": 4,
+      "noise": 0.5,
+      "predicted": 1,
+      "gap": null,
+      "rank": 0,
+      "ari": 0.0,
+      "accuracy": 41.552734375
+    },
+    {
+      "seed": 22,
+      "display": 3,
+      "outcomes": 8,
+      "noise": 0.1,
+      "predicted": 8,
+      "gap": 0.8582749986950767,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 22,
+      "display": 3,
+      "outcomes": 8,
+      "noise": 0.25,
+      "predicted": 8,
+      "gap": 0.25795213981415077,
+      "rank": 2,
+      "ari": 0.9564621792444532,
+      "accuracy": 98.193359375
+    },
+    {
+      "seed": 22,
+      "display": 3,
+      "outcomes": 8,
+      "noise": 0.5,
+      "predicted": 1,
+      "gap": null,
+      "rank": 0,
+      "ari": 0.0,
+      "accuracy": 18.505859375
+    },
+    {
+      "seed": 22,
+      "display": 3,
+      "outcomes": null,
+      "noise": 0.1,
+      "predicted": 7,
+      "gap": 0.13291468888727515,
+      "rank": 2
+    },
+    {
+      "seed": 22,
+      "display": 3,
+      "outcomes": null,
+      "noise": 0.25,
+      "predicted": 3,
+      "gap": 0.15370543359274758,
+      "rank": 2
+    },
+    {
+      "seed": 22,
+      "display": 3,
+      "outcomes": null,
+      "noise": 0.5,
+      "predicted": 3,
+      "gap": 0.27742260287280246,
+      "rank": 2
+    },
+    {
+      "seed": 33,
+      "display": 0,
+      "outcomes": 3,
+      "noise": 0.1,
+      "predicted": 3,
+      "gap": 0.7273012566088922,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 33,
+      "display": 0,
+      "outcomes": 3,
+      "noise": 0.25,
+      "predicted": 3,
+      "gap": 0.7203801915324772,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 33,
+      "display": 0,
+      "outcomes": 3,
+      "noise": 0.5,
+      "predicted": 1,
+      "gap": null,
+      "rank": 0,
+      "ari": 0.0,
+      "accuracy": 52.880859375
+    },
+    {
+      "seed": 33,
+      "display": 0,
+      "outcomes": 4,
+      "noise": 0.1,
+      "predicted": 4,
+      "gap": 0.8010967202350923,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 33,
+      "display": 0,
+      "outcomes": 4,
+      "noise": 0.25,
+      "predicted": 4,
+      "gap": 0.8014725195469966,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 33,
+      "display": 0,
+      "outcomes": 4,
+      "noise": 0.5,
+      "predicted": 1,
+      "gap": null,
+      "rank": 0,
+      "ari": 0.0,
+      "accuracy": 39.990234375
+    },
+    {
+      "seed": 33,
+      "display": 0,
+      "outcomes": 8,
+      "noise": 0.1,
+      "predicted": 8,
+      "gap": 0.898053847332253,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 33,
+      "display": 0,
+      "outcomes": 8,
+      "noise": 0.25,
+      "predicted": 8,
+      "gap": 0.2642952249433459,
+      "rank": 2,
+      "ari": 0.9789525073985044,
+      "accuracy": 98.876953125
+    },
+    {
+      "seed": 33,
+      "display": 0,
+      "outcomes": 8,
+      "noise": 0.5,
+      "predicted": 1,
+      "gap": null,
+      "rank": 0,
+      "ari": 0.0,
+      "accuracy": 17.3828125
+    },
+    {
+      "seed": 33,
+      "display": 0,
+      "outcomes": null,
+      "noise": 0.1,
+      "predicted": 5,
+      "gap": 0.15012774936134943,
+      "rank": 2
+    },
+    {
+      "seed": 33,
+      "display": 0,
+      "outcomes": null,
+      "noise": 0.25,
+      "predicted": 5,
+      "gap": 0.22048381593814564,
+      "rank": 2
+    },
+    {
+      "seed": 33,
+      "display": 0,
+      "outcomes": null,
+      "noise": 0.5,
+      "predicted": 3,
+      "gap": 0.3007778991864282,
+      "rank": 2
+    },
+    {
+      "seed": 33,
+      "display": 1,
+      "outcomes": 3,
+      "noise": 0.1,
+      "predicted": 3,
+      "gap": 0.6670962137565766,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 33,
+      "display": 1,
+      "outcomes": 3,
+      "noise": 0.25,
+      "predicted": 3,
+      "gap": 0.6354692376958717,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 33,
+      "display": 1,
+      "outcomes": 3,
+      "noise": 0.5,
+      "predicted": 1,
+      "gap": null,
+      "rank": 0,
+      "ari": 0.0,
+      "accuracy": 52.783203125
+    },
+    {
+      "seed": 33,
+      "display": 1,
+      "outcomes": 4,
+      "noise": 0.1,
+      "predicted": 4,
+      "gap": 0.7033753905922269,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 33,
+      "display": 1,
+      "outcomes": 4,
+      "noise": 0.25,
+      "predicted": 4,
+      "gap": 0.6825424138926799,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 33,
+      "display": 1,
+      "outcomes": 4,
+      "noise": 0.5,
+      "predicted": 1,
+      "gap": null,
+      "rank": 0,
+      "ari": 0.0,
+      "accuracy": 40.0390625
+    },
+    {
+      "seed": 33,
+      "display": 1,
+      "outcomes": 8,
+      "noise": 0.1,
+      "predicted": 8,
+      "gap": 0.8162398226509224,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 33,
+      "display": 1,
+      "outcomes": 8,
+      "noise": 0.25,
+      "predicted": 8,
+      "gap": 0.266009972936092,
+      "rank": 2,
+      "ari": 0.980596895314129,
+      "accuracy": 98.974609375
+    },
+    {
+      "seed": 33,
+      "display": 1,
+      "outcomes": 8,
+      "noise": 0.5,
+      "predicted": 1,
+      "gap": null,
+      "rank": 0,
+      "ari": 0.0,
+      "accuracy": 18.26171875
+    },
+    {
+      "seed": 33,
+      "display": 1,
+      "outcomes": null,
+      "noise": 0.1,
+      "predicted": 5,
+      "gap": 0.15587713694267868,
+      "rank": 2
+    },
+    {
+      "seed": 33,
+      "display": 1,
+      "outcomes": null,
+      "noise": 0.25,
+      "predicted": 5,
+      "gap": 0.2297854713443505,
+      "rank": 2
+    },
+    {
+      "seed": 33,
+      "display": 1,
+      "outcomes": null,
+      "noise": 0.5,
+      "predicted": 3,
+      "gap": 0.3108589495987709,
+      "rank": 2
+    },
+    {
+      "seed": 33,
+      "display": 2,
+      "outcomes": 3,
+      "noise": 0.1,
+      "predicted": 3,
+      "gap": 0.6481892474767578,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 33,
+      "display": 2,
+      "outcomes": 3,
+      "noise": 0.25,
+      "predicted": 3,
+      "gap": 0.6461574964117187,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 33,
+      "display": 2,
+      "outcomes": 3,
+      "noise": 0.5,
+      "predicted": 10,
+      "gap": 0.10546935955078185,
+      "rank": 1,
+      "ari": 0.2442147960814074,
+      "accuracy": 87.548828125
+    },
+    {
+      "seed": 33,
+      "display": 2,
+      "outcomes": 4,
+      "noise": 0.1,
+      "predicted": 4,
+      "gap": 0.7453808318499228,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 33,
+      "display": 2,
+      "outcomes": 4,
+      "noise": 0.25,
+      "predicted": 4,
+      "gap": 0.7037740516324968,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 33,
+      "display": 2,
+      "outcomes": 4,
+      "noise": 0.5,
+      "predicted": 1,
+      "gap": null,
+      "rank": 0,
+      "ari": 0.0,
+      "accuracy": 39.404296875
+    },
+    {
+      "seed": 33,
+      "display": 2,
+      "outcomes": 8,
+      "noise": 0.1,
+      "predicted": 8,
+      "gap": 0.8876420357337942,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 33,
+      "display": 2,
+      "outcomes": 8,
+      "noise": 0.25,
+      "predicted": 8,
+      "gap": 0.4116358629403114,
+      "rank": 2,
+      "ari": 0.9583383659345572,
+      "accuracy": 98.14453125
+    },
+    {
+      "seed": 33,
+      "display": 2,
+      "outcomes": 8,
+      "noise": 0.5,
+      "predicted": 1,
+      "gap": null,
+      "rank": 0,
+      "ari": 0.0,
+      "accuracy": 17.1875
+    },
+    {
+      "seed": 33,
+      "display": 2,
+      "outcomes": null,
+      "noise": 0.1,
+      "predicted": 7,
+      "gap": 0.16897985212324207,
+      "rank": 2
+    },
+    {
+      "seed": 33,
+      "display": 2,
+      "outcomes": null,
+      "noise": 0.25,
+      "predicted": 5,
+      "gap": 0.21849671089813766,
+      "rank": 2
+    },
+    {
+      "seed": 33,
+      "display": 2,
+      "outcomes": null,
+      "noise": 0.5,
+      "predicted": 3,
+      "gap": 0.29977843474257615,
+      "rank": 2
+    },
+    {
+      "seed": 33,
+      "display": 3,
+      "outcomes": 3,
+      "noise": 0.1,
+      "predicted": 3,
+      "gap": 0.5975765314281316,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 33,
+      "display": 3,
+      "outcomes": 3,
+      "noise": 0.25,
+      "predicted": 3,
+      "gap": 0.603448188282633,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 33,
+      "display": 3,
+      "outcomes": 3,
+      "noise": 0.5,
+      "predicted": 10,
+      "gap": 0.08025046980946926,
+      "rank": 1,
+      "ari": 0.31068979060115604,
+      "accuracy": 91.9921875
+    },
+    {
+      "seed": 33,
+      "display": 3,
+      "outcomes": 4,
+      "noise": 0.1,
+      "predicted": 4,
+      "gap": 0.7498928410487508,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 33,
+      "display": 3,
+      "outcomes": 4,
+      "noise": 0.25,
+      "predicted": 4,
+      "gap": 0.744854217298897,
+      "rank": 2,
+      "ari": 0.9987990631230209,
+      "accuracy": 99.951171875
+    },
+    {
+      "seed": 33,
+      "display": 3,
+      "outcomes": 4,
+      "noise": 0.5,
+      "predicted": 1,
+      "gap": null,
+      "rank": 0,
+      "ari": 0.0,
+      "accuracy": 39.453125
+    },
+    {
+      "seed": 33,
+      "display": 3,
+      "outcomes": 8,
+      "noise": 0.1,
+      "predicted": 8,
+      "gap": 0.8807331306880594,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 33,
+      "display": 3,
+      "outcomes": 8,
+      "noise": 0.25,
+      "predicted": 6,
+      "gap": 0.2842958188698908,
+      "rank": 2,
+      "ari": 0.7558927284544357,
+      "accuracy": 80.126953125
+    },
+    {
+      "seed": 33,
+      "display": 3,
+      "outcomes": 8,
+      "noise": 0.5,
+      "predicted": 1,
+      "gap": null,
+      "rank": 0,
+      "ari": 0.0,
+      "accuracy": 19.3359375
+    },
+    {
+      "seed": 33,
+      "display": 3,
+      "outcomes": null,
+      "noise": 0.1,
+      "predicted": 7,
+      "gap": 0.1606614274288361,
+      "rank": 2
+    },
+    {
+      "seed": 33,
+      "display": 3,
+      "outcomes": null,
+      "noise": 0.25,
+      "predicted": 3,
+      "gap": 0.21160933835376816,
+      "rank": 2
+    },
+    {
+      "seed": 33,
+      "display": 3,
+      "outcomes": null,
+      "noise": 0.5,
+      "predicted": 3,
+      "gap": 0.30598309956058095,
+      "rank": 2
+    },
+    {
+      "seed": 44,
+      "display": 0,
+      "outcomes": 3,
+      "noise": 0.1,
+      "predicted": 3,
+      "gap": 0.6587076307648594,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 44,
+      "display": 0,
+      "outcomes": 3,
+      "noise": 0.25,
+      "predicted": 3,
+      "gap": 0.6451346019230371,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 44,
+      "display": 0,
+      "outcomes": 3,
+      "noise": 0.5,
+      "predicted": 1,
+      "gap": null,
+      "rank": 0,
+      "ari": 0.0,
+      "accuracy": 51.904296875
+    },
+    {
+      "seed": 44,
+      "display": 0,
+      "outcomes": 4,
+      "noise": 0.1,
+      "predicted": 4,
+      "gap": 0.7588698505436002,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 44,
+      "display": 0,
+      "outcomes": 4,
+      "noise": 0.25,
+      "predicted": 4,
+      "gap": 0.7534172483464359,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 44,
+      "display": 0,
+      "outcomes": 4,
+      "noise": 0.5,
+      "predicted": 1,
+      "gap": null,
+      "rank": 0,
+      "ari": 0.0,
+      "accuracy": 39.404296875
+    },
+    {
+      "seed": 44,
+      "display": 0,
+      "outcomes": 8,
+      "noise": 0.1,
+      "predicted": 8,
+      "gap": 0.8730664673429359,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 44,
+      "display": 0,
+      "outcomes": 8,
+      "noise": 0.25,
+      "predicted": 6,
+      "gap": 0.35370018204732034,
+      "rank": 2,
+      "ari": 0.7872227742574769,
+      "accuracy": 82.568359375
+    },
+    {
+      "seed": 44,
+      "display": 0,
+      "outcomes": 8,
+      "noise": 0.5,
+      "predicted": 1,
+      "gap": null,
+      "rank": 0,
+      "ari": 0.0,
+      "accuracy": 19.04296875
+    },
+    {
+      "seed": 44,
+      "display": 0,
+      "outcomes": null,
+      "noise": 0.1,
+      "predicted": 5,
+      "gap": 0.1614608566175182,
+      "rank": 2
+    },
+    {
+      "seed": 44,
+      "display": 0,
+      "outcomes": null,
+      "noise": 0.25,
+      "predicted": 5,
+      "gap": 0.23394142794161643,
+      "rank": 2
+    },
+    {
+      "seed": 44,
+      "display": 0,
+      "outcomes": null,
+      "noise": 0.5,
+      "predicted": 1,
+      "gap": null,
+      "rank": 0
+    },
+    {
+      "seed": 44,
+      "display": 1,
+      "outcomes": 3,
+      "noise": 0.1,
+      "predicted": 3,
+      "gap": 0.6420221086551117,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 44,
+      "display": 1,
+      "outcomes": 3,
+      "noise": 0.25,
+      "predicted": 3,
+      "gap": 0.644218708577282,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 44,
+      "display": 1,
+      "outcomes": 3,
+      "noise": 0.5,
+      "predicted": 1,
+      "gap": null,
+      "rank": 0,
+      "ari": 0.0,
+      "accuracy": 51.7578125
+    },
+    {
+      "seed": 44,
+      "display": 1,
+      "outcomes": 4,
+      "noise": 0.1,
+      "predicted": 4,
+      "gap": 0.7321917250705869,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 44,
+      "display": 1,
+      "outcomes": 4,
+      "noise": 0.25,
+      "predicted": 4,
+      "gap": 0.6918637348852466,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 44,
+      "display": 1,
+      "outcomes": 4,
+      "noise": 0.5,
+      "predicted": 1,
+      "gap": null,
+      "rank": 0,
+      "ari": 0.0,
+      "accuracy": 38.818359375
+    },
+    {
+      "seed": 44,
+      "display": 1,
+      "outcomes": 8,
+      "noise": 0.1,
+      "predicted": 8,
+      "gap": 0.9019343862597026,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 44,
+      "display": 1,
+      "outcomes": 8,
+      "noise": 0.25,
+      "predicted": 8,
+      "gap": 0.3787768519241502,
+      "rank": 2,
+      "ari": 0.9416633499143267,
+      "accuracy": 97.75390625
+    },
+    {
+      "seed": 44,
+      "display": 1,
+      "outcomes": 8,
+      "noise": 0.5,
+      "predicted": 1,
+      "gap": null,
+      "rank": 0,
+      "ari": 0.0,
+      "accuracy": 19.873046875
+    },
+    {
+      "seed": 44,
+      "display": 1,
+      "outcomes": null,
+      "noise": 0.1,
+      "predicted": 5,
+      "gap": 0.15700553838613818,
+      "rank": 2
+    },
+    {
+      "seed": 44,
+      "display": 1,
+      "outcomes": null,
+      "noise": 0.25,
+      "predicted": 5,
+      "gap": 0.23588154559298535,
+      "rank": 2
+    },
+    {
+      "seed": 44,
+      "display": 1,
+      "outcomes": null,
+      "noise": 0.5,
+      "predicted": 3,
+      "gap": 0.28167666831415383,
+      "rank": 2
+    },
+    {
+      "seed": 44,
+      "display": 2,
+      "outcomes": 3,
+      "noise": 0.1,
+      "predicted": 3,
+      "gap": 0.6629959580174273,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 44,
+      "display": 2,
+      "outcomes": 3,
+      "noise": 0.25,
+      "predicted": 3,
+      "gap": 0.6930817632397841,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 44,
+      "display": 2,
+      "outcomes": 3,
+      "noise": 0.5,
+      "predicted": 8,
+      "gap": 0.11281838562587398,
+      "rank": 1,
+      "ari": 0.3574436182669115,
+      "accuracy": 92.333984375
+    },
+    {
+      "seed": 44,
+      "display": 2,
+      "outcomes": 4,
+      "noise": 0.1,
+      "predicted": 4,
+      "gap": 0.7593253855012047,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 44,
+      "display": 2,
+      "outcomes": 4,
+      "noise": 0.25,
+      "predicted": 4,
+      "gap": 0.776731470714991,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 44,
+      "display": 2,
+      "outcomes": 4,
+      "noise": 0.5,
+      "predicted": 1,
+      "gap": null,
+      "rank": 0,
+      "ari": 0.0,
+      "accuracy": 39.74609375
+    },
+    {
+      "seed": 44,
+      "display": 2,
+      "outcomes": 8,
+      "noise": 0.1,
+      "predicted": 8,
+      "gap": 0.879171957115108,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 44,
+      "display": 2,
+      "outcomes": 8,
+      "noise": 0.25,
+      "predicted": 8,
+      "gap": 0.3811812508418605,
+      "rank": 2,
+      "ari": 0.948546523725025,
+      "accuracy": 97.94921875
+    },
+    {
+      "seed": 44,
+      "display": 2,
+      "outcomes": 8,
+      "noise": 0.5,
+      "predicted": 1,
+      "gap": null,
+      "rank": 0,
+      "ari": 0.0,
+      "accuracy": 18.896484375
+    },
+    {
+      "seed": 44,
+      "display": 2,
+      "outcomes": null,
+      "noise": 0.1,
+      "predicted": 7,
+      "gap": 0.11415279853045379,
+      "rank": 2
+    },
+    {
+      "seed": 44,
+      "display": 2,
+      "outcomes": null,
+      "noise": 0.25,
+      "predicted": 5,
+      "gap": 0.19148917002508536,
+      "rank": 2
+    },
+    {
+      "seed": 44,
+      "display": 2,
+      "outcomes": null,
+      "noise": 0.5,
+      "predicted": 3,
+      "gap": 0.26905576935677883,
+      "rank": 2
+    },
+    {
+      "seed": 44,
+      "display": 3,
+      "outcomes": 3,
+      "noise": 0.1,
+      "predicted": 3,
+      "gap": 0.6625010935142222,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 44,
+      "display": 3,
+      "outcomes": 3,
+      "noise": 0.25,
+      "predicted": 15,
+      "gap": 0.07695376545565724,
+      "rank": 1,
+      "ari": 0.22730093757979444,
+      "accuracy": 97.607421875
+    },
+    {
+      "seed": 44,
+      "display": 3,
+      "outcomes": 3,
+      "noise": 0.5,
+      "predicted": 15,
+      "gap": 0.10706655635774615,
+      "rank": 1,
+      "ari": 0.17459723403083,
+      "accuracy": 90.0390625
+    },
+    {
+      "seed": 44,
+      "display": 3,
+      "outcomes": 4,
+      "noise": 0.1,
+      "predicted": 4,
+      "gap": 0.7441729686176487,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 44,
+      "display": 3,
+      "outcomes": 4,
+      "noise": 0.25,
+      "predicted": 4,
+      "gap": 0.7552944398014899,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 44,
+      "display": 3,
+      "outcomes": 4,
+      "noise": 0.5,
+      "predicted": 1,
+      "gap": null,
+      "rank": 0,
+      "ari": 0.0,
+      "accuracy": 40.087890625
+    },
+    {
+      "seed": 44,
+      "display": 3,
+      "outcomes": 8,
+      "noise": 0.1,
+      "predicted": 8,
+      "gap": 0.8853177580368595,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 44,
+      "display": 3,
+      "outcomes": 8,
+      "noise": 0.25,
+      "predicted": 8,
+      "gap": 0.38215012689549344,
+      "rank": 2,
+      "ari": 0.9528000529283518,
+      "accuracy": 97.998046875
+    },
+    {
+      "seed": 44,
+      "display": 3,
+      "outcomes": 8,
+      "noise": 0.5,
+      "predicted": 1,
+      "gap": null,
+      "rank": 0,
+      "ari": 0.0,
+      "accuracy": 20.361328125
+    },
+    {
+      "seed": 44,
+      "display": 3,
+      "outcomes": null,
+      "noise": 0.1,
+      "predicted": 5,
+      "gap": 0.162697178532491,
+      "rank": 2
+    },
+    {
+      "seed": 44,
+      "display": 3,
+      "outcomes": null,
+      "noise": 0.25,
+      "predicted": 5,
+      "gap": 0.24495765814266723,
+      "rank": 2
+    },
+    {
+      "seed": 44,
+      "display": 3,
+      "outcomes": null,
+      "noise": 0.5,
+      "predicted": 3,
+      "gap": 0.30197772192430705,
+      "rank": 2
+    },
+    {
+      "seed": 55,
+      "display": 0,
+      "outcomes": 3,
+      "noise": 0.1,
+      "predicted": 3,
+      "gap": 0.48405242419525296,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 55,
+      "display": 0,
+      "outcomes": 3,
+      "noise": 0.25,
+      "predicted": 3,
+      "gap": 0.39507623649618084,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 55,
+      "display": 0,
+      "outcomes": 3,
+      "noise": 0.5,
+      "predicted": 14,
+      "gap": 0.11599646331369456,
+      "rank": 1,
+      "ari": 0.1898961665707766,
+      "accuracy": 87.59765625
+    },
+    {
+      "seed": 55,
+      "display": 0,
+      "outcomes": 4,
+      "noise": 0.1,
+      "predicted": 4,
+      "gap": 0.5788058570084093,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 55,
+      "display": 0,
+      "outcomes": 4,
+      "noise": 0.25,
+      "predicted": 4,
+      "gap": 0.6595564209914331,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 55,
+      "display": 0,
+      "outcomes": 4,
+      "noise": 0.5,
+      "predicted": 1,
+      "gap": null,
+      "rank": 0,
+      "ari": 0.0,
+      "accuracy": 39.94140625
+    },
+    {
+      "seed": 55,
+      "display": 0,
+      "outcomes": 8,
+      "noise": 0.1,
+      "predicted": 8,
+      "gap": 0.8562355410588027,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 55,
+      "display": 0,
+      "outcomes": 8,
+      "noise": 0.25,
+      "predicted": 7,
+      "gap": 0.2888290125767225,
+      "rank": 2,
+      "ari": 0.9076525183260301,
+      "accuracy": 94.23828125
+    },
+    {
+      "seed": 55,
+      "display": 0,
+      "outcomes": 8,
+      "noise": 0.5,
+      "predicted": 1,
+      "gap": null,
+      "rank": 0,
+      "ari": 0.0,
+      "accuracy": 20.3125
+    },
+    {
+      "seed": 55,
+      "display": 0,
+      "outcomes": null,
+      "noise": 0.1,
+      "predicted": 7,
+      "gap": 0.16816319677504632,
+      "rank": 2
+    },
+    {
+      "seed": 55,
+      "display": 0,
+      "outcomes": null,
+      "noise": 0.25,
+      "predicted": 3,
+      "gap": 0.21714553993261265,
+      "rank": 2
+    },
+    {
+      "seed": 55,
+      "display": 0,
+      "outcomes": null,
+      "noise": 0.5,
+      "predicted": 1,
+      "gap": null,
+      "rank": 0
+    },
+    {
+      "seed": 55,
+      "display": 1,
+      "outcomes": 3,
+      "noise": 0.1,
+      "predicted": 3,
+      "gap": 0.5113432993946245,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 55,
+      "display": 1,
+      "outcomes": 3,
+      "noise": 0.25,
+      "predicted": 3,
+      "gap": 0.501525089840559,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 55,
+      "display": 1,
+      "outcomes": 3,
+      "noise": 0.5,
+      "predicted": 16,
+      "gap": 0.0793608582935218,
+      "rank": 1,
+      "ari": 0.15560210104471273,
+      "accuracy": 85.400390625
+    },
+    {
+      "seed": 55,
+      "display": 1,
+      "outcomes": 4,
+      "noise": 0.1,
+      "predicted": 4,
+      "gap": 0.7024354996718001,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 55,
+      "display": 1,
+      "outcomes": 4,
+      "noise": 0.25,
+      "predicted": 4,
+      "gap": 0.6891435943875625,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 55,
+      "display": 1,
+      "outcomes": 4,
+      "noise": 0.5,
+      "predicted": 4,
+      "gap": 0.42060554298328934,
+      "rank": 2,
+      "ari": 0.9400363021448165,
+      "accuracy": 97.314453125
+    },
+    {
+      "seed": 55,
+      "display": 1,
+      "outcomes": 8,
+      "noise": 0.1,
+      "predicted": 8,
+      "gap": 0.8760755812694893,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 55,
+      "display": 1,
+      "outcomes": 8,
+      "noise": 0.25,
+      "predicted": 7,
+      "gap": 0.37640558930205575,
+      "rank": 2,
+      "ari": 0.9463415434499015,
+      "accuracy": 94.482421875
+    },
+    {
+      "seed": 55,
+      "display": 1,
+      "outcomes": 8,
+      "noise": 0.5,
+      "predicted": 3,
+      "gap": 0.27614225055559427,
+      "rank": 2,
+      "ari": 0.34263393491059463,
+      "accuracy": 44.43359375
+    },
+    {
+      "seed": 55,
+      "display": 1,
+      "outcomes": null,
+      "noise": 0.1,
+      "predicted": 7,
+      "gap": 0.1469732257157949,
+      "rank": 2
+    },
+    {
+      "seed": 55,
+      "display": 1,
+      "outcomes": null,
+      "noise": 0.25,
+      "predicted": 5,
+      "gap": 0.22961179670382953,
+      "rank": 2
+    },
+    {
+      "seed": 55,
+      "display": 1,
+      "outcomes": null,
+      "noise": 0.5,
+      "predicted": 3,
+      "gap": 0.30136277956869534,
+      "rank": 2
+    },
+    {
+      "seed": 55,
+      "display": 2,
+      "outcomes": 3,
+      "noise": 0.1,
+      "predicted": 3,
+      "gap": 0.5849705701954521,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 55,
+      "display": 2,
+      "outcomes": 3,
+      "noise": 0.25,
+      "predicted": 3,
+      "gap": 0.6088761091057397,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 55,
+      "display": 2,
+      "outcomes": 3,
+      "noise": 0.5,
+      "predicted": 1,
+      "gap": null,
+      "rank": 0,
+      "ari": 0.0,
+      "accuracy": 54.58984375
+    },
+    {
+      "seed": 55,
+      "display": 2,
+      "outcomes": 4,
+      "noise": 0.1,
+      "predicted": 4,
+      "gap": 0.6772013536657977,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 55,
+      "display": 2,
+      "outcomes": 4,
+      "noise": 0.25,
+      "predicted": 4,
+      "gap": 0.6996063248040889,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 55,
+      "display": 2,
+      "outcomes": 4,
+      "noise": 0.5,
+      "predicted": 1,
+      "gap": null,
+      "rank": 0,
+      "ari": 0.0,
+      "accuracy": 42.08984375
+    },
+    {
+      "seed": 55,
+      "display": 2,
+      "outcomes": 8,
+      "noise": 0.1,
+      "predicted": 8,
+      "gap": 0.8773188036822356,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 55,
+      "display": 2,
+      "outcomes": 8,
+      "noise": 0.25,
+      "predicted": 8,
+      "gap": 0.3933522349312252,
+      "rank": 2,
+      "ari": 0.9353836905548489,
+      "accuracy": 96.923828125
+    },
+    {
+      "seed": 55,
+      "display": 2,
+      "outcomes": 8,
+      "noise": 0.5,
+      "predicted": 3,
+      "gap": 0.19995811139144581,
+      "rank": 2,
+      "ari": 0.3930975667770308,
+      "accuracy": 43.1640625
+    },
+    {
+      "seed": 55,
+      "display": 2,
+      "outcomes": null,
+      "noise": 0.1,
+      "predicted": 5,
+      "gap": 0.1547344614121503,
+      "rank": 2
+    },
+    {
+      "seed": 55,
+      "display": 2,
+      "outcomes": null,
+      "noise": 0.25,
+      "predicted": 5,
+      "gap": 0.24274349472162815,
+      "rank": 2
+    },
+    {
+      "seed": 55,
+      "display": 2,
+      "outcomes": null,
+      "noise": 0.5,
+      "predicted": 3,
+      "gap": 0.27964960314253035,
+      "rank": 2
+    },
+    {
+      "seed": 55,
+      "display": 3,
+      "outcomes": 3,
+      "noise": 0.1,
+      "predicted": 3,
+      "gap": 0.6357157350205849,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 55,
+      "display": 3,
+      "outcomes": 3,
+      "noise": 0.25,
+      "predicted": 15,
+      "gap": 0.07301762553280522,
+      "rank": 1,
+      "ari": 0.27983587993619974,
+      "accuracy": 99.70703125
+    },
+    {
+      "seed": 55,
+      "display": 3,
+      "outcomes": 3,
+      "noise": 0.5,
+      "predicted": 8,
+      "gap": 0.10395328434540341,
+      "rank": 1,
+      "ari": 0.31897428505028075,
+      "accuracy": 91.552734375
+    },
+    {
+      "seed": 55,
+      "display": 3,
+      "outcomes": 4,
+      "noise": 0.1,
+      "predicted": 4,
+      "gap": 0.7136471976929117,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 55,
+      "display": 3,
+      "outcomes": 4,
+      "noise": 0.25,
+      "predicted": 4,
+      "gap": 0.7002459745069134,
+      "rank": 2,
+      "ari": 0.9983853644356928,
+      "accuracy": 99.951171875
+    },
+    {
+      "seed": 55,
+      "display": 3,
+      "outcomes": 4,
+      "noise": 0.5,
+      "predicted": 1,
+      "gap": null,
+      "rank": 0,
+      "ari": 0.0,
+      "accuracy": 38.720703125
+    },
+    {
+      "seed": 55,
+      "display": 3,
+      "outcomes": 8,
+      "noise": 0.1,
+      "predicted": 8,
+      "gap": 0.8437061755772668,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 55,
+      "display": 3,
+      "outcomes": 8,
+      "noise": 0.25,
+      "predicted": 6,
+      "gap": 0.3770050198765571,
+      "rank": 2,
+      "ari": 0.8553777693509812,
+      "accuracy": 84.130859375
+    },
+    {
+      "seed": 55,
+      "display": 3,
+      "outcomes": 8,
+      "noise": 0.5,
+      "predicted": 1,
+      "gap": null,
+      "rank": 0,
+      "ari": 0.0,
+      "accuracy": 18.505859375
+    },
+    {
+      "seed": 55,
+      "display": 3,
+      "outcomes": null,
+      "noise": 0.1,
+      "predicted": 5,
+      "gap": 0.1260166088247271,
+      "rank": 2
+    },
+    {
+      "seed": 55,
+      "display": 3,
+      "outcomes": null,
+      "noise": 0.25,
+      "predicted": 5,
+      "gap": 0.21767810985899738,
+      "rank": 2
+    },
+    {
+      "seed": 55,
+      "display": 3,
+      "outcomes": null,
+      "noise": 0.5,
+      "predicted": 1,
+      "gap": null,
+      "rank": 0
+    }
+  ]
+}

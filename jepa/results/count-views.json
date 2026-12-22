@@ -1,0 +1,1916 @@
+{
+  "seeds": [
+    11,
+    22,
+    33,
+    44,
+    55
+  ],
+  "noise": 0.5,
+  "summary": [
+    {
+      "outcomes": 3,
+      "views": 1,
+      "trials": 20,
+      "guesses": {
+        "1": 4,
+        "3": 16
+      },
+      "hits": 16,
+      "ari": 0.7820178907545123,
+      "accuracy": 85.8935546875
+    },
+    {
+      "outcomes": 3,
+      "views": 2,
+      "trials": 20,
+      "guesses": {
+        "3": 20
+      },
+      "hits": 20,
+      "ari": 0.9999248751982546,
+      "accuracy": 99.99755859375
+    },
+    {
+      "outcomes": 3,
+      "views": 4,
+      "trials": 20,
+      "guesses": {
+        "3": 20
+      },
+      "hits": 20,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "outcomes": 4,
+      "views": 1,
+      "trials": 20,
+      "guesses": {
+        "1": 2,
+        "4": 18
+      },
+      "hits": 18,
+      "ari": 0.8305799278064552,
+      "accuracy": 89.77783203125
+    },
+    {
+      "outcomes": 4,
+      "views": 2,
+      "trials": 20,
+      "guesses": {
+        "4": 20
+      },
+      "hits": 20,
+      "ari": 0.9970548074392657,
+      "accuracy": 99.89013671875
+    },
+    {
+      "outcomes": 4,
+      "views": 4,
+      "trials": 20,
+      "guesses": {
+        "4": 20
+      },
+      "hits": 20,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "outcomes": 8,
+      "views": 1,
+      "trials": 20,
+      "guesses": {
+        "1": 2,
+        "3": 18
+      },
+      "hits": 0,
+      "ari": 0.28741040184773864,
+      "accuracy": 33.74755859375
+    },
+    {
+      "outcomes": 8,
+      "views": 2,
+      "trials": 20,
+      "guesses": {
+        "3": 20
+      },
+      "hits": 0,
+      "ari": 0.37026860515886567,
+      "accuracy": 36.96533203125
+    },
+    {
+      "outcomes": 8,
+      "views": 4,
+      "trials": 20,
+      "guesses": {
+        "8": 20
+      },
+      "hits": 20,
+      "ari": 0.9696990613143954,
+      "accuracy": 98.65966796875
+    }
+  ],
+  "runs": [
+    {
+      "seed": 11,
+      "display": 0,
+      "views": 1,
+      "outcomes": 3,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 0.9708287179318934,
+      "accuracy": 99.0234375
+    },
+    {
+      "seed": 11,
+      "display": 0,
+      "views": 2,
+      "outcomes": 3,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 11,
+      "display": 0,
+      "views": 4,
+      "outcomes": 3,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 11,
+      "display": 0,
+      "views": 1,
+      "outcomes": 4,
+      "predicted": 4,
+      "rank": 2,
+      "ari": 0.926093682178136,
+      "accuracy": 97.16796875
+    },
+    {
+      "seed": 11,
+      "display": 0,
+      "views": 2,
+      "outcomes": 4,
+      "predicted": 4,
+      "rank": 2,
+      "ari": 0.998651485985463,
+      "accuracy": 99.951171875
+    },
+    {
+      "seed": 11,
+      "display": 0,
+      "views": 4,
+      "outcomes": 4,
+      "predicted": 4,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 11,
+      "display": 0,
+      "views": 1,
+      "outcomes": 8,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 0.3262349277710599,
+      "accuracy": 35.3515625
+    },
+    {
+      "seed": 11,
+      "display": 0,
+      "views": 2,
+      "outcomes": 8,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 0.37579587782564106,
+      "accuracy": 36.42578125
+    },
+    {
+      "seed": 11,
+      "display": 0,
+      "views": 4,
+      "outcomes": 8,
+      "predicted": 8,
+      "rank": 2,
+      "ari": 0.9701641225756185,
+      "accuracy": 98.681640625
+    },
+    {
+      "seed": 11,
+      "display": 1,
+      "views": 1,
+      "outcomes": 3,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 0.9810448254656998,
+      "accuracy": 99.365234375
+    },
+    {
+      "seed": 11,
+      "display": 1,
+      "views": 2,
+      "outcomes": 3,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 0.9984975039650883,
+      "accuracy": 99.951171875
+    },
+    {
+      "seed": 11,
+      "display": 1,
+      "views": 4,
+      "outcomes": 3,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 11,
+      "display": 1,
+      "views": 1,
+      "outcomes": 4,
+      "predicted": 4,
+      "rank": 2,
+      "ari": 0.9162270762267924,
+      "accuracy": 96.77734375
+    },
+    {
+      "seed": 11,
+      "display": 1,
+      "views": 2,
+      "outcomes": 4,
+      "predicted": 4,
+      "rank": 2,
+      "ari": 0.996179722248777,
+      "accuracy": 99.853515625
+    },
+    {
+      "seed": 11,
+      "display": 1,
+      "views": 4,
+      "outcomes": 4,
+      "predicted": 4,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 11,
+      "display": 1,
+      "views": 1,
+      "outcomes": 8,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 0.31802671968462937,
+      "accuracy": 35.791015625
+    },
+    {
+      "seed": 11,
+      "display": 1,
+      "views": 2,
+      "outcomes": 8,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 0.3698912463930504,
+      "accuracy": 35.791015625
+    },
+    {
+      "seed": 11,
+      "display": 1,
+      "views": 4,
+      "outcomes": 8,
+      "predicted": 8,
+      "rank": 2,
+      "ari": 0.9672275986128452,
+      "accuracy": 98.53515625
+    },
+    {
+      "seed": 11,
+      "display": 2,
+      "views": 1,
+      "outcomes": 3,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 0.9696988626651079,
+      "accuracy": 98.974609375
+    },
+    {
+      "seed": 11,
+      "display": 2,
+      "views": 2,
+      "outcomes": 3,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 11,
+      "display": 2,
+      "views": 4,
+      "outcomes": 3,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 11,
+      "display": 2,
+      "views": 1,
+      "outcomes": 4,
+      "predicted": 4,
+      "rank": 2,
+      "ari": 0.9273282915594171,
+      "accuracy": 97.216796875
+    },
+    {
+      "seed": 11,
+      "display": 2,
+      "views": 2,
+      "outcomes": 4,
+      "predicted": 4,
+      "rank": 2,
+      "ari": 0.9972673965566872,
+      "accuracy": 99.90234375
+    },
+    {
+      "seed": 11,
+      "display": 2,
+      "views": 4,
+      "outcomes": 4,
+      "predicted": 4,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 11,
+      "display": 2,
+      "views": 1,
+      "outcomes": 8,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 0.3161078398241037,
+      "accuracy": 35.791015625
+    },
+    {
+      "seed": 11,
+      "display": 2,
+      "views": 2,
+      "outcomes": 8,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 0.3752943868350017,
+      "accuracy": 38.330078125
+    },
+    {
+      "seed": 11,
+      "display": 2,
+      "views": 4,
+      "outcomes": 8,
+      "predicted": 8,
+      "rank": 2,
+      "ari": 0.9738576830383682,
+      "accuracy": 98.828125
+    },
+    {
+      "seed": 11,
+      "display": 3,
+      "views": 1,
+      "outcomes": 3,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 0.9722364820536735,
+      "accuracy": 99.072265625
+    },
+    {
+      "seed": 11,
+      "display": 3,
+      "views": 2,
+      "outcomes": 3,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 11,
+      "display": 3,
+      "views": 4,
+      "outcomes": 3,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 11,
+      "display": 3,
+      "views": 1,
+      "outcomes": 4,
+      "predicted": 4,
+      "rank": 2,
+      "ari": 0.9292666758042977,
+      "accuracy": 97.314453125
+    },
+    {
+      "seed": 11,
+      "display": 3,
+      "views": 2,
+      "outcomes": 4,
+      "predicted": 4,
+      "rank": 2,
+      "ari": 0.9973423291625629,
+      "accuracy": 99.90234375
+    },
+    {
+      "seed": 11,
+      "display": 3,
+      "views": 4,
+      "outcomes": 4,
+      "predicted": 4,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 11,
+      "display": 3,
+      "views": 1,
+      "outcomes": 8,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 0.3127097174035972,
+      "accuracy": 36.03515625
+    },
+    {
+      "seed": 11,
+      "display": 3,
+      "views": 2,
+      "outcomes": 8,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 0.3596986807042631,
+      "accuracy": 36.328125
+    },
+    {
+      "seed": 11,
+      "display": 3,
+      "views": 4,
+      "outcomes": 8,
+      "predicted": 8,
+      "rank": 2,
+      "ari": 0.9677827057465686,
+      "accuracy": 98.583984375
+    },
+    {
+      "seed": 22,
+      "display": 0,
+      "views": 1,
+      "outcomes": 3,
+      "predicted": 1,
+      "rank": 0,
+      "ari": 0.0,
+      "accuracy": 32.91015625
+    },
+    {
+      "seed": 22,
+      "display": 0,
+      "views": 2,
+      "outcomes": 3,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 22,
+      "display": 0,
+      "views": 4,
+      "outcomes": 3,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 22,
+      "display": 0,
+      "views": 1,
+      "outcomes": 4,
+      "predicted": 1,
+      "rank": 0,
+      "ari": 0.0,
+      "accuracy": 24.51171875
+    },
+    {
+      "seed": 22,
+      "display": 0,
+      "views": 2,
+      "outcomes": 4,
+      "predicted": 4,
+      "rank": 2,
+      "ari": 0.9947803062719924,
+      "accuracy": 99.8046875
+    },
+    {
+      "seed": 22,
+      "display": 0,
+      "views": 4,
+      "outcomes": 4,
+      "predicted": 4,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 22,
+      "display": 0,
+      "views": 1,
+      "outcomes": 8,
+      "predicted": 1,
+      "rank": 0,
+      "ari": 0.0,
+      "accuracy": 12.744140625
+    },
+    {
+      "seed": 22,
+      "display": 0,
+      "views": 2,
+      "outcomes": 8,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 0.3771630907598899,
+      "accuracy": 37.548828125
+    },
+    {
+      "seed": 22,
+      "display": 0,
+      "views": 4,
+      "outcomes": 8,
+      "predicted": 8,
+      "rank": 2,
+      "ari": 0.9702680788765129,
+      "accuracy": 98.681640625
+    },
+    {
+      "seed": 22,
+      "display": 1,
+      "views": 1,
+      "outcomes": 3,
+      "predicted": 1,
+      "rank": 0,
+      "ari": 0.0,
+      "accuracy": 30.908203125
+    },
+    {
+      "seed": 22,
+      "display": 1,
+      "views": 2,
+      "outcomes": 3,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 22,
+      "display": 1,
+      "views": 4,
+      "outcomes": 3,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 22,
+      "display": 1,
+      "views": 1,
+      "outcomes": 4,
+      "predicted": 4,
+      "rank": 2,
+      "ari": 0.9150305799326175,
+      "accuracy": 96.728515625
+    },
+    {
+      "seed": 22,
+      "display": 1,
+      "views": 2,
+      "outcomes": 4,
+      "predicted": 4,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 22,
+      "display": 1,
+      "views": 4,
+      "outcomes": 4,
+      "predicted": 4,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 22,
+      "display": 1,
+      "views": 1,
+      "outcomes": 8,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 0.3171716515553753,
+      "accuracy": 36.23046875
+    },
+    {
+      "seed": 22,
+      "display": 1,
+      "views": 2,
+      "outcomes": 8,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 0.36647987451089326,
+      "accuracy": 35.44921875
+    },
+    {
+      "seed": 22,
+      "display": 1,
+      "views": 4,
+      "outcomes": 8,
+      "predicted": 8,
+      "rank": 2,
+      "ari": 0.974869152551235,
+      "accuracy": 98.876953125
+    },
+    {
+      "seed": 22,
+      "display": 2,
+      "views": 1,
+      "outcomes": 3,
+      "predicted": 1,
+      "rank": 0,
+      "ari": 0.0,
+      "accuracy": 32.666015625
+    },
+    {
+      "seed": 22,
+      "display": 2,
+      "views": 2,
+      "outcomes": 3,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 22,
+      "display": 2,
+      "views": 4,
+      "outcomes": 3,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 22,
+      "display": 2,
+      "views": 1,
+      "outcomes": 4,
+      "predicted": 1,
+      "rank": 0,
+      "ari": 0.0,
+      "accuracy": 24.31640625
+    },
+    {
+      "seed": 22,
+      "display": 2,
+      "views": 2,
+      "outcomes": 4,
+      "predicted": 4,
+      "rank": 2,
+      "ari": 0.9947766529275512,
+      "accuracy": 99.8046875
+    },
+    {
+      "seed": 22,
+      "display": 2,
+      "views": 4,
+      "outcomes": 4,
+      "predicted": 4,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 22,
+      "display": 2,
+      "views": 1,
+      "outcomes": 8,
+      "predicted": 1,
+      "rank": 0,
+      "ari": 0.0,
+      "accuracy": 12.890625
+    },
+    {
+      "seed": 22,
+      "display": 2,
+      "views": 2,
+      "outcomes": 8,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 0.3785179965053496,
+      "accuracy": 36.865234375
+    },
+    {
+      "seed": 22,
+      "display": 2,
+      "views": 4,
+      "outcomes": 8,
+      "predicted": 8,
+      "rank": 2,
+      "ari": 0.9752861626439466,
+      "accuracy": 98.92578125
+    },
+    {
+      "seed": 22,
+      "display": 3,
+      "views": 1,
+      "outcomes": 3,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 0.9738924754501925,
+      "accuracy": 99.12109375
+    },
+    {
+      "seed": 22,
+      "display": 3,
+      "views": 2,
+      "outcomes": 3,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 22,
+      "display": 3,
+      "views": 4,
+      "outcomes": 3,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 22,
+      "display": 3,
+      "views": 1,
+      "outcomes": 4,
+      "predicted": 4,
+      "rank": 2,
+      "ari": 0.9127188148750403,
+      "accuracy": 96.630859375
+    },
+    {
+      "seed": 22,
+      "display": 3,
+      "views": 2,
+      "outcomes": 4,
+      "predicted": 4,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 22,
+      "display": 3,
+      "views": 4,
+      "outcomes": 4,
+      "predicted": 4,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 22,
+      "display": 3,
+      "views": 1,
+      "outcomes": 8,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 0.3151328131650262,
+      "accuracy": 36.1328125
+    },
+    {
+      "seed": 22,
+      "display": 3,
+      "views": 2,
+      "outcomes": 8,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 0.38028153509604967,
+      "accuracy": 39.794921875
+    },
+    {
+      "seed": 22,
+      "display": 3,
+      "views": 4,
+      "outcomes": 8,
+      "predicted": 8,
+      "rank": 2,
+      "ari": 0.9672373268376715,
+      "accuracy": 98.53515625
+    },
+    {
+      "seed": 33,
+      "display": 0,
+      "views": 1,
+      "outcomes": 3,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 0.9795934835936048,
+      "accuracy": 99.31640625
+    },
+    {
+      "seed": 33,
+      "display": 0,
+      "views": 2,
+      "outcomes": 3,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 33,
+      "display": 0,
+      "views": 4,
+      "outcomes": 3,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 33,
+      "display": 0,
+      "views": 1,
+      "outcomes": 4,
+      "predicted": 4,
+      "rank": 2,
+      "ari": 0.9290138314996554,
+      "accuracy": 97.265625
+    },
+    {
+      "seed": 33,
+      "display": 0,
+      "views": 2,
+      "outcomes": 4,
+      "predicted": 4,
+      "rank": 2,
+      "ari": 0.9987253805658542,
+      "accuracy": 99.951171875
+    },
+    {
+      "seed": 33,
+      "display": 0,
+      "views": 4,
+      "outcomes": 4,
+      "predicted": 4,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 33,
+      "display": 0,
+      "views": 1,
+      "outcomes": 8,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 0.31705613386940473,
+      "accuracy": 37.255859375
+    },
+    {
+      "seed": 33,
+      "display": 0,
+      "views": 2,
+      "outcomes": 8,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 0.38243831660268274,
+      "accuracy": 36.9140625
+    },
+    {
+      "seed": 33,
+      "display": 0,
+      "views": 4,
+      "outcomes": 8,
+      "predicted": 8,
+      "rank": 2,
+      "ari": 0.9800164543205283,
+      "accuracy": 99.12109375
+    },
+    {
+      "seed": 33,
+      "display": 1,
+      "views": 1,
+      "outcomes": 3,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 0.9825190571057535,
+      "accuracy": 99.4140625
+    },
+    {
+      "seed": 33,
+      "display": 1,
+      "views": 2,
+      "outcomes": 3,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 33,
+      "display": 1,
+      "views": 4,
+      "outcomes": 3,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 33,
+      "display": 1,
+      "views": 1,
+      "outcomes": 4,
+      "predicted": 4,
+      "rank": 2,
+      "ari": 0.9335227874811847,
+      "accuracy": 97.4609375
+    },
+    {
+      "seed": 33,
+      "display": 1,
+      "views": 2,
+      "outcomes": 4,
+      "predicted": 4,
+      "rank": 2,
+      "ari": 0.9974057146084978,
+      "accuracy": 99.90234375
+    },
+    {
+      "seed": 33,
+      "display": 1,
+      "views": 4,
+      "outcomes": 4,
+      "predicted": 4,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 33,
+      "display": 1,
+      "views": 1,
+      "outcomes": 8,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 0.3316690894722933,
+      "accuracy": 33.154296875
+    },
+    {
+      "seed": 33,
+      "display": 1,
+      "views": 2,
+      "outcomes": 8,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 0.3618487326747072,
+      "accuracy": 37.255859375
+    },
+    {
+      "seed": 33,
+      "display": 1,
+      "views": 4,
+      "outcomes": 8,
+      "predicted": 8,
+      "rank": 2,
+      "ari": 0.9712326494561248,
+      "accuracy": 98.73046875
+    },
+    {
+      "seed": 33,
+      "display": 2,
+      "views": 1,
+      "outcomes": 3,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 0.9723473461357314,
+      "accuracy": 99.072265625
+    },
+    {
+      "seed": 33,
+      "display": 2,
+      "views": 2,
+      "outcomes": 3,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 33,
+      "display": 2,
+      "views": 4,
+      "outcomes": 3,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 33,
+      "display": 2,
+      "views": 1,
+      "outcomes": 4,
+      "predicted": 4,
+      "rank": 2,
+      "ari": 0.9336128962730816,
+      "accuracy": 97.4609375
+    },
+    {
+      "seed": 33,
+      "display": 2,
+      "views": 2,
+      "outcomes": 4,
+      "predicted": 4,
+      "rank": 2,
+      "ari": 0.9922329361202419,
+      "accuracy": 99.70703125
+    },
+    {
+      "seed": 33,
+      "display": 2,
+      "views": 4,
+      "outcomes": 4,
+      "predicted": 4,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 33,
+      "display": 2,
+      "views": 1,
+      "outcomes": 8,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 0.33576530961792994,
+      "accuracy": 38.330078125
+    },
+    {
+      "seed": 33,
+      "display": 2,
+      "views": 2,
+      "outcomes": 8,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 0.3746497128889563,
+      "accuracy": 38.330078125
+    },
+    {
+      "seed": 33,
+      "display": 2,
+      "views": 4,
+      "outcomes": 8,
+      "predicted": 8,
+      "rank": 2,
+      "ari": 0.9657285562372965,
+      "accuracy": 98.486328125
+    },
+    {
+      "seed": 33,
+      "display": 3,
+      "views": 1,
+      "outcomes": 3,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 0.9797479270093022,
+      "accuracy": 99.31640625
+    },
+    {
+      "seed": 33,
+      "display": 3,
+      "views": 2,
+      "outcomes": 3,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 33,
+      "display": 3,
+      "views": 4,
+      "outcomes": 3,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 33,
+      "display": 3,
+      "views": 1,
+      "outcomes": 4,
+      "predicted": 4,
+      "rank": 2,
+      "ari": 0.9334499270806439,
+      "accuracy": 97.4609375
+    },
+    {
+      "seed": 33,
+      "display": 3,
+      "views": 2,
+      "outcomes": 4,
+      "predicted": 4,
+      "rank": 2,
+      "ari": 0.9986747180100864,
+      "accuracy": 99.951171875
+    },
+    {
+      "seed": 33,
+      "display": 3,
+      "views": 4,
+      "outcomes": 4,
+      "predicted": 4,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 33,
+      "display": 3,
+      "views": 1,
+      "outcomes": 8,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 0.32612548333456715,
+      "accuracy": 35.498046875
+    },
+    {
+      "seed": 33,
+      "display": 3,
+      "views": 2,
+      "outcomes": 8,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 0.3683070845369165,
+      "accuracy": 35.693359375
+    },
+    {
+      "seed": 33,
+      "display": 3,
+      "views": 4,
+      "outcomes": 8,
+      "predicted": 8,
+      "rank": 2,
+      "ari": 0.9699358479397765,
+      "accuracy": 98.681640625
+    },
+    {
+      "seed": 44,
+      "display": 0,
+      "views": 1,
+      "outcomes": 3,
+      "predicted": 1,
+      "rank": 0,
+      "ari": 0.0,
+      "accuracy": 33.447265625
+    },
+    {
+      "seed": 44,
+      "display": 0,
+      "views": 2,
+      "outcomes": 3,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 44,
+      "display": 0,
+      "views": 4,
+      "outcomes": 3,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 44,
+      "display": 0,
+      "views": 1,
+      "outcomes": 4,
+      "predicted": 4,
+      "rank": 2,
+      "ari": 0.8987025022136319,
+      "accuracy": 96.09375
+    },
+    {
+      "seed": 44,
+      "display": 0,
+      "views": 2,
+      "outcomes": 4,
+      "predicted": 4,
+      "rank": 2,
+      "ari": 0.9948099939760691,
+      "accuracy": 99.8046875
+    },
+    {
+      "seed": 44,
+      "display": 0,
+      "views": 4,
+      "outcomes": 4,
+      "predicted": 4,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 44,
+      "display": 0,
+      "views": 1,
+      "outcomes": 8,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 0.3143556600917964,
+      "accuracy": 35.3515625
+    },
+    {
+      "seed": 44,
+      "display": 0,
+      "views": 2,
+      "outcomes": 8,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 0.3733641044040806,
+      "accuracy": 36.962890625
+    },
+    {
+      "seed": 44,
+      "display": 0,
+      "views": 4,
+      "outcomes": 8,
+      "predicted": 8,
+      "rank": 2,
+      "ari": 0.9714153664527535,
+      "accuracy": 98.73046875
+    },
+    {
+      "seed": 44,
+      "display": 1,
+      "views": 1,
+      "outcomes": 3,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 0.982464568702285,
+      "accuracy": 99.4140625
+    },
+    {
+      "seed": 44,
+      "display": 1,
+      "views": 2,
+      "outcomes": 3,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 44,
+      "display": 1,
+      "views": 4,
+      "outcomes": 3,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 44,
+      "display": 1,
+      "views": 1,
+      "outcomes": 4,
+      "predicted": 4,
+      "rank": 2,
+      "ari": 0.9410178647252024,
+      "accuracy": 97.75390625
+    },
+    {
+      "seed": 44,
+      "display": 1,
+      "views": 2,
+      "outcomes": 4,
+      "predicted": 4,
+      "rank": 2,
+      "ari": 0.997396817376226,
+      "accuracy": 99.90234375
+    },
+    {
+      "seed": 44,
+      "display": 1,
+      "views": 4,
+      "outcomes": 4,
+      "predicted": 4,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 44,
+      "display": 1,
+      "views": 1,
+      "outcomes": 8,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 0.31853119558608,
+      "accuracy": 36.328125
+    },
+    {
+      "seed": 44,
+      "display": 1,
+      "views": 2,
+      "outcomes": 8,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 0.3587409206771635,
+      "accuracy": 37.01171875
+    },
+    {
+      "seed": 44,
+      "display": 1,
+      "views": 4,
+      "outcomes": 8,
+      "predicted": 8,
+      "rank": 2,
+      "ari": 0.9745435402461251,
+      "accuracy": 98.876953125
+    },
+    {
+      "seed": 44,
+      "display": 2,
+      "views": 1,
+      "outcomes": 3,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 0.9796058628619121,
+      "accuracy": 99.31640625
+    },
+    {
+      "seed": 44,
+      "display": 2,
+      "views": 2,
+      "outcomes": 3,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 44,
+      "display": 2,
+      "views": 4,
+      "outcomes": 3,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 44,
+      "display": 2,
+      "views": 1,
+      "outcomes": 4,
+      "predicted": 4,
+      "rank": 2,
+      "ari": 0.9010489064610393,
+      "accuracy": 96.19140625
+    },
+    {
+      "seed": 44,
+      "display": 2,
+      "views": 2,
+      "outcomes": 4,
+      "predicted": 4,
+      "rank": 2,
+      "ari": 0.996074442151267,
+      "accuracy": 99.853515625
+    },
+    {
+      "seed": 44,
+      "display": 2,
+      "views": 4,
+      "outcomes": 4,
+      "predicted": 4,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 44,
+      "display": 2,
+      "views": 1,
+      "outcomes": 8,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 0.31557283246462364,
+      "accuracy": 37.01171875
+    },
+    {
+      "seed": 44,
+      "display": 2,
+      "views": 2,
+      "outcomes": 8,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 0.3772439514065236,
+      "accuracy": 36.865234375
+    },
+    {
+      "seed": 44,
+      "display": 2,
+      "views": 4,
+      "outcomes": 8,
+      "predicted": 8,
+      "rank": 2,
+      "ari": 0.9635517910834486,
+      "accuracy": 98.388671875
+    },
+    {
+      "seed": 44,
+      "display": 3,
+      "views": 1,
+      "outcomes": 3,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 0.9752329259945514,
+      "accuracy": 99.169921875
+    },
+    {
+      "seed": 44,
+      "display": 3,
+      "views": 2,
+      "outcomes": 3,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 44,
+      "display": 3,
+      "views": 4,
+      "outcomes": 3,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 44,
+      "display": 3,
+      "views": 1,
+      "outcomes": 4,
+      "predicted": 4,
+      "rank": 2,
+      "ari": 0.92080654936092,
+      "accuracy": 96.97265625
+    },
+    {
+      "seed": 44,
+      "display": 3,
+      "views": 2,
+      "outcomes": 4,
+      "predicted": 4,
+      "rank": 2,
+      "ari": 0.9933868098679602,
+      "accuracy": 99.755859375
+    },
+    {
+      "seed": 44,
+      "display": 3,
+      "views": 4,
+      "outcomes": 4,
+      "predicted": 4,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 44,
+      "display": 3,
+      "views": 1,
+      "outcomes": 8,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 0.31760044465600284,
+      "accuracy": 36.23046875
+    },
+    {
+      "seed": 44,
+      "display": 3,
+      "views": 2,
+      "outcomes": 8,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 0.37377824321692477,
+      "accuracy": 36.181640625
+    },
+    {
+      "seed": 44,
+      "display": 3,
+      "views": 4,
+      "outcomes": 8,
+      "predicted": 8,
+      "rank": 2,
+      "ari": 0.9755857084052539,
+      "accuracy": 98.92578125
+    },
+    {
+      "seed": 55,
+      "display": 0,
+      "views": 1,
+      "outcomes": 3,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 0.9868704952954177,
+      "accuracy": 99.560546875
+    },
+    {
+      "seed": 55,
+      "display": 0,
+      "views": 2,
+      "outcomes": 3,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 55,
+      "display": 0,
+      "views": 4,
+      "outcomes": 3,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 55,
+      "display": 0,
+      "views": 1,
+      "outcomes": 4,
+      "predicted": 4,
+      "rank": 2,
+      "ari": 0.9374400182278747,
+      "accuracy": 97.607421875
+    },
+    {
+      "seed": 55,
+      "display": 0,
+      "views": 2,
+      "outcomes": 4,
+      "predicted": 4,
+      "rank": 2,
+      "ari": 0.9986650996594362,
+      "accuracy": 99.951171875
+    },
+    {
+      "seed": 55,
+      "display": 0,
+      "views": 4,
+      "outcomes": 4,
+      "predicted": 4,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 55,
+      "display": 0,
+      "views": 1,
+      "outcomes": 8,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 0.32110126137833567,
+      "accuracy": 36.865234375
+    },
+    {
+      "seed": 55,
+      "display": 0,
+      "views": 2,
+      "outcomes": 8,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 0.3701329371990435,
+      "accuracy": 36.669921875
+    },
+    {
+      "seed": 55,
+      "display": 0,
+      "views": 4,
+      "outcomes": 8,
+      "predicted": 8,
+      "rank": 2,
+      "ari": 0.9668621066817116,
+      "accuracy": 98.53515625
+    },
+    {
+      "seed": 55,
+      "display": 1,
+      "views": 1,
+      "outcomes": 3,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 0.9853391792289187,
+      "accuracy": 99.51171875
+    },
+    {
+      "seed": 55,
+      "display": 1,
+      "views": 2,
+      "outcomes": 3,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 55,
+      "display": 1,
+      "views": 4,
+      "outcomes": 3,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 55,
+      "display": 1,
+      "views": 1,
+      "outcomes": 4,
+      "predicted": 4,
+      "rank": 2,
+      "ari": 0.9310781283247961,
+      "accuracy": 97.36328125
+    },
+    {
+      "seed": 55,
+      "display": 1,
+      "views": 2,
+      "outcomes": 4,
+      "predicted": 4,
+      "rank": 2,
+      "ari": 0.998667414090001,
+      "accuracy": 99.951171875
+    },
+    {
+      "seed": 55,
+      "display": 1,
+      "views": 4,
+      "outcomes": 4,
+      "predicted": 4,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 55,
+      "display": 1,
+      "views": 1,
+      "outcomes": 8,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 0.3151166666653897,
+      "accuracy": 36.083984375
+    },
+    {
+      "seed": 55,
+      "display": 1,
+      "views": 2,
+      "outcomes": 8,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 0.3747723638492067,
+      "accuracy": 38.37890625
+    },
+    {
+      "seed": 55,
+      "display": 1,
+      "views": 4,
+      "outcomes": 8,
+      "predicted": 8,
+      "rank": 2,
+      "ari": 0.9680671568405863,
+      "accuracy": 98.583984375
+    },
+    {
+      "seed": 55,
+      "display": 2,
+      "views": 1,
+      "outcomes": 3,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 0.9722341364696269,
+      "accuracy": 99.072265625
+    },
+    {
+      "seed": 55,
+      "display": 2,
+      "views": 2,
+      "outcomes": 3,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 55,
+      "display": 2,
+      "views": 4,
+      "outcomes": 3,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 55,
+      "display": 2,
+      "views": 1,
+      "outcomes": 4,
+      "predicted": 4,
+      "rank": 2,
+      "ari": 0.9190385542152126,
+      "accuracy": 96.875
+    },
+    {
+      "seed": 55,
+      "display": 2,
+      "views": 2,
+      "outcomes": 4,
+      "predicted": 4,
+      "rank": 2,
+      "ari": 0.9987099610729769,
+      "accuracy": 99.951171875
+    },
+    {
+      "seed": 55,
+      "display": 2,
+      "views": 4,
+      "outcomes": 4,
+      "predicted": 4,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 55,
+      "display": 2,
+      "views": 1,
+      "outcomes": 8,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 0.32208665468833036,
+      "accuracy": 36.083984375
+    },
+    {
+      "seed": 55,
+      "display": 2,
+      "views": 2,
+      "outcomes": 8,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 0.36535439833146266,
+      "accuracy": 36.81640625
+    },
+    {
+      "seed": 55,
+      "display": 2,
+      "views": 4,
+      "outcomes": 8,
+      "predicted": 8,
+      "rank": 2,
+      "ari": 0.9719059344890051,
+      "accuracy": 98.779296875
+    },
+    {
+      "seed": 55,
+      "display": 3,
+      "views": 1,
+      "outcomes": 3,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 0.976701469126572,
+      "accuracy": 99.21875
+    },
+    {
+      "seed": 55,
+      "display": 3,
+      "views": 2,
+      "outcomes": 3,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 55,
+      "display": 3,
+      "views": 4,
+      "outcomes": 3,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 55,
+      "display": 3,
+      "views": 1,
+      "outcomes": 4,
+      "predicted": 4,
+      "rank": 2,
+      "ari": 0.9062014696895612,
+      "accuracy": 96.38671875
+    },
+    {
+      "seed": 55,
+      "display": 3,
+      "views": 2,
+      "outcomes": 4,
+      "predicted": 4,
+      "rank": 2,
+      "ari": 0.9973489681336658,
+      "accuracy": 99.90234375
+    },
+    {
+      "seed": 55,
+      "display": 3,
+      "views": 4,
+      "outcomes": 4,
+      "predicted": 4,
+      "rank": 2,
+      "ari": 1.0,
+      "accuracy": 100.0
+    },
+    {
+      "seed": 55,
+      "display": 3,
+      "views": 1,
+      "outcomes": 8,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 0.3078436357262277,
+      "accuracy": 35.791015625
+    },
+    {
+      "seed": 55,
+      "display": 3,
+      "views": 2,
+      "outcomes": 8,
+      "predicted": 3,
+      "rank": 2,
+      "ari": 0.3416186487595064,
+      "accuracy": 35.693359375
+    },
+    {
+      "seed": 55,
+      "display": 3,
+      "views": 4,
+      "outcomes": 8,
+      "predicted": 8,
+      "rank": 2,
+      "ari": 0.9484432832525288,
+      "accuracy": 97.705078125
+    }
+  ]
+}

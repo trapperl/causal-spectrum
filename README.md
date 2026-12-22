@@ -2,6 +2,10 @@
 
 **Which differences can a predictive model safely ignore?** Two observations can look different and behave identically. Others look identical until an action reveals what changed. This project studies how training pairs, eigenvectors and predictive memory affect that distinction.
 
+## Counting noisy outcomes
+
+The [group-count experiment](jepa/COUNTS.md) asks how many outcomes exist without supplying the answer. At per-pixel noise 0.25 the spectral estimator recovered 3, 4 and 8 groups in all 60 evenly spaced trials. At 0.50 it missed eight every time. In a follow-up, pooling four independent views recovered eight in 20/20 trials. Uneven and continuous responses reveal where the count becomes unreliable.
+
 ## Can the model discover the groups?
 
 On clean images, an [unsupervised spectral graph](jepa/DISCOVERY.md) learned the same response groups as the hand-written brightness rule. Both reached **94.16%** on hard selector cases with validation-based stopping and **84.69%** at the fixed endpoint. A separate stress test found that slight noise merged the graph components. The report compares discovery from pixels and two neural layers.
