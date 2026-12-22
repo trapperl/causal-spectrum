@@ -63,7 +63,7 @@ We examined 128 more layouts after seeing the drop. For the easy-first spectral 
 
 The training loss rewards similarity to the observed future. It places no direct penalty on similarity to the alternative. A [separate diagnostic](curriculum_diagnostic.py) fits a linear brightness readout to teacher embeddings from training layouts only and applies it to the predictions. It also sees a decline, although a smaller one. These checks describe the behavior of the scores. They cannot identify what caused the drift.
 
-A useful next experiment would compare the existing objective with an extra term that rewards correct separation between the two possible futures. That version would receive both futures during training, so the comparison should include a control with the same observations. Choose stopping points on separate validation data.
+The [future separation study](SEPARATION.md) tests an added penalty for confusing the alternatives, with an observation-matched control and a separate validation check.
 
 ## What was trained
 

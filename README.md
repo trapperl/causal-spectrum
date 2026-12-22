@@ -2,6 +2,10 @@
 
 **Which differences can a predictive model safely ignore?** Two observations can look different and behave identically. Others look identical until an action reveals what changed. This project studies how training pairs, eigenvectors and predictive memory affect that distinction.
 
+## Distinguishing possible futures
+
+On the selector task, adding a penalty for confusing two possible futures raised hard-case accuracy from **78.25% to 88.23%** with spectral pretraining and identical paired examples. A version that used response groups from ordinary observations reached **86.06%**. The [90-run comparison](jepa/SEPARATION.md) includes the baseline, exact grouping, spectral grouping and a separate validation study.
+
 ## Does teaching easy cases first help?
 
 In a [conditional choice experiment](jepa/CURRICULUM.md), one lamp determines which of two others to copy. With the spectral encoder, easy-first training beat shuffling the same examples by 4.86 percentage points halfway through on cases where the candidates disagreed. The lead shrank to 0.26 points after 160 more identical updates. The report includes 60 runs and a check on fresh layouts.

@@ -99,14 +99,19 @@ class Selector(Relay):
     def predict_paths(self, z, paths):
         return self._forward(z, paths)[0].swapaxes(0, 1)
 
-    def head_grad(self, z, target, paths):
+    def head_grad(self, z, target, paths, objective=None):
         p = self.params
         s, a, b, k = paths.T
         pred, (length, h, gate, reads) = self._forward(z, paths)
-        diff = pred - target.swapaxes(0, 1)
-        n = len(paths) * len(z)
-        loss = np.sum(diff * diff) / n
-        dy = norm_backward((2.0 / n) * diff, pred, length)
+        if objective is None:
+            diff = pred - target.swapaxes(0, 1)
+            n = len(paths) * len(z)
+            loss = np.sum(diff * diff) / n
+            upstream = (2.0 / n) * diff
+        else:
+            # Custom objectives consume path-major arrays and return dL/dpred.
+            loss, upstream = objective(pred, target.swapaxes(0, 1))
+        dy = norm_backward(upstream, pred, length)
         grad = {key: np.zeros_like(v) for key, v in p.items()}
         _accumulate(grad['q'], k, h.swapaxes(1, 2) @ dy)
         _accumulate(grad['e'], k, dy.sum(1, keepdims=True))

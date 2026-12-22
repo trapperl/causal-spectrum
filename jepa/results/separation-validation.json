@@ -1,0 +1,1776 @@
+{
+  "validation_seed": 7015,
+  "test_seed": 7016,
+  "validation_layouts": 64,
+  "test_layouts": 128,
+  "validation_paths": [
+    [
+      0,
+      1,
+      2,
+      2
+    ],
+    [
+      0,
+      1,
+      3,
+      3
+    ],
+    [
+      0,
+      2,
+      1,
+      2
+    ],
+    [
+      0,
+      2,
+      3,
+      1
+    ],
+    [
+      0,
+      3,
+      1,
+      3
+    ],
+    [
+      0,
+      3,
+      2,
+      1
+    ],
+    [
+      1,
+      0,
+      2,
+      0
+    ],
+    [
+      1,
+      0,
+      3,
+      2
+    ],
+    [
+      1,
+      2,
+      0,
+      0
+    ],
+    [
+      1,
+      2,
+      3,
+      3
+    ],
+    [
+      1,
+      3,
+      0,
+      2
+    ],
+    [
+      1,
+      3,
+      2,
+      3
+    ],
+    [
+      2,
+      0,
+      1,
+      3
+    ],
+    [
+      2,
+      0,
+      3,
+      0
+    ],
+    [
+      2,
+      1,
+      0,
+      3
+    ],
+    [
+      2,
+      1,
+      3,
+      1
+    ],
+    [
+      2,
+      3,
+      0,
+      0
+    ],
+    [
+      2,
+      3,
+      1,
+      1
+    ],
+    [
+      3,
+      0,
+      1,
+      1
+    ],
+    [
+      3,
+      0,
+      2,
+      2
+    ],
+    [
+      3,
+      1,
+      0,
+      1
+    ],
+    [
+      3,
+      1,
+      2,
+      0
+    ],
+    [
+      3,
+      2,
+      0,
+      2
+    ],
+    [
+      3,
+      2,
+      1,
+      0
+    ]
+  ],
+  "seeds": [
+    11,
+    22,
+    33,
+    44,
+    55
+  ],
+  "means": {
+    "original": {
+      "baseline": {
+        "overall": 59.056803385416664,
+        "agree": 67.19319661458333,
+        "disagree": 50.92041015625,
+        "both_correct": 11.634114583333334,
+        "selected_160": 2
+      },
+      "exact": {
+        "overall": 83.04484049479166,
+        "agree": 89.8486328125,
+        "disagree": 76.24104817708333,
+        "both_correct": 53.439127604166664,
+        "selected_160": 1
+      },
+      "spectral": {
+        "overall": 92.581787109375,
+        "agree": 95.55175781249997,
+        "disagree": 89.61181640625,
+        "both_correct": 79.74934895833334,
+        "selected_160": 5
+      }
+    },
+    "paired": {
+      "baseline": {
+        "overall": 60.060221354166664,
+        "agree": 68.91682942708334,
+        "disagree": 51.20361328125,
+        "both_correct": 12.722981770833332,
+        "selected_160": 1
+      },
+      "exact": {
+        "overall": 83.45052083333333,
+        "agree": 90.11800130208333,
+        "disagree": 76.78304036458333,
+        "both_correct": 54.4580078125,
+        "selected_160": 2
+      },
+      "spectral": {
+        "overall": 92.205810546875,
+        "agree": 95.54606119791667,
+        "disagree": 88.86555989583334,
+        "both_correct": 78.22916666666666,
+        "selected_160": 5
+      }
+    },
+    "separation": {
+      "baseline": {
+        "overall": 66.44063313802083,
+        "agree": 78.15836588541666,
+        "disagree": 54.722900390625,
+        "both_correct": 16.598307291666668,
+        "selected_160": 0
+      },
+      "exact": {
+        "overall": 92.93212890625,
+        "agree": 95.81217447916666,
+        "disagree": 90.05208333333333,
+        "both_correct": 80.45084635416666,
+        "selected_160": 5
+      },
+      "spectral": {
+        "overall": 97.42390950520834,
+        "agree": 98.24951171875,
+        "disagree": 96.59830729166667,
+        "both_correct": 93.41796875,
+        "selected_160": 5
+      }
+    },
+    "context": {
+      "baseline": {
+        "overall": 63.78946940104167,
+        "agree": 74.71842447916666,
+        "disagree": 52.860514322916664,
+        "both_correct": 14.617513020833334,
+        "selected_160": 0
+      },
+      "exact": {
+        "overall": 90.39876302083334,
+        "agree": 93.85660807291667,
+        "disagree": 86.94091796874997,
+        "both_correct": 74.453125,
+        "selected_160": 5
+      },
+      "spectral": {
+        "overall": 95.69132486979167,
+        "agree": 96.58528645833333,
+        "disagree": 94.79736328125,
+        "both_correct": 90.2001953125,
+        "selected_160": 5
+      }
+    },
+    "projected": {
+      "baseline": {
+        "overall": 63.98640950520833,
+        "agree": 74.71028645833333,
+        "disagree": 53.26253255208333,
+        "both_correct": 15.271809895833334,
+        "selected_160": 0
+      },
+      "exact": {
+        "overall": 87.940673828125,
+        "agree": 92.33561197916667,
+        "disagree": 83.54573567708333,
+        "both_correct": 67.84993489583333,
+        "selected_160": 5
+      },
+      "spectral": {
+        "overall": 94.19921875000003,
+        "agree": 96.12386067708334,
+        "disagree": 92.27457682291667,
+        "both_correct": 85.08951822916667,
+        "selected_160": 5
+      }
+    },
+    "mean": {
+      "baseline": {
+        "overall": 65.82560221354167,
+        "agree": 77.41943359375,
+        "disagree": 54.231770833333336,
+        "both_correct": 16.487630208333332,
+        "selected_160": 0
+      },
+      "exact": {
+        "overall": 91.11735026041667,
+        "agree": 94.29850260416667,
+        "disagree": 87.93619791666667,
+        "both_correct": 76.39322916666667,
+        "selected_160": 5
+      },
+      "spectral": {
+        "overall": 95.58105468749997,
+        "agree": 96.64306640625,
+        "disagree": 94.51904296875,
+        "both_correct": 89.5751953125,
+        "selected_160": 5
+      }
+    }
+  },
+  "separation_minus_paired": {
+    "baseline": {
+      "points": [
+        3.8818359375,
+        3.1514485677083357,
+        3.4627278645833357,
+        2.5960286458333286,
+        4.50439453125
+      ],
+      "mean": 3.519287109375,
+      "sd": 0.7233236856373862
+    },
+    "exact": {
+      "points": [
+        12.239583333333343,
+        14.2822265625,
+        14.864095052083343,
+        11.844889322916657,
+        13.114420572916657
+      ],
+      "mean": 13.26904296875,
+      "sd": 1.292540229197533
+    },
+    "spectral": {
+      "points": [
+        7.621256510416657,
+        9.956868489583343,
+        9.236653645833314,
+        6.929524739583343,
+        4.91943359375
+      ],
+      "mean": 7.732747395833331,
+      "sd": 1.9862514978276047
+    }
+  },
+  "runs": [
+    {
+      "seed": 11,
+      "arm": "baseline",
+      "method": "original",
+      "validation": {
+        "160": 50.382486979166664,
+        "320": 50.740559895833336
+      },
+      "selected": 320,
+      "test": {
+        "overall": 60.6689453125,
+        "agree": 70.52001953125,
+        "disagree": 50.81787109375,
+        "both_correct": 12.174479166666668
+      }
+    },
+    {
+      "seed": 11,
+      "arm": "baseline",
+      "method": "paired",
+      "validation": {
+        "160": 50.325520833333336,
+        "320": 50.846354166666664
+      },
+      "selected": 320,
+      "test": {
+        "overall": 61.301676432291664,
+        "agree": 71.67561848958334,
+        "disagree": 50.927734375,
+        "both_correct": 12.7197265625
+      }
+    },
+    {
+      "seed": 11,
+      "arm": "baseline",
+      "method": "separation",
+      "validation": {
+        "160": 50.78125,
+        "320": 54.313151041666664
+      },
+      "selected": 320,
+      "test": {
+        "overall": 68.09488932291666,
+        "agree": 81.38020833333334,
+        "disagree": 54.8095703125,
+        "both_correct": 16.805013020833336
+      }
+    },
+    {
+      "seed": 11,
+      "arm": "baseline",
+      "method": "context",
+      "validation": {
+        "160": 50.480143229166664,
+        "320": 52.3193359375
+      },
+      "selected": 320,
+      "test": {
+        "overall": 65.13468424479166,
+        "agree": 77.62451171875,
+        "disagree": 52.644856770833336,
+        "both_correct": 14.689127604166666
+      }
+    },
+    {
+      "seed": 11,
+      "arm": "baseline",
+      "method": "projected",
+      "validation": {
+        "160": 50.5126953125,
+        "320": 53.271484375
+      },
+      "selected": 320,
+      "test": {
+        "overall": 66.97794596354166,
+        "agree": 79.83805338541666,
+        "disagree": 54.117838541666664,
+        "both_correct": 16.609700520833336
+      }
+    },
+    {
+      "seed": 11,
+      "arm": "baseline",
+      "method": "mean",
+      "validation": {
+        "160": 50.6103515625,
+        "320": 53.5888671875
+      },
+      "selected": 320,
+      "test": {
+        "overall": 67.78767903645834,
+        "agree": 80.93668619791666,
+        "disagree": 54.638671875,
+        "both_correct": 17.496744791666664
+      }
+    },
+    {
+      "seed": 11,
+      "arm": "exact",
+      "method": "original",
+      "validation": {
+        "160": 67.15494791666666,
+        "320": 74.91048177083334
+      },
+      "selected": 320,
+      "test": {
+        "overall": 85.45939127604166,
+        "agree": 92.66764322916666,
+        "disagree": 78.25113932291666,
+        "both_correct": 56.966145833333336
+      }
+    },
+    {
+      "seed": 11,
+      "arm": "exact",
+      "method": "paired",
+      "validation": {
+        "160": 69.40104166666666,
+        "320": 75.4150390625
+      },
+      "selected": 320,
+      "test": {
+        "overall": 86.03719075520834,
+        "agree": 92.80192057291666,
+        "disagree": 79.2724609375,
+        "both_correct": 59.025065104166664
+      }
+    },
+    {
+      "seed": 11,
+      "arm": "exact",
+      "method": "separation",
+      "validation": {
+        "160": 89.697265625,
+        "320": 87.23958333333334
+      },
+      "selected": 160,
+      "test": {
+        "overall": 94.52921549479166,
+        "agree": 97.54638671875,
+        "disagree": 91.51204427083334,
+        "both_correct": 83.13802083333334
+      }
+    },
+    {
+      "seed": 11,
+      "arm": "exact",
+      "method": "context",
+      "validation": {
+        "160": 85.70149739583334,
+        "320": 84.5703125
+      },
+      "selected": 160,
+      "test": {
+        "overall": 92.10205078125,
+        "agree": 96.044921875,
+        "disagree": 88.1591796875,
+        "both_correct": 76.5625
+      }
+    },
+    {
+      "seed": 11,
+      "arm": "exact",
+      "method": "projected",
+      "validation": {
+        "160": 85.53059895833334,
+        "320": 83.14615885416666
+      },
+      "selected": 160,
+      "test": {
+        "overall": 92.19156901041666,
+        "agree": 96.04085286458334,
+        "disagree": 88.34228515625,
+        "both_correct": 76.96940104166666
+      }
+    },
+    {
+      "seed": 11,
+      "arm": "exact",
+      "method": "mean",
+      "validation": {
+        "160": 87.53255208333334,
+        "320": 84.27734375
+      },
+      "selected": 160,
+      "test": {
+        "overall": 93.109130859375,
+        "agree": 96.57796223958334,
+        "disagree": 89.64029947916666,
+        "both_correct": 79.45149739583334
+      }
+    },
+    {
+      "seed": 11,
+      "arm": "spectral",
+      "method": "original",
+      "validation": {
+        "160": 89.208984375,
+        "320": 78.5888671875
+      },
+      "selected": 160,
+      "test": {
+        "overall": 94.3359375,
+        "agree": 97.71728515625,
+        "disagree": 90.95458984375,
+        "both_correct": 82.0556640625
+      }
+    },
+    {
+      "seed": 11,
+      "arm": "spectral",
+      "method": "paired",
+      "validation": {
+        "160": 88.93229166666666,
+        "320": 78.3935546875
+      },
+      "selected": 160,
+      "test": {
+        "overall": 94.27897135416666,
+        "agree": 97.83935546875,
+        "disagree": 90.71858723958334,
+        "both_correct": 81.57552083333334
+      }
+    },
+    {
+      "seed": 11,
+      "arm": "spectral",
+      "method": "separation",
+      "validation": {
+        "160": 97.63997395833334,
+        "320": 89.34733072916666
+      },
+      "selected": 160,
+      "test": {
+        "overall": 98.94205729166666,
+        "agree": 99.54427083333334,
+        "disagree": 98.33984375,
+        "both_correct": 96.69596354166666
+      }
+    },
+    {
+      "seed": 11,
+      "arm": "spectral",
+      "method": "context",
+      "validation": {
+        "160": 96.02864583333334,
+        "320": 87.51627604166666
+      },
+      "selected": 160,
+      "test": {
+        "overall": 98.04890950520834,
+        "agree": 98.8525390625,
+        "disagree": 97.24527994791666,
+        "both_correct": 94.58821614583334
+      }
+    },
+    {
+      "seed": 11,
+      "arm": "spectral",
+      "method": "projected",
+      "validation": {
+        "160": 95.25553385416666,
+        "320": 85.56315104166666
+      },
+      "selected": 160,
+      "test": {
+        "overall": 97.70304361979166,
+        "agree": 98.81184895833334,
+        "disagree": 96.59423828125,
+        "both_correct": 93.2861328125
+      }
+    },
+    {
+      "seed": 11,
+      "arm": "spectral",
+      "method": "mean",
+      "validation": {
+        "160": 96.13444010416666,
+        "320": 86.6455078125
+      },
+      "selected": 160,
+      "test": {
+        "overall": 98.02449544270834,
+        "agree": 98.91764322916666,
+        "disagree": 97.13134765625,
+        "both_correct": 94.31966145833334
+      }
+    },
+    {
+      "seed": 22,
+      "arm": "baseline",
+      "method": "original",
+      "validation": {
+        "160": 50.642903645833336,
+        "320": 50.764973958333336
+      },
+      "selected": 320,
+      "test": {
+        "overall": 59.356689453125,
+        "agree": 67.14274088541666,
+        "disagree": 51.570638020833336,
+        "both_correct": 12.687174479166666
+      }
+    },
+    {
+      "seed": 22,
+      "arm": "baseline",
+      "method": "paired",
+      "validation": {
+        "160": 50.618489583333336,
+        "320": 50.9521484375
+      },
+      "selected": 320,
+      "test": {
+        "overall": 59.844970703125,
+        "agree": 68.13151041666666,
+        "disagree": 51.558430989583336,
+        "both_correct": 13.077799479166666
+      }
+    },
+    {
+      "seed": 22,
+      "arm": "baseline",
+      "method": "separation",
+      "validation": {
+        "160": 51.3916015625,
+        "320": 53.011067708333336
+      },
+      "selected": 320,
+      "test": {
+        "overall": 65.42460123697916,
+        "agree": 76.13932291666666,
+        "disagree": 54.70987955729167,
+        "both_correct": 16.3818359375
+      }
+    },
+    {
+      "seed": 22,
+      "arm": "baseline",
+      "method": "context",
+      "validation": {
+        "160": 51.057942708333336,
+        "320": 51.904296875
+      },
+      "selected": 320,
+      "test": {
+        "overall": 62.807210286458336,
+        "agree": 72.56266276041666,
+        "disagree": 53.0517578125,
+        "both_correct": 14.347330729166666
+      }
+    },
+    {
+      "seed": 22,
+      "arm": "baseline",
+      "method": "projected",
+      "validation": {
+        "160": 50.813802083333336,
+        "320": 51.8310546875
+      },
+      "selected": 320,
+      "test": {
+        "overall": 62.913004557291664,
+        "agree": 72.67252604166666,
+        "disagree": 53.153483072916664,
+        "both_correct": 14.884440104166666
+      }
+    },
+    {
+      "seed": 22,
+      "arm": "baseline",
+      "method": "mean",
+      "validation": {
+        "160": 51.07421875,
+        "320": 52.547200520833336
+      },
+      "selected": 320,
+      "test": {
+        "overall": 64.67488606770834,
+        "agree": 75.13020833333334,
+        "disagree": 54.219563802083336,
+        "both_correct": 16.056315104166664
+      }
+    },
+    {
+      "seed": 22,
+      "arm": "exact",
+      "method": "original",
+      "validation": {
+        "160": 68.00944010416666,
+        "320": 69.81608072916666
+      },
+      "selected": 320,
+      "test": {
+        "overall": 80.56233723958334,
+        "agree": 87.79703776041666,
+        "disagree": 73.32763671875,
+        "both_correct": 47.90852864583333
+      }
+    },
+    {
+      "seed": 22,
+      "arm": "exact",
+      "method": "paired",
+      "validation": {
+        "160": 69.13248697916666,
+        "320": 69.921875
+      },
+      "selected": 320,
+      "test": {
+        "overall": 80.6640625,
+        "agree": 87.71565755208334,
+        "disagree": 73.61246744791666,
+        "both_correct": 48.38053385416667
+      }
+    },
+    {
+      "seed": 22,
+      "arm": "exact",
+      "method": "separation",
+      "validation": {
+        "160": 85.546875,
+        "320": 81.1279296875
+      },
+      "selected": 160,
+      "test": {
+        "overall": 91.52628580729166,
+        "agree": 95.15787760416666,
+        "disagree": 87.89469401041666,
+        "both_correct": 76.2451171875
+      }
+    },
+    {
+      "seed": 22,
+      "arm": "exact",
+      "method": "context",
+      "validation": {
+        "160": 81.77083333333334,
+        "320": 78.3447265625
+      },
+      "selected": 160,
+      "test": {
+        "overall": 88.87532552083334,
+        "agree": 92.98502604166666,
+        "disagree": 84.765625,
+        "both_correct": 70.17415364583334
+      }
+    },
+    {
+      "seed": 22,
+      "arm": "exact",
+      "method": "projected",
+      "validation": {
+        "160": 77.5390625,
+        "320": 74.76399739583334
+      },
+      "selected": 160,
+      "test": {
+        "overall": 86.016845703125,
+        "agree": 91.25569661458334,
+        "disagree": 80.77799479166666,
+        "both_correct": 62.459309895833336
+      }
+    },
+    {
+      "seed": 22,
+      "arm": "exact",
+      "method": "mean",
+      "validation": {
+        "160": 82.96712239583334,
+        "320": 78.271484375
+      },
+      "selected": 160,
+      "test": {
+        "overall": 89.53857421875,
+        "agree": 93.47330729166666,
+        "disagree": 85.60384114583334,
+        "both_correct": 71.8505859375
+      }
+    },
+    {
+      "seed": 22,
+      "arm": "spectral",
+      "method": "original",
+      "validation": {
+        "160": 84.46451822916666,
+        "320": 72.20052083333334
+      },
+      "selected": 160,
+      "test": {
+        "overall": 90.68196614583334,
+        "agree": 94.55973307291666,
+        "disagree": 86.80419921875,
+        "both_correct": 74.12923177083334
+      }
+    },
+    {
+      "seed": 22,
+      "arm": "spectral",
+      "method": "paired",
+      "validation": {
+        "160": 83.23567708333334,
+        "320": 72.20052083333334
+      },
+      "selected": 160,
+      "test": {
+        "overall": 89.935302734375,
+        "agree": 94.49462890625,
+        "disagree": 85.3759765625,
+        "both_correct": 71.28092447916666
+      }
+    },
+    {
+      "seed": 22,
+      "arm": "spectral",
+      "method": "separation",
+      "validation": {
+        "160": 94.44986979166666,
+        "320": 83.251953125
+      },
+      "selected": 160,
+      "test": {
+        "overall": 96.60847981770834,
+        "agree": 97.88411458333334,
+        "disagree": 95.33284505208334,
+        "both_correct": 90.87727864583334
+      }
+    },
+    {
+      "seed": 22,
+      "arm": "spectral",
+      "method": "context",
+      "validation": {
+        "160": 92.10611979166666,
+        "320": 80.16764322916666
+      },
+      "selected": 160,
+      "test": {
+        "overall": 94.61873372395834,
+        "agree": 95.87809244791666,
+        "disagree": 93.359375,
+        "both_correct": 87.2802734375
+      }
+    },
+    {
+      "seed": 22,
+      "arm": "spectral",
+      "method": "projected",
+      "validation": {
+        "160": 87.8662109375,
+        "320": 76.7578125
+      },
+      "selected": 160,
+      "test": {
+        "overall": 92.23225911458334,
+        "agree": 95.05208333333334,
+        "disagree": 89.41243489583334,
+        "both_correct": 79.33756510416666
+      }
+    },
+    {
+      "seed": 22,
+      "arm": "spectral",
+      "method": "mean",
+      "validation": {
+        "160": 91.5283203125,
+        "320": 79.94791666666666
+      },
+      "selected": 160,
+      "test": {
+        "overall": 94.35221354166666,
+        "agree": 95.98795572916666,
+        "disagree": 92.71647135416666,
+        "both_correct": 85.92122395833334
+      }
+    },
+    {
+      "seed": 33,
+      "arm": "baseline",
+      "method": "original",
+      "validation": {
+        "160": 50.455729166666664,
+        "320": 50.244140625
+      },
+      "selected": 160,
+      "test": {
+        "overall": 56.500244140625,
+        "agree": 62.59765625,
+        "disagree": 50.40283203125,
+        "both_correct": 10.2783203125
+      }
+    },
+    {
+      "seed": 33,
+      "arm": "baseline",
+      "method": "paired",
+      "validation": {
+        "160": 50.439453125,
+        "320": 50.227864583333336
+      },
+      "selected": 160,
+      "test": {
+        "overall": 56.65283203125,
+        "agree": 62.825520833333336,
+        "disagree": 50.480143229166664,
+        "both_correct": 10.555013020833332
+      }
+    },
+    {
+      "seed": 33,
+      "arm": "baseline",
+      "method": "separation",
+      "validation": {
+        "160": 50.439453125,
+        "320": 51.985677083333336
+      },
+      "selected": 320,
+      "test": {
+        "overall": 64.404296875,
+        "agree": 74.86572265625,
+        "disagree": 53.94287109375,
+        "both_correct": 15.9423828125
+      }
+    },
+    {
+      "seed": 33,
+      "arm": "baseline",
+      "method": "context",
+      "validation": {
+        "160": 50.341796875,
+        "320": 51.0498046875
+      },
+      "selected": 320,
+      "test": {
+        "overall": 62.027994791666664,
+        "agree": 71.63492838541666,
+        "disagree": 52.421061197916664,
+        "both_correct": 14.363606770833334
+      }
+    },
+    {
+      "seed": 33,
+      "arm": "baseline",
+      "method": "projected",
+      "validation": {
+        "160": 50.431315104166664,
+        "320": 51.033528645833336
+      },
+      "selected": 320,
+      "test": {
+        "overall": 61.564127604166664,
+        "agree": 70.76416015625,
+        "disagree": 52.364095052083336,
+        "both_correct": 14.558919270833334
+      }
+    },
+    {
+      "seed": 33,
+      "arm": "baseline",
+      "method": "mean",
+      "validation": {
+        "160": 50.423177083333336,
+        "320": 51.839192708333336
+      },
+      "selected": 320,
+      "test": {
+        "overall": 63.747151692708336,
+        "agree": 74.20247395833334,
+        "disagree": 53.291829427083336,
+        "both_correct": 15.616861979166666
+      }
+    },
+    {
+      "seed": 33,
+      "arm": "exact",
+      "method": "original",
+      "validation": {
+        "160": 69.7021484375,
+        "320": 68.54654947916666
+      },
+      "selected": 160,
+      "test": {
+        "overall": 80.950927734375,
+        "agree": 88.17952473958334,
+        "disagree": 73.72233072916666,
+        "both_correct": 48.53515625
+      }
+    },
+    {
+      "seed": 33,
+      "arm": "exact",
+      "method": "paired",
+      "validation": {
+        "160": 70.24739583333334,
+        "320": 68.1640625
+      },
+      "selected": 160,
+      "test": {
+        "overall": 81.51041666666666,
+        "agree": 88.45621744791666,
+        "disagree": 74.56461588541666,
+        "both_correct": 50.105794270833336
+      }
+    },
+    {
+      "seed": 33,
+      "arm": "exact",
+      "method": "separation",
+      "validation": {
+        "160": 86.5234375,
+        "320": 80.11881510416666
+      },
+      "selected": 160,
+      "test": {
+        "overall": 92.19156901041666,
+        "agree": 94.95442708333334,
+        "disagree": 89.4287109375,
+        "both_correct": 79.14225260416666
+      }
+    },
+    {
+      "seed": 33,
+      "arm": "exact",
+      "method": "context",
+      "validation": {
+        "160": 82.73111979166666,
+        "320": 76.82291666666666
+      },
+      "selected": 160,
+      "test": {
+        "overall": 89.422607421875,
+        "agree": 92.57405598958334,
+        "disagree": 86.27115885416666,
+        "both_correct": 73.07942708333334
+      }
+    },
+    {
+      "seed": 33,
+      "arm": "exact",
+      "method": "projected",
+      "validation": {
+        "160": 76.2451171875,
+        "320": 71.54947916666666
+      },
+      "selected": 160,
+      "test": {
+        "overall": 85.26204427083334,
+        "agree": 90.087890625,
+        "disagree": 80.43619791666666,
+        "both_correct": 61.686197916666664
+      }
+    },
+    {
+      "seed": 33,
+      "arm": "exact",
+      "method": "mean",
+      "validation": {
+        "160": 83.09733072916666,
+        "320": 76.22884114583334
+      },
+      "selected": 160,
+      "test": {
+        "overall": 89.984130859375,
+        "agree": 93.02571614583334,
+        "disagree": 86.94254557291666,
+        "both_correct": 74.37337239583334
+      }
+    },
+    {
+      "seed": 33,
+      "arm": "spectral",
+      "method": "original",
+      "validation": {
+        "160": 85.89680989583334,
+        "320": 70.703125
+      },
+      "selected": 160,
+      "test": {
+        "overall": 92.07560221354166,
+        "agree": 95.27587890625,
+        "disagree": 88.87532552083334,
+        "both_correct": 78.11686197916666
+      }
+    },
+    {
+      "seed": 33,
+      "arm": "spectral",
+      "method": "paired",
+      "validation": {
+        "160": 84.1064453125,
+        "320": 70.2392578125
+      },
+      "selected": 160,
+      "test": {
+        "overall": 91.30859375,
+        "agree": 95.07242838541666,
+        "disagree": 87.54475911458334,
+        "both_correct": 75.40690104166666
+      }
+    },
+    {
+      "seed": 33,
+      "arm": "spectral",
+      "method": "separation",
+      "validation": {
+        "160": 95.44270833333334,
+        "320": 82.0556640625
+      },
+      "selected": 160,
+      "test": {
+        "overall": 97.54231770833334,
+        "agree": 98.30322265625,
+        "disagree": 96.78141276041666,
+        "both_correct": 93.61165364583334
+      }
+    },
+    {
+      "seed": 33,
+      "arm": "spectral",
+      "method": "context",
+      "validation": {
+        "160": 93.2373046875,
+        "320": 79.09342447916666
+      },
+      "selected": 160,
+      "test": {
+        "overall": 95.574951171875,
+        "agree": 96.37858072916666,
+        "disagree": 94.77132161458334,
+        "both_correct": 89.9169921875
+      }
+    },
+    {
+      "seed": 33,
+      "arm": "spectral",
+      "method": "projected",
+      "validation": {
+        "160": 87.61393229166666,
+        "320": 74.08040364583334
+      },
+      "selected": 160,
+      "test": {
+        "overall": 93.06844075520834,
+        "agree": 95.68277994791666,
+        "disagree": 90.4541015625,
+        "both_correct": 81.298828125
+      }
+    },
+    {
+      "seed": 33,
+      "arm": "spectral",
+      "method": "mean",
+      "validation": {
+        "160": 92.39095052083334,
+        "320": 78.28776041666666
+      },
+      "selected": 160,
+      "test": {
+        "overall": 95.32877604166666,
+        "agree": 96.29313151041666,
+        "disagree": 94.36442057291666,
+        "both_correct": 89.07877604166666
+      }
+    },
+    {
+      "seed": 44,
+      "arm": "baseline",
+      "method": "original",
+      "validation": {
+        "160": 50.862630208333336,
+        "320": 50.7080078125
+      },
+      "selected": 160,
+      "test": {
+        "overall": 57.212320963541664,
+        "agree": 63.834635416666664,
+        "disagree": 50.590006510416664,
+        "both_correct": 10.0341796875
+      }
+    },
+    {
+      "seed": 44,
+      "arm": "baseline",
+      "method": "paired",
+      "validation": {
+        "160": 50.569661458333336,
+        "320": 50.667317708333336
+      },
+      "selected": 320,
+      "test": {
+        "overall": 60.337320963541664,
+        "agree": 69.140625,
+        "disagree": 51.534016927083336,
+        "both_correct": 13.810221354166666
+      }
+    },
+    {
+      "seed": 44,
+      "arm": "baseline",
+      "method": "separation",
+      "validation": {
+        "160": 51.236979166666664,
+        "320": 52.6611328125
+      },
+      "selected": 320,
+      "test": {
+        "overall": 65.38492838541666,
+        "agree": 76.63981119791666,
+        "disagree": 54.130045572916664,
+        "both_correct": 15.852864583333334
+      }
+    },
+    {
+      "seed": 44,
+      "arm": "baseline",
+      "method": "context",
+      "validation": {
+        "160": 50.6591796875,
+        "320": 51.774088541666664
+      },
+      "selected": 320,
+      "test": {
+        "overall": 63.112386067708336,
+        "agree": 73.62060546875,
+        "disagree": 52.604166666666664,
+        "both_correct": 14.241536458333334
+      }
+    },
+    {
+      "seed": 44,
+      "arm": "baseline",
+      "method": "projected",
+      "validation": {
+        "160": 50.87890625,
+        "320": 51.2451171875
+      },
+      "selected": 320,
+      "test": {
+        "overall": 62.217203776041664,
+        "agree": 71.89127604166666,
+        "disagree": 52.543131510416664,
+        "both_correct": 14.2333984375
+      }
+    },
+    {
+      "seed": 44,
+      "arm": "baseline",
+      "method": "mean",
+      "validation": {
+        "160": 50.944010416666664,
+        "320": 52.2705078125
+      },
+      "selected": 320,
+      "test": {
+        "overall": 64.91902669270834,
+        "agree": 76.02945963541666,
+        "disagree": 53.80859375,
+        "both_correct": 15.926106770833334
+      }
+    },
+    {
+      "seed": 44,
+      "arm": "exact",
+      "method": "original",
+      "validation": {
+        "160": 69.35221354166666,
+        "320": 71.62272135416666
+      },
+      "selected": 320,
+      "test": {
+        "overall": 82.54191080729166,
+        "agree": 88.50911458333334,
+        "disagree": 76.57470703125,
+        "both_correct": 54.386393229166664
+      }
+    },
+    {
+      "seed": 44,
+      "arm": "exact",
+      "method": "paired",
+      "validation": {
+        "160": 71.19140625,
+        "320": 71.5576171875
+      },
+      "selected": 320,
+      "test": {
+        "overall": 82.720947265625,
+        "agree": 88.56608072916666,
+        "disagree": 76.87581380208334,
+        "both_correct": 54.915364583333336
+      }
+    },
+    {
+      "seed": 44,
+      "arm": "exact",
+      "method": "separation",
+      "validation": {
+        "160": 86.56412760416666,
+        "320": 82.03125
+      },
+      "selected": 160,
+      "test": {
+        "overall": 91.36555989583334,
+        "agree": 94.01041666666666,
+        "disagree": 88.720703125,
+        "both_correct": 78.01920572916666
+      }
+    },
+    {
+      "seed": 44,
+      "arm": "exact",
+      "method": "context",
+      "validation": {
+        "160": 82.86946614583334,
+        "320": 79.59798177083334
+      },
+      "selected": 160,
+      "test": {
+        "overall": 88.54573567708334,
+        "agree": 91.63818359375,
+        "disagree": 85.45328776041666,
+        "both_correct": 71.93196614583334
+      }
+    },
+    {
+      "seed": 44,
+      "arm": "exact",
+      "method": "projected",
+      "validation": {
+        "160": 75.93587239583334,
+        "320": 73.88509114583334
+      },
+      "selected": 160,
+      "test": {
+        "overall": 84.39737955729166,
+        "agree": 89.02180989583334,
+        "disagree": 79.77294921875,
+        "both_correct": 60.774739583333336
+      }
+    },
+    {
+      "seed": 44,
+      "arm": "exact",
+      "method": "mean",
+      "validation": {
+        "160": 83.87044270833334,
+        "320": 78.50748697916666
+      },
+      "selected": 160,
+      "test": {
+        "overall": 89.28426106770834,
+        "agree": 91.98811848958334,
+        "disagree": 86.58040364583334,
+        "both_correct": 74.08040364583334
+      }
+    },
+    {
+      "seed": 44,
+      "arm": "spectral",
+      "method": "original",
+      "validation": {
+        "160": 86.7919921875,
+        "320": 75.1220703125
+      },
+      "selected": 160,
+      "test": {
+        "overall": 90.70638020833334,
+        "agree": 92.94840494791666,
+        "disagree": 88.46435546875,
+        "both_correct": 77.93782552083334
+      }
+    },
+    {
+      "seed": 44,
+      "arm": "spectral",
+      "method": "paired",
+      "validation": {
+        "160": 86.04329427083334,
+        "320": 74.27571614583334
+      },
+      "selected": 160,
+      "test": {
+        "overall": 90.557861328125,
+        "agree": 92.97688802083334,
+        "disagree": 88.13883463541666,
+        "both_correct": 77.2216796875
+      }
+    },
+    {
+      "seed": 44,
+      "arm": "spectral",
+      "method": "separation",
+      "validation": {
+        "160": 94.61263020833334,
+        "320": 83.8134765625
+      },
+      "selected": 160,
+      "test": {
+        "overall": 95.91878255208334,
+        "agree": 96.76920572916666,
+        "disagree": 95.068359375,
+        "both_correct": 90.6494140625
+      }
+    },
+    {
+      "seed": 44,
+      "arm": "spectral",
+      "method": "context",
+      "validation": {
+        "160": 92.31770833333334,
+        "320": 81.67317708333334
+      },
+      "selected": 160,
+      "test": {
+        "overall": 93.30851236979166,
+        "agree": 94.17317708333334,
+        "disagree": 92.44384765625,
+        "both_correct": 86.279296875
+      }
+    },
+    {
+      "seed": 44,
+      "arm": "spectral",
+      "method": "projected",
+      "validation": {
+        "160": 88.59049479166666,
+        "320": 76.39973958333334
+      },
+      "selected": 160,
+      "test": {
+        "overall": 91.71346028645834,
+        "agree": 93.5791015625,
+        "disagree": 89.84781901041666,
+        "both_correct": 80.79427083333334
+      }
+    },
+    {
+      "seed": 44,
+      "arm": "spectral",
+      "method": "mean",
+      "validation": {
+        "160": 91.97591145833334,
+        "320": 80.31412760416666
+      },
+      "selected": 160,
+      "test": {
+        "overall": 93.32071940104166,
+        "agree": 94.3115234375,
+        "disagree": 92.32991536458334,
+        "both_correct": 85.83984375
+      }
+    },
+    {
+      "seed": 55,
+      "arm": "baseline",
+      "method": "original",
+      "validation": {
+        "160": 50.6591796875,
+        "320": 51.123046875
+      },
+      "selected": 320,
+      "test": {
+        "overall": 61.545817057291664,
+        "agree": 71.87093098958334,
+        "disagree": 51.220703125,
+        "both_correct": 12.996419270833334
+      }
+    },
+    {
+      "seed": 55,
+      "arm": "baseline",
+      "method": "paired",
+      "validation": {
+        "160": 50.740559895833336,
+        "320": 51.212565104166664
+      },
+      "selected": 320,
+      "test": {
+        "overall": 62.164306640625,
+        "agree": 72.81087239583334,
+        "disagree": 51.517740885416664,
+        "both_correct": 13.4521484375
+      }
+    },
+    {
+      "seed": 55,
+      "arm": "baseline",
+      "method": "separation",
+      "validation": {
+        "160": 51.611328125,
+        "320": 54.1259765625
+      },
+      "selected": 320,
+      "test": {
+        "overall": 68.89444986979166,
+        "agree": 81.76676432291666,
+        "disagree": 56.022135416666664,
+        "both_correct": 18.009440104166664
+      }
+    },
+    {
+      "seed": 55,
+      "arm": "baseline",
+      "method": "context",
+      "validation": {
+        "160": 51.1474609375,
+        "320": 52.726236979166664
+      },
+      "selected": 320,
+      "test": {
+        "overall": 65.86507161458334,
+        "agree": 78.1494140625,
+        "disagree": 53.580729166666664,
+        "both_correct": 15.445963541666666
+      }
+    },
+    {
+      "seed": 55,
+      "arm": "baseline",
+      "method": "projected",
+      "validation": {
+        "160": 51.212565104166664,
+        "320": 52.555338541666664
+      },
+      "selected": 320,
+      "test": {
+        "overall": 66.259765625,
+        "agree": 78.38541666666666,
+        "disagree": 54.134114583333336,
+        "both_correct": 16.072591145833336
+      }
+    },
+    {
+      "seed": 55,
+      "arm": "baseline",
+      "method": "mean",
+      "validation": {
+        "160": 51.1962890625,
+        "320": 53.597005208333336
+      },
+      "selected": 320,
+      "test": {
+        "overall": 67.999267578125,
+        "agree": 80.79833984375,
+        "disagree": 55.2001953125,
+        "both_correct": 17.342122395833336
+      }
+    },
+    {
+      "seed": 55,
+      "arm": "exact",
+      "method": "original",
+      "validation": {
+        "160": 74.90234375,
+        "320": 75.57779947916666
+      },
+      "selected": 320,
+      "test": {
+        "overall": 85.70963541666666,
+        "agree": 92.08984375,
+        "disagree": 79.32942708333334,
+        "both_correct": 59.3994140625
+      }
+    },
+    {
+      "seed": 55,
+      "arm": "exact",
+      "method": "paired",
+      "validation": {
+        "160": 76.40787760416666,
+        "320": 75.32552083333334
+      },
+      "selected": 160,
+      "test": {
+        "overall": 86.31998697916666,
+        "agree": 93.05013020833334,
+        "disagree": 79.58984375,
+        "both_correct": 59.86328125
+      }
+    },
+    {
+      "seed": 55,
+      "arm": "exact",
+      "method": "separation",
+      "validation": {
+        "160": 90.6005859375,
+        "320": 85.88053385416666
+      },
+      "selected": 160,
+      "test": {
+        "overall": 95.04801432291666,
+        "agree": 97.39176432291666,
+        "disagree": 92.70426432291666,
+        "both_correct": 85.70963541666666
+      }
+    },
+    {
+      "seed": 55,
+      "arm": "exact",
+      "method": "context",
+      "validation": {
+        "160": 87.70345052083334,
+        "320": 83.7890625
+      },
+      "selected": 160,
+      "test": {
+        "overall": 93.048095703125,
+        "agree": 96.04085286458334,
+        "disagree": 90.05533854166666,
+        "both_correct": 80.517578125
+      }
+    },
+    {
+      "seed": 55,
+      "arm": "exact",
+      "method": "projected",
+      "validation": {
+        "160": 85.595703125,
+        "320": 80.81868489583334
+      },
+      "selected": 160,
+      "test": {
+        "overall": 91.83553059895834,
+        "agree": 95.27180989583334,
+        "disagree": 88.39925130208334,
+        "both_correct": 77.36002604166666
+      }
+    },
+    {
+      "seed": 55,
+      "arm": "exact",
+      "method": "mean",
+      "validation": {
+        "160": 88.3544921875,
+        "320": 83.2275390625
+      },
+      "selected": 160,
+      "test": {
+        "overall": 93.670654296875,
+        "agree": 96.42740885416666,
+        "disagree": 90.91389973958334,
+        "both_correct": 82.21028645833334
+      }
+    },
+    {
+      "seed": 55,
+      "arm": "spectral",
+      "method": "original",
+      "validation": {
+        "160": 91.05631510416666,
+        "320": 79.19921875
+      },
+      "selected": 160,
+      "test": {
+        "overall": 95.10904947916666,
+        "agree": 97.25748697916666,
+        "disagree": 92.96061197916666,
+        "both_correct": 86.50716145833334
+      }
+    },
+    {
+      "seed": 55,
+      "arm": "spectral",
+      "method": "paired",
+      "validation": {
+        "160": 90.32389322916666,
+        "320": 78.1005859375
+      },
+      "selected": 160,
+      "test": {
+        "overall": 94.94832356770834,
+        "agree": 97.34700520833334,
+        "disagree": 92.54964192708334,
+        "both_correct": 85.66080729166666
+      }
+    },
+    {
+      "seed": 55,
+      "arm": "spectral",
+      "method": "separation",
+      "validation": {
+        "160": 96.73665364583334,
+        "320": 87.23958333333334
+      },
+      "selected": 160,
+      "test": {
+        "overall": 98.10791015625,
+        "agree": 98.74674479166666,
+        "disagree": 97.46907552083334,
+        "both_correct": 95.25553385416666
+      }
+    },
+    {
+      "seed": 55,
+      "arm": "spectral",
+      "method": "context",
+      "validation": {
+        "160": 95.03580729166666,
+        "320": 85.43294270833334
+      },
+      "selected": 160,
+      "test": {
+        "overall": 96.905517578125,
+        "agree": 97.64404296875,
+        "disagree": 96.1669921875,
+        "both_correct": 92.93619791666666
+      }
+    },
+    {
+      "seed": 55,
+      "arm": "spectral",
+      "method": "projected",
+      "validation": {
+        "160": 93.5302734375,
+        "320": 82.60091145833334
+      },
+      "selected": 160,
+      "test": {
+        "overall": 96.27888997395834,
+        "agree": 97.49348958333334,
+        "disagree": 95.06429036458334,
+        "both_correct": 90.73079427083334
+      }
+    },
+    {
+      "seed": 55,
+      "arm": "spectral",
+      "method": "mean",
+      "validation": {
+        "160": 94.7021484375,
+        "320": 84.5947265625
+      },
+      "selected": 160,
+      "test": {
+        "overall": 96.87906901041666,
+        "agree": 97.705078125,
+        "disagree": 96.05305989583334,
+        "both_correct": 92.71647135416666
+      }
+    }
+  ]
+}
