@@ -1,0 +1,949 @@
+{
+ "files": {
+  "README.md": [
+   234822,
+   "cd491351590568017654de71244d237ebafb4c5b"
+  ],
+  "affine_branch_expansion_proof.md": [
+   11209,
+   "dbf5b1122a16faa228bb26e6ea4ac9b4c36001a2"
+  ],
+  "affine_trace_groups_proof.md": [
+   12681,
+   "d22dc4134557715d5eea26c899b3b7d915459b98"
+  ],
+  "aligned_branch_proof.md": [
+   12537,
+   "d67070b2067888c7059955c67d08a6693796f061"
+  ],
+  "backward_relations.md": [
+   13100,
+   "bec75cea5f37416e931570c9cab49b09d2e1e6a7"
+  ],
+  "balanced_rectangle_proof.md": [
+   7334,
+   "b79c65e53b89ea09e6a279bdb274e0d9b4d88fc1"
+  ],
+  "block_compiler.md": [
+   18569,
+   "f5e724333d32deb534a87198cc142bd7509653f6"
+  ],
+  "cancellation_budget.md": [
+   13530,
+   "2f11daa1018c4d03414269c174b919efd054e89c"
+  ],
+  "cancellation_geometry_v59_proof.md": [
+   9558,
+   "62ee6112ef1ff9dbe04ac4de3d920735457d9df4"
+  ],
+  "cancellation_geometry_v60_proof.md": [
+   10566,
+   "819f2557c1e95d610631ff4c26c56be9b6477cb3"
+  ],
+  "cancellation_geometry_v61_proof.md": [
+   10752,
+   "e326f076c2e9ee30c1f2bb666f6989257f930687"
+  ],
+  "cancellation_geometry_v62_proof.md": [
+   4434,
+   "f11daefd50a2569618c98f5aa66622227a9ae2e5"
+  ],
+  "cancellation_geometry_v63_proof.md": [
+   7504,
+   "5491e90f171942ddf4272b00ccbe9fcb9c8ba342"
+  ],
+  "cancellation_geometry_v64_proof.md": [
+   7227,
+   "b3af97017e9c5a2bbe4b025fba35ff792c1f9db2"
+  ],
+  "cancellation_geometry_v65_proof.md": [
+   6777,
+   "bbc149b42f9212b1e9c26b90d449fd4a2b747587"
+  ],
+  "cancellation_geometry_v66_proof.md": [
+   7564,
+   "a2c436d5e08b7c76b1dbe67c0d498c84cc6a39d6"
+  ],
+  "cancellation_geometry_v67_proof.md": [
+   8063,
+   "b8f81aaeefb6dc226d84310332d0684fb0e22eec"
+  ],
+  "cancellation_geometry_v68_proof.md": [
+   7197,
+   "8f17f83534c7c08a14130ba4c70d90cd234e7588"
+  ],
+  "cancellation_geometry_v69_proof.md": [
+   8552,
+   "7445144d58c605c54f6541b30e07296470c50997"
+  ],
+  "cancellation_geometry_v70_protocol.md": [
+   1774,
+   "1bfbc93dde1f4c96d6e463c8c2a23557a942f057"
+  ],
+  "cancellation_geometry_v71_protocol.md": [
+   1172,
+   "ec02e4072fa17077cf85079183b5b00c8119c5f0"
+  ],
+  "cancellation_geometry_v71_results.md": [
+   6539,
+   "97f0a310f1de69c52db408cb4541350e822d7374"
+  ],
+  "cancellation_geometry_v72_protocol.md": [
+   2533,
+   "da946c158f2a022045a3d84d5bc9c75d6f15b6ba"
+  ],
+  "cancellation_geometry_v72_results.md": [
+   7400,
+   "2cb3f492b0d0e06147aa1ce7af09bca4c9a4db02"
+  ],
+  "cancellation_geometry_v73_protocol.md": [
+   2675,
+   "9798951e4e9094cadf43f81277888c23b698f1c0"
+  ],
+  "cancellation_geometry_v73_results.md": [
+   11321,
+   "58102f80c2c91bab23be8e284a5f5fd8d73cfa9d"
+  ],
+  "cancellation_geometry_v74_protocol.md": [
+   1732,
+   "daed03d7787454d0afb1b1076479fb4063e78cfc"
+  ],
+  "cancellation_geometry_v75_protocol.md": [
+   2208,
+   "e9719e73d5c242f712e6c57ad32779f93989254d"
+  ],
+  "cancellation_geometry_v75_replication.md": [
+   1368,
+   "bb03699477bb55b35fb17d744474c9cb60ab4c69"
+  ],
+  "cancellation_geometry_v75_results.md": [
+   7857,
+   "5afb2c5edbe0952581fc4013d640f8e9153a79c0"
+  ],
+  "cancellation_geometry_v76_results.md": [
+   4569,
+   "af9cc47438f2322cafbeca16365cee27fb5e2843"
+  ],
+  "chain_cancellation_proof.md": [
+   15594,
+   "353cc3f917f69e410e1d44731ebc69e3efe6d266"
+  ],
+  "circuit_winding.md": [
+   15499,
+   "268d580dda6e844a31549579ee0e3a5ca34f07ad"
+  ],
+  "coherent_reduction_barrier_proof.md": [
+   13535,
+   "cddacb64819ebc07581ab1216b026aa0dcf10b52"
+  ],
+  "collective_influence.md": [
+   13343,
+   "bf9c0fbd89c21a38a35201103a2afd5f60828c5f"
+  ],
+  "combined_coverage_proof.md": [
+   12252,
+   "f4a49fb1fed20d48df7befb13edc278567bed62e"
+  ],
+  "combined_lift_proof.md": [
+   6415,
+   "14c56ac244380a2f5e96624da46fce03d01d1f32"
+  ],
+  "commuting_core_proof.md": [
+   11147,
+   "8631ff1db79fb1c7296b2317ef4f312d37c52b4d"
+  ],
+  "compiler_guide.md": [
+   5515,
+   "48c765eb10e2f772503a372b52b52df7d539936c"
+  ],
+  "conditional_agreement_proof.md": [
+   8748,
+   "d1322bd9477ad47a09018a49bb40f7ad71aec8bd"
+  ],
+  "connected_parity_barrier_proof.md": [
+   10455,
+   "831749096aead750bd38d915978adc54e1a95938"
+  ],
+  "conserved_weight_proof.md": [
+   7974,
+   "bab97c47ca74716687e705dfacf86a7cacbc5ed8"
+  ],
+  "correlated_rank_proof.md": [
+   13244,
+   "1abf01cd3f409beb07b369332c67cf0735aa95fc"
+  ],
+  "decision-research-plan.md": [
+   5147,
+   "85c6a9a56bdf5a64663b05af8c58f7c3873fa0cc"
+  ],
+  "decisive_paulis.md": [
+   14301,
+   "50d6877e76df0999c4f564367813eb3b32ae8b87"
+  ],
+  "diagonal_history_proof.md": [
+   9076,
+   "abad8420788ba1d4b36dcde9adcec1817af9c008"
+  ],
+  "dual_width_barrier_proof.md": [
+   12716,
+   "8a61f2f63a73af8a402ccf200ec9b8b4edba1504"
+  ],
+  "factored_moment_proof.md": [
+   9148,
+   "d0b882cacc3fb99cb17fd9c09847375b7ac7b845"
+  ],
+  "fair_seed_interface_proof.md": [
+   12264,
+   "0ce877655a00add14ffb149d3bc2709962aa496a"
+  ],
+  "function_compiler.md": [
+   11650,
+   "cb56886f88905469aeabc7bb76dab191211d670d"
+  ],
+  "gap_sign.md": [
+   12722,
+   "1643898e60b2fe2a881f9a17bf59a202e6828f12"
+  ],
+  "gate_inequalities.md": [
+   15290,
+   "d2020e7d2e6626e9995c60b80c4004e6dd08ca9a"
+  ],
+  "gate_scores.md": [
+   14446,
+   "133abcbdb15d30a726cc3d2019acf1e8e61e100d"
+  ],
+  "global_measurement.md": [
+   11014,
+   "6abc7bc13fd935c57a4fee82e23eca64d57969bb"
+  ],
+  "global_study/README.md": [
+   7530,
+   "63183a1df87c5764b5ebd0516717e81b5e321f9a"
+  ],
+  "global_study/protocol.md": [
+   2897,
+   "1cb7769903fb916660d16e3cd230842b9d33bff4"
+  ],
+  "history_balance.md": [
+   14966,
+   "a51a4d8ac703dcef276a51a71dfc19c98211d5ae"
+  ],
+  "history_separation.md": [
+   16655,
+   "1121352cc1fb7060380176cd1ecdb3f0c5c19f4f"
+  ],
+  "induction_measure_proof.md": [
+   9005,
+   "0399895adbf29901028c2dc6cfb5c37b220b74a4"
+  ],
+  "influence_space.md": [
+   18595,
+   "9ac6be9fb2923ff2aa588a172dbec2eac0c55675"
+  ],
+  "input_diagonal_groups_proof.md": [
+   11160,
+   "bee4b24ff37491ef200864f224e4ffd944dd6e25"
+  ],
+  "interval_refit.md": [
+   12541,
+   "72c14d46bb35b1dcfccdfac3e8fc78dac5d6df67"
+  ],
+  "invariant_spaces.md": [
+   18020,
+   "c3d063addab88edb450e536d706c87c87e0c6f80"
+  ],
+  "joint_audit_sources.md": [
+   16832,
+   "8cae12e2120a5331836d2dc0a31e3da7816b9659"
+  ],
+  "joint_compiler.md": [
+   10709,
+   "2938c7198db47b0cd505be799d13ffcf13e63dc6"
+  ],
+  "joint_counting_proof.md": [
+   12427,
+   "971fde25b35e566b5d3519f5ab13b3ab95cae483"
+  ],
+  "joint_pattern_proof.md": [
+   9211,
+   "bac986852f51d9a5f083553cd9c5919bcac38b67"
+  ],
+  "joint_pauli_readout_proof.md": [
+   13344,
+   "84ac9e98e1094339691e606fbc7927115879723b"
+  ],
+  "joint_proof_audit.md": [
+   13299,
+   "2bb43f7c9ddbf9433465c7fd1f2fdd9933984216"
+  ],
+  "joint_turns.md": [
+   14841,
+   "bf2a4dacc5490d71b1777291ffe578038d6107f5"
+  ],
+  "late_readout_proof.md": [
+   10553,
+   "d296acfc0b9d6ddbe603de6f73165ffc658ec27d"
+  ],
+  "live_fair_average_proof.md": [
+   15216,
+   "198af824e72b382ba380a9c08a21b13a2512945a"
+  ],
+  "local_basis_readout_proof.md": [
+   12312,
+   "9af0de67da46c11a71c0c7956a13b1056de58efd"
+  ],
+  "marked_cell.md": [
+   15750,
+   "07b5d054a366d0b76ffbe0005bddae441aa68e0d"
+  ],
+  "memory_test.md": [
+   12257,
+   "62bdc2273824aaebe117082505daa71059a8a397"
+  ],
+  "multiple_zero_guards_proof.md": [
+   13548,
+   "3bdffdb07e384dff8a6d0c5766d37c9ee7de3465"
+  ],
+  "network_compiler.md": [
+   12396,
+   "650aede5997865b912d808f69d24c1ab0a5b78ac"
+  ],
+  "outcome_overlap_proof.md": [
+   10092,
+   "82411079e1eb633ca3a5daf2a6b99bc370adebba"
+  ],
+  "output_pattern_evidence_proof.md": [
+   15737,
+   "419edfb411128cb227e919914e635caa1c329da4"
+  ],
+  "paired_disagreement_proof.md": [
+   14345,
+   "0b72f41fc9eafb6a0cee9773dfe1d355fc376203"
+  ],
+  "pairing_evidence_proof.md": [
+   9185,
+   "5b65bf2d6bf059e18de1fc396818b58148dd245c"
+  ],
+  "parity_class_overlap_proof.md": [
+   12305,
+   "4acc37e4ad327b47fcf3e80f40e621298e472028"
+  ],
+  "parity_moment_proof.md": [
+   13894,
+   "298d57e21c6dbf1e3b1fb73109ac1d62cd672698"
+  ],
+  "parity_sets.md": [
+   12676,
+   "b16194903793b31ddd468271ea818a1b6c8c1974"
+  ],
+  "path_selection.md": [
+   15114,
+   "a1e982d423d2b7bd8ea1aa156dc7ecb67fa5cf1d"
+  ],
+  "pauli_block_join_proof.md": [
+   15665,
+   "ae2fcff5108b8f0ec15ed05cfda229f2270be35a"
+  ],
+  "pinned_quadratic_proof.md": [
+   15090,
+   "9b48ae18d8e5a5d720c93af7a4744d8d95d1a646"
+  ],
+  "predictive_compiler.md": [
+   13397,
+   "d87a92e97bbbab69f555d38ce5b720c2998c1723"
+  ],
+  "prefix_discard_proof.md": [
+   12071,
+   "a81eb7ae6b99912283010bc1869c3fe96e81075a"
+  ],
+  "prefix_interface_proof.md": [
+   13605,
+   "68b01ca0ef5eebc2f093eba30b89a65e1f1cbfd3"
+  ],
+  "preparation_constraints.md": [
+   17618,
+   "b58a8c924ba18592a71dc986ca3aa4b632946a0b"
+  ],
+  "product_compiler.md": [
+   15337,
+   "31766a5d7ebdecd3665e3edd525548803f475b9e"
+  ],
+  "projection_influence.md": [
+   15697,
+   "3d1b698c462595325790392a6495c4a8887fab19"
+  ],
+  "projection_rounds.md": [
+   12870,
+   "0b99b6b73cf0ff5cbc25e4bf7caafbd77d7c3cdb"
+  ],
+  "promise_grid_proof.md": [
+   10743,
+   "8dec1662744f7a40464454c5b957fd4a0a1ed96e"
+  ],
+  "promise_width.md": [
+   17061,
+   "65cad10245949793fd0ef9d2a53a0af115330028"
+  ],
+  "proof_audit.md": [
+   15334,
+   "f931d8ed2694aa871cf0ce75e84dfea8c1d0d515"
+  ],
+  "quadratic_fourier_transport_proof.md": [
+   11905,
+   "c37298a94aee5ac9a61156ceb9375432195806f2"
+  ],
+  "quadratic_sector_proof.md": [
+   10699,
+   "6c5c523cc90fc1b57663d4528c9662167be496af"
+  ],
+  "quartic_controls.md": [
+   15846,
+   "ab0d2a8991704be6f9847b498a7e032257204814"
+  ],
+  "quartic_readout_decision.md": [
+   7829,
+   "6578b5a0196c05555dfc4bdb52f7c4f32d48ee65"
+  ],
+  "quartic_readout_proof.md": [
+   10795,
+   "028598f49603cac8042e7e66d6335c2b9a9cf706"
+  ],
+  "reachable_readout_proof.md": [
+   12727,
+   "1099a43bf9d9a6d46a05cfbf0cf077044557b0da"
+  ],
+  "recursive_shortening.md": [
+   12759,
+   "982d8c01ed697c0055ea58d2ff164b60c5e65bb3"
+  ],
+  "reduced_key_proof.md": [
+   6573,
+   "cb2f20604d28f2b8c9df61b5781476baf539d564"
+  ],
+  "residual_summaries_proof.md": [
+   11583,
+   "fa6bce87baf1467a0fdce2c6bbe6c366af34636f"
+  ],
+  "reuse_compiler.md": [
+   20212,
+   "01a34608571bad9011872e8851452ac66008a704"
+  ],
+  "rewrite_budget.md": [
+   17133,
+   "810871e1f8129701770169d71e26437f5e936030"
+  ],
+  "rewrite_compiler.md": [
+   11994,
+   "3dfe7c0c9cf2589487db09c1da49e4fa85ef8155"
+  ],
+  "scaling_challenge/README.md": [
+   8892,
+   "ca4c0dacce40863142ae01b4194666102d0e369d"
+  ],
+  "scaling_challenge/protocol.md": [
+   4209,
+   "b883cbdcf7b71e6ee6e7d2312dd6e29d1d9b9fca"
+  ],
+  "separator_walsh_proof.md": [
+   12493,
+   "21347da691a7b1d010d6d1543a5fd891defcc71d"
+  ],
+  "shared_guard_coverage_limit.md": [
+   4788,
+   "366bed00aca30338a8da2accf7bbe58e17f39b4c"
+  ],
+  "shared_guard_forms_proof.md": [
+   14875,
+   "b7e2cf3687d6e90d7e1a09dc02dcce9e2f50e639"
+  ],
+  "shared_threshold_proof.md": [
+   8698,
+   "d5b83710c72d79a3d727daee44311d12a2584d68"
+  ],
+  "shared_value_messages_proof.md": [
+   10480,
+   "f976edbd13509af4bbb6f0f93d26b61a47adf6c0"
+  ],
+  "single_wire_induction.md": [
+   9800,
+   "0231395a09d09c18feec206f6bc90443b1611ecf"
+  ],
+  "site_label_counts_proof.md": [
+   12588,
+   "a06bbf57ad8075c6840917d7fcdbab2ec3e47796"
+  ],
+  "sparse_history_cuts_proof.md": [
+   9539,
+   "2dcfc7d5d9e0c81d4483991fef7ab91ea55b2a8e"
+  ],
+  "sudoku/README.md": [
+   25175,
+   "410ba40723a09c5d70856ed153ef7eda8d590a53"
+  ],
+  "sudoku/affine_precision.md": [
+   9530,
+   "bdb7aebed2ef58c24ef998cc17c7d54294737c8b"
+  ],
+  "sudoku/affine_precision_proof.md": [
+   14402,
+   "d6ce66a04b346b4157c68088cab0b8b018cee2d9"
+  ],
+  "sudoku/alphabet_plan.md": [
+   2017,
+   "52d5dee0177f8ed97dc7b7e5ddd427c1e17ba674"
+  ],
+  "sudoku/arithmetic.md": [
+   10434,
+   "dbf293f60aa317dede23f1ef87f90e8e5b88196e"
+  ],
+  "sudoku/attainment.md": [
+   12323,
+   "49989ac8344a9af6fc2d0cff7be665041b2344cb"
+  ],
+  "sudoku/balance.md": [
+   19376,
+   "f2740a70a756d47fd90c0dfbe7addff584eb42e6"
+  ],
+  "sudoku/borrow.md": [
+   19621,
+   "eb9cb53ab769fd4bc162a91699c7a66f441020ec"
+  ],
+  "sudoku/capacity.md": [
+   15507,
+   "2bcb5ba91f3905f6885c24b8b2ccfb44f1b21037"
+  ],
+  "sudoku/census.md": [
+   12889,
+   "958333667f57a0e7c89741bd4a9a4c513e87a395"
+  ],
+  "sudoku/checkpoint_cost.md": [
+   18344,
+   "e72fafc3830def4b155ad1406fb29d591abb3eb5"
+  ],
+  "sudoku/combined_algebra.md": [
+   12264,
+   "17ebbfe4c82560f4375e2bff76e0f9244d0f7d83"
+  ],
+  "sudoku/combined_audit.md": [
+   13457,
+   "4b29c8f7246857c234d11fcbb86fad512c1c5cd6"
+  ],
+  "sudoku/combined_bound.md": [
+   16809,
+   "5523ce9b3b11dfd95f5d057dd00fa7294292a6ee"
+  ],
+  "sudoku/combined_construction.md": [
+   15565,
+   "ed7764de87de14bf69499d1c028e0bf56a556740"
+  ],
+  "sudoku/complete.md": [
+   17371,
+   "c92d5c9cc2521363df0b183c1b2e92469bc42270"
+  ],
+  "sudoku/composition.md": [
+   14948,
+   "1070855e5322ababd0fc9b310559a5fbd86eb569"
+  ],
+  "sudoku/conditional.md": [
+   11853,
+   "42ca71d25a35307841cd5c6a565b3fe249051d1e"
+  ],
+  "sudoku/cubic_proofs.md": [
+   19225,
+   "6f1885c465a983490fbfc57d9246d44fa63e9d4f"
+  ],
+  "sudoku/discovery.md": [
+   13541,
+   "d5cb53d994f6dfd5fcc9d1be93a95e3bbe5502ca"
+  ],
+  "sudoku/discovery_limit.md": [
+   12691,
+   "c38545782ec4bf723e0f4754f815c0d6e8ec2818"
+  ],
+  "sudoku/factored_audit.md": [
+   10974,
+   "a1a3966f7e779022e93c275fc847f8c30073d0a7"
+  ],
+  "sudoku/factored_lower_bound.md": [
+   15676,
+   "c12f279dcf6a055e13208bf743ab689e71e9b2ce"
+  ],
+  "sudoku/factored_projection.md": [
+   6556,
+   "9a243e423ed95fcfe965727e6c0897a356220b19"
+  ],
+  "sudoku/focus.md": [
+   11228,
+   "a1b3e408694d7e17962a9ef73dd084d9cd3d0a04"
+  ],
+  "sudoku/focus_proof.md": [
+   9501,
+   "0c8c10bf3cd9675f7f1c456c8423a3e56dc008b5"
+  ],
+  "sudoku/folding.md": [
+   17451,
+   "55dbbefd24afab1b61f00b9468c47f905280b6d7"
+  ],
+  "sudoku/frozen_cost.md": [
+   13720,
+   "0f1aabdf2465c7bbf5a58a85d01885016f1e6f8a"
+  ],
+  "sudoku/frozen_strip_cost.md": [
+   11075,
+   "6532118e1cb9c57e51040c041bd4f143f482f008"
+  ],
+  "sudoku/global_counts.md": [
+   18747,
+   "c356fb769067f56234878315f736707fb6a21f3d"
+  ],
+  "sudoku/global_elimination.md": [
+   10949,
+   "2b2c6efa98636e58f3354ba7cc039d3fb002a10f"
+  ],
+  "sudoku/global_pairs.md": [
+   10078,
+   "5e3844353e0853ef0b597057460221ae68401e44"
+  ],
+  "sudoku/global_rows.md": [
+   6961,
+   "c147303bf042797698c05fd975f9f8fc39211922"
+  ],
+  "sudoku/greedy_history.md": [
+   21298,
+   "ecd886c596f92367bf180875c3536fcbbff251c9"
+  ],
+  "sudoku/greedy_reach.md": [
+   11332,
+   "b7bbf137dbd40e3fc2806abc577d8f8e94dfca24"
+  ],
+  "sudoku/greedy_windows.md": [
+   13740,
+   "9ce435ce2979feb347b17999f7f85e8ad1d2ca11"
+  ],
+  "sudoku/hidden_support.md": [
+   13919,
+   "8a736bbc126054987d30812152fe6d184168f2d0"
+  ],
+  "sudoku/invent_plan.md": [
+   2254,
+   "e3a89ae5fbe7ff82236b60b492e81513ca136ab9"
+  ],
+  "sudoku/invent_second.md": [
+   684,
+   "1fd9a3b15ae94a07330ed507bb295059f325ecd5"
+  ],
+  "sudoku/invention.md": [
+   14552,
+   "a4ad807f16e6fc8a008b41dceafd370fb149fa73"
+  ],
+  "sudoku/isolation_estimator.md": [
+   17524,
+   "d7008b34f161dc12a75c6efa3a77cb27b99d7abb"
+  ],
+  "sudoku/isolation_limits.md": [
+   10454,
+   "1b99ffcc9f65bef09e8ee87ce581c3badebfbb9f"
+  ],
+  "sudoku/isolation_reduction.md": [
+   15656,
+   "21c84840f7d41584d8b638438843efe527e21adf"
+  ],
+  "sudoku/joint.md": [
+   10974,
+   "699d06ab6f2b427a7fb59bb9b1798df4b074dc56"
+  ],
+  "sudoku/joint_exchange.md": [
+   18765,
+   "740b7625d20d8226c08c45dbb08039e9c29ecaf9"
+  ],
+  "sudoku/joint_proof.md": [
+   14575,
+   "f48cc5e5dfbf309534a039a8eeecfdd268e7f21f"
+  ],
+  "sudoku/map_plan.md": [
+   2084,
+   "63df8fb749db85b5bfd985cc0c1b452db40d7c18"
+  ],
+  "sudoku/maps.md": [
+   13631,
+   "42da97de5f08107201847be4249e3deb363e06ec"
+  ],
+  "sudoku/maximum_isolation.md": [
+   13253,
+   "29167516623599b4762fd60e514e9b4ab0df8e46"
+  ],
+  "sudoku/merge_cost.md": [
+   13641,
+   "eb57a16c4dcdd0a45bfea89d20380808640abbf0"
+  ],
+  "sudoku/moments.md": [
+   18430,
+   "ceb585d666f1a0c184251a8fd04296c8305545a0"
+  ],
+  "sudoku/nonlinear.md": [
+   13325,
+   "c75c96576d88ec78c23dc784923e44709248b04d"
+  ],
+  "sudoku/odd_layers.md": [
+   16160,
+   "edf86ad619ee7c727192c0c5bdee564cc6cf9828"
+  ],
+  "sudoku/operations.md": [
+   16903,
+   "2b17486c30282b56b444f301b06ef577b6a7a377"
+  ],
+  "sudoku/orbit_coordinates.md": [
+   15209,
+   "452972e291cc97f282a270ffdb4262e661f0bb9e"
+  ],
+  "sudoku/overlap.md": [
+   20195,
+   "ddbc60800734e728323887bc4f94916060a01bd8"
+  ],
+  "sudoku/overlap_accuracy.md": [
+   12292,
+   "61e3e67310af980cf362a5b45d6d1b5d037fcfa4"
+  ],
+  "sudoku/palettes.md": [
+   12603,
+   "1332ceaff66ab0d415101f05e70f46561aa5f9b7"
+  ],
+  "sudoku/parity_cost.md": [
+   7979,
+   "2f10065b5857b064d7586231a19528846821d1ba"
+  ],
+  "sudoku/parity_cost_proof.md": [
+   13695,
+   "0b2fdd3840f6cc88dd08863e80a1c08e833d925e"
+  ],
+  "sudoku/path_laws.md": [
+   11876,
+   "b2af73ab6d863bb3b872b2c4c35fbdaf504b4c6d"
+  ],
+  "sudoku/phases.md": [
+   16546,
+   "d46c4f6af89a0abcf1e8c741b9ecfa341d43c50b"
+  ],
+  "sudoku/pinned_vectors.md": [
+   10239,
+   "c96465b89a943a9eefb8f5857ea70d08ea18b872"
+  ],
+  "sudoku/postpone.md": [
+   13178,
+   "430119c8b24ba9f0a54fa2057c6550df2fea7033"
+  ],
+  "sudoku/profiles.md": [
+   16558,
+   "4c3ff0fe4e910baa0854452ca1fa84d41b331d87"
+  ],
+  "sudoku/proof_status.md": [
+   28211,
+   "07783ed1873d3040fb27d69a0a1b39001cddcfa2"
+  ],
+  "sudoku/quadratic_basis.md": [
+   15242,
+   "ceff81e312933c3af664a6d996d7a223346560a0"
+  ],
+  "sudoku/rank_bridge.md": [
+   15172,
+   "19557300c0a5be5e61eb3d25adca65e0fd56e8ca"
+  ],
+  "sudoku/rank_selection.md": [
+   13456,
+   "e1c81da8e1d358b0c55af539a368f21f6c83062d"
+  ],
+  "sudoku/rational_transfer.md": [
+   14689,
+   "854cc6d85afe6a85566d142e2539ce71b3e5e7ed"
+  ],
+  "sudoku/relations.md": [
+   11943,
+   "9377cd8a8c1eb2778ba1156bded9383f80757250"
+  ],
+  "sudoku/representations.md": [
+   13124,
+   "db29e714a577f9c320dcc1f8422db63d00e399a8"
+  ],
+  "sudoku/requirements.md": [
+   16078,
+   "a868e6362324afa91e70df491760aa1d7d7b554b"
+  ],
+  "sudoku/reserve.md": [
+   15182,
+   "f2f58ce357b4f94b103454250f2334052a89f430"
+  ],
+  "sudoku/rigid.md": [
+   18806,
+   "55a7658844a8f2f18d611ae220066edd58b835da"
+  ],
+  "sudoku/rotation.md": [
+   14529,
+   "2be0321c71c37da65feadb6a5df58fa81e5c80dc"
+  ],
+  "sudoku/selector_parity.md": [
+   15631,
+   "556495faf2ae3a6abfe55faee937983bfef29541"
+  ],
+  "sudoku/selector_width.md": [
+   14447,
+   "58554662d3ef0e327b3ada9f3b6bc20c928ba9bc"
+  ],
+  "sudoku/semantic_plan.md": [
+   1372,
+   "5275a4d29d010db4adfeb2f385f57f4f12804286"
+  ],
+  "sudoku/shared.md": [
+   19506,
+   "f7fd678c74216d969ac1516bfb7344832c91fe1e"
+  ],
+  "sudoku/shared_hardness.md": [
+   14308,
+   "bf481f717d91c40045d6bea90ed2e56366326795"
+  ],
+  "sudoku/simplification.md": [
+   15364,
+   "81c581d85c142851000c13b091439b51ee773c82"
+  ],
+  "sudoku/solution_structure.md": [
+   14237,
+   "3051fc2016d5c9f1c6231804538971328f812e21"
+  ],
+  "sudoku/solving.md": [
+   9466,
+   "eef873b3151988d8fd6577ad40c8cc40d4f10360"
+  ],
+  "sudoku/squares.md": [
+   14744,
+   "f98ed65095458b9007ce70cae09601aa7555867e"
+  ],
+  "sudoku/strategy_verdict.md": [
+   11993,
+   "cc572ce0392757f50ececd0ab641a71dceb4e7cb"
+  ],
+  "sudoku/strip_kernel.md": [
+   9381,
+   "b3cb95eb680889f672b3c246bea36c0b45adee3a"
+  ],
+  "sudoku/strip_theorem.md": [
+   17847,
+   "f878a58d36d08b0734f024748b28aa4cdf611b1e"
+  ],
+  "sudoku/substitutions.md": [
+   11817,
+   "2b03ebae43f0315f5dda8c450cccae8216820a8e"
+  ],
+  "sudoku/target_moments.md": [
+   11742,
+   "1cbdf3885c7a3c10ec3a4b280da23566b8a07230"
+  ],
+  "sudoku/tight.md": [
+   20361,
+   "8aff140fa58822b548e10129e8010aa081cb7324"
+  ],
+  "sudoku/total_work.md": [
+   12379,
+   "932d46dc94f5651e2d2817bdd2a64b9da37dc5d5"
+  ],
+  "sudoku/transforms.md": [
+   11127,
+   "f1dc9476f9871302ccb18927d7b2af6caf59ac1d"
+  ],
+  "sudoku/uniqueness.md": [
+   22998,
+   "9d8d13d5565fbc407c6f5f583a65702cb9d940e0"
+  ],
+  "sudoku/universal.md": [
+   9665,
+   "b940890bd4f0e8d27eeab4758ab578215f0474e8"
+  ],
+  "sudoku/universal_attempt.md": [
+   18213,
+   "9b1792b81ea4065d93a165d112412d4738862dee"
+  ],
+  "sudoku/universal_terms.md": [
+   14071,
+   "4265d9cea67e30ba6f0d7bd7ab8229f1ca5aae3a"
+  ],
+  "sudoku/witness_plan.md": [
+   1202,
+   "f0b87db7d78e9c4fb0aaaf1269d5c433d9f36adb"
+  ],
+  "sudoku/xor_proofs.md": [
+   15139,
+   "96b18d230967b1820cb3c7809bdd946a4a0e2380"
+  ],
+  "suffix_relevance_proof.md": [
+   9906,
+   "6d4bc14af706587f3448722acf00a5bca93b976d"
+  ],
+  "supported_quadratic_proof.md": [
+   15621,
+   "496dd9292eb55d22227b421778ec3467ae8da878"
+  ],
+  "surviving_controls.md": [
+   14318,
+   "d945ba75ebffbd17fc85ac1c625d95ebc43617f4"
+  ],
+  "switching_frames_proof.md": [
+   13305,
+   "22061f5d8dd1395eebf2e629a4c3eeae16bc376b"
+  ],
+  "switching_proof.md": [
+   15770,
+   "f3e869f36c448dbcd72161ff8f3cd4ebe5d77c5b"
+  ],
+  "tool_inventory.md": [
+   14902,
+   "d73e1b0a087f5d9ecd2fae1b12bc2c6358b786c1"
+  ],
+  "transported_charge_proof.md": [
+   11716,
+   "491e03c78e4bcb51a1f8fa7ac77ba7278fc89ff6"
+  ],
+  "two_wire_mass_reduction.md": [
+   4586,
+   "f575d3ba81f3ed0fd7e999ddc60eff3c85c07ae5"
+  ],
+  "universal_audit.md": [
+   24510,
+   "fe428576d76063208641e657d45d813b8fef7968"
+  ],
+  "universal_coverage_proof.md": [
+   12472,
+   "29edf2fd7704340653fad4dc451e6062808fde74"
+  ],
+  "visible_wire_sums_proof.md": [
+   13661,
+   "126e26d3fa7fbc8c8206062084f587191e2bc993"
+  ],
+  "weighted_conditioning_proof.md": [
+   10980,
+   "fab8cabd6a5d650ac6dd755065cf523ff93ac84d"
+  ],
+  "winding_reduction.md": [
+   14757,
+   "e212a03cbece5d94896b5cae7dc084955038433a"
+  ],
+  "yes_phase_certificate_proof.md": [
+   8424,
+   "d64140dd3f9fd12f89d2ffadc885f79e9744d740"
+  ],
+  "zero_guard_chain_proof.md": [
+   12862,
+   "cdfcc7838a663ba892a415fe466c19ae590ba19c"
+  ]
+ },
+ "holdout": [
+  "cancellation_geometry_v64_proof.md",
+  "global_study/README.md",
+  "cancellation_geometry_v68_proof.md",
+  "cancellation_geometry_v69_proof.md",
+  "cancellation_geometry_v72_results.md",
+  "sudoku/focus_proof.md",
+  "sudoku/solving.md",
+  "sudoku/universal.md",
+  "sudoku/parity_cost.md",
+  "sudoku/affine_precision.md"
+ ],
+ "source": "73ed40887d33e2e212da7609a25d5896e09c03cd"
+}
