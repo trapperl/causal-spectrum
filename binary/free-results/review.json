@@ -1,0 +1,176 @@
+{
+  "commit": "7ed01f4d68e6256d460dbd976a3af827c3f3e265",
+  "peer_samples": {
+    "054": {
+      "study": "054",
+      "profile": "overnight",
+      "blocks": 16,
+      "pairs": 28,
+      "index": 4,
+      "base": 10400400,
+      "replayed_cells": 35,
+      "changed_cells": 0,
+      "max_count_error": 0,
+      "max_model_error": null
+    },
+    "055": {
+      "study": "055",
+      "profile": "overnight",
+      "blocks": 16,
+      "pairs": 30,
+      "index": 11,
+      "base": 10501100,
+      "replayed_cells": 36,
+      "changed_cells": 0,
+      "max_count_error": 0,
+      "max_model_error": null
+    },
+    "056": {
+      "study": "056",
+      "profile": "overnight",
+      "blocks": 16,
+      "pairs": 36,
+      "index": 3,
+      "base": 10600300,
+      "replayed_cells": 48,
+      "changed_cells": 0,
+      "max_count_error": 0,
+      "max_model_error": null
+    },
+    "057": {
+      "study": "057",
+      "profile": "overnight",
+      "blocks": 16,
+      "pairs": 63,
+      "index": 10,
+      "base": 10701000,
+      "replayed_cells": 75,
+      "changed_cells": 0,
+      "max_count_error": 0,
+      "max_model_error": null
+    },
+    "058": {
+      "study": "058",
+      "profile": "overnight",
+      "blocks": 16,
+      "pairs": 89,
+      "index": 2,
+      "base": 10800200,
+      "replayed_cells": 103,
+      "changed_cells": 0,
+      "max_count_error": 0,
+      "max_model_error": null
+    }
+  },
+  "statistics": {
+    "threshold_precision": {
+      "pooled": {
+        "correct": 387,
+        "false": 16,
+        "accepted": 403,
+        "precision": 0.9602977667493796
+      },
+      "single": {
+        "correct": 327,
+        "false": 1036,
+        "accepted": 1363,
+        "precision": 0.23991195891415995
+      },
+      "shuffled": {
+        "correct": 21,
+        "false": 0,
+        "accepted": 21,
+        "precision": 1.0
+      },
+      "dense": {
+        "correct": 360,
+        "false": 40,
+        "accepted": 400,
+        "precision": 0.9
+      },
+      "unpenalized": {
+        "correct": 397,
+        "false": 524,
+        "accepted": 921,
+        "precision": 0.43105320304017375
+      }
+    },
+    "frozen_minus_swapped": {
+      "gain": -0.078125,
+      "se": 0.0505503564939622
+    },
+    "exported_plan_defects": {
+      "057": 2.2411210722772523e-06,
+      "058": 2.530476439766005e-05
+    },
+    "exploratory": {
+      "exported_relations": {
+        "rank_opposite": 8,
+        "accepted": 29,
+        "true": 23,
+        "rank_v2": 18,
+        "rank_vw": 13
+      },
+      "sampled_relations": {
+        "rank_opposite": 9,
+        "accepted": 25,
+        "true": 25,
+        "rank_v2": 24,
+        "rank_vw": 13
+      },
+      "sampled_square": {
+        "first_weights": [
+          0.5402649153179789,
+          1.0806001492719088,
+          0.5402513115654052
+        ],
+        "opposite": {
+          "n": 64,
+          "harmonic": 64,
+          "first": [
+            0.4298583857804926,
+            -0.42988143991310995
+          ],
+          "within_point_one_percent": 64,
+          "within_point_zero_one_percent": 38
+        },
+        "original": {
+          "bodies": 32,
+          "undefined": 0,
+          "within_one_percent": 32,
+          "within_point_one_percent": 32,
+          "within_point_zero_one_percent": 11,
+          "median": [
+            0.9999860734333246,
+            1.9999906205675253
+          ],
+          "maximum_relative_error": 0.0005496503553306109
+        },
+        "shifted": {
+          "bodies": 32,
+          "undefined": 0,
+          "within_one_percent": 32,
+          "within_point_one_percent": 32,
+          "within_point_zero_one_percent": 11,
+          "median": [
+            1.000033374980874,
+            2.0000038374671565
+          ],
+          "maximum_relative_error": 0.0005037275891248694
+        },
+        "all": {
+          "bodies": 64,
+          "undefined": 0,
+          "within_one_percent": 64,
+          "within_point_one_percent": 64,
+          "within_point_zero_one_percent": 22,
+          "median": [
+            1.0000122305061154,
+            1.9999934284686436
+          ],
+          "maximum_relative_error": 0.0005496503553306109
+        }
+      }
+    }
+  }
+}
