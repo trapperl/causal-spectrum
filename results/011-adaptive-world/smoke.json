@@ -1,0 +1,62 @@
+{
+  "status": "ready",
+  "identity": {
+    "settings": {
+      "study": "011",
+      "profile": "overnight",
+      "device": "cuda",
+      "jepa_device": "cpu",
+      "steps": 320,
+      "smoke_steps": 4,
+      "blocks": 16,
+      "machines": 64,
+      "base": 1300000,
+      "stride": 100,
+      "smoke_base": 1299800,
+      "smoke_machines": 4,
+      "timing_base": 1299900,
+      "limit_seconds": 28800,
+      "checkpoint_timeout_seconds": 1500,
+      "cuda_allocator_bytes": 2147483648
+    },
+    "versions": {
+      "python": "3.12.3",
+      "numpy": "2.3.5",
+      "torch": "2.16.0+cu132",
+      "cuda": "13.2",
+      "device": "NVIDIA GeForce RTX 4090"
+    },
+    "commit": "f0ef53cc82e4df6e26a02ecf837548011c3790a9",
+    "bank": "7cfe98d7d622528e35b037d793895fe34c85de544b2cccde9ffbdc7f7f51d7d5",
+    "reference": "a6066fb990697ecb43a009b097bf040923f927b88c798f7cb3cb8e11bc0ae9d1",
+    "code": "d3799b11dd50e25dc6f870e4ceb86517ef64c32fb7e8d5fbcdd14d661f3abaf3",
+    "bridge_code": "553c3e87afa8d5a9c676e2be200e2081279499a5c370f9be9c1988931b8c6e1e",
+    "bridge_reference": "95d0556ca800a9e507f58f3c87faca7a45747047fed917d8d789df6633963f79"
+  },
+  "cuda_cpu_comparisons": 38400,
+  "parity_comparisons": 38400,
+  "smoke_digest": "a63ea605951cc07d3de5edba38b8c0be5de065196913b938999add6d11c9253e",
+  "timing_digest": "25317c1ffb9798ab1ef6046bb549158e9d7da54885b2b2cf452ff92e62afe718",
+  "timing_seconds": 2.650513853,
+  "timing_cpu_seconds": 2.651874398,
+  "phase_seconds": {
+    "fit_d1": 0.002946773,
+    "inference_d1": 0.006064692,
+    "fit_d2": 0.002356134,
+    "inference_d2": 0.003404046,
+    "fit_d3": 0.002115412,
+    "inference_d3": 0.003464337,
+    "selection": 0.005639759,
+    "control": 0.200667707,
+    "jepa": 2.167532304,
+    "heads": 0.235856095
+  },
+  "elapsed_seconds": 4.571501,
+  "process_cpu_seconds": 3.591676,
+  "machines_per_second": 24.146,
+  "estimated_full_seconds": 59,
+  "resources": {
+    "host_peak_bytes": 1167208448,
+    "cuda_reserved_peak_bytes": 27262976
+  }
+}
