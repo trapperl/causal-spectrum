@@ -1,0 +1,726 @@
+{
+  "status": "complete",
+  "identity": {
+    "settings": {
+      "study": "035",
+      "profile": "overnight",
+      "device": "cuda",
+      "training_device": "cpu",
+      "blocks": 16,
+      "machines": 128,
+      "base": 3700000,
+      "stride": 100,
+      "smoke_base": 3699800,
+      "smoke_machines": 16,
+      "timing_base": 3699900,
+      "limit_seconds": 5400,
+      "checkpoint_timeout_seconds": 1500,
+      "cuda_allocator_bytes": 2147483648
+    },
+    "versions": {
+      "python": "3.12.3",
+      "numpy": "2.3.5",
+      "torch": "2.16.0+cu132",
+      "cuda": "13.2",
+      "device": "NVIDIA GeForce RTX 4090"
+    },
+    "commit": "88c6212ce97470f43b618191bca68f571a614ad8",
+    "bank": "7cfe98d7d622528e35b037d793895fe34c85de544b2cccde9ffbdc7f7f51d7d5",
+    "reference": "a6066fb990697ecb43a009b097bf040923f927b88c798f7cb3cb8e11bc0ae9d1",
+    "code": "d3799b11dd50e25dc6f870e4ceb86517ef64c32fb7e8d5fbcdd14d661f3abaf3",
+    "scientist_code": "526792c0c0d3610e54fba5aaa21266eef28462566f1929dab7c900777b8d3925",
+    "scientist_reference": "5b3c8f95abe4ea5d7009538a1e2c47551c53df11a263260dad81ff03fea2e82b",
+    "cumulative_code": "f25a647fc24dd2d662090458857c36d03e3e4848413fc4ef50293879b0219d83",
+    "cumulative_reference": "87a1361ad56758da7b6eb8c8cbc933222e9e72d5e6941f8de13571c49ee8b72a",
+    "archive_code": "eff9891a33486722b05319ea54ed4f3e82fa010e4d6e7f19158786ffd51fc785",
+    "archive_reference": "5c432e22e852ae410bf305c963077a24e725689843e3f456cf5eb4d0633b437a",
+    "batch_code": "d79ecd2031f768a6527e1c3d3984172f061dace9c5f245b550b66bc988830f66",
+    "batch_reference": "ba81d69d220ff34e861fb6039380a92162df04edd933732907b35a922f7bb72c",
+    "trio_code": "6de291101b3f74ef78eaee5c463738340edd989900a3cb1a269d85762e8396c9",
+    "trio_reference": "80d6a79d1802a97cbc6aff28d32de1658cd509edff5ac81900d51f5fa6d3b2e8"
+  },
+  "plan": "caf567ba526c5373eb52836d6cc7ac2cacd474a51bae150efe679e4ee0297c72",
+  "smoke": "90c90c9ba59956b8ec021b6a0719ed6d371ad5f911f106b3779f42c6256ed140",
+  "estimate_seconds": 10,
+  "resources": {
+    "host_peak_bytes": 877539328,
+    "cuda_reserved_peak_bytes": 25165824
+  },
+  "completed": 16,
+  "model_digest": "690c2ffb648aebab9590866fe23f87b97ebc45e309c793eaf9338960cae17b63",
+  "elapsed_seconds": 4.325909,
+  "timing": {
+    "blocks": 16,
+    "machines": 2048,
+    "block_phase_seconds": [
+      {
+        "fit": 0.079850423,
+        "planning": 0.014611513,
+        "other": 0.077940236
+      },
+      {
+        "fit": 0.061115815,
+        "planning": 0.00520766,
+        "other": 0.002916556
+      },
+      {
+        "fit": 0.061908689,
+        "planning": 0.006463386,
+        "other": 0.002744773
+      },
+      {
+        "fit": 0.062228936,
+        "planning": 0.006084598,
+        "other": 0.002745903
+      },
+      {
+        "fit": 0.061204326,
+        "planning": 0.005510308,
+        "other": 0.002753213
+      },
+      {
+        "fit": 0.062325227,
+        "planning": 0.00565145,
+        "other": 0.002861131
+      },
+      {
+        "fit": 0.062450641,
+        "planning": 0.006109978,
+        "other": 0.002852095
+      },
+      {
+        "fit": 0.06199808,
+        "planning": 0.0056283,
+        "other": 0.002711533
+      },
+      {
+        "fit": 0.064049541,
+        "planning": 0.006373744,
+        "other": 0.002748193
+      },
+      {
+        "fit": 0.062769447,
+        "planning": 0.005627909,
+        "other": 0.002904516
+      },
+      {
+        "fit": 0.062740924,
+        "planning": 0.005980977,
+        "other": 0.002726663
+      },
+      {
+        "fit": 0.06195295,
+        "planning": 0.006058468,
+        "other": 0.002740313
+      },
+      {
+        "fit": 0.063545151,
+        "planning": 0.006205721,
+        "other": 0.002973438
+      },
+      {
+        "fit": 0.062350399,
+        "planning": 0.005383414,
+        "other": 0.002984178
+      },
+      {
+        "fit": 0.061962621,
+        "planning": 0.005825213,
+        "other": 0.002796024
+      },
+      {
+        "fit": 0.061884418,
+        "planning": 0.00562029,
+        "other": 0.002754384
+      }
+    ],
+    "block_wall_seconds": [
+      0.172402172,
+      0.069240031,
+      0.071116848,
+      0.071059437,
+      0.069467847,
+      0.070837808,
+      0.071412714,
+      0.070337913,
+      0.073171478,
+      0.071301872,
+      0.071448564,
+      0.070751731,
+      0.07272431,
+      0.070717991,
+      0.070583858,
+      0.070259092
+    ],
+    "block_cpu_seconds": [
+      0.165035278,
+      0.069242455,
+      0.071136092,
+      0.071094751,
+      0.06951156,
+      0.070904382,
+      0.071476289,
+      0.070408907,
+      0.073221424,
+      0.071353036,
+      0.071504138,
+      0.070790634,
+      0.072765613,
+      0.070719884,
+      0.070585591,
+      0.070261055
+    ],
+    "compute_seconds": 1.236833666,
+    "process_cpu_seconds": 1.230011089,
+    "fit_seconds": 1.014337588,
+    "phase_seconds": {
+      "fit": 1.014337588,
+      "planning": 0.102342929,
+      "other": 0.120153149
+    },
+    "phase_seconds_per_block": {
+      "fit": 0.063396099,
+      "planning": 0.006396433,
+      "other": 0.007509572
+    },
+    "phase_seconds_per_machine": {
+      "fit": 0.000495282025,
+      "planning": 4.9972133e-05,
+      "other": 5.866853e-05
+    },
+    "machines_per_second": 1655.841085,
+    "elapsed_machines_per_second": 473.42651,
+    "worlds": 2048
+  },
+  "score_columns": [
+    "transfer/learned",
+    "transfer/constant",
+    "transfer/axis",
+    "transfer/determinant",
+    "rate/learned",
+    "rate/constant",
+    "rate/axis",
+    "rate/determinant",
+    "shape/learned",
+    "shape/constant",
+    "shape/axis",
+    "shape/determinant",
+    "joint/learned",
+    "joint/constant",
+    "joint/axis",
+    "joint/determinant"
+  ],
+  "block_scores": [
+    [
+      114,
+      0,
+      2,
+      127,
+      106,
+      0,
+      2,
+      128,
+      128,
+      113,
+      19,
+      128,
+      99,
+      0,
+      0,
+      127
+    ],
+    [
+      108,
+      0,
+      2,
+      128,
+      105,
+      0,
+      6,
+      128,
+      128,
+      105,
+      17,
+      128,
+      99,
+      0,
+      2,
+      128
+    ],
+    [
+      119,
+      0,
+      4,
+      127,
+      102,
+      0,
+      2,
+      128,
+      128,
+      114,
+      17,
+      128,
+      101,
+      0,
+      2,
+      127
+    ],
+    [
+      116,
+      0,
+      3,
+      127,
+      105,
+      0,
+      7,
+      128,
+      128,
+      110,
+      20,
+      128,
+      100,
+      0,
+      2,
+      127
+    ],
+    [
+      113,
+      0,
+      3,
+      128,
+      94,
+      0,
+      4,
+      128,
+      128,
+      105,
+      23,
+      128,
+      90,
+      0,
+      2,
+      128
+    ],
+    [
+      114,
+      0,
+      5,
+      126,
+      107,
+      0,
+      8,
+      128,
+      128,
+      108,
+      27,
+      128,
+      103,
+      0,
+      1,
+      126
+    ],
+    [
+      115,
+      0,
+      4,
+      126,
+      108,
+      0,
+      4,
+      128,
+      128,
+      105,
+      17,
+      128,
+      104,
+      0,
+      3,
+      126
+    ],
+    [
+      110,
+      0,
+      1,
+      125,
+      92,
+      0,
+      1,
+      128,
+      128,
+      108,
+      16,
+      128,
+      85,
+      0,
+      0,
+      125
+    ],
+    [
+      113,
+      0,
+      2,
+      128,
+      100,
+      0,
+      1,
+      128,
+      128,
+      114,
+      22,
+      128,
+      97,
+      0,
+      1,
+      128
+    ],
+    [
+      107,
+      0,
+      2,
+      126,
+      104,
+      0,
+      3,
+      128,
+      128,
+      110,
+      20,
+      128,
+      91,
+      0,
+      1,
+      126
+    ],
+    [
+      112,
+      0,
+      5,
+      126,
+      106,
+      0,
+      9,
+      128,
+      128,
+      114,
+      20,
+      128,
+      101,
+      0,
+      3,
+      126
+    ],
+    [
+      111,
+      0,
+      1,
+      128,
+      102,
+      0,
+      4,
+      128,
+      128,
+      107,
+      15,
+      128,
+      96,
+      0,
+      0,
+      128
+    ],
+    [
+      117,
+      0,
+      6,
+      127,
+      104,
+      0,
+      6,
+      127,
+      128,
+      113,
+      22,
+      128,
+      99,
+      0,
+      4,
+      127
+    ],
+    [
+      113,
+      0,
+      2,
+      127,
+      93,
+      0,
+      2,
+      128,
+      128,
+      107,
+      20,
+      128,
+      90,
+      0,
+      0,
+      127
+    ],
+    [
+      108,
+      0,
+      5,
+      128,
+      97,
+      0,
+      6,
+      128,
+      128,
+      110,
+      24,
+      128,
+      93,
+      0,
+      3,
+      128
+    ],
+    [
+      117,
+      0,
+      6,
+      126,
+      106,
+      0,
+      4,
+      128,
+      128,
+      113,
+      19,
+      128,
+      100,
+      0,
+      3,
+      126
+    ]
+  ],
+  "denominators": [
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128
+  ],
+  "block_digests": [
+    "154970bbc3417f797992219571b14ff018e37853c3e7e298ee7b9cb459fa1336",
+    "a21ac2da0836893b23b23dadb9589589ca9da2c18548769bb9271940a534e53e",
+    "129e95bd00f05cf218473c5e61dd257091eae21ddd39330fed080ad78e101719",
+    "caaf7b9a735fc620f20e2e23f68d970343c050fe60f7da2c78cf15d7e559ab50",
+    "0227c421fffd2b90f020522d216fe32fb514ae334107f477e6df0ff76dae5d43",
+    "57ac5bfd8ed0ecf389c5d4b2a837aad94f06b12649b170b0f41210837c8be128",
+    "1d7c82a94beb58320e022555fcc6791b0d5c29b13510b47b5038e92d73c79b50",
+    "02ccf92e553ea15062779ee0bf5a31ae452bb58d5a2e2080376e25c87cc34600",
+    "4454313c32e23b893fc99cf3041ed0f52db9ac4af38c8c48b674a1102462ba1e",
+    "626d7946b442ef9b359981f717e77edbee3f0e75aed0ff2abf05366c306b6578",
+    "7ced7e3e148a0e3f68313cf721bc68c907ca15f60e5ee313f4e51446041134b3",
+    "7af49a48d6a246b9628af14a329fef55cadb6b8653a18598fba188c46b318de0",
+    "90cf7b31081810c04fe9c7cd5f6159490525d55ad28028672ded1c7d6b8eb15f",
+    "2c640fee19e9a662f1f0fbb6454904e7f76e5689c1f29efee9a55cdd4cb9bcea",
+    "7819043da852b63fa8d0a7309e8d184fcd51d1dd88e75d755556265b88fb42d9",
+    "4787df298613e82d8e3235f5e6a4a7a02c27a964412971a7dc03b257ff6b89ee"
+  ],
+  "digest": "09a1703efee2f7c0402cc8edfbe44ec456878e3ce827b10bc7d05084a87ed25d",
+  "totals": {
+    "transfer": {
+      "learned": {
+        "correct": 1807,
+        "n": 2048
+      },
+      "constant": {
+        "correct": 0,
+        "n": 2048
+      },
+      "axis": {
+        "correct": 53,
+        "n": 2048
+      },
+      "determinant": {
+        "correct": 2030,
+        "n": 2048
+      }
+    },
+    "rate": {
+      "learned": {
+        "correct": 1631,
+        "n": 2048
+      },
+      "constant": {
+        "correct": 0,
+        "n": 2048
+      },
+      "axis": {
+        "correct": 69,
+        "n": 2048
+      },
+      "determinant": {
+        "correct": 2047,
+        "n": 2048
+      }
+    },
+    "shape": {
+      "learned": {
+        "correct": 2048,
+        "n": 2048
+      },
+      "constant": {
+        "correct": 1756,
+        "n": 2048
+      },
+      "axis": {
+        "correct": 318,
+        "n": 2048
+      },
+      "determinant": {
+        "correct": 2048,
+        "n": 2048
+      }
+    },
+    "joint": {
+      "learned": {
+        "correct": 1548,
+        "n": 2048
+      },
+      "constant": {
+        "correct": 0,
+        "n": 2048
+      },
+      "axis": {
+        "correct": 27,
+        "n": 2048
+      },
+      "determinant": {
+        "correct": 2030,
+        "n": 2048
+      }
+    }
+  },
+  "rates": {
+    "transfer": {
+      "learned": 0.88232422,
+      "constant": 0.0,
+      "axis": 0.02587891,
+      "determinant": 0.99121094
+    },
+    "rate": {
+      "learned": 0.79638672,
+      "constant": 0.0,
+      "axis": 0.03369141,
+      "determinant": 0.99951172
+    },
+    "shape": {
+      "learned": 1.0,
+      "constant": 0.85742188,
+      "axis": 0.15527344,
+      "determinant": 1.0
+    },
+    "joint": {
+      "learned": 0.75585938,
+      "constant": 0.0,
+      "axis": 0.01318359,
+      "determinant": 0.99121094
+    }
+  },
+  "paired": {
+    "transfer/learned-constant": {
+      "gain": 0.88232422,
+      "se": 0.00682081,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "transfer/learned-axis": {
+      "gain": 0.85644531,
+      "se": 0.00600407,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "transfer/learned-determinant": {
+      "gain": -0.10888672,
+      "se": 0.00728941,
+      "wins": 0,
+      "ties": 0,
+      "blocks": 16
+    },
+    "rate/learned-constant": {
+      "gain": 0.79638672,
+      "se": 0.01019795,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "rate/learned-axis": {
+      "gain": 0.76269531,
+      "se": 0.00893257,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "rate/learned-determinant": {
+      "gain": -0.203125,
+      "se": 0.01026088,
+      "wins": 0,
+      "ties": 0,
+      "blocks": 16
+    },
+    "shape/learned-constant": {
+      "gain": 0.14257812,
+      "se": 0.00667119,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "shape/learned-axis": {
+      "gain": 0.84472656,
+      "se": 0.00621225,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "shape/learned-determinant": {
+      "gain": 0.0,
+      "se": 0.0,
+      "wins": 0,
+      "ties": 16,
+      "blocks": 16
+    },
+    "joint/learned-constant": {
+      "gain": 0.75585938,
+      "se": 0.01059019,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "joint/learned-axis": {
+      "gain": 0.74267578,
+      "se": 0.00968636,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "joint/learned-determinant": {
+      "gain": -0.23535156,
+      "se": 0.01076584,
+      "wins": 0,
+      "ties": 0,
+      "blocks": 16
+    }
+  }
+}

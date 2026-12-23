@@ -1,0 +1,726 @@
+{
+  "status": "complete",
+  "identity": {
+    "settings": {
+      "study": "037",
+      "profile": "overnight",
+      "device": "cuda",
+      "training_device": "cpu",
+      "blocks": 16,
+      "machines": 128,
+      "base": 3900000,
+      "stride": 100,
+      "smoke_base": 3899800,
+      "smoke_machines": 16,
+      "timing_base": 3899900,
+      "limit_seconds": 5400,
+      "checkpoint_timeout_seconds": 1500,
+      "cuda_allocator_bytes": 2147483648
+    },
+    "versions": {
+      "python": "3.12.3",
+      "numpy": "2.3.5",
+      "torch": "2.16.0+cu132",
+      "cuda": "13.2",
+      "device": "NVIDIA GeForce RTX 4090"
+    },
+    "commit": "88c6212ce97470f43b618191bca68f571a614ad8",
+    "bank": "7cfe98d7d622528e35b037d793895fe34c85de544b2cccde9ffbdc7f7f51d7d5",
+    "reference": "a6066fb990697ecb43a009b097bf040923f927b88c798f7cb3cb8e11bc0ae9d1",
+    "code": "d3799b11dd50e25dc6f870e4ceb86517ef64c32fb7e8d5fbcdd14d661f3abaf3",
+    "scientist_code": "526792c0c0d3610e54fba5aaa21266eef28462566f1929dab7c900777b8d3925",
+    "scientist_reference": "5b3c8f95abe4ea5d7009538a1e2c47551c53df11a263260dad81ff03fea2e82b",
+    "cumulative_code": "f25a647fc24dd2d662090458857c36d03e3e4848413fc4ef50293879b0219d83",
+    "cumulative_reference": "87a1361ad56758da7b6eb8c8cbc933222e9e72d5e6941f8de13571c49ee8b72a",
+    "archive_code": "eff9891a33486722b05319ea54ed4f3e82fa010e4d6e7f19158786ffd51fc785",
+    "archive_reference": "5c432e22e852ae410bf305c963077a24e725689843e3f456cf5eb4d0633b437a",
+    "batch_code": "d79ecd2031f768a6527e1c3d3984172f061dace9c5f245b550b66bc988830f66",
+    "batch_reference": "ba81d69d220ff34e861fb6039380a92162df04edd933732907b35a922f7bb72c",
+    "trio_code": "6de291101b3f74ef78eaee5c463738340edd989900a3cb1a269d85762e8396c9",
+    "trio_reference": "80d6a79d1802a97cbc6aff28d32de1658cd509edff5ac81900d51f5fa6d3b2e8"
+  },
+  "plan": "b8c5983e1c2432a48444091e4899be80a89796e3691be1f221ccce704e95e35b",
+  "smoke": "d02a950b636ba1a7319b08e226b3add21eefdf30c7347308e9783bbea2354efb",
+  "estimate_seconds": 9,
+  "resources": {
+    "host_peak_bytes": 818925568,
+    "cuda_reserved_peak_bytes": 25165824
+  },
+  "completed": 16,
+  "model_digest": "47b0ba5469c6c85e5fffc9c04485ac4716a702929700745a6d62b6c9607544a8",
+  "elapsed_seconds": 3.197726,
+  "timing": {
+    "blocks": 16,
+    "machines": 2048,
+    "block_phase_seconds": [
+      {
+        "fit": 0.002977448,
+        "planning": 0.01453116,
+        "other": 0.079192707
+      },
+      {
+        "fit": 0.002222993,
+        "planning": 0.000622742,
+        "other": 0.002947366
+      },
+      {
+        "fit": 0.002244293,
+        "planning": 0.000637892,
+        "other": 0.002684432
+      },
+      {
+        "fit": 0.002235894,
+        "planning": 0.000603341,
+        "other": 0.002845604
+      },
+      {
+        "fit": 0.002205163,
+        "planning": 0.00055996,
+        "other": 0.002904786
+      },
+      {
+        "fit": 0.002208863,
+        "planning": 0.00050945,
+        "other": 0.002676912
+      },
+      {
+        "fit": 0.002197003,
+        "planning": 0.000513319,
+        "other": 0.003034194
+      },
+      {
+        "fit": 0.002185043,
+        "planning": 0.00052817,
+        "other": 0.002753653
+      },
+      {
+        "fit": 0.00209657,
+        "planning": 0.00052038,
+        "other": 0.002709102
+      },
+      {
+        "fit": 0.002238744,
+        "planning": 0.0005018,
+        "other": 0.002795154
+      },
+      {
+        "fit": 0.002203894,
+        "planning": 0.000505499,
+        "other": 0.002696512
+      },
+      {
+        "fit": 0.002293055,
+        "planning": 0.000555921,
+        "other": 0.002999628
+      },
+      {
+        "fit": 0.002249224,
+        "planning": 0.00051228,
+        "other": 0.002741413
+      },
+      {
+        "fit": 0.002362375,
+        "planning": 0.000677473,
+        "other": 0.002727613
+      },
+      {
+        "fit": 0.002162731,
+        "planning": 0.000533111,
+        "other": 0.002776284
+      },
+      {
+        "fit": 0.002195924,
+        "planning": 0.00053168,
+        "other": 0.002695382
+      }
+    ],
+    "block_wall_seconds": [
+      0.096701315,
+      0.005793101,
+      0.005566617,
+      0.005684839,
+      0.005669909,
+      0.005395225,
+      0.005744516,
+      0.005466866,
+      0.005326052,
+      0.005535698,
+      0.005405905,
+      0.005848604,
+      0.005502917,
+      0.005767461,
+      0.005472126,
+      0.005422986
+    ],
+    "block_cpu_seconds": [
+      0.087044486,
+      0.005793492,
+      0.005566327,
+      0.00570388,
+      0.005669769,
+      0.005395235,
+      0.005744056,
+      0.005466336,
+      0.005326093,
+      0.005535257,
+      0.005405825,
+      0.005867252,
+      0.005503236,
+      0.005768762,
+      0.005471736,
+      0.005424285
+    ],
+    "compute_seconds": 0.180304137,
+    "process_cpu_seconds": 0.170686027,
+    "fit_seconds": 0.036279217,
+    "phase_seconds": {
+      "fit": 0.036279217,
+      "planning": 0.022844178,
+      "other": 0.121180742
+    },
+    "phase_seconds_per_block": {
+      "fit": 0.002267451,
+      "planning": 0.001427761,
+      "other": 0.007573796
+    },
+    "phase_seconds_per_machine": {
+      "fit": 1.7714461e-05,
+      "planning": 1.1154384e-05,
+      "other": 5.9170284e-05
+    },
+    "machines_per_second": 11358.585743,
+    "elapsed_machines_per_second": 640.455123,
+    "worlds": 2048
+  },
+  "score_columns": [
+    "detect/energy",
+    "detect/motion",
+    "detect/uniform",
+    "detect/passive",
+    "retain/energy",
+    "retain/motion",
+    "retain/uniform",
+    "retain/passive",
+    "joint/energy",
+    "joint/motion",
+    "joint/uniform",
+    "joint/passive",
+    "expose/energy",
+    "expose/motion",
+    "expose/uniform",
+    "expose/passive"
+  ],
+  "block_scores": [
+    [
+      56,
+      59,
+      20,
+      0,
+      128,
+      128,
+      128,
+      128,
+      56,
+      59,
+      20,
+      0,
+      66,
+      65,
+      30,
+      0
+    ],
+    [
+      40,
+      40,
+      17,
+      0,
+      128,
+      128,
+      128,
+      128,
+      40,
+      40,
+      17,
+      0,
+      45,
+      46,
+      22,
+      0
+    ],
+    [
+      53,
+      53,
+      26,
+      0,
+      128,
+      128,
+      128,
+      128,
+      53,
+      53,
+      26,
+      0,
+      60,
+      60,
+      31,
+      0
+    ],
+    [
+      41,
+      43,
+      22,
+      0,
+      128,
+      128,
+      128,
+      128,
+      41,
+      43,
+      22,
+      0,
+      50,
+      50,
+      23,
+      0
+    ],
+    [
+      54,
+      55,
+      20,
+      0,
+      128,
+      128,
+      128,
+      128,
+      54,
+      55,
+      20,
+      0,
+      59,
+      59,
+      24,
+      0
+    ],
+    [
+      57,
+      57,
+      21,
+      0,
+      128,
+      128,
+      128,
+      128,
+      57,
+      57,
+      21,
+      0,
+      66,
+      65,
+      24,
+      0
+    ],
+    [
+      49,
+      49,
+      20,
+      0,
+      128,
+      128,
+      128,
+      128,
+      49,
+      49,
+      20,
+      0,
+      61,
+      61,
+      27,
+      0
+    ],
+    [
+      50,
+      52,
+      20,
+      0,
+      128,
+      128,
+      128,
+      128,
+      50,
+      52,
+      20,
+      0,
+      57,
+      57,
+      24,
+      0
+    ],
+    [
+      47,
+      46,
+      13,
+      0,
+      128,
+      128,
+      128,
+      128,
+      47,
+      46,
+      13,
+      0,
+      49,
+      50,
+      15,
+      0
+    ],
+    [
+      55,
+      55,
+      27,
+      0,
+      128,
+      128,
+      128,
+      128,
+      55,
+      55,
+      27,
+      0,
+      64,
+      64,
+      34,
+      0
+    ],
+    [
+      46,
+      46,
+      21,
+      0,
+      128,
+      128,
+      128,
+      128,
+      46,
+      46,
+      21,
+      0,
+      51,
+      51,
+      25,
+      0
+    ],
+    [
+      51,
+      51,
+      25,
+      0,
+      128,
+      128,
+      128,
+      128,
+      51,
+      51,
+      25,
+      0,
+      57,
+      57,
+      29,
+      0
+    ],
+    [
+      60,
+      59,
+      22,
+      0,
+      128,
+      128,
+      128,
+      128,
+      60,
+      59,
+      22,
+      0,
+      63,
+      63,
+      25,
+      0
+    ],
+    [
+      43,
+      45,
+      18,
+      0,
+      128,
+      128,
+      128,
+      128,
+      43,
+      45,
+      18,
+      0,
+      54,
+      54,
+      23,
+      0
+    ],
+    [
+      49,
+      52,
+      18,
+      0,
+      128,
+      128,
+      128,
+      128,
+      49,
+      52,
+      18,
+      0,
+      60,
+      61,
+      21,
+      0
+    ],
+    [
+      60,
+      60,
+      21,
+      0,
+      128,
+      128,
+      128,
+      128,
+      60,
+      60,
+      21,
+      0,
+      67,
+      67,
+      27,
+      0
+    ]
+  ],
+  "denominators": [
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128
+  ],
+  "block_digests": [
+    "aa1da054e55cbe000c809b7ee42c6ae4bc9f9f44e98419bbe5684813a1f7ec81",
+    "91cfbc869ea1bcf7be0c06b85ce2c9d2711c98258acee2b98061bebd0ed28e4d",
+    "adaad3fa66690000068c1daf4b7f5f86fb45608d2a674d031f71b19d53d0703e",
+    "56423e07631121a6fefbd45ace0d87295be1f888325ef41b5e3c5e5089ff86b1",
+    "3b08460ef2e3a5d19df59a50f5ccd041f562a54e005d9236ebaf87883ed2c690",
+    "ae9cf2c63cea2d1f5956e9f6e31872d6499861ab2862f4ad8b31f1df924f90c2",
+    "1fddd4f809a2c008ea8f6198eebd090035297dcd22207055e79ea361a713c444",
+    "1c325d57d1f74924e870797dea1616c0c467227a535b6fcb4a8613ff5caba907",
+    "255e19a5e49afa1d2145b3cc0ea4afd75262f70169cc2bee0866b1f2f6eb43c9",
+    "8f94cf86ad93c3b7d5de4f8d290bacf1b14098d335163426a5403daeb133c9c5",
+    "09e988a9201c0756c67067d0c10427fe6d49928621d9eab2366d731d66b7ae55",
+    "a08460dde447a37bf5a38fb9f5f1b67dddd3f05ff855631d616732ee90707cd9",
+    "f3d2988e7b0c598e9aa0184f55687cd8a53a5e07f4eed855b743b38c2c461170",
+    "67528557ac900c45b243a430dea7aceb0e884be97ff7a4a2c2e2c9fdf62dc841",
+    "dbafb03c16f0e79b800a23c166cca7ba9ec24e05f8b6e8923fbf7e1ca7e1c622",
+    "6423db2f3e215200c4a73558f2bfe06f4028abedcf926c8a13719f9e0dcc6ca4"
+  ],
+  "digest": "0cf17e220cf67bc7082602754fa709b51e2d45c9f2e049ab6e0e3d8ea24b6cc4",
+  "totals": {
+    "detect": {
+      "energy": {
+        "correct": 811,
+        "n": 2048
+      },
+      "motion": {
+        "correct": 822,
+        "n": 2048
+      },
+      "uniform": {
+        "correct": 331,
+        "n": 2048
+      },
+      "passive": {
+        "correct": 0,
+        "n": 2048
+      }
+    },
+    "retain": {
+      "energy": {
+        "correct": 2048,
+        "n": 2048
+      },
+      "motion": {
+        "correct": 2048,
+        "n": 2048
+      },
+      "uniform": {
+        "correct": 2048,
+        "n": 2048
+      },
+      "passive": {
+        "correct": 2048,
+        "n": 2048
+      }
+    },
+    "joint": {
+      "energy": {
+        "correct": 811,
+        "n": 2048
+      },
+      "motion": {
+        "correct": 822,
+        "n": 2048
+      },
+      "uniform": {
+        "correct": 331,
+        "n": 2048
+      },
+      "passive": {
+        "correct": 0,
+        "n": 2048
+      }
+    },
+    "expose": {
+      "energy": {
+        "correct": 929,
+        "n": 2048
+      },
+      "motion": {
+        "correct": 930,
+        "n": 2048
+      },
+      "uniform": {
+        "correct": 404,
+        "n": 2048
+      },
+      "passive": {
+        "correct": 0,
+        "n": 2048
+      }
+    }
+  },
+  "rates": {
+    "detect": {
+      "energy": 0.39599609,
+      "motion": 0.40136719,
+      "uniform": 0.16162109,
+      "passive": 0.0
+    },
+    "retain": {
+      "energy": 1.0,
+      "motion": 1.0,
+      "uniform": 1.0,
+      "passive": 1.0
+    },
+    "joint": {
+      "energy": 0.39599609,
+      "motion": 0.40136719,
+      "uniform": 0.16162109,
+      "passive": 0.0
+    },
+    "expose": {
+      "energy": 0.45361328,
+      "motion": 0.45410156,
+      "uniform": 0.19726562,
+      "passive": 0.0
+    }
+  },
+  "paired": {
+    "detect/energy-motion": {
+      "gain": -0.00537109,
+      "se": 0.00254344,
+      "wins": 2,
+      "ties": 8,
+      "blocks": 16
+    },
+    "detect/energy-uniform": {
+      "gain": 0.234375,
+      "se": 0.01127637,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "detect/energy-passive": {
+      "gain": 0.39599609,
+      "se": 0.01220182,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "retain/energy-motion": {
+      "gain": 0.0,
+      "se": 0.0,
+      "wins": 0,
+      "ties": 16,
+      "blocks": 16
+    },
+    "retain/energy-uniform": {
+      "gain": 0.0,
+      "se": 0.0,
+      "wins": 0,
+      "ties": 16,
+      "blocks": 16
+    },
+    "retain/energy-passive": {
+      "gain": 0.0,
+      "se": 0.0,
+      "wins": 0,
+      "ties": 16,
+      "blocks": 16
+    },
+    "joint/energy-motion": {
+      "gain": -0.00537109,
+      "se": 0.00254344,
+      "wins": 2,
+      "ties": 8,
+      "blocks": 16
+    },
+    "joint/energy-uniform": {
+      "gain": 0.234375,
+      "se": 0.01127637,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "joint/energy-passive": {
+      "gain": 0.39599609,
+      "se": 0.01220182,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "expose/energy-motion": {
+      "gain": -0.00048828,
+      "se": 0.00112057,
+      "wins": 2,
+      "ties": 11,
+      "blocks": 16
+    },
+    "expose/energy-uniform": {
+      "gain": 0.25634766,
+      "se": 0.01063138,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "expose/energy-passive": {
+      "gain": 0.45361328,
+      "se": 0.01304299,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    }
+  }
+}

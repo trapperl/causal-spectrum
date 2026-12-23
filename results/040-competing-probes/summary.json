@@ -1,0 +1,1197 @@
+{
+  "status": "complete",
+  "identity": {
+    "settings": {
+      "study": "040",
+      "profile": "overnight",
+      "device": "cuda",
+      "training_device": "cpu",
+      "blocks": 16,
+      "machines": 128,
+      "base": 4200000,
+      "stride": 100,
+      "smoke_base": 4199800,
+      "smoke_machines": 16,
+      "timing_base": 4199900,
+      "limit_seconds": 5400,
+      "checkpoint_timeout_seconds": 1500,
+      "cuda_allocator_bytes": 2147483648
+    },
+    "versions": {
+      "python": "3.12.3",
+      "numpy": "2.3.5",
+      "torch": "2.16.0+cu132",
+      "cuda": "13.2",
+      "device": "NVIDIA GeForce RTX 4090"
+    },
+    "commit": "88c6212ce97470f43b618191bca68f571a614ad8",
+    "bank": "7cfe98d7d622528e35b037d793895fe34c85de544b2cccde9ffbdc7f7f51d7d5",
+    "reference": "a6066fb990697ecb43a009b097bf040923f927b88c798f7cb3cb8e11bc0ae9d1",
+    "code": "d3799b11dd50e25dc6f870e4ceb86517ef64c32fb7e8d5fbcdd14d661f3abaf3",
+    "scientist_code": "526792c0c0d3610e54fba5aaa21266eef28462566f1929dab7c900777b8d3925",
+    "scientist_reference": "5b3c8f95abe4ea5d7009538a1e2c47551c53df11a263260dad81ff03fea2e82b",
+    "cumulative_code": "f25a647fc24dd2d662090458857c36d03e3e4848413fc4ef50293879b0219d83",
+    "cumulative_reference": "87a1361ad56758da7b6eb8c8cbc933222e9e72d5e6941f8de13571c49ee8b72a",
+    "archive_code": "eff9891a33486722b05319ea54ed4f3e82fa010e4d6e7f19158786ffd51fc785",
+    "archive_reference": "5c432e22e852ae410bf305c963077a24e725689843e3f456cf5eb4d0633b437a",
+    "batch_code": "d79ecd2031f768a6527e1c3d3984172f061dace9c5f245b550b66bc988830f66",
+    "batch_reference": "ba81d69d220ff34e861fb6039380a92162df04edd933732907b35a922f7bb72c",
+    "trio_code": "6de291101b3f74ef78eaee5c463738340edd989900a3cb1a269d85762e8396c9",
+    "trio_reference": "80d6a79d1802a97cbc6aff28d32de1658cd509edff5ac81900d51f5fa6d3b2e8"
+  },
+  "plan": "c377a865890a77e3a000b72a00d7c76a0252760c48f8e9be1f4e79d539db4612",
+  "smoke": "b410b677d5d88b074eddc207717a242392f5c42131b05ddac2079e0987af6059",
+  "estimate_seconds": 9,
+  "resources": {
+    "host_peak_bytes": 842883072,
+    "cuda_reserved_peak_bytes": 25165824
+  },
+  "completed": 16,
+  "model_digest": "1742768abbdbc1dc89d83553c24870f4f1f4d2d3f47976cbe2d598322787f8e6",
+  "elapsed_seconds": 3.723774,
+  "timing": {
+    "blocks": 16,
+    "machines": 2048,
+    "block_phase_seconds": [
+      {
+        "fit": 0.039974621,
+        "planning": 0.014158643,
+        "other": 0.076623829
+      },
+      {
+        "fit": 0.036931717,
+        "planning": 0.001234564,
+        "other": 0.002881795
+      },
+      {
+        "fit": 0.031359407,
+        "planning": 0.001330845,
+        "other": 0.002921956
+      },
+      {
+        "fit": 0.030821503,
+        "planning": 0.001213564,
+        "other": 0.002852486
+      },
+      {
+        "fit": 0.031804085,
+        "planning": 0.001213583,
+        "other": 0.002864655
+      },
+      {
+        "fit": 0.031798292,
+        "planning": 0.001341737,
+        "other": 0.002816125
+      },
+      {
+        "fit": 0.031334365,
+        "planning": 0.001215363,
+        "other": 0.002801564
+      },
+      {
+        "fit": 0.03089323,
+        "planning": 0.001267055,
+        "other": 0.002922146
+      },
+      {
+        "fit": 0.031949116,
+        "planning": 0.001189693,
+        "other": 0.004936185
+      },
+      {
+        "fit": 0.031291114,
+        "planning": 0.001222163,
+        "other": 0.002676021
+      },
+      {
+        "fit": 0.031766642,
+        "planning": 0.001259855,
+        "other": 0.002790673
+      },
+      {
+        "fit": 0.031724722,
+        "planning": 0.001191252,
+        "other": 0.002694312
+      },
+      {
+        "fit": 0.031481307,
+        "planning": 0.001177073,
+        "other": 0.002792983
+      },
+      {
+        "fit": 0.031263803,
+        "planning": 0.001169642,
+        "other": 0.00262463
+      },
+      {
+        "fit": 0.031276033,
+        "planning": 0.001197033,
+        "other": 0.002720702
+      },
+      {
+        "fit": 0.031482319,
+        "planning": 0.001195531,
+        "other": 0.002800674
+      }
+    ],
+    "block_wall_seconds": [
+      0.130757093,
+      0.041048076,
+      0.035612208,
+      0.034887553,
+      0.035882323,
+      0.035956154,
+      0.035351292,
+      0.035082431,
+      0.038074994,
+      0.035189298,
+      0.03581717,
+      0.035610286,
+      0.035451363,
+      0.035058075,
+      0.035193768,
+      0.035478524
+    ],
+    "block_cpu_seconds": [
+      0.123295092,
+      0.041089247,
+      0.035614446,
+      0.034907284,
+      0.035914852,
+      0.035958914,
+      0.035397443,
+      0.035084711,
+      0.035996944,
+      0.035214429,
+      0.035835972,
+      0.035639438,
+      0.035453454,
+      0.035103227,
+      0.035196509,
+      0.035497274
+    ],
+    "compute_seconds": 0.670450608,
+    "process_cpu_seconds": 0.661199236,
+    "fit_seconds": 0.517152276,
+    "phase_seconds": {
+      "fit": 0.517152276,
+      "planning": 0.032577596,
+      "other": 0.120720736
+    },
+    "phase_seconds_per_block": {
+      "fit": 0.032322017,
+      "planning": 0.0020361,
+      "other": 0.007545046
+    },
+    "phase_seconds_per_machine": {
+      "fit": 0.00025251576,
+      "planning": 1.5907029e-05,
+      "other": 5.8945672e-05
+    },
+    "machines_per_second": 3054.662007,
+    "elapsed_machines_per_second": 549.979671,
+    "worlds": 2048
+  },
+  "score_columns": [
+    "identify/direction",
+    "identify/trace",
+    "identify/motion",
+    "identify/uniform",
+    "identify/blind",
+    "shoulder/direction",
+    "shoulder/trace",
+    "shoulder/motion",
+    "shoulder/uniform",
+    "shoulder/blind",
+    "elbow/direction",
+    "elbow/trace",
+    "elbow/motion",
+    "elbow/uniform",
+    "elbow/blind",
+    "forecast/direction",
+    "forecast/trace",
+    "forecast/motion",
+    "forecast/uniform",
+    "forecast/blind",
+    "forecast/midpoint",
+    "exchange/reversal",
+    "bent/direction",
+    "bent/trace",
+    "bent/motion",
+    "bent/uniform",
+    "bent/blind",
+    "right_angle/direction",
+    "right_angle/trace",
+    "right_angle/motion",
+    "right_angle/uniform",
+    "right_angle/blind"
+  ],
+  "block_scores": [
+    [
+      124,
+      117,
+      115,
+      106,
+      66,
+      60,
+      53,
+      51,
+      50,
+      31,
+      64,
+      64,
+      64,
+      56,
+      35,
+      1016,
+      1011,
+      1005,
+      978,
+      838,
+      877,
+      106,
+      60,
+      53,
+      51,
+      52,
+      33,
+      64,
+      64,
+      64,
+      54,
+      33
+    ],
+    [
+      123,
+      119,
+      113,
+      102,
+      59,
+      60,
+      55,
+      50,
+      45,
+      29,
+      63,
+      64,
+      63,
+      57,
+      30,
+      1016,
+      1003,
+      977,
+      947,
+      783,
+      868,
+      105,
+      61,
+      57,
+      51,
+      52,
+      30,
+      62,
+      62,
+      62,
+      50,
+      29
+    ],
+    [
+      123,
+      116,
+      116,
+      91,
+      70,
+      60,
+      53,
+      53,
+      38,
+      32,
+      63,
+      63,
+      63,
+      53,
+      38,
+      1019,
+      999,
+      1005,
+      945,
+      838,
+      883,
+      106,
+      62,
+      56,
+      55,
+      46,
+      36,
+      61,
+      60,
+      61,
+      45,
+      34
+    ],
+    [
+      123,
+      119,
+      119,
+      90,
+      64,
+      60,
+      56,
+      55,
+      40,
+      34,
+      63,
+      63,
+      64,
+      50,
+      30,
+      1019,
+      1009,
+      1005,
+      925,
+      786,
+      883,
+      108,
+      60,
+      56,
+      56,
+      45,
+      29,
+      63,
+      63,
+      63,
+      45,
+      35
+    ],
+    [
+      119,
+      110,
+      111,
+      95,
+      64,
+      56,
+      47,
+      48,
+      35,
+      29,
+      63,
+      63,
+      63,
+      60,
+      35,
+      1020,
+      990,
+      994,
+      954,
+      835,
+      885,
+      114,
+      58,
+      49,
+      50,
+      47,
+      32,
+      61,
+      61,
+      61,
+      48,
+      32
+    ],
+    [
+      122,
+      117,
+      112,
+      101,
+      74,
+      58,
+      54,
+      48,
+      48,
+      36,
+      64,
+      63,
+      64,
+      53,
+      38,
+      1014,
+      998,
+      987,
+      956,
+      841,
+      868,
+      106,
+      59,
+      54,
+      49,
+      50,
+      31,
+      63,
+      63,
+      63,
+      51,
+      43
+    ],
+    [
+      121,
+      115,
+      113,
+      88,
+      64,
+      57,
+      52,
+      49,
+      39,
+      30,
+      64,
+      63,
+      64,
+      49,
+      34,
+      1014,
+      1004,
+      993,
+      918,
+      828,
+      865,
+      103,
+      60,
+      54,
+      52,
+      44,
+      33,
+      61,
+      61,
+      61,
+      44,
+      31
+    ],
+    [
+      123,
+      114,
+      112,
+      97,
+      67,
+      59,
+      50,
+      48,
+      42,
+      32,
+      64,
+      64,
+      64,
+      55,
+      35,
+      1015,
+      994,
+      987,
+      949,
+      829,
+      871,
+      110,
+      63,
+      55,
+      53,
+      48,
+      30,
+      60,
+      59,
+      59,
+      49,
+      37
+    ],
+    [
+      124,
+      117,
+      117,
+      94,
+      63,
+      60,
+      53,
+      53,
+      43,
+      31,
+      64,
+      64,
+      64,
+      51,
+      32,
+      1020,
+      992,
+      998,
+      945,
+      834,
+      889,
+      98,
+      62,
+      55,
+      55,
+      51,
+      33,
+      62,
+      62,
+      62,
+      43,
+      30
+    ],
+    [
+      125,
+      116,
+      120,
+      93,
+      67,
+      62,
+      53,
+      56,
+      39,
+      36,
+      63,
+      63,
+      64,
+      54,
+      31,
+      1020,
+      998,
+      1010,
+      937,
+      822,
+      868,
+      104,
+      61,
+      52,
+      56,
+      44,
+      32,
+      64,
+      64,
+      64,
+      49,
+      35
+    ],
+    [
+      122,
+      117,
+      114,
+      96,
+      71,
+      60,
+      55,
+      51,
+      42,
+      35,
+      62,
+      62,
+      63,
+      54,
+      36,
+      1018,
+      1005,
+      1001,
+      939,
+      844,
+      891,
+      101,
+      60,
+      55,
+      52,
+      46,
+      35,
+      62,
+      62,
+      62,
+      50,
+      36
+    ],
+    [
+      123,
+      113,
+      110,
+      98,
+      51,
+      59,
+      49,
+      46,
+      47,
+      24,
+      64,
+      64,
+      64,
+      51,
+      27,
+      1014,
+      987,
+      981,
+      956,
+      767,
+      865,
+      106,
+      61,
+      51,
+      48,
+      50,
+      23,
+      62,
+      62,
+      62,
+      48,
+      28
+    ],
+    [
+      121,
+      119,
+      115,
+      97,
+      81,
+      58,
+      55,
+      52,
+      45,
+      41,
+      63,
+      64,
+      63,
+      52,
+      40,
+      1016,
+      1012,
+      1007,
+      945,
+      871,
+      872,
+      97,
+      58,
+      56,
+      52,
+      50,
+      42,
+      63,
+      63,
+      63,
+      47,
+      39
+    ],
+    [
+      122,
+      116,
+      115,
+      94,
+      67,
+      60,
+      55,
+      51,
+      41,
+      38,
+      62,
+      61,
+      64,
+      53,
+      29,
+      1017,
+      1005,
+      1006,
+      951,
+      817,
+      879,
+      110,
+      60,
+      54,
+      53,
+      44,
+      31,
+      62,
+      62,
+      62,
+      50,
+      36
+    ],
+    [
+      121,
+      114,
+      111,
+      83,
+      59,
+      58,
+      51,
+      48,
+      37,
+      27,
+      63,
+      63,
+      63,
+      46,
+      32,
+      1013,
+      995,
+      995,
+      884,
+      780,
+      858,
+      104,
+      61,
+      54,
+      51,
+      39,
+      35,
+      60,
+      60,
+      60,
+      44,
+      24
+    ],
+    [
+      123,
+      117,
+      116,
+      94,
+      65,
+      59,
+      55,
+      52,
+      39,
+      30,
+      64,
+      62,
+      64,
+      55,
+      35,
+      1018,
+      1002,
+      1003,
+      937,
+      841,
+      869,
+      107,
+      62,
+      56,
+      55,
+      47,
+      28,
+      61,
+      61,
+      61,
+      47,
+      37
+    ]
+  ],
+  "denominators": [
+    128,
+    128,
+    128,
+    128,
+    128,
+    64,
+    64,
+    64,
+    64,
+    64,
+    64,
+    64,
+    64,
+    64,
+    64,
+    1024,
+    1024,
+    1024,
+    1024,
+    1024,
+    1024,
+    128,
+    64,
+    64,
+    64,
+    64,
+    64,
+    64,
+    64,
+    64,
+    64,
+    64
+  ],
+  "block_digests": [
+    "d96881e2d843e04fbcfe5895c38586260b0d0825ef6e8ad8636ea7c386e18ab5",
+    "0f55fa5e453eb8ba11e20754571c7da8c9e390fef68efa5a944bb1be276a94a0",
+    "ad1cdb420778c84f12b54ff28b19a2c7f38e5b1e4868af111c6690428be4e7ff",
+    "90446dc9539005175139b32adca402614c0033d3328f641e18c270156bd502e2",
+    "ceb6cd961b583aa9b0397e13b32648b0c41d4db2cd7733ccfb9a3921e62f2b6a",
+    "9df86a9b41c3eb14aee2a807656af74adfc193de028eef467f87b0f48af08a67",
+    "3d8a6d6b9071351a0e226c6c7cb872ef09f075a9735c34eb6dd690b73a835a50",
+    "ffa1335b51355ac5d8c792e37758df774f18b7b022bda5428e2c129aa3383a63",
+    "d9d15e34e2d004d5242a8a7454b70ec9f0fc1e91729d440198cb667bb7fe377f",
+    "f763399dba3b5f0f74fa5ed800a43e53fcbfa7ded7730be588c4f1035fa6473a",
+    "4d301bf7bec62de615b05461ccc5b52847892741b4599c51f74512ec42efdcf1",
+    "d00b594e54ba60cf458f8cb8a1f8caf6629ce6c6b3e643559bfffb89154cce8a",
+    "9c49f3a7fd1e6898592a4936e922a731abc88d17a8002a18bca177ed1a4956d8",
+    "d69b6968ecebbca293dcb98ab5a599d8b7232baaaf950765a066a017e6f4ed32",
+    "eeb11622a89f1aad41b738d7875679234f17ffb3f67a79895b20c1c7ed0a1990",
+    "a420bf204819b751d89f7a80fd92a78878844a24aff293472ce2b6f6891f5a68"
+  ],
+  "digest": "0b775ff2f611bd44fb0aede42fbf1c8bc30c03077647d01df40f4cdc48ea73c1",
+  "totals": {
+    "identify": {
+      "direction": {
+        "correct": 1959,
+        "n": 2048
+      },
+      "trace": {
+        "correct": 1856,
+        "n": 2048
+      },
+      "motion": {
+        "correct": 1829,
+        "n": 2048
+      },
+      "uniform": {
+        "correct": 1519,
+        "n": 2048
+      },
+      "blind": {
+        "correct": 1052,
+        "n": 2048
+      }
+    },
+    "shoulder": {
+      "direction": {
+        "correct": 946,
+        "n": 1024
+      },
+      "trace": {
+        "correct": 846,
+        "n": 1024
+      },
+      "motion": {
+        "correct": 811,
+        "n": 1024
+      },
+      "uniform": {
+        "correct": 670,
+        "n": 1024
+      },
+      "blind": {
+        "correct": 515,
+        "n": 1024
+      }
+    },
+    "elbow": {
+      "direction": {
+        "correct": 1013,
+        "n": 1024
+      },
+      "trace": {
+        "correct": 1010,
+        "n": 1024
+      },
+      "motion": {
+        "correct": 1018,
+        "n": 1024
+      },
+      "uniform": {
+        "correct": 849,
+        "n": 1024
+      },
+      "blind": {
+        "correct": 537,
+        "n": 1024
+      }
+    },
+    "forecast": {
+      "direction": {
+        "correct": 16269,
+        "n": 16384
+      },
+      "trace": {
+        "correct": 16004,
+        "n": 16384
+      },
+      "motion": {
+        "correct": 15954,
+        "n": 16384
+      },
+      "uniform": {
+        "correct": 15066,
+        "n": 16384
+      },
+      "blind": {
+        "correct": 13154,
+        "n": 16384
+      },
+      "midpoint": {
+        "correct": 13991,
+        "n": 16384
+      }
+    },
+    "exchange": {
+      "reversal": {
+        "correct": 1685,
+        "n": 2048
+      }
+    },
+    "bent": {
+      "direction": {
+        "correct": 968,
+        "n": 1024
+      },
+      "trace": {
+        "correct": 867,
+        "n": 1024
+      },
+      "motion": {
+        "correct": 839,
+        "n": 1024
+      },
+      "uniform": {
+        "correct": 755,
+        "n": 1024
+      },
+      "blind": {
+        "correct": 513,
+        "n": 1024
+      }
+    },
+    "right_angle": {
+      "direction": {
+        "correct": 991,
+        "n": 1024
+      },
+      "trace": {
+        "correct": 989,
+        "n": 1024
+      },
+      "motion": {
+        "correct": 990,
+        "n": 1024
+      },
+      "uniform": {
+        "correct": 764,
+        "n": 1024
+      },
+      "blind": {
+        "correct": 539,
+        "n": 1024
+      }
+    }
+  },
+  "rates": {
+    "identify": {
+      "direction": 0.95654297,
+      "trace": 0.90625,
+      "motion": 0.89306641,
+      "uniform": 0.74169922,
+      "blind": 0.51367188
+    },
+    "shoulder": {
+      "direction": 0.92382812,
+      "trace": 0.82617188,
+      "motion": 0.79199219,
+      "uniform": 0.65429688,
+      "blind": 0.50292969
+    },
+    "elbow": {
+      "direction": 0.98925781,
+      "trace": 0.98632812,
+      "motion": 0.99414062,
+      "uniform": 0.82910156,
+      "blind": 0.52441406
+    },
+    "forecast": {
+      "direction": 0.99298096,
+      "trace": 0.97680664,
+      "motion": 0.97375488,
+      "uniform": 0.91955566,
+      "blind": 0.80285645,
+      "midpoint": 0.85394287
+    },
+    "exchange": {
+      "reversal": 0.82275391
+    },
+    "bent": {
+      "direction": 0.9453125,
+      "trace": 0.84667969,
+      "motion": 0.81933594,
+      "uniform": 0.73730469,
+      "blind": 0.50097656
+    },
+    "right_angle": {
+      "direction": 0.96777344,
+      "trace": 0.96582031,
+      "motion": 0.96679688,
+      "uniform": 0.74609375,
+      "blind": 0.52636719
+    }
+  },
+  "paired": {
+    "identify/direction-trace": {
+      "gain": 0.05029297,
+      "se": 0.00421735,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "identify/direction-motion": {
+      "gain": 0.06347656,
+      "se": 0.0045035,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "identify/direction-uniform": {
+      "gain": 0.21484375,
+      "se": 0.01045728,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "identify/direction-blind": {
+      "gain": 0.44287109,
+      "se": 0.01382391,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "shoulder/direction-trace": {
+      "gain": 0.09765625,
+      "se": 0.00849853,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "shoulder/direction-motion": {
+      "gain": 0.13183594,
+      "se": 0.00818994,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "shoulder/direction-uniform": {
+      "gain": 0.26953125,
+      "se": 0.01623171,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "shoulder/direction-blind": {
+      "gain": 0.42089844,
+      "se": 0.01641671,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "elbow/direction-trace": {
+      "gain": 0.00292969,
+      "se": 0.00292969,
+      "wins": 4,
+      "ties": 10,
+      "blocks": 16
+    },
+    "elbow/direction-motion": {
+      "gain": -0.00488281,
+      "se": 0.00235187,
+      "wins": 0,
+      "ties": 12,
+      "blocks": 16
+    },
+    "elbow/direction-uniform": {
+      "gain": 0.16015625,
+      "se": 0.01349401,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "elbow/direction-blind": {
+      "gain": 0.46484375,
+      "se": 0.01415623,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "forecast/direction-trace": {
+      "gain": 0.01617432,
+      "se": 0.00189943,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "forecast/direction-motion": {
+      "gain": 0.01922607,
+      "se": 0.0021612,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "forecast/direction-uniform": {
+      "gain": 0.07342529,
+      "se": 0.00491382,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "forecast/direction-blind": {
+      "gain": 0.19012451,
+      "se": 0.00680256,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "forecast/direction-midpoint": {
+      "gain": 0.13903809,
+      "se": 0.00195897,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "bent/direction-trace": {
+      "gain": 0.09863281,
+      "se": 0.00815883,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "bent/direction-motion": {
+      "gain": 0.12597656,
+      "se": 0.008731,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "bent/direction-uniform": {
+      "gain": 0.20800781,
+      "se": 0.0152773,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "bent/direction-blind": {
+      "gain": 0.44433594,
+      "se": 0.01875915,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "right_angle/direction-trace": {
+      "gain": 0.00195312,
+      "se": 0.00133424,
+      "wins": 2,
+      "ties": 14,
+      "blocks": 16
+    },
+    "right_angle/direction-motion": {
+      "gain": 0.00097656,
+      "se": 0.00097656,
+      "wins": 1,
+      "ties": 15,
+      "blocks": 16
+    },
+    "right_angle/direction-uniform": {
+      "gain": 0.22167969,
+      "se": 0.01030725,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "right_angle/direction-blind": {
+      "gain": 0.44140625,
+      "se": 0.01702695,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    }
+  }
+}
