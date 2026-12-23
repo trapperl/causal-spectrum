@@ -1,0 +1,79 @@
+# Compute environment
+
+A local machine with an RTX 4090 is available for Causal Spectrum experiments. This page is for whoever designs them. It describes the hardware and software, what has been checked, and what to include when asking for a run. Facts below were measured on 2026-12-22.
+
+## Hardware
+
+| Part | Available |
+|---|---|
+| GPU | NVIDIA GeForce RTX 4090, 24 GB. About 21 to 22 GiB is free, because the card also drives a display |
+| CPU | AMD Ryzen 9 7950X3D, 16 cores and 32 threads |
+| Memory | 30 GiB visible to Linux, usually about 24 GiB free |
+| Disk | About 600 GB free |
+| System | Linux under WSL2 |
+
+The machine is shared with other work. Plan for at most 20 GiB of GPU memory and 16 GiB of system memory per run, and one GPU job at a time. Treat wall-clock timings as approximate.
+
+## Software
+
+| Package | Version |
+|---|---|
+| Python | 3.12.3 |
+| NumPy | 2.3.5, as pinned by this repository |
+| PyTorch | 2.16.0+cu132 |
+| CUDA used by PyTorch | 13.2 |
+| NVIDIA driver | 621.47 |
+
+Matrix multiplication, `torch.compile` and int64 bitwise operations ran correctly on the GPU, and PyTorch reports bfloat16 support. A float32 8192 × 8192 matrix product ran at about 49 TFLOPS. CuPy and JAX are not installed in this environment. Name any extra package and version in the request.
+
+To build a similar environment from the repository root:
+
+~~~sh
+uv venv --python 3.12 .venv
+uv pip install --python .venv/bin/python -r requirements.txt numpy==2.3.5 torch==2.16.0
+~~~
+
+## Baseline on this machine
+
+Checked at commit `dd2f96c`:
+
+- All 33 test files in `binary/` passed.
+- `discovery_bench.py`, `discovery_revise.py` and `discovery_verify.py` ran in 16 seconds in total, one after another on CPU.
+- The regenerated `discovery.json` and `revision.json` were byte-identical to the committed files.
+
+The other experiments have not been rerun here.
+
+## What the GPU can help with
+
+The code in `binary/` uses NumPy and Python on CPU. **It will not use the GPU as written.** The discovery experiment already finishes in seconds, so porting it at its current size would gain little.
+
+The GPU becomes useful when an experiment has one of these shapes:
+
+- Many independent worlds, seeds or candidate machines evaluated in one batch, with transition tables stored as tensors
+- Much larger state limits, action sets or sequence counts than the current study
+- Training neural models, including larger versions of the models in `jepa/`
+
+Many independent CPU processes are also an option. Splitting the discovery benchmark by seed gave the same per-world results as the single run. Up to eight worker processes is a reasonable default, with `OMP_NUM_THREADS=1` and `OPENBLAS_NUM_THREADS=1`.
+
+## Asking for a run
+
+Commit the code to this branch, then give the repository owner a request containing:
+
+1. **Commit and command.** The full commit hash and the exact command, run from the repository root.
+2. **Question.** What the run should decide, and which result would count against the hypothesis.
+3. **Size.** Expected GPU memory, run time and output size. A guess is fine if it is labeled as one.
+4. **Seeds.** Which seeds to use, and which are reserved for the final test.
+5. **Outputs.** Which files to return, and which small summaries belong in git.
+6. **Stopping rule.** When to end early, and what to do after a failure.
+
+A script is easiest to run here if it:
+
+- accepts `--out` and writes under `runs/`, which git ignores
+- has a small smoke-test setting that finishes in about a minute
+- saves checkpoints and can resume, if it runs for more than about 30 minutes
+- records its seeds, settings, package versions and commit in the output
+- keeps a CPU reference path, so GPU results can be compared on a small case
+
+Integer and Boolean results should match the CPU reference exactly. Floating-point results can differ slightly between CPU and GPU, so state the tolerance in advance.
+
+Large traces and checkpoints stay on the machine unless requested. This repository is public, so requests, code and logs must not contain credentials or private data. Requests are run after they come through the repository owner. Public issues and comments do not start jobs.

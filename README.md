@@ -86,6 +86,7 @@ A [1,009,088-parameter JEPA](jepa/README.md) predicts the response of a switch a
 | Find an earlier proof, study, or experiment | [Index of 233 research documents](RESEARCH_INDEX.md) |
 | Look up an R-number | [Quantum study register](docs/quantum-index.md) and [four proof notes](docs/quantum.md) |
 | Compare DINOv2 with JEPA | [Visual features, PCA and alignment](docs/dinov2.md) |
+| Plan a run on the RTX 4090 | [Compute environment and run requests](COMPUTE.md) |
 | Check archive provenance | [Inventory and publication edits](ARCHIVE.md) |
 
 ## Reproduce the four-pattern experiment
