@@ -1,0 +1,1285 @@
+{
+  "audit": {
+    "after16": 16370,
+    "both_twins_correct": 15491,
+    "changed": 8760,
+    "correct_changed": 8566,
+    "exact_k": 6913,
+    "initial_ties": 4837,
+    "initial_wrong": 4039,
+    "within_one": 8190
+  },
+  "totals": {
+    "device": {
+      "change_correct": 15552,
+      "correct": 15552,
+      "matrix": [
+        [
+          5540,
+          2,
+          0,
+          4,
+          1081
+        ],
+        [
+          2,
+          6383,
+          2,
+          0,
+          340
+        ],
+        [
+          0,
+          0,
+          1692,
+          1,
+          313
+        ],
+        [
+          0,
+          0,
+          1,
+          1937,
+          95
+        ]
+      ],
+      "n": 17393,
+      "past_correct": 15558,
+      "present_correct": 15558,
+      "withheld": 1829,
+      "wrong": 12
+    },
+    "device_forced": {
+      "change_correct": 17061,
+      "correct": 17061,
+      "matrix": [
+        [
+          6432,
+          87,
+          0,
+          108,
+          0
+        ],
+        [
+          26,
+          6669,
+          32,
+          0,
+          0
+        ],
+        [
+          0,
+          36,
+          1937,
+          33,
+          0
+        ],
+        [
+          4,
+          0,
+          6,
+          2023,
+          0
+        ]
+      ],
+      "n": 17393,
+      "past_correct": 17213,
+      "present_correct": 17241,
+      "withheld": 0,
+      "wrong": 332
+    },
+    "fault_instead": {
+      "change_correct": 12,
+      "correct": 6,
+      "matrix": [
+        [
+          5,
+          6574,
+          5,
+          0,
+          143
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          1992,
+          39
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "n": 8760,
+      "past_correct": 8572,
+      "present_correct": 6,
+      "withheld": 182,
+      "wrong": 8572
+    },
+    "forced": {
+      "change_correct": 17209,
+      "correct": 17209,
+      "matrix": [
+        [
+          6554,
+          35,
+          0,
+          38,
+          0
+        ],
+        [
+          33,
+          6682,
+          12,
+          0,
+          0
+        ],
+        [
+          0,
+          41,
+          1954,
+          11,
+          0
+        ],
+        [
+          7,
+          0,
+          7,
+          2019,
+          0
+        ]
+      ],
+      "n": 17393,
+      "past_correct": 17295,
+      "present_correct": 17307,
+      "withheld": 0,
+      "wrong": 184
+    },
+    "group": {
+      "change_correct": 16349,
+      "correct": 16349,
+      "matrix": [
+        [
+          5976,
+          10,
+          0,
+          12,
+          629
+        ],
+        [
+          5,
+          6574,
+          5,
+          0,
+          143
+        ],
+        [
+          0,
+          3,
+          1807,
+          3,
+          193
+        ],
+        [
+          1,
+          0,
+          1,
+          1992,
+          39
+        ]
+      ],
+      "n": 17393,
+      "past_correct": 16368,
+      "present_correct": 16370,
+      "withheld": 1004,
+      "wrong": 40
+    },
+    "group_forced": {
+      "change_correct": 17209,
+      "correct": 17209,
+      "matrix": [
+        [
+          6554,
+          35,
+          0,
+          38,
+          0
+        ],
+        [
+          33,
+          6682,
+          12,
+          0,
+          0
+        ],
+        [
+          0,
+          41,
+          1954,
+          11,
+          0
+        ],
+        [
+          7,
+          0,
+          7,
+          2019,
+          0
+        ]
+      ],
+      "n": 17393,
+      "past_correct": 17295,
+      "present_correct": 17307,
+      "withheld": 0,
+      "wrong": 184
+    },
+    "main": {
+      "change_correct": 16349,
+      "correct": 16349,
+      "matrix": [
+        [
+          5976,
+          10,
+          0,
+          12,
+          629
+        ],
+        [
+          5,
+          6574,
+          5,
+          0,
+          143
+        ],
+        [
+          0,
+          3,
+          1807,
+          3,
+          193
+        ],
+        [
+          1,
+          0,
+          1,
+          1992,
+          39
+        ]
+      ],
+      "n": 17393,
+      "past_correct": 16368,
+      "present_correct": 16370,
+      "withheld": 1004,
+      "wrong": 40
+    },
+    "shuffled": {
+      "change_correct": 11581,
+      "correct": 9627,
+      "matrix": [
+        [
+          5957,
+          14,
+          0,
+          5,
+          651
+        ],
+        [
+          581,
+          1408,
+          517,
+          1498,
+          2723
+        ],
+        [
+          0,
+          3,
+          1819,
+          2,
+          182
+        ],
+        [
+          174,
+          456,
+          161,
+          443,
+          799
+        ]
+      ],
+      "n": 17393,
+      "past_correct": 10385,
+      "present_correct": 10326,
+      "withheld": 4355,
+      "wrong": 3411
+    },
+    "shuffled_forced": {
+      "change_correct": 14172,
+      "correct": 11441,
+      "matrix": [
+        [
+          6549,
+          45,
+          0,
+          33,
+          0
+        ],
+        [
+          1345,
+          2334,
+          1032,
+          2016,
+          0
+        ],
+        [
+          0,
+          37,
+          1961,
+          8,
+          0
+        ],
+        [
+          390,
+          715,
+          331,
+          597,
+          0
+        ]
+      ],
+      "n": 17393,
+      "past_correct": 13170,
+      "present_correct": 12933,
+      "withheld": 0,
+      "wrong": 5952
+    },
+    "twins_full": {
+      "change_correct": 32635,
+      "correct": 32635,
+      "matrix": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          6,
+          17003,
+          7,
+          0,
+          377
+        ],
+        [
+          0,
+          26,
+          15632,
+          28,
+          1707
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "n": 34786,
+      "past_correct": 32669,
+      "present_correct": 32668,
+      "withheld": 2084,
+      "wrong": 67
+    },
+    "twins_one": {
+      "change_correct": 18617,
+      "correct": 18604,
+      "matrix": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          230,
+          4253,
+          738,
+          0,
+          12172
+        ],
+        [
+          13,
+          25,
+          14351,
+          7,
+          2997
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "n": 34786,
+      "past_correct": 18841,
+      "present_correct": 19367,
+      "withheld": 15169,
+      "wrong": 1013
+    },
+    "twins_recent": {
+      "change_correct": 0,
+      "correct": 0,
+      "matrix": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          17393
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          17393
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "n": 34786,
+      "past_correct": 0,
+      "present_correct": 0,
+      "withheld": 34786,
+      "wrong": 0
+    },
+    "twins_two": {
+      "change_correct": 25765,
+      "correct": 25761,
+      "matrix": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          249,
+          9918,
+          264,
+          0,
+          6962
+        ],
+        [
+          4,
+          14,
+          15843,
+          17,
+          1515
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "n": 34786,
+      "past_correct": 26027,
+      "present_correct": 26039,
+      "withheld": 8477,
+      "wrong": 548
+    },
+    "two_way_full": {
+      "change_correct": 34432,
+      "correct": 34432,
+      "matrix": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          17369,
+          24,
+          0,
+          0
+        ],
+        [
+          0,
+          330,
+          17063,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "n": 34786,
+      "past_correct": 34432,
+      "present_correct": 34786,
+      "withheld": 0,
+      "wrong": 354
+    },
+    "two_way_one": {
+      "change_correct": 31671,
+      "correct": 31671,
+      "matrix": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          15047,
+          2346,
+          0,
+          0
+        ],
+        [
+          0,
+          769,
+          16624,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "n": 34786,
+      "past_correct": 31671,
+      "present_correct": 34786,
+      "withheld": 0,
+      "wrong": 3115
+    },
+    "two_way_recent": {
+      "change_correct": 17393,
+      "correct": 17393,
+      "matrix": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          17393,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          17393,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "n": 34786,
+      "past_correct": 17393,
+      "present_correct": 34786,
+      "withheld": 0,
+      "wrong": 17393
+    },
+    "two_way_two": {
+      "change_correct": 33705,
+      "correct": 33705,
+      "matrix": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          16592,
+          801,
+          0,
+          0
+        ],
+        [
+          0,
+          280,
+          17113,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "n": 34786,
+      "past_correct": 33705,
+      "present_correct": 34786,
+      "withheld": 0,
+      "wrong": 1081
+    },
+    "vote_1": {
+      "change_correct": 14895,
+      "correct": 14773,
+      "matrix": [
+        [
+          6048,
+          289,
+          21,
+          269,
+          0
+        ],
+        [
+          871,
+          5552,
+          255,
+          49,
+          0
+        ],
+        [
+          43,
+          231,
+          1492,
+          240,
+          0
+        ],
+        [
+          257,
+          9,
+          86,
+          1681,
+          0
+        ]
+      ],
+      "n": 17393,
+      "past_correct": 16259,
+      "present_correct": 15785,
+      "withheld": 0,
+      "wrong": 2620
+    },
+    "vote_2": {
+      "change_correct": 16517,
+      "correct": 16503,
+      "matrix": [
+        [
+          6434,
+          92,
+          1,
+          100,
+          0
+        ],
+        [
+          292,
+          6331,
+          99,
+          5,
+          0
+        ],
+        [
+          6,
+          83,
+          1826,
+          91,
+          0
+        ],
+        [
+          87,
+          2,
+          32,
+          1912,
+          0
+        ]
+      ],
+      "n": 17393,
+      "past_correct": 17010,
+      "present_correct": 16872,
+      "withheld": 0,
+      "wrong": 890
+    },
+    "vote_3": {
+      "change_correct": 17080,
+      "correct": 17077,
+      "matrix": [
+        [
+          6553,
+          30,
+          1,
+          43,
+          0
+        ],
+        [
+          104,
+          6583,
+          39,
+          1,
+          0
+        ],
+        [
+          1,
+          28,
+          1950,
+          27,
+          0
+        ],
+        [
+          30,
+          0,
+          12,
+          1991,
+          0
+        ]
+      ],
+      "n": 17393,
+      "past_correct": 17250,
+      "present_correct": 17217,
+      "withheld": 0,
+      "wrong": 316
+    },
+    "vote_4": {
+      "change_correct": 17164,
+      "correct": 17163,
+      "matrix": [
+        [
+          6600,
+          10,
+          0,
+          17,
+          0
+        ],
+        [
+          94,
+          6589,
+          43,
+          1,
+          0
+        ],
+        [
+          0,
+          13,
+          1981,
+          12,
+          0
+        ],
+        [
+          32,
+          0,
+          8,
+          1993,
+          0
+        ]
+      ],
+      "n": 17393,
+      "past_correct": 17287,
+      "present_correct": 17268,
+      "withheld": 0,
+      "wrong": 230
+    }
+  },
+  "worlds": {
+    "11": {
+      "audit": {
+        "after16": 3213,
+        "both_twins_correct": 3050,
+        "changed": 1696,
+        "correct_changed": 1656,
+        "exact_k": 1359,
+        "initial_ties": 882,
+        "initial_wrong": 804,
+        "within_one": 1589
+      },
+      "main": {
+        "change_correct": 3210,
+        "correct": 3210,
+        "matrix": [
+          [
+            1178,
+            3,
+            0,
+            1,
+            114
+          ],
+          [
+            0,
+            1274,
+            0,
+            0,
+            28
+          ],
+          [
+            0,
+            2,
+            376,
+            0,
+            32
+          ],
+          [
+            0,
+            0,
+            0,
+            382,
+            12
+          ]
+        ],
+        "n": 3402,
+        "past_correct": 3213,
+        "present_correct": 3213,
+        "withheld": 186,
+        "wrong": 6
+      },
+      "twins_full": {
+        "change_correct": 6406,
+        "correct": 6406,
+        "matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            3333,
+            1,
+            0,
+            67
+          ],
+          [
+            0,
+            2,
+            3073,
+            2,
+            325
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "n": 6804,
+        "past_correct": 6409,
+        "present_correct": 6409,
+        "withheld": 392,
+        "wrong": 6
+      }
+    },
+    "22": {
+      "audit": {
+        "after16": 3249,
+        "both_twins_correct": 3119,
+        "changed": 1761,
+        "correct_changed": 1715,
+        "exact_k": 1355,
+        "initial_ties": 1040,
+        "initial_wrong": 826,
+        "within_one": 1647
+      },
+      "main": {
+        "change_correct": 3243,
+        "correct": 3243,
+        "matrix": [
+          [
+            1171,
+            3,
+            0,
+            3,
+            150
+          ],
+          [
+            1,
+            1313,
+            2,
+            0,
+            33
+          ],
+          [
+            0,
+            1,
+            357,
+            1,
+            55
+          ],
+          [
+            0,
+            0,
+            0,
+            402,
+            10
+          ]
+        ],
+        "n": 3502,
+        "past_correct": 3248,
+        "present_correct": 3249,
+        "withheld": 248,
+        "wrong": 11
+      },
+      "twins_full": {
+        "change_correct": 6570,
+        "correct": 6570,
+        "matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3422,
+            3,
+            0,
+            77
+          ],
+          [
+            0,
+            7,
+            3148,
+            9,
+            338
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "n": 7004,
+        "past_correct": 6579,
+        "present_correct": 6580,
+        "withheld": 415,
+        "wrong": 19
+      }
+    },
+    "33": {
+      "audit": {
+        "after16": 3250,
+        "both_twins_correct": 3071,
+        "changed": 1753,
+        "correct_changed": 1724,
+        "exact_k": 1424,
+        "initial_ties": 945,
+        "initial_wrong": 767,
+        "within_one": 1651
+      },
+      "main": {
+        "change_correct": 3248,
+        "correct": 3248,
+        "matrix": [
+          [
+            1191,
+            2,
+            0,
+            2,
+            120
+          ],
+          [
+            1,
+            1322,
+            0,
+            0,
+            23
+          ],
+          [
+            0,
+            0,
+            333,
+            0,
+            27
+          ],
+          [
+            0,
+            0,
+            1,
+            402,
+            4
+          ]
+        ],
+        "n": 3428,
+        "past_correct": 3252,
+        "present_correct": 3250,
+        "withheld": 174,
+        "wrong": 6
+      },
+      "twins_full": {
+        "change_correct": 6460,
+        "correct": 6460,
+        "matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            3361,
+            0,
+            0,
+            66
+          ],
+          [
+            0,
+            4,
+            3099,
+            3,
+            322
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "n": 6856,
+        "past_correct": 6464,
+        "present_correct": 6464,
+        "withheld": 388,
+        "wrong": 8
+      }
+    },
+    "44": {
+      "audit": {
+        "after16": 3279,
+        "both_twins_correct": 3083,
+        "changed": 1792,
+        "correct_changed": 1751,
+        "exact_k": 1415,
+        "initial_ties": 919,
+        "initial_wrong": 779,
+        "within_one": 1680
+      },
+      "main": {
+        "change_correct": 3275,
+        "correct": 3275,
+        "matrix": [
+          [
+            1168,
+            1,
+            0,
+            2,
+            106
+          ],
+          [
+            2,
+            1373,
+            2,
+            0,
+            27
+          ],
+          [
+            0,
+            0,
+            356,
+            2,
+            33
+          ],
+          [
+            0,
+            0,
+            0,
+            378,
+            10
+          ]
+        ],
+        "n": 3460,
+        "past_correct": 3280,
+        "present_correct": 3279,
+        "withheld": 176,
+        "wrong": 9
+      },
+      "twins_full": {
+        "change_correct": 6495,
+        "correct": 6495,
+        "matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            3383,
+            1,
+            0,
+            74
+          ],
+          [
+            0,
+            4,
+            3112,
+            4,
+            340
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "n": 6920,
+        "past_correct": 6501,
+        "present_correct": 6500,
+        "withheld": 414,
+        "wrong": 11
+      }
+    },
+    "55": {
+      "audit": {
+        "after16": 3379,
+        "both_twins_correct": 3168,
+        "changed": 1758,
+        "correct_changed": 1720,
+        "exact_k": 1360,
+        "initial_ties": 1051,
+        "initial_wrong": 863,
+        "within_one": 1623
+      },
+      "main": {
+        "change_correct": 3373,
+        "correct": 3373,
+        "matrix": [
+          [
+            1268,
+            1,
+            0,
+            4,
+            139
+          ],
+          [
+            1,
+            1292,
+            1,
+            0,
+            32
+          ],
+          [
+            0,
+            0,
+            385,
+            0,
+            46
+          ],
+          [
+            1,
+            0,
+            0,
+            428,
+            3
+          ]
+        ],
+        "n": 3601,
+        "past_correct": 3375,
+        "present_correct": 3379,
+        "withheld": 220,
+        "wrong": 8
+      },
+      "twins_full": {
+        "change_correct": 6704,
+        "correct": 6704,
+        "matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            3504,
+            2,
+            0,
+            93
+          ],
+          [
+            0,
+            9,
+            3200,
+            10,
+            382
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "n": 7202,
+        "past_correct": 6716,
+        "present_correct": 6715,
+        "withheld": 475,
+        "wrong": 23
+      }
+    }
+  }
+}
