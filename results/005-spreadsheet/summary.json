@@ -1,0 +1,2163 @@
+{
+  "status": "complete",
+  "identity": {
+    "settings": {
+      "study": "005",
+      "profile": "overnight",
+      "device": "cuda",
+      "blocks": 128,
+      "books": 256,
+      "base": 750000,
+      "stride": 100,
+      "smoke_base": 749800,
+      "smoke_books": 4,
+      "timing_base": 749900,
+      "limit_seconds": 28800,
+      "checkpoint_timeout_seconds": 1500,
+      "cuda_allocator_bytes": 2147483648
+    },
+    "versions": {
+      "python": "3.12.3",
+      "numpy": "2.3.5",
+      "torch": "2.16.0+cu132",
+      "cuda": "13.2",
+      "device": "NVIDIA GeForce RTX 4090"
+    },
+    "commit": "b99d43e54f5b34c7133767f739ff8a8013bba96b",
+    "bank": "7cfe98d7d622528e35b037d793895fe34c85de544b2cccde9ffbdc7f7f51d7d5",
+    "reference": "a6066fb990697ecb43a009b097bf040923f927b88c798f7cb3cb8e11bc0ae9d1",
+    "code": "d3799b11dd50e25dc6f870e4ceb86517ef64c32fb7e8d5fbcdd14d661f3abaf3",
+    "sheet_code": "49de6935bf1422265eb0b3f433b92c8a63106459f3ef244e1809ecfd126358f7",
+    "sheet_reference": "362c7f9194be1528a1fad89ac09ebed236b484fb8a15dc38a290eca907fe8876"
+  },
+  "plan": "e2404e65346c1f4db24af5c5917d8179cbf6883822eef3991b75fa21bc680325",
+  "smoke": "0dae7c049877dd439ec06871b753f2cbca60729491d0760686d4ad5f79814906",
+  "estimate_seconds": 1369,
+  "elapsed_seconds": 806.25,
+  "resources": {
+    "host_peak_bytes": 938639360,
+    "cuda_reserved_peak_bytes": 121634816
+  },
+  "completed": 128,
+  "digest": "331bc126e21d4c193f3f8262341588d1cc8bb7fa692c9bff765ef5baf2cc81f6",
+  "plans": 140774303160,
+  "totals": {
+    "goal_1": {
+      "fresh": {
+        "n": 32768,
+        "solved": 24284,
+        "edits": 2741664,
+        "quick": 0,
+        "free": 0,
+        "example_failures": 0,
+        "overfit": 8484,
+        "heldout_errors": 64150,
+        "ties": 29148,
+        "searches": 261240
+      },
+      "carry": {
+        "n": 32768,
+        "solved": 24284,
+        "edits": 2741664,
+        "quick": 0,
+        "free": 0,
+        "example_failures": 0,
+        "overfit": 8484,
+        "heldout_errors": 64150,
+        "ties": 29148,
+        "searches": 261240
+      },
+      "random": {
+        "n": 32768,
+        "solved": 24659,
+        "edits": 3110856,
+        "quick": 0,
+        "free": 0,
+        "example_failures": 0,
+        "overfit": 8109,
+        "heldout_errors": 61225,
+        "ties": 32249,
+        "searches": 292006
+      },
+      "practice": {
+        "n": 32768,
+        "solved": 24284,
+        "edits": 2741664,
+        "quick": 0,
+        "free": 0,
+        "example_failures": 0,
+        "overfit": 8484,
+        "heldout_errors": 64150,
+        "ties": 29148,
+        "searches": 261240
+      },
+      "random_practice": {
+        "n": 32768,
+        "solved": 24284,
+        "edits": 2741664,
+        "quick": 0,
+        "free": 0,
+        "example_failures": 0,
+        "overfit": 8484,
+        "heldout_errors": 64150,
+        "ties": 29148,
+        "searches": 261240
+      }
+    },
+    "all": {
+      "fresh": {
+        "n": 262144,
+        "solved": 193999,
+        "edits": 21941784,
+        "quick": 4,
+        "free": 0,
+        "example_failures": 0,
+        "overfit": 68145,
+        "heldout_errors": 511783,
+        "ties": 233555,
+        "searches": 2090626
+      },
+      "carry": {
+        "n": 262144,
+        "solved": 197450,
+        "edits": 3145704,
+        "quick": 171117,
+        "free": 155334,
+        "example_failures": 0,
+        "overfit": 64694,
+        "heldout_errors": 482657,
+        "ties": 257761,
+        "searches": 524286
+      },
+      "random": {
+        "n": 262144,
+        "solved": 197213,
+        "edits": 24891576,
+        "quick": 0,
+        "free": 0,
+        "example_failures": 0,
+        "overfit": 64931,
+        "heldout_errors": 486861,
+        "ties": 258307,
+        "searches": 2336442
+      },
+      "practice": {
+        "n": 262144,
+        "solved": 194687,
+        "edits": 11762640,
+        "quick": 64640,
+        "free": 2718,
+        "example_failures": 0,
+        "overfit": 67457,
+        "heldout_errors": 507505,
+        "ties": 242766,
+        "searches": 1242364
+      },
+      "random_practice": {
+        "n": 262144,
+        "solved": 194785,
+        "edits": 12015720,
+        "quick": 62173,
+        "free": 742,
+        "example_failures": 0,
+        "overfit": 67359,
+        "heldout_errors": 505513,
+        "ties": 239606,
+        "searches": 1263454
+      }
+    },
+    "goal_2": {
+      "fresh": {
+        "n": 32768,
+        "solved": 24285,
+        "edits": 2744256,
+        "quick": 1,
+        "free": 0,
+        "example_failures": 0,
+        "overfit": 8483,
+        "heldout_errors": 64075,
+        "ties": 29273,
+        "searches": 261456
+      },
+      "carry": {
+        "n": 32768,
+        "solved": 24630,
+        "edits": 322536,
+        "quick": 22680,
+        "free": 11562,
+        "example_failures": 0,
+        "overfit": 8138,
+        "heldout_errors": 61087,
+        "ties": 32153,
+        "searches": 59646
+      },
+      "random": {
+        "n": 32768,
+        "solved": 24664,
+        "edits": 3111876,
+        "quick": 0,
+        "free": 0,
+        "example_failures": 0,
+        "overfit": 8104,
+        "heldout_errors": 60929,
+        "ties": 32284,
+        "searches": 292091
+      },
+      "practice": {
+        "n": 32768,
+        "solved": 24282,
+        "edits": 2351220,
+        "quick": 21,
+        "free": 0,
+        "example_failures": 0,
+        "overfit": 8486,
+        "heldout_errors": 63836,
+        "ties": 29194,
+        "searches": 228703
+      },
+      "random_practice": {
+        "n": 32768,
+        "solved": 24302,
+        "edits": 2359104,
+        "quick": 25,
+        "free": 0,
+        "example_failures": 0,
+        "overfit": 8466,
+        "heldout_errors": 63935,
+        "ties": 29230,
+        "searches": 229360
+      }
+    },
+    "later": {
+      "fresh": {
+        "n": 229376,
+        "solved": 169715,
+        "edits": 19200120,
+        "quick": 4,
+        "free": 0,
+        "example_failures": 0,
+        "overfit": 59661,
+        "heldout_errors": 447633,
+        "ties": 204407,
+        "searches": 1829386
+      },
+      "carry": {
+        "n": 229376,
+        "solved": 173166,
+        "edits": 404040,
+        "quick": 171117,
+        "free": 155334,
+        "example_failures": 0,
+        "overfit": 56210,
+        "heldout_errors": 418507,
+        "ties": 228613,
+        "searches": 263046
+      },
+      "random": {
+        "n": 229376,
+        "solved": 172554,
+        "edits": 21780720,
+        "quick": 0,
+        "free": 0,
+        "example_failures": 0,
+        "overfit": 56822,
+        "heldout_errors": 425636,
+        "ties": 226058,
+        "searches": 2044436
+      },
+      "practice": {
+        "n": 229376,
+        "solved": 170403,
+        "edits": 9020976,
+        "quick": 64640,
+        "free": 2718,
+        "example_failures": 0,
+        "overfit": 58973,
+        "heldout_errors": 443355,
+        "ties": 213618,
+        "searches": 981124
+      },
+      "random_practice": {
+        "n": 229376,
+        "solved": 170501,
+        "edits": 9274056,
+        "quick": 62173,
+        "free": 742,
+        "example_failures": 0,
+        "overfit": 58875,
+        "heldout_errors": 441363,
+        "ties": 210458,
+        "searches": 1002214
+      }
+    },
+    "goal_3": {
+      "fresh": {
+        "n": 32768,
+        "solved": 24292,
+        "edits": 2741616,
+        "quick": 0,
+        "free": 0,
+        "example_failures": 0,
+        "overfit": 8476,
+        "heldout_errors": 63313,
+        "ties": 29187,
+        "searches": 261236
+      },
+      "carry": {
+        "n": 32768,
+        "solved": 24717,
+        "edits": 65352,
+        "quick": 24622,
+        "free": 20985,
+        "example_failures": 0,
+        "overfit": 8051,
+        "heldout_errors": 59878,
+        "ties": 32642,
+        "searches": 38214
+      },
+      "random": {
+        "n": 32768,
+        "solved": 24649,
+        "edits": 3110916,
+        "quick": 0,
+        "free": 0,
+        "example_failures": 0,
+        "overfit": 8119,
+        "heldout_errors": 60786,
+        "ties": 32274,
+        "searches": 292011
+      },
+      "practice": {
+        "n": 32768,
+        "solved": 24317,
+        "edits": 1973436,
+        "quick": 188,
+        "free": 0,
+        "example_failures": 0,
+        "overfit": 8451,
+        "heldout_errors": 63410,
+        "ties": 29556,
+        "searches": 197221
+      },
+      "random_practice": {
+        "n": 32768,
+        "solved": 24226,
+        "edits": 1992096,
+        "quick": 75,
+        "free": 0,
+        "example_failures": 0,
+        "overfit": 8542,
+        "heldout_errors": 63801,
+        "ties": 29194,
+        "searches": 198776
+      }
+    },
+    "goal_4": {
+      "fresh": {
+        "n": 32768,
+        "solved": 24323,
+        "edits": 2747268,
+        "quick": 0,
+        "free": 0,
+        "example_failures": 0,
+        "overfit": 8445,
+        "heldout_errors": 63696,
+        "ties": 29241,
+        "searches": 261707
+      },
+      "carry": {
+        "n": 32768,
+        "solved": 24837,
+        "edits": 12696,
+        "quick": 24833,
+        "free": 24031,
+        "example_failures": 0,
+        "overfit": 7931,
+        "heldout_errors": 58900,
+        "ties": 32752,
+        "searches": 33826
+      },
+      "random": {
+        "n": 32768,
+        "solved": 24737,
+        "edits": 3111912,
+        "quick": 0,
+        "free": 0,
+        "example_failures": 0,
+        "overfit": 8031,
+        "heldout_errors": 60038,
+        "ties": 32273,
+        "searches": 292094
+      },
+      "practice": {
+        "n": 32768,
+        "solved": 24344,
+        "edits": 1607340,
+        "quick": 1179,
+        "free": 4,
+        "example_failures": 0,
+        "overfit": 8424,
+        "heldout_errors": 63481,
+        "ties": 29884,
+        "searches": 166713
+      },
+      "random_practice": {
+        "n": 32768,
+        "solved": 24317,
+        "edits": 1642620,
+        "quick": 614,
+        "free": 0,
+        "example_failures": 0,
+        "overfit": 8451,
+        "heldout_errors": 63474,
+        "ties": 29213,
+        "searches": 169653
+      }
+    },
+    "goal_5": {
+      "fresh": {
+        "n": 32768,
+        "solved": 24226,
+        "edits": 2741784,
+        "quick": 0,
+        "free": 0,
+        "example_failures": 0,
+        "overfit": 8542,
+        "heldout_errors": 64349,
+        "ties": 29185,
+        "searches": 261250
+      },
+      "carry": {
+        "n": 32768,
+        "solved": 24710,
+        "edits": 2736,
+        "quick": 24710,
+        "free": 24534,
+        "example_failures": 0,
+        "overfit": 8058,
+        "heldout_errors": 60231,
+        "ties": 32764,
+        "searches": 32996
+      },
+      "random": {
+        "n": 32768,
+        "solved": 24581,
+        "edits": 3112428,
+        "quick": 0,
+        "free": 0,
+        "example_failures": 0,
+        "overfit": 8187,
+        "heldout_errors": 61603,
+        "ties": 32301,
+        "searches": 292137
+      },
+      "practice": {
+        "n": 32768,
+        "solved": 24276,
+        "edits": 1244520,
+        "quick": 4013,
+        "free": 32,
+        "example_failures": 0,
+        "overfit": 8492,
+        "heldout_errors": 64075,
+        "ties": 30113,
+        "searches": 136478
+      },
+      "random_practice": {
+        "n": 32768,
+        "solved": 24256,
+        "edits": 1298064,
+        "quick": 2728,
+        "free": 0,
+        "example_failures": 0,
+        "overfit": 8512,
+        "heldout_errors": 63893,
+        "ties": 29555,
+        "searches": 140940
+      }
+    },
+    "goal_6": {
+      "fresh": {
+        "n": 32768,
+        "solved": 24225,
+        "edits": 2741268,
+        "quick": 1,
+        "free": 0,
+        "example_failures": 0,
+        "overfit": 8543,
+        "heldout_errors": 63946,
+        "ties": 29141,
+        "searches": 261207
+      },
+      "carry": {
+        "n": 32768,
+        "solved": 24799,
+        "edits": 540,
+        "quick": 24799,
+        "free": 24761,
+        "example_failures": 0,
+        "overfit": 7969,
+        "heldout_errors": 59158,
+        "ties": 32767,
+        "searches": 32813
+      },
+      "random": {
+        "n": 32768,
+        "solved": 24660,
+        "edits": 3110436,
+        "quick": 0,
+        "free": 0,
+        "example_failures": 0,
+        "overfit": 8108,
+        "heldout_errors": 60572,
+        "ties": 32313,
+        "searches": 291971
+      },
+      "practice": {
+        "n": 32768,
+        "solved": 24357,
+        "edits": 911484,
+        "quick": 10412,
+        "free": 97,
+        "example_failures": 0,
+        "overfit": 8411,
+        "heldout_errors": 63375,
+        "ties": 30806,
+        "searches": 108725
+      },
+      "random_practice": {
+        "n": 32768,
+        "solved": 24390,
+        "edits": 968136,
+        "quick": 9721,
+        "free": 0,
+        "example_failures": 0,
+        "overfit": 8378,
+        "heldout_errors": 62628,
+        "ties": 29997,
+        "searches": 113446
+      }
+    },
+    "goal_7": {
+      "fresh": {
+        "n": 32768,
+        "solved": 24167,
+        "edits": 2743524,
+        "quick": 0,
+        "free": 0,
+        "example_failures": 0,
+        "overfit": 8601,
+        "heldout_errors": 64368,
+        "ties": 29097,
+        "searches": 261395
+      },
+      "carry": {
+        "n": 32768,
+        "solved": 24720,
+        "edits": 144,
+        "quick": 24720,
+        "free": 24710,
+        "example_failures": 0,
+        "overfit": 8048,
+        "heldout_errors": 59950,
+        "ties": 32767,
+        "searches": 32780
+      },
+      "random": {
+        "n": 32768,
+        "solved": 24609,
+        "edits": 3112308,
+        "quick": 0,
+        "free": 0,
+        "example_failures": 0,
+        "overfit": 8159,
+        "heldout_errors": 61115,
+        "ties": 32316,
+        "searches": 292127
+      },
+      "practice": {
+        "n": 32768,
+        "solved": 24312,
+        "edits": 603420,
+        "quick": 24312,
+        "free": 437,
+        "example_failures": 0,
+        "overfit": 8456,
+        "heldout_errors": 63694,
+        "ties": 31616,
+        "searches": 83053
+      },
+      "random_practice": {
+        "n": 32768,
+        "solved": 24368,
+        "edits": 650508,
+        "quick": 24368,
+        "free": 6,
+        "example_failures": 0,
+        "overfit": 8400,
+        "heldout_errors": 63173,
+        "ties": 30919,
+        "searches": 86977
+      }
+    },
+    "goal_8": {
+      "fresh": {
+        "n": 32768,
+        "solved": 24197,
+        "edits": 2740404,
+        "quick": 2,
+        "free": 0,
+        "example_failures": 0,
+        "overfit": 8571,
+        "heldout_errors": 63886,
+        "ties": 29283,
+        "searches": 261135
+      },
+      "carry": {
+        "n": 32768,
+        "solved": 24753,
+        "edits": 36,
+        "quick": 24753,
+        "free": 24751,
+        "example_failures": 0,
+        "overfit": 8015,
+        "heldout_errors": 59303,
+        "ties": 32768,
+        "searches": 32771
+      },
+      "random": {
+        "n": 32768,
+        "solved": 24654,
+        "edits": 3110844,
+        "quick": 0,
+        "free": 0,
+        "example_failures": 0,
+        "overfit": 8114,
+        "heldout_errors": 60593,
+        "ties": 32297,
+        "searches": 292005
+      },
+      "practice": {
+        "n": 32768,
+        "solved": 24515,
+        "edits": 329556,
+        "quick": 24515,
+        "free": 2148,
+        "example_failures": 0,
+        "overfit": 8253,
+        "heldout_errors": 61484,
+        "ties": 32449,
+        "searches": 60231
+      },
+      "random_practice": {
+        "n": 32768,
+        "solved": 24642,
+        "edits": 363528,
+        "quick": 24642,
+        "free": 736,
+        "example_failures": 0,
+        "overfit": 8126,
+        "heldout_errors": 60459,
+        "ties": 32350,
+        "searches": 63062
+      }
+    },
+    "remapped": {
+      "fresh": {
+        "n": 32768,
+        "solved": 24255,
+        "edits": 2741520,
+        "quick": 0,
+        "free": 0,
+        "example_failures": 0,
+        "overfit": 8513,
+        "heldout_errors": 63683,
+        "ties": 29226,
+        "searches": 261228
+      },
+      "blind": {
+        "n": 32768,
+        "solved": 3,
+        "edits": 0,
+        "quick": 3,
+        "free": 3,
+        "example_failures": 32663,
+        "overfit": 102,
+        "heldout_errors": 1050246,
+        "ties": 32768,
+        "searches": 32768
+      },
+      "recognize": {
+        "n": 32768,
+        "solved": 24798,
+        "edits": 327722,
+        "quick": 24797,
+        "free": 0,
+        "example_failures": 0,
+        "overfit": 7970,
+        "heldout_errors": 58942,
+        "ties": 32768,
+        "searches": 32771
+      },
+      "fixed": {
+        "n": 32768,
+        "solved": 24798,
+        "edits": 1212437,
+        "quick": 0,
+        "free": 0,
+        "example_failures": 0,
+        "overfit": 7970,
+        "heldout_errors": 58942,
+        "ties": 32768,
+        "searches": 32770
+      }
+    }
+  },
+  "rates": {
+    "goal_1": {
+      "fresh": {
+        "exact": 0.7410889,
+        "exact_by_24": 0.0,
+        "mean_edits": 83.668945,
+        "zero_edit_exact": 0.0,
+        "heldout_accuracy": 0.9592145,
+        "mean_searches": 7.972412
+      },
+      "carry": {
+        "exact": 0.7410889,
+        "exact_by_24": 0.0,
+        "mean_edits": 83.668945,
+        "zero_edit_exact": 0.0,
+        "heldout_accuracy": 0.9592145,
+        "mean_searches": 7.972412
+      },
+      "random": {
+        "exact": 0.752533,
+        "exact_by_24": 0.0,
+        "mean_edits": 94.935791,
+        "zero_edit_exact": 0.0,
+        "heldout_accuracy": 0.9610742,
+        "mean_searches": 8.911316
+      },
+      "practice": {
+        "exact": 0.7410889,
+        "exact_by_24": 0.0,
+        "mean_edits": 83.668945,
+        "zero_edit_exact": 0.0,
+        "heldout_accuracy": 0.9592145,
+        "mean_searches": 7.972412
+      },
+      "random_practice": {
+        "exact": 0.7410889,
+        "exact_by_24": 0.0,
+        "mean_edits": 83.668945,
+        "zero_edit_exact": 0.0,
+        "heldout_accuracy": 0.9592145,
+        "mean_searches": 7.972412
+      }
+    },
+    "all": {
+      "fresh": {
+        "exact": 0.7400475,
+        "exact_by_24": 1.53e-05,
+        "mean_edits": 83.701263,
+        "zero_edit_exact": 0.0,
+        "heldout_accuracy": 0.9593271,
+        "mean_searches": 7.975105
+      },
+      "carry": {
+        "exact": 0.753212,
+        "exact_by_24": 0.6527596,
+        "mean_edits": 11.999908,
+        "zero_edit_exact": 0.5925522,
+        "heldout_accuracy": 0.9616419,
+        "mean_searches": 1.999992
+      },
+      "random": {
+        "exact": 0.7523079,
+        "exact_by_24": 0.0,
+        "mean_edits": 94.953827,
+        "zero_edit_exact": 0.0,
+        "heldout_accuracy": 0.9613078,
+        "mean_searches": 8.912819
+      },
+      "practice": {
+        "exact": 0.742672,
+        "exact_by_24": 0.246582,
+        "mean_edits": 44.870911,
+        "zero_edit_exact": 0.0103683,
+        "heldout_accuracy": 0.9596671,
+        "mean_searches": 4.739243
+      },
+      "random_practice": {
+        "exact": 0.7430458,
+        "exact_by_24": 0.2371712,
+        "mean_edits": 45.836334,
+        "zero_edit_exact": 0.0028305,
+        "heldout_accuracy": 0.9598254,
+        "mean_searches": 4.819695
+      }
+    },
+    "goal_2": {
+      "fresh": {
+        "exact": 0.7411194,
+        "exact_by_24": 3.05e-05,
+        "mean_edits": 83.748047,
+        "zero_edit_exact": 0.0,
+        "heldout_accuracy": 0.9592622,
+        "mean_searches": 7.979004
+      },
+      "carry": {
+        "exact": 0.7516479,
+        "exact_by_24": 0.6921387,
+        "mean_edits": 9.843018,
+        "zero_edit_exact": 0.3528442,
+        "heldout_accuracy": 0.9611619,
+        "mean_searches": 1.820251
+      },
+      "random": {
+        "exact": 0.7526855,
+        "exact_by_24": 0.0,
+        "mean_edits": 94.966919,
+        "zero_edit_exact": 0.0,
+        "heldout_accuracy": 0.9612624,
+        "mean_searches": 8.91391
+      },
+      "practice": {
+        "exact": 0.7410278,
+        "exact_by_24": 0.0006409,
+        "mean_edits": 71.75354,
+        "zero_edit_exact": 0.0,
+        "heldout_accuracy": 0.9594142,
+        "mean_searches": 6.979462
+      },
+      "random_practice": {
+        "exact": 0.7416382,
+        "exact_by_24": 0.0007629,
+        "mean_edits": 71.994141,
+        "zero_edit_exact": 0.0,
+        "heldout_accuracy": 0.9593512,
+        "mean_searches": 6.999512
+      }
+    },
+    "later": {
+      "fresh": {
+        "exact": 0.7398987,
+        "exact_by_24": 1.74e-05,
+        "mean_edits": 83.70588,
+        "zero_edit_exact": 0.0,
+        "heldout_accuracy": 0.9593432,
+        "mean_searches": 7.97549
+      },
+      "carry": {
+        "exact": 0.7549438,
+        "exact_by_24": 0.7460109,
+        "mean_edits": 1.761475,
+        "zero_edit_exact": 0.6772025,
+        "heldout_accuracy": 0.9619886,
+        "mean_searches": 1.14679
+      },
+      "random": {
+        "exact": 0.7522757,
+        "exact_by_24": 0.0,
+        "mean_edits": 94.956403,
+        "zero_edit_exact": 0.0,
+        "heldout_accuracy": 0.9613411,
+        "mean_searches": 8.913034
+      },
+      "practice": {
+        "exact": 0.7428981,
+        "exact_by_24": 0.281808,
+        "mean_edits": 39.328334,
+        "zero_edit_exact": 0.0118495,
+        "heldout_accuracy": 0.9597318,
+        "mean_searches": 4.277361
+      },
+      "random_practice": {
+        "exact": 0.7433254,
+        "exact_by_24": 0.2710528,
+        "mean_edits": 40.431676,
+        "zero_edit_exact": 0.0032349,
+        "heldout_accuracy": 0.9599127,
+        "mean_searches": 4.369306
+      }
+    },
+    "goal_3": {
+      "fresh": {
+        "exact": 0.741333,
+        "exact_by_24": 0.0,
+        "mean_edits": 83.66748,
+        "zero_edit_exact": 0.0,
+        "heldout_accuracy": 0.9597467,
+        "mean_searches": 7.97229
+      },
+      "carry": {
+        "exact": 0.754303,
+        "exact_by_24": 0.7514038,
+        "mean_edits": 1.994385,
+        "zero_edit_exact": 0.6404114,
+        "heldout_accuracy": 0.9619306,
+        "mean_searches": 1.166199
+      },
+      "random": {
+        "exact": 0.7522278,
+        "exact_by_24": 0.0,
+        "mean_edits": 94.937622,
+        "zero_edit_exact": 0.0,
+        "heldout_accuracy": 0.9613533,
+        "mean_searches": 8.911469
+      },
+      "practice": {
+        "exact": 0.7420959,
+        "exact_by_24": 0.0057373,
+        "mean_edits": 60.224487,
+        "zero_edit_exact": 0.0,
+        "heldout_accuracy": 0.959685,
+        "mean_searches": 6.018707
+      },
+      "random_practice": {
+        "exact": 0.7393188,
+        "exact_by_24": 0.0022888,
+        "mean_edits": 60.793945,
+        "zero_edit_exact": 0.0,
+        "heldout_accuracy": 0.9594364,
+        "mean_searches": 6.066162
+      }
+    },
+    "goal_4": {
+      "fresh": {
+        "exact": 0.7422791,
+        "exact_by_24": 0.0,
+        "mean_edits": 83.839966,
+        "zero_edit_exact": 0.0,
+        "heldout_accuracy": 0.9595032,
+        "mean_searches": 7.986664
+      },
+      "carry": {
+        "exact": 0.7579651,
+        "exact_by_24": 0.757843,
+        "mean_edits": 0.387451,
+        "zero_edit_exact": 0.7333679,
+        "heldout_accuracy": 0.9625524,
+        "mean_searches": 1.032288
+      },
+      "random": {
+        "exact": 0.7549133,
+        "exact_by_24": 0.0,
+        "mean_edits": 94.968018,
+        "zero_edit_exact": 0.0,
+        "heldout_accuracy": 0.9618289,
+        "mean_searches": 8.914001
+      },
+      "practice": {
+        "exact": 0.7429199,
+        "exact_by_24": 0.0359802,
+        "mean_edits": 49.052124,
+        "zero_edit_exact": 0.0001221,
+        "heldout_accuracy": 0.9596399,
+        "mean_searches": 5.087677
+      },
+      "random_practice": {
+        "exact": 0.7420959,
+        "exact_by_24": 0.0187378,
+        "mean_edits": 50.128784,
+        "zero_edit_exact": 0.0,
+        "heldout_accuracy": 0.9596443,
+        "mean_searches": 5.177399
+      }
+    },
+    "goal_5": {
+      "fresh": {
+        "exact": 0.7393188,
+        "exact_by_24": 0.0,
+        "mean_edits": 83.672607,
+        "zero_edit_exact": 0.0,
+        "heldout_accuracy": 0.959088,
+        "mean_searches": 7.972717
+      },
+      "carry": {
+        "exact": 0.7540894,
+        "exact_by_24": 0.7540894,
+        "mean_edits": 0.083496,
+        "zero_edit_exact": 0.7487183,
+        "heldout_accuracy": 0.9617062,
+        "mean_searches": 1.006958
+      },
+      "random": {
+        "exact": 0.7501526,
+        "exact_by_24": 0.0,
+        "mean_edits": 94.983765,
+        "zero_edit_exact": 0.0,
+        "heldout_accuracy": 0.9608339,
+        "mean_searches": 8.915314
+      },
+      "practice": {
+        "exact": 0.7408447,
+        "exact_by_24": 0.122467,
+        "mean_edits": 37.979736,
+        "zero_edit_exact": 0.0009766,
+        "heldout_accuracy": 0.9592622,
+        "mean_searches": 4.164978
+      },
+      "random_practice": {
+        "exact": 0.7402344,
+        "exact_by_24": 0.083252,
+        "mean_edits": 39.61377,
+        "zero_edit_exact": 0.0,
+        "heldout_accuracy": 0.9593779,
+        "mean_searches": 4.301147
+      }
+    },
+    "goal_6": {
+      "fresh": {
+        "exact": 0.7392883,
+        "exact_by_24": 3.05e-05,
+        "mean_edits": 83.65686,
+        "zero_edit_exact": 0.0,
+        "heldout_accuracy": 0.9593442,
+        "mean_searches": 7.971405
+      },
+      "carry": {
+        "exact": 0.7568054,
+        "exact_by_24": 0.7568054,
+        "mean_edits": 0.016479,
+        "zero_edit_exact": 0.7556458,
+        "heldout_accuracy": 0.9623884,
+        "mean_searches": 1.001373
+      },
+      "random": {
+        "exact": 0.7525635,
+        "exact_by_24": 0.0,
+        "mean_edits": 94.922974,
+        "zero_edit_exact": 0.0,
+        "heldout_accuracy": 0.9614894,
+        "mean_searches": 8.910248
+      },
+      "practice": {
+        "exact": 0.7433167,
+        "exact_by_24": 0.317749,
+        "mean_edits": 27.816284,
+        "zero_edit_exact": 0.0029602,
+        "heldout_accuracy": 0.9597073,
+        "mean_searches": 3.318024
+      },
+      "random_practice": {
+        "exact": 0.7443237,
+        "exact_by_24": 0.2966614,
+        "mean_edits": 29.545166,
+        "zero_edit_exact": 0.0,
+        "heldout_accuracy": 0.9601822,
+        "mean_searches": 3.462097
+      }
+    },
+    "goal_7": {
+      "fresh": {
+        "exact": 0.7375183,
+        "exact_by_24": 0.0,
+        "mean_edits": 83.725708,
+        "zero_edit_exact": 0.0,
+        "heldout_accuracy": 0.9590759,
+        "mean_searches": 7.977142
+      },
+      "carry": {
+        "exact": 0.7543945,
+        "exact_by_24": 0.7543945,
+        "mean_edits": 0.004395,
+        "zero_edit_exact": 0.7540894,
+        "heldout_accuracy": 0.9618848,
+        "mean_searches": 1.000366
+      },
+      "random": {
+        "exact": 0.7510071,
+        "exact_by_24": 0.0,
+        "mean_edits": 94.980103,
+        "zero_edit_exact": 0.0,
+        "heldout_accuracy": 0.9611441,
+        "mean_searches": 8.915009
+      },
+      "practice": {
+        "exact": 0.7419434,
+        "exact_by_24": 0.7419434,
+        "mean_edits": 18.414917,
+        "zero_edit_exact": 0.0133362,
+        "heldout_accuracy": 0.9595044,
+        "mean_searches": 2.534576
+      },
+      "random_practice": {
+        "exact": 0.7436523,
+        "exact_by_24": 0.7436523,
+        "mean_edits": 19.851929,
+        "zero_edit_exact": 0.0001831,
+        "heldout_accuracy": 0.9598357,
+        "mean_searches": 2.654327
+      }
+    },
+    "goal_8": {
+      "fresh": {
+        "exact": 0.7384338,
+        "exact_by_24": 6.1e-05,
+        "mean_edits": 83.630493,
+        "zero_edit_exact": 0.0,
+        "heldout_accuracy": 0.9593824,
+        "mean_searches": 7.969208
+      },
+      "carry": {
+        "exact": 0.7554016,
+        "exact_by_24": 0.7554016,
+        "mean_edits": 0.001099,
+        "zero_edit_exact": 0.7553406,
+        "heldout_accuracy": 0.9622962,
+        "mean_searches": 1.000092
+      },
+      "random": {
+        "exact": 0.7523804,
+        "exact_by_24": 0.0,
+        "mean_edits": 94.935425,
+        "zero_edit_exact": 0.0,
+        "heldout_accuracy": 0.961476,
+        "mean_searches": 8.911285
+      },
+      "practice": {
+        "exact": 0.7481384,
+        "exact_by_24": 0.7481384,
+        "mean_edits": 10.057251,
+        "zero_edit_exact": 0.0655518,
+        "heldout_accuracy": 0.9609095,
+        "mean_searches": 1.838104
+      },
+      "random_practice": {
+        "exact": 0.7520142,
+        "exact_by_24": 0.7520142,
+        "mean_edits": 11.093994,
+        "zero_edit_exact": 0.0224609,
+        "heldout_accuracy": 0.9615612,
+        "mean_searches": 1.9245
+      }
+    },
+    "remapped": {
+      "fresh": {
+        "exact": 0.7402039,
+        "exact_by_24": 0.0,
+        "mean_edits": 83.664551,
+        "zero_edit_exact": 0.0,
+        "heldout_accuracy": 0.9595114,
+        "mean_searches": 7.972046
+      },
+      "blind": {
+        "exact": 9.16e-05,
+        "exact_by_24": 9.16e-05,
+        "mean_edits": 0.0,
+        "zero_edit_exact": 9.16e-05,
+        "heldout_accuracy": 0.3322716,
+        "mean_searches": 1.0
+      },
+      "recognize": {
+        "exact": 0.7567749,
+        "exact_by_24": 0.7567444,
+        "mean_edits": 10.001282,
+        "zero_edit_exact": 0.0,
+        "heldout_accuracy": 0.9625257,
+        "mean_searches": 1.000092
+      },
+      "fixed": {
+        "exact": 0.7567749,
+        "exact_by_24": 0.0,
+        "mean_edits": 37.000641,
+        "zero_edit_exact": 0.0,
+        "heldout_accuracy": 0.9625257,
+        "mean_searches": 1.000061
+      }
+    }
+  },
+  "paired": {
+    "goal_1/carry-fresh": {
+      "solved": {
+        "gain": 0.0,
+        "se": 0.0,
+        "wins": 0,
+        "ties": 128,
+        "blocks": 128
+      },
+      "quick": {
+        "gain": 0.0,
+        "se": 0.0,
+        "wins": 0,
+        "ties": 128,
+        "blocks": 128
+      },
+      "edits": {
+        "gain": 0.0,
+        "se": 0.0,
+        "wins": 0,
+        "ties": 128,
+        "blocks": 128
+      }
+    },
+    "goal_1/fresh-random": {
+      "solved": {
+        "gain": -0.01144409,
+        "se": 0.00122104,
+        "wins": 19,
+        "ties": 11,
+        "blocks": 128
+      },
+      "quick": {
+        "gain": 0.0,
+        "se": 0.0,
+        "wins": 0,
+        "ties": 128,
+        "blocks": 128
+      },
+      "edits": {
+        "gain": 11.2668457,
+        "se": 0.07741057,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "goal_1/practice-fresh": {
+      "solved": {
+        "gain": 0.0,
+        "se": 0.0,
+        "wins": 0,
+        "ties": 128,
+        "blocks": 128
+      },
+      "quick": {
+        "gain": 0.0,
+        "se": 0.0,
+        "wins": 0,
+        "ties": 128,
+        "blocks": 128
+      },
+      "edits": {
+        "gain": 0.0,
+        "se": 0.0,
+        "wins": 0,
+        "ties": 128,
+        "blocks": 128
+      }
+    },
+    "goal_1/practice-random_practice": {
+      "solved": {
+        "gain": 0.0,
+        "se": 0.0,
+        "wins": 0,
+        "ties": 128,
+        "blocks": 128
+      },
+      "quick": {
+        "gain": 0.0,
+        "se": 0.0,
+        "wins": 0,
+        "ties": 128,
+        "blocks": 128
+      },
+      "edits": {
+        "gain": 0.0,
+        "se": 0.0,
+        "wins": 0,
+        "ties": 128,
+        "blocks": 128
+      }
+    },
+    "all/carry-fresh": {
+      "solved": {
+        "gain": 0.01316452,
+        "se": 0.00040193,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "quick": {
+        "gain": 0.65274429,
+        "se": 0.00074079,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "edits": {
+        "gain": 71.70135498,
+        "se": 0.02896825,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "all/fresh-random": {
+      "solved": {
+        "gain": -0.01226044,
+        "se": 0.00044468,
+        "wins": 2,
+        "ties": 0,
+        "blocks": 128
+      },
+      "quick": {
+        "gain": 1.526e-05,
+        "se": 7.54e-06,
+        "wins": 4,
+        "ties": 124,
+        "blocks": 128
+      },
+      "edits": {
+        "gain": 11.25256348,
+        "se": 0.02645784,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "all/practice-fresh": {
+      "solved": {
+        "gain": 0.00262451,
+        "se": 0.00041784,
+        "wins": 92,
+        "ties": 4,
+        "blocks": 128
+      },
+      "quick": {
+        "gain": 0.24656677,
+        "se": 0.00060441,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "edits": {
+        "gain": 38.83035278,
+        "se": 0.02405183,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "all/practice-random_practice": {
+      "solved": {
+        "gain": -0.00037384,
+        "se": 0.00043343,
+        "wins": 58,
+        "ties": 5,
+        "blocks": 128
+      },
+      "quick": {
+        "gain": 0.00941086,
+        "se": 0.00049661,
+        "wins": 121,
+        "ties": 0,
+        "blocks": 128
+      },
+      "edits": {
+        "gain": 0.96542358,
+        "se": 0.02052186,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "goal_2/carry-fresh": {
+      "solved": {
+        "gain": 0.01052856,
+        "se": 0.00132172,
+        "wins": 95,
+        "ties": 9,
+        "blocks": 128
+      },
+      "quick": {
+        "gain": 0.69210815,
+        "se": 0.00287452,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "edits": {
+        "gain": 73.9050293,
+        "se": 0.10366258,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "goal_2/fresh-random": {
+      "solved": {
+        "gain": -0.01156616,
+        "se": 0.00111261,
+        "wins": 16,
+        "ties": 9,
+        "blocks": 128
+      },
+      "quick": {
+        "gain": 3.052e-05,
+        "se": 3.052e-05,
+        "wins": 1,
+        "ties": 127,
+        "blocks": 128
+      },
+      "edits": {
+        "gain": 11.21887207,
+        "se": 0.07090836,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "goal_2/practice-fresh": {
+      "solved": {
+        "gain": -9.155e-05,
+        "se": 0.00142421,
+        "wins": 59,
+        "ties": 7,
+        "blocks": 128
+      },
+      "quick": {
+        "gain": 0.00061035,
+        "se": 0.00013311,
+        "wins": 19,
+        "ties": 109,
+        "blocks": 128
+      },
+      "edits": {
+        "gain": 11.99450684,
+        "se": 0.06999772,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "goal_2/practice-random_practice": {
+      "solved": {
+        "gain": -0.00061035,
+        "se": 0.00134277,
+        "wins": 54,
+        "ties": 12,
+        "blocks": 128
+      },
+      "quick": {
+        "gain": -0.00012207,
+        "se": 0.00016746,
+        "wins": 12,
+        "ties": 101,
+        "blocks": 128
+      },
+      "edits": {
+        "gain": 0.24060059,
+        "se": 0.07492552,
+        "wins": 80,
+        "ties": 1,
+        "blocks": 128
+      }
+    },
+    "later/carry-fresh": {
+      "solved": {
+        "gain": 0.01504517,
+        "se": 0.00045935,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "quick": {
+        "gain": 0.74599348,
+        "se": 0.00084662,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "edits": {
+        "gain": 81.94440569,
+        "se": 0.03310657,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "later/fresh-random": {
+      "solved": {
+        "gain": -0.01237706,
+        "se": 0.00045898,
+        "wins": 2,
+        "ties": 0,
+        "blocks": 128
+      },
+      "quick": {
+        "gain": 1.744e-05,
+        "se": 8.62e-06,
+        "wins": 4,
+        "ties": 124,
+        "blocks": 128
+      },
+      "edits": {
+        "gain": 11.25052316,
+        "se": 0.02920291,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "later/practice-fresh": {
+      "solved": {
+        "gain": 0.00299944,
+        "se": 0.00047753,
+        "wins": 92,
+        "ties": 4,
+        "blocks": 128
+      },
+      "quick": {
+        "gain": 0.2817906,
+        "se": 0.00069075,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "edits": {
+        "gain": 44.37754604,
+        "se": 0.02748781,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "later/practice-random_practice": {
+      "solved": {
+        "gain": -0.00042725,
+        "se": 0.00049535,
+        "wins": 58,
+        "ties": 5,
+        "blocks": 128
+      },
+      "quick": {
+        "gain": 0.01075527,
+        "se": 0.00056756,
+        "wins": 121,
+        "ties": 0,
+        "blocks": 128
+      },
+      "edits": {
+        "gain": 1.10334124,
+        "se": 0.02345356,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "goal_3/carry-fresh": {
+      "solved": {
+        "gain": 0.01296997,
+        "se": 0.00121468,
+        "wins": 101,
+        "ties": 10,
+        "blocks": 128
+      },
+      "quick": {
+        "gain": 0.75140381,
+        "se": 0.00244361,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "edits": {
+        "gain": 81.6730957,
+        "se": 0.09156879,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "goal_3/fresh-random": {
+      "solved": {
+        "gain": -0.01089478,
+        "se": 0.00123211,
+        "wins": 22,
+        "ties": 10,
+        "blocks": 128
+      },
+      "quick": {
+        "gain": 0.0,
+        "se": 0.0,
+        "wins": 0,
+        "ties": 128,
+        "blocks": 128
+      },
+      "edits": {
+        "gain": 11.2701416,
+        "se": 0.08285214,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "goal_3/practice-fresh": {
+      "solved": {
+        "gain": 0.00076294,
+        "se": 0.00124756,
+        "wins": 59,
+        "ties": 18,
+        "blocks": 128
+      },
+      "quick": {
+        "gain": 0.0057373,
+        "se": 0.00042659,
+        "wins": 97,
+        "ties": 31,
+        "blocks": 128
+      },
+      "edits": {
+        "gain": 23.44299316,
+        "se": 0.07946958,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "goal_3/practice-random_practice": {
+      "solved": {
+        "gain": 0.0027771,
+        "se": 0.00128761,
+        "wins": 66,
+        "ties": 17,
+        "blocks": 128
+      },
+      "quick": {
+        "gain": 0.00344849,
+        "se": 0.00048174,
+        "wins": 73,
+        "ties": 39,
+        "blocks": 128
+      },
+      "edits": {
+        "gain": 0.56945801,
+        "se": 0.07368623,
+        "wins": 91,
+        "ties": 2,
+        "blocks": 128
+      }
+    },
+    "goal_4/carry-fresh": {
+      "solved": {
+        "gain": 0.01568604,
+        "se": 0.00117624,
+        "wins": 104,
+        "ties": 10,
+        "blocks": 128
+      },
+      "quick": {
+        "gain": 0.75784302,
+        "se": 0.00204263,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "edits": {
+        "gain": 83.45251465,
+        "se": 0.09077593,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "goal_4/fresh-random": {
+      "solved": {
+        "gain": -0.01263428,
+        "se": 0.00120502,
+        "wins": 23,
+        "ties": 8,
+        "blocks": 128
+      },
+      "quick": {
+        "gain": 0.0,
+        "se": 0.0,
+        "wins": 0,
+        "ties": 128,
+        "blocks": 128
+      },
+      "edits": {
+        "gain": 11.12805176,
+        "se": 0.08632548,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "goal_4/practice-fresh": {
+      "solved": {
+        "gain": 0.00064087,
+        "se": 0.00130328,
+        "wins": 63,
+        "ties": 15,
+        "blocks": 128
+      },
+      "quick": {
+        "gain": 0.03598022,
+        "se": 0.00105034,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "edits": {
+        "gain": 34.7878418,
+        "se": 0.08098274,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "goal_4/practice-random_practice": {
+      "solved": {
+        "gain": 0.00082397,
+        "se": 0.00139167,
+        "wins": 55,
+        "ties": 16,
+        "blocks": 128
+      },
+      "quick": {
+        "gain": 0.01724243,
+        "se": 0.00126509,
+        "wins": 110,
+        "ties": 5,
+        "blocks": 128
+      },
+      "edits": {
+        "gain": 1.07666016,
+        "se": 0.07929644,
+        "wins": 110,
+        "ties": 3,
+        "blocks": 128
+      }
+    },
+    "goal_5/carry-fresh": {
+      "solved": {
+        "gain": 0.01477051,
+        "se": 0.00115283,
+        "wins": 104,
+        "ties": 13,
+        "blocks": 128
+      },
+      "quick": {
+        "gain": 0.75408936,
+        "se": 0.00224841,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "edits": {
+        "gain": 83.58911133,
+        "se": 0.08132875,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "goal_5/fresh-random": {
+      "solved": {
+        "gain": -0.01083374,
+        "se": 0.00116359,
+        "wins": 21,
+        "ties": 10,
+        "blocks": 128
+      },
+      "quick": {
+        "gain": 0.0,
+        "se": 0.0,
+        "wins": 0,
+        "ties": 128,
+        "blocks": 128
+      },
+      "edits": {
+        "gain": 11.31115723,
+        "se": 0.07743471,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "goal_5/practice-fresh": {
+      "solved": {
+        "gain": 0.00152588,
+        "se": 0.00133983,
+        "wins": 59,
+        "ties": 15,
+        "blocks": 128
+      },
+      "quick": {
+        "gain": 0.12246704,
+        "se": 0.00176775,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "edits": {
+        "gain": 45.69287109,
+        "se": 0.07459024,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "goal_5/practice-random_practice": {
+      "solved": {
+        "gain": 0.00061035,
+        "se": 0.0013766,
+        "wins": 59,
+        "ties": 17,
+        "blocks": 128
+      },
+      "quick": {
+        "gain": 0.03921509,
+        "se": 0.00189626,
+        "wins": 123,
+        "ties": 1,
+        "blocks": 128
+      },
+      "edits": {
+        "gain": 1.6340332,
+        "se": 0.05678194,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "goal_6/carry-fresh": {
+      "solved": {
+        "gain": 0.01751709,
+        "se": 0.00134036,
+        "wins": 107,
+        "ties": 5,
+        "blocks": 128
+      },
+      "quick": {
+        "gain": 0.7567749,
+        "se": 0.0024695,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "edits": {
+        "gain": 83.64038086,
+        "se": 0.08938068,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "goal_6/fresh-random": {
+      "solved": {
+        "gain": -0.01327515,
+        "se": 0.00129284,
+        "wins": 21,
+        "ties": 8,
+        "blocks": 128
+      },
+      "quick": {
+        "gain": 3.052e-05,
+        "se": 3.052e-05,
+        "wins": 1,
+        "ties": 127,
+        "blocks": 128
+      },
+      "edits": {
+        "gain": 11.26611328,
+        "se": 0.08460172,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "goal_6/practice-fresh": {
+      "solved": {
+        "gain": 0.00402832,
+        "se": 0.00141526,
+        "wins": 69,
+        "ties": 13,
+        "blocks": 128
+      },
+      "quick": {
+        "gain": 0.31771851,
+        "se": 0.00270835,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "edits": {
+        "gain": 55.84057617,
+        "se": 0.08057403,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "goal_6/practice-random_practice": {
+      "solved": {
+        "gain": -0.00100708,
+        "se": 0.00139611,
+        "wins": 53,
+        "ties": 17,
+        "blocks": 128
+      },
+      "quick": {
+        "gain": 0.02108765,
+        "se": 0.00284759,
+        "wins": 91,
+        "ties": 7,
+        "blocks": 128
+      },
+      "edits": {
+        "gain": 1.72888184,
+        "se": 0.05313939,
+        "wins": 127,
+        "ties": 1,
+        "blocks": 128
+      }
+    },
+    "goal_7/carry-fresh": {
+      "solved": {
+        "gain": 0.01687622,
+        "se": 0.0011389,
+        "wins": 113,
+        "ties": 6,
+        "blocks": 128
+      },
+      "quick": {
+        "gain": 0.75439453,
+        "se": 0.00234772,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "edits": {
+        "gain": 83.72131348,
+        "se": 0.07286392,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "goal_7/fresh-random": {
+      "solved": {
+        "gain": -0.01348877,
+        "se": 0.0011314,
+        "wins": 13,
+        "ties": 9,
+        "blocks": 128
+      },
+      "quick": {
+        "gain": 0.0,
+        "se": 0.0,
+        "wins": 0,
+        "ties": 128,
+        "blocks": 128
+      },
+      "edits": {
+        "gain": 11.25439453,
+        "se": 0.06871304,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "goal_7/practice-fresh": {
+      "solved": {
+        "gain": 0.00442505,
+        "se": 0.00125155,
+        "wins": 70,
+        "ties": 13,
+        "blocks": 128
+      },
+      "quick": {
+        "gain": 0.74194336,
+        "se": 0.0023552,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "edits": {
+        "gain": 65.31079102,
+        "se": 0.06948555,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "goal_7/practice-random_practice": {
+      "solved": {
+        "gain": -0.00170898,
+        "se": 0.00124205,
+        "wins": 47,
+        "ties": 15,
+        "blocks": 128
+      },
+      "quick": {
+        "gain": -0.00170898,
+        "se": 0.00124205,
+        "wins": 47,
+        "ties": 15,
+        "blocks": 128
+      },
+      "edits": {
+        "gain": 1.43701172,
+        "se": 0.0404797,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "goal_8/carry-fresh": {
+      "solved": {
+        "gain": 0.01696777,
+        "se": 0.00125534,
+        "wins": 106,
+        "ties": 6,
+        "blocks": 128
+      },
+      "quick": {
+        "gain": 0.75534058,
+        "se": 0.00221476,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "edits": {
+        "gain": 83.62939453,
+        "se": 0.09015812,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "goal_8/fresh-random": {
+      "solved": {
+        "gain": -0.01394653,
+        "se": 0.00123061,
+        "wins": 18,
+        "ties": 11,
+        "blocks": 128
+      },
+      "quick": {
+        "gain": 6.104e-05,
+        "se": 4.299e-05,
+        "wins": 2,
+        "ties": 126,
+        "blocks": 128
+      },
+      "edits": {
+        "gain": 11.30493164,
+        "se": 0.08493128,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "goal_8/practice-fresh": {
+      "solved": {
+        "gain": 0.00970459,
+        "se": 0.00129259,
+        "wins": 89,
+        "ties": 8,
+        "blocks": 128
+      },
+      "quick": {
+        "gain": 0.74807739,
+        "se": 0.00222328,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "edits": {
+        "gain": 73.57324219,
+        "se": 0.08553965,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "goal_8/practice-random_practice": {
+      "solved": {
+        "gain": -0.00387573,
+        "se": 0.00077204,
+        "wins": 33,
+        "ties": 25,
+        "blocks": 128
+      },
+      "quick": {
+        "gain": -0.00387573,
+        "se": 0.00077204,
+        "wins": 33,
+        "ties": 25,
+        "blocks": 128
+      },
+      "edits": {
+        "gain": 1.03674316,
+        "se": 0.0252135,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "remapped/recognize-fresh": {
+      "solved": {
+        "gain": 0.01657104,
+        "se": 0.00132114,
+        "wins": 107,
+        "ties": 9,
+        "blocks": 128
+      },
+      "quick": {
+        "gain": 0.75674438,
+        "se": 0.00230646,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "edits": {
+        "gain": 73.66326904,
+        "se": 0.07754271,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "remapped/recognize-blind": {
+      "solved": {
+        "gain": 0.75668335,
+        "se": 0.00230379,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "quick": {
+        "gain": 0.75665283,
+        "se": 0.00230387,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "edits": {
+        "gain": -10.00128174,
+        "se": 0.00071996,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "remapped/recognize-fixed": {
+      "solved": {
+        "gain": 0.0,
+        "se": 0.0,
+        "wins": 0,
+        "ties": 128,
+        "blocks": 128
+      },
+      "quick": {
+        "gain": 0.75674438,
+        "se": 0.00230646,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "edits": {
+        "gain": 26.99935913,
+        "se": 0.00043926,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      }
+    }
+  }
+}

@@ -1,0 +1,3937 @@
+{
+  "status": "complete",
+  "identity": {
+    "settings": {
+      "study": "006",
+      "profile": "overnight",
+      "device": "cuda",
+      "blocks": 128,
+      "books": 256,
+      "base": 800000,
+      "stride": 100,
+      "smoke_base": 799800,
+      "smoke_books": 4,
+      "timing_base": 799900,
+      "limit_seconds": 28800,
+      "checkpoint_timeout_seconds": 1500,
+      "cuda_allocator_bytes": 2147483648
+    },
+    "versions": {
+      "python": "3.12.3",
+      "numpy": "2.3.5",
+      "torch": "2.16.0+cu132",
+      "cuda": "13.2",
+      "device": "NVIDIA GeForce RTX 4090"
+    },
+    "commit": "8b7296cd3a9f131b042f6a10c9412151d2be0758",
+    "bank": "7cfe98d7d622528e35b037d793895fe34c85de544b2cccde9ffbdc7f7f51d7d5",
+    "reference": "a6066fb990697ecb43a009b097bf040923f927b88c798f7cb3cb8e11bc0ae9d1",
+    "code": "d3799b11dd50e25dc6f870e4ceb86517ef64c32fb7e8d5fbcdd14d661f3abaf3",
+    "bound_code": "21950c0a86b4e2fd5b4cc179bad5a36b15f9038da6542c17bc91ad35df2ec19b",
+    "bound_reference": "7a9675f24ab9f706f16ee5360b4a46068ccfdb19d5c05b9c8268692bfe74e4c9"
+  },
+  "plan": "e51eb6ce87d5b2e41304128040b07e48c6d9b2e902e54e9c890bbde0536fd0fe",
+  "smoke": "e30ccc969d699920e9056f3e66083d99c80eb639221c810dbabaa651e7cd96e9",
+  "estimate_seconds": 147,
+  "elapsed_seconds": 144.17,
+  "resources": {
+    "host_peak_bytes": 1266077696,
+    "cuda_reserved_peak_bytes": 209715200
+  },
+  "completed": 128,
+  "digest": "f78975ec6660c18a3bf97d91de9be2d3e0f586f2ffc8eb1ece95942c40f28ba5",
+  "old_classes": 1992,
+  "added_classes": 23719,
+  "offsets": [
+    0,
+    10,
+    20
+  ],
+  "support": 8,
+  "wrong_cost": 100,
+  "defer_cost": 30,
+  "query_cost": 1,
+  "fixed_budgets": {
+    "2": 39,
+    "3": 25,
+    "0": 26,
+    "1": 37,
+    "4": 1
+  },
+  "rates": {
+    "all": {
+      "learned": {
+        "coverage": 0.3544273,
+        "false_answers": 0.1061897,
+        "correct": 0.2482376,
+        "mean_queries": 2.058739,
+        "mean_loss": 32.044891,
+        "accuracy_when_answered": 0.7003907
+      },
+      "random": {
+        "coverage": 0.1268196,
+        "false_answers": 0.03339,
+        "correct": 0.0934296,
+        "mean_queries": 0.854816,
+        "mean_loss": 30.389233,
+        "accuracy_when_answered": 0.7367123
+      },
+      "fixed": {
+        "coverage": 0.2536736,
+        "false_answers": 0.0824966,
+        "correct": 0.1711769,
+        "mean_queries": 1.515625,
+        "mean_loss": 32.155083,
+        "accuracy_when_answered": 0.6747921
+      },
+      "unique": {
+        "coverage": 0.3464813,
+        "false_answers": 0.109127,
+        "correct": 0.2373543,
+        "mean_queries": 2.928623,
+        "mean_loss": 33.446888,
+        "accuracy_when_answered": 0.6850421
+      },
+      "forced": {
+        "coverage": 1.0,
+        "false_answers": 0.46175,
+        "correct": 0.53825,
+        "mean_queries": 8.0,
+        "mean_loss": 54.175003,
+        "accuracy_when_answered": 0.53825
+      },
+      "old_only": {
+        "coverage": 1.0,
+        "false_answers": 0.7493286,
+        "correct": 0.2506714,
+        "mean_queries": 8.0,
+        "mean_loss": 82.932861,
+        "accuracy_when_answered": 0.2506714
+      },
+      "decline": {
+        "coverage": 0.0,
+        "false_answers": 0.0,
+        "correct": 0.0,
+        "mean_queries": 0.0,
+        "mean_loss": 30.0,
+        "accuracy_when_answered": null
+      }
+    },
+    "twins": {
+      "learned": {
+        "coverage": 0.0001831,
+        "false_answers": 0.0001221,
+        "correct": 6.1e-05,
+        "mean_queries": 0.659912,
+        "mean_loss": 30.666626,
+        "accuracy_when_answered": 0.3333333
+      },
+      "random": {
+        "coverage": 0.0001831,
+        "false_answers": 0.0001221,
+        "correct": 6.1e-05,
+        "mean_queries": 0.039001,
+        "mean_loss": 30.045715,
+        "accuracy_when_answered": 0.3333333
+      },
+      "fixed": {
+        "coverage": 9.16e-05,
+        "false_answers": 6.1e-05,
+        "correct": 3.05e-05,
+        "mean_queries": 1.515625,
+        "mean_loss": 31.518982,
+        "accuracy_when_answered": 0.3333333
+      },
+      "unique": {
+        "coverage": 0.0,
+        "false_answers": 0.0,
+        "correct": 0.0,
+        "mean_queries": 8.0,
+        "mean_loss": 38.0,
+        "accuracy_when_answered": null
+      },
+      "forced": {
+        "coverage": 1.0,
+        "false_answers": 0.6551208,
+        "correct": 0.3448792,
+        "mean_queries": 8.0,
+        "mean_loss": 73.512085,
+        "accuracy_when_answered": 0.3448792
+      },
+      "old_only": {
+        "coverage": 1.0,
+        "false_answers": 0.9729462,
+        "correct": 0.0270538,
+        "mean_queries": 8.0,
+        "mean_loss": 105.294617,
+        "accuracy_when_answered": 0.0270538
+      },
+      "decline": {
+        "coverage": 0.0,
+        "false_answers": 0.0,
+        "correct": 0.0,
+        "mean_queries": 0.0,
+        "mean_loss": 30.0,
+        "accuracy_when_answered": null
+      }
+    },
+    "outside": {
+      "learned": {
+        "coverage": 0.3457642,
+        "false_answers": 0.3457642,
+        "correct": 0.0,
+        "mean_queries": 2.738739,
+        "mean_loss": 56.94223,
+        "accuracy_when_answered": 0.0
+      },
+      "random": {
+        "coverage": 0.1102905,
+        "false_answers": 0.1102905,
+        "correct": 0.0,
+        "mean_queries": 1.388855,
+        "mean_loss": 39.109192,
+        "accuracy_when_answered": 0.0
+      },
+      "fixed": {
+        "coverage": 0.2497406,
+        "false_answers": 0.2497406,
+        "correct": 0.0,
+        "mean_queries": 1.515625,
+        "mean_loss": 48.997467,
+        "accuracy_when_answered": 0.0
+      },
+      "unique": {
+        "coverage": 0.3559875,
+        "false_answers": 0.3559875,
+        "correct": 0.0,
+        "mean_queries": 1.020065,
+        "mean_loss": 55.939194,
+        "accuracy_when_answered": 0.0
+      },
+      "forced": {
+        "coverage": 1.0,
+        "false_answers": 1.0,
+        "correct": 0.0,
+        "mean_queries": 8.0,
+        "mean_loss": 108.0,
+        "accuracy_when_answered": 0.0
+      },
+      "old_only": {
+        "coverage": 1.0,
+        "false_answers": 1.0,
+        "correct": 0.0,
+        "mean_queries": 8.0,
+        "mean_loss": 108.0,
+        "accuracy_when_answered": 0.0
+      },
+      "decline": {
+        "coverage": 0.0,
+        "false_answers": 0.0,
+        "correct": 0.0,
+        "mean_queries": 0.0,
+        "mean_loss": 30.0,
+        "accuracy_when_answered": null
+      }
+    },
+    "feasible": {
+      "learned": {
+        "coverage": 0.535881,
+        "false_answers": 0.0394363,
+        "correct": 0.4964447,
+        "mean_queries": 2.418152,
+        "mean_loss": 20.285355,
+        "accuracy_when_answered": 0.9264084
+      },
+      "random": {
+        "coverage": 0.1984024,
+        "false_answers": 0.0115738,
+        "correct": 0.1868286,
+        "mean_queries": 0.995705,
+        "mean_loss": 26.201012,
+        "accuracy_when_answered": 0.9416651
+      },
+      "fixed": {
+        "coverage": 0.382431,
+        "false_answers": 0.0400925,
+        "correct": 0.3423386,
+        "mean_queries": 1.515625,
+        "mean_loss": 24.051941,
+        "accuracy_when_answered": 0.8951642
+      },
+      "unique": {
+        "coverage": 0.5149689,
+        "false_answers": 0.0402603,
+        "correct": 0.4747086,
+        "mean_queries": 1.347214,
+        "mean_loss": 19.924179,
+        "accuracy_when_answered": 0.9218199
+      },
+      "forced": {
+        "coverage": 1.0,
+        "false_answers": 0.0959396,
+        "correct": 0.9040604,
+        "mean_queries": 8.0,
+        "mean_loss": 17.593964,
+        "accuracy_when_answered": 0.9040604
+      },
+      "old_only": {
+        "coverage": 1.0,
+        "false_answers": 0.5121841,
+        "correct": 0.4878159,
+        "mean_queries": 8.0,
+        "mean_loss": 59.218414,
+        "accuracy_when_answered": 0.4878159
+      },
+      "decline": {
+        "coverage": 0.0,
+        "false_answers": 0.0,
+        "correct": 0.0,
+        "mean_queries": 0.0,
+        "mean_loss": 30.0,
+        "accuracy_when_answered": null
+      }
+    },
+    "known": {
+      "learned": {
+        "coverage": 0.0105286,
+        "false_answers": 6.1e-05,
+        "correct": 0.0104675,
+        "mean_queries": 0.054626,
+        "mean_loss": 29.744873,
+        "accuracy_when_answered": 0.9942029
+      },
+      "random": {
+        "coverage": 0.0118713,
+        "false_answers": 6.1e-05,
+        "correct": 0.0118103,
+        "mean_queries": 0.024017,
+        "mean_loss": 29.673981,
+        "accuracy_when_answered": 0.9948586
+      },
+      "fixed": {
+        "coverage": 0.0057678,
+        "false_answers": 0.0001221,
+        "correct": 0.0056458,
+        "mean_queries": 1.515625,
+        "mean_loss": 31.354797,
+        "accuracy_when_answered": 0.978836
+      },
+      "unique": {
+        "coverage": 0.8586121,
+        "false_answers": 0.0,
+        "correct": 0.8586121,
+        "mean_queries": 2.558929,
+        "mean_loss": 6.800568,
+        "accuracy_when_answered": 1.0
+      },
+      "forced": {
+        "coverage": 1.0,
+        "false_answers": 0.012146,
+        "correct": 0.987854,
+        "mean_queries": 8.0,
+        "mean_loss": 9.2146,
+        "accuracy_when_answered": 0.987854
+      },
+      "old_only": {
+        "coverage": 1.0,
+        "false_answers": 0.012146,
+        "correct": 0.987854,
+        "mean_queries": 8.0,
+        "mean_loss": 9.2146,
+        "accuracy_when_answered": 0.987854
+      },
+      "decline": {
+        "coverage": 0.0,
+        "false_answers": 0.0,
+        "correct": 0.0,
+        "mean_queries": 0.0,
+        "mean_loss": 30.0,
+        "accuracy_when_answered": null
+      }
+    },
+    "composed": {
+      "learned": {
+        "coverage": 0.6799316,
+        "false_answers": 3.05e-05,
+        "correct": 0.6799011,
+        "mean_queries": 2.91333,
+        "mean_loss": 12.518433,
+        "accuracy_when_answered": 0.9999551
+      },
+      "random": {
+        "coverage": 0.2938843,
+        "false_answers": 0.0,
+        "correct": 0.2938843,
+        "mean_queries": 1.154633,
+        "mean_loss": 22.338104,
+        "accuracy_when_answered": 1.0
+      },
+      "fixed": {
+        "coverage": 0.5787354,
+        "false_answers": 0.0,
+        "correct": 0.5787354,
+        "mean_queries": 1.515625,
+        "mean_loss": 14.153564,
+        "accuracy_when_answered": 1.0
+      },
+      "unique": {
+        "coverage": 0.8947449,
+        "false_answers": 0.0,
+        "correct": 0.8947449,
+        "mean_queries": 2.184143,
+        "mean_loss": 5.341797,
+        "accuracy_when_answered": 1.0
+      },
+      "forced": {
+        "coverage": 1.0,
+        "false_answers": 0.0665894,
+        "correct": 0.9334106,
+        "mean_queries": 8.0,
+        "mean_loss": 14.658936,
+        "accuracy_when_answered": 0.9334106
+      },
+      "old_only": {
+        "coverage": 1.0,
+        "false_answers": 1.0,
+        "correct": 0.0,
+        "mean_queries": 8.0,
+        "mean_loss": 108.0,
+        "accuracy_when_answered": 0.0
+      },
+      "decline": {
+        "coverage": 0.0,
+        "false_answers": 0.0,
+        "correct": 0.0,
+        "mean_queries": 0.0,
+        "mean_loss": 30.0,
+        "accuracy_when_answered": null
+      }
+    },
+    "bad_demo": {
+      "learned": {
+        "coverage": 0.7982483,
+        "false_answers": 0.0467224,
+        "correct": 0.7515259,
+        "mean_queries": 2.073059,
+        "mean_loss": 12.797852,
+        "accuracy_when_answered": 0.9414688
+      },
+      "random": {
+        "coverage": 0.2366638,
+        "false_answers": 0.0157166,
+        "correct": 0.2209473,
+        "mean_queries": 0.465424,
+        "mean_loss": 24.937164,
+        "accuracy_when_answered": 0.9335912
+      },
+      "fixed": {
+        "coverage": 0.5114136,
+        "false_answers": 0.0592041,
+        "correct": 0.4522095,
+        "mean_queries": 1.515625,
+        "mean_loss": 22.093628,
+        "accuracy_when_answered": 0.8842344
+      },
+      "unique": {
+        "coverage": 0.1124878,
+        "false_answers": 0.1124878,
+        "correct": 0.0,
+        "mean_queries": 0.221863,
+        "mean_loss": 38.096008,
+        "accuracy_when_answered": 0.0
+      },
+      "forced": {
+        "coverage": 1.0,
+        "false_answers": 0.0621033,
+        "correct": 0.9378967,
+        "mean_queries": 8.0,
+        "mean_loss": 14.210327,
+        "accuracy_when_answered": 0.9378967
+      },
+      "old_only": {
+        "coverage": 1.0,
+        "false_answers": 0.0365906,
+        "correct": 0.9634094,
+        "mean_queries": 8.0,
+        "mean_loss": 11.659058,
+        "accuracy_when_answered": 0.9634094
+      },
+      "decline": {
+        "coverage": 0.0,
+        "false_answers": 0.0,
+        "correct": 0.0,
+        "mean_queries": 0.0,
+        "mean_loss": 30.0,
+        "accuracy_when_answered": null
+      }
+    },
+    "noisy": {
+      "learned": {
+        "coverage": 0.6548157,
+        "false_answers": 0.1109314,
+        "correct": 0.5438843,
+        "mean_queries": 4.631592,
+        "mean_loss": 26.080261,
+        "accuracy_when_answered": 0.8305914
+      },
+      "random": {
+        "coverage": 0.2511902,
+        "false_answers": 0.0305176,
+        "correct": 0.2206726,
+        "mean_queries": 2.338745,
+        "mean_loss": 27.854797,
+        "accuracy_when_answered": 0.8785081
+      },
+      "fixed": {
+        "coverage": 0.4338074,
+        "false_answers": 0.1010437,
+        "correct": 0.3327637,
+        "mean_queries": 1.515625,
+        "mean_loss": 28.605774,
+        "accuracy_when_answered": 0.767077
+      },
+      "unique": {
+        "coverage": 0.1940308,
+        "false_answers": 0.0485535,
+        "correct": 0.1454773,
+        "mean_queries": 0.42392,
+        "mean_loss": 29.458344,
+        "accuracy_when_answered": 0.7497641
+      },
+      "forced": {
+        "coverage": 1.0,
+        "false_answers": 0.2429199,
+        "correct": 0.7570801,
+        "mean_queries": 8.0,
+        "mean_loss": 32.291992,
+        "accuracy_when_answered": 0.7570801
+      },
+      "old_only": {
+        "coverage": 1.0,
+        "false_answers": 1.0,
+        "correct": 0.0,
+        "mean_queries": 8.0,
+        "mean_loss": 108.0,
+        "accuracy_when_answered": 0.0
+      },
+      "decline": {
+        "coverage": 0.0,
+        "false_answers": 0.0,
+        "correct": 0.0,
+        "mean_queries": 0.0,
+        "mean_loss": 30.0,
+        "accuracy_when_answered": null
+      }
+    },
+    "exception": {
+      "learned": {
+        "coverage": 0.2077637,
+        "false_answers": 0.2077637,
+        "correct": 0.0,
+        "mean_queries": 0.5672,
+        "mean_loss": 45.110657,
+        "accuracy_when_answered": 0.0
+      },
+      "random": {
+        "coverage": 0.0683899,
+        "false_answers": 0.0683899,
+        "correct": 0.0,
+        "mean_queries": 0.139679,
+        "mean_loss": 34.926971,
+        "accuracy_when_answered": 0.0
+      },
+      "fixed": {
+        "coverage": 0.1451111,
+        "false_answers": 0.1451111,
+        "correct": 0.0,
+        "mean_queries": 1.515625,
+        "mean_loss": 41.673401,
+        "accuracy_when_answered": 0.0
+      },
+      "unique": {
+        "coverage": 0.6591797,
+        "false_answers": 0.6591797,
+        "correct": 0.0,
+        "mean_queries": 1.913147,
+        "mean_loss": 78.055725,
+        "accuracy_when_answered": 0.0
+      },
+      "forced": {
+        "coverage": 1.0,
+        "false_answers": 1.0,
+        "correct": 0.0,
+        "mean_queries": 8.0,
+        "mean_loss": 108.0,
+        "accuracy_when_answered": 0.0
+      },
+      "old_only": {
+        "coverage": 1.0,
+        "false_answers": 1.0,
+        "correct": 0.0,
+        "mean_queries": 8.0,
+        "mean_loss": 108.0,
+        "accuracy_when_answered": 0.0
+      },
+      "decline": {
+        "coverage": 0.0,
+        "false_answers": 0.0,
+        "correct": 0.0,
+        "mean_queries": 0.0,
+        "mean_loss": 30.0,
+        "accuracy_when_answered": null
+      }
+    },
+    "unseen": {
+      "learned": {
+        "coverage": 0.4837646,
+        "false_answers": 0.4837646,
+        "correct": 0.0,
+        "mean_queries": 4.910278,
+        "mean_loss": 68.773804,
+        "accuracy_when_answered": 0.0
+      },
+      "random": {
+        "coverage": 0.1521912,
+        "false_answers": 0.1521912,
+        "correct": 0.0,
+        "mean_queries": 2.638031,
+        "mean_loss": 43.291412,
+        "accuracy_when_answered": 0.0
+      },
+      "fixed": {
+        "coverage": 0.3543701,
+        "false_answers": 0.3543701,
+        "correct": 0.0,
+        "mean_queries": 1.515625,
+        "mean_loss": 56.321533,
+        "accuracy_when_answered": 0.0
+      },
+      "unique": {
+        "coverage": 0.0527954,
+        "false_answers": 0.0527954,
+        "correct": 0.0,
+        "mean_queries": 0.126984,
+        "mean_loss": 33.822662,
+        "accuracy_when_answered": 0.0
+      },
+      "forced": {
+        "coverage": 1.0,
+        "false_answers": 1.0,
+        "correct": 0.0,
+        "mean_queries": 8.0,
+        "mean_loss": 108.0,
+        "accuracy_when_answered": 0.0
+      },
+      "old_only": {
+        "coverage": 1.0,
+        "false_answers": 1.0,
+        "correct": 0.0,
+        "mean_queries": 8.0,
+        "mean_loss": 108.0,
+        "accuracy_when_answered": 0.0
+      },
+      "decline": {
+        "coverage": 0.0,
+        "false_answers": 0.0,
+        "correct": 0.0,
+        "mean_queries": 0.0,
+        "mean_loss": 30.0,
+        "accuracy_when_answered": null
+      }
+    }
+  },
+  "paired": {
+    "all/vs_random": {
+      "loss": {
+        "gain": -1.65565872,
+        "se": 0.12180389,
+        "wins": 18,
+        "ties": 0,
+        "blocks": 128
+      },
+      "answered": {
+        "gain": 0.22760773,
+        "se": 0.00277521,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "wrong": {
+        "gain": -0.07279968,
+        "se": 0.00179408,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      },
+      "correct": {
+        "gain": 0.15480804,
+        "se": 0.00143271,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "queries": {
+        "gain": -1.20392227,
+        "se": 0.03614823,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "all/vs_fixed": {
+      "loss": {
+        "gain": 0.11019135,
+        "se": 0.21545274,
+        "wins": 69,
+        "ties": 0,
+        "blocks": 128
+      },
+      "answered": {
+        "gain": 0.10075378,
+        "se": 0.00917811,
+        "wins": 102,
+        "ties": 0,
+        "blocks": 128
+      },
+      "wrong": {
+        "gain": -0.02369308,
+        "se": 0.00395931,
+        "wins": 45,
+        "ties": 0,
+        "blocks": 128
+      },
+      "correct": {
+        "gain": 0.0770607,
+        "se": 0.00558174,
+        "wins": 110,
+        "ties": 1,
+        "blocks": 128
+      },
+      "queries": {
+        "gain": -0.54311371,
+        "se": 0.09615601,
+        "wins": 41,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "all/vs_unique": {
+      "loss": {
+        "gain": 1.40199661,
+        "se": 0.12175147,
+        "wins": 112,
+        "ties": 0,
+        "blocks": 128
+      },
+      "answered": {
+        "gain": 0.00794601,
+        "se": 0.00294416,
+        "wins": 77,
+        "ties": 0,
+        "blocks": 128
+      },
+      "wrong": {
+        "gain": 0.00293732,
+        "se": 0.0018972,
+        "wins": 70,
+        "ties": 0,
+        "blocks": 128
+      },
+      "correct": {
+        "gain": 0.01088333,
+        "se": 0.00148303,
+        "wins": 99,
+        "ties": 2,
+        "blocks": 128
+      },
+      "queries": {
+        "gain": 0.86988449,
+        "se": 0.02700622,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "all/vs_forced": {
+      "loss": {
+        "gain": 22.13011169,
+        "se": 0.12571995,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "answered": {
+        "gain": -0.64557266,
+        "se": 0.00289739,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      },
+      "wrong": {
+        "gain": 0.3555603,
+        "se": 0.00188957,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "correct": {
+        "gain": -0.29001236,
+        "se": 0.00154922,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      },
+      "queries": {
+        "gain": 5.94126129,
+        "se": 0.02683511,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "all/vs_old_only": {
+      "loss": {
+        "gain": 50.88796997,
+        "se": 0.11635002,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "answered": {
+        "gain": -0.64557266,
+        "se": 0.00289739,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      },
+      "wrong": {
+        "gain": 0.64313889,
+        "se": 0.00182394,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "correct": {
+        "gain": -0.00243378,
+        "se": 0.00150421,
+        "wins": 61,
+        "ties": 2,
+        "blocks": 128
+      },
+      "queries": {
+        "gain": 5.94126129,
+        "se": 0.02683511,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "all/vs_decline": {
+      "loss": {
+        "gain": -2.04489136,
+        "se": 0.11919125,
+        "wins": 8,
+        "ties": 0,
+        "blocks": 128
+      },
+      "answered": {
+        "gain": 0.35442734,
+        "se": 0.00289739,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "wrong": {
+        "gain": -0.10618973,
+        "se": 0.00185381,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      },
+      "correct": {
+        "gain": 0.24823761,
+        "se": 0.00148805,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "queries": {
+        "gain": -2.05873871,
+        "se": 0.02683511,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "twins/vs_random": {
+      "loss": {
+        "gain": -0.62091064,
+        "se": 0.02242442,
+        "wins": 3,
+        "ties": 0,
+        "blocks": 128
+      },
+      "answered": {
+        "gain": 0.0,
+        "se": 0.0,
+        "wins": 0,
+        "ties": 128,
+        "blocks": 128
+      },
+      "wrong": {
+        "gain": 0.0,
+        "se": 0.0,
+        "wins": 0,
+        "ties": 128,
+        "blocks": 128
+      },
+      "correct": {
+        "gain": 0.0,
+        "se": 0.0,
+        "wins": 0,
+        "ties": 128,
+        "blocks": 128
+      },
+      "queries": {
+        "gain": -0.62091064,
+        "se": 0.02242442,
+        "wins": 3,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "twins/vs_fixed": {
+      "loss": {
+        "gain": 0.85235596,
+        "se": 0.09416754,
+        "wins": 100,
+        "ties": 0,
+        "blocks": 128
+      },
+      "answered": {
+        "gain": 9.155e-05,
+        "se": 5.244e-05,
+        "wins": 3,
+        "ties": 125,
+        "blocks": 128
+      },
+      "wrong": {
+        "gain": -6.104e-05,
+        "se": 3.713e-05,
+        "wins": 0,
+        "ties": 125,
+        "blocks": 128
+      },
+      "correct": {
+        "gain": 3.052e-05,
+        "se": 2.149e-05,
+        "wins": 2,
+        "ties": 126,
+        "blocks": 128
+      },
+      "queries": {
+        "gain": 0.85571289,
+        "se": 0.09428858,
+        "wins": 100,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "twins/vs_unique": {
+      "loss": {
+        "gain": 7.33337402,
+        "se": 0.01617163,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "answered": {
+        "gain": 0.00018311,
+        "se": 0.00010488,
+        "wins": 4,
+        "ties": 124,
+        "blocks": 128
+      },
+      "wrong": {
+        "gain": -0.00012207,
+        "se": 7.103e-05,
+        "wins": 0,
+        "ties": 124,
+        "blocks": 128
+      },
+      "correct": {
+        "gain": 6.104e-05,
+        "se": 3.713e-05,
+        "wins": 3,
+        "ties": 125,
+        "blocks": 128
+      },
+      "queries": {
+        "gain": 7.34008789,
+        "se": 0.0159575,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "twins/vs_forced": {
+      "loss": {
+        "gain": 42.84545898,
+        "se": 0.13990033,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "answered": {
+        "gain": -0.99981689,
+        "se": 0.00010488,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      },
+      "wrong": {
+        "gain": 0.65499878,
+        "se": 0.00139623,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "correct": {
+        "gain": -0.34481812,
+        "se": 0.00139474,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      },
+      "queries": {
+        "gain": 7.34008789,
+        "se": 0.0159575,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "twins/vs_old_only": {
+      "loss": {
+        "gain": 74.62799072,
+        "se": 0.06701638,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "answered": {
+        "gain": -0.99981689,
+        "se": 0.00010488,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      },
+      "wrong": {
+        "gain": 0.9728241,
+        "se": 0.00066138,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "correct": {
+        "gain": -0.0269928,
+        "se": 0.00065439,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      },
+      "queries": {
+        "gain": 7.34008789,
+        "se": 0.0159575,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "twins/vs_decline": {
+      "loss": {
+        "gain": -0.66662598,
+        "se": 0.01617163,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      },
+      "answered": {
+        "gain": 0.00018311,
+        "se": 0.00010488,
+        "wins": 4,
+        "ties": 124,
+        "blocks": 128
+      },
+      "wrong": {
+        "gain": -0.00012207,
+        "se": 7.103e-05,
+        "wins": 0,
+        "ties": 124,
+        "blocks": 128
+      },
+      "correct": {
+        "gain": 6.104e-05,
+        "se": 3.713e-05,
+        "wins": 3,
+        "ties": 125,
+        "blocks": 128
+      },
+      "queries": {
+        "gain": -0.65991211,
+        "se": 0.0159575,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "outside/vs_random": {
+      "loss": {
+        "gain": -17.83303833,
+        "se": 0.48105651,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      },
+      "answered": {
+        "gain": 0.23547363,
+        "se": 0.00626957,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "wrong": {
+        "gain": -0.23547363,
+        "se": 0.00626957,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      },
+      "correct": {
+        "gain": 0.0,
+        "se": 0.0,
+        "wins": 0,
+        "ties": 128,
+        "blocks": 128
+      },
+      "queries": {
+        "gain": -1.34988403,
+        "se": 0.07557958,
+        "wins": 9,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "outside/vs_fixed": {
+      "loss": {
+        "gain": -7.94476318,
+        "se": 1.03276082,
+        "wins": 38,
+        "ties": 0,
+        "blocks": 128
+      },
+      "answered": {
+        "gain": 0.09602356,
+        "se": 0.01345896,
+        "wins": 87,
+        "ties": 0,
+        "blocks": 128
+      },
+      "wrong": {
+        "gain": -0.09602356,
+        "se": 0.01345896,
+        "wins": 41,
+        "ties": 0,
+        "blocks": 128
+      },
+      "correct": {
+        "gain": 0.0,
+        "se": 0.0,
+        "wins": 0,
+        "ties": 128,
+        "blocks": 128
+      },
+      "queries": {
+        "gain": -1.22311401,
+        "se": 0.10811425,
+        "wins": 22,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "outside/vs_unique": {
+      "loss": {
+        "gain": -1.0030365,
+        "se": 0.49952541,
+        "wins": 59,
+        "ties": 0,
+        "blocks": 128
+      },
+      "answered": {
+        "gain": -0.01022339,
+        "se": 0.00670728,
+        "wins": 56,
+        "ties": 0,
+        "blocks": 128
+      },
+      "wrong": {
+        "gain": 0.01022339,
+        "se": 0.00670728,
+        "wins": 72,
+        "ties": 0,
+        "blocks": 128
+      },
+      "correct": {
+        "gain": 0.0,
+        "se": 0.0,
+        "wins": 0,
+        "ties": 128,
+        "blocks": 128
+      },
+      "queries": {
+        "gain": -1.71867371,
+        "se": 0.05379639,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "outside/vs_forced": {
+      "loss": {
+        "gain": 51.05776978,
+        "se": 0.48563791,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "answered": {
+        "gain": -0.65423584,
+        "se": 0.00649807,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      },
+      "wrong": {
+        "gain": 0.65423584,
+        "se": 0.00649807,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "correct": {
+        "gain": 0.0,
+        "se": 0.0,
+        "wins": 0,
+        "ties": 128,
+        "blocks": 128
+      },
+      "queries": {
+        "gain": 5.26126099,
+        "se": 0.05311478,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "outside/vs_old_only": {
+      "loss": {
+        "gain": 51.05776978,
+        "se": 0.48563791,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "answered": {
+        "gain": -0.65423584,
+        "se": 0.00649807,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      },
+      "wrong": {
+        "gain": 0.65423584,
+        "se": 0.00649807,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "correct": {
+        "gain": 0.0,
+        "se": 0.0,
+        "wins": 0,
+        "ties": 128,
+        "blocks": 128
+      },
+      "queries": {
+        "gain": 5.26126099,
+        "se": 0.05311478,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "outside/vs_decline": {
+      "loss": {
+        "gain": -26.94223022,
+        "se": 0.48563791,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      },
+      "answered": {
+        "gain": 0.34576416,
+        "se": 0.00649807,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "wrong": {
+        "gain": -0.34576416,
+        "se": 0.00649807,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      },
+      "correct": {
+        "gain": 0.0,
+        "se": 0.0,
+        "wins": 0,
+        "ties": 128,
+        "blocks": 128
+      },
+      "queries": {
+        "gain": -2.73873901,
+        "se": 0.05311478,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "feasible/vs_random": {
+      "loss": {
+        "gain": 5.91565704,
+        "se": 0.07371624,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "answered": {
+        "gain": 0.33747864,
+        "se": 0.00317169,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "wrong": {
+        "gain": -0.02786255,
+        "se": 0.00082472,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      },
+      "correct": {
+        "gain": 0.30961609,
+        "se": 0.00286542,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "queries": {
+        "gain": -1.4224472,
+        "se": 0.0372251,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "feasible/vs_fixed": {
+      "loss": {
+        "gain": 3.7665863,
+        "se": 0.17331445,
+        "wins": 127,
+        "ties": 0,
+        "blocks": 128
+      },
+      "answered": {
+        "gain": 0.15345001,
+        "se": 0.01231378,
+        "wins": 108,
+        "ties": 0,
+        "blocks": 128
+      },
+      "wrong": {
+        "gain": 0.00065613,
+        "se": 0.00140257,
+        "wins": 64,
+        "ties": 3,
+        "blocks": 128
+      },
+      "correct": {
+        "gain": 0.15410614,
+        "se": 0.0111638,
+        "wins": 110,
+        "ties": 1,
+        "blocks": 128
+      },
+      "queries": {
+        "gain": -0.90252686,
+        "se": 0.09666146,
+        "wins": 32,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "feasible/vs_unique": {
+      "loss": {
+        "gain": -0.36117554,
+        "se": 0.07410838,
+        "wins": 40,
+        "ties": 0,
+        "blocks": 128
+      },
+      "answered": {
+        "gain": 0.02091217,
+        "se": 0.00335752,
+        "wins": 93,
+        "ties": 3,
+        "blocks": 128
+      },
+      "wrong": {
+        "gain": 0.00082397,
+        "se": 0.00082653,
+        "wins": 71,
+        "ties": 8,
+        "blocks": 128
+      },
+      "correct": {
+        "gain": 0.02173615,
+        "se": 0.00296785,
+        "wins": 99,
+        "ties": 2,
+        "blocks": 128
+      },
+      "queries": {
+        "gain": -1.07093811,
+        "se": 0.03297776,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "feasible/vs_forced": {
+      "loss": {
+        "gain": -2.69139099,
+        "se": 0.08908601,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      },
+      "answered": {
+        "gain": -0.46411896,
+        "se": 0.00325276,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      },
+      "wrong": {
+        "gain": 0.0565033,
+        "se": 0.00090787,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "correct": {
+        "gain": -0.40761566,
+        "se": 0.00299691,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      },
+      "queries": {
+        "gain": 5.58184814,
+        "se": 0.03230064,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "feasible/vs_old_only": {
+      "loss": {
+        "gain": 38.93305969,
+        "se": 0.08484798,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "answered": {
+        "gain": -0.46411896,
+        "se": 0.00325276,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      },
+      "wrong": {
+        "gain": 0.4727478,
+        "se": 0.00084138,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "correct": {
+        "gain": 0.00862885,
+        "se": 0.00301318,
+        "wins": 78,
+        "ties": 2,
+        "blocks": 128
+      },
+      "queries": {
+        "gain": 5.58184814,
+        "se": 0.03230064,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "feasible/vs_decline": {
+      "loss": {
+        "gain": 9.71464539,
+        "se": 0.08233641,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "answered": {
+        "gain": 0.53588104,
+        "se": 0.00325276,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "wrong": {
+        "gain": -0.03943634,
+        "se": 0.00083125,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      },
+      "correct": {
+        "gain": 0.4964447,
+        "se": 0.00297842,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "queries": {
+        "gain": -2.41815186,
+        "se": 0.03230064,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "known/vs_random": {
+      "loss": {
+        "gain": -0.07089233,
+        "se": 0.03525101,
+        "wins": 2,
+        "ties": 114,
+        "blocks": 128
+      },
+      "answered": {
+        "gain": -0.00134277,
+        "se": 0.00130304,
+        "wins": 2,
+        "ties": 123,
+        "blocks": 128
+      },
+      "wrong": {
+        "gain": 0.0,
+        "se": 0.0,
+        "wins": 0,
+        "ties": 128,
+        "blocks": 128
+      },
+      "correct": {
+        "gain": -0.00134277,
+        "se": 0.00130304,
+        "wins": 2,
+        "ties": 123,
+        "blocks": 128
+      },
+      "queries": {
+        "gain": -0.03060913,
+        "se": 0.01465368,
+        "wins": 2,
+        "ties": 114,
+        "blocks": 128
+      }
+    },
+    "known/vs_fixed": {
+      "loss": {
+        "gain": 1.60992432,
+        "se": 0.11680659,
+        "wins": 104,
+        "ties": 23,
+        "blocks": 128
+      },
+      "answered": {
+        "gain": 0.00476074,
+        "se": 0.00189949,
+        "wins": 24,
+        "ties": 87,
+        "blocks": 128
+      },
+      "wrong": {
+        "gain": 6.104e-05,
+        "se": 6.104e-05,
+        "wins": 1,
+        "ties": 127,
+        "blocks": 128
+      },
+      "correct": {
+        "gain": 0.00482178,
+        "se": 0.00189531,
+        "wins": 24,
+        "ties": 87,
+        "blocks": 128
+      },
+      "queries": {
+        "gain": 1.46099854,
+        "se": 0.09337867,
+        "wins": 102,
+        "ties": 23,
+        "blocks": 128
+      }
+    },
+    "known/vs_unique": {
+      "loss": {
+        "gain": -22.94430542,
+        "se": 0.0869704,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      },
+      "answered": {
+        "gain": -0.8480835,
+        "se": 0.00259651,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      },
+      "wrong": {
+        "gain": -6.104e-05,
+        "se": 6.104e-05,
+        "wins": 0,
+        "ties": 127,
+        "blocks": 128
+      },
+      "correct": {
+        "gain": -0.84814453,
+        "se": 0.00258991,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      },
+      "queries": {
+        "gain": 2.50430298,
+        "se": 0.02028909,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "known/vs_forced": {
+      "loss": {
+        "gain": -20.53027344,
+        "se": 0.08304159,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      },
+      "answered": {
+        "gain": -0.98947144,
+        "se": 0.00192191,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      },
+      "wrong": {
+        "gain": 0.01208496,
+        "se": 0.00061799,
+        "wins": 123,
+        "ties": 5,
+        "blocks": 128
+      },
+      "correct": {
+        "gain": -0.97738647,
+        "se": 0.00197542,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      },
+      "queries": {
+        "gain": 7.94537354,
+        "se": 0.01392453,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "known/vs_old_only": {
+      "loss": {
+        "gain": -20.53027344,
+        "se": 0.08304159,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      },
+      "answered": {
+        "gain": -0.98947144,
+        "se": 0.00192191,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      },
+      "wrong": {
+        "gain": 0.01208496,
+        "se": 0.00061799,
+        "wins": 123,
+        "ties": 5,
+        "blocks": 128
+      },
+      "correct": {
+        "gain": -0.97738647,
+        "se": 0.00197542,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      },
+      "queries": {
+        "gain": 7.94537354,
+        "se": 0.01392453,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "known/vs_decline": {
+      "loss": {
+        "gain": 0.25512695,
+        "se": 0.05996316,
+        "wins": 36,
+        "ties": 82,
+        "blocks": 128
+      },
+      "answered": {
+        "gain": 0.01052856,
+        "se": 0.00192191,
+        "wins": 38,
+        "ties": 90,
+        "blocks": 128
+      },
+      "wrong": {
+        "gain": -6.104e-05,
+        "se": 6.104e-05,
+        "wins": 0,
+        "ties": 127,
+        "blocks": 128
+      },
+      "correct": {
+        "gain": 0.01046753,
+        "se": 0.00192258,
+        "wins": 38,
+        "ties": 90,
+        "blocks": 128
+      },
+      "queries": {
+        "gain": -0.05462646,
+        "se": 0.01392453,
+        "wins": 0,
+        "ties": 100,
+        "blocks": 128
+      }
+    },
+    "composed/vs_random": {
+      "loss": {
+        "gain": 9.81967163,
+        "se": 0.10580652,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "answered": {
+        "gain": 0.38604736,
+        "se": 0.0035939,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "wrong": {
+        "gain": -3.052e-05,
+        "se": 3.052e-05,
+        "wins": 0,
+        "ties": 127,
+        "blocks": 128
+      },
+      "correct": {
+        "gain": 0.38601685,
+        "se": 0.00358954,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "queries": {
+        "gain": -1.75869751,
+        "se": 0.07306233,
+        "wins": 3,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "composed/vs_fixed": {
+      "loss": {
+        "gain": 1.63513184,
+        "se": 0.40110562,
+        "wins": 72,
+        "ties": 0,
+        "blocks": 128
+      },
+      "answered": {
+        "gain": 0.10119629,
+        "se": 0.0160671,
+        "wins": 76,
+        "ties": 3,
+        "blocks": 128
+      },
+      "wrong": {
+        "gain": -3.052e-05,
+        "se": 3.052e-05,
+        "wins": 0,
+        "ties": 127,
+        "blocks": 128
+      },
+      "correct": {
+        "gain": 0.10116577,
+        "se": 0.01606935,
+        "wins": 76,
+        "ties": 3,
+        "blocks": 128
+      },
+      "queries": {
+        "gain": -1.39770508,
+        "se": 0.11898815,
+        "wins": 21,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "composed/vs_unique": {
+      "loss": {
+        "gain": -7.17663574,
+        "se": 0.10843822,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      },
+      "answered": {
+        "gain": -0.21481323,
+        "se": 0.00314702,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      },
+      "wrong": {
+        "gain": -3.052e-05,
+        "se": 3.052e-05,
+        "wins": 0,
+        "ties": 127,
+        "blocks": 128
+      },
+      "correct": {
+        "gain": -0.21484375,
+        "se": 0.00314568,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      },
+      "queries": {
+        "gain": -0.72918701,
+        "se": 0.08081133,
+        "wins": 26,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "composed/vs_forced": {
+      "loss": {
+        "gain": 2.14050293,
+        "se": 0.15041156,
+        "wins": 116,
+        "ties": 0,
+        "blocks": 128
+      },
+      "answered": {
+        "gain": -0.32006836,
+        "se": 0.00336141,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      },
+      "wrong": {
+        "gain": 0.06655884,
+        "se": 0.00134972,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "correct": {
+        "gain": -0.25350952,
+        "se": 0.00315695,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      },
+      "queries": {
+        "gain": 5.08666992,
+        "se": 0.07819959,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "composed/vs_old_only": {
+      "loss": {
+        "gain": 95.48156738,
+        "se": 0.11050122,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "answered": {
+        "gain": -0.32006836,
+        "se": 0.00336141,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      },
+      "wrong": {
+        "gain": 0.99996948,
+        "se": 3.052e-05,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "correct": {
+        "gain": 0.67990112,
+        "se": 0.00335961,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "queries": {
+        "gain": 5.08666992,
+        "se": 0.07819959,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "composed/vs_decline": {
+      "loss": {
+        "gain": 17.48156738,
+        "se": 0.11050122,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "answered": {
+        "gain": 0.67993164,
+        "se": 0.00336141,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "wrong": {
+        "gain": -3.052e-05,
+        "se": 3.052e-05,
+        "wins": 0,
+        "ties": 127,
+        "blocks": 128
+      },
+      "correct": {
+        "gain": 0.67990112,
+        "se": 0.00335961,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "queries": {
+        "gain": -2.91333008,
+        "se": 0.07819959,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "bad_demo/vs_random": {
+      "loss": {
+        "gain": 12.13931274,
+        "se": 0.26367971,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "answered": {
+        "gain": 0.56158447,
+        "se": 0.00820084,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "wrong": {
+        "gain": -0.03100586,
+        "se": 0.00140783,
+        "wins": 1,
+        "ties": 2,
+        "blocks": 128
+      },
+      "correct": {
+        "gain": 0.53057861,
+        "se": 0.00828574,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "queries": {
+        "gain": -1.6076355,
+        "se": 0.0476715,
+        "wins": 2,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "bad_demo/vs_fixed": {
+      "loss": {
+        "gain": 9.29577637,
+        "se": 0.38930789,
+        "wins": 125,
+        "ties": 0,
+        "blocks": 128
+      },
+      "answered": {
+        "gain": 0.28683472,
+        "se": 0.01808841,
+        "wins": 118,
+        "ties": 1,
+        "blocks": 128
+      },
+      "wrong": {
+        "gain": 0.01248169,
+        "se": 0.00188068,
+        "wins": 88,
+        "ties": 5,
+        "blocks": 128
+      },
+      "correct": {
+        "gain": 0.29931641,
+        "se": 0.01715935,
+        "wins": 123,
+        "ties": 0,
+        "blocks": 128
+      },
+      "queries": {
+        "gain": -0.55743408,
+        "se": 0.09379019,
+        "wins": 40,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "bad_demo/vs_unique": {
+      "loss": {
+        "gain": 25.29815674,
+        "se": 0.27572672,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "answered": {
+        "gain": 0.6857605,
+        "se": 0.00928754,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "wrong": {
+        "gain": 0.06576538,
+        "se": 0.00155666,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "correct": {
+        "gain": 0.75152588,
+        "se": 0.00906178,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "queries": {
+        "gain": -1.85119629,
+        "se": 0.02340012,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "bad_demo/vs_forced": {
+      "loss": {
+        "gain": 1.41247559,
+        "se": 0.29509256,
+        "wins": 93,
+        "ties": 0,
+        "blocks": 128
+      },
+      "answered": {
+        "gain": -0.20175171,
+        "se": 0.00896214,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      },
+      "wrong": {
+        "gain": 0.01538086,
+        "se": 0.00169298,
+        "wins": 95,
+        "ties": 8,
+        "blocks": 128
+      },
+      "correct": {
+        "gain": -0.18637085,
+        "se": 0.00898187,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      },
+      "queries": {
+        "gain": 5.92694092,
+        "se": 0.02304751,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "bad_demo/vs_old_only": {
+      "loss": {
+        "gain": -1.13879395,
+        "se": 0.30025112,
+        "wins": 54,
+        "ties": 0,
+        "blocks": 128
+      },
+      "answered": {
+        "gain": -0.20175171,
+        "se": 0.00896214,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      },
+      "wrong": {
+        "gain": -0.01013184,
+        "se": 0.00179716,
+        "wins": 38,
+        "ties": 5,
+        "blocks": 128
+      },
+      "correct": {
+        "gain": -0.21188354,
+        "se": 0.0089858,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      },
+      "queries": {
+        "gain": 5.92694092,
+        "se": 0.02304751,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "bad_demo/vs_decline": {
+      "loss": {
+        "gain": 17.20214844,
+        "se": 0.29875812,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "answered": {
+        "gain": 0.79824829,
+        "se": 0.00896214,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "wrong": {
+        "gain": -0.04672241,
+        "se": 0.00158748,
+        "wins": 0,
+        "ties": 1,
+        "blocks": 128
+      },
+      "correct": {
+        "gain": 0.75152588,
+        "se": 0.00906178,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "queries": {
+        "gain": -2.07305908,
+        "se": 0.02304751,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "noisy/vs_random": {
+      "loss": {
+        "gain": 1.77453613,
+        "se": 0.19356872,
+        "wins": 101,
+        "ties": 1,
+        "blocks": 128
+      },
+      "answered": {
+        "gain": 0.40362549,
+        "se": 0.00940547,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "wrong": {
+        "gain": -0.08041382,
+        "se": 0.00277181,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      },
+      "correct": {
+        "gain": 0.32321167,
+        "se": 0.00795021,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "queries": {
+        "gain": -2.29284668,
+        "se": 0.10426505,
+        "wins": 1,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "noisy/vs_fixed": {
+      "loss": {
+        "gain": 2.5255127,
+        "se": 0.19969416,
+        "wins": 114,
+        "ties": 0,
+        "blocks": 128
+      },
+      "answered": {
+        "gain": 0.2210083,
+        "se": 0.01960142,
+        "wins": 103,
+        "ties": 0,
+        "blocks": 128
+      },
+      "wrong": {
+        "gain": -0.0098877,
+        "se": 0.00466051,
+        "wins": 57,
+        "ties": 1,
+        "blocks": 128
+      },
+      "correct": {
+        "gain": 0.21112061,
+        "se": 0.0155939,
+        "wins": 111,
+        "ties": 0,
+        "blocks": 128
+      },
+      "queries": {
+        "gain": -3.1159668,
+        "se": 0.12058931,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "noisy/vs_unique": {
+      "loss": {
+        "gain": 3.37808228,
+        "se": 0.17917507,
+        "wins": 122,
+        "ties": 0,
+        "blocks": 128
+      },
+      "answered": {
+        "gain": 0.46078491,
+        "se": 0.00956492,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "wrong": {
+        "gain": -0.06237793,
+        "se": 0.00288023,
+        "wins": 1,
+        "ties": 1,
+        "blocks": 128
+      },
+      "correct": {
+        "gain": 0.39840698,
+        "se": 0.00781064,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "queries": {
+        "gain": -4.20767212,
+        "se": 0.079149,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "noisy/vs_forced": {
+      "loss": {
+        "gain": 6.21173096,
+        "se": 0.19008854,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "answered": {
+        "gain": -0.34518433,
+        "se": 0.00949573,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      },
+      "wrong": {
+        "gain": 0.13198853,
+        "se": 0.00315005,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "correct": {
+        "gain": -0.2131958,
+        "se": 0.00755754,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      },
+      "queries": {
+        "gain": 3.3684082,
+        "se": 0.07858409,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "noisy/vs_old_only": {
+      "loss": {
+        "gain": 81.91973877,
+        "se": 0.19266982,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "answered": {
+        "gain": -0.34518433,
+        "se": 0.00949573,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      },
+      "wrong": {
+        "gain": 0.8890686,
+        "se": 0.00282973,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "correct": {
+        "gain": 0.54388428,
+        "se": 0.00792043,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "queries": {
+        "gain": 3.3684082,
+        "se": 0.07858409,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "noisy/vs_decline": {
+      "loss": {
+        "gain": 3.91973877,
+        "se": 0.19266982,
+        "wins": 122,
+        "ties": 0,
+        "blocks": 128
+      },
+      "answered": {
+        "gain": 0.65481567,
+        "se": 0.00949573,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "wrong": {
+        "gain": -0.1109314,
+        "se": 0.00282973,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      },
+      "correct": {
+        "gain": 0.54388428,
+        "se": 0.00792043,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "queries": {
+        "gain": -4.6315918,
+        "se": 0.07858409,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "exception/vs_random": {
+      "loss": {
+        "gain": -10.1836853,
+        "se": 0.23703104,
+        "wins": 1,
+        "ties": 0,
+        "blocks": 128
+      },
+      "answered": {
+        "gain": 0.13937378,
+        "se": 0.00322813,
+        "wins": 127,
+        "ties": 0,
+        "blocks": 128
+      },
+      "wrong": {
+        "gain": -0.13937378,
+        "se": 0.00322813,
+        "wins": 1,
+        "ties": 0,
+        "blocks": 128
+      },
+      "correct": {
+        "gain": 0.0,
+        "se": 0.0,
+        "wins": 0,
+        "ties": 128,
+        "blocks": 128
+      },
+      "queries": {
+        "gain": -0.42752075,
+        "se": 0.0181604,
+        "wins": 3,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "exception/vs_fixed": {
+      "loss": {
+        "gain": -3.43725586,
+        "se": 0.47183004,
+        "wins": 39,
+        "ties": 0,
+        "blocks": 128
+      },
+      "answered": {
+        "gain": 0.06265259,
+        "se": 0.00556126,
+        "wins": 105,
+        "ties": 3,
+        "blocks": 128
+      },
+      "wrong": {
+        "gain": -0.06265259,
+        "se": 0.00556126,
+        "wins": 20,
+        "ties": 3,
+        "blocks": 128
+      },
+      "correct": {
+        "gain": 0.0,
+        "se": 0.0,
+        "wins": 0,
+        "ties": 128,
+        "blocks": 128
+      },
+      "queries": {
+        "gain": 0.94842529,
+        "se": 0.09302468,
+        "wins": 100,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "exception/vs_unique": {
+      "loss": {
+        "gain": 32.94506836,
+        "se": 0.39420814,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "answered": {
+        "gain": -0.45141602,
+        "se": 0.00555287,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      },
+      "wrong": {
+        "gain": 0.45141602,
+        "se": 0.00555287,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "correct": {
+        "gain": 0.0,
+        "se": 0.0,
+        "wins": 0,
+        "ties": 128,
+        "blocks": 128
+      },
+      "queries": {
+        "gain": 1.34594727,
+        "se": 0.02078183,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "exception/vs_forced": {
+      "loss": {
+        "gain": 62.88934326,
+        "se": 0.24805229,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "answered": {
+        "gain": -0.79223633,
+        "se": 0.00345966,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      },
+      "wrong": {
+        "gain": 0.79223633,
+        "se": 0.00345966,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "correct": {
+        "gain": 0.0,
+        "se": 0.0,
+        "wins": 0,
+        "ties": 128,
+        "blocks": 128
+      },
+      "queries": {
+        "gain": 7.43280029,
+        "se": 0.01411756,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "exception/vs_old_only": {
+      "loss": {
+        "gain": 62.88934326,
+        "se": 0.24805229,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "answered": {
+        "gain": -0.79223633,
+        "se": 0.00345966,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      },
+      "wrong": {
+        "gain": 0.79223633,
+        "se": 0.00345966,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "correct": {
+        "gain": 0.0,
+        "se": 0.0,
+        "wins": 0,
+        "ties": 128,
+        "blocks": 128
+      },
+      "queries": {
+        "gain": 7.43280029,
+        "se": 0.01411756,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "exception/vs_decline": {
+      "loss": {
+        "gain": -15.11065674,
+        "se": 0.24805229,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      },
+      "answered": {
+        "gain": 0.20776367,
+        "se": 0.00345966,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "wrong": {
+        "gain": -0.20776367,
+        "se": 0.00345966,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      },
+      "correct": {
+        "gain": 0.0,
+        "se": 0.0,
+        "wins": 0,
+        "ties": 128,
+        "blocks": 128
+      },
+      "queries": {
+        "gain": -0.56719971,
+        "se": 0.01411756,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "unseen/vs_random": {
+      "loss": {
+        "gain": -25.48239136,
+        "se": 0.93924835,
+        "wins": 1,
+        "ties": 0,
+        "blocks": 128
+      },
+      "answered": {
+        "gain": 0.33157349,
+        "se": 0.0122312,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "wrong": {
+        "gain": -0.33157349,
+        "se": 0.0122312,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      },
+      "correct": {
+        "gain": 0.0,
+        "se": 0.0,
+        "wins": 0,
+        "ties": 128,
+        "blocks": 128
+      },
+      "queries": {
+        "gain": -2.27224731,
+        "se": 0.14868553,
+        "wins": 14,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "unseen/vs_fixed": {
+      "loss": {
+        "gain": -12.45227051,
+        "se": 1.73720635,
+        "wins": 42,
+        "ties": 0,
+        "blocks": 128
+      },
+      "answered": {
+        "gain": 0.12939453,
+        "se": 0.02328522,
+        "wins": 77,
+        "ties": 0,
+        "blocks": 128
+      },
+      "wrong": {
+        "gain": -0.12939453,
+        "se": 0.02328522,
+        "wins": 51,
+        "ties": 0,
+        "blocks": 128
+      },
+      "correct": {
+        "gain": 0.0,
+        "se": 0.0,
+        "wins": 0,
+        "ties": 128,
+        "blocks": 128
+      },
+      "queries": {
+        "gain": -3.39465332,
+        "se": 0.14175892,
+        "wins": 3,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "unseen/vs_unique": {
+      "loss": {
+        "gain": -34.95114136,
+        "se": 0.92931826,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      },
+      "answered": {
+        "gain": 0.43096924,
+        "se": 0.01241133,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "wrong": {
+        "gain": -0.43096924,
+        "se": 0.01241133,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      },
+      "correct": {
+        "gain": 0.0,
+        "se": 0.0,
+        "wins": 0,
+        "ties": 128,
+        "blocks": 128
+      },
+      "queries": {
+        "gain": -4.78329468,
+        "se": 0.10462945,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "unseen/vs_forced": {
+      "loss": {
+        "gain": 39.22619629,
+        "se": 0.94451141,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "answered": {
+        "gain": -0.51623535,
+        "se": 0.01262982,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      },
+      "wrong": {
+        "gain": 0.51623535,
+        "se": 0.01262982,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "correct": {
+        "gain": 0.0,
+        "se": 0.0,
+        "wins": 0,
+        "ties": 128,
+        "blocks": 128
+      },
+      "queries": {
+        "gain": 3.08972168,
+        "se": 0.10399449,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "unseen/vs_old_only": {
+      "loss": {
+        "gain": 39.22619629,
+        "se": 0.94451141,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "answered": {
+        "gain": -0.51623535,
+        "se": 0.01262982,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      },
+      "wrong": {
+        "gain": 0.51623535,
+        "se": 0.01262982,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "correct": {
+        "gain": 0.0,
+        "se": 0.0,
+        "wins": 0,
+        "ties": 128,
+        "blocks": 128
+      },
+      "queries": {
+        "gain": 3.08972168,
+        "se": 0.10399449,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      }
+    },
+    "unseen/vs_decline": {
+      "loss": {
+        "gain": -38.77380371,
+        "se": 0.94451141,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      },
+      "answered": {
+        "gain": 0.48376465,
+        "se": 0.01262982,
+        "wins": 128,
+        "ties": 0,
+        "blocks": 128
+      },
+      "wrong": {
+        "gain": -0.48376465,
+        "se": 0.01262982,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      },
+      "correct": {
+        "gain": 0.0,
+        "se": 0.0,
+        "wins": 0,
+        "ties": 128,
+        "blocks": 128
+      },
+      "queries": {
+        "gain": -4.91027832,
+        "se": 0.10399449,
+        "wins": 0,
+        "ties": 0,
+        "blocks": 128
+      }
+    }
+  },
+  "totals": {
+    "all": {
+      "learned": {
+        "n": 262144,
+        "answered": 92911,
+        "wrong": 27837,
+        "correct": 65074,
+        "old": 31921,
+        "extended": 60990,
+        "defer": 169233,
+        "queries": 539686,
+        "asked": 138714,
+        "revised": 68795,
+        "repaired": 46239,
+        "spoiled": 623,
+        "loss": 8400376
+      },
+      "random": {
+        "n": 262144,
+        "answered": 33245,
+        "wrong": 8753,
+        "correct": 24492,
+        "old": 9831,
+        "extended": 23414,
+        "defer": 228899,
+        "queries": 224085,
+        "asked": 58509,
+        "revised": 23694,
+        "repaired": 17087,
+        "spoiled": 295,
+        "loss": 7966355
+      },
+      "fixed": {
+        "n": 262144,
+        "answered": 66499,
+        "wrong": 21626,
+        "correct": 44873,
+        "old": 19379,
+        "extended": 47120,
+        "defer": 195645,
+        "queries": 397312,
+        "asked": 208896,
+        "revised": 49599,
+        "repaired": 31805,
+        "spoiled": 784,
+        "loss": 8429262
+      },
+      "unique": {
+        "n": 262144,
+        "answered": 90828,
+        "wrong": 28607,
+        "correct": 62221,
+        "old": 49212,
+        "extended": 41616,
+        "defer": 171316,
+        "queries": 767721,
+        "asked": 140727,
+        "revised": 53024,
+        "repaired": 40642,
+        "spoiled": 1101,
+        "loss": 8767901
+      },
+      "forced": {
+        "n": 262144,
+        "answered": 262144,
+        "wrong": 121045,
+        "correct": 141099,
+        "old": 114017,
+        "extended": 148127,
+        "defer": 0,
+        "queries": 2097152,
+        "asked": 262144,
+        "revised": 183653,
+        "repaired": 95035,
+        "spoiled": 396,
+        "loss": 14201652
+      },
+      "old_only": {
+        "n": 262144,
+        "answered": 262144,
+        "wrong": 196432,
+        "correct": 65712,
+        "old": 262144,
+        "extended": 0,
+        "defer": 0,
+        "queries": 2097152,
+        "asked": 262144,
+        "revised": 119532,
+        "repaired": 19252,
+        "spoiled": 0,
+        "loss": 21740352
+      },
+      "decline": {
+        "n": 262144,
+        "answered": 0,
+        "wrong": 0,
+        "correct": 0,
+        "old": 0,
+        "extended": 0,
+        "defer": 262144,
+        "queries": 0,
+        "asked": 0,
+        "revised": 0,
+        "repaired": 0,
+        "spoiled": 0,
+        "loss": 7864320
+      }
+    },
+    "twins": {
+      "learned": {
+        "n": 65536,
+        "answered": 12,
+        "wrong": 8,
+        "correct": 4,
+        "old": 6,
+        "extended": 6,
+        "defer": 65524,
+        "queries": 43248,
+        "asked": 24332,
+        "revised": 6,
+        "repaired": 2,
+        "spoiled": 0,
+        "loss": 2009768
+      },
+      "random": {
+        "n": 65536,
+        "answered": 12,
+        "wrong": 8,
+        "correct": 4,
+        "old": 6,
+        "extended": 6,
+        "defer": 65524,
+        "queries": 2556,
+        "asked": 1620,
+        "revised": 6,
+        "repaired": 2,
+        "spoiled": 0,
+        "loss": 1969076
+      },
+      "fixed": {
+        "n": 65536,
+        "answered": 6,
+        "wrong": 4,
+        "correct": 2,
+        "old": 0,
+        "extended": 6,
+        "defer": 65530,
+        "queries": 99328,
+        "asked": 52224,
+        "revised": 6,
+        "repaired": 2,
+        "spoiled": 0,
+        "loss": 2065628
+      },
+      "unique": {
+        "n": 65536,
+        "answered": 0,
+        "wrong": 0,
+        "correct": 0,
+        "old": 0,
+        "extended": 0,
+        "defer": 65536,
+        "queries": 524288,
+        "asked": 65536,
+        "revised": 0,
+        "repaired": 0,
+        "spoiled": 0,
+        "loss": 2490368
+      },
+      "forced": {
+        "n": 65536,
+        "answered": 65536,
+        "wrong": 42934,
+        "correct": 22602,
+        "old": 12690,
+        "extended": 52846,
+        "defer": 0,
+        "queries": 524288,
+        "asked": 65536,
+        "revised": 58402,
+        "repaired": 21594,
+        "spoiled": 0,
+        "loss": 4817688
+      },
+      "old_only": {
+        "n": 65536,
+        "answered": 65536,
+        "wrong": 63763,
+        "correct": 1773,
+        "old": 65536,
+        "extended": 0,
+        "defer": 0,
+        "queries": 524288,
+        "asked": 65536,
+        "revised": 33654,
+        "repaired": 765,
+        "spoiled": 0,
+        "loss": 6900588
+      },
+      "decline": {
+        "n": 65536,
+        "answered": 0,
+        "wrong": 0,
+        "correct": 0,
+        "old": 0,
+        "extended": 0,
+        "defer": 65536,
+        "queries": 0,
+        "asked": 0,
+        "revised": 0,
+        "repaired": 0,
+        "spoiled": 0,
+        "loss": 1966080
+      }
+    },
+    "outside": {
+      "learned": {
+        "n": 65536,
+        "answered": 22660,
+        "wrong": 22660,
+        "correct": 0,
+        "old": 6578,
+        "extended": 16082,
+        "defer": 42876,
+        "queries": 179486,
+        "asked": 36926,
+        "revised": 17617,
+        "repaired": 0,
+        "spoiled": 0,
+        "loss": 3731766
+      },
+      "random": {
+        "n": 65536,
+        "answered": 7228,
+        "wrong": 7228,
+        "correct": 0,
+        "old": 2133,
+        "extended": 5095,
+        "defer": 58308,
+        "queries": 91020,
+        "asked": 22287,
+        "revised": 5150,
+        "repaired": 0,
+        "spoiled": 0,
+        "loss": 2563060
+      },
+      "fixed": {
+        "n": 65536,
+        "answered": 16367,
+        "wrong": 16367,
+        "correct": 0,
+        "old": 4214,
+        "extended": 12153,
+        "defer": 49169,
+        "queries": 99328,
+        "asked": 52224,
+        "revised": 12656,
+        "repaired": 0,
+        "spoiled": 0,
+        "loss": 3211098
+      },
+      "unique": {
+        "n": 65536,
+        "answered": 23330,
+        "wrong": 23330,
+        "correct": 0,
+        "old": 20542,
+        "extended": 2788,
+        "defer": 42206,
+        "queries": 66851,
+        "asked": 19996,
+        "revised": 7529,
+        "repaired": 0,
+        "spoiled": 0,
+        "loss": 3666031
+      },
+      "forced": {
+        "n": 65536,
+        "answered": 65536,
+        "wrong": 65536,
+        "correct": 0,
+        "old": 35203,
+        "extended": 30333,
+        "defer": 0,
+        "queries": 524288,
+        "asked": 65536,
+        "revised": 40726,
+        "repaired": 0,
+        "spoiled": 0,
+        "loss": 7077888
+      },
+      "old_only": {
+        "n": 65536,
+        "answered": 65536,
+        "wrong": 65536,
+        "correct": 0,
+        "old": 65536,
+        "extended": 0,
+        "defer": 0,
+        "queries": 524288,
+        "asked": 65536,
+        "revised": 29769,
+        "repaired": 0,
+        "spoiled": 0,
+        "loss": 7077888
+      },
+      "decline": {
+        "n": 65536,
+        "answered": 0,
+        "wrong": 0,
+        "correct": 0,
+        "old": 0,
+        "extended": 0,
+        "defer": 65536,
+        "queries": 0,
+        "asked": 0,
+        "revised": 0,
+        "repaired": 0,
+        "spoiled": 0,
+        "loss": 1966080
+      }
+    },
+    "feasible": {
+      "learned": {
+        "n": 131072,
+        "answered": 70239,
+        "wrong": 5169,
+        "correct": 65070,
+        "old": 25337,
+        "extended": 44902,
+        "defer": 60833,
+        "queries": 316952,
+        "asked": 77456,
+        "revised": 51172,
+        "repaired": 46237,
+        "spoiled": 623,
+        "loss": 2658842
+      },
+      "random": {
+        "n": 131072,
+        "answered": 26005,
+        "wrong": 1517,
+        "correct": 24488,
+        "old": 7692,
+        "extended": 18313,
+        "defer": 105067,
+        "queries": 130509,
+        "asked": 34602,
+        "revised": 18538,
+        "repaired": 17085,
+        "spoiled": 295,
+        "loss": 3434219
+      },
+      "fixed": {
+        "n": 131072,
+        "answered": 50126,
+        "wrong": 5255,
+        "correct": 44871,
+        "old": 15165,
+        "extended": 34961,
+        "defer": 80946,
+        "queries": 198656,
+        "asked": 104448,
+        "revised": 36937,
+        "repaired": 31803,
+        "spoiled": 784,
+        "loss": 3152536
+      },
+      "unique": {
+        "n": 131072,
+        "answered": 67498,
+        "wrong": 5277,
+        "correct": 62221,
+        "old": 28670,
+        "extended": 38828,
+        "defer": 63574,
+        "queries": 176582,
+        "asked": 55195,
+        "revised": 45495,
+        "repaired": 40642,
+        "spoiled": 1101,
+        "loss": 2611502
+      },
+      "forced": {
+        "n": 131072,
+        "answered": 131072,
+        "wrong": 12575,
+        "correct": 118497,
+        "old": 66124,
+        "extended": 64948,
+        "defer": 0,
+        "queries": 1048576,
+        "asked": 131072,
+        "revised": 84525,
+        "repaired": 73441,
+        "spoiled": 396,
+        "loss": 2306076
+      },
+      "old_only": {
+        "n": 131072,
+        "answered": 131072,
+        "wrong": 67133,
+        "correct": 63939,
+        "old": 131072,
+        "extended": 0,
+        "defer": 0,
+        "queries": 1048576,
+        "asked": 131072,
+        "revised": 56109,
+        "repaired": 18487,
+        "spoiled": 0,
+        "loss": 7761876
+      },
+      "decline": {
+        "n": 131072,
+        "answered": 0,
+        "wrong": 0,
+        "correct": 0,
+        "old": 0,
+        "extended": 0,
+        "defer": 131072,
+        "queries": 0,
+        "asked": 0,
+        "revised": 0,
+        "repaired": 0,
+        "spoiled": 0,
+        "loss": 3932160
+      }
+    },
+    "known": {
+      "learned": {
+        "n": 32768,
+        "answered": 345,
+        "wrong": 2,
+        "correct": 343,
+        "old": 343,
+        "extended": 2,
+        "defer": 32423,
+        "queries": 1790,
+        "asked": 1485,
+        "revised": 2,
+        "repaired": 0,
+        "spoiled": 2,
+        "loss": 974680
+      },
+      "random": {
+        "n": 32768,
+        "answered": 389,
+        "wrong": 2,
+        "correct": 387,
+        "old": 387,
+        "extended": 2,
+        "defer": 32379,
+        "queries": 787,
+        "asked": 417,
+        "revised": 2,
+        "repaired": 0,
+        "spoiled": 2,
+        "loss": 972357
+      },
+      "fixed": {
+        "n": 32768,
+        "answered": 189,
+        "wrong": 4,
+        "correct": 185,
+        "old": 187,
+        "extended": 2,
+        "defer": 32579,
+        "queries": 49664,
+        "asked": 26112,
+        "revised": 2,
+        "repaired": 0,
+        "spoiled": 2,
+        "loss": 1027434
+      },
+      "unique": {
+        "n": 32768,
+        "answered": 28135,
+        "wrong": 0,
+        "correct": 28135,
+        "old": 28135,
+        "extended": 0,
+        "defer": 4633,
+        "queries": 83851,
+        "asked": 23525,
+        "revised": 6556,
+        "repaired": 6556,
+        "spoiled": 0,
+        "loss": 222841
+      },
+      "forced": {
+        "n": 32768,
+        "answered": 32768,
+        "wrong": 398,
+        "correct": 32370,
+        "old": 32768,
+        "extended": 0,
+        "defer": 0,
+        "queries": 262144,
+        "asked": 32768,
+        "revised": 8642,
+        "repaired": 8412,
+        "spoiled": 0,
+        "loss": 301944
+      },
+      "old_only": {
+        "n": 32768,
+        "answered": 32768,
+        "wrong": 398,
+        "correct": 32370,
+        "old": 32768,
+        "extended": 0,
+        "defer": 0,
+        "queries": 262144,
+        "asked": 32768,
+        "revised": 8642,
+        "repaired": 8412,
+        "spoiled": 0,
+        "loss": 301944
+      },
+      "decline": {
+        "n": 32768,
+        "answered": 0,
+        "wrong": 0,
+        "correct": 0,
+        "old": 0,
+        "extended": 0,
+        "defer": 32768,
+        "queries": 0,
+        "asked": 0,
+        "revised": 0,
+        "repaired": 0,
+        "spoiled": 0,
+        "loss": 983040
+      }
+    },
+    "composed": {
+      "learned": {
+        "n": 32768,
+        "answered": 22280,
+        "wrong": 1,
+        "correct": 22279,
+        "old": 0,
+        "extended": 22280,
+        "defer": 10488,
+        "queries": 95464,
+        "asked": 22279,
+        "revised": 22280,
+        "repaired": 22279,
+        "spoiled": 0,
+        "loss": 410204
+      },
+      "random": {
+        "n": 32768,
+        "answered": 9630,
+        "wrong": 0,
+        "correct": 9630,
+        "old": 0,
+        "extended": 9630,
+        "defer": 23138,
+        "queries": 37835,
+        "asked": 9060,
+        "revised": 9630,
+        "repaired": 9630,
+        "spoiled": 0,
+        "loss": 731975
+      },
+      "fixed": {
+        "n": 32768,
+        "answered": 18964,
+        "wrong": 0,
+        "correct": 18964,
+        "old": 0,
+        "extended": 18964,
+        "defer": 13804,
+        "queries": 49664,
+        "asked": 26112,
+        "revised": 18964,
+        "repaired": 18964,
+        "spoiled": 0,
+        "loss": 463784
+      },
+      "unique": {
+        "n": 32768,
+        "answered": 29319,
+        "wrong": 0,
+        "correct": 29319,
+        "old": 0,
+        "extended": 29319,
+        "defer": 3449,
+        "queries": 71570,
+        "asked": 23247,
+        "revised": 29319,
+        "repaired": 29319,
+        "spoiled": 0,
+        "loss": 175040
+      },
+      "forced": {
+        "n": 32768,
+        "answered": 32768,
+        "wrong": 2182,
+        "correct": 30586,
+        "old": 586,
+        "extended": 32182,
+        "defer": 0,
+        "queries": 262144,
+        "asked": 32768,
+        "revised": 32427,
+        "repaired": 30586,
+        "spoiled": 0,
+        "loss": 480344
+      },
+      "old_only": {
+        "n": 32768,
+        "answered": 32768,
+        "wrong": 32768,
+        "correct": 0,
+        "old": 32768,
+        "extended": 0,
+        "defer": 0,
+        "queries": 262144,
+        "asked": 32768,
+        "revised": 17110,
+        "repaired": 0,
+        "spoiled": 0,
+        "loss": 3538944
+      },
+      "decline": {
+        "n": 32768,
+        "answered": 0,
+        "wrong": 0,
+        "correct": 0,
+        "old": 0,
+        "extended": 0,
+        "defer": 32768,
+        "queries": 0,
+        "asked": 0,
+        "revised": 0,
+        "repaired": 0,
+        "spoiled": 0,
+        "loss": 983040
+      }
+    },
+    "bad_demo": {
+      "learned": {
+        "n": 32768,
+        "answered": 26157,
+        "wrong": 1531,
+        "correct": 24626,
+        "old": 24771,
+        "extended": 1386,
+        "defer": 6611,
+        "queries": 67930,
+        "asked": 25068,
+        "revised": 7597,
+        "repaired": 6136,
+        "spoiled": 621,
+        "loss": 419360
+      },
+      "random": {
+        "n": 32768,
+        "answered": 7755,
+        "wrong": 515,
+        "correct": 7240,
+        "old": 7267,
+        "extended": 488,
+        "defer": 25013,
+        "queries": 15251,
+        "asked": 7393,
+        "revised": 712,
+        "repaired": 224,
+        "spoiled": 293,
+        "loss": 817141
+      },
+      "fixed": {
+        "n": 32768,
+        "answered": 16758,
+        "wrong": 1940,
+        "correct": 14818,
+        "old": 14875,
+        "extended": 1883,
+        "defer": 16010,
+        "queries": 49664,
+        "asked": 26112,
+        "revised": 3842,
+        "repaired": 1935,
+        "spoiled": 782,
+        "loss": 723964
+      },
+      "unique": {
+        "n": 32768,
+        "answered": 3686,
+        "wrong": 3686,
+        "correct": 0,
+        "old": 439,
+        "extended": 3247,
+        "defer": 29082,
+        "queries": 7270,
+        "asked": 3094,
+        "revised": 3331,
+        "repaired": 0,
+        "spoiled": 1101,
+        "loss": 1248330
+      },
+      "forced": {
+        "n": 32768,
+        "answered": 32768,
+        "wrong": 2035,
+        "correct": 30733,
+        "old": 31446,
+        "extended": 1322,
+        "defer": 0,
+        "queries": 262144,
+        "asked": 32768,
+        "revised": 11319,
+        "repaired": 9635,
+        "spoiled": 396,
+        "loss": 465644
+      },
+      "old_only": {
+        "n": 32768,
+        "answered": 32768,
+        "wrong": 1199,
+        "correct": 31569,
+        "old": 32768,
+        "extended": 0,
+        "defer": 0,
+        "queries": 262144,
+        "asked": 32768,
+        "revised": 10697,
+        "repaired": 10075,
+        "spoiled": 0,
+        "loss": 382044
+      },
+      "decline": {
+        "n": 32768,
+        "answered": 0,
+        "wrong": 0,
+        "correct": 0,
+        "old": 0,
+        "extended": 0,
+        "defer": 32768,
+        "queries": 0,
+        "asked": 0,
+        "revised": 0,
+        "repaired": 0,
+        "spoiled": 0,
+        "loss": 983040
+      }
+    },
+    "noisy": {
+      "learned": {
+        "n": 32768,
+        "answered": 21457,
+        "wrong": 3635,
+        "correct": 17822,
+        "old": 223,
+        "extended": 21234,
+        "defer": 11311,
+        "queries": 151768,
+        "asked": 28624,
+        "revised": 21293,
+        "repaired": 17822,
+        "spoiled": 0,
+        "loss": 854598
+      },
+      "random": {
+        "n": 32768,
+        "answered": 8231,
+        "wrong": 1000,
+        "correct": 7231,
+        "old": 38,
+        "extended": 8193,
+        "defer": 24537,
+        "queries": 76636,
+        "asked": 17732,
+        "revised": 8194,
+        "repaired": 7231,
+        "spoiled": 0,
+        "loss": 912746
+      },
+      "fixed": {
+        "n": 32768,
+        "answered": 14215,
+        "wrong": 3311,
+        "correct": 10904,
+        "old": 103,
+        "extended": 14112,
+        "defer": 18553,
+        "queries": 49664,
+        "asked": 26112,
+        "revised": 14129,
+        "repaired": 10904,
+        "spoiled": 0,
+        "loss": 937354
+      },
+      "unique": {
+        "n": 32768,
+        "answered": 6358,
+        "wrong": 1591,
+        "correct": 4767,
+        "old": 96,
+        "extended": 6262,
+        "defer": 26410,
+        "queries": 13891,
+        "asked": 5329,
+        "revised": 6289,
+        "repaired": 4767,
+        "spoiled": 0,
+        "loss": 965291
+      },
+      "forced": {
+        "n": 32768,
+        "answered": 32768,
+        "wrong": 7960,
+        "correct": 24808,
+        "old": 1324,
+        "extended": 31444,
+        "defer": 0,
+        "queries": 262144,
+        "asked": 32768,
+        "revised": 32137,
+        "repaired": 24808,
+        "spoiled": 0,
+        "loss": 1058144
+      },
+      "old_only": {
+        "n": 32768,
+        "answered": 32768,
+        "wrong": 32768,
+        "correct": 0,
+        "old": 32768,
+        "extended": 0,
+        "defer": 0,
+        "queries": 262144,
+        "asked": 32768,
+        "revised": 19660,
+        "repaired": 0,
+        "spoiled": 0,
+        "loss": 3538944
+      },
+      "decline": {
+        "n": 32768,
+        "answered": 0,
+        "wrong": 0,
+        "correct": 0,
+        "old": 0,
+        "extended": 0,
+        "defer": 32768,
+        "queries": 0,
+        "asked": 0,
+        "revised": 0,
+        "repaired": 0,
+        "spoiled": 0,
+        "loss": 983040
+      }
+    },
+    "exception": {
+      "learned": {
+        "n": 32768,
+        "answered": 6808,
+        "wrong": 6808,
+        "correct": 0,
+        "old": 6420,
+        "extended": 388,
+        "defer": 25960,
+        "queries": 18586,
+        "asked": 7407,
+        "revised": 1904,
+        "repaired": 0,
+        "spoiled": 0,
+        "loss": 1478186
+      },
+      "random": {
+        "n": 32768,
+        "answered": 2241,
+        "wrong": 2241,
+        "correct": 0,
+        "old": 2100,
+        "extended": 141,
+        "defer": 30527,
+        "queries": 4577,
+        "asked": 2139,
+        "revised": 195,
+        "repaired": 0,
+        "spoiled": 0,
+        "loss": 1144487
+      },
+      "fixed": {
+        "n": 32768,
+        "answered": 4755,
+        "wrong": 4755,
+        "correct": 0,
+        "old": 4133,
+        "extended": 622,
+        "defer": 28013,
+        "queries": 49664,
+        "asked": 26112,
+        "revised": 1121,
+        "repaired": 0,
+        "spoiled": 0,
+        "loss": 1365554
+      },
+      "unique": {
+        "n": 32768,
+        "answered": 21600,
+        "wrong": 21600,
+        "correct": 0,
+        "old": 20460,
+        "extended": 1140,
+        "defer": 11168,
+        "queries": 62690,
+        "asked": 18375,
+        "revised": 5878,
+        "repaired": 0,
+        "spoiled": 0,
+        "loss": 2557730
+      },
+      "forced": {
+        "n": 32768,
+        "answered": 32768,
+        "wrong": 32768,
+        "correct": 0,
+        "old": 32182,
+        "extended": 586,
+        "defer": 0,
+        "queries": 262144,
+        "asked": 32768,
+        "revised": 9563,
+        "repaired": 0,
+        "spoiled": 0,
+        "loss": 3538944
+      },
+      "old_only": {
+        "n": 32768,
+        "answered": 32768,
+        "wrong": 32768,
+        "correct": 0,
+        "old": 32768,
+        "extended": 0,
+        "defer": 0,
+        "queries": 262144,
+        "asked": 32768,
+        "revised": 9265,
+        "repaired": 0,
+        "spoiled": 0,
+        "loss": 3538944
+      },
+      "decline": {
+        "n": 32768,
+        "answered": 0,
+        "wrong": 0,
+        "correct": 0,
+        "old": 0,
+        "extended": 0,
+        "defer": 32768,
+        "queries": 0,
+        "asked": 0,
+        "revised": 0,
+        "repaired": 0,
+        "spoiled": 0,
+        "loss": 983040
+      }
+    },
+    "unseen": {
+      "learned": {
+        "n": 32768,
+        "answered": 15852,
+        "wrong": 15852,
+        "correct": 0,
+        "old": 158,
+        "extended": 15694,
+        "defer": 16916,
+        "queries": 160900,
+        "asked": 29519,
+        "revised": 15713,
+        "repaired": 0,
+        "spoiled": 0,
+        "loss": 2253580
+      },
+      "random": {
+        "n": 32768,
+        "answered": 4987,
+        "wrong": 4987,
+        "correct": 0,
+        "old": 33,
+        "extended": 4954,
+        "defer": 27781,
+        "queries": 86443,
+        "asked": 20148,
+        "revised": 4955,
+        "repaired": 0,
+        "spoiled": 0,
+        "loss": 1418573
+      },
+      "fixed": {
+        "n": 32768,
+        "answered": 11612,
+        "wrong": 11612,
+        "correct": 0,
+        "old": 81,
+        "extended": 11531,
+        "defer": 21156,
+        "queries": 49664,
+        "asked": 26112,
+        "revised": 11535,
+        "repaired": 0,
+        "spoiled": 0,
+        "loss": 1845544
+      },
+      "unique": {
+        "n": 32768,
+        "answered": 1730,
+        "wrong": 1730,
+        "correct": 0,
+        "old": 82,
+        "extended": 1648,
+        "defer": 31038,
+        "queries": 4161,
+        "asked": 1621,
+        "revised": 1651,
+        "repaired": 0,
+        "spoiled": 0,
+        "loss": 1108301
+      },
+      "forced": {
+        "n": 32768,
+        "answered": 32768,
+        "wrong": 32768,
+        "correct": 0,
+        "old": 3021,
+        "extended": 29747,
+        "defer": 0,
+        "queries": 262144,
+        "asked": 32768,
+        "revised": 31163,
+        "repaired": 0,
+        "spoiled": 0,
+        "loss": 3538944
+      },
+      "old_only": {
+        "n": 32768,
+        "answered": 32768,
+        "wrong": 32768,
+        "correct": 0,
+        "old": 32768,
+        "extended": 0,
+        "defer": 0,
+        "queries": 262144,
+        "asked": 32768,
+        "revised": 20504,
+        "repaired": 0,
+        "spoiled": 0,
+        "loss": 3538944
+      },
+      "decline": {
+        "n": 32768,
+        "answered": 0,
+        "wrong": 0,
+        "correct": 0,
+        "old": 0,
+        "extended": 0,
+        "defer": 32768,
+        "queries": 0,
+        "asked": 0,
+        "revised": 0,
+        "repaired": 0,
+        "spoiled": 0,
+        "loss": 983040
+      }
+    }
+  }
+}
