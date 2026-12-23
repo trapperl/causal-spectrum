@@ -1,0 +1,129 @@
+{
+  "commit": "6b44941cd1f7e2f139a2bb8b5760bb17c45bf71b",
+  "peer_samples": {
+    "045": {
+      "study": "045",
+      "profile": "overnight",
+      "blocks": 16,
+      "pairs": 35,
+      "index": 1,
+      "base": 7500100,
+      "replayed_cells": 42,
+      "changed_cells": 0,
+      "max_count_error": 0,
+      "max_model_error": null
+    },
+    "046": {
+      "study": "046",
+      "profile": "overnight",
+      "blocks": 16,
+      "pairs": 54,
+      "index": 8,
+      "base": 7600800,
+      "replayed_cells": 68,
+      "changed_cells": 0,
+      "max_count_error": 0,
+      "max_model_error": null
+    },
+    "047": {
+      "study": "047",
+      "profile": "overnight",
+      "blocks": 16,
+      "pairs": 54,
+      "index": 15,
+      "base": 7701500,
+      "replayed_cells": 68,
+      "changed_cells": 0,
+      "max_count_error": 0,
+      "max_model_error": null
+    },
+    "048": {
+      "study": "048",
+      "profile": "overnight",
+      "blocks": 16,
+      "pairs": 24,
+      "index": 7,
+      "base": 7800700,
+      "replayed_cells": 30,
+      "changed_cells": 0,
+      "max_count_error": 0,
+      "max_model_error": null
+    },
+    "049": {
+      "study": "049",
+      "profile": "overnight",
+      "blocks": 16,
+      "pairs": 24,
+      "index": 14,
+      "base": 7901400,
+      "replayed_cells": 30,
+      "changed_cells": 0,
+      "max_count_error": 0,
+      "max_model_error": null
+    },
+    "050": {
+      "study": "050",
+      "profile": "overnight",
+      "blocks": 16,
+      "pairs": 45,
+      "index": 6,
+      "base": 8000600,
+      "replayed_cells": 54,
+      "changed_cells": 0,
+      "max_count_error": 0,
+      "max_model_error": null
+    },
+    "051": {
+      "study": "051",
+      "profile": "overnight",
+      "blocks": 16,
+      "pairs": 33,
+      "index": 13,
+      "base": 8101300,
+      "replayed_cells": 42,
+      "changed_cells": 0,
+      "max_count_error": 0,
+      "max_model_error": null,
+      "exploratory_coupling": {
+        "n": 128,
+        "absent": 0,
+        "median": 2.002707341647328,
+        "within_10_percent": 115
+      }
+    },
+    "052": {
+      "study": "052",
+      "profile": "overnight",
+      "blocks": 16,
+      "pairs": 49,
+      "index": 5,
+      "base": 8200500,
+      "replayed_cells": 62,
+      "changed_cells": 0,
+      "max_count_error": 0,
+      "max_model_error": null,
+      "gravity_shift_calibrated": {
+        "permuted": {
+          "gain": 0.6982421875,
+          "se": 0.010502777216732864
+        },
+        "fixed": {
+          "gain": 0.99951171875,
+          "se": 0.00048828125
+        }
+      }
+    },
+    "053": {
+      "study": "053",
+      "profile": "overnight",
+      "blocks": 16,
+      "pairs": 35,
+      "index": 12,
+      "base": 8301200,
+      "replayed_cells": 42,
+      "changed_cells": 0,
+      "max_count_error": 0,
+      "max_model_error": null
+    }
+  }
+}
