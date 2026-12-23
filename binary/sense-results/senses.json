@@ -1,0 +1,3311 @@
+{
+  "discovery": {
+    "11": {
+      "selected": {
+        "bytes": {
+          "candidates": 99,
+          "channels": [
+            1,
+            6,
+            7
+          ],
+          "correct_sources": true,
+          "groups": 3,
+          "programs": 24
+        },
+        "full": {
+          "candidates": 63,
+          "channels": [
+            1,
+            6,
+            7
+          ],
+          "correct_sources": true,
+          "groups": 3,
+          "programs": 11
+        },
+        "unpaired": {
+          "candidates": 63,
+          "channels": [
+            1,
+            6,
+            7
+          ],
+          "correct_sources": true,
+          "groups": 3,
+          "programs": 11
+        }
+      },
+      "wiring": {
+        "audio": [
+          7,
+          3,
+          5
+        ],
+        "touch": [
+          6,
+          0,
+          8
+        ],
+        "vision": [
+          1,
+          2,
+          4
+        ]
+      }
+    },
+    "22": {
+      "selected": {
+        "bytes": {
+          "candidates": 99,
+          "channels": [
+            3,
+            7,
+            8
+          ],
+          "correct_sources": true,
+          "groups": 3,
+          "programs": 24
+        },
+        "full": {
+          "candidates": 63,
+          "channels": [
+            3,
+            7,
+            8
+          ],
+          "correct_sources": true,
+          "groups": 3,
+          "programs": 11
+        },
+        "unpaired": {
+          "candidates": 63,
+          "channels": [
+            3,
+            7,
+            8
+          ],
+          "correct_sources": true,
+          "groups": 3,
+          "programs": 11
+        }
+      },
+      "wiring": {
+        "audio": [
+          8,
+          6,
+          5
+        ],
+        "touch": [
+          7,
+          2,
+          0
+        ],
+        "vision": [
+          3,
+          4,
+          1
+        ]
+      }
+    },
+    "33": {
+      "selected": {
+        "bytes": {
+          "candidates": 99,
+          "channels": [
+            3,
+            4,
+            5
+          ],
+          "correct_sources": true,
+          "groups": 3,
+          "programs": 24
+        },
+        "full": {
+          "candidates": 63,
+          "channels": [
+            3,
+            4,
+            5
+          ],
+          "correct_sources": true,
+          "groups": 3,
+          "programs": 11
+        },
+        "unpaired": {
+          "candidates": 63,
+          "channels": [
+            3,
+            4,
+            5
+          ],
+          "correct_sources": true,
+          "groups": 3,
+          "programs": 11
+        }
+      },
+      "wiring": {
+        "audio": [
+          3,
+          2,
+          8
+        ],
+        "touch": [
+          4,
+          7,
+          0
+        ],
+        "vision": [
+          5,
+          6,
+          1
+        ]
+      }
+    },
+    "44": {
+      "selected": {
+        "bytes": {
+          "candidates": 99,
+          "channels": [
+            1,
+            4,
+            6
+          ],
+          "correct_sources": true,
+          "groups": 3,
+          "programs": 24
+        },
+        "full": {
+          "candidates": 63,
+          "channels": [
+            1,
+            4,
+            6
+          ],
+          "correct_sources": true,
+          "groups": 3,
+          "programs": 11
+        },
+        "unpaired": {
+          "candidates": 63,
+          "channels": [
+            1,
+            4,
+            6
+          ],
+          "correct_sources": true,
+          "groups": 3,
+          "programs": 11
+        }
+      },
+      "wiring": {
+        "audio": [
+          4,
+          5,
+          7
+        ],
+        "touch": [
+          6,
+          2,
+          8
+        ],
+        "vision": [
+          1,
+          0,
+          3
+        ]
+      }
+    },
+    "55": {
+      "selected": {
+        "bytes": {
+          "candidates": 99,
+          "channels": [
+            2,
+            6,
+            7
+          ],
+          "correct_sources": true,
+          "groups": 3,
+          "programs": 24
+        },
+        "full": {
+          "candidates": 63,
+          "channels": [
+            2,
+            6,
+            7
+          ],
+          "correct_sources": true,
+          "groups": 3,
+          "programs": 11
+        },
+        "unpaired": {
+          "candidates": 63,
+          "channels": [
+            2,
+            6,
+            7
+          ],
+          "correct_sources": true,
+          "groups": 3,
+          "programs": 11
+        }
+      },
+      "wiring": {
+        "audio": [
+          6,
+          5,
+          3
+        ],
+        "touch": [
+          2,
+          1,
+          4
+        ],
+        "vision": [
+          7,
+          0,
+          8
+        ]
+      }
+    }
+  },
+  "per_seed": {
+    "11": {
+      "challenge": {
+        "bytes": {
+          "both_correct": 512,
+          "parity": {
+            "correct": 512,
+            "forced_zero_correct": 512,
+            "n": 512,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 512,
+            "forced_zero_correct": 512,
+            "n": 512,
+            "withheld": 0,
+            "wrong": 0
+          }
+        },
+        "flip_5": {
+          "both_correct": 288,
+          "parity": {
+            "correct": 294,
+            "forced_zero_correct": 294,
+            "n": 512,
+            "withheld": 0,
+            "wrong": 218
+          },
+          "selector": {
+            "correct": 397,
+            "forced_zero_correct": 397,
+            "n": 512,
+            "withheld": 0,
+            "wrong": 115
+          }
+        },
+        "full": {
+          "both_correct": 512,
+          "parity": {
+            "correct": 512,
+            "forced_zero_correct": 512,
+            "n": 512,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 512,
+            "forced_zero_correct": 512,
+            "n": 512,
+            "withheld": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "fresh": {
+        "bytes": {
+          "both_correct": 512,
+          "parity": {
+            "correct": 512,
+            "forced_zero_correct": 512,
+            "n": 512,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 512,
+            "forced_zero_correct": 512,
+            "n": 512,
+            "withheld": 0,
+            "wrong": 0
+          }
+        },
+        "flip_5": {
+          "both_correct": 420,
+          "parity": {
+            "correct": 421,
+            "forced_zero_correct": 421,
+            "n": 512,
+            "withheld": 0,
+            "wrong": 91
+          },
+          "selector": {
+            "correct": 463,
+            "forced_zero_correct": 463,
+            "n": 512,
+            "withheld": 0,
+            "wrong": 49
+          }
+        },
+        "full": {
+          "both_correct": 512,
+          "parity": {
+            "correct": 512,
+            "forced_zero_correct": 512,
+            "n": 512,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 512,
+            "forced_zero_correct": 512,
+            "n": 512,
+            "withheld": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "long": {
+        "bytes": {
+          "both_correct": 1024,
+          "parity": {
+            "correct": 1024,
+            "forced_zero_correct": 1024,
+            "n": 1024,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 1024,
+            "forced_zero_correct": 1024,
+            "n": 1024,
+            "withheld": 0,
+            "wrong": 0
+          }
+        },
+        "flip_5": {
+          "both_correct": 700,
+          "parity": {
+            "correct": 711,
+            "forced_zero_correct": 711,
+            "n": 1024,
+            "withheld": 0,
+            "wrong": 313
+          },
+          "selector": {
+            "correct": 860,
+            "forced_zero_correct": 860,
+            "n": 1024,
+            "withheld": 0,
+            "wrong": 164
+          }
+        },
+        "full": {
+          "both_correct": 1024,
+          "parity": {
+            "correct": 1024,
+            "forced_zero_correct": 1024,
+            "n": 1024,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 1024,
+            "forced_zero_correct": 1024,
+            "n": 1024,
+            "withheld": 0,
+            "wrong": 0
+          }
+        }
+      }
+    },
+    "22": {
+      "challenge": {
+        "bytes": {
+          "both_correct": 512,
+          "parity": {
+            "correct": 512,
+            "forced_zero_correct": 512,
+            "n": 512,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 512,
+            "forced_zero_correct": 512,
+            "n": 512,
+            "withheld": 0,
+            "wrong": 0
+          }
+        },
+        "flip_5": {
+          "both_correct": 284,
+          "parity": {
+            "correct": 298,
+            "forced_zero_correct": 298,
+            "n": 512,
+            "withheld": 0,
+            "wrong": 214
+          },
+          "selector": {
+            "correct": 384,
+            "forced_zero_correct": 384,
+            "n": 512,
+            "withheld": 0,
+            "wrong": 128
+          }
+        },
+        "full": {
+          "both_correct": 512,
+          "parity": {
+            "correct": 512,
+            "forced_zero_correct": 512,
+            "n": 512,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 512,
+            "forced_zero_correct": 512,
+            "n": 512,
+            "withheld": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "fresh": {
+        "bytes": {
+          "both_correct": 512,
+          "parity": {
+            "correct": 512,
+            "forced_zero_correct": 512,
+            "n": 512,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 512,
+            "forced_zero_correct": 512,
+            "n": 512,
+            "withheld": 0,
+            "wrong": 0
+          }
+        },
+        "flip_5": {
+          "both_correct": 421,
+          "parity": {
+            "correct": 427,
+            "forced_zero_correct": 427,
+            "n": 512,
+            "withheld": 0,
+            "wrong": 85
+          },
+          "selector": {
+            "correct": 458,
+            "forced_zero_correct": 458,
+            "n": 512,
+            "withheld": 0,
+            "wrong": 54
+          }
+        },
+        "full": {
+          "both_correct": 512,
+          "parity": {
+            "correct": 512,
+            "forced_zero_correct": 512,
+            "n": 512,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 512,
+            "forced_zero_correct": 512,
+            "n": 512,
+            "withheld": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "long": {
+        "bytes": {
+          "both_correct": 1024,
+          "parity": {
+            "correct": 1024,
+            "forced_zero_correct": 1024,
+            "n": 1024,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 1024,
+            "forced_zero_correct": 1024,
+            "n": 1024,
+            "withheld": 0,
+            "wrong": 0
+          }
+        },
+        "flip_5": {
+          "both_correct": 706,
+          "parity": {
+            "correct": 725,
+            "forced_zero_correct": 725,
+            "n": 1024,
+            "withheld": 0,
+            "wrong": 299
+          },
+          "selector": {
+            "correct": 847,
+            "forced_zero_correct": 847,
+            "n": 1024,
+            "withheld": 0,
+            "wrong": 177
+          }
+        },
+        "full": {
+          "both_correct": 1024,
+          "parity": {
+            "correct": 1024,
+            "forced_zero_correct": 1024,
+            "n": 1024,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 1024,
+            "forced_zero_correct": 1024,
+            "n": 1024,
+            "withheld": 0,
+            "wrong": 0
+          }
+        }
+      }
+    },
+    "33": {
+      "challenge": {
+        "bytes": {
+          "both_correct": 512,
+          "parity": {
+            "correct": 512,
+            "forced_zero_correct": 512,
+            "n": 512,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 512,
+            "forced_zero_correct": 512,
+            "n": 512,
+            "withheld": 0,
+            "wrong": 0
+          }
+        },
+        "flip_5": {
+          "both_correct": 291,
+          "parity": {
+            "correct": 302,
+            "forced_zero_correct": 302,
+            "n": 512,
+            "withheld": 0,
+            "wrong": 210
+          },
+          "selector": {
+            "correct": 390,
+            "forced_zero_correct": 390,
+            "n": 512,
+            "withheld": 0,
+            "wrong": 122
+          }
+        },
+        "full": {
+          "both_correct": 512,
+          "parity": {
+            "correct": 512,
+            "forced_zero_correct": 512,
+            "n": 512,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 512,
+            "forced_zero_correct": 512,
+            "n": 512,
+            "withheld": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "fresh": {
+        "bytes": {
+          "both_correct": 512,
+          "parity": {
+            "correct": 512,
+            "forced_zero_correct": 512,
+            "n": 512,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 512,
+            "forced_zero_correct": 512,
+            "n": 512,
+            "withheld": 0,
+            "wrong": 0
+          }
+        },
+        "flip_5": {
+          "both_correct": 438,
+          "parity": {
+            "correct": 440,
+            "forced_zero_correct": 440,
+            "n": 512,
+            "withheld": 0,
+            "wrong": 72
+          },
+          "selector": {
+            "correct": 477,
+            "forced_zero_correct": 477,
+            "n": 512,
+            "withheld": 0,
+            "wrong": 35
+          }
+        },
+        "full": {
+          "both_correct": 512,
+          "parity": {
+            "correct": 512,
+            "forced_zero_correct": 512,
+            "n": 512,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 512,
+            "forced_zero_correct": 512,
+            "n": 512,
+            "withheld": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "long": {
+        "bytes": {
+          "both_correct": 1024,
+          "parity": {
+            "correct": 1024,
+            "forced_zero_correct": 1024,
+            "n": 1024,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 1024,
+            "forced_zero_correct": 1024,
+            "n": 1024,
+            "withheld": 0,
+            "wrong": 0
+          }
+        },
+        "flip_5": {
+          "both_correct": 719,
+          "parity": {
+            "correct": 730,
+            "forced_zero_correct": 730,
+            "n": 1024,
+            "withheld": 0,
+            "wrong": 294
+          },
+          "selector": {
+            "correct": 859,
+            "forced_zero_correct": 859,
+            "n": 1024,
+            "withheld": 0,
+            "wrong": 165
+          }
+        },
+        "full": {
+          "both_correct": 1024,
+          "parity": {
+            "correct": 1024,
+            "forced_zero_correct": 1024,
+            "n": 1024,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 1024,
+            "forced_zero_correct": 1024,
+            "n": 1024,
+            "withheld": 0,
+            "wrong": 0
+          }
+        }
+      }
+    },
+    "44": {
+      "challenge": {
+        "bytes": {
+          "both_correct": 512,
+          "parity": {
+            "correct": 512,
+            "forced_zero_correct": 512,
+            "n": 512,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 512,
+            "forced_zero_correct": 512,
+            "n": 512,
+            "withheld": 0,
+            "wrong": 0
+          }
+        },
+        "flip_5": {
+          "both_correct": 281,
+          "parity": {
+            "correct": 290,
+            "forced_zero_correct": 290,
+            "n": 512,
+            "withheld": 0,
+            "wrong": 222
+          },
+          "selector": {
+            "correct": 389,
+            "forced_zero_correct": 389,
+            "n": 512,
+            "withheld": 0,
+            "wrong": 123
+          }
+        },
+        "full": {
+          "both_correct": 512,
+          "parity": {
+            "correct": 512,
+            "forced_zero_correct": 512,
+            "n": 512,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 512,
+            "forced_zero_correct": 512,
+            "n": 512,
+            "withheld": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "fresh": {
+        "bytes": {
+          "both_correct": 512,
+          "parity": {
+            "correct": 512,
+            "forced_zero_correct": 512,
+            "n": 512,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 512,
+            "forced_zero_correct": 512,
+            "n": 512,
+            "withheld": 0,
+            "wrong": 0
+          }
+        },
+        "flip_5": {
+          "both_correct": 420,
+          "parity": {
+            "correct": 420,
+            "forced_zero_correct": 420,
+            "n": 512,
+            "withheld": 0,
+            "wrong": 92
+          },
+          "selector": {
+            "correct": 469,
+            "forced_zero_correct": 469,
+            "n": 512,
+            "withheld": 0,
+            "wrong": 43
+          }
+        },
+        "full": {
+          "both_correct": 512,
+          "parity": {
+            "correct": 512,
+            "forced_zero_correct": 512,
+            "n": 512,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 512,
+            "forced_zero_correct": 512,
+            "n": 512,
+            "withheld": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "long": {
+        "bytes": {
+          "both_correct": 1024,
+          "parity": {
+            "correct": 1024,
+            "forced_zero_correct": 1024,
+            "n": 1024,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 1024,
+            "forced_zero_correct": 1024,
+            "n": 1024,
+            "withheld": 0,
+            "wrong": 0
+          }
+        },
+        "flip_5": {
+          "both_correct": 734,
+          "parity": {
+            "correct": 752,
+            "forced_zero_correct": 752,
+            "n": 1024,
+            "withheld": 0,
+            "wrong": 272
+          },
+          "selector": {
+            "correct": 866,
+            "forced_zero_correct": 866,
+            "n": 1024,
+            "withheld": 0,
+            "wrong": 158
+          }
+        },
+        "full": {
+          "both_correct": 1024,
+          "parity": {
+            "correct": 1024,
+            "forced_zero_correct": 1024,
+            "n": 1024,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 1024,
+            "forced_zero_correct": 1024,
+            "n": 1024,
+            "withheld": 0,
+            "wrong": 0
+          }
+        }
+      }
+    },
+    "55": {
+      "challenge": {
+        "bytes": {
+          "both_correct": 512,
+          "parity": {
+            "correct": 512,
+            "forced_zero_correct": 512,
+            "n": 512,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 512,
+            "forced_zero_correct": 512,
+            "n": 512,
+            "withheld": 0,
+            "wrong": 0
+          }
+        },
+        "flip_5": {
+          "both_correct": 289,
+          "parity": {
+            "correct": 304,
+            "forced_zero_correct": 304,
+            "n": 512,
+            "withheld": 0,
+            "wrong": 208
+          },
+          "selector": {
+            "correct": 376,
+            "forced_zero_correct": 376,
+            "n": 512,
+            "withheld": 0,
+            "wrong": 136
+          }
+        },
+        "full": {
+          "both_correct": 512,
+          "parity": {
+            "correct": 512,
+            "forced_zero_correct": 512,
+            "n": 512,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 512,
+            "forced_zero_correct": 512,
+            "n": 512,
+            "withheld": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "fresh": {
+        "bytes": {
+          "both_correct": 512,
+          "parity": {
+            "correct": 512,
+            "forced_zero_correct": 512,
+            "n": 512,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 512,
+            "forced_zero_correct": 512,
+            "n": 512,
+            "withheld": 0,
+            "wrong": 0
+          }
+        },
+        "flip_5": {
+          "both_correct": 411,
+          "parity": {
+            "correct": 416,
+            "forced_zero_correct": 416,
+            "n": 512,
+            "withheld": 0,
+            "wrong": 96
+          },
+          "selector": {
+            "correct": 456,
+            "forced_zero_correct": 456,
+            "n": 512,
+            "withheld": 0,
+            "wrong": 56
+          }
+        },
+        "full": {
+          "both_correct": 512,
+          "parity": {
+            "correct": 512,
+            "forced_zero_correct": 512,
+            "n": 512,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 512,
+            "forced_zero_correct": 512,
+            "n": 512,
+            "withheld": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "long": {
+        "bytes": {
+          "both_correct": 1024,
+          "parity": {
+            "correct": 1024,
+            "forced_zero_correct": 1024,
+            "n": 1024,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 1024,
+            "forced_zero_correct": 1024,
+            "n": 1024,
+            "withheld": 0,
+            "wrong": 0
+          }
+        },
+        "flip_5": {
+          "both_correct": 710,
+          "parity": {
+            "correct": 721,
+            "forced_zero_correct": 721,
+            "n": 1024,
+            "withheld": 0,
+            "wrong": 303
+          },
+          "selector": {
+            "correct": 845,
+            "forced_zero_correct": 845,
+            "n": 1024,
+            "withheld": 0,
+            "wrong": 179
+          }
+        },
+        "full": {
+          "both_correct": 1024,
+          "parity": {
+            "correct": 1024,
+            "forced_zero_correct": 1024,
+            "n": 1024,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 1024,
+            "forced_zero_correct": 1024,
+            "n": 1024,
+            "withheld": 0,
+            "wrong": 0
+          }
+        }
+      }
+    }
+  },
+  "splits": {
+    "challenge": {
+      "conflict": {
+        "bytes": {
+          "both_correct": 1280,
+          "parity": {
+            "correct": 1280,
+            "forced_zero_correct": 1280,
+            "n": 1280,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 1280,
+            "forced_zero_correct": 1280,
+            "n": 1280,
+            "withheld": 0,
+            "wrong": 0
+          }
+        },
+        "bytes_reloaded": {
+          "both_correct": 1280,
+          "parity": {
+            "correct": 1280,
+            "forced_zero_correct": 1280,
+            "n": 1280,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 1280,
+            "forced_zero_correct": 1280,
+            "n": 1280,
+            "withheld": 0,
+            "wrong": 0
+          }
+        },
+        "erased": {
+          "both_correct": 0,
+          "parity": {
+            "correct": 0,
+            "forced_zero_correct": 640,
+            "n": 1280,
+            "withheld": 1280,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 320,
+            "forced_zero_correct": 640,
+            "n": 1280,
+            "withheld": 640,
+            "wrong": 320
+          }
+        },
+        "flip_1": {
+          "both_correct": 1092,
+          "parity": {
+            "correct": 1093,
+            "forced_zero_correct": 1093,
+            "n": 1280,
+            "withheld": 0,
+            "wrong": 187
+          },
+          "selector": {
+            "correct": 1184,
+            "forced_zero_correct": 1184,
+            "n": 1280,
+            "withheld": 0,
+            "wrong": 96
+          }
+        },
+        "flip_5": {
+          "both_correct": 716,
+          "parity": {
+            "correct": 745,
+            "forced_zero_correct": 745,
+            "n": 1280,
+            "withheld": 0,
+            "wrong": 535
+          },
+          "selector": {
+            "correct": 969,
+            "forced_zero_correct": 969,
+            "n": 1280,
+            "withheld": 0,
+            "wrong": 311
+          }
+        },
+        "full": {
+          "both_correct": 1280,
+          "parity": {
+            "correct": 1280,
+            "forced_zero_correct": 1280,
+            "n": 1280,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 1280,
+            "forced_zero_correct": 1280,
+            "n": 1280,
+            "withheld": 0,
+            "wrong": 0
+          }
+        },
+        "full_reloaded": {
+          "both_correct": 1280,
+          "parity": {
+            "correct": 1280,
+            "forced_zero_correct": 1280,
+            "n": 1280,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 1280,
+            "forced_zero_correct": 1280,
+            "n": 1280,
+            "withheld": 0,
+            "wrong": 0
+          }
+        },
+        "individual": {
+          "both_correct": 481,
+          "parity": {
+            "correct": 644,
+            "forced_zero_correct": 644,
+            "n": 1280,
+            "withheld": 0,
+            "wrong": 636
+          },
+          "selector": {
+            "correct": 938,
+            "forced_zero_correct": 938,
+            "n": 1280,
+            "withheld": 0,
+            "wrong": 342
+          }
+        },
+        "last": {
+          "both_correct": 514,
+          "parity": {
+            "correct": 514,
+            "forced_zero_correct": 642,
+            "n": 1280,
+            "withheld": 256,
+            "wrong": 510
+          },
+          "selector": {
+            "correct": 897,
+            "forced_zero_correct": 897,
+            "n": 1280,
+            "withheld": 0,
+            "wrong": 383
+          }
+        },
+        "no_audio": {
+          "both_correct": 0,
+          "parity": {
+            "correct": 0,
+            "forced_zero_correct": 640,
+            "n": 1280,
+            "withheld": 1280,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 640,
+            "forced_zero_correct": 640,
+            "n": 1280,
+            "withheld": 0,
+            "wrong": 640
+          }
+        },
+        "no_touch": {
+          "both_correct": 0,
+          "parity": {
+            "correct": 0,
+            "forced_zero_correct": 640,
+            "n": 1280,
+            "withheld": 1280,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 640,
+            "forced_zero_correct": 640,
+            "n": 1280,
+            "withheld": 0,
+            "wrong": 640
+          }
+        },
+        "no_vision": {
+          "both_correct": 0,
+          "parity": {
+            "correct": 0,
+            "forced_zero_correct": 640,
+            "n": 1280,
+            "withheld": 1280,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 0,
+            "forced_zero_correct": 640,
+            "n": 1280,
+            "withheld": 1280,
+            "wrong": 0
+          }
+        },
+        "present": {
+          "both_correct": 0,
+          "parity": {
+            "correct": 0,
+            "forced_zero_correct": 640,
+            "n": 1280,
+            "withheld": 1280,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 0,
+            "forced_zero_correct": 640,
+            "n": 1280,
+            "withheld": 1280,
+            "wrong": 0
+          }
+        },
+        "rewired": {
+          "both_correct": 20,
+          "parity": {
+            "correct": 32,
+            "forced_zero_correct": 640,
+            "n": 1280,
+            "withheld": 1216,
+            "wrong": 32
+          },
+          "selector": {
+            "correct": 82,
+            "forced_zero_correct": 640,
+            "n": 1280,
+            "withheld": 1116,
+            "wrong": 82
+          }
+        },
+        "shuffled": {
+          "both_correct": 211,
+          "parity": {
+            "correct": 467,
+            "forced_zero_correct": 647,
+            "n": 1280,
+            "withheld": 354,
+            "wrong": 459
+          },
+          "selector": {
+            "correct": 616,
+            "forced_zero_correct": 640,
+            "n": 1280,
+            "withheld": 48,
+            "wrong": 616
+          }
+        },
+        "swapped": {
+          "both_correct": 303,
+          "parity": {
+            "correct": 636,
+            "forced_zero_correct": 636,
+            "n": 1280,
+            "withheld": 0,
+            "wrong": 644
+          },
+          "selector": {
+            "correct": 610,
+            "forced_zero_correct": 610,
+            "n": 1280,
+            "withheld": 0,
+            "wrong": 670
+          }
+        },
+        "two": {
+          "both_correct": 0,
+          "parity": {
+            "correct": 0,
+            "forced_zero_correct": 640,
+            "n": 1280,
+            "withheld": 1280,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 0,
+            "forced_zero_correct": 640,
+            "n": 1280,
+            "withheld": 1280,
+            "wrong": 0
+          }
+        },
+        "unpaired": {
+          "both_correct": 1280,
+          "parity": {
+            "correct": 1280,
+            "forced_zero_correct": 1280,
+            "n": 1280,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 1280,
+            "forced_zero_correct": 1280,
+            "n": 1280,
+            "withheld": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "pairs": {
+        "bytes": {
+          "parity": {
+            "audio": {
+              "both_right": 1280,
+              "change_changed": 1280,
+              "change_steady": 0,
+              "change_unresolved": 0,
+              "expected_change": 1280,
+              "expected_steady": 0,
+              "pairs": 1280,
+              "steady_changed": 0,
+              "steady_steady": 0,
+              "steady_unresolved": 0,
+              "unresolved": 0
+            },
+            "touch": {
+              "both_right": 1280,
+              "change_changed": 1280,
+              "change_steady": 0,
+              "change_unresolved": 0,
+              "expected_change": 1280,
+              "expected_steady": 0,
+              "pairs": 1280,
+              "steady_changed": 0,
+              "steady_steady": 0,
+              "steady_unresolved": 0,
+              "unresolved": 0
+            },
+            "vision": {
+              "both_right": 1280,
+              "change_changed": 1280,
+              "change_steady": 0,
+              "change_unresolved": 0,
+              "expected_change": 1280,
+              "expected_steady": 0,
+              "pairs": 1280,
+              "steady_changed": 0,
+              "steady_steady": 0,
+              "steady_unresolved": 0,
+              "unresolved": 0
+            }
+          },
+          "selector": {
+            "audio": {
+              "both_right": 1280,
+              "change_changed": 640,
+              "change_steady": 0,
+              "change_unresolved": 0,
+              "expected_change": 640,
+              "expected_steady": 640,
+              "pairs": 1280,
+              "steady_changed": 0,
+              "steady_steady": 640,
+              "steady_unresolved": 0,
+              "unresolved": 0
+            },
+            "touch": {
+              "both_right": 1280,
+              "change_changed": 640,
+              "change_steady": 0,
+              "change_unresolved": 0,
+              "expected_change": 640,
+              "expected_steady": 640,
+              "pairs": 1280,
+              "steady_changed": 0,
+              "steady_steady": 640,
+              "steady_unresolved": 0,
+              "unresolved": 0
+            },
+            "vision": {
+              "both_right": 1280,
+              "change_changed": 640,
+              "change_steady": 0,
+              "change_unresolved": 0,
+              "expected_change": 640,
+              "expected_steady": 640,
+              "pairs": 1280,
+              "steady_changed": 0,
+              "steady_steady": 640,
+              "steady_unresolved": 0,
+              "unresolved": 0
+            }
+          }
+        },
+        "full": {
+          "parity": {
+            "audio": {
+              "both_right": 1280,
+              "change_changed": 1280,
+              "change_steady": 0,
+              "change_unresolved": 0,
+              "expected_change": 1280,
+              "expected_steady": 0,
+              "pairs": 1280,
+              "steady_changed": 0,
+              "steady_steady": 0,
+              "steady_unresolved": 0,
+              "unresolved": 0
+            },
+            "touch": {
+              "both_right": 1280,
+              "change_changed": 1280,
+              "change_steady": 0,
+              "change_unresolved": 0,
+              "expected_change": 1280,
+              "expected_steady": 0,
+              "pairs": 1280,
+              "steady_changed": 0,
+              "steady_steady": 0,
+              "steady_unresolved": 0,
+              "unresolved": 0
+            },
+            "vision": {
+              "both_right": 1280,
+              "change_changed": 1280,
+              "change_steady": 0,
+              "change_unresolved": 0,
+              "expected_change": 1280,
+              "expected_steady": 0,
+              "pairs": 1280,
+              "steady_changed": 0,
+              "steady_steady": 0,
+              "steady_unresolved": 0,
+              "unresolved": 0
+            }
+          },
+          "selector": {
+            "audio": {
+              "both_right": 1280,
+              "change_changed": 640,
+              "change_steady": 0,
+              "change_unresolved": 0,
+              "expected_change": 640,
+              "expected_steady": 640,
+              "pairs": 1280,
+              "steady_changed": 0,
+              "steady_steady": 640,
+              "steady_unresolved": 0,
+              "unresolved": 0
+            },
+            "touch": {
+              "both_right": 1280,
+              "change_changed": 640,
+              "change_steady": 0,
+              "change_unresolved": 0,
+              "expected_change": 640,
+              "expected_steady": 640,
+              "pairs": 1280,
+              "steady_changed": 0,
+              "steady_steady": 640,
+              "steady_unresolved": 0,
+              "unresolved": 0
+            },
+            "vision": {
+              "both_right": 1280,
+              "change_changed": 640,
+              "change_steady": 0,
+              "change_unresolved": 0,
+              "expected_change": 640,
+              "expected_steady": 640,
+              "pairs": 1280,
+              "steady_changed": 0,
+              "steady_steady": 640,
+              "steady_unresolved": 0,
+              "unresolved": 0
+            }
+          }
+        }
+      },
+      "scores": {
+        "bytes": {
+          "both_correct": 2560,
+          "parity": {
+            "correct": 2560,
+            "forced_zero_correct": 2560,
+            "n": 2560,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 2560,
+            "forced_zero_correct": 2560,
+            "n": 2560,
+            "withheld": 0,
+            "wrong": 0
+          }
+        },
+        "bytes_reloaded": {
+          "both_correct": 2560,
+          "parity": {
+            "correct": 2560,
+            "forced_zero_correct": 2560,
+            "n": 2560,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 2560,
+            "forced_zero_correct": 2560,
+            "n": 2560,
+            "withheld": 0,
+            "wrong": 0
+          }
+        },
+        "erased": {
+          "both_correct": 0,
+          "parity": {
+            "correct": 0,
+            "forced_zero_correct": 1280,
+            "n": 2560,
+            "withheld": 2560,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 640,
+            "forced_zero_correct": 1280,
+            "n": 2560,
+            "withheld": 1280,
+            "wrong": 640
+          }
+        },
+        "flip_1": {
+          "both_correct": 2181,
+          "parity": {
+            "correct": 2184,
+            "forced_zero_correct": 2184,
+            "n": 2560,
+            "withheld": 0,
+            "wrong": 376
+          },
+          "selector": {
+            "correct": 2356,
+            "forced_zero_correct": 2356,
+            "n": 2560,
+            "withheld": 0,
+            "wrong": 204
+          }
+        },
+        "flip_5": {
+          "both_correct": 1433,
+          "parity": {
+            "correct": 1488,
+            "forced_zero_correct": 1488,
+            "n": 2560,
+            "withheld": 0,
+            "wrong": 1072
+          },
+          "selector": {
+            "correct": 1936,
+            "forced_zero_correct": 1936,
+            "n": 2560,
+            "withheld": 0,
+            "wrong": 624
+          }
+        },
+        "full": {
+          "both_correct": 2560,
+          "parity": {
+            "correct": 2560,
+            "forced_zero_correct": 2560,
+            "n": 2560,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 2560,
+            "forced_zero_correct": 2560,
+            "n": 2560,
+            "withheld": 0,
+            "wrong": 0
+          }
+        },
+        "full_reloaded": {
+          "both_correct": 2560,
+          "parity": {
+            "correct": 2560,
+            "forced_zero_correct": 2560,
+            "n": 2560,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 2560,
+            "forced_zero_correct": 2560,
+            "n": 2560,
+            "withheld": 0,
+            "wrong": 0
+          }
+        },
+        "individual": {
+          "both_correct": 962,
+          "parity": {
+            "correct": 1288,
+            "forced_zero_correct": 1288,
+            "n": 2560,
+            "withheld": 0,
+            "wrong": 1272
+          },
+          "selector": {
+            "correct": 1876,
+            "forced_zero_correct": 1876,
+            "n": 2560,
+            "withheld": 0,
+            "wrong": 684
+          }
+        },
+        "last": {
+          "both_correct": 1028,
+          "parity": {
+            "correct": 1028,
+            "forced_zero_correct": 1284,
+            "n": 2560,
+            "withheld": 512,
+            "wrong": 1020
+          },
+          "selector": {
+            "correct": 1922,
+            "forced_zero_correct": 1922,
+            "n": 2560,
+            "withheld": 0,
+            "wrong": 638
+          }
+        },
+        "no_audio": {
+          "both_correct": 0,
+          "parity": {
+            "correct": 0,
+            "forced_zero_correct": 1280,
+            "n": 2560,
+            "withheld": 2560,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 1920,
+            "forced_zero_correct": 1920,
+            "n": 2560,
+            "withheld": 0,
+            "wrong": 640
+          }
+        },
+        "no_touch": {
+          "both_correct": 0,
+          "parity": {
+            "correct": 0,
+            "forced_zero_correct": 1280,
+            "n": 2560,
+            "withheld": 2560,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 1920,
+            "forced_zero_correct": 1920,
+            "n": 2560,
+            "withheld": 0,
+            "wrong": 640
+          }
+        },
+        "no_vision": {
+          "both_correct": 0,
+          "parity": {
+            "correct": 0,
+            "forced_zero_correct": 1280,
+            "n": 2560,
+            "withheld": 2560,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 1280,
+            "forced_zero_correct": 1920,
+            "n": 2560,
+            "withheld": 1280,
+            "wrong": 0
+          }
+        },
+        "present": {
+          "both_correct": 0,
+          "parity": {
+            "correct": 0,
+            "forced_zero_correct": 1280,
+            "n": 2560,
+            "withheld": 2560,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 0,
+            "forced_zero_correct": 1280,
+            "n": 2560,
+            "withheld": 2560,
+            "wrong": 0
+          }
+        },
+        "rewired": {
+          "both_correct": 36,
+          "parity": {
+            "correct": 64,
+            "forced_zero_correct": 1280,
+            "n": 2560,
+            "withheld": 2432,
+            "wrong": 64
+          },
+          "selector": {
+            "correct": 160,
+            "forced_zero_correct": 1274,
+            "n": 2560,
+            "withheld": 2232,
+            "wrong": 168
+          }
+        },
+        "shuffled": {
+          "both_correct": 437,
+          "parity": {
+            "correct": 918,
+            "forced_zero_correct": 1280,
+            "n": 2560,
+            "withheld": 724,
+            "wrong": 918
+          },
+          "selector": {
+            "correct": 1228,
+            "forced_zero_correct": 1346,
+            "n": 2560,
+            "withheld": 160,
+            "wrong": 1172
+          }
+        },
+        "swapped": {
+          "both_correct": 611,
+          "parity": {
+            "correct": 1272,
+            "forced_zero_correct": 1272,
+            "n": 2560,
+            "withheld": 0,
+            "wrong": 1288
+          },
+          "selector": {
+            "correct": 1228,
+            "forced_zero_correct": 1228,
+            "n": 2560,
+            "withheld": 0,
+            "wrong": 1332
+          }
+        },
+        "two": {
+          "both_correct": 0,
+          "parity": {
+            "correct": 0,
+            "forced_zero_correct": 1280,
+            "n": 2560,
+            "withheld": 2560,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 1280,
+            "forced_zero_correct": 1920,
+            "n": 2560,
+            "withheld": 1280,
+            "wrong": 0
+          }
+        },
+        "unpaired": {
+          "both_correct": 2560,
+          "parity": {
+            "correct": 2560,
+            "forced_zero_correct": 2560,
+            "n": 2560,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 2560,
+            "forced_zero_correct": 2560,
+            "n": 2560,
+            "withheld": 0,
+            "wrong": 0
+          }
+        }
+      }
+    },
+    "fresh": {
+      "conflict": {
+        "bytes": {
+          "both_correct": 1280,
+          "parity": {
+            "correct": 1280,
+            "forced_zero_correct": 1280,
+            "n": 1280,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 1280,
+            "forced_zero_correct": 1280,
+            "n": 1280,
+            "withheld": 0,
+            "wrong": 0
+          }
+        },
+        "erased": {
+          "both_correct": 0,
+          "parity": {
+            "correct": 0,
+            "forced_zero_correct": 640,
+            "n": 1280,
+            "withheld": 1280,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 320,
+            "forced_zero_correct": 640,
+            "n": 1280,
+            "withheld": 640,
+            "wrong": 320
+          }
+        },
+        "flip_1": {
+          "both_correct": 1223,
+          "parity": {
+            "correct": 1224,
+            "forced_zero_correct": 1224,
+            "n": 1280,
+            "withheld": 0,
+            "wrong": 56
+          },
+          "selector": {
+            "correct": 1254,
+            "forced_zero_correct": 1254,
+            "n": 1280,
+            "withheld": 0,
+            "wrong": 26
+          }
+        },
+        "flip_5": {
+          "both_correct": 1051,
+          "parity": {
+            "correct": 1060,
+            "forced_zero_correct": 1060,
+            "n": 1280,
+            "withheld": 0,
+            "wrong": 220
+          },
+          "selector": {
+            "correct": 1154,
+            "forced_zero_correct": 1154,
+            "n": 1280,
+            "withheld": 0,
+            "wrong": 126
+          }
+        },
+        "full": {
+          "both_correct": 1280,
+          "parity": {
+            "correct": 1280,
+            "forced_zero_correct": 1280,
+            "n": 1280,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 1280,
+            "forced_zero_correct": 1280,
+            "n": 1280,
+            "withheld": 0,
+            "wrong": 0
+          }
+        },
+        "individual": {
+          "both_correct": 489,
+          "parity": {
+            "correct": 616,
+            "forced_zero_correct": 616,
+            "n": 1280,
+            "withheld": 0,
+            "wrong": 664
+          },
+          "selector": {
+            "correct": 964,
+            "forced_zero_correct": 964,
+            "n": 1280,
+            "withheld": 0,
+            "wrong": 316
+          }
+        },
+        "last": {
+          "both_correct": 492,
+          "parity": {
+            "correct": 492,
+            "forced_zero_correct": 620,
+            "n": 1280,
+            "withheld": 256,
+            "wrong": 532
+          },
+          "selector": {
+            "correct": 886,
+            "forced_zero_correct": 886,
+            "n": 1280,
+            "withheld": 0,
+            "wrong": 394
+          }
+        },
+        "no_audio": {
+          "both_correct": 0,
+          "parity": {
+            "correct": 0,
+            "forced_zero_correct": 640,
+            "n": 1280,
+            "withheld": 1280,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 640,
+            "forced_zero_correct": 640,
+            "n": 1280,
+            "withheld": 0,
+            "wrong": 640
+          }
+        },
+        "no_touch": {
+          "both_correct": 0,
+          "parity": {
+            "correct": 0,
+            "forced_zero_correct": 640,
+            "n": 1280,
+            "withheld": 1280,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 640,
+            "forced_zero_correct": 640,
+            "n": 1280,
+            "withheld": 0,
+            "wrong": 640
+          }
+        },
+        "no_vision": {
+          "both_correct": 0,
+          "parity": {
+            "correct": 0,
+            "forced_zero_correct": 640,
+            "n": 1280,
+            "withheld": 1280,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 0,
+            "forced_zero_correct": 640,
+            "n": 1280,
+            "withheld": 1280,
+            "wrong": 0
+          }
+        },
+        "present": {
+          "both_correct": 0,
+          "parity": {
+            "correct": 0,
+            "forced_zero_correct": 640,
+            "n": 1280,
+            "withheld": 1280,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 0,
+            "forced_zero_correct": 640,
+            "n": 1280,
+            "withheld": 1280,
+            "wrong": 0
+          }
+        },
+        "rewired": {
+          "both_correct": 0,
+          "parity": {
+            "correct": 0,
+            "forced_zero_correct": 640,
+            "n": 1280,
+            "withheld": 1280,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 8,
+            "forced_zero_correct": 640,
+            "n": 1280,
+            "withheld": 1264,
+            "wrong": 8
+          }
+        },
+        "shuffled": {
+          "both_correct": 239,
+          "parity": {
+            "correct": 470,
+            "forced_zero_correct": 646,
+            "n": 1280,
+            "withheld": 343,
+            "wrong": 467
+          },
+          "selector": {
+            "correct": 626,
+            "forced_zero_correct": 640,
+            "n": 1280,
+            "withheld": 28,
+            "wrong": 626
+          }
+        },
+        "swapped": {
+          "both_correct": 324,
+          "parity": {
+            "correct": 646,
+            "forced_zero_correct": 646,
+            "n": 1280,
+            "withheld": 0,
+            "wrong": 634
+          },
+          "selector": {
+            "correct": 647,
+            "forced_zero_correct": 647,
+            "n": 1280,
+            "withheld": 0,
+            "wrong": 633
+          }
+        },
+        "two": {
+          "both_correct": 0,
+          "parity": {
+            "correct": 0,
+            "forced_zero_correct": 640,
+            "n": 1280,
+            "withheld": 1280,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 0,
+            "forced_zero_correct": 640,
+            "n": 1280,
+            "withheld": 1280,
+            "wrong": 0
+          }
+        },
+        "unpaired": {
+          "both_correct": 1280,
+          "parity": {
+            "correct": 1280,
+            "forced_zero_correct": 1280,
+            "n": 1280,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 1280,
+            "forced_zero_correct": 1280,
+            "n": 1280,
+            "withheld": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "pairs": {
+        "bytes": {
+          "parity": {
+            "audio": {
+              "both_right": 1280,
+              "change_changed": 1280,
+              "change_steady": 0,
+              "change_unresolved": 0,
+              "expected_change": 1280,
+              "expected_steady": 0,
+              "pairs": 1280,
+              "steady_changed": 0,
+              "steady_steady": 0,
+              "steady_unresolved": 0,
+              "unresolved": 0
+            },
+            "touch": {
+              "both_right": 1280,
+              "change_changed": 1280,
+              "change_steady": 0,
+              "change_unresolved": 0,
+              "expected_change": 1280,
+              "expected_steady": 0,
+              "pairs": 1280,
+              "steady_changed": 0,
+              "steady_steady": 0,
+              "steady_unresolved": 0,
+              "unresolved": 0
+            },
+            "vision": {
+              "both_right": 1280,
+              "change_changed": 1280,
+              "change_steady": 0,
+              "change_unresolved": 0,
+              "expected_change": 1280,
+              "expected_steady": 0,
+              "pairs": 1280,
+              "steady_changed": 0,
+              "steady_steady": 0,
+              "steady_unresolved": 0,
+              "unresolved": 0
+            }
+          },
+          "selector": {
+            "audio": {
+              "both_right": 1280,
+              "change_changed": 640,
+              "change_steady": 0,
+              "change_unresolved": 0,
+              "expected_change": 640,
+              "expected_steady": 640,
+              "pairs": 1280,
+              "steady_changed": 0,
+              "steady_steady": 640,
+              "steady_unresolved": 0,
+              "unresolved": 0
+            },
+            "touch": {
+              "both_right": 1280,
+              "change_changed": 640,
+              "change_steady": 0,
+              "change_unresolved": 0,
+              "expected_change": 640,
+              "expected_steady": 640,
+              "pairs": 1280,
+              "steady_changed": 0,
+              "steady_steady": 640,
+              "steady_unresolved": 0,
+              "unresolved": 0
+            },
+            "vision": {
+              "both_right": 1280,
+              "change_changed": 640,
+              "change_steady": 0,
+              "change_unresolved": 0,
+              "expected_change": 640,
+              "expected_steady": 640,
+              "pairs": 1280,
+              "steady_changed": 0,
+              "steady_steady": 640,
+              "steady_unresolved": 0,
+              "unresolved": 0
+            }
+          }
+        },
+        "full": {
+          "parity": {
+            "audio": {
+              "both_right": 1280,
+              "change_changed": 1280,
+              "change_steady": 0,
+              "change_unresolved": 0,
+              "expected_change": 1280,
+              "expected_steady": 0,
+              "pairs": 1280,
+              "steady_changed": 0,
+              "steady_steady": 0,
+              "steady_unresolved": 0,
+              "unresolved": 0
+            },
+            "touch": {
+              "both_right": 1280,
+              "change_changed": 1280,
+              "change_steady": 0,
+              "change_unresolved": 0,
+              "expected_change": 1280,
+              "expected_steady": 0,
+              "pairs": 1280,
+              "steady_changed": 0,
+              "steady_steady": 0,
+              "steady_unresolved": 0,
+              "unresolved": 0
+            },
+            "vision": {
+              "both_right": 1280,
+              "change_changed": 1280,
+              "change_steady": 0,
+              "change_unresolved": 0,
+              "expected_change": 1280,
+              "expected_steady": 0,
+              "pairs": 1280,
+              "steady_changed": 0,
+              "steady_steady": 0,
+              "steady_unresolved": 0,
+              "unresolved": 0
+            }
+          },
+          "selector": {
+            "audio": {
+              "both_right": 1280,
+              "change_changed": 640,
+              "change_steady": 0,
+              "change_unresolved": 0,
+              "expected_change": 640,
+              "expected_steady": 640,
+              "pairs": 1280,
+              "steady_changed": 0,
+              "steady_steady": 640,
+              "steady_unresolved": 0,
+              "unresolved": 0
+            },
+            "touch": {
+              "both_right": 1280,
+              "change_changed": 640,
+              "change_steady": 0,
+              "change_unresolved": 0,
+              "expected_change": 640,
+              "expected_steady": 640,
+              "pairs": 1280,
+              "steady_changed": 0,
+              "steady_steady": 640,
+              "steady_unresolved": 0,
+              "unresolved": 0
+            },
+            "vision": {
+              "both_right": 1280,
+              "change_changed": 640,
+              "change_steady": 0,
+              "change_unresolved": 0,
+              "expected_change": 640,
+              "expected_steady": 640,
+              "pairs": 1280,
+              "steady_changed": 0,
+              "steady_steady": 640,
+              "steady_unresolved": 0,
+              "unresolved": 0
+            }
+          }
+        }
+      },
+      "scores": {
+        "bytes": {
+          "both_correct": 2560,
+          "parity": {
+            "correct": 2560,
+            "forced_zero_correct": 2560,
+            "n": 2560,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 2560,
+            "forced_zero_correct": 2560,
+            "n": 2560,
+            "withheld": 0,
+            "wrong": 0
+          }
+        },
+        "erased": {
+          "both_correct": 0,
+          "parity": {
+            "correct": 0,
+            "forced_zero_correct": 1280,
+            "n": 2560,
+            "withheld": 2560,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 640,
+            "forced_zero_correct": 1280,
+            "n": 2560,
+            "withheld": 1280,
+            "wrong": 640
+          }
+        },
+        "flip_1": {
+          "both_correct": 2452,
+          "parity": {
+            "correct": 2453,
+            "forced_zero_correct": 2453,
+            "n": 2560,
+            "withheld": 0,
+            "wrong": 107
+          },
+          "selector": {
+            "correct": 2507,
+            "forced_zero_correct": 2507,
+            "n": 2560,
+            "withheld": 0,
+            "wrong": 53
+          }
+        },
+        "flip_5": {
+          "both_correct": 2110,
+          "parity": {
+            "correct": 2124,
+            "forced_zero_correct": 2124,
+            "n": 2560,
+            "withheld": 0,
+            "wrong": 436
+          },
+          "selector": {
+            "correct": 2323,
+            "forced_zero_correct": 2323,
+            "n": 2560,
+            "withheld": 0,
+            "wrong": 237
+          }
+        },
+        "full": {
+          "both_correct": 2560,
+          "parity": {
+            "correct": 2560,
+            "forced_zero_correct": 2560,
+            "n": 2560,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 2560,
+            "forced_zero_correct": 2560,
+            "n": 2560,
+            "withheld": 0,
+            "wrong": 0
+          }
+        },
+        "individual": {
+          "both_correct": 978,
+          "parity": {
+            "correct": 1232,
+            "forced_zero_correct": 1232,
+            "n": 2560,
+            "withheld": 0,
+            "wrong": 1328
+          },
+          "selector": {
+            "correct": 1928,
+            "forced_zero_correct": 1928,
+            "n": 2560,
+            "withheld": 0,
+            "wrong": 632
+          }
+        },
+        "last": {
+          "both_correct": 984,
+          "parity": {
+            "correct": 984,
+            "forced_zero_correct": 1240,
+            "n": 2560,
+            "withheld": 512,
+            "wrong": 1064
+          },
+          "selector": {
+            "correct": 1900,
+            "forced_zero_correct": 1900,
+            "n": 2560,
+            "withheld": 0,
+            "wrong": 660
+          }
+        },
+        "no_audio": {
+          "both_correct": 0,
+          "parity": {
+            "correct": 0,
+            "forced_zero_correct": 1280,
+            "n": 2560,
+            "withheld": 2560,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 1920,
+            "forced_zero_correct": 1920,
+            "n": 2560,
+            "withheld": 0,
+            "wrong": 640
+          }
+        },
+        "no_touch": {
+          "both_correct": 0,
+          "parity": {
+            "correct": 0,
+            "forced_zero_correct": 1280,
+            "n": 2560,
+            "withheld": 2560,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 1920,
+            "forced_zero_correct": 1920,
+            "n": 2560,
+            "withheld": 0,
+            "wrong": 640
+          }
+        },
+        "no_vision": {
+          "both_correct": 0,
+          "parity": {
+            "correct": 0,
+            "forced_zero_correct": 1280,
+            "n": 2560,
+            "withheld": 2560,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 1280,
+            "forced_zero_correct": 1920,
+            "n": 2560,
+            "withheld": 1280,
+            "wrong": 0
+          }
+        },
+        "present": {
+          "both_correct": 0,
+          "parity": {
+            "correct": 0,
+            "forced_zero_correct": 1280,
+            "n": 2560,
+            "withheld": 2560,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 0,
+            "forced_zero_correct": 1280,
+            "n": 2560,
+            "withheld": 2560,
+            "wrong": 0
+          }
+        },
+        "rewired": {
+          "both_correct": 0,
+          "parity": {
+            "correct": 0,
+            "forced_zero_correct": 1280,
+            "n": 2560,
+            "withheld": 2560,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 12,
+            "forced_zero_correct": 1280,
+            "n": 2560,
+            "withheld": 2528,
+            "wrong": 20
+          }
+        },
+        "shuffled": {
+          "both_correct": 465,
+          "parity": {
+            "correct": 921,
+            "forced_zero_correct": 1280,
+            "n": 2560,
+            "withheld": 718,
+            "wrong": 921
+          },
+          "selector": {
+            "correct": 1270,
+            "forced_zero_correct": 1370,
+            "n": 2560,
+            "withheld": 122,
+            "wrong": 1168
+          }
+        },
+        "swapped": {
+          "both_correct": 638,
+          "parity": {
+            "correct": 1292,
+            "forced_zero_correct": 1292,
+            "n": 2560,
+            "withheld": 0,
+            "wrong": 1268
+          },
+          "selector": {
+            "correct": 1280,
+            "forced_zero_correct": 1280,
+            "n": 2560,
+            "withheld": 0,
+            "wrong": 1280
+          }
+        },
+        "two": {
+          "both_correct": 0,
+          "parity": {
+            "correct": 0,
+            "forced_zero_correct": 1280,
+            "n": 2560,
+            "withheld": 2560,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 1280,
+            "forced_zero_correct": 1920,
+            "n": 2560,
+            "withheld": 1280,
+            "wrong": 0
+          }
+        },
+        "unpaired": {
+          "both_correct": 2560,
+          "parity": {
+            "correct": 2560,
+            "forced_zero_correct": 2560,
+            "n": 2560,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 2560,
+            "forced_zero_correct": 2560,
+            "n": 2560,
+            "withheld": 0,
+            "wrong": 0
+          }
+        }
+      }
+    },
+    "long": {
+      "conflict": {
+        "bytes": {
+          "both_correct": 2560,
+          "parity": {
+            "correct": 2560,
+            "forced_zero_correct": 2560,
+            "n": 2560,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 2560,
+            "forced_zero_correct": 2560,
+            "n": 2560,
+            "withheld": 0,
+            "wrong": 0
+          }
+        },
+        "erased": {
+          "both_correct": 0,
+          "parity": {
+            "correct": 0,
+            "forced_zero_correct": 1280,
+            "n": 2560,
+            "withheld": 2560,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 640,
+            "forced_zero_correct": 1280,
+            "n": 2560,
+            "withheld": 1280,
+            "wrong": 640
+          }
+        },
+        "flip_1": {
+          "both_correct": 2374,
+          "parity": {
+            "correct": 2374,
+            "forced_zero_correct": 2374,
+            "n": 2560,
+            "withheld": 0,
+            "wrong": 186
+          },
+          "selector": {
+            "correct": 2464,
+            "forced_zero_correct": 2464,
+            "n": 2560,
+            "withheld": 0,
+            "wrong": 96
+          }
+        },
+        "flip_5": {
+          "both_correct": 1797,
+          "parity": {
+            "correct": 1831,
+            "forced_zero_correct": 1831,
+            "n": 2560,
+            "withheld": 0,
+            "wrong": 729
+          },
+          "selector": {
+            "correct": 2137,
+            "forced_zero_correct": 2137,
+            "n": 2560,
+            "withheld": 0,
+            "wrong": 423
+          }
+        },
+        "full": {
+          "both_correct": 2560,
+          "parity": {
+            "correct": 2560,
+            "forced_zero_correct": 2560,
+            "n": 2560,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 2560,
+            "forced_zero_correct": 2560,
+            "n": 2560,
+            "withheld": 0,
+            "wrong": 0
+          }
+        },
+        "individual": {
+          "both_correct": 903,
+          "parity": {
+            "correct": 1206,
+            "forced_zero_correct": 1206,
+            "n": 2560,
+            "withheld": 0,
+            "wrong": 1354
+          },
+          "selector": {
+            "correct": 1951,
+            "forced_zero_correct": 1951,
+            "n": 2560,
+            "withheld": 0,
+            "wrong": 609
+          }
+        },
+        "last": {
+          "both_correct": 1016,
+          "parity": {
+            "correct": 1016,
+            "forced_zero_correct": 1272,
+            "n": 2560,
+            "withheld": 512,
+            "wrong": 1032
+          },
+          "selector": {
+            "correct": 1788,
+            "forced_zero_correct": 1788,
+            "n": 2560,
+            "withheld": 0,
+            "wrong": 772
+          }
+        },
+        "no_audio": {
+          "both_correct": 0,
+          "parity": {
+            "correct": 0,
+            "forced_zero_correct": 1280,
+            "n": 2560,
+            "withheld": 2560,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 1280,
+            "forced_zero_correct": 1280,
+            "n": 2560,
+            "withheld": 0,
+            "wrong": 1280
+          }
+        },
+        "no_touch": {
+          "both_correct": 0,
+          "parity": {
+            "correct": 0,
+            "forced_zero_correct": 1280,
+            "n": 2560,
+            "withheld": 2560,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 1280,
+            "forced_zero_correct": 1280,
+            "n": 2560,
+            "withheld": 0,
+            "wrong": 1280
+          }
+        },
+        "no_vision": {
+          "both_correct": 0,
+          "parity": {
+            "correct": 0,
+            "forced_zero_correct": 1280,
+            "n": 2560,
+            "withheld": 2560,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 0,
+            "forced_zero_correct": 1280,
+            "n": 2560,
+            "withheld": 2560,
+            "wrong": 0
+          }
+        },
+        "present": {
+          "both_correct": 0,
+          "parity": {
+            "correct": 0,
+            "forced_zero_correct": 1280,
+            "n": 2560,
+            "withheld": 2560,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 0,
+            "forced_zero_correct": 1280,
+            "n": 2560,
+            "withheld": 2560,
+            "wrong": 0
+          }
+        },
+        "rewired": {
+          "both_correct": 0,
+          "parity": {
+            "correct": 0,
+            "forced_zero_correct": 1280,
+            "n": 2560,
+            "withheld": 2560,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 15,
+            "forced_zero_correct": 1280,
+            "n": 2560,
+            "withheld": 2530,
+            "wrong": 15
+          }
+        },
+        "shuffled": {
+          "both_correct": 422,
+          "parity": {
+            "correct": 927,
+            "forced_zero_correct": 1290,
+            "n": 2560,
+            "withheld": 730,
+            "wrong": 903
+          },
+          "selector": {
+            "correct": 1218,
+            "forced_zero_correct": 1280,
+            "n": 2560,
+            "withheld": 124,
+            "wrong": 1218
+          }
+        },
+        "swapped": {
+          "both_correct": 662,
+          "parity": {
+            "correct": 1291,
+            "forced_zero_correct": 1291,
+            "n": 2560,
+            "withheld": 0,
+            "wrong": 1269
+          },
+          "selector": {
+            "correct": 1291,
+            "forced_zero_correct": 1291,
+            "n": 2560,
+            "withheld": 0,
+            "wrong": 1269
+          }
+        },
+        "two": {
+          "both_correct": 0,
+          "parity": {
+            "correct": 0,
+            "forced_zero_correct": 1280,
+            "n": 2560,
+            "withheld": 2560,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 0,
+            "forced_zero_correct": 1280,
+            "n": 2560,
+            "withheld": 2560,
+            "wrong": 0
+          }
+        },
+        "unpaired": {
+          "both_correct": 2560,
+          "parity": {
+            "correct": 2560,
+            "forced_zero_correct": 2560,
+            "n": 2560,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 2560,
+            "forced_zero_correct": 2560,
+            "n": 2560,
+            "withheld": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "pairs": {
+        "bytes": {
+          "parity": {
+            "audio": {
+              "both_right": 2560,
+              "change_changed": 2560,
+              "change_steady": 0,
+              "change_unresolved": 0,
+              "expected_change": 2560,
+              "expected_steady": 0,
+              "pairs": 2560,
+              "steady_changed": 0,
+              "steady_steady": 0,
+              "steady_unresolved": 0,
+              "unresolved": 0
+            },
+            "touch": {
+              "both_right": 2560,
+              "change_changed": 2560,
+              "change_steady": 0,
+              "change_unresolved": 0,
+              "expected_change": 2560,
+              "expected_steady": 0,
+              "pairs": 2560,
+              "steady_changed": 0,
+              "steady_steady": 0,
+              "steady_unresolved": 0,
+              "unresolved": 0
+            },
+            "vision": {
+              "both_right": 2560,
+              "change_changed": 2560,
+              "change_steady": 0,
+              "change_unresolved": 0,
+              "expected_change": 2560,
+              "expected_steady": 0,
+              "pairs": 2560,
+              "steady_changed": 0,
+              "steady_steady": 0,
+              "steady_unresolved": 0,
+              "unresolved": 0
+            }
+          },
+          "selector": {
+            "audio": {
+              "both_right": 2560,
+              "change_changed": 1280,
+              "change_steady": 0,
+              "change_unresolved": 0,
+              "expected_change": 1280,
+              "expected_steady": 1280,
+              "pairs": 2560,
+              "steady_changed": 0,
+              "steady_steady": 1280,
+              "steady_unresolved": 0,
+              "unresolved": 0
+            },
+            "touch": {
+              "both_right": 2560,
+              "change_changed": 1280,
+              "change_steady": 0,
+              "change_unresolved": 0,
+              "expected_change": 1280,
+              "expected_steady": 1280,
+              "pairs": 2560,
+              "steady_changed": 0,
+              "steady_steady": 1280,
+              "steady_unresolved": 0,
+              "unresolved": 0
+            },
+            "vision": {
+              "both_right": 2560,
+              "change_changed": 1280,
+              "change_steady": 0,
+              "change_unresolved": 0,
+              "expected_change": 1280,
+              "expected_steady": 1280,
+              "pairs": 2560,
+              "steady_changed": 0,
+              "steady_steady": 1280,
+              "steady_unresolved": 0,
+              "unresolved": 0
+            }
+          }
+        },
+        "full": {
+          "parity": {
+            "audio": {
+              "both_right": 2560,
+              "change_changed": 2560,
+              "change_steady": 0,
+              "change_unresolved": 0,
+              "expected_change": 2560,
+              "expected_steady": 0,
+              "pairs": 2560,
+              "steady_changed": 0,
+              "steady_steady": 0,
+              "steady_unresolved": 0,
+              "unresolved": 0
+            },
+            "touch": {
+              "both_right": 2560,
+              "change_changed": 2560,
+              "change_steady": 0,
+              "change_unresolved": 0,
+              "expected_change": 2560,
+              "expected_steady": 0,
+              "pairs": 2560,
+              "steady_changed": 0,
+              "steady_steady": 0,
+              "steady_unresolved": 0,
+              "unresolved": 0
+            },
+            "vision": {
+              "both_right": 2560,
+              "change_changed": 2560,
+              "change_steady": 0,
+              "change_unresolved": 0,
+              "expected_change": 2560,
+              "expected_steady": 0,
+              "pairs": 2560,
+              "steady_changed": 0,
+              "steady_steady": 0,
+              "steady_unresolved": 0,
+              "unresolved": 0
+            }
+          },
+          "selector": {
+            "audio": {
+              "both_right": 2560,
+              "change_changed": 1280,
+              "change_steady": 0,
+              "change_unresolved": 0,
+              "expected_change": 1280,
+              "expected_steady": 1280,
+              "pairs": 2560,
+              "steady_changed": 0,
+              "steady_steady": 1280,
+              "steady_unresolved": 0,
+              "unresolved": 0
+            },
+            "touch": {
+              "both_right": 2560,
+              "change_changed": 1280,
+              "change_steady": 0,
+              "change_unresolved": 0,
+              "expected_change": 1280,
+              "expected_steady": 1280,
+              "pairs": 2560,
+              "steady_changed": 0,
+              "steady_steady": 1280,
+              "steady_unresolved": 0,
+              "unresolved": 0
+            },
+            "vision": {
+              "both_right": 2560,
+              "change_changed": 1280,
+              "change_steady": 0,
+              "change_unresolved": 0,
+              "expected_change": 1280,
+              "expected_steady": 1280,
+              "pairs": 2560,
+              "steady_changed": 0,
+              "steady_steady": 1280,
+              "steady_unresolved": 0,
+              "unresolved": 0
+            }
+          }
+        }
+      },
+      "scores": {
+        "bytes": {
+          "both_correct": 5120,
+          "parity": {
+            "correct": 5120,
+            "forced_zero_correct": 5120,
+            "n": 5120,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 5120,
+            "forced_zero_correct": 5120,
+            "n": 5120,
+            "withheld": 0,
+            "wrong": 0
+          }
+        },
+        "erased": {
+          "both_correct": 0,
+          "parity": {
+            "correct": 0,
+            "forced_zero_correct": 2560,
+            "n": 5120,
+            "withheld": 5120,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 1280,
+            "forced_zero_correct": 2560,
+            "n": 5120,
+            "withheld": 2560,
+            "wrong": 1280
+          }
+        },
+        "flip_1": {
+          "both_correct": 4723,
+          "parity": {
+            "correct": 4723,
+            "forced_zero_correct": 4723,
+            "n": 5120,
+            "withheld": 0,
+            "wrong": 397
+          },
+          "selector": {
+            "correct": 4903,
+            "forced_zero_correct": 4903,
+            "n": 5120,
+            "withheld": 0,
+            "wrong": 217
+          }
+        },
+        "flip_5": {
+          "both_correct": 3569,
+          "parity": {
+            "correct": 3639,
+            "forced_zero_correct": 3639,
+            "n": 5120,
+            "withheld": 0,
+            "wrong": 1481
+          },
+          "selector": {
+            "correct": 4277,
+            "forced_zero_correct": 4277,
+            "n": 5120,
+            "withheld": 0,
+            "wrong": 843
+          }
+        },
+        "full": {
+          "both_correct": 5120,
+          "parity": {
+            "correct": 5120,
+            "forced_zero_correct": 5120,
+            "n": 5120,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 5120,
+            "forced_zero_correct": 5120,
+            "n": 5120,
+            "withheld": 0,
+            "wrong": 0
+          }
+        },
+        "individual": {
+          "both_correct": 1806,
+          "parity": {
+            "correct": 2412,
+            "forced_zero_correct": 2412,
+            "n": 5120,
+            "withheld": 0,
+            "wrong": 2708
+          },
+          "selector": {
+            "correct": 3902,
+            "forced_zero_correct": 3902,
+            "n": 5120,
+            "withheld": 0,
+            "wrong": 1218
+          }
+        },
+        "last": {
+          "both_correct": 2032,
+          "parity": {
+            "correct": 2032,
+            "forced_zero_correct": 2544,
+            "n": 5120,
+            "withheld": 1024,
+            "wrong": 2064
+          },
+          "selector": {
+            "correct": 3832,
+            "forced_zero_correct": 3832,
+            "n": 5120,
+            "withheld": 0,
+            "wrong": 1288
+          }
+        },
+        "no_audio": {
+          "both_correct": 0,
+          "parity": {
+            "correct": 0,
+            "forced_zero_correct": 2560,
+            "n": 5120,
+            "withheld": 5120,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 3840,
+            "forced_zero_correct": 3840,
+            "n": 5120,
+            "withheld": 0,
+            "wrong": 1280
+          }
+        },
+        "no_touch": {
+          "both_correct": 0,
+          "parity": {
+            "correct": 0,
+            "forced_zero_correct": 2560,
+            "n": 5120,
+            "withheld": 5120,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 3840,
+            "forced_zero_correct": 3840,
+            "n": 5120,
+            "withheld": 0,
+            "wrong": 1280
+          }
+        },
+        "no_vision": {
+          "both_correct": 0,
+          "parity": {
+            "correct": 0,
+            "forced_zero_correct": 2560,
+            "n": 5120,
+            "withheld": 5120,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 2560,
+            "forced_zero_correct": 3840,
+            "n": 5120,
+            "withheld": 2560,
+            "wrong": 0
+          }
+        },
+        "present": {
+          "both_correct": 0,
+          "parity": {
+            "correct": 0,
+            "forced_zero_correct": 2560,
+            "n": 5120,
+            "withheld": 5120,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 0,
+            "forced_zero_correct": 2560,
+            "n": 5120,
+            "withheld": 5120,
+            "wrong": 0
+          }
+        },
+        "rewired": {
+          "both_correct": 0,
+          "parity": {
+            "correct": 0,
+            "forced_zero_correct": 2560,
+            "n": 5120,
+            "withheld": 5120,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 29,
+            "forced_zero_correct": 2560,
+            "n": 5120,
+            "withheld": 5060,
+            "wrong": 31
+          }
+        },
+        "shuffled": {
+          "both_correct": 833,
+          "parity": {
+            "correct": 1816,
+            "forced_zero_correct": 2560,
+            "n": 5120,
+            "withheld": 1488,
+            "wrong": 1816
+          },
+          "selector": {
+            "correct": 2412,
+            "forced_zero_correct": 2642,
+            "n": 5120,
+            "withheld": 344,
+            "wrong": 2364
+          }
+        },
+        "swapped": {
+          "both_correct": 1332,
+          "parity": {
+            "correct": 2582,
+            "forced_zero_correct": 2582,
+            "n": 5120,
+            "withheld": 0,
+            "wrong": 2538
+          },
+          "selector": {
+            "correct": 2582,
+            "forced_zero_correct": 2582,
+            "n": 5120,
+            "withheld": 0,
+            "wrong": 2538
+          }
+        },
+        "two": {
+          "both_correct": 0,
+          "parity": {
+            "correct": 0,
+            "forced_zero_correct": 2560,
+            "n": 5120,
+            "withheld": 5120,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 2560,
+            "forced_zero_correct": 3840,
+            "n": 5120,
+            "withheld": 2560,
+            "wrong": 0
+          }
+        },
+        "unpaired": {
+          "both_correct": 5120,
+          "parity": {
+            "correct": 5120,
+            "forced_zero_correct": 5120,
+            "n": 5120,
+            "withheld": 0,
+            "wrong": 0
+          },
+          "selector": {
+            "correct": 5120,
+            "forced_zero_correct": 5120,
+            "n": 5120,
+            "withheld": 0,
+            "wrong": 0
+          }
+        }
+      }
+    }
+  }
+}
