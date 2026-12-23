@@ -1,0 +1,697 @@
+{
+  "candidates": 36176,
+  "chosen": {
+    "correct": 372343,
+    "count": 0,
+    "hold": 0
+  },
+  "eligible": 302239,
+  "failures": 53250,
+  "fit_seed": 630101,
+  "fit_worlds": 96,
+  "programs": 4522,
+  "refined": {
+    "chosen": {
+      "correct": 1865344,
+      "hold": 48,
+      "rules": [
+        {
+          "keys": [
+            2,
+            3,
+            4
+          ],
+          "length": 20,
+          "misses": 0,
+          "table": 121
+        },
+        {
+          "keys": [
+            1,
+            3,
+            4
+          ],
+          "length": 20,
+          "misses": 0,
+          "table": 185
+        },
+        {
+          "keys": [
+            0,
+            1
+          ],
+          "length": 12,
+          "misses": 0,
+          "table": 9
+        }
+      ]
+    },
+    "grid": [
+      {
+        "correct": 372062,
+        "hold": 0,
+        "rule": null
+      },
+      {
+        "correct": 371911,
+        "hold": 4,
+        "misses": 0,
+        "rule": 0
+      },
+      {
+        "correct": 371492,
+        "hold": 16,
+        "misses": 0,
+        "rule": 0
+      },
+      {
+        "correct": 369702,
+        "hold": 48,
+        "misses": 0,
+        "rule": 0
+      },
+      {
+        "correct": 369853,
+        "hold": 4,
+        "misses": 1,
+        "rule": 0
+      },
+      {
+        "correct": 364931,
+        "hold": 16,
+        "misses": 1,
+        "rule": 0
+      },
+      {
+        "correct": 353310,
+        "hold": 48,
+        "misses": 1,
+        "rule": 0
+      },
+      {
+        "correct": 372314,
+        "hold": 4,
+        "misses": 0,
+        "rule": 1
+      },
+      {
+        "correct": 372337,
+        "hold": 16,
+        "misses": 0,
+        "rule": 1
+      },
+      {
+        "correct": 372323,
+        "hold": 48,
+        "misses": 0,
+        "rule": 1
+      },
+      {
+        "correct": 371646,
+        "hold": 4,
+        "misses": 1,
+        "rule": 1
+      },
+      {
+        "correct": 370038,
+        "hold": 16,
+        "misses": 1,
+        "rule": 1
+      },
+      {
+        "correct": 366090,
+        "hold": 48,
+        "misses": 1,
+        "rule": 1
+      },
+      {
+        "correct": 372454,
+        "hold": 4,
+        "misses": 0,
+        "rule": 2
+      },
+      {
+        "correct": 372503,
+        "hold": 16,
+        "misses": 0,
+        "rule": 2
+      },
+      {
+        "correct": 372327,
+        "hold": 48,
+        "misses": 0,
+        "rule": 2
+      },
+      {
+        "correct": 371899,
+        "hold": 4,
+        "misses": 1,
+        "rule": 2
+      },
+      {
+        "correct": 370810,
+        "hold": 16,
+        "misses": 1,
+        "rule": 2
+      },
+      {
+        "correct": 367010,
+        "hold": 48,
+        "misses": 1,
+        "rule": 2
+      },
+      {
+        "correct": 372190,
+        "hold": 4,
+        "misses": 0,
+        "rule": 3
+      },
+      {
+        "correct": 372341,
+        "hold": 16,
+        "misses": 0,
+        "rule": 3
+      },
+      {
+        "correct": 372297,
+        "hold": 48,
+        "misses": 0,
+        "rule": 3
+      },
+      {
+        "correct": 371601,
+        "hold": 4,
+        "misses": 1,
+        "rule": 3
+      },
+      {
+        "correct": 370203,
+        "hold": 16,
+        "misses": 1,
+        "rule": 3
+      },
+      {
+        "correct": 366448,
+        "hold": 48,
+        "misses": 1,
+        "rule": 3
+      },
+      {
+        "correct": 372055,
+        "hold": 4,
+        "misses": 0,
+        "rule": 4
+      },
+      {
+        "correct": 372224,
+        "hold": 16,
+        "misses": 0,
+        "rule": 4
+      },
+      {
+        "correct": 372426,
+        "hold": 48,
+        "misses": 0,
+        "rule": 4
+      },
+      {
+        "correct": 372261,
+        "hold": 4,
+        "misses": 1,
+        "rule": 4
+      },
+      {
+        "correct": 372302,
+        "hold": 16,
+        "misses": 1,
+        "rule": 4
+      },
+      {
+        "correct": 371936,
+        "hold": 48,
+        "misses": 1,
+        "rule": 4
+      },
+      {
+        "correct": 372083,
+        "hold": 4,
+        "misses": 0,
+        "rule": 5
+      },
+      {
+        "correct": 372269,
+        "hold": 16,
+        "misses": 0,
+        "rule": 5
+      },
+      {
+        "correct": 372347,
+        "hold": 48,
+        "misses": 0,
+        "rule": 5
+      },
+      {
+        "correct": 372003,
+        "hold": 4,
+        "misses": 1,
+        "rule": 5
+      },
+      {
+        "correct": 371605,
+        "hold": 16,
+        "misses": 1,
+        "rule": 5
+      },
+      {
+        "correct": 371026,
+        "hold": 48,
+        "misses": 1,
+        "rule": 5
+      }
+    ],
+    "individual_seed": 630103,
+    "joint": [
+      {
+        "batches": [
+          372588,
+          371781,
+          371741,
+          371798,
+          371820
+        ],
+        "correct": 1859728,
+        "indices": []
+      },
+      {
+        "batches": [
+          372477,
+          372012,
+          371978,
+          372164,
+          372064
+        ],
+        "correct": 1860695,
+        "indices": [
+          13
+        ]
+      },
+      {
+        "batches": [
+          372802,
+          372268,
+          372110,
+          372285,
+          372284
+        ],
+        "correct": 1861749,
+        "indices": [
+          13,
+          7
+        ]
+      },
+      {
+        "batches": [
+          372820,
+          372245,
+          371875,
+          372249,
+          372282
+        ],
+        "correct": 1861471,
+        "indices": [
+          13,
+          7,
+          28
+        ]
+      },
+      {
+        "batches": [
+          373012,
+          372391,
+          372124,
+          372380,
+          372399
+        ],
+        "correct": 1862306,
+        "indices": [
+          13,
+          7,
+          28,
+          19
+        ]
+      },
+      {
+        "batches": [
+          373009,
+          372385,
+          372135,
+          372354,
+          372390
+        ],
+        "correct": 1862273,
+        "indices": [
+          13,
+          7,
+          28,
+          19,
+          31
+        ]
+      },
+      {
+        "batches": [
+          372686,
+          372135,
+          372172,
+          372111,
+          372194
+        ],
+        "correct": 1861298,
+        "indices": [
+          14
+        ]
+      },
+      {
+        "batches": [
+          373083,
+          372436,
+          372554,
+          372298,
+          372573
+        ],
+        "correct": 1862944,
+        "indices": [
+          14,
+          20
+        ]
+      },
+      {
+        "batches": [
+          373488,
+          372803,
+          373052,
+          372613,
+          372854
+        ],
+        "correct": 1864810,
+        "indices": [
+          14,
+          20,
+          8
+        ]
+      },
+      {
+        "batches": [
+          373308,
+          372525,
+          372667,
+          372372,
+          372532
+        ],
+        "correct": 1863404,
+        "indices": [
+          14,
+          20,
+          8,
+          29
+        ]
+      },
+      {
+        "batches": [
+          373244,
+          372512,
+          372637,
+          372322,
+          372493
+        ],
+        "correct": 1863208,
+        "indices": [
+          14,
+          20,
+          8,
+          29,
+          32
+        ]
+      },
+      {
+        "batches": [
+          373040,
+          372209,
+          372220,
+          372287,
+          372202
+        ],
+        "correct": 1861958,
+        "indices": [
+          27
+        ]
+      },
+      {
+        "batches": [
+          373294,
+          372653,
+          372727,
+          372610,
+          372730
+        ],
+        "correct": 1864014,
+        "indices": [
+          27,
+          33
+        ]
+      },
+      {
+        "batches": [
+          373509,
+          372869,
+          373168,
+          372797,
+          373001
+        ],
+        "correct": 1865344,
+        "indices": [
+          27,
+          33,
+          15
+        ]
+      },
+      {
+        "batches": [
+          373421,
+          372536,
+          373102,
+          372683,
+          372760
+        ],
+        "correct": 1864502,
+        "indices": [
+          27,
+          33,
+          15,
+          9
+        ]
+      },
+      {
+        "batches": [
+          373258,
+          372133,
+          372814,
+          372386,
+          372270
+        ],
+        "correct": 1862861,
+        "indices": [
+          27,
+          33,
+          15,
+          9,
+          21
+        ]
+      }
+    ],
+    "joint_seed": 630104
+  },
+  "rules": [
+    {
+      "background_errors": 53250,
+      "failures": 4397,
+      "keys": [
+        0,
+        1,
+        2
+      ],
+      "length": 20,
+      "misses": 1,
+      "population": 302239,
+      "table": 219,
+      "triggered": 11574
+    },
+    {
+      "background_errors": 48853,
+      "failures": 1619,
+      "keys": [
+        0,
+        1,
+        2
+      ],
+      "length": 12,
+      "misses": 1,
+      "population": 290665,
+      "table": 105,
+      "triggered": 3075
+    },
+    {
+      "background_errors": 47234,
+      "failures": 539,
+      "keys": [
+        0,
+        1
+      ],
+      "length": 12,
+      "misses": 1,
+      "population": 287590,
+      "table": 9,
+      "triggered": 1331
+    },
+    {
+      "background_errors": 46695,
+      "failures": 506,
+      "keys": [
+        1,
+        2
+      ],
+      "length": 12,
+      "misses": 1,
+      "population": 286259,
+      "table": 9,
+      "triggered": 1222
+    },
+    {
+      "background_errors": 46189,
+      "failures": 199,
+      "keys": [
+        2,
+        3,
+        4
+      ],
+      "length": 20,
+      "misses": 1,
+      "population": 285037,
+      "table": 121,
+      "triggered": 387
+    },
+    {
+      "background_errors": 45990,
+      "failures": 156,
+      "keys": [
+        1,
+        3,
+        4
+      ],
+      "length": 20,
+      "misses": 1,
+      "population": 284650,
+      "table": 185,
+      "triggered": 414
+    }
+  ],
+  "shortlist": 512,
+  "validation": [
+    {
+      "correct": 372343,
+      "count": 0,
+      "hold": 0
+    },
+    {
+      "correct": 370188,
+      "count": 1,
+      "hold": 4
+    },
+    {
+      "correct": 365471,
+      "count": 1,
+      "hold": 16
+    },
+    {
+      "correct": 354169,
+      "count": 1,
+      "hold": 48
+    },
+    {
+      "correct": 369953,
+      "count": 2,
+      "hold": 4
+    },
+    {
+      "correct": 364252,
+      "count": 2,
+      "hold": 16
+    },
+    {
+      "correct": 350408,
+      "count": 2,
+      "hold": 48
+    },
+    {
+      "correct": 369775,
+      "count": 3,
+      "hold": 4
+    },
+    {
+      "correct": 363319,
+      "count": 3,
+      "hold": 16
+    },
+    {
+      "correct": 348347,
+      "count": 3,
+      "hold": 48
+    },
+    {
+      "correct": 369397,
+      "count": 4,
+      "hold": 4
+    },
+    {
+      "correct": 362481,
+      "count": 4,
+      "hold": 16
+    },
+    {
+      "correct": 346070,
+      "count": 4,
+      "hold": 48
+    },
+    {
+      "correct": 369377,
+      "count": 5,
+      "hold": 4
+    },
+    {
+      "correct": 362416,
+      "count": 5,
+      "hold": 16
+    },
+    {
+      "correct": 345912,
+      "count": 5,
+      "hold": 48
+    },
+    {
+      "correct": 369262,
+      "count": 6,
+      "hold": 4
+    },
+    {
+      "correct": 362170,
+      "count": 6,
+      "hold": 16
+    },
+    {
+      "correct": 345328,
+      "count": 6,
+      "hold": 48
+    }
+  ],
+  "validation_seed": 630102,
+  "validation_worlds": 128
+}

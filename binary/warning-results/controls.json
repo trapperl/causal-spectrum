@@ -1,0 +1,564 @@
+{
+  "aggregate": {
+    "correct": {
+      "learned": 641510,
+      "new_old_hold": 634607,
+      "old_same_hold": 631763,
+      "omit_0": 636740,
+      "omit_1": 636665,
+      "omit_2": 633701,
+      "original": 629238
+    },
+    "n": 786432,
+    "paired": {
+      "new_old_hold": {
+        "delta_points": 0.87776,
+        "losses": 189,
+        "se_points": 0.06262,
+        "ties": 204,
+        "wins": 631
+      },
+      "old_same_hold": {
+        "delta_points": 1.2394,
+        "losses": 108,
+        "se_points": 0.06432,
+        "ties": 269,
+        "wins": 647
+      },
+      "omit_0": {
+        "delta_points": 0.60654,
+        "losses": 85,
+        "se_points": 0.03571,
+        "ties": 460,
+        "wins": 479
+      },
+      "omit_1": {
+        "delta_points": 0.61607,
+        "losses": 87,
+        "se_points": 0.04411,
+        "ties": 394,
+        "wins": 543
+      },
+      "omit_2": {
+        "delta_points": 0.99297,
+        "losses": 147,
+        "se_points": 0.06169,
+        "ties": 140,
+        "wins": 737
+      },
+      "original": {
+        "delta_points": 1.56047,
+        "losses": 129,
+        "se_points": 0.07662,
+        "ties": 148,
+        "wins": 747
+      }
+    }
+  },
+  "results": {
+    "all_shared": {
+      "correct": {
+        "learned": 130511,
+        "new_old_hold": 130550,
+        "old_same_hold": 130512,
+        "omit_0": 130511,
+        "omit_1": 130512,
+        "omit_2": 130527,
+        "original": 130544
+      },
+      "n": 262144,
+      "paired": {
+        "new_old_hold": {
+          "delta_points": -0.01488,
+          "losses": 468,
+          "se_points": 0.06438,
+          "ties": 85,
+          "wins": 471
+        },
+        "old_same_hold": {
+          "delta_points": -0.00038,
+          "losses": 1,
+          "se_points": 0.00038,
+          "ties": 1023,
+          "wins": 0
+        },
+        "omit_0": {
+          "delta_points": 0.0,
+          "losses": 0,
+          "se_points": 0.0,
+          "ties": 1024,
+          "wins": 0
+        },
+        "omit_1": {
+          "delta_points": -0.00038,
+          "losses": 1,
+          "se_points": 0.00038,
+          "ties": 1023,
+          "wins": 0
+        },
+        "omit_2": {
+          "delta_points": -0.0061,
+          "losses": 490,
+          "se_points": 0.06834,
+          "ties": 65,
+          "wins": 469
+        },
+        "original": {
+          "delta_points": -0.01259,
+          "losses": 468,
+          "se_points": 0.06426,
+          "ties": 85,
+          "wins": 471
+        }
+      }
+    },
+    "lag": {
+      "correct": {
+        "learned": 212796,
+        "new_old_hold": 210764,
+        "old_same_hold": 207561,
+        "omit_0": 212781,
+        "omit_1": 207672,
+        "omit_2": 213126,
+        "original": 207907
+      },
+      "n": 262144,
+      "paired": {
+        "new_old_hold": {
+          "delta_points": 0.77515,
+          "losses": 129,
+          "se_points": 0.07892,
+          "ties": 522,
+          "wins": 373
+        },
+        "old_same_hold": {
+          "delta_points": 1.99699,
+          "losses": 87,
+          "se_points": 0.10498,
+          "ties": 385,
+          "wins": 552
+        },
+        "omit_0": {
+          "delta_points": 0.00572,
+          "losses": 8,
+          "se_points": 0.01455,
+          "ties": 1009,
+          "wins": 7
+        },
+        "omit_1": {
+          "delta_points": 1.95465,
+          "losses": 83,
+          "se_points": 0.10392,
+          "ties": 397,
+          "wins": 544
+        },
+        "omit_2": {
+          "delta_points": -0.12589,
+          "losses": 45,
+          "se_points": 0.05171,
+          "ties": 941,
+          "wins": 38
+        },
+        "original": {
+          "delta_points": 1.86501,
+          "losses": 109,
+          "se_points": 0.10558,
+          "ties": 361,
+          "wins": 554
+        }
+      }
+    },
+    "opposite": {
+      "correct": {
+        "learned": 207752,
+        "new_old_hold": 207961,
+        "old_same_hold": 207400,
+        "omit_0": 207233,
+        "omit_1": 207916,
+        "omit_2": 208312,
+        "original": 207708
+      },
+      "n": 262144,
+      "paired": {
+        "new_old_hold": {
+          "delta_points": -0.07973,
+          "losses": 54,
+          "se_points": 0.05434,
+          "ties": 908,
+          "wins": 62
+        },
+        "old_same_hold": {
+          "delta_points": 0.13428,
+          "losses": 29,
+          "se_points": 0.05623,
+          "ties": 931,
+          "wins": 64
+        },
+        "omit_0": {
+          "delta_points": 0.19798,
+          "losses": 17,
+          "se_points": 0.04414,
+          "ties": 949,
+          "wins": 58
+        },
+        "omit_1": {
+          "delta_points": -0.06256,
+          "losses": 12,
+          "se_points": 0.0345,
+          "ties": 1005,
+          "wins": 7
+        },
+        "omit_2": {
+          "delta_points": -0.21362,
+          "losses": 51,
+          "se_points": 0.06229,
+          "ties": 951,
+          "wins": 22
+        },
+        "original": {
+          "delta_points": 0.01678,
+          "losses": 59,
+          "se_points": 0.06801,
+          "ties": 885,
+          "wins": 80
+        }
+      }
+    },
+    "parity": {
+      "correct": {
+        "learned": 212125,
+        "new_old_hold": 210368,
+        "old_same_hold": 207423,
+        "omit_0": 207317,
+        "omit_1": 212267,
+        "omit_2": 212632,
+        "original": 207765
+      },
+      "n": 262144,
+      "paired": {
+        "new_old_hold": {
+          "delta_points": 0.67024,
+          "losses": 114,
+          "se_points": 0.08201,
+          "ties": 586,
+          "wins": 324
+        },
+        "old_same_hold": {
+          "delta_points": 1.79367,
+          "losses": 87,
+          "se_points": 0.10504,
+          "ties": 458,
+          "wins": 479
+        },
+        "omit_0": {
+          "delta_points": 1.83411,
+          "losses": 82,
+          "se_points": 0.10177,
+          "ties": 462,
+          "wins": 480
+        },
+        "omit_1": {
+          "delta_points": -0.05417,
+          "losses": 10,
+          "se_points": 0.03163,
+          "ties": 1009,
+          "wins": 5
+        },
+        "omit_2": {
+          "delta_points": -0.19341,
+          "losses": 49,
+          "se_points": 0.05562,
+          "ties": 949,
+          "wins": 26
+        },
+        "original": {
+          "delta_points": 1.66321,
+          "losses": 106,
+          "se_points": 0.10742,
+          "ties": 444,
+          "wins": 474
+        }
+      }
+    },
+    "shared_feedback": {
+      "correct": {
+        "learned": 164668,
+        "new_old_hold": 150405,
+        "old_same_hold": 164613,
+        "omit_0": 164628,
+        "omit_1": 164653,
+        "omit_2": 131359,
+        "original": 150424
+      },
+      "n": 262144,
+      "paired": {
+        "new_old_hold": {
+          "delta_points": 5.4409,
+          "losses": 162,
+          "se_points": 0.18182,
+          "ties": 23,
+          "wins": 839
+        },
+        "old_same_hold": {
+          "delta_points": 0.02098,
+          "losses": 6,
+          "se_points": 0.03253,
+          "ties": 1006,
+          "wins": 12
+        },
+        "omit_0": {
+          "delta_points": 0.01526,
+          "losses": 1,
+          "se_points": 0.01719,
+          "ties": 1020,
+          "wins": 3
+        },
+        "omit_1": {
+          "delta_points": 0.00572,
+          "losses": 5,
+          "se_points": 0.02762,
+          "ties": 1010,
+          "wins": 9
+        },
+        "omit_2": {
+          "delta_points": 12.70638,
+          "losses": 15,
+          "se_points": 0.19804,
+          "ties": 5,
+          "wins": 1004
+        },
+        "original": {
+          "delta_points": 5.43365,
+          "losses": 162,
+          "se_points": 0.18176,
+          "ties": 23,
+          "wins": 839
+        }
+      }
+    },
+    "silent": {
+      "correct": {
+        "learned": 207752,
+        "new_old_hold": 208089,
+        "old_same_hold": 207885,
+        "omit_0": 207786,
+        "omit_1": 207851,
+        "omit_2": 207885,
+        "original": 208108
+      },
+      "n": 262144,
+      "paired": {
+        "new_old_hold": {
+          "delta_points": -0.12856,
+          "losses": 61,
+          "se_points": 0.05647,
+          "ties": 918,
+          "wins": 45
+        },
+        "old_same_hold": {
+          "delta_points": -0.05074,
+          "losses": 14,
+          "se_points": 0.02888,
+          "ties": 1001,
+          "wins": 9
+        },
+        "omit_0": {
+          "delta_points": -0.01297,
+          "losses": 5,
+          "se_points": 0.01417,
+          "ties": 1016,
+          "wins": 3
+        },
+        "omit_1": {
+          "delta_points": -0.03777,
+          "losses": 9,
+          "se_points": 0.02519,
+          "ties": 1009,
+          "wins": 6
+        },
+        "omit_2": {
+          "delta_points": -0.05074,
+          "losses": 92,
+          "se_points": 0.05986,
+          "ties": 771,
+          "wins": 161
+        },
+        "original": {
+          "delta_points": -0.1358,
+          "losses": 60,
+          "se_points": 0.05465,
+          "ties": 919,
+          "wins": 45
+        }
+      }
+    },
+    "stable": {
+      "correct": {
+        "learned": 233742,
+        "new_old_hold": 234158,
+        "old_same_hold": 233956,
+        "omit_0": 233824,
+        "omit_1": 233874,
+        "omit_2": 234266,
+        "original": 234263
+      },
+      "n": 262144,
+      "paired": {
+        "new_old_hold": {
+          "delta_points": -0.15869,
+          "losses": 49,
+          "se_points": 0.03205,
+          "ties": 960,
+          "wins": 15
+        },
+        "old_same_hold": {
+          "delta_points": -0.08163,
+          "losses": 16,
+          "se_points": 0.02439,
+          "ties": 1007,
+          "wins": 1
+        },
+        "omit_0": {
+          "delta_points": -0.03128,
+          "losses": 5,
+          "se_points": 0.01496,
+          "ties": 1019,
+          "wins": 0
+        },
+        "omit_1": {
+          "delta_points": -0.05035,
+          "losses": 11,
+          "se_points": 0.01935,
+          "ties": 1012,
+          "wins": 1
+        },
+        "omit_2": {
+          "delta_points": -0.19989,
+          "losses": 50,
+          "se_points": 0.04027,
+          "ties": 948,
+          "wins": 26
+        },
+        "original": {
+          "delta_points": -0.19875,
+          "losses": 51,
+          "se_points": 0.03698,
+          "ties": 961,
+          "wins": 12
+        }
+      }
+    },
+    "stuck": {
+      "correct": {
+        "learned": 207123,
+        "new_old_hold": 207595,
+        "old_same_hold": 207362,
+        "omit_0": 207208,
+        "omit_1": 207277,
+        "omit_2": 207718,
+        "original": 207674
+      },
+      "n": 262144,
+      "paired": {
+        "new_old_hold": {
+          "delta_points": -0.18005,
+          "losses": 52,
+          "se_points": 0.04998,
+          "ties": 941,
+          "wins": 31
+        },
+        "old_same_hold": {
+          "delta_points": -0.09117,
+          "losses": 19,
+          "se_points": 0.04077,
+          "ties": 999,
+          "wins": 6
+        },
+        "omit_0": {
+          "delta_points": -0.03242,
+          "losses": 9,
+          "se_points": 0.01387,
+          "ties": 1014,
+          "wins": 1
+        },
+        "omit_1": {
+          "delta_points": -0.05875,
+          "losses": 10,
+          "se_points": 0.03839,
+          "ties": 1009,
+          "wins": 5
+        },
+        "omit_2": {
+          "delta_points": -0.22697,
+          "losses": 49,
+          "se_points": 0.06045,
+          "ties": 948,
+          "wins": 27
+        },
+        "original": {
+          "delta_points": -0.21019,
+          "losses": 56,
+          "se_points": 0.05744,
+          "ties": 939,
+          "wins": 29
+        }
+      }
+    },
+    "swap": {
+      "correct": {
+        "learned": 216589,
+        "new_old_hold": 213475,
+        "old_same_hold": 216779,
+        "omit_0": 216642,
+        "omit_1": 216726,
+        "omit_2": 207943,
+        "original": 213566
+      },
+      "n": 262144,
+      "paired": {
+        "new_old_hold": {
+          "delta_points": 1.1879,
+          "losses": 177,
+          "se_points": 0.08725,
+          "ties": 299,
+          "wins": 548
+        },
+        "old_same_hold": {
+          "delta_points": -0.07248,
+          "losses": 18,
+          "se_points": 0.03221,
+          "ties": 999,
+          "wins": 7
+        },
+        "omit_0": {
+          "delta_points": -0.02022,
+          "losses": 6,
+          "se_points": 0.01296,
+          "ties": 1017,
+          "wins": 1
+        },
+        "omit_1": {
+          "delta_points": -0.05226,
+          "losses": 12,
+          "se_points": 0.02952,
+          "ties": 1006,
+          "wins": 6
+        },
+        "omit_2": {
+          "delta_points": 3.29819,
+          "losses": 132,
+          "se_points": 0.12672,
+          "ties": 142,
+          "wins": 750
+        },
+        "original": {
+          "delta_points": 1.15318,
+          "losses": 178,
+          "se_points": 0.08987,
+          "ties": 298,
+          "wins": 548
+        }
+      }
+    }
+  }
+}
