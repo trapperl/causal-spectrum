@@ -1,0 +1,53 @@
+{
+  "status": "ready",
+  "identity": {
+    "settings": {
+      "study": "020",
+      "profile": "overnight",
+      "device": "cuda",
+      "training_device": "cpu",
+      "blocks": 16,
+      "machines": 32,
+      "base": 2200000,
+      "stride": 100,
+      "smoke_base": 2099800,
+      "smoke_machines": 8,
+      "timing_base": 2199900,
+      "limit_seconds": 5400,
+      "checkpoint_timeout_seconds": 1500,
+      "cuda_allocator_bytes": 2147483648
+    },
+    "versions": {
+      "python": "3.12.3",
+      "numpy": "2.3.5",
+      "torch": "2.16.0+cu132",
+      "cuda": "13.2",
+      "device": "NVIDIA GeForce RTX 4090"
+    },
+    "commit": "cfdc1c9900b079d2ef85d2c49812e56d1571fc74",
+    "bank": "7cfe98d7d622528e35b037d793895fe34c85de544b2cccde9ffbdc7f7f51d7d5",
+    "reference": "a6066fb990697ecb43a009b097bf040923f927b88c798f7cb3cb8e11bc0ae9d1",
+    "code": "d3799b11dd50e25dc6f870e4ceb86517ef64c32fb7e8d5fbcdd14d661f3abaf3",
+    "inquiry_code": "7a1710be4427a9c1e19f2c29b0a30baf4f65654c3831e79f6d9b4dce2281d5a0",
+    "inquiry_reference": "7b472a2100430f44eedad8ea893e84750778d601fcd07376c5491400d83ab91c"
+  },
+  "cuda_cpu_comparisons": 3845000,
+  "parity_comparisons": 3845000,
+  "smoke_digest": "348a838de248b02fc9e04cbf35549a22d1817c284b8eb121f88a49fb212bca50",
+  "timing_digest": "a2bf0a4e16089ce3b1424d60c3b4952167b1f8bd3191ed5c805245bb92539569",
+  "timing_seconds": 1.732905293,
+  "timing_cpu_seconds": 1.731618723,
+  "phase_seconds": {
+    "fit": 0.491888977,
+    "planning": 0.499806297,
+    "other": 0.738546428
+  },
+  "elapsed_seconds": 4.195902,
+  "process_cpu_seconds": 3.102645,
+  "machines_per_second": 18.466,
+  "estimated_full_seconds": 42,
+  "resources": {
+    "host_peak_bytes": 853331968,
+    "cuda_reserved_peak_bytes": 27262976
+  }
+}
