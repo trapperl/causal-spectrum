@@ -1,0 +1,1752 @@
+{
+  "early_choice_changes": {
+    "silent": {
+      "combined": {
+        "changed": 0,
+        "n": 16384,
+        "streams": 0
+      },
+      "cycle": {
+        "changed": 0,
+        "n": 16384,
+        "streams": 0
+      },
+      "feedback": {
+        "changed": 0,
+        "n": 16384,
+        "streams": 0
+      },
+      "frozen": {
+        "changed": 0,
+        "n": 16384,
+        "streams": 0
+      },
+      "lifetime": {
+        "changed": 0,
+        "n": 16384,
+        "streams": 0
+      },
+      "same_window": {
+        "changed": 0,
+        "n": 16384,
+        "streams": 0
+      }
+    },
+    "swap": {
+      "combined": {
+        "changed": 0,
+        "n": 16384,
+        "streams": 0
+      },
+      "cycle": {
+        "changed": 0,
+        "n": 16384,
+        "streams": 0
+      },
+      "feedback": {
+        "changed": 0,
+        "n": 16384,
+        "streams": 0
+      },
+      "frozen": {
+        "changed": 0,
+        "n": 16384,
+        "streams": 0
+      },
+      "lifetime": {
+        "changed": 0,
+        "n": 16384,
+        "streams": 0
+      },
+      "same_window": {
+        "changed": 0,
+        "n": 16384,
+        "streams": 0
+      }
+    }
+  },
+  "grid": [
+    {
+      "hits": 181730,
+      "weight": 0,
+      "window": 48
+    },
+    {
+      "hits": 166103,
+      "weight": -2,
+      "window": 48
+    },
+    {
+      "hits": 182381,
+      "weight": 1,
+      "window": 48
+    },
+    {
+      "hits": 180079,
+      "weight": 2,
+      "window": 48
+    },
+    {
+      "hits": 175949,
+      "weight": 4,
+      "window": 48
+    },
+    {
+      "hits": 187601,
+      "weight": 0,
+      "window": 144
+    },
+    {
+      "hits": 175205,
+      "weight": -2,
+      "window": 144
+    },
+    {
+      "hits": 186528,
+      "weight": 1,
+      "window": 144
+    },
+    {
+      "hits": 185224,
+      "weight": 2,
+      "window": 144
+    },
+    {
+      "hits": 182194,
+      "weight": 4,
+      "window": 144
+    },
+    {
+      "hits": 184689,
+      "weight": 0,
+      "window": 432
+    },
+    {
+      "hits": 174733,
+      "weight": -2,
+      "window": 432
+    },
+    {
+      "hits": 186512,
+      "weight": 1,
+      "window": 432
+    },
+    {
+      "hits": 186500,
+      "weight": 2,
+      "window": 432
+    },
+    {
+      "hits": 185285,
+      "weight": 4,
+      "window": 432
+    },
+    {
+      "hits": 172077,
+      "weight": 0,
+      "window": 0
+    },
+    {
+      "hits": 170302,
+      "weight": -2,
+      "window": 0
+    },
+    {
+      "hits": 174397,
+      "weight": 1,
+      "window": 0
+    },
+    {
+      "hits": 179412,
+      "weight": 2,
+      "window": 0
+    },
+    {
+      "hits": 183756,
+      "weight": 4,
+      "window": 0
+    }
+  ],
+  "methods": {
+    "combined": [
+      144,
+      0
+    ],
+    "cycle": "cycle",
+    "feedback": [
+      144,
+      0
+    ],
+    "frozen": "frozen",
+    "lifetime": [
+      0,
+      0
+    ],
+    "same_window": [
+      144,
+      0
+    ]
+  },
+  "results": {
+    "all_shared": {
+      "methods": {
+        "combined": {
+          "bands": {
+            "-64:0": {
+              "chose_best": 0,
+              "hits": 33100,
+              "n": 65536
+            },
+            "0:16": {
+              "chose_best": 0,
+              "hits": 8255,
+              "n": 16384
+            },
+            "128:256": {
+              "chose_best": 0,
+              "hits": 65415,
+              "n": 131072
+            },
+            "16:32": {
+              "chose_best": 0,
+              "hits": 8096,
+              "n": 16384
+            },
+            "32:64": {
+              "chose_best": 0,
+              "hits": 16431,
+              "n": 32768
+            },
+            "64:128": {
+              "chose_best": 0,
+              "hits": 32791,
+              "n": 65536
+            }
+          },
+          "check_hits": 475288,
+          "hits": 475504,
+          "n": 950272,
+          "post_best": 0,
+          "post_hits": 130988,
+          "post_n": 262144
+        },
+        "cycle": {
+          "bands": {
+            "-64:0": {
+              "chose_best": 0,
+              "hits": 33072,
+              "n": 65536
+            },
+            "0:16": {
+              "chose_best": 0,
+              "hits": 8313,
+              "n": 16384
+            },
+            "128:256": {
+              "chose_best": 0,
+              "hits": 65506,
+              "n": 131072
+            },
+            "16:32": {
+              "chose_best": 0,
+              "hits": 8130,
+              "n": 16384
+            },
+            "32:64": {
+              "chose_best": 0,
+              "hits": 16396,
+              "n": 32768
+            },
+            "64:128": {
+              "chose_best": 0,
+              "hits": 32862,
+              "n": 65536
+            }
+          },
+          "check_hits": 475739,
+          "hits": 475863,
+          "n": 950272,
+          "post_best": 0,
+          "post_hits": 131207,
+          "post_n": 262144
+        },
+        "feedback": {
+          "bands": {
+            "-64:0": {
+              "chose_best": 0,
+              "hits": 33100,
+              "n": 65536
+            },
+            "0:16": {
+              "chose_best": 0,
+              "hits": 8255,
+              "n": 16384
+            },
+            "128:256": {
+              "chose_best": 0,
+              "hits": 65415,
+              "n": 131072
+            },
+            "16:32": {
+              "chose_best": 0,
+              "hits": 8096,
+              "n": 16384
+            },
+            "32:64": {
+              "chose_best": 0,
+              "hits": 16431,
+              "n": 32768
+            },
+            "64:128": {
+              "chose_best": 0,
+              "hits": 32791,
+              "n": 65536
+            }
+          },
+          "check_hits": 475288,
+          "hits": 475504,
+          "n": 950272,
+          "post_best": 0,
+          "post_hits": 130988,
+          "post_n": 262144
+        },
+        "frozen": {
+          "bands": {
+            "-64:0": {
+              "chose_best": 0,
+              "hits": 33063,
+              "n": 65536
+            },
+            "0:16": {
+              "chose_best": 0,
+              "hits": 8252,
+              "n": 16384
+            },
+            "128:256": {
+              "chose_best": 0,
+              "hits": 65477,
+              "n": 131072
+            },
+            "16:32": {
+              "chose_best": 0,
+              "hits": 8156,
+              "n": 16384
+            },
+            "32:64": {
+              "chose_best": 0,
+              "hits": 16445,
+              "n": 32768
+            },
+            "64:128": {
+              "chose_best": 0,
+              "hits": 32823,
+              "n": 65536
+            }
+          },
+          "check_hits": 475130,
+          "hits": 475374,
+          "n": 950272,
+          "post_best": 0,
+          "post_hits": 131153,
+          "post_n": 262144
+        },
+        "lifetime": {
+          "bands": {
+            "-64:0": {
+              "chose_best": 0,
+              "hits": 33112,
+              "n": 65536
+            },
+            "0:16": {
+              "chose_best": 0,
+              "hits": 8260,
+              "n": 16384
+            },
+            "128:256": {
+              "chose_best": 0,
+              "hits": 65561,
+              "n": 131072
+            },
+            "16:32": {
+              "chose_best": 0,
+              "hits": 8095,
+              "n": 16384
+            },
+            "32:64": {
+              "chose_best": 0,
+              "hits": 16400,
+              "n": 32768
+            },
+            "64:128": {
+              "chose_best": 0,
+              "hits": 32818,
+              "n": 65536
+            }
+          },
+          "check_hits": 475493,
+          "hits": 475691,
+          "n": 950272,
+          "post_best": 0,
+          "post_hits": 131134,
+          "post_n": 262144
+        },
+        "same_window": {
+          "bands": {
+            "-64:0": {
+              "chose_best": 0,
+              "hits": 33100,
+              "n": 65536
+            },
+            "0:16": {
+              "chose_best": 0,
+              "hits": 8255,
+              "n": 16384
+            },
+            "128:256": {
+              "chose_best": 0,
+              "hits": 65415,
+              "n": 131072
+            },
+            "16:32": {
+              "chose_best": 0,
+              "hits": 8096,
+              "n": 16384
+            },
+            "32:64": {
+              "chose_best": 0,
+              "hits": 16431,
+              "n": 32768
+            },
+            "64:128": {
+              "chose_best": 0,
+              "hits": 32791,
+              "n": 65536
+            }
+          },
+          "check_hits": 475288,
+          "hits": 475504,
+          "n": 950272,
+          "post_best": 0,
+          "post_hits": 130988,
+          "post_n": 262144
+        }
+      },
+      "paired": {
+        "feedback": {
+          "early": {
+            "delta_points": 0.0,
+            "losses": 0,
+            "se_points": 0.0,
+            "ties": 1024,
+            "wins": 0
+          },
+          "post": {
+            "delta_points": 0.0,
+            "losses": 0,
+            "se_points": 0.0,
+            "ties": 1024,
+            "wins": 0
+          }
+        },
+        "frozen": {
+          "early": {
+            "delta_points": 0.01831,
+            "losses": 286,
+            "se_points": 0.26792,
+            "ties": 450,
+            "wins": 288
+          },
+          "post": {
+            "delta_points": -0.06294,
+            "losses": 498,
+            "se_points": 0.07112,
+            "ties": 60,
+            "wins": 466
+          }
+        },
+        "lifetime": {
+          "early": {
+            "delta_points": -0.03052,
+            "losses": 288,
+            "se_points": 0.25244,
+            "ties": 450,
+            "wins": 286
+          },
+          "post": {
+            "delta_points": -0.05569,
+            "losses": 491,
+            "se_points": 0.06663,
+            "ties": 80,
+            "wins": 453
+          }
+        },
+        "same_window": {
+          "early": {
+            "delta_points": 0.0,
+            "losses": 0,
+            "se_points": 0.0,
+            "ties": 1024,
+            "wins": 0
+          },
+          "post": {
+            "delta_points": 0.0,
+            "losses": 0,
+            "se_points": 0.0,
+            "ties": 1024,
+            "wins": 0
+          }
+        }
+      }
+    },
+    "shared_feedback": {
+      "methods": {
+        "combined": {
+          "bands": {
+            "-64:0": {
+              "chose_best": 64350,
+              "hits": 58391,
+              "n": 65536
+            },
+            "0:16": {
+              "chose_best": 114,
+              "hits": 8279,
+              "n": 16384
+            },
+            "128:256": {
+              "chose_best": 1113,
+              "hits": 65821,
+              "n": 131072
+            },
+            "16:32": {
+              "chose_best": 105,
+              "hits": 8181,
+              "n": 16384
+            },
+            "32:64": {
+              "chose_best": 263,
+              "hits": 16472,
+              "n": 32768
+            },
+            "64:128": {
+              "chose_best": 606,
+              "hits": 32989,
+              "n": 65536
+            }
+          },
+          "check_hits": 773352,
+          "hits": 641221,
+          "n": 950272,
+          "post_best": 2201,
+          "post_hits": 131742,
+          "post_n": 262144
+        },
+        "cycle": {
+          "bands": {
+            "-64:0": {
+              "chose_best": 21845,
+              "hits": 41550,
+              "n": 65536
+            },
+            "0:16": {
+              "chose_best": 5473,
+              "hits": 10278,
+              "n": 16384
+            },
+            "128:256": {
+              "chose_best": 43712,
+              "hits": 82738,
+              "n": 131072
+            },
+            "16:32": {
+              "chose_best": 5440,
+              "hits": 10275,
+              "n": 16384
+            },
+            "32:64": {
+              "chose_best": 10944,
+              "hits": 20758,
+              "n": 32768
+            },
+            "64:128": {
+              "chose_best": 21824,
+              "hits": 41514,
+              "n": 65536
+            }
+          },
+          "check_hits": 576943,
+          "hits": 601724,
+          "n": 950272,
+          "post_best": 87393,
+          "post_hits": 165563,
+          "post_n": 262144
+        },
+        "feedback": {
+          "bands": {
+            "-64:0": {
+              "chose_best": 64350,
+              "hits": 58391,
+              "n": 65536
+            },
+            "0:16": {
+              "chose_best": 114,
+              "hits": 8279,
+              "n": 16384
+            },
+            "128:256": {
+              "chose_best": 1113,
+              "hits": 65821,
+              "n": 131072
+            },
+            "16:32": {
+              "chose_best": 105,
+              "hits": 8181,
+              "n": 16384
+            },
+            "32:64": {
+              "chose_best": 263,
+              "hits": 16472,
+              "n": 32768
+            },
+            "64:128": {
+              "chose_best": 606,
+              "hits": 32989,
+              "n": 65536
+            }
+          },
+          "check_hits": 773352,
+          "hits": 641221,
+          "n": 950272,
+          "post_best": 2201,
+          "post_hits": 131742,
+          "post_n": 262144
+        },
+        "frozen": {
+          "bands": {
+            "-64:0": {
+              "chose_best": 64768,
+              "hits": 58569,
+              "n": 65536
+            },
+            "0:16": {
+              "chose_best": 112,
+              "hits": 8265,
+              "n": 16384
+            },
+            "128:256": {
+              "chose_best": 896,
+              "hits": 65745,
+              "n": 131072
+            },
+            "16:32": {
+              "chose_best": 112,
+              "hits": 8169,
+              "n": 16384
+            },
+            "32:64": {
+              "chose_best": 224,
+              "hits": 16454,
+              "n": 32768
+            },
+            "64:128": {
+              "chose_best": 448,
+              "hits": 32963,
+              "n": 65536
+            }
+          },
+          "check_hits": 775521,
+          "hits": 642920,
+          "n": 950272,
+          "post_best": 1792,
+          "post_hits": 131596,
+          "post_n": 262144
+        },
+        "lifetime": {
+          "bands": {
+            "-64:0": {
+              "chose_best": 65536,
+              "hits": 58867,
+              "n": 65536
+            },
+            "0:16": {
+              "chose_best": 0,
+              "hits": 8235,
+              "n": 16384
+            },
+            "128:256": {
+              "chose_best": 0,
+              "hits": 65391,
+              "n": 131072
+            },
+            "16:32": {
+              "chose_best": 0,
+              "hits": 8134,
+              "n": 16384
+            },
+            "32:64": {
+              "chose_best": 0,
+              "hits": 16370,
+              "n": 32768
+            },
+            "64:128": {
+              "chose_best": 0,
+              "hits": 32775,
+              "n": 65536
+            }
+          },
+          "check_hits": 779094,
+          "hits": 643245,
+          "n": 950272,
+          "post_best": 0,
+          "post_hits": 130905,
+          "post_n": 262144
+        },
+        "same_window": {
+          "bands": {
+            "-64:0": {
+              "chose_best": 64350,
+              "hits": 58391,
+              "n": 65536
+            },
+            "0:16": {
+              "chose_best": 114,
+              "hits": 8279,
+              "n": 16384
+            },
+            "128:256": {
+              "chose_best": 1113,
+              "hits": 65821,
+              "n": 131072
+            },
+            "16:32": {
+              "chose_best": 105,
+              "hits": 8181,
+              "n": 16384
+            },
+            "32:64": {
+              "chose_best": 263,
+              "hits": 16472,
+              "n": 32768
+            },
+            "64:128": {
+              "chose_best": 606,
+              "hits": 32989,
+              "n": 65536
+            }
+          },
+          "check_hits": 773352,
+          "hits": 641221,
+          "n": 950272,
+          "post_best": 2201,
+          "post_hits": 131742,
+          "post_n": 262144
+        }
+      },
+      "paired": {
+        "feedback": {
+          "early": {
+            "delta_points": 0.0,
+            "losses": 0,
+            "se_points": 0.0,
+            "ties": 1024,
+            "wins": 0
+          },
+          "post": {
+            "delta_points": 0.0,
+            "losses": 0,
+            "se_points": 0.0,
+            "ties": 1024,
+            "wins": 0
+          }
+        },
+        "frozen": {
+          "early": {
+            "delta_points": 0.08545,
+            "losses": 18,
+            "se_points": 0.1298,
+            "ties": 975,
+            "wins": 31
+          },
+          "post": {
+            "delta_points": 0.05569,
+            "losses": 50,
+            "se_points": 0.10299,
+            "ties": 795,
+            "wins": 179
+          }
+        },
+        "lifetime": {
+          "early": {
+            "delta_points": 0.26855,
+            "losses": 10,
+            "se_points": 0.08977,
+            "ties": 986,
+            "wins": 28
+          },
+          "post": {
+            "delta_points": 0.31929,
+            "losses": 41,
+            "se_points": 0.03119,
+            "ties": 803,
+            "wins": 180
+          }
+        },
+        "same_window": {
+          "early": {
+            "delta_points": 0.0,
+            "losses": 0,
+            "se_points": 0.0,
+            "ties": 1024,
+            "wins": 0
+          },
+          "post": {
+            "delta_points": 0.0,
+            "losses": 0,
+            "se_points": 0.0,
+            "ties": 1024,
+            "wins": 0
+          }
+        }
+      }
+    },
+    "silent": {
+      "methods": {
+        "combined": {
+          "bands": {
+            "-64:0": {
+              "chose_best": 64350,
+              "hits": 58391,
+              "n": 65536
+            },
+            "0:16": {
+              "chose_best": 131,
+              "hits": 8245,
+              "n": 16384
+            },
+            "128:256": {
+              "chose_best": 126786,
+              "hits": 116358,
+              "n": 131072
+            },
+            "16:32": {
+              "chose_best": 645,
+              "hits": 8389,
+              "n": 16384
+            },
+            "32:64": {
+              "chose_best": 10290,
+              "hits": 20524,
+              "n": 32768
+            },
+            "64:128": {
+              "chose_best": 54623,
+              "hits": 54601,
+              "n": 65536
+            }
+          },
+          "check_hits": 752842,
+          "hits": 822412,
+          "n": 950272,
+          "post_best": 192475,
+          "post_hits": 208117,
+          "post_n": 262144
+        },
+        "cycle": {
+          "bands": {
+            "-64:0": {
+              "chose_best": 21845,
+              "hits": 41550,
+              "n": 65536
+            },
+            "0:16": {
+              "chose_best": 5438,
+              "hits": 10415,
+              "n": 16384
+            },
+            "128:256": {
+              "chose_best": 43658,
+              "hits": 83266,
+              "n": 131072
+            },
+            "16:32": {
+              "chose_best": 5494,
+              "hits": 10373,
+              "n": 16384
+            },
+            "32:64": {
+              "chose_best": 10890,
+              "hits": 20744,
+              "n": 32768
+            },
+            "64:128": {
+              "chose_best": 21878,
+              "hits": 41538,
+              "n": 65536
+            }
+          },
+          "check_hits": 576913,
+          "hits": 603007,
+          "n": 950272,
+          "post_best": 87358,
+          "post_hits": 166336,
+          "post_n": 262144
+        },
+        "feedback": {
+          "bands": {
+            "-64:0": {
+              "chose_best": 64350,
+              "hits": 58391,
+              "n": 65536
+            },
+            "0:16": {
+              "chose_best": 131,
+              "hits": 8245,
+              "n": 16384
+            },
+            "128:256": {
+              "chose_best": 126786,
+              "hits": 116358,
+              "n": 131072
+            },
+            "16:32": {
+              "chose_best": 645,
+              "hits": 8389,
+              "n": 16384
+            },
+            "32:64": {
+              "chose_best": 10290,
+              "hits": 20524,
+              "n": 32768
+            },
+            "64:128": {
+              "chose_best": 54623,
+              "hits": 54601,
+              "n": 65536
+            }
+          },
+          "check_hits": 752842,
+          "hits": 822412,
+          "n": 950272,
+          "post_best": 192475,
+          "post_hits": 208117,
+          "post_n": 262144
+        },
+        "frozen": {
+          "bands": {
+            "-64:0": {
+              "chose_best": 64768,
+              "hits": 58569,
+              "n": 65536
+            },
+            "0:16": {
+              "chose_best": 80,
+              "hits": 8221,
+              "n": 16384
+            },
+            "128:256": {
+              "chose_best": 640,
+              "hits": 65685,
+              "n": 131072
+            },
+            "16:32": {
+              "chose_best": 80,
+              "hits": 8159,
+              "n": 16384
+            },
+            "32:64": {
+              "chose_best": 160,
+              "hits": 16365,
+              "n": 32768
+            },
+            "64:128": {
+              "chose_best": 320,
+              "hits": 32784,
+              "n": 65536
+            }
+          },
+          "check_hits": 608573,
+          "hits": 642495,
+          "n": 950272,
+          "post_best": 1280,
+          "post_hits": 131214,
+          "post_n": 262144
+        },
+        "lifetime": {
+          "bands": {
+            "-64:0": {
+              "chose_best": 65536,
+              "hits": 58867,
+              "n": 65536
+            },
+            "0:16": {
+              "chose_best": 0,
+              "hits": 8193,
+              "n": 16384
+            },
+            "128:256": {
+              "chose_best": 636,
+              "hits": 65670,
+              "n": 131072
+            },
+            "16:32": {
+              "chose_best": 0,
+              "hits": 8126,
+              "n": 16384
+            },
+            "32:64": {
+              "chose_best": 0,
+              "hits": 16314,
+              "n": 32768
+            },
+            "64:128": {
+              "chose_best": 15,
+              "hits": 32639,
+              "n": 65536
+            }
+          },
+          "check_hits": 613832,
+          "hits": 649008,
+          "n": 950272,
+          "post_best": 651,
+          "post_hits": 130942,
+          "post_n": 262144
+        },
+        "same_window": {
+          "bands": {
+            "-64:0": {
+              "chose_best": 64350,
+              "hits": 58391,
+              "n": 65536
+            },
+            "0:16": {
+              "chose_best": 131,
+              "hits": 8245,
+              "n": 16384
+            },
+            "128:256": {
+              "chose_best": 126786,
+              "hits": 116358,
+              "n": 131072
+            },
+            "16:32": {
+              "chose_best": 645,
+              "hits": 8389,
+              "n": 16384
+            },
+            "32:64": {
+              "chose_best": 10290,
+              "hits": 20524,
+              "n": 32768
+            },
+            "64:128": {
+              "chose_best": 54623,
+              "hits": 54601,
+              "n": 65536
+            }
+          },
+          "check_hits": 752842,
+          "hits": 822412,
+          "n": 950272,
+          "post_best": 192475,
+          "post_hits": 208117,
+          "post_n": 262144
+        }
+      },
+      "paired": {
+        "feedback": {
+          "early": {
+            "delta_points": 0.0,
+            "losses": 0,
+            "se_points": 0.0,
+            "ties": 1024,
+            "wins": 0
+          },
+          "post": {
+            "delta_points": 0.0,
+            "losses": 0,
+            "se_points": 0.0,
+            "ties": 1024,
+            "wins": 0
+          }
+        },
+        "frozen": {
+          "early": {
+            "delta_points": 0.14648,
+            "losses": 18,
+            "se_points": 0.15562,
+            "ties": 982,
+            "wins": 24
+          },
+          "post": {
+            "delta_points": 29.33617,
+            "losses": 5,
+            "se_points": 0.17573,
+            "ties": 0,
+            "wins": 1019
+          }
+        },
+        "lifetime": {
+          "early": {
+            "delta_points": 0.31738,
+            "losses": 11,
+            "se_points": 0.11608,
+            "ties": 993,
+            "wins": 20
+          },
+          "post": {
+            "delta_points": 29.43993,
+            "losses": 0,
+            "se_points": 0.1581,
+            "ties": 0,
+            "wins": 1024
+          }
+        },
+        "same_window": {
+          "early": {
+            "delta_points": 0.0,
+            "losses": 0,
+            "se_points": 0.0,
+            "ties": 1024,
+            "wins": 0
+          },
+          "post": {
+            "delta_points": 0.0,
+            "losses": 0,
+            "se_points": 0.0,
+            "ties": 1024,
+            "wins": 0
+          }
+        }
+      }
+    },
+    "stable": {
+      "methods": {
+        "combined": {
+          "bands": {
+            "-64:0": {
+              "chose_best": 64350,
+              "hits": 58391,
+              "n": 65536
+            },
+            "0:16": {
+              "chose_best": 16139,
+              "hits": 14685,
+              "n": 16384
+            },
+            "128:256": {
+              "chose_best": 129030,
+              "hits": 117067,
+              "n": 131072
+            },
+            "16:32": {
+              "chose_best": 16149,
+              "hits": 14582,
+              "n": 16384
+            },
+            "32:64": {
+              "chose_best": 32139,
+              "hits": 29304,
+              "n": 32768
+            },
+            "64:128": {
+              "chose_best": 64355,
+              "hits": 58416,
+              "n": 65536
+            }
+          },
+          "check_hits": 773359,
+          "hits": 848195,
+          "n": 950272,
+          "post_best": 257812,
+          "post_hits": 234054,
+          "post_n": 262144
+        },
+        "cycle": {
+          "bands": {
+            "-64:0": {
+              "chose_best": 21845,
+              "hits": 41550,
+              "n": 65536
+            },
+            "0:16": {
+              "chose_best": 5473,
+              "hits": 10356,
+              "n": 16384
+            },
+            "128:256": {
+              "chose_best": 43702,
+              "hits": 83195,
+              "n": 131072
+            },
+            "16:32": {
+              "chose_best": 5450,
+              "hits": 10312,
+              "n": 16384
+            },
+            "32:64": {
+              "chose_best": 10934,
+              "hits": 20759,
+              "n": 32768
+            },
+            "64:128": {
+              "chose_best": 21834,
+              "hits": 41669,
+              "n": 65536
+            }
+          },
+          "check_hits": 576945,
+          "hits": 602711,
+          "n": 950272,
+          "post_best": 87393,
+          "post_hits": 166291,
+          "post_n": 262144
+        },
+        "feedback": {
+          "bands": {
+            "-64:0": {
+              "chose_best": 64350,
+              "hits": 58391,
+              "n": 65536
+            },
+            "0:16": {
+              "chose_best": 16139,
+              "hits": 14685,
+              "n": 16384
+            },
+            "128:256": {
+              "chose_best": 129030,
+              "hits": 117067,
+              "n": 131072
+            },
+            "16:32": {
+              "chose_best": 16149,
+              "hits": 14582,
+              "n": 16384
+            },
+            "32:64": {
+              "chose_best": 32139,
+              "hits": 29304,
+              "n": 32768
+            },
+            "64:128": {
+              "chose_best": 64355,
+              "hits": 58416,
+              "n": 65536
+            }
+          },
+          "check_hits": 773359,
+          "hits": 848195,
+          "n": 950272,
+          "post_best": 257812,
+          "post_hits": 234054,
+          "post_n": 262144
+        },
+        "frozen": {
+          "bands": {
+            "-64:0": {
+              "chose_best": 64768,
+              "hits": 58569,
+              "n": 65536
+            },
+            "0:16": {
+              "chose_best": 16192,
+              "hits": 14710,
+              "n": 16384
+            },
+            "128:256": {
+              "chose_best": 129536,
+              "hits": 117300,
+              "n": 131072
+            },
+            "16:32": {
+              "chose_best": 16192,
+              "hits": 14610,
+              "n": 16384
+            },
+            "32:64": {
+              "chose_best": 32384,
+              "hits": 29405,
+              "n": 32768
+            },
+            "64:128": {
+              "chose_best": 64768,
+              "hits": 58621,
+              "n": 65536
+            }
+          },
+          "check_hits": 775577,
+          "hits": 850977,
+          "n": 950272,
+          "post_best": 259072,
+          "post_hits": 234646,
+          "post_n": 262144
+        },
+        "lifetime": {
+          "bands": {
+            "-64:0": {
+              "chose_best": 65536,
+              "hits": 58867,
+              "n": 65536
+            },
+            "0:16": {
+              "chose_best": 16384,
+              "hits": 14785,
+              "n": 16384
+            },
+            "128:256": {
+              "chose_best": 131072,
+              "hits": 117896,
+              "n": 131072
+            },
+            "16:32": {
+              "chose_best": 16384,
+              "hits": 14688,
+              "n": 16384
+            },
+            "32:64": {
+              "chose_best": 32768,
+              "hits": 29557,
+              "n": 32768
+            },
+            "64:128": {
+              "chose_best": 65536,
+              "hits": 58929,
+              "n": 65536
+            }
+          },
+          "check_hits": 779094,
+          "hits": 855362,
+          "n": 950272,
+          "post_best": 262144,
+          "post_hits": 235855,
+          "post_n": 262144
+        },
+        "same_window": {
+          "bands": {
+            "-64:0": {
+              "chose_best": 64350,
+              "hits": 58391,
+              "n": 65536
+            },
+            "0:16": {
+              "chose_best": 16139,
+              "hits": 14685,
+              "n": 16384
+            },
+            "128:256": {
+              "chose_best": 129030,
+              "hits": 117067,
+              "n": 131072
+            },
+            "16:32": {
+              "chose_best": 16149,
+              "hits": 14582,
+              "n": 16384
+            },
+            "32:64": {
+              "chose_best": 32139,
+              "hits": 29304,
+              "n": 32768
+            },
+            "64:128": {
+              "chose_best": 64355,
+              "hits": 58416,
+              "n": 65536
+            }
+          },
+          "check_hits": 773359,
+          "hits": 848195,
+          "n": 950272,
+          "post_best": 257812,
+          "post_hits": 234054,
+          "post_n": 262144
+        }
+      },
+      "paired": {
+        "feedback": {
+          "early": {
+            "delta_points": 0.0,
+            "losses": 0,
+            "se_points": 0.0,
+            "ties": 1024,
+            "wins": 0
+          },
+          "post": {
+            "delta_points": 0.0,
+            "losses": 0,
+            "se_points": 0.0,
+            "ties": 1024,
+            "wins": 0
+          }
+        },
+        "frozen": {
+          "early": {
+            "delta_points": -0.15259,
+            "losses": 34,
+            "se_points": 0.19697,
+            "ties": 978,
+            "wins": 12
+          },
+          "post": {
+            "delta_points": -0.22583,
+            "losses": 228,
+            "se_points": 0.14121,
+            "ties": 783,
+            "wins": 13
+          }
+        },
+        "lifetime": {
+          "early": {
+            "delta_points": -0.61035,
+            "losses": 34,
+            "se_points": 0.13242,
+            "ties": 989,
+            "wins": 1
+          },
+          "post": {
+            "delta_points": -0.68703,
+            "losses": 233,
+            "se_points": 0.05183,
+            "ties": 790,
+            "wins": 1
+          }
+        },
+        "same_window": {
+          "early": {
+            "delta_points": 0.0,
+            "losses": 0,
+            "se_points": 0.0,
+            "ties": 1024,
+            "wins": 0
+          },
+          "post": {
+            "delta_points": 0.0,
+            "losses": 0,
+            "se_points": 0.0,
+            "ties": 1024,
+            "wins": 0
+          }
+        }
+      }
+    },
+    "swap": {
+      "methods": {
+        "combined": {
+          "bands": {
+            "-64:0": {
+              "chose_best": 64350,
+              "hits": 58391,
+              "n": 65536
+            },
+            "0:16": {
+              "chose_best": 114,
+              "hits": 8279,
+              "n": 16384
+            },
+            "128:256": {
+              "chose_best": 126994,
+              "hits": 116205,
+              "n": 131072
+            },
+            "16:32": {
+              "chose_best": 564,
+              "hits": 8351,
+              "n": 16384
+            },
+            "32:64": {
+              "chose_best": 9494,
+              "hits": 20218,
+              "n": 32768
+            },
+            "64:128": {
+              "chose_best": 53839,
+              "hits": 54201,
+              "n": 65536
+            }
+          },
+          "check_hits": 751586,
+          "hits": 821014,
+          "n": 950272,
+          "post_best": 191005,
+          "post_hits": 207254,
+          "post_n": 262144
+        },
+        "cycle": {
+          "bands": {
+            "-64:0": {
+              "chose_best": 21845,
+              "hits": 41550,
+              "n": 65536
+            },
+            "0:16": {
+              "chose_best": 5473,
+              "hits": 10278,
+              "n": 16384
+            },
+            "128:256": {
+              "chose_best": 43712,
+              "hits": 82738,
+              "n": 131072
+            },
+            "16:32": {
+              "chose_best": 5440,
+              "hits": 10275,
+              "n": 16384
+            },
+            "32:64": {
+              "chose_best": 10944,
+              "hits": 20758,
+              "n": 32768
+            },
+            "64:128": {
+              "chose_best": 21824,
+              "hits": 41514,
+              "n": 65536
+            }
+          },
+          "check_hits": 576118,
+          "hits": 601724,
+          "n": 950272,
+          "post_best": 87393,
+          "post_hits": 165563,
+          "post_n": 262144
+        },
+        "feedback": {
+          "bands": {
+            "-64:0": {
+              "chose_best": 64350,
+              "hits": 58391,
+              "n": 65536
+            },
+            "0:16": {
+              "chose_best": 114,
+              "hits": 8279,
+              "n": 16384
+            },
+            "128:256": {
+              "chose_best": 126994,
+              "hits": 116205,
+              "n": 131072
+            },
+            "16:32": {
+              "chose_best": 564,
+              "hits": 8351,
+              "n": 16384
+            },
+            "32:64": {
+              "chose_best": 9494,
+              "hits": 20218,
+              "n": 32768
+            },
+            "64:128": {
+              "chose_best": 53839,
+              "hits": 54201,
+              "n": 65536
+            }
+          },
+          "check_hits": 751586,
+          "hits": 821014,
+          "n": 950272,
+          "post_best": 191005,
+          "post_hits": 207254,
+          "post_n": 262144
+        },
+        "frozen": {
+          "bands": {
+            "-64:0": {
+              "chose_best": 64768,
+              "hits": 58569,
+              "n": 65536
+            },
+            "0:16": {
+              "chose_best": 112,
+              "hits": 8265,
+              "n": 16384
+            },
+            "128:256": {
+              "chose_best": 896,
+              "hits": 65745,
+              "n": 131072
+            },
+            "16:32": {
+              "chose_best": 112,
+              "hits": 8169,
+              "n": 16384
+            },
+            "32:64": {
+              "chose_best": 224,
+              "hits": 16454,
+              "n": 32768
+            },
+            "64:128": {
+              "chose_best": 448,
+              "hits": 32963,
+              "n": 65536
+            }
+          },
+          "check_hits": 609110,
+          "hits": 642920,
+          "n": 950272,
+          "post_best": 1792,
+          "post_hits": 131596,
+          "post_n": 262144
+        },
+        "lifetime": {
+          "bands": {
+            "-64:0": {
+              "chose_best": 65536,
+              "hits": 58867,
+              "n": 65536
+            },
+            "0:16": {
+              "chose_best": 0,
+              "hits": 8235,
+              "n": 16384
+            },
+            "128:256": {
+              "chose_best": 855,
+              "hits": 65707,
+              "n": 131072
+            },
+            "16:32": {
+              "chose_best": 0,
+              "hits": 8134,
+              "n": 16384
+            },
+            "32:64": {
+              "chose_best": 0,
+              "hits": 16370,
+              "n": 32768
+            },
+            "64:128": {
+              "chose_best": 23,
+              "hits": 32788,
+              "n": 65536
+            }
+          },
+          "check_hits": 615062,
+          "hits": 650516,
+          "n": 950272,
+          "post_best": 878,
+          "post_hits": 131234,
+          "post_n": 262144
+        },
+        "same_window": {
+          "bands": {
+            "-64:0": {
+              "chose_best": 64350,
+              "hits": 58391,
+              "n": 65536
+            },
+            "0:16": {
+              "chose_best": 114,
+              "hits": 8279,
+              "n": 16384
+            },
+            "128:256": {
+              "chose_best": 126994,
+              "hits": 116205,
+              "n": 131072
+            },
+            "16:32": {
+              "chose_best": 564,
+              "hits": 8351,
+              "n": 16384
+            },
+            "32:64": {
+              "chose_best": 9494,
+              "hits": 20218,
+              "n": 32768
+            },
+            "64:128": {
+              "chose_best": 53839,
+              "hits": 54201,
+              "n": 65536
+            }
+          },
+          "check_hits": 751586,
+          "hits": 821014,
+          "n": 950272,
+          "post_best": 191005,
+          "post_hits": 207254,
+          "post_n": 262144
+        }
+      },
+      "paired": {
+        "feedback": {
+          "early": {
+            "delta_points": 0.0,
+            "losses": 0,
+            "se_points": 0.0,
+            "ties": 1024,
+            "wins": 0
+          },
+          "post": {
+            "delta_points": 0.0,
+            "losses": 0,
+            "se_points": 0.0,
+            "ties": 1024,
+            "wins": 0
+          }
+        },
+        "frozen": {
+          "early": {
+            "delta_points": 0.08545,
+            "losses": 18,
+            "se_points": 0.1298,
+            "ties": 975,
+            "wins": 31
+          },
+          "post": {
+            "delta_points": 28.86124,
+            "losses": 7,
+            "se_points": 0.19046,
+            "ties": 0,
+            "wins": 1017
+          }
+        },
+        "lifetime": {
+          "early": {
+            "delta_points": 0.26855,
+            "losses": 10,
+            "se_points": 0.08977,
+            "ties": 986,
+            "wins": 28
+          },
+          "post": {
+            "delta_points": 28.99933,
+            "losses": 0,
+            "se_points": 0.16538,
+            "ties": 0,
+            "wins": 1024
+          }
+        },
+        "same_window": {
+          "early": {
+            "delta_points": 0.0,
+            "losses": 0,
+            "se_points": 0.0,
+            "ties": 1024,
+            "wins": 0
+          },
+          "post": {
+            "delta_points": 0.0,
+            "losses": 0,
+            "se_points": 0.0,
+            "ties": 1024,
+            "wins": 0
+          }
+        }
+      }
+    }
+  },
+  "settings": {
+    "delay": 16,
+    "dev": 620101,
+    "development_streams_per_condition": 128,
+    "immediate_window": 12,
+    "steps": 1024,
+    "test": 620102,
+    "test_streams": 1024,
+    "warmup": 96
+  }
+}

@@ -1,0 +1,515 @@
+{
+  "alert": [
+    12,
+    16
+  ],
+  "dev": 620201,
+  "dev_streams": 256,
+  "fixed": [
+    144,
+    0
+  ],
+  "grid": [
+    {
+      "hits": 375086,
+      "hold": 0,
+      "threshold": 13
+    },
+    {
+      "hits": 366965,
+      "hold": 4,
+      "threshold": 9
+    },
+    {
+      "hits": 350211,
+      "hold": 16,
+      "threshold": 9
+    },
+    {
+      "hits": 326142,
+      "hold": 48,
+      "threshold": 9
+    },
+    {
+      "hits": 372651,
+      "hold": 4,
+      "threshold": 10
+    },
+    {
+      "hits": 366279,
+      "hold": 16,
+      "threshold": 10
+    },
+    {
+      "hits": 351399,
+      "hold": 48,
+      "threshold": 10
+    },
+    {
+      "hits": 375392,
+      "hold": 4,
+      "threshold": 11
+    },
+    {
+      "hits": 374850,
+      "hold": 16,
+      "threshold": 11
+    },
+    {
+      "hits": 371212,
+      "hold": 48,
+      "threshold": 11
+    },
+    {
+      "hits": 375654,
+      "hold": 4,
+      "threshold": 12
+    },
+    {
+      "hits": 376146,
+      "hold": 16,
+      "threshold": 12
+    },
+    {
+      "hits": 376052,
+      "hold": 48,
+      "threshold": 12
+    }
+  ],
+  "results": {
+    "all_shared": {
+      "-64:0": {
+        "base": 32658,
+        "change": {
+          "delta_points": -0.20142,
+          "losses": 438,
+          "se_points": 0.12597,
+          "ties": 186,
+          "wins": 400
+        },
+        "learned": 32526,
+        "n": 65536
+      },
+      "0:16": {
+        "base": 8253,
+        "change": {
+          "delta_points": 0.06714,
+          "losses": 330,
+          "se_points": 0.26186,
+          "ties": 357,
+          "wins": 337
+        },
+        "learned": 8264,
+        "n": 16384
+      },
+      "0:256": {
+        "base": 131436,
+        "change": {
+          "delta_points": 0.01068,
+          "losses": 465,
+          "se_points": 0.06365,
+          "ties": 66,
+          "wins": 493
+        },
+        "learned": 131464,
+        "n": 262144
+      },
+      "128:256": {
+        "base": 65665,
+        "change": {
+          "delta_points": -0.03967,
+          "losses": 447,
+          "se_points": 0.09391,
+          "ties": 119,
+          "wins": 458
+        },
+        "learned": 65613,
+        "n": 131072
+      },
+      "16:32": {
+        "base": 8262,
+        "change": {
+          "delta_points": 0.12207,
+          "losses": 299,
+          "se_points": 0.26474,
+          "ties": 385,
+          "wins": 340
+        },
+        "learned": 8282,
+        "n": 16384
+      },
+      "32:64": {
+        "base": 16324,
+        "change": {
+          "delta_points": -0.02441,
+          "losses": 402,
+          "se_points": 0.1891,
+          "ties": 261,
+          "wins": 361
+        },
+        "learned": 16316,
+        "n": 32768
+      },
+      "64:128": {
+        "base": 32932,
+        "change": {
+          "delta_points": 0.08698,
+          "losses": 429,
+          "se_points": 0.1337,
+          "ties": 144,
+          "wins": 451
+        },
+        "learned": 32989,
+        "n": 65536
+      }
+    },
+    "shared_feedback": {
+      "-64:0": {
+        "base": 58526,
+        "change": {
+          "delta_points": -0.09155,
+          "losses": 19,
+          "se_points": 0.03766,
+          "ties": 996,
+          "wins": 9
+        },
+        "learned": 58466,
+        "n": 65536
+      },
+      "0:16": {
+        "base": 8259,
+        "change": {
+          "delta_points": 2.38037,
+          "losses": 71,
+          "se_points": 0.22449,
+          "ties": 712,
+          "wins": 241
+        },
+        "learned": 8649,
+        "n": 16384
+      },
+      "0:256": {
+        "base": 132239,
+        "change": {
+          "delta_points": 7.2422,
+          "losses": 21,
+          "se_points": 0.12223,
+          "ties": 6,
+          "wins": 997
+        },
+        "learned": 151224,
+        "n": 262144
+      },
+      "128:256": {
+        "base": 66073,
+        "change": {
+          "delta_points": 7.45468,
+          "losses": 93,
+          "se_points": 0.19182,
+          "ties": 25,
+          "wins": 906
+        },
+        "learned": 75844,
+        "n": 131072
+      },
+      "16:32": {
+        "base": 8302,
+        "change": {
+          "delta_points": 9.99756,
+          "losses": 150,
+          "se_points": 0.55066,
+          "ties": 357,
+          "wins": 517
+        },
+        "learned": 9940,
+        "n": 16384
+      },
+      "32:64": {
+        "base": 16407,
+        "change": {
+          "delta_points": 7.22961,
+          "losses": 187,
+          "se_points": 0.35069,
+          "ties": 212,
+          "wins": 625
+        },
+        "learned": 18776,
+        "n": 32768
+      },
+      "64:128": {
+        "base": 33198,
+        "change": {
+          "delta_points": 7.35016,
+          "losses": 176,
+          "se_points": 0.25308,
+          "ties": 60,
+          "wins": 788
+        },
+        "learned": 38015,
+        "n": 65536
+      }
+    },
+    "silent": {
+      "-64:0": {
+        "base": 58526,
+        "change": {
+          "delta_points": -0.09155,
+          "losses": 19,
+          "se_points": 0.03766,
+          "ties": 996,
+          "wins": 9
+        },
+        "learned": 58466,
+        "n": 65536
+      },
+      "0:16": {
+        "base": 8254,
+        "change": {
+          "delta_points": 0.02441,
+          "losses": 2,
+          "se_points": 0.02441,
+          "ties": 1017,
+          "wins": 5
+        },
+        "learned": 8258,
+        "n": 16384
+      },
+      "0:256": {
+        "base": 208305,
+        "change": {
+          "delta_points": 0.1133,
+          "losses": 83,
+          "se_points": 0.05609,
+          "ties": 767,
+          "wins": 174
+        },
+        "learned": 208602,
+        "n": 262144
+      },
+      "128:256": {
+        "base": 116514,
+        "change": {
+          "delta_points": -0.00305,
+          "losses": 75,
+          "se_points": 0.05743,
+          "ties": 876,
+          "wins": 73
+        },
+        "learned": 116510,
+        "n": 131072
+      },
+      "16:32": {
+        "base": 8409,
+        "change": {
+          "delta_points": 0.12207,
+          "losses": 8,
+          "se_points": 0.10428,
+          "ties": 1003,
+          "wins": 13
+        },
+        "learned": 8429,
+        "n": 16384
+      },
+      "32:64": {
+        "base": 20532,
+        "change": {
+          "delta_points": 0.51575,
+          "losses": 29,
+          "se_points": 0.12704,
+          "ties": 899,
+          "wins": 96
+        },
+        "learned": 20701,
+        "n": 32768
+      },
+      "64:128": {
+        "base": 54596,
+        "change": {
+          "delta_points": 0.16479,
+          "losses": 57,
+          "se_points": 0.13081,
+          "ties": 846,
+          "wins": 121
+        },
+        "learned": 54704,
+        "n": 65536
+      },
+      "initial_divergences": 4
+    },
+    "stable": {
+      "-64:0": {
+        "base": 58526,
+        "change": {
+          "delta_points": -0.09155,
+          "losses": 19,
+          "se_points": 0.03766,
+          "ties": 996,
+          "wins": 9
+        },
+        "learned": 58466,
+        "n": 65536
+      },
+      "0:16": {
+        "base": 14608,
+        "change": {
+          "delta_points": -0.01221,
+          "losses": 4,
+          "se_points": 0.04141,
+          "ties": 1018,
+          "wins": 2
+        },
+        "learned": 14606,
+        "n": 16384
+      },
+      "0:256": {
+        "base": 234104,
+        "change": {
+          "delta_points": -0.04768,
+          "losses": 44,
+          "se_points": 0.01925,
+          "ties": 951,
+          "wins": 29
+        },
+        "learned": 233979,
+        "n": 262144
+      },
+      "128:256": {
+        "base": 117193,
+        "change": {
+          "delta_points": -0.03357,
+          "losses": 24,
+          "se_points": 0.02602,
+          "ties": 984,
+          "wins": 16
+        },
+        "learned": 117149,
+        "n": 131072
+      },
+      "16:32": {
+        "base": 14590,
+        "change": {
+          "delta_points": 0.03662,
+          "losses": 3,
+          "se_points": 0.08008,
+          "ties": 1013,
+          "wins": 8
+        },
+        "learned": 14596,
+        "n": 16384
+      },
+      "32:64": {
+        "base": 29209,
+        "change": {
+          "delta_points": -0.02136,
+          "losses": 10,
+          "se_points": 0.05172,
+          "ties": 1004,
+          "wins": 10
+        },
+        "learned": 29202,
+        "n": 32768
+      },
+      "64:128": {
+        "base": 58504,
+        "change": {
+          "delta_points": -0.11902,
+          "losses": 24,
+          "se_points": 0.04114,
+          "ties": 991,
+          "wins": 9
+        },
+        "learned": 58426,
+        "n": 65536
+      }
+    },
+    "swap": {
+      "-64:0": {
+        "base": 58526,
+        "change": {
+          "delta_points": -0.09155,
+          "losses": 19,
+          "se_points": 0.03766,
+          "ties": 996,
+          "wins": 9
+        },
+        "learned": 58466,
+        "n": 65536
+      },
+      "0:16": {
+        "base": 8259,
+        "change": {
+          "delta_points": 2.38037,
+          "losses": 71,
+          "se_points": 0.22449,
+          "ties": 712,
+          "wins": 241
+        },
+        "learned": 8649,
+        "n": 16384
+      },
+      "0:256": {
+        "base": 207877,
+        "change": {
+          "delta_points": 2.08473,
+          "losses": 209,
+          "se_points": 0.12589,
+          "ties": 156,
+          "wins": 659
+        },
+        "learned": 213342,
+        "n": 262144
+      },
+      "128:256": {
+        "base": 116283,
+        "change": {
+          "delta_points": 0.04959,
+          "losses": 233,
+          "se_points": 0.09291,
+          "ties": 549,
+          "wins": 242
+        },
+        "learned": 116348,
+        "n": 131072
+      },
+      "16:32": {
+        "base": 8506,
+        "change": {
+          "delta_points": 10.20508,
+          "losses": 141,
+          "se_points": 0.56471,
+          "ties": 363,
+          "wins": 520
+        },
+        "learned": 10178,
+        "n": 16384
+      },
+      "32:64": {
+        "base": 20399,
+        "change": {
+          "delta_points": 7.01599,
+          "losses": 215,
+          "se_points": 0.46332,
+          "ties": 223,
+          "wins": 586
+        },
+        "learned": 22698,
+        "n": 32768
+      },
+      "64:128": {
+        "base": 54430,
+        "change": {
+          "delta_points": 1.58539,
+          "losses": 238,
+          "se_points": 0.29998,
+          "ties": 373,
+          "wins": 413
+        },
+        "learned": 55469,
+        "n": 65536
+      },
+      "initial_divergences": 394
+    }
+  },
+  "test": 620202,
+  "test_streams": 1024
+}
