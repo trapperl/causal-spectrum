@@ -41,11 +41,11 @@ Checked at commit `dd2f96c`:
 - `discovery_bench.py`, `discovery_revise.py` and `discovery_verify.py` ran in 16 seconds in total, one after another on CPU.
 - The regenerated `discovery.json` and `revision.json` were byte-identical to the committed files.
 
-The other experiments have not been rerun here.
+A later [RTX 4090 scale test](binary/REUSE.md#optional-gpu-scale-test) completed on this machine in 8.123 seconds. A separate CPU replay matched the reported counts.
 
 ## What the GPU can help with
 
-The code in `binary/` uses NumPy and Python on CPU. **It will not use the GPU as written.** The discovery experiment already finishes in seconds, so porting it at its current size would gain little.
+Most code in `binary/` uses NumPy and Python on CPU. The [scale test](binary/reuse_scale.py) supports explicit GPU execution with `--device cuda`. The discovery experiment already finishes in seconds, so porting it at its current size would gain little.
 
 The GPU becomes useful when an experiment has one of these shapes:
 

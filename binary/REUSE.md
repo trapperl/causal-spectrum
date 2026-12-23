@@ -109,10 +109,24 @@ Both complete runs produced identical files. The [initial verifier](reuse_verify
 
 ## Optional GPU scale test
 
-The [scale script](reuse_scale.py) asks how often a larger bank fits noise when the observations used for fitting are also used for validation. It scores the same random labels against 11,860 candidates from 49 recurring rules and 96,190 candidates from all 139. Among 1,024 CPU smoke trials on seed 90, the smaller search passed 9 fitting checks and the larger one passed 40. Neither passed any checks on 24 independent labels. A pass allows one error. The fresh chance of passing is 25 out of 16,777,216 per trial.
+The [full RTX 4090 run](reuse-results/scale.json) found **5.78 times as many false passes** with the larger memory bank when the model checked itself against the same answers it used to choose a rule. On independent checks, just one selected rule passed across the two banks. Every answer in this experiment was random.
 
-The full run reserves seeds 91 through 95. The GPU calculation sums 24 products of signed unit values. These integers are exactly representable in float32. The CUDA smoke test requires exact agreement with all NumPy winners. Check the [compute environment](../COMPUTE.md) before requesting local work. No full GPU result is reported here.
+| Stored rules | Candidates | Passes on fitting data | Passes on fresh data |
+|---|---:|---:|---:|
+| 49 recurring | 11,860 | 2,434 / 327,680 (0.743%) | 0 / 327,680 |
+| All 139 | 96,190 | 14,058 / 327,680 (4.290%) | 1 / 327,680 |
+
+The [scale script](reuse_scale.py) used the same 65,536 episodes per bank on each seed from 91 through 95. Each episode selects the lowest-error rule on 24 labels and permits one error in 24 checks. The fresh check uses 24 new labels. A fixed prediction passes by chance with probability 25 / 16,777,216, or about 0.49 expected passes per bank across this run. One pass occurred on seed 95. These counts give little evidence for a difference between the banks under independent validation.
+
+The full run at [bd676ca](https://github.com/trapperl/causal-spectrum/commit/bd676ca1e8051186db35f69c56f8068d3d909e07) took 8.123 seconds with 136 MiB peak CUDA memory reserved by PyTorch. Each dot product sums 24 signed unit values, all exactly representable in float32. The full run verified 16 winners per seed per bank against integer search. The JSON field `cpu_gpu_checks` is zero because only CUDA smoke mode compares every selected candidate ID with NumPy.
+
+The [result commit](https://github.com/trapperl/causal-spectrum/commit/f7a9fa05988ded6516c74a7443d2900bd2fffa31) records a separate full CPU recomputation matching every reported count. A second CPU replay during the bias study also matched every per-seed result and aggregate in the saved JSON. Those comparisons establish count agreement. The full run did not save individual winner IDs.
+
+On CPU smoke seed 90, the fitting counts were 9 and 40 out of 1,024, with no fresh passes. To reproduce, use separate output directories. The CUDA commands require the [GPU environment](../COMPUTE.md). Each invocation writes `summary.json`.
 
 ~~~sh
 python binary/reuse_scale.py --device cpu --smoke --out runs/reuse-reference
+python binary/reuse_scale.py --device cpu --out runs/reuse-full-cpu
+python binary/reuse_scale.py --device cuda --smoke --out runs/reuse-smoke
+python binary/reuse_scale.py --device cuda --out runs/reuse-scale
 ~~~
