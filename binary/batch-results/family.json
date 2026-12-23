@@ -1,0 +1,31 @@
+{
+  "study": "030",
+  "stage": "exploratory",
+  "certified_examples": 2037,
+  "distinct_maps": 1135,
+  "distinct_certified": 1127,
+  "training_maps": 728,
+  "unseen_certified_maps": 399,
+  "heldout_agreement": 399,
+  "formula": {
+    "x^2": {
+      "D": "1"
+    },
+    "x*y": {
+      "BD": "1"
+    },
+    "y^2": {
+      "B": "-1"
+    },
+    "x": {
+      "F": "2",
+      "CD": "-1"
+    },
+    "y": {
+      "C": "-1",
+      "BF": "1",
+      "CE": "-1"
+    }
+  },
+  "substitution_checks": 5625
+}
