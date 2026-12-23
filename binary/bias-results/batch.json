@@ -1,0 +1,1713 @@
+{
+  "bank_sha256": "7cfe98d7d622528e35b037d793895fe34c85de544b2cccde9ffbdc7f7f51d7d5",
+  "commit": null,
+  "peak_cuda_reserved_bytes": null,
+  "runs": {
+    "121": {
+      "clean": {
+        "all": {
+          "bad": 25205,
+          "checks": {
+            "0": {
+              "bad_pass": 25205,
+              "false_accepts": 25205,
+              "good_pass": 40331,
+              "passed": 65536
+            },
+            "12": {
+              "bad_pass": 16644,
+              "false_accepts": 16644,
+              "good_pass": 40187,
+              "passed": 56831
+            },
+            "18": {
+              "bad_pass": 13123,
+              "false_accepts": 13123,
+              "good_pass": 40132,
+              "passed": 53255
+            },
+            "24": {
+              "bad_pass": 11425,
+              "false_accepts": 11425,
+              "good_pass": 38288,
+              "passed": 49713
+            },
+            "6": {
+              "bad_pass": 21864,
+              "false_accepts": 21864,
+              "good_pass": 40331,
+              "passed": 62195
+            }
+          },
+          "clean_disagreements": 83371,
+          "cpu_gpu_checks": 0,
+          "episodes": 65536,
+          "fit_errors": 0,
+          "fresh_errors": 75706,
+          "good": 40331,
+          "integer_checks": 16,
+          "winner_sha256": "a4004ca3db7e34948c9d04957c0303b01a26fb03b2065c2603abf2c5eb9de724"
+        },
+        "recurrent": {
+          "bad": 23864,
+          "checks": {
+            "0": {
+              "bad_pass": 23864,
+              "false_accepts": 23864,
+              "good_pass": 41672,
+              "passed": 65536
+            },
+            "12": {
+              "bad_pass": 16204,
+              "false_accepts": 16204,
+              "good_pass": 41528,
+              "passed": 57732
+            },
+            "18": {
+              "bad_pass": 12984,
+              "false_accepts": 12984,
+              "good_pass": 41516,
+              "passed": 54500
+            },
+            "24": {
+              "bad_pass": 11267,
+              "false_accepts": 11267,
+              "good_pass": 39628,
+              "passed": 50895
+            },
+            "6": {
+              "bad_pass": 20978,
+              "false_accepts": 20978,
+              "good_pass": 41672,
+              "passed": 62650
+            }
+          },
+          "clean_disagreements": 75923,
+          "cpu_gpu_checks": 0,
+          "episodes": 65536,
+          "fit_errors": 0,
+          "fresh_errors": 69295,
+          "good": 41672,
+          "integer_checks": 16,
+          "winner_sha256": "d73faaa6558038ca58ce8a03710f08322f5c452b806c4b0aefc3e75c768360a2"
+        }
+      },
+      "noisy": {
+        "all": {
+          "bad": 49061,
+          "checks": {
+            "0": {
+              "bad_pass": 25064,
+              "false_accepts": 25064,
+              "good_pass": 9878,
+              "passed": 34942
+            },
+            "12": {
+              "bad_pass": 4317,
+              "false_accepts": 4317,
+              "good_pass": 6821,
+              "passed": 11138
+            },
+            "18": {
+              "bad_pass": 2339,
+              "false_accepts": 2339,
+              "good_pass": 5565,
+              "passed": 7904
+            },
+            "24": {
+              "bad_pass": 1314,
+              "false_accepts": 1314,
+              "good_pass": 4262,
+              "passed": 5576
+            },
+            "6": {
+              "bad_pass": 9626,
+              "false_accepts": 9626,
+              "good_pass": 8028,
+              "passed": 17654
+            }
+          },
+          "clean_disagreements": 330731,
+          "cpu_gpu_checks": 0,
+          "episodes": 65536,
+          "fit_errors": 94439,
+          "fresh_errors": 416874,
+          "good": 16475,
+          "integer_checks": 16,
+          "winner_sha256": "78d20f955a550de0761dbd480027bbe7b7f78932b94ee71e51bfb74c96878fd4"
+        },
+        "recurrent": {
+          "bad": 43826,
+          "checks": {
+            "0": {
+              "bad_pass": 15795,
+              "false_accepts": 15795,
+              "good_pass": 10777,
+              "passed": 26572
+            },
+            "12": {
+              "bad_pass": 4024,
+              "false_accepts": 4024,
+              "good_pass": 8119,
+              "passed": 12143
+            },
+            "18": {
+              "bad_pass": 2579,
+              "false_accepts": 2579,
+              "good_pass": 7023,
+              "passed": 9602
+            },
+            "24": {
+              "bad_pass": 1568,
+              "false_accepts": 1568,
+              "good_pass": 5627,
+              "passed": 7195
+            },
+            "6": {
+              "bad_pass": 7401,
+              "false_accepts": 7401,
+              "good_pass": 9154,
+              "passed": 16555
+            }
+          },
+          "clean_disagreements": 263790,
+          "cpu_gpu_checks": 0,
+          "episodes": 65536,
+          "fit_errors": 120079,
+          "fresh_errors": 364504,
+          "good": 21710,
+          "integer_checks": 16,
+          "winner_sha256": "3a012072f1679cd319a117304de1667250c4aa0de32aa9de24538c6e2e181620"
+        }
+      },
+      "random": {
+        "all": {
+          "bad": null,
+          "checks": {
+            "0": {
+              "bad_pass": null,
+              "false_accepts": 2634,
+              "good_pass": null,
+              "passed": 2634
+            },
+            "12": {
+              "bad_pass": null,
+              "false_accepts": 39,
+              "good_pass": null,
+              "passed": 39
+            },
+            "18": {
+              "bad_pass": null,
+              "false_accepts": 1,
+              "good_pass": null,
+              "passed": 1
+            },
+            "24": {
+              "bad_pass": null,
+              "false_accepts": 0,
+              "good_pass": null,
+              "passed": 0
+            },
+            "6": {
+              "bad_pass": null,
+              "false_accepts": 379,
+              "good_pass": null,
+              "passed": 379
+            }
+          },
+          "clean_disagreements": null,
+          "cpu_gpu_checks": 0,
+          "episodes": 65536,
+          "fit_errors": 185471,
+          "fresh_errors": 787168,
+          "good": null,
+          "integer_checks": 16,
+          "winner_sha256": "d4e54b26e28713f4f568e69fcfa6a2668e17bfead24afbc22f0e57ba557880a4"
+        },
+        "recurrent": {
+          "bad": null,
+          "checks": {
+            "0": {
+              "bad_pass": null,
+              "false_accepts": 428,
+              "good_pass": null,
+              "passed": 428
+            },
+            "12": {
+              "bad_pass": null,
+              "false_accepts": 14,
+              "good_pass": null,
+              "passed": 14
+            },
+            "18": {
+              "bad_pass": null,
+              "false_accepts": 2,
+              "good_pass": null,
+              "passed": 2
+            },
+            "24": {
+              "bad_pass": null,
+              "false_accepts": 0,
+              "good_pass": null,
+              "passed": 0
+            },
+            "6": {
+              "bad_pass": null,
+              "false_accepts": 95,
+              "good_pass": null,
+              "passed": 95
+            }
+          },
+          "clean_disagreements": null,
+          "cpu_gpu_checks": 0,
+          "episodes": 65536,
+          "fit_errors": 253456,
+          "fresh_errors": 786953,
+          "good": null,
+          "integer_checks": 16,
+          "winner_sha256": "4407828d7c842d9a9105392a32554aa8e21a00741a09dd82b3bbff6b5f9e8a86"
+        }
+      }
+    },
+    "122": {
+      "clean": {
+        "all": {
+          "bad": 15005,
+          "checks": {
+            "0": {
+              "bad_pass": 15005,
+              "false_accepts": 15005,
+              "good_pass": 50531,
+              "passed": 65536
+            },
+            "12": {
+              "bad_pass": 6282,
+              "false_accepts": 6282,
+              "good_pass": 50296,
+              "passed": 56578
+            },
+            "18": {
+              "bad_pass": 3937,
+              "false_accepts": 3937,
+              "good_pass": 50153,
+              "passed": 54090
+            },
+            "24": {
+              "bad_pass": 3166,
+              "false_accepts": 3166,
+              "good_pass": 50073,
+              "passed": 53239
+            },
+            "6": {
+              "bad_pass": 11661,
+              "false_accepts": 11661,
+              "good_pass": 50483,
+              "passed": 62144
+            }
+          },
+          "clean_disagreements": 59814,
+          "cpu_gpu_checks": 0,
+          "episodes": 65536,
+          "fit_errors": 0,
+          "fresh_errors": 60776,
+          "good": 50531,
+          "integer_checks": 16,
+          "winner_sha256": "5d9edd459d2b1d111228bd72fbc21efa9ef73cfcbbfd72d5cd785d7e2625da2b"
+        },
+        "recurrent": {
+          "bad": 13114,
+          "checks": {
+            "0": {
+              "bad_pass": 13114,
+              "false_accepts": 13114,
+              "good_pass": 52422,
+              "passed": 65536
+            },
+            "12": {
+              "bad_pass": 6047,
+              "false_accepts": 6047,
+              "good_pass": 52168,
+              "passed": 58215
+            },
+            "18": {
+              "bad_pass": 3884,
+              "false_accepts": 3884,
+              "good_pass": 52095,
+              "passed": 55979
+            },
+            "24": {
+              "bad_pass": 3186,
+              "false_accepts": 3186,
+              "good_pass": 51972,
+              "passed": 55158
+            },
+            "6": {
+              "bad_pass": 10905,
+              "false_accepts": 10905,
+              "good_pass": 52374,
+              "passed": 63279
+            }
+          },
+          "clean_disagreements": 44615,
+          "cpu_gpu_checks": 0,
+          "episodes": 65536,
+          "fit_errors": 0,
+          "fresh_errors": 47847,
+          "good": 52422,
+          "integer_checks": 16,
+          "winner_sha256": "d5e45fa78f86f5c7904c3b502ad45d9d23f93323870ac9463abd5cd16f64e4fa"
+        }
+      },
+      "noisy": {
+        "all": {
+          "bad": 45383,
+          "checks": {
+            "0": {
+              "bad_pass": 23303,
+              "false_accepts": 23303,
+              "good_pass": 12178,
+              "passed": 35481
+            },
+            "12": {
+              "bad_pass": 2746,
+              "false_accepts": 2746,
+              "good_pass": 8378,
+              "passed": 11124
+            },
+            "18": {
+              "bad_pass": 1156,
+              "false_accepts": 1156,
+              "good_pass": 6948,
+              "passed": 8104
+            },
+            "24": {
+              "bad_pass": 573,
+              "false_accepts": 573,
+              "good_pass": 5393,
+              "passed": 5966
+            },
+            "6": {
+              "bad_pass": 8233,
+              "false_accepts": 8233,
+              "good_pass": 10185,
+              "passed": 18418
+            }
+          },
+          "clean_disagreements": 321284,
+          "cpu_gpu_checks": 0,
+          "episodes": 65536,
+          "fit_errors": 93538,
+          "fresh_errors": 410459,
+          "good": 20153,
+          "integer_checks": 16,
+          "winner_sha256": "34b0f37cb70ad2b63897651466a25759880eabf159e01a73dc619f921fde716f"
+        },
+        "recurrent": {
+          "bad": 38858,
+          "checks": {
+            "0": {
+              "bad_pass": 13484,
+              "false_accepts": 13484,
+              "good_pass": 13489,
+              "passed": 26973
+            },
+            "12": {
+              "bad_pass": 2391,
+              "false_accepts": 2391,
+              "good_pass": 10189,
+              "passed": 12580
+            },
+            "18": {
+              "bad_pass": 1172,
+              "false_accepts": 1172,
+              "good_pass": 8835,
+              "passed": 10007
+            },
+            "24": {
+              "bad_pass": 636,
+              "false_accepts": 636,
+              "good_pass": 7151,
+              "passed": 7787
+            },
+            "6": {
+              "bad_pass": 5803,
+              "false_accepts": 5803,
+              "good_pass": 11783,
+              "passed": 17586
+            }
+          },
+          "clean_disagreements": 248110,
+          "cpu_gpu_checks": 0,
+          "episodes": 65536,
+          "fit_errors": 118985,
+          "fresh_errors": 355622,
+          "good": 26678,
+          "integer_checks": 16,
+          "winner_sha256": "b8cd4588e41e4818ea364b39afe94b4400506f035bbf467284f8d9c555e4e42e"
+        }
+      },
+      "random": {
+        "all": {
+          "bad": null,
+          "checks": {
+            "0": {
+              "bad_pass": null,
+              "false_accepts": 2693,
+              "good_pass": null,
+              "passed": 2693
+            },
+            "12": {
+              "bad_pass": null,
+              "false_accepts": 40,
+              "good_pass": null,
+              "passed": 40
+            },
+            "18": {
+              "bad_pass": null,
+              "false_accepts": 1,
+              "good_pass": null,
+              "passed": 1
+            },
+            "24": {
+              "bad_pass": null,
+              "false_accepts": 0,
+              "good_pass": null,
+              "passed": 0
+            },
+            "6": {
+              "bad_pass": null,
+              "false_accepts": 423,
+              "good_pass": null,
+              "passed": 423
+            }
+          },
+          "clean_disagreements": null,
+          "cpu_gpu_checks": 0,
+          "episodes": 65536,
+          "fit_errors": 186720,
+          "fresh_errors": 787268,
+          "good": null,
+          "integer_checks": 16,
+          "winner_sha256": "1214120587e1a042bf2c43891f4404d96e8f6f90f1251c79cde99f9ebbda3dce"
+        },
+        "recurrent": {
+          "bad": null,
+          "checks": {
+            "0": {
+              "bad_pass": null,
+              "false_accepts": 530,
+              "good_pass": null,
+              "passed": 530
+            },
+            "12": {
+              "bad_pass": null,
+              "false_accepts": 25,
+              "good_pass": null,
+              "passed": 25
+            },
+            "18": {
+              "bad_pass": null,
+              "false_accepts": 1,
+              "good_pass": null,
+              "passed": 1
+            },
+            "24": {
+              "bad_pass": null,
+              "false_accepts": 0,
+              "good_pass": null,
+              "passed": 0
+            },
+            "6": {
+              "bad_pass": null,
+              "false_accepts": 152,
+              "good_pass": null,
+              "passed": 152
+            }
+          },
+          "clean_disagreements": null,
+          "cpu_gpu_checks": 0,
+          "episodes": 65536,
+          "fit_errors": 250393,
+          "fresh_errors": 786264,
+          "good": null,
+          "integer_checks": 16,
+          "winner_sha256": "6a493c9e41154846674d174aef1234721872c3b786ce6dacc5fe0e0299ebf9d2"
+        }
+      }
+    },
+    "123": {
+      "clean": {
+        "all": {
+          "bad": 22714,
+          "checks": {
+            "0": {
+              "bad_pass": 22714,
+              "false_accepts": 22714,
+              "good_pass": 42822,
+              "passed": 65536
+            },
+            "12": {
+              "bad_pass": 11617,
+              "false_accepts": 11617,
+              "good_pass": 42621,
+              "passed": 54238
+            },
+            "18": {
+              "bad_pass": 9586,
+              "false_accepts": 9586,
+              "good_pass": 42019,
+              "passed": 51605
+            },
+            "24": {
+              "bad_pass": 8776,
+              "false_accepts": 8776,
+              "good_pass": 41952,
+              "passed": 50728
+            },
+            "6": {
+              "bad_pass": 18201,
+              "false_accepts": 18201,
+              "good_pass": 42758,
+              "passed": 60959
+            }
+          },
+          "clean_disagreements": 79297,
+          "cpu_gpu_checks": 0,
+          "episodes": 65536,
+          "fit_errors": 0,
+          "fresh_errors": 76602,
+          "good": 42822,
+          "integer_checks": 16,
+          "winner_sha256": "c084fdc6b41ca890c30c0b24d2cd2c280f7cd8bf1983779ac2c0622b16025762"
+        },
+        "recurrent": {
+          "bad": 21488,
+          "checks": {
+            "0": {
+              "bad_pass": 21488,
+              "false_accepts": 21488,
+              "good_pass": 44048,
+              "passed": 65536
+            },
+            "12": {
+              "bad_pass": 11561,
+              "false_accepts": 11561,
+              "good_pass": 43877,
+              "passed": 55438
+            },
+            "18": {
+              "bad_pass": 9671,
+              "false_accepts": 9671,
+              "good_pass": 43263,
+              "passed": 52934
+            },
+            "24": {
+              "bad_pass": 9066,
+              "false_accepts": 9066,
+              "good_pass": 43180,
+              "passed": 52246
+            },
+            "6": {
+              "bad_pass": 17767,
+              "false_accepts": 17767,
+              "good_pass": 43984,
+              "passed": 61751
+            }
+          },
+          "clean_disagreements": 67889,
+          "cpu_gpu_checks": 0,
+          "episodes": 65536,
+          "fit_errors": 0,
+          "fresh_errors": 67822,
+          "good": 44048,
+          "integer_checks": 16,
+          "winner_sha256": "0f185581ba42bce036f981304e0b66abca3a97eb506ca573824887c156e589d2"
+        }
+      },
+      "noisy": {
+        "all": {
+          "bad": 48554,
+          "checks": {
+            "0": {
+              "bad_pass": 25554,
+              "false_accepts": 25554,
+              "good_pass": 10367,
+              "passed": 35921
+            },
+            "12": {
+              "bad_pass": 3245,
+              "false_accepts": 3245,
+              "good_pass": 7083,
+              "passed": 10328
+            },
+            "18": {
+              "bad_pass": 1650,
+              "false_accepts": 1650,
+              "good_pass": 5782,
+              "passed": 7432
+            },
+            "24": {
+              "bad_pass": 993,
+              "false_accepts": 993,
+              "good_pass": 4640,
+              "passed": 5633
+            },
+            "6": {
+              "bad_pass": 9040,
+              "false_accepts": 9040,
+              "good_pass": 8821,
+              "passed": 17861
+            }
+          },
+          "clean_disagreements": 327438,
+          "cpu_gpu_checks": 0,
+          "episodes": 65536,
+          "fit_errors": 92199,
+          "fresh_errors": 425221,
+          "good": 16982,
+          "integer_checks": 16,
+          "winner_sha256": "bb9ea0d97aff25d0c9dd75af1d3024632103ef824b60ed6e58cfa6fe2fc35c6b"
+        },
+        "recurrent": {
+          "bad": 43415,
+          "checks": {
+            "0": {
+              "bad_pass": 16247,
+              "false_accepts": 16247,
+              "good_pass": 11213,
+              "passed": 27460
+            },
+            "12": {
+              "bad_pass": 3148,
+              "false_accepts": 3148,
+              "good_pass": 8498,
+              "passed": 11646
+            },
+            "18": {
+              "bad_pass": 1884,
+              "false_accepts": 1884,
+              "good_pass": 7230,
+              "passed": 9114
+            },
+            "24": {
+              "bad_pass": 1274,
+              "false_accepts": 1274,
+              "good_pass": 6068,
+              "passed": 7342
+            },
+            "6": {
+              "bad_pass": 7159,
+              "false_accepts": 7159,
+              "good_pass": 9978,
+              "passed": 17137
+            }
+          },
+          "clean_disagreements": 263847,
+          "cpu_gpu_checks": 0,
+          "episodes": 65536,
+          "fit_errors": 117105,
+          "fresh_errors": 372497,
+          "good": 22121,
+          "integer_checks": 16,
+          "winner_sha256": "55453b346d61ae156c2c1d90065a8c0c67f9f63a7552ec6803234846794281a1"
+        }
+      },
+      "random": {
+        "all": {
+          "bad": null,
+          "checks": {
+            "0": {
+              "bad_pass": null,
+              "false_accepts": 2715,
+              "good_pass": null,
+              "passed": 2715
+            },
+            "12": {
+              "bad_pass": null,
+              "false_accepts": 38,
+              "good_pass": null,
+              "passed": 38
+            },
+            "18": {
+              "bad_pass": null,
+              "false_accepts": 1,
+              "good_pass": null,
+              "passed": 1
+            },
+            "24": {
+              "bad_pass": null,
+              "false_accepts": 0,
+              "good_pass": null,
+              "passed": 0
+            },
+            "6": {
+              "bad_pass": null,
+              "false_accepts": 460,
+              "good_pass": null,
+              "passed": 460
+            }
+          },
+          "clean_disagreements": null,
+          "cpu_gpu_checks": 0,
+          "episodes": 65536,
+          "fit_errors": 185850,
+          "fresh_errors": 787024,
+          "good": null,
+          "integer_checks": 16,
+          "winner_sha256": "e35264fdc06a33e5f5e89f4acf7b3893439e35d82036fb3c58f28bcea65a2adb"
+        },
+        "recurrent": {
+          "bad": null,
+          "checks": {
+            "0": {
+              "bad_pass": null,
+              "false_accepts": 484,
+              "good_pass": null,
+              "passed": 484
+            },
+            "12": {
+              "bad_pass": null,
+              "false_accepts": 20,
+              "good_pass": null,
+              "passed": 20
+            },
+            "18": {
+              "bad_pass": null,
+              "false_accepts": 1,
+              "good_pass": null,
+              "passed": 1
+            },
+            "24": {
+              "bad_pass": null,
+              "false_accepts": 0,
+              "good_pass": null,
+              "passed": 0
+            },
+            "6": {
+              "bad_pass": null,
+              "false_accepts": 168,
+              "good_pass": null,
+              "passed": 168
+            }
+          },
+          "clean_disagreements": null,
+          "cpu_gpu_checks": 0,
+          "episodes": 65536,
+          "fit_errors": 248727,
+          "fresh_errors": 785702,
+          "good": null,
+          "integer_checks": 16,
+          "winner_sha256": "7462fc3bfcd3b995974d09a91c451a3ed6acc5e56dedbd836f656e152ce327a6"
+        }
+      }
+    },
+    "124": {
+      "clean": {
+        "all": {
+          "bad": 23332,
+          "checks": {
+            "0": {
+              "bad_pass": 23332,
+              "false_accepts": 23332,
+              "good_pass": 42204,
+              "passed": 65536
+            },
+            "12": {
+              "bad_pass": 15914,
+              "false_accepts": 15914,
+              "good_pass": 42088,
+              "passed": 58002
+            },
+            "18": {
+              "bad_pass": 12941,
+              "false_accepts": 12941,
+              "good_pass": 41789,
+              "passed": 54730
+            },
+            "24": {
+              "bad_pass": 10625,
+              "false_accepts": 10625,
+              "good_pass": 41390,
+              "passed": 52015
+            },
+            "6": {
+              "bad_pass": 19791,
+              "false_accepts": 19791,
+              "good_pass": 42204,
+              "passed": 61995
+            }
+          },
+          "clean_disagreements": 69797,
+          "cpu_gpu_checks": 0,
+          "episodes": 65536,
+          "fit_errors": 0,
+          "fresh_errors": 63871,
+          "good": 42204,
+          "integer_checks": 16,
+          "winner_sha256": "fdaaffdf86ea23ca82a45f2d24468d869d51c381c5638cb23d9c334725b92833"
+        },
+        "recurrent": {
+          "bad": 21715,
+          "checks": {
+            "0": {
+              "bad_pass": 21715,
+              "false_accepts": 21715,
+              "good_pass": 43821,
+              "passed": 65536
+            },
+            "12": {
+              "bad_pass": 15432,
+              "false_accepts": 15432,
+              "good_pass": 43677,
+              "passed": 59109
+            },
+            "18": {
+              "bad_pass": 12979,
+              "false_accepts": 12979,
+              "good_pass": 43378,
+              "passed": 56357
+            },
+            "24": {
+              "bad_pass": 10844,
+              "false_accepts": 10844,
+              "good_pass": 42942,
+              "passed": 53786
+            },
+            "6": {
+              "bad_pass": 18611,
+              "false_accepts": 18611,
+              "good_pass": 43821,
+              "passed": 62432
+            }
+          },
+          "clean_disagreements": 58439,
+          "cpu_gpu_checks": 0,
+          "episodes": 65536,
+          "fit_errors": 0,
+          "fresh_errors": 53203,
+          "good": 43821,
+          "integer_checks": 16,
+          "winner_sha256": "dfb441726992f5ab0b5d6126c18cbbf1eced08509c6a190b9404738715855bde"
+        }
+      },
+      "noisy": {
+        "all": {
+          "bad": 48570,
+          "checks": {
+            "0": {
+              "bad_pass": 25402,
+              "false_accepts": 25402,
+              "good_pass": 10256,
+              "passed": 35658
+            },
+            "12": {
+              "bad_pass": 4352,
+              "false_accepts": 4352,
+              "good_pass": 7052,
+              "passed": 11404
+            },
+            "18": {
+              "bad_pass": 2263,
+              "false_accepts": 2263,
+              "good_pass": 5786,
+              "passed": 8049
+            },
+            "24": {
+              "bad_pass": 1158,
+              "false_accepts": 1158,
+              "good_pass": 4520,
+              "passed": 5678
+            },
+            "6": {
+              "bad_pass": 9402,
+              "false_accepts": 9402,
+              "good_pass": 8625,
+              "passed": 18027
+            }
+          },
+          "clean_disagreements": 323756,
+          "cpu_gpu_checks": 0,
+          "episodes": 65536,
+          "fit_errors": 92821,
+          "fresh_errors": 410226,
+          "good": 16966,
+          "integer_checks": 16,
+          "winner_sha256": "5a41159af73d1dc3b114bdf62970e7dc5d96e0a87d2eb4899c6f17c5fb209a6c"
+        },
+        "recurrent": {
+          "bad": 42762,
+          "checks": {
+            "0": {
+              "bad_pass": 15608,
+              "false_accepts": 15608,
+              "good_pass": 11293,
+              "passed": 26901
+            },
+            "12": {
+              "bad_pass": 4319,
+              "false_accepts": 4319,
+              "good_pass": 8673,
+              "passed": 12992
+            },
+            "18": {
+              "bad_pass": 2740,
+              "false_accepts": 2740,
+              "good_pass": 7475,
+              "passed": 10215
+            },
+            "24": {
+              "bad_pass": 1607,
+              "false_accepts": 1607,
+              "good_pass": 6127,
+              "passed": 7734
+            },
+            "6": {
+              "bad_pass": 7019,
+              "false_accepts": 7019,
+              "good_pass": 10046,
+              "passed": 17065
+            }
+          },
+          "clean_disagreements": 252342,
+          "cpu_gpu_checks": 0,
+          "episodes": 65536,
+          "fit_errors": 119480,
+          "fresh_errors": 350644,
+          "good": 22774,
+          "integer_checks": 16,
+          "winner_sha256": "4ffb2db7c5ca8ea7644fe464a0ffe4e0467ae386ada85d536f755d9039b51f44"
+        }
+      },
+      "random": {
+        "all": {
+          "bad": null,
+          "checks": {
+            "0": {
+              "bad_pass": null,
+              "false_accepts": 2685,
+              "good_pass": null,
+              "passed": 2685
+            },
+            "12": {
+              "bad_pass": null,
+              "false_accepts": 42,
+              "good_pass": null,
+              "passed": 42
+            },
+            "18": {
+              "bad_pass": null,
+              "false_accepts": 1,
+              "good_pass": null,
+              "passed": 1
+            },
+            "24": {
+              "bad_pass": null,
+              "false_accepts": 0,
+              "good_pass": null,
+              "passed": 0
+            },
+            "6": {
+              "bad_pass": null,
+              "false_accepts": 449,
+              "good_pass": null,
+              "passed": 449
+            }
+          },
+          "clean_disagreements": null,
+          "cpu_gpu_checks": 0,
+          "episodes": 65536,
+          "fit_errors": 185456,
+          "fresh_errors": 786633,
+          "good": null,
+          "integer_checks": 16,
+          "winner_sha256": "93d8d74c2303160ab90d48a3bb07e8d3b52dd1816d8d756470b6c64ea3c3203b"
+        },
+        "recurrent": {
+          "bad": null,
+          "checks": {
+            "0": {
+              "bad_pass": null,
+              "false_accepts": 433,
+              "good_pass": null,
+              "passed": 433
+            },
+            "12": {
+              "bad_pass": null,
+              "false_accepts": 21,
+              "good_pass": null,
+              "passed": 21
+            },
+            "18": {
+              "bad_pass": null,
+              "false_accepts": 0,
+              "good_pass": null,
+              "passed": 0
+            },
+            "24": {
+              "bad_pass": null,
+              "false_accepts": 0,
+              "good_pass": null,
+              "passed": 0
+            },
+            "6": {
+              "bad_pass": null,
+              "false_accepts": 138,
+              "good_pass": null,
+              "passed": 138
+            }
+          },
+          "clean_disagreements": null,
+          "cpu_gpu_checks": 0,
+          "episodes": 65536,
+          "fit_errors": 256233,
+          "fresh_errors": 787379,
+          "good": null,
+          "integer_checks": 16,
+          "winner_sha256": "147626153c40902e51122d4d16503b016b7e3a3da821488ffae57057ce8575ea"
+        }
+      }
+    },
+    "125": {
+      "clean": {
+        "all": {
+          "bad": 15318,
+          "checks": {
+            "0": {
+              "bad_pass": 15318,
+              "false_accepts": 15318,
+              "good_pass": 50218,
+              "passed": 65536
+            },
+            "12": {
+              "bad_pass": 6949,
+              "false_accepts": 6949,
+              "good_pass": 49868,
+              "passed": 56817
+            },
+            "18": {
+              "bad_pass": 4183,
+              "false_accepts": 4183,
+              "good_pass": 49331,
+              "passed": 53514
+            },
+            "24": {
+              "bad_pass": 3166,
+              "false_accepts": 3166,
+              "good_pass": 48972,
+              "passed": 52138
+            },
+            "6": {
+              "bad_pass": 10811,
+              "false_accepts": 10811,
+              "good_pass": 50141,
+              "passed": 60952
+            }
+          },
+          "clean_disagreements": 52490,
+          "cpu_gpu_checks": 0,
+          "episodes": 65536,
+          "fit_errors": 0,
+          "fresh_errors": 66952,
+          "good": 50218,
+          "integer_checks": 16,
+          "winner_sha256": "2baafbaafb2d82f6392e52a8bd597ff8fb383dcb633031f2638aa67cc88d36de"
+        },
+        "recurrent": {
+          "bad": 13666,
+          "checks": {
+            "0": {
+              "bad_pass": 13666,
+              "false_accepts": 13666,
+              "good_pass": 51870,
+              "passed": 65536
+            },
+            "12": {
+              "bad_pass": 6943,
+              "false_accepts": 6943,
+              "good_pass": 51385,
+              "passed": 58328
+            },
+            "18": {
+              "bad_pass": 4251,
+              "false_accepts": 4251,
+              "good_pass": 50828,
+              "passed": 55079
+            },
+            "24": {
+              "bad_pass": 3357,
+              "false_accepts": 3357,
+              "good_pass": 50451,
+              "passed": 53808
+            },
+            "6": {
+              "bad_pass": 9864,
+              "false_accepts": 9864,
+              "good_pass": 51766,
+              "passed": 61630
+            }
+          },
+          "clean_disagreements": 42320,
+          "cpu_gpu_checks": 0,
+          "episodes": 65536,
+          "fit_errors": 0,
+          "fresh_errors": 57331,
+          "good": 51870,
+          "integer_checks": 16,
+          "winner_sha256": "d3d38d05610c3a08d80d2293a45009113dcc1d307242d094dbdd4c202fdff18c"
+        }
+      },
+      "noisy": {
+        "all": {
+          "bad": 45230,
+          "checks": {
+            "0": {
+              "bad_pass": 22673,
+              "false_accepts": 22673,
+              "good_pass": 12282,
+              "passed": 34955
+            },
+            "12": {
+              "bad_pass": 2774,
+              "false_accepts": 2774,
+              "good_pass": 8384,
+              "passed": 11158
+            },
+            "18": {
+              "bad_pass": 1146,
+              "false_accepts": 1146,
+              "good_pass": 6414,
+              "passed": 7560
+            },
+            "24": {
+              "bad_pass": 548,
+              "false_accepts": 548,
+              "good_pass": 4965,
+              "passed": 5513
+            },
+            "6": {
+              "bad_pass": 7342,
+              "false_accepts": 7342,
+              "good_pass": 10237,
+              "passed": 17579
+            }
+          },
+          "clean_disagreements": 302805,
+          "cpu_gpu_checks": 0,
+          "episodes": 65536,
+          "fit_errors": 94788,
+          "fresh_errors": 405174,
+          "good": 20306,
+          "integer_checks": 16,
+          "winner_sha256": "82b9526d08bc1482bc2e702b34bce65e16962ddae8004386b57c222d9e2211da"
+        },
+        "recurrent": {
+          "bad": 38583,
+          "checks": {
+            "0": {
+              "bad_pass": 12830,
+              "false_accepts": 12830,
+              "good_pass": 13510,
+              "passed": 26340
+            },
+            "12": {
+              "bad_pass": 2295,
+              "false_accepts": 2295,
+              "good_pass": 10174,
+              "passed": 12469
+            },
+            "18": {
+              "bad_pass": 1077,
+              "false_accepts": 1077,
+              "good_pass": 8125,
+              "passed": 9202
+            },
+            "24": {
+              "bad_pass": 627,
+              "false_accepts": 627,
+              "good_pass": 6597,
+              "passed": 7224
+            },
+            "6": {
+              "bad_pass": 5007,
+              "false_accepts": 5007,
+              "good_pass": 11871,
+              "passed": 16878
+            }
+          },
+          "clean_disagreements": 234435,
+          "cpu_gpu_checks": 0,
+          "episodes": 65536,
+          "fit_errors": 120929,
+          "fresh_errors": 352880,
+          "good": 26953,
+          "integer_checks": 16,
+          "winner_sha256": "e5892712390928d9a5ef226f24b124baa97232ee8870db6d149ef40abbe07728"
+        }
+      },
+      "random": {
+        "all": {
+          "bad": null,
+          "checks": {
+            "0": {
+              "bad_pass": null,
+              "false_accepts": 2852,
+              "good_pass": null,
+              "passed": 2852
+            },
+            "12": {
+              "bad_pass": null,
+              "false_accepts": 36,
+              "good_pass": null,
+              "passed": 36
+            },
+            "18": {
+              "bad_pass": null,
+              "false_accepts": 3,
+              "good_pass": null,
+              "passed": 3
+            },
+            "24": {
+              "bad_pass": null,
+              "false_accepts": 0,
+              "good_pass": null,
+              "passed": 0
+            },
+            "6": {
+              "bad_pass": null,
+              "false_accepts": 419,
+              "good_pass": null,
+              "passed": 419
+            }
+          },
+          "clean_disagreements": null,
+          "cpu_gpu_checks": 0,
+          "episodes": 65536,
+          "fit_errors": 183310,
+          "fresh_errors": 785614,
+          "good": null,
+          "integer_checks": 16,
+          "winner_sha256": "4eea185a7c82143989f549be4526427b01f41672f1939ed9514eb073354538c2"
+        },
+        "recurrent": {
+          "bad": null,
+          "checks": {
+            "0": {
+              "bad_pass": null,
+              "false_accepts": 492,
+              "good_pass": null,
+              "passed": 492
+            },
+            "12": {
+              "bad_pass": null,
+              "false_accepts": 15,
+              "good_pass": null,
+              "passed": 15
+            },
+            "18": {
+              "bad_pass": null,
+              "false_accepts": 5,
+              "good_pass": null,
+              "passed": 5
+            },
+            "24": {
+              "bad_pass": null,
+              "false_accepts": 0,
+              "good_pass": null,
+              "passed": 0
+            },
+            "6": {
+              "bad_pass": null,
+              "false_accepts": 126,
+              "good_pass": null,
+              "passed": 126
+            }
+          },
+          "clean_disagreements": null,
+          "cpu_gpu_checks": 0,
+          "episodes": 65536,
+          "fit_errors": 251096,
+          "fresh_errors": 786883,
+          "good": null,
+          "integer_checks": 16,
+          "winner_sha256": "ca87be63d8c025c3f928b2a964383ac4466d7a8fcca0d7c78d154178a87c05ca"
+        }
+      }
+    }
+  },
+  "seconds": 353.44,
+  "seed_seconds": {
+    "121": 71.755,
+    "122": 69.856,
+    "123": 76.645,
+    "124": 72.634,
+    "125": 62.542
+  },
+  "settings": {
+    "audit_words": 24,
+    "batch": 256,
+    "candidates": {
+      "all": 96190,
+      "recurrent": 11860
+    },
+    "check_words": 24,
+    "conditions": [
+      "random",
+      "clean",
+      "noisy"
+    ],
+    "cuda_allocator_cap_bytes": null,
+    "device": "cpu",
+    "episodes_per_seed": 65536,
+    "false_accepts": "all null passes or passes with at least one audit error",
+    "fit_words": 24,
+    "fresh_counts": [
+      0,
+      6,
+      12,
+      18,
+      24
+    ],
+    "good": "zero mistakes on 24 separate clean audit words",
+    "max_errors": 1,
+    "noisy_flip_rate": 0.1,
+    "null_fresh_probability": 1.4901161193847656e-06,
+    "rule_counts": {
+      "all": 139,
+      "recurrent": 49
+    },
+    "seeds": [
+      121,
+      122,
+      123,
+      124,
+      125
+    ],
+    "suite": "batch",
+    "target_sampling": "uniform recurrent pair row",
+    "tf32": false
+  },
+  "totals": {
+    "clean": {
+      "all": {
+        "bad": 101574,
+        "checks": {
+          "0": {
+            "bad_pass": 101574,
+            "false_accept_rate": 0.309979248046875,
+            "false_accepts": 101574,
+            "good_pass": 226106,
+            "pass_rate": 1.0,
+            "passed": 327680
+          },
+          "12": {
+            "bad_pass": 57406,
+            "false_accept_rate": 0.175189208984375,
+            "false_accepts": 57406,
+            "good_pass": 225060,
+            "pass_rate": 0.862017822265625,
+            "passed": 282466
+          },
+          "18": {
+            "bad_pass": 43770,
+            "false_accept_rate": 0.133575439453125,
+            "false_accepts": 43770,
+            "good_pass": 223424,
+            "pass_rate": 0.815411376953125,
+            "passed": 267194
+          },
+          "24": {
+            "bad_pass": 37158,
+            "false_accept_rate": 0.113397216796875,
+            "false_accepts": 37158,
+            "good_pass": 220675,
+            "pass_rate": 0.7868438720703125,
+            "passed": 257833
+          },
+          "6": {
+            "bad_pass": 82328,
+            "false_accept_rate": 0.2512451171875,
+            "false_accepts": 82328,
+            "good_pass": 225917,
+            "pass_rate": 0.9406890869140625,
+            "passed": 308245
+          }
+        },
+        "clean_disagreements": 344769,
+        "cpu_gpu_checks": 0,
+        "episodes": 327680,
+        "fit_errors": 0,
+        "fresh_errors": 343907,
+        "good": 226106,
+        "integer_checks": 80
+      },
+      "recurrent": {
+        "bad": 93847,
+        "checks": {
+          "0": {
+            "bad_pass": 93847,
+            "false_accept_rate": 0.2863983154296875,
+            "false_accepts": 93847,
+            "good_pass": 233833,
+            "pass_rate": 1.0,
+            "passed": 327680
+          },
+          "12": {
+            "bad_pass": 56187,
+            "false_accept_rate": 0.1714691162109375,
+            "false_accepts": 56187,
+            "good_pass": 232635,
+            "pass_rate": 0.881414794921875,
+            "passed": 288822
+          },
+          "18": {
+            "bad_pass": 43769,
+            "false_accept_rate": 0.1335723876953125,
+            "false_accepts": 43769,
+            "good_pass": 231080,
+            "pass_rate": 0.8387725830078125,
+            "passed": 274849
+          },
+          "24": {
+            "bad_pass": 37720,
+            "false_accept_rate": 0.1151123046875,
+            "false_accepts": 37720,
+            "good_pass": 228173,
+            "pass_rate": 0.8114410400390625,
+            "passed": 265893
+          },
+          "6": {
+            "bad_pass": 78125,
+            "false_accept_rate": 0.2384185791015625,
+            "false_accepts": 78125,
+            "good_pass": 233617,
+            "pass_rate": 0.951361083984375,
+            "passed": 311742
+          }
+        },
+        "clean_disagreements": 289186,
+        "cpu_gpu_checks": 0,
+        "episodes": 327680,
+        "fit_errors": 0,
+        "fresh_errors": 295498,
+        "good": 233833,
+        "integer_checks": 80
+      }
+    },
+    "noisy": {
+      "all": {
+        "bad": 236798,
+        "checks": {
+          "0": {
+            "bad_pass": 121996,
+            "false_accept_rate": 0.37230224609375,
+            "false_accepts": 121996,
+            "good_pass": 54961,
+            "pass_rate": 0.5400299072265625,
+            "passed": 176957
+          },
+          "12": {
+            "bad_pass": 17434,
+            "false_accept_rate": 0.053204345703125,
+            "false_accepts": 17434,
+            "good_pass": 37718,
+            "pass_rate": 0.168310546875,
+            "passed": 55152
+          },
+          "18": {
+            "bad_pass": 8554,
+            "false_accept_rate": 0.026104736328125,
+            "false_accepts": 8554,
+            "good_pass": 30495,
+            "pass_rate": 0.1191680908203125,
+            "passed": 39049
+          },
+          "24": {
+            "bad_pass": 4586,
+            "false_accept_rate": 0.013995361328125,
+            "false_accepts": 4586,
+            "good_pass": 23780,
+            "pass_rate": 0.086566162109375,
+            "passed": 28366
+          },
+          "6": {
+            "bad_pass": 43643,
+            "false_accept_rate": 0.1331878662109375,
+            "false_accepts": 43643,
+            "good_pass": 45896,
+            "pass_rate": 0.2732513427734375,
+            "passed": 89539
+          }
+        },
+        "clean_disagreements": 1606014,
+        "cpu_gpu_checks": 0,
+        "episodes": 327680,
+        "fit_errors": 467785,
+        "fresh_errors": 2067954,
+        "good": 90882,
+        "integer_checks": 80
+      },
+      "recurrent": {
+        "bad": 207444,
+        "checks": {
+          "0": {
+            "bad_pass": 73964,
+            "false_accept_rate": 0.22572021484375,
+            "false_accepts": 73964,
+            "good_pass": 60282,
+            "pass_rate": 0.409686279296875,
+            "passed": 134246
+          },
+          "12": {
+            "bad_pass": 16177,
+            "false_accept_rate": 0.0493682861328125,
+            "false_accepts": 16177,
+            "good_pass": 45653,
+            "pass_rate": 0.188690185546875,
+            "passed": 61830
+          },
+          "18": {
+            "bad_pass": 9452,
+            "false_accept_rate": 0.02884521484375,
+            "false_accepts": 9452,
+            "good_pass": 38688,
+            "pass_rate": 0.14691162109375,
+            "passed": 48140
+          },
+          "24": {
+            "bad_pass": 5712,
+            "false_accept_rate": 0.017431640625,
+            "false_accepts": 5712,
+            "good_pass": 31570,
+            "pass_rate": 0.113775634765625,
+            "passed": 37282
+          },
+          "6": {
+            "bad_pass": 32389,
+            "false_accept_rate": 0.0988433837890625,
+            "false_accepts": 32389,
+            "good_pass": 52832,
+            "pass_rate": 0.2600738525390625,
+            "passed": 85221
+          }
+        },
+        "clean_disagreements": 1262524,
+        "cpu_gpu_checks": 0,
+        "episodes": 327680,
+        "fit_errors": 596578,
+        "fresh_errors": 1796147,
+        "good": 120236,
+        "integer_checks": 80
+      }
+    },
+    "random": {
+      "all": {
+        "bad": null,
+        "checks": {
+          "0": {
+            "bad_pass": null,
+            "false_accept_rate": 0.0414398193359375,
+            "false_accepts": 13579,
+            "good_pass": null,
+            "pass_rate": 0.0414398193359375,
+            "passed": 13579
+          },
+          "12": {
+            "bad_pass": null,
+            "false_accept_rate": 0.0005950927734375,
+            "false_accepts": 195,
+            "good_pass": null,
+            "pass_rate": 0.0005950927734375,
+            "passed": 195
+          },
+          "18": {
+            "bad_pass": null,
+            "false_accept_rate": 2.13623046875e-05,
+            "false_accepts": 7,
+            "good_pass": null,
+            "pass_rate": 2.13623046875e-05,
+            "passed": 7
+          },
+          "24": {
+            "bad_pass": null,
+            "false_accept_rate": 0.0,
+            "false_accepts": 0,
+            "good_pass": null,
+            "pass_rate": 0.0,
+            "passed": 0
+          },
+          "6": {
+            "bad_pass": null,
+            "false_accept_rate": 0.006500244140625,
+            "false_accepts": 2130,
+            "good_pass": null,
+            "pass_rate": 0.006500244140625,
+            "passed": 2130
+          }
+        },
+        "clean_disagreements": null,
+        "cpu_gpu_checks": 0,
+        "episodes": 327680,
+        "fit_errors": 926807,
+        "fresh_errors": 3933707,
+        "good": null,
+        "integer_checks": 80
+      },
+      "recurrent": {
+        "bad": null,
+        "checks": {
+          "0": {
+            "bad_pass": null,
+            "false_accept_rate": 0.0072235107421875,
+            "false_accepts": 2367,
+            "good_pass": null,
+            "pass_rate": 0.0072235107421875,
+            "passed": 2367
+          },
+          "12": {
+            "bad_pass": null,
+            "false_accept_rate": 0.0002899169921875,
+            "false_accepts": 95,
+            "good_pass": null,
+            "pass_rate": 0.0002899169921875,
+            "passed": 95
+          },
+          "18": {
+            "bad_pass": null,
+            "false_accept_rate": 2.74658203125e-05,
+            "false_accepts": 9,
+            "good_pass": null,
+            "pass_rate": 2.74658203125e-05,
+            "passed": 9
+          },
+          "24": {
+            "bad_pass": null,
+            "false_accept_rate": 0.0,
+            "false_accepts": 0,
+            "good_pass": null,
+            "pass_rate": 0.0,
+            "passed": 0
+          },
+          "6": {
+            "bad_pass": null,
+            "false_accept_rate": 0.0020721435546875,
+            "false_accepts": 679,
+            "good_pass": null,
+            "pass_rate": 0.0020721435546875,
+            "passed": 679
+          }
+        },
+        "clean_disagreements": null,
+        "cpu_gpu_checks": 0,
+        "episodes": 327680,
+        "fit_errors": 1259905,
+        "fresh_errors": 3933181,
+        "good": null,
+        "integer_checks": 80
+      }
+    }
+  },
+  "versions": {
+    "numpy": "2.3.5",
+    "python": "3.12.16"
+  }
+}

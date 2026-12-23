@@ -1,0 +1,366 @@
+{
+  "flagged": [
+    {
+      "first": "AA",
+      "group": "pair_512",
+      "index": 7,
+      "seed": 61
+    },
+    {
+      "first": "AA",
+      "group": "pair_4096",
+      "index": 7,
+      "seed": 61
+    },
+    {
+      "first": "AB",
+      "group": "pair_512",
+      "index": 19,
+      "seed": 62
+    },
+    {
+      "first": "AB",
+      "group": "pair_4096",
+      "index": 19,
+      "seed": 62
+    },
+    {
+      "first": "AAAA",
+      "group": "near_512",
+      "index": 5,
+      "seed": 61
+    },
+    {
+      "first": "CCAA",
+      "group": "near_512",
+      "index": 8,
+      "seed": 61
+    },
+    {
+      "first": "ABBC",
+      "group": "near_512",
+      "index": 10,
+      "seed": 61
+    },
+    {
+      "first": "BBCA",
+      "group": "near_512",
+      "index": 12,
+      "seed": 61
+    },
+    {
+      "first": "AAAB",
+      "group": "near_512",
+      "index": 13,
+      "seed": 61
+    },
+    {
+      "first": "CCAC",
+      "group": "near_512",
+      "index": 14,
+      "seed": 61
+    },
+    {
+      "first": "CBAC",
+      "group": "near_512",
+      "index": 16,
+      "seed": 61
+    },
+    {
+      "first": "CAAB",
+      "group": "near_512",
+      "index": 17,
+      "seed": 61
+    },
+    {
+      "first": "CAAA",
+      "group": "near_512",
+      "index": 18,
+      "seed": 61
+    },
+    {
+      "first": "CACA",
+      "group": "near_512",
+      "index": 19,
+      "seed": 61
+    },
+    {
+      "first": "BBCC",
+      "group": "near_512",
+      "index": 20,
+      "seed": 61
+    },
+    {
+      "first": "BABA",
+      "group": "near_512",
+      "index": 21,
+      "seed": 61
+    },
+    {
+      "first": "ABAB",
+      "group": "near_512",
+      "index": 0,
+      "seed": 62
+    },
+    {
+      "first": "ACBB",
+      "group": "near_512",
+      "index": 1,
+      "seed": 62
+    },
+    {
+      "first": "AABC",
+      "group": "near_512",
+      "index": 2,
+      "seed": 62
+    },
+    {
+      "first": "BCAB",
+      "group": "near_512",
+      "index": 3,
+      "seed": 62
+    },
+    {
+      "first": "CABC",
+      "group": "near_512",
+      "index": 6,
+      "seed": 62
+    },
+    {
+      "first": "AAAB",
+      "group": "near_512",
+      "index": 7,
+      "seed": 62
+    },
+    {
+      "first": "AACA",
+      "group": "near_512",
+      "index": 10,
+      "seed": 62
+    },
+    {
+      "first": "CCBB",
+      "group": "near_512",
+      "index": 11,
+      "seed": 62
+    },
+    {
+      "first": "CBBA",
+      "group": "near_512",
+      "index": 14,
+      "seed": 62
+    },
+    {
+      "first": "AAAA",
+      "group": "near_512",
+      "index": 18,
+      "seed": 62
+    },
+    {
+      "first": "AB",
+      "group": "near_512",
+      "index": 19,
+      "seed": 62
+    },
+    {
+      "first": "AB",
+      "group": "near_4096",
+      "index": 19,
+      "seed": 62
+    },
+    {
+      "first": "BACA",
+      "group": "near_512",
+      "index": 0,
+      "seed": 63
+    },
+    {
+      "first": "CAAC",
+      "group": "near_512",
+      "index": 2,
+      "seed": 63
+    },
+    {
+      "first": "CACC",
+      "group": "near_512",
+      "index": 9,
+      "seed": 63
+    },
+    {
+      "first": "BBAB",
+      "group": "near_512",
+      "index": 12,
+      "seed": 63
+    },
+    {
+      "first": "AA",
+      "group": "near_512",
+      "index": 13,
+      "seed": 63
+    },
+    {
+      "first": "AA",
+      "group": "near_4096",
+      "index": 13,
+      "seed": 63
+    },
+    {
+      "first": "BCBA",
+      "group": "near_512",
+      "index": 15,
+      "seed": 63
+    },
+    {
+      "first": "BCBB",
+      "group": "near_512",
+      "index": 1,
+      "seed": 64
+    },
+    {
+      "first": "CCAC",
+      "group": "near_512",
+      "index": 5,
+      "seed": 64
+    },
+    {
+      "first": "BACA",
+      "group": "near_512",
+      "index": 7,
+      "seed": 64
+    },
+    {
+      "first": "ABAB",
+      "group": "near_512",
+      "index": 10,
+      "seed": 64
+    },
+    {
+      "first": "CCAC",
+      "group": "near_512",
+      "index": 16,
+      "seed": 64
+    },
+    {
+      "first": "ABAB",
+      "group": "near_512",
+      "index": 17,
+      "seed": 64
+    },
+    {
+      "first": "CBBB",
+      "group": "near_512",
+      "index": 19,
+      "seed": 64
+    },
+    {
+      "first": "CBAB",
+      "group": "near_512",
+      "index": 20,
+      "seed": 64
+    },
+    {
+      "first": "AABA",
+      "group": "near_512",
+      "index": 1,
+      "seed": 65
+    },
+    {
+      "first": "ABAA",
+      "group": "near_512",
+      "index": 3,
+      "seed": 65
+    },
+    {
+      "first": "CABC",
+      "group": "near_512",
+      "index": 4,
+      "seed": 65
+    },
+    {
+      "first": "ACAA",
+      "group": "near_512",
+      "index": 7,
+      "seed": 65
+    },
+    {
+      "first": "ABCA",
+      "group": "near_512",
+      "index": 10,
+      "seed": 65
+    },
+    {
+      "first": "BAAB",
+      "group": "near_512",
+      "index": 11,
+      "seed": 65
+    },
+    {
+      "first": "ACBA",
+      "group": "near_512",
+      "index": 13,
+      "seed": 65
+    },
+    {
+      "first": "BBBC",
+      "group": "near_512",
+      "index": 14,
+      "seed": 65
+    },
+    {
+      "first": "BCCA",
+      "group": "near_512",
+      "index": 15,
+      "seed": 65
+    },
+    {
+      "first": "BACC",
+      "group": "near_512",
+      "index": 17,
+      "seed": 65
+    },
+    {
+      "first": "BBAC",
+      "group": "near_512",
+      "index": 18,
+      "seed": 65
+    }
+  ],
+  "settings": {
+    "exploratory": true,
+    "flip_percent": 20,
+    "max_length": 4,
+    "panels": 2,
+    "readings_per_panel": 21,
+    "words": 121
+  },
+  "totals": {
+    "near_4096": {
+      "exact": 85,
+      "false_flags": 0,
+      "flagged3": 2,
+      "flagged4": 2,
+      "tested": 87
+    },
+    "near_512": {
+      "exact": 36,
+      "false_flags": 0,
+      "flagged3": 2,
+      "flagged4": 48,
+      "tested": 87
+    },
+    "pair_4096": {
+      "exact": 96,
+      "false_flags": 0,
+      "flagged3": 2,
+      "flagged4": 2,
+      "tested": 98
+    },
+    "pair_512": {
+      "exact": 96,
+      "false_flags": 0,
+      "flagged3": 2,
+      "flagged4": 2,
+      "tested": 98
+    }
+  }
+}
