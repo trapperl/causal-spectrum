@@ -1,0 +1,4081 @@
+{
+  "repeats": 10,
+  "scenarios": {
+    "global": {
+      "discovery": {
+        "agreement": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 330
+        },
+        "unlabelled": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 330
+        },
+        "verified": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 330
+        }
+      },
+      "metrics": {
+        "always": {
+          "both_after_16": 44938,
+          "extra_counts": [
+            51200,
+            0,
+            0,
+            0,
+            0
+          ],
+          "split": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 3808,
+            "n": 4420,
+            "overturned": 0,
+            "right": 3808
+          },
+          "total": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 44938,
+            "n": 51200,
+            "overturned": 0,
+            "right": 44938
+          },
+          "unanimous": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 41130,
+            "n": 46780,
+            "overturned": 0,
+            "right": 41130
+          },
+          "unanimous_1": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 41130,
+            "n": 46780,
+            "overturned": 0,
+            "right": 41130
+          },
+          "unanimous_2": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 0,
+            "n": 0,
+            "overturned": 0,
+            "right": 0
+          },
+          "unanimous_3": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 0,
+            "n": 0,
+            "overturned": 0,
+            "right": 0
+          }
+        },
+        "both": {
+          "both_after_16": 44938,
+          "extra_counts": [
+            51200,
+            0,
+            0,
+            0,
+            0
+          ],
+          "split": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 3808,
+            "n": 4420,
+            "overturned": 0,
+            "right": 3808
+          },
+          "total": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 44938,
+            "n": 51200,
+            "overturned": 0,
+            "right": 44938
+          },
+          "unanimous": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 41130,
+            "n": 46780,
+            "overturned": 0,
+            "right": 41130
+          },
+          "unanimous_1": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 41130,
+            "n": 46780,
+            "overturned": 0,
+            "right": 41130
+          },
+          "unanimous_2": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 0,
+            "n": 0,
+            "overturned": 0,
+            "right": 0
+          },
+          "unanimous_3": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 0,
+            "n": 0,
+            "overturned": 0,
+            "right": 0
+          }
+        },
+        "first": {
+          "both_after_16": 44938,
+          "extra_counts": [
+            51200,
+            0,
+            0,
+            0,
+            0
+          ],
+          "split": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 3808,
+            "n": 4420,
+            "overturned": 0,
+            "right": 3808
+          },
+          "total": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 44938,
+            "n": 51200,
+            "overturned": 0,
+            "right": 44938
+          },
+          "unanimous": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 41130,
+            "n": 46780,
+            "overturned": 0,
+            "right": 41130
+          },
+          "unanimous_1": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 41130,
+            "n": 46780,
+            "overturned": 0,
+            "right": 41130
+          },
+          "unanimous_2": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 0,
+            "n": 0,
+            "overturned": 0,
+            "right": 0
+          },
+          "unanimous_3": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 0,
+            "n": 0,
+            "overturned": 0,
+            "right": 0
+          }
+        },
+        "five": {
+          "both_after_16": 45042,
+          "extra_counts": [
+            0,
+            0,
+            51200,
+            0,
+            0
+          ],
+          "split": {
+            "caught": 125,
+            "checked": 4420,
+            "extra": 8840,
+            "first_right": 3808,
+            "n": 4420,
+            "overturned": 21,
+            "right": 3912
+          },
+          "total": {
+            "caught": 125,
+            "checked": 51200,
+            "extra": 102400,
+            "first_right": 44938,
+            "n": 51200,
+            "overturned": 21,
+            "right": 45042
+          },
+          "unanimous": {
+            "caught": 0,
+            "checked": 46780,
+            "extra": 93560,
+            "first_right": 41130,
+            "n": 46780,
+            "overturned": 0,
+            "right": 41130
+          },
+          "unanimous_1": {
+            "caught": 0,
+            "checked": 46780,
+            "extra": 93560,
+            "first_right": 41130,
+            "n": 46780,
+            "overturned": 0,
+            "right": 41130
+          },
+          "unanimous_2": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 0,
+            "n": 0,
+            "overturned": 0,
+            "right": 0
+          },
+          "unanimous_3": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 0,
+            "n": 0,
+            "overturned": 0,
+            "right": 0
+          }
+        },
+        "naive": {
+          "both_after_16": 45042,
+          "extra_counts": [
+            46780,
+            4161,
+            259,
+            0,
+            0
+          ],
+          "split": {
+            "caught": 125,
+            "checked": 4420,
+            "extra": 4679,
+            "first_right": 3808,
+            "n": 4420,
+            "overturned": 21,
+            "right": 3912
+          },
+          "total": {
+            "caught": 125,
+            "checked": 4420,
+            "extra": 4679,
+            "first_right": 44938,
+            "n": 51200,
+            "overturned": 21,
+            "right": 45042
+          },
+          "unanimous": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 41130,
+            "n": 46780,
+            "overturned": 0,
+            "right": 41130
+          },
+          "unanimous_1": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 41130,
+            "n": 46780,
+            "overturned": 0,
+            "right": 41130
+          },
+          "unanimous_2": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 0,
+            "n": 0,
+            "overturned": 0,
+            "right": 0
+          },
+          "unanimous_3": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 0,
+            "n": 0,
+            "overturned": 0,
+            "right": 0
+          }
+        },
+        "uncertain": {
+          "both_after_16": 44938,
+          "extra_counts": [
+            51200,
+            0,
+            0,
+            0,
+            0
+          ],
+          "split": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 3808,
+            "n": 4420,
+            "overturned": 0,
+            "right": 3808
+          },
+          "total": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 44938,
+            "n": 51200,
+            "overturned": 0,
+            "right": 44938
+          },
+          "unanimous": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 41130,
+            "n": 46780,
+            "overturned": 0,
+            "right": 41130
+          },
+          "unanimous_1": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 41130,
+            "n": 46780,
+            "overturned": 0,
+            "right": 41130
+          },
+          "unanimous_2": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 0,
+            "n": 0,
+            "overturned": 0,
+            "right": 0
+          },
+          "unanimous_3": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 0,
+            "n": 0,
+            "overturned": 0,
+            "right": 0
+          }
+        },
+        "unlabelled": {
+          "both_after_16": 44938,
+          "extra_counts": [
+            51200,
+            0,
+            0,
+            0,
+            0
+          ],
+          "split": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 3808,
+            "n": 4420,
+            "overturned": 0,
+            "right": 3808
+          },
+          "total": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 44938,
+            "n": 51200,
+            "overturned": 0,
+            "right": 44938
+          },
+          "unanimous": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 41130,
+            "n": 46780,
+            "overturned": 0,
+            "right": 41130
+          },
+          "unanimous_1": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 41130,
+            "n": 46780,
+            "overturned": 0,
+            "right": 41130
+          },
+          "unanimous_2": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 0,
+            "n": 0,
+            "overturned": 0,
+            "right": 0
+          },
+          "unanimous_3": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 0,
+            "n": 0,
+            "overturned": 0,
+            "right": 0
+          }
+        }
+      }
+    },
+    "independent": {
+      "discovery": {
+        "agreement": {
+          "fn": 0,
+          "fp": 330,
+          "tn": 0,
+          "tp": 0
+        },
+        "unlabelled": {
+          "fn": 0,
+          "fp": 3,
+          "tn": 327,
+          "tp": 0
+        },
+        "verified": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 330,
+          "tp": 0
+        }
+      },
+      "metrics": {
+        "always": {
+          "both_after_16": 49955,
+          "extra_counts": [
+            0,
+            0,
+            51200,
+            0,
+            0
+          ],
+          "split": {
+            "caught": 1896,
+            "checked": 18898,
+            "extra": 37796,
+            "first_right": 16284,
+            "n": 18898,
+            "overturned": 372,
+            "right": 17808
+          },
+          "total": {
+            "caught": 1896,
+            "checked": 51200,
+            "extra": 102400,
+            "first_right": 48431,
+            "n": 51200,
+            "overturned": 372,
+            "right": 49955
+          },
+          "unanimous": {
+            "caught": 0,
+            "checked": 32302,
+            "extra": 64604,
+            "first_right": 32147,
+            "n": 32302,
+            "overturned": 0,
+            "right": 32147
+          },
+          "unanimous_1": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 0,
+            "n": 0,
+            "overturned": 0,
+            "right": 0
+          },
+          "unanimous_2": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 0,
+            "n": 0,
+            "overturned": 0,
+            "right": 0
+          },
+          "unanimous_3": {
+            "caught": 0,
+            "checked": 32302,
+            "extra": 64604,
+            "first_right": 32147,
+            "n": 32302,
+            "overturned": 0,
+            "right": 32147
+          }
+        },
+        "both": {
+          "both_after_16": 49955,
+          "extra_counts": [
+            32302,
+            14297,
+            4601,
+            0,
+            0
+          ],
+          "split": {
+            "caught": 1896,
+            "checked": 18898,
+            "extra": 23499,
+            "first_right": 16284,
+            "n": 18898,
+            "overturned": 372,
+            "right": 17808
+          },
+          "total": {
+            "caught": 1896,
+            "checked": 18898,
+            "extra": 23499,
+            "first_right": 48431,
+            "n": 51200,
+            "overturned": 372,
+            "right": 49955
+          },
+          "unanimous": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 32147,
+            "n": 32302,
+            "overturned": 0,
+            "right": 32147
+          },
+          "unanimous_1": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 0,
+            "n": 0,
+            "overturned": 0,
+            "right": 0
+          },
+          "unanimous_2": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 0,
+            "n": 0,
+            "overturned": 0,
+            "right": 0
+          },
+          "unanimous_3": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 32147,
+            "n": 32302,
+            "overturned": 0,
+            "right": 32147
+          }
+        },
+        "first": {
+          "both_after_16": 48431,
+          "extra_counts": [
+            51200,
+            0,
+            0,
+            0,
+            0
+          ],
+          "split": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 16284,
+            "n": 18898,
+            "overturned": 0,
+            "right": 16284
+          },
+          "total": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 48431,
+            "n": 51200,
+            "overturned": 0,
+            "right": 48431
+          },
+          "unanimous": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 32147,
+            "n": 32302,
+            "overturned": 0,
+            "right": 32147
+          },
+          "unanimous_1": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 0,
+            "n": 0,
+            "overturned": 0,
+            "right": 0
+          },
+          "unanimous_2": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 0,
+            "n": 0,
+            "overturned": 0,
+            "right": 0
+          },
+          "unanimous_3": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 32147,
+            "n": 32302,
+            "overturned": 0,
+            "right": 32147
+          }
+        },
+        "five": {
+          "both_after_16": 49955,
+          "extra_counts": [
+            0,
+            0,
+            51200,
+            0,
+            0
+          ],
+          "split": {
+            "caught": 1896,
+            "checked": 18898,
+            "extra": 37796,
+            "first_right": 16284,
+            "n": 18898,
+            "overturned": 372,
+            "right": 17808
+          },
+          "total": {
+            "caught": 1896,
+            "checked": 51200,
+            "extra": 102400,
+            "first_right": 48431,
+            "n": 51200,
+            "overturned": 372,
+            "right": 49955
+          },
+          "unanimous": {
+            "caught": 0,
+            "checked": 32302,
+            "extra": 64604,
+            "first_right": 32147,
+            "n": 32302,
+            "overturned": 0,
+            "right": 32147
+          },
+          "unanimous_1": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 0,
+            "n": 0,
+            "overturned": 0,
+            "right": 0
+          },
+          "unanimous_2": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 0,
+            "n": 0,
+            "overturned": 0,
+            "right": 0
+          },
+          "unanimous_3": {
+            "caught": 0,
+            "checked": 32302,
+            "extra": 64604,
+            "first_right": 32147,
+            "n": 32302,
+            "overturned": 0,
+            "right": 32147
+          }
+        },
+        "naive": {
+          "both_after_16": 49955,
+          "extra_counts": [
+            32302,
+            14297,
+            4601,
+            0,
+            0
+          ],
+          "split": {
+            "caught": 1896,
+            "checked": 18898,
+            "extra": 23499,
+            "first_right": 16284,
+            "n": 18898,
+            "overturned": 372,
+            "right": 17808
+          },
+          "total": {
+            "caught": 1896,
+            "checked": 18898,
+            "extra": 23499,
+            "first_right": 48431,
+            "n": 51200,
+            "overturned": 372,
+            "right": 49955
+          },
+          "unanimous": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 32147,
+            "n": 32302,
+            "overturned": 0,
+            "right": 32147
+          },
+          "unanimous_1": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 0,
+            "n": 0,
+            "overturned": 0,
+            "right": 0
+          },
+          "unanimous_2": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 0,
+            "n": 0,
+            "overturned": 0,
+            "right": 0
+          },
+          "unanimous_3": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 32147,
+            "n": 32302,
+            "overturned": 0,
+            "right": 32147
+          }
+        },
+        "uncertain": {
+          "both_after_16": 49955,
+          "extra_counts": [
+            32302,
+            14297,
+            4601,
+            0,
+            0
+          ],
+          "split": {
+            "caught": 1896,
+            "checked": 18898,
+            "extra": 23499,
+            "first_right": 16284,
+            "n": 18898,
+            "overturned": 372,
+            "right": 17808
+          },
+          "total": {
+            "caught": 1896,
+            "checked": 18898,
+            "extra": 23499,
+            "first_right": 48431,
+            "n": 51200,
+            "overturned": 372,
+            "right": 49955
+          },
+          "unanimous": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 32147,
+            "n": 32302,
+            "overturned": 0,
+            "right": 32147
+          },
+          "unanimous_1": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 0,
+            "n": 0,
+            "overturned": 0,
+            "right": 0
+          },
+          "unanimous_2": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 0,
+            "n": 0,
+            "overturned": 0,
+            "right": 0
+          },
+          "unanimous_3": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 32147,
+            "n": 32302,
+            "overturned": 0,
+            "right": 32147
+          }
+        },
+        "unlabelled": {
+          "both_after_16": 49963,
+          "extra_counts": [
+            31478,
+            14608,
+            4916,
+            170,
+            28
+          ],
+          "split": {
+            "caught": 1912,
+            "checked": 18898,
+            "extra": 24073,
+            "first_right": 16284,
+            "n": 18898,
+            "overturned": 381,
+            "right": 17815
+          },
+          "total": {
+            "caught": 1916,
+            "checked": 19722,
+            "extra": 25062,
+            "first_right": 48431,
+            "n": 51200,
+            "overturned": 384,
+            "right": 49963
+          },
+          "unanimous": {
+            "caught": 4,
+            "checked": 824,
+            "extra": 989,
+            "first_right": 32147,
+            "n": 32302,
+            "overturned": 3,
+            "right": 32148
+          },
+          "unanimous_1": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 0,
+            "n": 0,
+            "overturned": 0,
+            "right": 0
+          },
+          "unanimous_2": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 0,
+            "n": 0,
+            "overturned": 0,
+            "right": 0
+          },
+          "unanimous_3": {
+            "caught": 4,
+            "checked": 824,
+            "extra": 989,
+            "first_right": 32147,
+            "n": 32302,
+            "overturned": 3,
+            "right": 32148
+          }
+        }
+      }
+    },
+    "rewired": {
+      "discovery": {
+        "agreement": {
+          "fn": 0,
+          "fp": 271,
+          "tn": 0,
+          "tp": 59
+        },
+        "unlabelled": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 271,
+          "tp": 59
+        },
+        "verified": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 271,
+          "tp": 59
+        }
+      },
+      "metrics": {
+        "always": {
+          "both_after_16": 50000,
+          "extra_counts": [
+            0,
+            0,
+            27147,
+            22555,
+            1498
+          ],
+          "split": {
+            "caught": 3221,
+            "checked": 16135,
+            "extra": 38679,
+            "first_right": 12368,
+            "n": 16135,
+            "overturned": 342,
+            "right": 15247
+          },
+          "total": {
+            "caught": 3618,
+            "checked": 51200,
+            "extra": 127951,
+            "first_right": 46783,
+            "n": 51200,
+            "overturned": 401,
+            "right": 50000
+          },
+          "unanimous": {
+            "caught": 397,
+            "checked": 35065,
+            "extra": 89272,
+            "first_right": 34415,
+            "n": 35065,
+            "overturned": 59,
+            "right": 34753
+          },
+          "unanimous_1": {
+            "caught": 150,
+            "checked": 1366,
+            "extra": 5464,
+            "first_right": 1196,
+            "n": 1366,
+            "overturned": 8,
+            "right": 1338
+          },
+          "unanimous_2": {
+            "caught": 247,
+            "checked": 16410,
+            "extra": 49230,
+            "first_right": 16020,
+            "n": 16410,
+            "overturned": 51,
+            "right": 16216
+          },
+          "unanimous_3": {
+            "caught": 0,
+            "checked": 17289,
+            "extra": 34578,
+            "first_right": 17199,
+            "n": 17289,
+            "overturned": 0,
+            "right": 17199
+          }
+        },
+        "both": {
+          "both_after_16": 49992,
+          "extra_counts": [
+            17289,
+            22076,
+            9532,
+            2184,
+            119
+          ],
+          "split": {
+            "caught": 3236,
+            "checked": 16135,
+            "extra": 25150,
+            "first_right": 12368,
+            "n": 16135,
+            "overturned": 365,
+            "right": 15239
+          },
+          "total": {
+            "caught": 3633,
+            "checked": 33911,
+            "extra": 48168,
+            "first_right": 46783,
+            "n": 51200,
+            "overturned": 424,
+            "right": 49992
+          },
+          "unanimous": {
+            "caught": 397,
+            "checked": 17776,
+            "extra": 23018,
+            "first_right": 34415,
+            "n": 35065,
+            "overturned": 59,
+            "right": 34753
+          },
+          "unanimous_1": {
+            "caught": 150,
+            "checked": 1366,
+            "extra": 3317,
+            "first_right": 1196,
+            "n": 1366,
+            "overturned": 8,
+            "right": 1338
+          },
+          "unanimous_2": {
+            "caught": 247,
+            "checked": 16410,
+            "extra": 19701,
+            "first_right": 16020,
+            "n": 16410,
+            "overturned": 51,
+            "right": 16216
+          },
+          "unanimous_3": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 17199,
+            "n": 17289,
+            "overturned": 0,
+            "right": 17199
+          }
+        },
+        "first": {
+          "both_after_16": 46783,
+          "extra_counts": [
+            51200,
+            0,
+            0,
+            0,
+            0
+          ],
+          "split": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 12368,
+            "n": 16135,
+            "overturned": 0,
+            "right": 12368
+          },
+          "total": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 46783,
+            "n": 51200,
+            "overturned": 0,
+            "right": 46783
+          },
+          "unanimous": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 34415,
+            "n": 35065,
+            "overturned": 0,
+            "right": 34415
+          },
+          "unanimous_1": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 1196,
+            "n": 1366,
+            "overturned": 0,
+            "right": 1196
+          },
+          "unanimous_2": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 16020,
+            "n": 16410,
+            "overturned": 0,
+            "right": 16020
+          },
+          "unanimous_3": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 17199,
+            "n": 17289,
+            "overturned": 0,
+            "right": 17199
+          }
+        },
+        "five": {
+          "both_after_16": 47890,
+          "extra_counts": [
+            0,
+            0,
+            51200,
+            0,
+            0
+          ],
+          "split": {
+            "caught": 1868,
+            "checked": 16135,
+            "extra": 32270,
+            "first_right": 12368,
+            "n": 16135,
+            "overturned": 761,
+            "right": 13475
+          },
+          "total": {
+            "caught": 1868,
+            "checked": 51200,
+            "extra": 102400,
+            "first_right": 46783,
+            "n": 51200,
+            "overturned": 761,
+            "right": 47890
+          },
+          "unanimous": {
+            "caught": 0,
+            "checked": 35065,
+            "extra": 70130,
+            "first_right": 34415,
+            "n": 35065,
+            "overturned": 0,
+            "right": 34415
+          },
+          "unanimous_1": {
+            "caught": 0,
+            "checked": 1366,
+            "extra": 2732,
+            "first_right": 1196,
+            "n": 1366,
+            "overturned": 0,
+            "right": 1196
+          },
+          "unanimous_2": {
+            "caught": 0,
+            "checked": 16410,
+            "extra": 32820,
+            "first_right": 16020,
+            "n": 16410,
+            "overturned": 0,
+            "right": 16020
+          },
+          "unanimous_3": {
+            "caught": 0,
+            "checked": 17289,
+            "extra": 34578,
+            "first_right": 17199,
+            "n": 17289,
+            "overturned": 0,
+            "right": 17199
+          }
+        },
+        "frozen": {
+          "both_after_16": 47735,
+          "extra_counts": [
+            18412,
+            22777,
+            8319,
+            1540,
+            152
+          ],
+          "split": {
+            "caught": 1955,
+            "checked": 16135,
+            "extra": 24743,
+            "first_right": 12368,
+            "n": 16135,
+            "overturned": 999,
+            "right": 13324
+          },
+          "total": {
+            "caught": 2027,
+            "checked": 32788,
+            "extra": 44643,
+            "first_right": 46783,
+            "n": 51200,
+            "overturned": 1075,
+            "right": 47735
+          },
+          "unanimous": {
+            "caught": 72,
+            "checked": 16653,
+            "extra": 19900,
+            "first_right": 34415,
+            "n": 35065,
+            "overturned": 76,
+            "right": 34411
+          },
+          "unanimous_1": {
+            "caught": 23,
+            "checked": 697,
+            "extra": 880,
+            "first_right": 1196,
+            "n": 1366,
+            "overturned": 7,
+            "right": 1212
+          },
+          "unanimous_2": {
+            "caught": 40,
+            "checked": 7783,
+            "extra": 9459,
+            "first_right": 16020,
+            "n": 16410,
+            "overturned": 39,
+            "right": 16021
+          },
+          "unanimous_3": {
+            "caught": 9,
+            "checked": 8173,
+            "extra": 9561,
+            "first_right": 17199,
+            "n": 17289,
+            "overturned": 30,
+            "right": 17178
+          }
+        },
+        "naive": {
+          "both_after_16": 47890,
+          "extra_counts": [
+            35065,
+            10799,
+            5336,
+            0,
+            0
+          ],
+          "split": {
+            "caught": 1868,
+            "checked": 16135,
+            "extra": 21471,
+            "first_right": 12368,
+            "n": 16135,
+            "overturned": 761,
+            "right": 13475
+          },
+          "total": {
+            "caught": 1868,
+            "checked": 16135,
+            "extra": 21471,
+            "first_right": 46783,
+            "n": 51200,
+            "overturned": 761,
+            "right": 47890
+          },
+          "unanimous": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 34415,
+            "n": 35065,
+            "overturned": 0,
+            "right": 34415
+          },
+          "unanimous_1": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 1196,
+            "n": 1366,
+            "overturned": 0,
+            "right": 1196
+          },
+          "unanimous_2": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 16020,
+            "n": 16410,
+            "overturned": 0,
+            "right": 16020
+          },
+          "unanimous_3": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 17199,
+            "n": 17289,
+            "overturned": 0,
+            "right": 17199
+          }
+        },
+        "uncertain": {
+          "both_after_16": 49654,
+          "extra_counts": [
+            35065,
+            8323,
+            6618,
+            1185,
+            9
+          ],
+          "split": {
+            "caught": 3236,
+            "checked": 16135,
+            "extra": 25150,
+            "first_right": 12368,
+            "n": 16135,
+            "overturned": 365,
+            "right": 15239
+          },
+          "total": {
+            "caught": 3236,
+            "checked": 16135,
+            "extra": 25150,
+            "first_right": 46783,
+            "n": 51200,
+            "overturned": 365,
+            "right": 49654
+          },
+          "unanimous": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 34415,
+            "n": 35065,
+            "overturned": 0,
+            "right": 34415
+          },
+          "unanimous_1": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 1196,
+            "n": 1366,
+            "overturned": 0,
+            "right": 1196
+          },
+          "unanimous_2": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 16020,
+            "n": 16410,
+            "overturned": 0,
+            "right": 16020
+          },
+          "unanimous_3": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 17199,
+            "n": 17289,
+            "overturned": 0,
+            "right": 17199
+          }
+        },
+        "unlabelled": {
+          "both_after_16": 49992,
+          "extra_counts": [
+            17289,
+            22076,
+            9532,
+            2184,
+            119
+          ],
+          "split": {
+            "caught": 3236,
+            "checked": 16135,
+            "extra": 25150,
+            "first_right": 12368,
+            "n": 16135,
+            "overturned": 365,
+            "right": 15239
+          },
+          "total": {
+            "caught": 3633,
+            "checked": 33911,
+            "extra": 48168,
+            "first_right": 46783,
+            "n": 51200,
+            "overturned": 424,
+            "right": 49992
+          },
+          "unanimous": {
+            "caught": 397,
+            "checked": 17776,
+            "extra": 23018,
+            "first_right": 34415,
+            "n": 35065,
+            "overturned": 59,
+            "right": 34753
+          },
+          "unanimous_1": {
+            "caught": 150,
+            "checked": 1366,
+            "extra": 3317,
+            "first_right": 1196,
+            "n": 1366,
+            "overturned": 8,
+            "right": 1338
+          },
+          "unanimous_2": {
+            "caught": 247,
+            "checked": 16410,
+            "extra": 19701,
+            "first_right": 16020,
+            "n": 16410,
+            "overturned": 51,
+            "right": 16216
+          },
+          "unanimous_3": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 17199,
+            "n": 17289,
+            "overturned": 0,
+            "right": 17199
+          }
+        }
+      }
+    },
+    "shared": {
+      "discovery": {
+        "agreement": {
+          "fn": 0,
+          "fp": 271,
+          "tn": 0,
+          "tp": 59
+        },
+        "unlabelled": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 271,
+          "tp": 59
+        },
+        "verified": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 271,
+          "tp": 59
+        }
+      },
+      "metrics": {
+        "always": {
+          "both_after_16": 49997,
+          "extra_counts": [
+            0,
+            0,
+            26861,
+            22815,
+            1524
+          ],
+          "split": {
+            "caught": 3279,
+            "checked": 16008,
+            "extra": 38472,
+            "first_right": 12158,
+            "n": 16008,
+            "overturned": 329,
+            "right": 15108
+          },
+          "total": {
+            "caught": 3677,
+            "checked": 51200,
+            "extra": 128263,
+            "first_right": 46704,
+            "n": 51200,
+            "overturned": 384,
+            "right": 49997
+          },
+          "unanimous": {
+            "caught": 398,
+            "checked": 35192,
+            "extra": 89791,
+            "first_right": 34546,
+            "n": 35192,
+            "overturned": 55,
+            "right": 34889
+          },
+          "unanimous_1": {
+            "caught": 168,
+            "checked": 1385,
+            "extra": 5540,
+            "first_right": 1196,
+            "n": 1385,
+            "overturned": 9,
+            "right": 1355
+          },
+          "unanimous_2": {
+            "caught": 230,
+            "checked": 16637,
+            "extra": 49911,
+            "first_right": 16265,
+            "n": 16637,
+            "overturned": 46,
+            "right": 16449
+          },
+          "unanimous_3": {
+            "caught": 0,
+            "checked": 17170,
+            "extra": 34340,
+            "first_right": 17085,
+            "n": 17170,
+            "overturned": 0,
+            "right": 17085
+          }
+        },
+        "both": {
+          "both_after_16": 49994,
+          "extra_counts": [
+            17170,
+            22300,
+            9337,
+            2276,
+            117
+          ],
+          "split": {
+            "caught": 3300,
+            "checked": 16008,
+            "extra": 25003,
+            "first_right": 12158,
+            "n": 16008,
+            "overturned": 353,
+            "right": 15105
+          },
+          "total": {
+            "caught": 3698,
+            "checked": 34030,
+            "extra": 48270,
+            "first_right": 46704,
+            "n": 51200,
+            "overturned": 408,
+            "right": 49994
+          },
+          "unanimous": {
+            "caught": 398,
+            "checked": 18022,
+            "extra": 23267,
+            "first_right": 34546,
+            "n": 35192,
+            "overturned": 55,
+            "right": 34889
+          },
+          "unanimous_1": {
+            "caught": 168,
+            "checked": 1385,
+            "extra": 3349,
+            "first_right": 1196,
+            "n": 1385,
+            "overturned": 9,
+            "right": 1355
+          },
+          "unanimous_2": {
+            "caught": 230,
+            "checked": 16637,
+            "extra": 19918,
+            "first_right": 16265,
+            "n": 16637,
+            "overturned": 46,
+            "right": 16449
+          },
+          "unanimous_3": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 17085,
+            "n": 17170,
+            "overturned": 0,
+            "right": 17085
+          }
+        },
+        "cautious": {
+          "both_after_16": 49994,
+          "extra_counts": [
+            17170,
+            22300,
+            9337,
+            2276,
+            117
+          ],
+          "split": {
+            "caught": 3300,
+            "checked": 16008,
+            "extra": 25003,
+            "first_right": 12158,
+            "n": 16008,
+            "overturned": 353,
+            "right": 15105
+          },
+          "total": {
+            "caught": 3698,
+            "checked": 34030,
+            "extra": 48270,
+            "first_right": 46704,
+            "n": 51200,
+            "overturned": 408,
+            "right": 49994
+          },
+          "unanimous": {
+            "caught": 398,
+            "checked": 18022,
+            "extra": 23267,
+            "first_right": 34546,
+            "n": 35192,
+            "overturned": 55,
+            "right": 34889
+          },
+          "unanimous_1": {
+            "caught": 168,
+            "checked": 1385,
+            "extra": 3349,
+            "first_right": 1196,
+            "n": 1385,
+            "overturned": 9,
+            "right": 1355
+          },
+          "unanimous_2": {
+            "caught": 230,
+            "checked": 16637,
+            "extra": 19918,
+            "first_right": 16265,
+            "n": 16637,
+            "overturned": 46,
+            "right": 16449
+          },
+          "unanimous_3": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 17085,
+            "n": 17170,
+            "overturned": 0,
+            "right": 17085
+          }
+        },
+        "first": {
+          "both_after_16": 46704,
+          "extra_counts": [
+            51200,
+            0,
+            0,
+            0,
+            0
+          ],
+          "split": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 12158,
+            "n": 16008,
+            "overturned": 0,
+            "right": 12158
+          },
+          "total": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 46704,
+            "n": 51200,
+            "overturned": 0,
+            "right": 46704
+          },
+          "unanimous": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 34546,
+            "n": 35192,
+            "overturned": 0,
+            "right": 34546
+          },
+          "unanimous_1": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 1196,
+            "n": 1385,
+            "overturned": 0,
+            "right": 1196
+          },
+          "unanimous_2": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 16265,
+            "n": 16637,
+            "overturned": 0,
+            "right": 16265
+          },
+          "unanimous_3": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 17085,
+            "n": 17170,
+            "overturned": 0,
+            "right": 17085
+          }
+        },
+        "five": {
+          "both_after_16": 47821,
+          "extra_counts": [
+            0,
+            0,
+            51200,
+            0,
+            0
+          ],
+          "split": {
+            "caught": 1895,
+            "checked": 16008,
+            "extra": 32016,
+            "first_right": 12158,
+            "n": 16008,
+            "overturned": 778,
+            "right": 13275
+          },
+          "total": {
+            "caught": 1895,
+            "checked": 51200,
+            "extra": 102400,
+            "first_right": 46704,
+            "n": 51200,
+            "overturned": 778,
+            "right": 47821
+          },
+          "unanimous": {
+            "caught": 0,
+            "checked": 35192,
+            "extra": 70384,
+            "first_right": 34546,
+            "n": 35192,
+            "overturned": 0,
+            "right": 34546
+          },
+          "unanimous_1": {
+            "caught": 0,
+            "checked": 1385,
+            "extra": 2770,
+            "first_right": 1196,
+            "n": 1385,
+            "overturned": 0,
+            "right": 1196
+          },
+          "unanimous_2": {
+            "caught": 0,
+            "checked": 16637,
+            "extra": 33274,
+            "first_right": 16265,
+            "n": 16637,
+            "overturned": 0,
+            "right": 16265
+          },
+          "unanimous_3": {
+            "caught": 0,
+            "checked": 17170,
+            "extra": 34340,
+            "first_right": 17085,
+            "n": 17170,
+            "overturned": 0,
+            "right": 17085
+          }
+        },
+        "frugal": {
+          "both_after_16": 49791,
+          "extra_counts": [
+            33807,
+            9507,
+            6266,
+            1540,
+            80
+          ],
+          "split": {
+            "caught": 3298,
+            "checked": 16008,
+            "extra": 24868,
+            "first_right": 12158,
+            "n": 16008,
+            "overturned": 352,
+            "right": 15104
+          },
+          "total": {
+            "caught": 3448,
+            "checked": 17393,
+            "extra": 26979,
+            "first_right": 46704,
+            "n": 51200,
+            "overturned": 361,
+            "right": 49791
+          },
+          "unanimous": {
+            "caught": 150,
+            "checked": 1385,
+            "extra": 2111,
+            "first_right": 34546,
+            "n": 35192,
+            "overturned": 9,
+            "right": 34687
+          },
+          "unanimous_1": {
+            "caught": 150,
+            "checked": 1385,
+            "extra": 2111,
+            "first_right": 1196,
+            "n": 1385,
+            "overturned": 9,
+            "right": 1337
+          },
+          "unanimous_2": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 16265,
+            "n": 16637,
+            "overturned": 0,
+            "right": 16265
+          },
+          "unanimous_3": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 17085,
+            "n": 17170,
+            "overturned": 0,
+            "right": 17085
+          }
+        },
+        "naive": {
+          "both_after_16": 47821,
+          "extra_counts": [
+            35192,
+            10731,
+            5277,
+            0,
+            0
+          ],
+          "split": {
+            "caught": 1895,
+            "checked": 16008,
+            "extra": 21285,
+            "first_right": 12158,
+            "n": 16008,
+            "overturned": 778,
+            "right": 13275
+          },
+          "total": {
+            "caught": 1895,
+            "checked": 16008,
+            "extra": 21285,
+            "first_right": 46704,
+            "n": 51200,
+            "overturned": 778,
+            "right": 47821
+          },
+          "unanimous": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 34546,
+            "n": 35192,
+            "overturned": 0,
+            "right": 34546
+          },
+          "unanimous_1": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 1196,
+            "n": 1385,
+            "overturned": 0,
+            "right": 1196
+          },
+          "unanimous_2": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 16265,
+            "n": 16637,
+            "overturned": 0,
+            "right": 16265
+          },
+          "unanimous_3": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 17085,
+            "n": 17170,
+            "overturned": 0,
+            "right": 17085
+          }
+        },
+        "shuffled": {
+          "both_after_16": 47783,
+          "extra_counts": [
+            18279,
+            22731,
+            8412,
+            1634,
+            144
+          ],
+          "split": {
+            "caught": 2142,
+            "checked": 16008,
+            "extra": 24527,
+            "first_right": 12158,
+            "n": 16008,
+            "overturned": 1050,
+            "right": 13250
+          },
+          "total": {
+            "caught": 2245,
+            "checked": 32921,
+            "extra": 45033,
+            "first_right": 46704,
+            "n": 51200,
+            "overturned": 1166,
+            "right": 47783
+          },
+          "unanimous": {
+            "caught": 103,
+            "checked": 16913,
+            "extra": 20506,
+            "first_right": 34546,
+            "n": 35192,
+            "overturned": 116,
+            "right": 34533
+          },
+          "unanimous_1": {
+            "caught": 38,
+            "checked": 858,
+            "extra": 1236,
+            "first_right": 1196,
+            "n": 1385,
+            "overturned": 7,
+            "right": 1227
+          },
+          "unanimous_2": {
+            "caught": 58,
+            "checked": 8585,
+            "extra": 10679,
+            "first_right": 16265,
+            "n": 16637,
+            "overturned": 72,
+            "right": 16251
+          },
+          "unanimous_3": {
+            "caught": 7,
+            "checked": 7470,
+            "extra": 8591,
+            "first_right": 17085,
+            "n": 17170,
+            "overturned": 37,
+            "right": 17055
+          }
+        },
+        "uncertain": {
+          "both_after_16": 49651,
+          "extra_counts": [
+            35192,
+            8338,
+            6358,
+            1299,
+            13
+          ],
+          "split": {
+            "caught": 3300,
+            "checked": 16008,
+            "extra": 25003,
+            "first_right": 12158,
+            "n": 16008,
+            "overturned": 353,
+            "right": 15105
+          },
+          "total": {
+            "caught": 3300,
+            "checked": 16008,
+            "extra": 25003,
+            "first_right": 46704,
+            "n": 51200,
+            "overturned": 353,
+            "right": 49651
+          },
+          "unanimous": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 34546,
+            "n": 35192,
+            "overturned": 0,
+            "right": 34546
+          },
+          "unanimous_1": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 1196,
+            "n": 1385,
+            "overturned": 0,
+            "right": 1196
+          },
+          "unanimous_2": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 16265,
+            "n": 16637,
+            "overturned": 0,
+            "right": 16265
+          },
+          "unanimous_3": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 17085,
+            "n": 17170,
+            "overturned": 0,
+            "right": 17085
+          }
+        },
+        "unlabelled": {
+          "both_after_16": 49994,
+          "extra_counts": [
+            17170,
+            22300,
+            9337,
+            2276,
+            117
+          ],
+          "split": {
+            "caught": 3300,
+            "checked": 16008,
+            "extra": 25003,
+            "first_right": 12158,
+            "n": 16008,
+            "overturned": 353,
+            "right": 15105
+          },
+          "total": {
+            "caught": 3698,
+            "checked": 34030,
+            "extra": 48270,
+            "first_right": 46704,
+            "n": 51200,
+            "overturned": 408,
+            "right": 49994
+          },
+          "unanimous": {
+            "caught": 398,
+            "checked": 18022,
+            "extra": 23267,
+            "first_right": 34546,
+            "n": 35192,
+            "overturned": 55,
+            "right": 34889
+          },
+          "unanimous_1": {
+            "caught": 168,
+            "checked": 1385,
+            "extra": 3349,
+            "first_right": 1196,
+            "n": 1385,
+            "overturned": 9,
+            "right": 1355
+          },
+          "unanimous_2": {
+            "caught": 230,
+            "checked": 16637,
+            "extra": 19918,
+            "first_right": 16265,
+            "n": 16637,
+            "overturned": 46,
+            "right": 16449
+          },
+          "unanimous_3": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 17085,
+            "n": 17170,
+            "overturned": 0,
+            "right": 17085
+          }
+        }
+      }
+    }
+  },
+  "worlds": {
+    "11": {
+      "global": {
+        "discovery": {
+          "agreement": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 0,
+            "tp": 66
+          },
+          "unlabelled": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 0,
+            "tp": 66
+          },
+          "verified": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 0,
+            "tp": 66
+          }
+        },
+        "totals": {
+          "always": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 9007,
+            "n": 10240,
+            "overturned": 0,
+            "right": 9007
+          },
+          "both": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 9007,
+            "n": 10240,
+            "overturned": 0,
+            "right": 9007
+          },
+          "first": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 9007,
+            "n": 10240,
+            "overturned": 0,
+            "right": 9007
+          },
+          "five": {
+            "caught": 26,
+            "checked": 10240,
+            "extra": 20480,
+            "first_right": 9007,
+            "n": 10240,
+            "overturned": 5,
+            "right": 9028
+          },
+          "naive": {
+            "caught": 26,
+            "checked": 859,
+            "extra": 912,
+            "first_right": 9007,
+            "n": 10240,
+            "overturned": 5,
+            "right": 9028
+          },
+          "uncertain": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 9007,
+            "n": 10240,
+            "overturned": 0,
+            "right": 9007
+          },
+          "unlabelled": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 9007,
+            "n": 10240,
+            "overturned": 0,
+            "right": 9007
+          }
+        }
+      },
+      "independent": {
+        "discovery": {
+          "agreement": {
+            "fn": 0,
+            "fp": 66,
+            "tn": 0,
+            "tp": 0
+          },
+          "unlabelled": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 66,
+            "tp": 0
+          },
+          "verified": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 66,
+            "tp": 0
+          }
+        },
+        "totals": {
+          "always": {
+            "caught": 364,
+            "checked": 10240,
+            "extra": 20480,
+            "first_right": 9695,
+            "n": 10240,
+            "overturned": 75,
+            "right": 9984
+          },
+          "both": {
+            "caught": 364,
+            "checked": 3758,
+            "extra": 4699,
+            "first_right": 9695,
+            "n": 10240,
+            "overturned": 75,
+            "right": 9984
+          },
+          "first": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 9695,
+            "n": 10240,
+            "overturned": 0,
+            "right": 9695
+          },
+          "five": {
+            "caught": 364,
+            "checked": 10240,
+            "extra": 20480,
+            "first_right": 9695,
+            "n": 10240,
+            "overturned": 75,
+            "right": 9984
+          },
+          "naive": {
+            "caught": 364,
+            "checked": 3758,
+            "extra": 4699,
+            "first_right": 9695,
+            "n": 10240,
+            "overturned": 75,
+            "right": 9984
+          },
+          "uncertain": {
+            "caught": 364,
+            "checked": 3758,
+            "extra": 4699,
+            "first_right": 9695,
+            "n": 10240,
+            "overturned": 75,
+            "right": 9984
+          },
+          "unlabelled": {
+            "caught": 364,
+            "checked": 3758,
+            "extra": 4699,
+            "first_right": 9695,
+            "n": 10240,
+            "overturned": 75,
+            "right": 9984
+          }
+        }
+      },
+      "rewired": {
+        "discovery": {
+          "agreement": {
+            "fn": 0,
+            "fp": 56,
+            "tn": 0,
+            "tp": 10
+          },
+          "unlabelled": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 56,
+            "tp": 10
+          },
+          "verified": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 56,
+            "tp": 10
+          }
+        },
+        "totals": {
+          "always": {
+            "caught": 730,
+            "checked": 10240,
+            "extra": 24948,
+            "first_right": 9364,
+            "n": 10240,
+            "overturned": 88,
+            "right": 10006
+          },
+          "both": {
+            "caught": 732,
+            "checked": 6448,
+            "extra": 9019,
+            "first_right": 9364,
+            "n": 10240,
+            "overturned": 97,
+            "right": 9999
+          },
+          "first": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 9364,
+            "n": 10240,
+            "overturned": 0,
+            "right": 9364
+          },
+          "five": {
+            "caught": 426,
+            "checked": 10240,
+            "extra": 20480,
+            "first_right": 9364,
+            "n": 10240,
+            "overturned": 147,
+            "right": 9643
+          },
+          "frozen": {
+            "caught": 516,
+            "checked": 6221,
+            "extra": 8483,
+            "first_right": 9364,
+            "n": 10240,
+            "overturned": 156,
+            "right": 9724
+          },
+          "naive": {
+            "caught": 426,
+            "checked": 3268,
+            "extra": 4379,
+            "first_right": 9364,
+            "n": 10240,
+            "overturned": 147,
+            "right": 9643
+          },
+          "uncertain": {
+            "caught": 664,
+            "checked": 3268,
+            "extra": 5042,
+            "first_right": 9364,
+            "n": 10240,
+            "overturned": 85,
+            "right": 9943
+          },
+          "unlabelled": {
+            "caught": 732,
+            "checked": 6448,
+            "extra": 9019,
+            "first_right": 9364,
+            "n": 10240,
+            "overturned": 97,
+            "right": 9999
+          }
+        }
+      },
+      "shared": {
+        "discovery": {
+          "agreement": {
+            "fn": 0,
+            "fp": 56,
+            "tn": 0,
+            "tp": 10
+          },
+          "unlabelled": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 56,
+            "tp": 10
+          },
+          "verified": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 56,
+            "tp": 10
+          }
+        },
+        "totals": {
+          "always": {
+            "caught": 697,
+            "checked": 10240,
+            "extra": 24931,
+            "first_right": 9364,
+            "n": 10240,
+            "overturned": 60,
+            "right": 10001
+          },
+          "both": {
+            "caught": 699,
+            "checked": 6434,
+            "extra": 8921,
+            "first_right": 9364,
+            "n": 10240,
+            "overturned": 65,
+            "right": 9998
+          },
+          "cautious": {
+            "caught": 699,
+            "checked": 6434,
+            "extra": 8921,
+            "first_right": 9364,
+            "n": 10240,
+            "overturned": 65,
+            "right": 9998
+          },
+          "first": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 9364,
+            "n": 10240,
+            "overturned": 0,
+            "right": 9364
+          },
+          "five": {
+            "caught": 413,
+            "checked": 10240,
+            "extra": 20480,
+            "first_right": 9364,
+            "n": 10240,
+            "overturned": 142,
+            "right": 9635
+          },
+          "frugal": {
+            "caught": 664,
+            "checked": 3402,
+            "extra": 5171,
+            "first_right": 9364,
+            "n": 10240,
+            "overturned": 60,
+            "right": 9968
+          },
+          "naive": {
+            "caught": 413,
+            "checked": 3270,
+            "extra": 4328,
+            "first_right": 9364,
+            "n": 10240,
+            "overturned": 142,
+            "right": 9635
+          },
+          "shuffled": {
+            "caught": 547,
+            "checked": 6275,
+            "extra": 8606,
+            "first_right": 9364,
+            "n": 10240,
+            "overturned": 191,
+            "right": 9720
+          },
+          "uncertain": {
+            "caught": 648,
+            "checked": 3270,
+            "extra": 4971,
+            "first_right": 9364,
+            "n": 10240,
+            "overturned": 59,
+            "right": 9953
+          },
+          "unlabelled": {
+            "caught": 699,
+            "checked": 6434,
+            "extra": 8921,
+            "first_right": 9364,
+            "n": 10240,
+            "overturned": 65,
+            "right": 9998
+          }
+        }
+      }
+    },
+    "22": {
+      "global": {
+        "discovery": {
+          "agreement": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 0,
+            "tp": 66
+          },
+          "unlabelled": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 0,
+            "tp": 66
+          },
+          "verified": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 0,
+            "tp": 66
+          }
+        },
+        "totals": {
+          "always": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 8991,
+            "n": 10240,
+            "overturned": 0,
+            "right": 8991
+          },
+          "both": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 8991,
+            "n": 10240,
+            "overturned": 0,
+            "right": 8991
+          },
+          "first": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 8991,
+            "n": 10240,
+            "overturned": 0,
+            "right": 8991
+          },
+          "five": {
+            "caught": 20,
+            "checked": 10240,
+            "extra": 20480,
+            "first_right": 8991,
+            "n": 10240,
+            "overturned": 2,
+            "right": 9009
+          },
+          "naive": {
+            "caught": 20,
+            "checked": 859,
+            "extra": 901,
+            "first_right": 8991,
+            "n": 10240,
+            "overturned": 2,
+            "right": 9009
+          },
+          "uncertain": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 8991,
+            "n": 10240,
+            "overturned": 0,
+            "right": 8991
+          },
+          "unlabelled": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 8991,
+            "n": 10240,
+            "overturned": 0,
+            "right": 8991
+          }
+        }
+      },
+      "independent": {
+        "discovery": {
+          "agreement": {
+            "fn": 0,
+            "fp": 66,
+            "tn": 0,
+            "tp": 0
+          },
+          "unlabelled": {
+            "fn": 0,
+            "fp": 3,
+            "tn": 63,
+            "tp": 0
+          },
+          "verified": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 66,
+            "tp": 0
+          }
+        },
+        "totals": {
+          "always": {
+            "caught": 376,
+            "checked": 10240,
+            "extra": 20480,
+            "first_right": 9706,
+            "n": 10240,
+            "overturned": 78,
+            "right": 10004
+          },
+          "both": {
+            "caught": 376,
+            "checked": 3777,
+            "extra": 4703,
+            "first_right": 9706,
+            "n": 10240,
+            "overturned": 78,
+            "right": 10004
+          },
+          "first": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 9706,
+            "n": 10240,
+            "overturned": 0,
+            "right": 9706
+          },
+          "five": {
+            "caught": 376,
+            "checked": 10240,
+            "extra": 20480,
+            "first_right": 9706,
+            "n": 10240,
+            "overturned": 78,
+            "right": 10004
+          },
+          "naive": {
+            "caught": 376,
+            "checked": 3777,
+            "extra": 4703,
+            "first_right": 9706,
+            "n": 10240,
+            "overturned": 78,
+            "right": 10004
+          },
+          "uncertain": {
+            "caught": 376,
+            "checked": 3777,
+            "extra": 4703,
+            "first_right": 9706,
+            "n": 10240,
+            "overturned": 78,
+            "right": 10004
+          },
+          "unlabelled": {
+            "caught": 396,
+            "checked": 4601,
+            "extra": 6266,
+            "first_right": 9706,
+            "n": 10240,
+            "overturned": 90,
+            "right": 10012
+          }
+        }
+      },
+      "rewired": {
+        "discovery": {
+          "agreement": {
+            "fn": 0,
+            "fp": 52,
+            "tn": 0,
+            "tp": 14
+          },
+          "unlabelled": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 52,
+            "tp": 14
+          },
+          "verified": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 52,
+            "tp": 14
+          }
+        },
+        "totals": {
+          "always": {
+            "caught": 741,
+            "checked": 10240,
+            "extra": 26395,
+            "first_right": 9344,
+            "n": 10240,
+            "overturned": 65,
+            "right": 10020
+          },
+          "both": {
+            "caught": 744,
+            "checked": 7183,
+            "extra": 10386,
+            "first_right": 9344,
+            "n": 10240,
+            "overturned": 69,
+            "right": 10019
+          },
+          "first": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 9344,
+            "n": 10240,
+            "overturned": 0,
+            "right": 9344
+          },
+          "five": {
+            "caught": 331,
+            "checked": 10240,
+            "extra": 20480,
+            "first_right": 9344,
+            "n": 10240,
+            "overturned": 169,
+            "right": 9506
+          },
+          "frozen": {
+            "caught": 313,
+            "checked": 6914,
+            "extra": 9520,
+            "first_right": 9344,
+            "n": 10240,
+            "overturned": 239,
+            "right": 9418
+          },
+          "naive": {
+            "caught": 331,
+            "checked": 3100,
+            "extra": 4125,
+            "first_right": 9344,
+            "n": 10240,
+            "overturned": 169,
+            "right": 9506
+          },
+          "uncertain": {
+            "caught": 660,
+            "checked": 3100,
+            "extra": 4954,
+            "first_right": 9344,
+            "n": 10240,
+            "overturned": 57,
+            "right": 9947
+          },
+          "unlabelled": {
+            "caught": 744,
+            "checked": 7183,
+            "extra": 10386,
+            "first_right": 9344,
+            "n": 10240,
+            "overturned": 69,
+            "right": 10019
+          }
+        }
+      },
+      "shared": {
+        "discovery": {
+          "agreement": {
+            "fn": 0,
+            "fp": 52,
+            "tn": 0,
+            "tp": 14
+          },
+          "unlabelled": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 52,
+            "tp": 14
+          },
+          "verified": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 52,
+            "tp": 14
+          }
+        },
+        "totals": {
+          "always": {
+            "caught": 782,
+            "checked": 10240,
+            "extra": 26504,
+            "first_right": 9324,
+            "n": 10240,
+            "overturned": 86,
+            "right": 10020
+          },
+          "both": {
+            "caught": 790,
+            "checked": 7181,
+            "extra": 10465,
+            "first_right": 9324,
+            "n": 10240,
+            "overturned": 88,
+            "right": 10026
+          },
+          "cautious": {
+            "caught": 790,
+            "checked": 7181,
+            "extra": 10465,
+            "first_right": 9324,
+            "n": 10240,
+            "overturned": 88,
+            "right": 10026
+          },
+          "first": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 9324,
+            "n": 10240,
+            "overturned": 0,
+            "right": 9324
+          },
+          "five": {
+            "caught": 323,
+            "checked": 10240,
+            "extra": 20480,
+            "first_right": 9324,
+            "n": 10240,
+            "overturned": 165,
+            "right": 9482
+          },
+          "frugal": {
+            "caught": 725,
+            "checked": 3502,
+            "extra": 5587,
+            "first_right": 9324,
+            "n": 10240,
+            "overturned": 76,
+            "right": 9973
+          },
+          "naive": {
+            "caught": 323,
+            "checked": 3042,
+            "extra": 4048,
+            "first_right": 9324,
+            "n": 10240,
+            "overturned": 165,
+            "right": 9482
+          },
+          "shuffled": {
+            "caught": 314,
+            "checked": 6935,
+            "extra": 9531,
+            "first_right": 9324,
+            "n": 10240,
+            "overturned": 296,
+            "right": 9342
+          },
+          "uncertain": {
+            "caught": 672,
+            "checked": 3042,
+            "extra": 4930,
+            "first_right": 9324,
+            "n": 10240,
+            "overturned": 74,
+            "right": 9922
+          },
+          "unlabelled": {
+            "caught": 790,
+            "checked": 7181,
+            "extra": 10465,
+            "first_right": 9324,
+            "n": 10240,
+            "overturned": 88,
+            "right": 10026
+          }
+        }
+      }
+    },
+    "33": {
+      "global": {
+        "discovery": {
+          "agreement": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 0,
+            "tp": 66
+          },
+          "unlabelled": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 0,
+            "tp": 66
+          },
+          "verified": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 0,
+            "tp": 66
+          }
+        },
+        "totals": {
+          "always": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 9008,
+            "n": 10240,
+            "overturned": 0,
+            "right": 9008
+          },
+          "both": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 9008,
+            "n": 10240,
+            "overturned": 0,
+            "right": 9008
+          },
+          "first": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 9008,
+            "n": 10240,
+            "overturned": 0,
+            "right": 9008
+          },
+          "five": {
+            "caught": 19,
+            "checked": 10240,
+            "extra": 20480,
+            "first_right": 9008,
+            "n": 10240,
+            "overturned": 5,
+            "right": 9022
+          },
+          "naive": {
+            "caught": 19,
+            "checked": 863,
+            "extra": 909,
+            "first_right": 9008,
+            "n": 10240,
+            "overturned": 5,
+            "right": 9022
+          },
+          "uncertain": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 9008,
+            "n": 10240,
+            "overturned": 0,
+            "right": 9008
+          },
+          "unlabelled": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 9008,
+            "n": 10240,
+            "overturned": 0,
+            "right": 9008
+          }
+        }
+      },
+      "independent": {
+        "discovery": {
+          "agreement": {
+            "fn": 0,
+            "fp": 66,
+            "tn": 0,
+            "tp": 0
+          },
+          "unlabelled": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 66,
+            "tp": 0
+          },
+          "verified": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 66,
+            "tp": 0
+          }
+        },
+        "totals": {
+          "always": {
+            "caught": 401,
+            "checked": 10240,
+            "extra": 20480,
+            "first_right": 9656,
+            "n": 10240,
+            "overturned": 79,
+            "right": 9978
+          },
+          "both": {
+            "caught": 401,
+            "checked": 3761,
+            "extra": 4703,
+            "first_right": 9656,
+            "n": 10240,
+            "overturned": 79,
+            "right": 9978
+          },
+          "first": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 9656,
+            "n": 10240,
+            "overturned": 0,
+            "right": 9656
+          },
+          "five": {
+            "caught": 401,
+            "checked": 10240,
+            "extra": 20480,
+            "first_right": 9656,
+            "n": 10240,
+            "overturned": 79,
+            "right": 9978
+          },
+          "naive": {
+            "caught": 401,
+            "checked": 3761,
+            "extra": 4703,
+            "first_right": 9656,
+            "n": 10240,
+            "overturned": 79,
+            "right": 9978
+          },
+          "uncertain": {
+            "caught": 401,
+            "checked": 3761,
+            "extra": 4703,
+            "first_right": 9656,
+            "n": 10240,
+            "overturned": 79,
+            "right": 9978
+          },
+          "unlabelled": {
+            "caught": 401,
+            "checked": 3761,
+            "extra": 4703,
+            "first_right": 9656,
+            "n": 10240,
+            "overturned": 79,
+            "right": 9978
+          }
+        }
+      },
+      "rewired": {
+        "discovery": {
+          "agreement": {
+            "fn": 0,
+            "fp": 55,
+            "tn": 0,
+            "tp": 11
+          },
+          "unlabelled": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 55,
+            "tp": 11
+          },
+          "verified": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 55,
+            "tp": 11
+          }
+        },
+        "totals": {
+          "always": {
+            "caught": 679,
+            "checked": 10240,
+            "extra": 25280,
+            "first_right": 9390,
+            "n": 10240,
+            "overturned": 80,
+            "right": 9989
+          },
+          "both": {
+            "caught": 684,
+            "checked": 6629,
+            "extra": 9292,
+            "first_right": 9390,
+            "n": 10240,
+            "overturned": 83,
+            "right": 9991
+          },
+          "first": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 9390,
+            "n": 10240,
+            "overturned": 0,
+            "right": 9390
+          },
+          "five": {
+            "caught": 383,
+            "checked": 10240,
+            "extra": 20480,
+            "first_right": 9390,
+            "n": 10240,
+            "overturned": 151,
+            "right": 9622
+          },
+          "frozen": {
+            "caught": 363,
+            "checked": 6363,
+            "extra": 8524,
+            "first_right": 9390,
+            "n": 10240,
+            "overturned": 280,
+            "right": 9473
+          },
+          "naive": {
+            "caught": 383,
+            "checked": 3230,
+            "extra": 4313,
+            "first_right": 9390,
+            "n": 10240,
+            "overturned": 151,
+            "right": 9622
+          },
+          "uncertain": {
+            "caught": 619,
+            "checked": 3230,
+            "extra": 4966,
+            "first_right": 9390,
+            "n": 10240,
+            "overturned": 73,
+            "right": 9936
+          },
+          "unlabelled": {
+            "caught": 684,
+            "checked": 6629,
+            "extra": 9292,
+            "first_right": 9390,
+            "n": 10240,
+            "overturned": 83,
+            "right": 9991
+          }
+        }
+      },
+      "shared": {
+        "discovery": {
+          "agreement": {
+            "fn": 0,
+            "fp": 55,
+            "tn": 0,
+            "tp": 11
+          },
+          "unlabelled": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 55,
+            "tp": 11
+          },
+          "verified": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 55,
+            "tp": 11
+          }
+        },
+        "totals": {
+          "always": {
+            "caught": 700,
+            "checked": 10240,
+            "extra": 25346,
+            "first_right": 9367,
+            "n": 10240,
+            "overturned": 80,
+            "right": 9987
+          },
+          "both": {
+            "caught": 704,
+            "checked": 6671,
+            "extra": 9352,
+            "first_right": 9367,
+            "n": 10240,
+            "overturned": 86,
+            "right": 9985
+          },
+          "cautious": {
+            "caught": 704,
+            "checked": 6671,
+            "extra": 9352,
+            "first_right": 9367,
+            "n": 10240,
+            "overturned": 86,
+            "right": 9985
+          },
+          "first": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 9367,
+            "n": 10240,
+            "overturned": 0,
+            "right": 9367
+          },
+          "five": {
+            "caught": 393,
+            "checked": 10240,
+            "extra": 20480,
+            "first_right": 9367,
+            "n": 10240,
+            "overturned": 156,
+            "right": 9604
+          },
+          "frugal": {
+            "caught": 647,
+            "checked": 3428,
+            "extra": 5245,
+            "first_right": 9367,
+            "n": 10240,
+            "overturned": 74,
+            "right": 9940
+          },
+          "naive": {
+            "caught": 393,
+            "checked": 3231,
+            "extra": 4341,
+            "first_right": 9367,
+            "n": 10240,
+            "overturned": 156,
+            "right": 9604
+          },
+          "shuffled": {
+            "caught": 398,
+            "checked": 6474,
+            "extra": 8724,
+            "first_right": 9367,
+            "n": 10240,
+            "overturned": 284,
+            "right": 9481
+          },
+          "uncertain": {
+            "caught": 629,
+            "checked": 3231,
+            "extra": 4979,
+            "first_right": 9367,
+            "n": 10240,
+            "overturned": 72,
+            "right": 9924
+          },
+          "unlabelled": {
+            "caught": 704,
+            "checked": 6671,
+            "extra": 9352,
+            "first_right": 9367,
+            "n": 10240,
+            "overturned": 86,
+            "right": 9985
+          }
+        }
+      }
+    },
+    "44": {
+      "global": {
+        "discovery": {
+          "agreement": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 0,
+            "tp": 66
+          },
+          "unlabelled": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 0,
+            "tp": 66
+          },
+          "verified": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 0,
+            "tp": 66
+          }
+        },
+        "totals": {
+          "always": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 8960,
+            "n": 10240,
+            "overturned": 0,
+            "right": 8960
+          },
+          "both": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 8960,
+            "n": 10240,
+            "overturned": 0,
+            "right": 8960
+          },
+          "first": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 8960,
+            "n": 10240,
+            "overturned": 0,
+            "right": 8960
+          },
+          "five": {
+            "caught": 38,
+            "checked": 10240,
+            "extra": 20480,
+            "first_right": 8960,
+            "n": 10240,
+            "overturned": 3,
+            "right": 8995
+          },
+          "naive": {
+            "caught": 38,
+            "checked": 914,
+            "extra": 972,
+            "first_right": 8960,
+            "n": 10240,
+            "overturned": 3,
+            "right": 8995
+          },
+          "uncertain": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 8960,
+            "n": 10240,
+            "overturned": 0,
+            "right": 8960
+          },
+          "unlabelled": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 8960,
+            "n": 10240,
+            "overturned": 0,
+            "right": 8960
+          }
+        }
+      },
+      "independent": {
+        "discovery": {
+          "agreement": {
+            "fn": 0,
+            "fp": 66,
+            "tn": 0,
+            "tp": 0
+          },
+          "unlabelled": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 66,
+            "tp": 0
+          },
+          "verified": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 66,
+            "tp": 0
+          }
+        },
+        "totals": {
+          "always": {
+            "caught": 401,
+            "checked": 10240,
+            "extra": 20480,
+            "first_right": 9667,
+            "n": 10240,
+            "overturned": 67,
+            "right": 10001
+          },
+          "both": {
+            "caught": 401,
+            "checked": 3819,
+            "extra": 4718,
+            "first_right": 9667,
+            "n": 10240,
+            "overturned": 67,
+            "right": 10001
+          },
+          "first": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 9667,
+            "n": 10240,
+            "overturned": 0,
+            "right": 9667
+          },
+          "five": {
+            "caught": 401,
+            "checked": 10240,
+            "extra": 20480,
+            "first_right": 9667,
+            "n": 10240,
+            "overturned": 67,
+            "right": 10001
+          },
+          "naive": {
+            "caught": 401,
+            "checked": 3819,
+            "extra": 4718,
+            "first_right": 9667,
+            "n": 10240,
+            "overturned": 67,
+            "right": 10001
+          },
+          "uncertain": {
+            "caught": 401,
+            "checked": 3819,
+            "extra": 4718,
+            "first_right": 9667,
+            "n": 10240,
+            "overturned": 67,
+            "right": 10001
+          },
+          "unlabelled": {
+            "caught": 401,
+            "checked": 3819,
+            "extra": 4718,
+            "first_right": 9667,
+            "n": 10240,
+            "overturned": 67,
+            "right": 10001
+          }
+        }
+      },
+      "rewired": {
+        "discovery": {
+          "agreement": {
+            "fn": 0,
+            "fp": 56,
+            "tn": 0,
+            "tp": 10
+          },
+          "unlabelled": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 56,
+            "tp": 10
+          },
+          "verified": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 56,
+            "tp": 10
+          }
+        },
+        "totals": {
+          "always": {
+            "caught": 662,
+            "checked": 10240,
+            "extra": 24855,
+            "first_right": 9406,
+            "n": 10240,
+            "overturned": 89,
+            "right": 9979
+          },
+          "both": {
+            "caught": 663,
+            "checked": 6438,
+            "extra": 8925,
+            "first_right": 9406,
+            "n": 10240,
+            "overturned": 91,
+            "right": 9978
+          },
+          "first": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 9406,
+            "n": 10240,
+            "overturned": 0,
+            "right": 9406
+          },
+          "five": {
+            "caught": 379,
+            "checked": 10240,
+            "extra": 20480,
+            "first_right": 9406,
+            "n": 10240,
+            "overturned": 142,
+            "right": 9643
+          },
+          "frozen": {
+            "caught": 483,
+            "checked": 6338,
+            "extra": 8561,
+            "first_right": 9406,
+            "n": 10240,
+            "overturned": 204,
+            "right": 9685
+          },
+          "naive": {
+            "caught": 379,
+            "checked": 3346,
+            "extra": 4433,
+            "first_right": 9406,
+            "n": 10240,
+            "overturned": 142,
+            "right": 9643
+          },
+          "uncertain": {
+            "caught": 607,
+            "checked": 3346,
+            "extra": 5077,
+            "first_right": 9406,
+            "n": 10240,
+            "overturned": 82,
+            "right": 9931
+          },
+          "unlabelled": {
+            "caught": 663,
+            "checked": 6438,
+            "extra": 8925,
+            "first_right": 9406,
+            "n": 10240,
+            "overturned": 91,
+            "right": 9978
+          }
+        }
+      },
+      "shared": {
+        "discovery": {
+          "agreement": {
+            "fn": 0,
+            "fp": 56,
+            "tn": 0,
+            "tp": 10
+          },
+          "unlabelled": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 56,
+            "tp": 10
+          },
+          "verified": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 56,
+            "tp": 10
+          }
+        },
+        "totals": {
+          "always": {
+            "caught": 694,
+            "checked": 10240,
+            "extra": 24962,
+            "first_right": 9371,
+            "n": 10240,
+            "overturned": 76,
+            "right": 9989
+          },
+          "both": {
+            "caught": 699,
+            "checked": 6513,
+            "extra": 8985,
+            "first_right": 9371,
+            "n": 10240,
+            "overturned": 80,
+            "right": 9990
+          },
+          "cautious": {
+            "caught": 699,
+            "checked": 6513,
+            "extra": 8985,
+            "first_right": 9371,
+            "n": 10240,
+            "overturned": 80,
+            "right": 9990
+          },
+          "first": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 9371,
+            "n": 10240,
+            "overturned": 0,
+            "right": 9371
+          },
+          "five": {
+            "caught": 421,
+            "checked": 10240,
+            "extra": 20480,
+            "first_right": 9371,
+            "n": 10240,
+            "overturned": 158,
+            "right": 9634
+          },
+          "frugal": {
+            "caught": 658,
+            "checked": 3460,
+            "extra": 5250,
+            "first_right": 9371,
+            "n": 10240,
+            "overturned": 72,
+            "right": 9957
+          },
+          "naive": {
+            "caught": 421,
+            "checked": 3351,
+            "extra": 4473,
+            "first_right": 9371,
+            "n": 10240,
+            "overturned": 158,
+            "right": 9634
+          },
+          "shuffled": {
+            "caught": 539,
+            "checked": 6296,
+            "extra": 8628,
+            "first_right": 9371,
+            "n": 10240,
+            "overturned": 176,
+            "right": 9734
+          },
+          "uncertain": {
+            "caught": 651,
+            "checked": 3351,
+            "extra": 5111,
+            "first_right": 9371,
+            "n": 10240,
+            "overturned": 72,
+            "right": 9950
+          },
+          "unlabelled": {
+            "caught": 699,
+            "checked": 6513,
+            "extra": 8985,
+            "first_right": 9371,
+            "n": 10240,
+            "overturned": 80,
+            "right": 9990
+          }
+        }
+      }
+    },
+    "55": {
+      "global": {
+        "discovery": {
+          "agreement": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 0,
+            "tp": 66
+          },
+          "unlabelled": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 0,
+            "tp": 66
+          },
+          "verified": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 0,
+            "tp": 66
+          }
+        },
+        "totals": {
+          "always": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 8972,
+            "n": 10240,
+            "overturned": 0,
+            "right": 8972
+          },
+          "both": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 8972,
+            "n": 10240,
+            "overturned": 0,
+            "right": 8972
+          },
+          "first": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 8972,
+            "n": 10240,
+            "overturned": 0,
+            "right": 8972
+          },
+          "five": {
+            "caught": 22,
+            "checked": 10240,
+            "extra": 20480,
+            "first_right": 8972,
+            "n": 10240,
+            "overturned": 6,
+            "right": 8988
+          },
+          "naive": {
+            "caught": 22,
+            "checked": 925,
+            "extra": 985,
+            "first_right": 8972,
+            "n": 10240,
+            "overturned": 6,
+            "right": 8988
+          },
+          "uncertain": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 8972,
+            "n": 10240,
+            "overturned": 0,
+            "right": 8972
+          },
+          "unlabelled": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 8972,
+            "n": 10240,
+            "overturned": 0,
+            "right": 8972
+          }
+        }
+      },
+      "independent": {
+        "discovery": {
+          "agreement": {
+            "fn": 0,
+            "fp": 66,
+            "tn": 0,
+            "tp": 0
+          },
+          "unlabelled": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 66,
+            "tp": 0
+          },
+          "verified": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 66,
+            "tp": 0
+          }
+        },
+        "totals": {
+          "always": {
+            "caught": 354,
+            "checked": 10240,
+            "extra": 20480,
+            "first_right": 9707,
+            "n": 10240,
+            "overturned": 73,
+            "right": 9988
+          },
+          "both": {
+            "caught": 354,
+            "checked": 3783,
+            "extra": 4676,
+            "first_right": 9707,
+            "n": 10240,
+            "overturned": 73,
+            "right": 9988
+          },
+          "first": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 9707,
+            "n": 10240,
+            "overturned": 0,
+            "right": 9707
+          },
+          "five": {
+            "caught": 354,
+            "checked": 10240,
+            "extra": 20480,
+            "first_right": 9707,
+            "n": 10240,
+            "overturned": 73,
+            "right": 9988
+          },
+          "naive": {
+            "caught": 354,
+            "checked": 3783,
+            "extra": 4676,
+            "first_right": 9707,
+            "n": 10240,
+            "overturned": 73,
+            "right": 9988
+          },
+          "uncertain": {
+            "caught": 354,
+            "checked": 3783,
+            "extra": 4676,
+            "first_right": 9707,
+            "n": 10240,
+            "overturned": 73,
+            "right": 9988
+          },
+          "unlabelled": {
+            "caught": 354,
+            "checked": 3783,
+            "extra": 4676,
+            "first_right": 9707,
+            "n": 10240,
+            "overturned": 73,
+            "right": 9988
+          }
+        }
+      },
+      "rewired": {
+        "discovery": {
+          "agreement": {
+            "fn": 0,
+            "fp": 52,
+            "tn": 0,
+            "tp": 14
+          },
+          "unlabelled": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 52,
+            "tp": 14
+          },
+          "verified": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 52,
+            "tp": 14
+          }
+        },
+        "totals": {
+          "always": {
+            "caught": 806,
+            "checked": 10240,
+            "extra": 26473,
+            "first_right": 9279,
+            "n": 10240,
+            "overturned": 79,
+            "right": 10006
+          },
+          "both": {
+            "caught": 810,
+            "checked": 7213,
+            "extra": 10546,
+            "first_right": 9279,
+            "n": 10240,
+            "overturned": 84,
+            "right": 10005
+          },
+          "first": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 9279,
+            "n": 10240,
+            "overturned": 0,
+            "right": 9279
+          },
+          "five": {
+            "caught": 349,
+            "checked": 10240,
+            "extra": 20480,
+            "first_right": 9279,
+            "n": 10240,
+            "overturned": 152,
+            "right": 9476
+          },
+          "frozen": {
+            "caught": 352,
+            "checked": 6952,
+            "extra": 9555,
+            "first_right": 9279,
+            "n": 10240,
+            "overturned": 196,
+            "right": 9435
+          },
+          "naive": {
+            "caught": 349,
+            "checked": 3191,
+            "extra": 4221,
+            "first_right": 9279,
+            "n": 10240,
+            "overturned": 152,
+            "right": 9476
+          },
+          "uncertain": {
+            "caught": 686,
+            "checked": 3191,
+            "extra": 5111,
+            "first_right": 9279,
+            "n": 10240,
+            "overturned": 68,
+            "right": 9897
+          },
+          "unlabelled": {
+            "caught": 810,
+            "checked": 7213,
+            "extra": 10546,
+            "first_right": 9279,
+            "n": 10240,
+            "overturned": 84,
+            "right": 10005
+          }
+        }
+      },
+      "shared": {
+        "discovery": {
+          "agreement": {
+            "fn": 0,
+            "fp": 52,
+            "tn": 0,
+            "tp": 14
+          },
+          "unlabelled": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 52,
+            "tp": 14
+          },
+          "verified": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 52,
+            "tp": 14
+          }
+        },
+        "totals": {
+          "always": {
+            "caught": 804,
+            "checked": 10240,
+            "extra": 26520,
+            "first_right": 9278,
+            "n": 10240,
+            "overturned": 82,
+            "right": 10000
+          },
+          "both": {
+            "caught": 806,
+            "checked": 7231,
+            "extra": 10547,
+            "first_right": 9278,
+            "n": 10240,
+            "overturned": 89,
+            "right": 9995
+          },
+          "cautious": {
+            "caught": 806,
+            "checked": 7231,
+            "extra": 10547,
+            "first_right": 9278,
+            "n": 10240,
+            "overturned": 89,
+            "right": 9995
+          },
+          "first": {
+            "caught": 0,
+            "checked": 0,
+            "extra": 0,
+            "first_right": 9278,
+            "n": 10240,
+            "overturned": 0,
+            "right": 9278
+          },
+          "five": {
+            "caught": 345,
+            "checked": 10240,
+            "extra": 20480,
+            "first_right": 9278,
+            "n": 10240,
+            "overturned": 157,
+            "right": 9466
+          },
+          "frugal": {
+            "caught": 754,
+            "checked": 3601,
+            "extra": 5726,
+            "first_right": 9278,
+            "n": 10240,
+            "overturned": 79,
+            "right": 9953
+          },
+          "naive": {
+            "caught": 345,
+            "checked": 3114,
+            "extra": 4095,
+            "first_right": 9278,
+            "n": 10240,
+            "overturned": 157,
+            "right": 9466
+          },
+          "shuffled": {
+            "caught": 447,
+            "checked": 6941,
+            "extra": 9544,
+            "first_right": 9278,
+            "n": 10240,
+            "overturned": 219,
+            "right": 9506
+          },
+          "uncertain": {
+            "caught": 700,
+            "checked": 3114,
+            "extra": 5012,
+            "first_right": 9278,
+            "n": 10240,
+            "overturned": 76,
+            "right": 9902
+          },
+          "unlabelled": {
+            "caught": 806,
+            "checked": 7231,
+            "extra": 10547,
+            "first_right": 9278,
+            "n": 10240,
+            "overturned": 89,
+            "right": 9995
+          }
+        }
+      }
+    }
+  }
+}

@@ -4,6 +4,8 @@
 
 ## Binary Causal Spectrum
 
+The [shared-source experiment](binary/SOURCES.md) asks when a model should question a unanimous answer. The binary learner grouped 12 devices by the errors they shared. Checking split votes and weakly supported agreement reached 97.64% accuracy in 51,200 simulated trials. Checking every time got three more trials right and used 79,993 more readings.
+
 The [independent evidence experiment](binary/EVIDENCE.md) asks when a memory that fits every observation still needs checking. The binary model requested a new kind of measurement in all 2,498 ambiguous trials and skipped it in the other 2,622. With 10% noise in extra readings, it finished with 5,093 correct memories. The report compares learning when to ask from examples with using the math of equivalent observations.
 
 The [memory recovery experiment](binary/RECOVERY.md) introduced one false tap at an undisclosed time. With noisy cross-checks, the model restored its full memory in 5,110 of 5,120 test episodes by the 48th reading. Half recovered and stayed correct by reading 12. The study includes false alarms, a control without new evidence and a two-error case where the same clues cannot identify the right memory.
