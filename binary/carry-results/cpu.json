@@ -1,0 +1,14 @@
+{
+  "061": {
+    "digest": "76bcfd548c4cb9c236b186c3d4fb9f48423e62eaecb81b808bd2fed46a17f8f5",
+    "comparisons": 1033360
+  },
+  "062": {
+    "digest": "bee2d99734387a355bf2ad39e2b6e8d54bf180206c66eb1014c7a322bcd86362",
+    "comparisons": 534288
+  },
+  "063": {
+    "digest": "4547dc215323f9e54a059c14ad5b1444e0aa650f7824c60860a9a0ba7a9c9486",
+    "comparisons": 1124112
+  }
+}
