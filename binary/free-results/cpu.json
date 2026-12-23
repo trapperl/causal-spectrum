@@ -1,0 +1,22 @@
+{
+  "054": {
+    "digest": "3b03b4d7eb6a5571e0e0d41d644210ddc7ea6a97af703d3df16f1ea5f9f5fc25",
+    "comparisons": 10512
+  },
+  "055": {
+    "digest": "1748fdc532fba1fb3034deeda5d48e841eaaa45638eb351f58db069ed1dc1856",
+    "comparisons": 77328
+  },
+  "056": {
+    "digest": "57eaacb02e7642966b3302d03df3068d18b2a9815590108f8f3f18c28cc68cb9",
+    "comparisons": 10576
+  },
+  "057": {
+    "digest": "a0051a14a8f2ac0cd3e63c5b54fcb676dae4046e1d9fc1691e7683d160e1a3c1",
+    "comparisons": 757840
+  },
+  "058": {
+    "digest": "68ac9d8133b67d963640c35a01371726b9c8fa50fb756b677efcde920687f128",
+    "comparisons": 928400
+  }
+}
