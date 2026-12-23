@@ -1,0 +1,34 @@
+{
+  "027": {
+    "digest": "636bf2e1cf65ec1c23047f45ab05883d028d867786215db49c268c3184503f1e",
+    "comparisons": 11792
+  },
+  "028": {
+    "digest": "cffad72d157b2fac7c8c4da00d703647fb775986beb9de826b8b4454fcad0098",
+    "comparisons": 60000
+  },
+  "029": {
+    "digest": "e88498859004a453559729547664cc82daed3048872fbc20de0ed90ee306a2d2",
+    "comparisons": 10192
+  },
+  "030": {
+    "digest": "d96c482aca1379ea3cc563be5a466bde3f98ee93484a6990d4be669e36082fd5",
+    "comparisons": 12048
+  },
+  "031": {
+    "digest": "7e1c2cfd4efa4ddf3f532bdf86e7a8636681b5ab1019631980a557fcb9cb194e",
+    "comparisons": 10512
+  },
+  "032": {
+    "digest": "9c2fa501a7a373bb74bec85625b2c0f6a47525de86478d834fb790278118d5c1",
+    "comparisons": 60000
+  },
+  "033": {
+    "digest": "9eadcafce5460f0d56abea28d9c5fbc23cfbef47dcb93030e756eec114698e4f",
+    "comparisons": 60000
+  },
+  "034": {
+    "digest": "96073fa9195989f7134dfeb4ec1e480917500875d69f81e7ffce1f6794873acf",
+    "comparisons": 10128
+  }
+}
