@@ -1,0 +1,79 @@
+{
+  "commit": "426e32bea3aed0a771d28b2e1f2274bd0b0b49c2",
+  "results_commit": "d40e2cbed5d910af44eee0ee41472d4a3d993684",
+  "suite_hash": "8240b8a8b8966b4e09ed5f658fbd294d0612afb078ba590e4f1b68bac7bc1caf",
+  "cpu_environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5"
+  },
+  "peer_samples": {
+    "061": {
+      "peer": {
+        "study": "061",
+        "profile": "overnight",
+        "blocks": 16,
+        "pairs": 104,
+        "index": 8,
+        "base": 16000800,
+        "replayed_cells": 116,
+        "changed_cells": 0,
+        "max_count_error": 0,
+        "max_model_error": null
+      },
+      "peer_outcome_bits": 662,
+      "peer_different_bits": 0,
+      "blocks_checked": 16,
+      "smoke_costs_checked_by_host": 1033360,
+      "smoke_fixture": "76bcfd548c4cb9c236b186c3d4fb9f48423e62eaecb81b808bd2fed46a17f8f5",
+      "summary_digest": "bd656cdfcd9d67f0e3947a45fad179919d0f31bd0b3b916ab99b6d7e6a89ec4a",
+      "model_digest": "6b640c9051715a4025869212055e6f72e996f55728c09128a06cad5f5cdfb912",
+      "evidence_digest": "0328fe08ca2ebcacad75216ddb80b19c9f28fcb8cd0b041152cf9994410b7480"
+    },
+    "062": {
+      "peer": {
+        "study": "062",
+        "profile": "overnight",
+        "blocks": 16,
+        "pairs": 44,
+        "index": 15,
+        "base": 16101500,
+        "replayed_cells": 60,
+        "changed_cells": 0,
+        "max_count_error": 0,
+        "max_model_error": null
+      },
+      "peer_outcome_bits": 7680,
+      "peer_different_bits": 0,
+      "blocks_checked": 16,
+      "smoke_costs_checked_by_host": 534288,
+      "smoke_fixture": "bee2d99734387a355bf2ad39e2b6e8d54bf180206c66eb1014c7a322bcd86362",
+      "summary_digest": "2542c5a43f402828306e02d9aaacdde6e51b76ca3e65bd9c3973707240740c08",
+      "model_digest": "16e6aa733f0bd7cad573e1998d4b44c4b3486c1fefd0fac5733d6f7f68627028",
+      "evidence_digest": "d01244e6f24aceeae7622696b480815c0f9275ea9e24115e1faddcc44597d0f5"
+    },
+    "063": {
+      "peer": {
+        "study": "063",
+        "profile": "overnight",
+        "blocks": 16,
+        "pairs": 62,
+        "index": 7,
+        "base": 16200700,
+        "replayed_cells": 78,
+        "changed_cells": 0,
+        "max_count_error": 0,
+        "max_model_error": null
+      },
+      "peer_outcome_bits": 9984,
+      "peer_different_bits": 0,
+      "blocks_checked": 16,
+      "smoke_costs_checked_by_host": 1124112,
+      "smoke_fixture": "4547dc215323f9e54a059c14ad5b1444e0aa650f7824c60860a9a0ba7a9c9486",
+      "summary_digest": "23556f4ed00d9ff4020c33892cfa3410bae9199b24bcae10450d5bc966a8f090",
+      "model_digest": "bad31fecdfc25538af35b3011ca35b6fd22f6cb69ac831b80a93f52f9b4206f7",
+      "evidence_digest": "9616f7a1269fe446c7ff0cddc411eb6f089af64610732f8b8102a1a7fc7c6dde"
+    }
+  },
+  "peer_bit_count": 18326,
+  "different_bits": 0
+}
