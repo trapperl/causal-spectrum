@@ -1,0 +1,1289 @@
+{
+  "status": "complete",
+  "identity": {
+    "settings": {
+      "study": "054",
+      "profile": "overnight",
+      "device": "cuda",
+      "training_device": "cpu",
+      "blocks": 16,
+      "machines": 64,
+      "base": 10400000,
+      "stride": 100,
+      "smoke_base": 10399800,
+      "smoke_machines": 16,
+      "timing_base": 10399900,
+      "limit_seconds": 5400,
+      "checkpoint_timeout_seconds": 1500,
+      "cuda_allocator_bytes": 2147483648
+    },
+    "versions": {
+      "python": "3.12.3",
+      "numpy": "2.3.5",
+      "torch": "2.16.0+cu132",
+      "cuda": "13.2",
+      "device": "NVIDIA GeForce RTX 4090"
+    },
+    "commit": "7ed01f4d68e6256d460dbd976a3af827c3f3e265",
+    "bank": "7cfe98d7d622528e35b037d793895fe34c85de544b2cccde9ffbdc7f7f51d7d5",
+    "reference": "a6066fb990697ecb43a009b097bf040923f927b88c798f7cb3cb8e11bc0ae9d1",
+    "code": "d3799b11dd50e25dc6f870e4ceb86517ef64c32fb7e8d5fbcdd14d661f3abaf3",
+    "scientist_code": "526792c0c0d3610e54fba5aaa21266eef28462566f1929dab7c900777b8d3925",
+    "scientist_reference": "5b3c8f95abe4ea5d7009538a1e2c47551c53df11a263260dad81ff03fea2e82b",
+    "cumulative_code": "f25a647fc24dd2d662090458857c36d03e3e4848413fc4ef50293879b0219d83",
+    "cumulative_reference": "87a1361ad56758da7b6eb8c8cbc933222e9e72d5e6941f8de13571c49ee8b72a",
+    "archive_code": "eff9891a33486722b05319ea54ed4f3e82fa010e4d6e7f19158786ffd51fc785",
+    "archive_reference": "5c432e22e852ae410bf305c963077a24e725689843e3f456cf5eb4d0633b437a",
+    "batch_code": "d79ecd2031f768a6527e1c3d3984172f061dace9c5f245b550b66bc988830f66",
+    "batch_reference": "ba81d69d220ff34e861fb6039380a92162df04edd933732907b35a922f7bb72c",
+    "trio_code": "6de291101b3f74ef78eaee5c463738340edd989900a3cb1a269d85762e8396c9",
+    "trio_reference": "80d6a79d1802a97cbc6aff28d32de1658cd509edff5ac81900d51f5fa6d3b2e8",
+    "suite_code": "eaff2b5517636d8acac92f7269b947f83189eaaad9f9a9e12aa85f27885af712",
+    "suite_reference": "6498974b3f0691a475352f1604c18e4b8fc2c359b5d27378cb94d5f700ee5dec"
+  },
+  "plan": "99f1bb720847f0b611c9912da5e0691ddfdd0b5fb37a055bb8a70bc9e9c9d98b",
+  "smoke": "3b03b4d7eb6a5571e0e0d41d644210ddc7ea6a97af703d3df16f1ea5f9f5fc25",
+  "estimate_seconds": 11,
+  "resources": {
+    "host_peak_bytes": 875720704,
+    "cuda_reserved_peak_bytes": 27262976
+  },
+  "completed": 16,
+  "model_digest": "60259c2e2b431a742547f50b5fa291a000edf2cc0d095220cb6dfdfff5e722d9",
+  "elapsed_seconds": 5.616925,
+  "timing": {
+    "blocks": 16,
+    "machines": 1024,
+    "block_phase_seconds": [
+      {
+        "fit": 0.14940149,
+        "planning": 0.01194449,
+        "other": 0.079595134
+      },
+      {
+        "fit": 0.137650643,
+        "planning": 0.003461647,
+        "other": 0.002687881
+      },
+      {
+        "fit": 0.138463878,
+        "planning": 0.003366845,
+        "other": 0.002648732
+      },
+      {
+        "fit": 0.144341782,
+        "planning": 0.003881365,
+        "other": 0.002655391
+      },
+      {
+        "fit": 0.137641764,
+        "planning": 0.003286773,
+        "other": 0.00260871
+      },
+      {
+        "fit": 0.149493533,
+        "planning": 0.003932286,
+        "other": 0.002687441
+      },
+      {
+        "fit": 0.14063954,
+        "planning": 0.003416697,
+        "other": 0.002641481
+      },
+      {
+        "fit": 0.138293126,
+        "planning": 0.003327824,
+        "other": 0.002585969
+      },
+      {
+        "fit": 0.139152962,
+        "planning": 0.003388135,
+        "other": 0.002736702
+      },
+      {
+        "fit": 0.140174721,
+        "planning": 0.003492447,
+        "other": 0.002840425
+      },
+      {
+        "fit": 0.143340692,
+        "planning": 0.003427916,
+        "other": 0.003258833
+      },
+      {
+        "fit": 0.1390578,
+        "planning": 0.003351796,
+        "other": 0.002776783
+      },
+      {
+        "fit": 0.139041901,
+        "planning": 0.003422266,
+        "other": 0.002737362
+      },
+      {
+        "fit": 0.139742003,
+        "planning": 0.003402856,
+        "other": 0.002749573
+      },
+      {
+        "fit": 0.138562861,
+        "planning": 0.003398785,
+        "other": 0.002670592
+      },
+      {
+        "fit": 0.138308876,
+        "planning": 0.003431526,
+        "other": 0.002632111
+      }
+    ],
+    "block_wall_seconds": [
+      0.240941114,
+      0.143800171,
+      0.144479455,
+      0.150878538,
+      0.143537247,
+      0.15611326,
+      0.146697718,
+      0.144206919,
+      0.145277799,
+      0.146507593,
+      0.150027441,
+      0.145186379,
+      0.145201529,
+      0.145894432,
+      0.144632238,
+      0.144372513
+    ],
+    "block_cpu_seconds": [
+      0.234401093,
+      0.143901286,
+      0.144533457,
+      0.150930391,
+      0.14363684,
+      0.156226504,
+      0.146751449,
+      0.144257991,
+      0.145382913,
+      0.146565355,
+      0.150059962,
+      0.145278111,
+      0.145250921,
+      0.145945723,
+      0.144728941,
+      0.144492036
+    ],
+    "compute_seconds": 2.437754346,
+    "process_cpu_seconds": 2.432342973,
+    "fit_seconds": 2.253307572,
+    "phase_seconds": {
+      "fit": 2.253307572,
+      "planning": 0.063933654,
+      "other": 0.12051312
+    },
+    "phase_seconds_per_block": {
+      "fit": 0.140831723,
+      "planning": 0.003995853,
+      "other": 0.00753207
+    },
+    "phase_seconds_per_machine": {
+      "fit": 0.002200495676,
+      "planning": 6.2435209e-05,
+      "other": 0.000117688594
+    },
+    "machines_per_second": 420.058732,
+    "elapsed_machines_per_second": 182.306155,
+    "worlds": 1024
+  },
+  "score_columns": [
+    "precision/pooled",
+    "precision/single",
+    "precision/shuffled",
+    "precision/dense",
+    "precision/unpenalized",
+    "replication/pooled",
+    "replication/single",
+    "replication/shuffled",
+    "replication/dense",
+    "replication/unpenalized",
+    "recall/pooled",
+    "recall/single",
+    "recall/shuffled",
+    "recall/dense",
+    "recall/unpenalized",
+    "nonunit/pooled",
+    "nonunit/single",
+    "nonunit/shuffled",
+    "nonunit/dense",
+    "nonunit/unpenalized",
+    "independent/pooled",
+    "independent/single",
+    "independent/shuffled",
+    "independent/dense",
+    "independent/unpenalized",
+    "false/pooled",
+    "false/single",
+    "false/shuffled",
+    "false/dense",
+    "false/unpenalized",
+    "factor_two/pooled",
+    "factor_two/single",
+    "factor_two/shuffled",
+    "factor_two/dense",
+    "factor_two/unpenalized"
+  ],
+  "block_scores": [
+    [
+      16,
+      10,
+      9,
+      14,
+      10,
+      970,
+      668,
+      847,
+      848,
+      929,
+      23,
+      23,
+      3,
+      22,
+      24,
+      11,
+      11,
+      0,
+      10,
+      12,
+      12,
+      13,
+      3,
+      13,
+      12,
+      6,
+      60,
+      0,
+      6,
+      37,
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    [
+      16,
+      13,
+      7,
+      14,
+      14,
+      978,
+      818,
+      871,
+      852,
+      977,
+      24,
+      22,
+      1,
+      21,
+      25,
+      12,
+      11,
+      0,
+      10,
+      13,
+      13,
+      13,
+      1,
+      13,
+      13,
+      0,
+      57,
+      0,
+      2,
+      31,
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    [
+      16,
+      12,
+      6,
+      14,
+      16,
+      984,
+      864,
+      806,
+      868,
+      995,
+      23,
+      19,
+      1,
+      18,
+      25,
+      11,
+      9,
+      0,
+      8,
+      13,
+      12,
+      12,
+      1,
+      12,
+      13,
+      0,
+      66,
+      0,
+      2,
+      28,
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    [
+      16,
+      9,
+      8,
+      14,
+      12,
+      965,
+      577,
+      869,
+      848,
+      965,
+      24,
+      21,
+      3,
+      25,
+      25,
+      12,
+      9,
+      0,
+      13,
+      13,
+      12,
+      13,
+      3,
+      13,
+      13,
+      3,
+      81,
+      0,
+      2,
+      37,
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    [
+      16,
+      10,
+      7,
+      14,
+      16,
+      984,
+      640,
+      817,
+      847,
+      980,
+      25,
+      18,
+      1,
+      22,
+      25,
+      13,
+      9,
+      0,
+      11,
+      13,
+      13,
+      13,
+      1,
+      13,
+      13,
+      0,
+      56,
+      0,
+      2,
+      31,
+      1,
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      16,
+      7,
+      5,
+      14,
+      16,
+      969,
+      574,
+      789,
+      855,
+      971,
+      25,
+      18,
+      1,
+      19,
+      25,
+      13,
+      9,
+      0,
+      10,
+      13,
+      13,
+      12,
+      1,
+      12,
+      13,
+      0,
+      59,
+      0,
+      2,
+      30,
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    [
+      16,
+      7,
+      9,
+      14,
+      15,
+      970,
+      525,
+      889,
+      853,
+      970,
+      24,
+      16,
+      2,
+      22,
+      25,
+      12,
+      7,
+      0,
+      11,
+      13,
+      13,
+      12,
+      2,
+      13,
+      13,
+      0,
+      77,
+      0,
+      2,
+      35,
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    [
+      16,
+      12,
+      9,
+      14,
+      16,
+      980,
+      770,
+      923,
+      858,
+      990,
+      24,
+      24,
+      1,
+      23,
+      25,
+      12,
+      12,
+      0,
+      12,
+      13,
+      12,
+      13,
+      1,
+      13,
+      13,
+      0,
+      88,
+      0,
+      2,
+      31,
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    [
+      16,
+      8,
+      9,
+      14,
+      14,
+      969,
+      563,
+      900,
+      851,
+      980,
+      24,
+      21,
+      1,
+      25,
+      25,
+      12,
+      10,
+      0,
+      13,
+      13,
+      12,
+      13,
+      1,
+      13,
+      13,
+      0,
+      64,
+      0,
+      2,
+      35,
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    [
+      16,
+      7,
+      6,
+      14,
+      15,
+      974,
+      655,
+      815,
+      858,
+      985,
+      24,
+      23,
+      1,
+      20,
+      25,
+      12,
+      11,
+      0,
+      9,
+      13,
+      12,
+      13,
+      1,
+      12,
+      13,
+      0,
+      75,
+      0,
+      2,
+      34,
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    [
+      16,
+      13,
+      8,
+      14,
+      16,
+      956,
+      794,
+      869,
+      831,
+      984,
+      24,
+      22,
+      1,
+      24,
+      24,
+      12,
+      10,
+      0,
+      12,
+      12,
+      12,
+      12,
+      1,
+      12,
+      12,
+      1,
+      43,
+      0,
+      2,
+      32,
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    [
+      16,
+      13,
+      10,
+      14,
+      16,
+      963,
+      823,
+      803,
+      858,
+      985,
+      25,
+      24,
+      1,
+      25,
+      25,
+      13,
+      12,
+      0,
+      13,
+      13,
+      13,
+      13,
+      1,
+      13,
+      13,
+      0,
+      54,
+      0,
+      2,
+      29,
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    [
+      16,
+      7,
+      8,
+      14,
+      16,
+      958,
+      585,
+      918,
+      847,
+      982,
+      25,
+      21,
+      1,
+      25,
+      25,
+      13,
+      10,
+      0,
+      13,
+      13,
+      13,
+      12,
+      1,
+      13,
+      13,
+      0,
+      80,
+      0,
+      2,
+      36,
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    [
+      16,
+      11,
+      6,
+      14,
+      16,
+      967,
+      698,
+      785,
+      860,
+      976,
+      24,
+      18,
+      1,
+      22,
+      24,
+      12,
+      8,
+      0,
+      11,
+      12,
+      12,
+      13,
+      1,
+      13,
+      12,
+      0,
+      54,
+      0,
+      2,
+      26,
+      1,
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      16,
+      8,
+      9,
+      14,
+      16,
+      983,
+      545,
+      918,
+      851,
+      992,
+      24,
+      16,
+      1,
+      24,
+      25,
+      12,
+      6,
+      0,
+      12,
+      13,
+      12,
+      13,
+      1,
+      12,
+      13,
+      0,
+      52,
+      0,
+      2,
+      34,
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    [
+      16,
+      9,
+      8,
+      14,
+      10,
+      961,
+      704,
+      854,
+      841,
+      941,
+      25,
+      21,
+      1,
+      23,
+      25,
+      13,
+      12,
+      0,
+      12,
+      13,
+      13,
+      11,
+      1,
+      13,
+      13,
+      6,
+      70,
+      0,
+      6,
+      38,
+      1,
+      1,
+      0,
+      1,
+      1
+    ]
+  ],
+  "denominators": [
+    16,
+    16,
+    16,
+    16,
+    16,
+    1024,
+    1024,
+    1024,
+    1024,
+    1024,
+    25,
+    25,
+    25,
+    25,
+    25,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    1953,
+    1953,
+    1953,
+    1953,
+    1953,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "block_digests": [
+    "917da327b943c63c8fd5db6b5abb13476a0398310a2fce4e79df8343ab99760f",
+    "2b20dfd8c2a081cdee53861fbd1d14edcf04c144c8d33ab521a09848d8c43147",
+    "498158386e68abab232998d9ee278d07d3d1b0b76f4899979be80c25f48beada",
+    "007923f3d0f47a9efa4e7bb3d721691613ecc6810ed121c82c1d03391f1f7947",
+    "d5358e6a2796093eb3f4bb66c2ddc3e9a5588b03d7c533fec08a57440c47762b",
+    "d10d532cffdab7810ec9e8f99b9c0ccb48fac2bdd309026d0f8a86228ef48be4",
+    "c77c25bb8fb4829c71c388f6d578f3eecb93f2a01af0fabae6924c42fcfcf6e1",
+    "7076bb7332a835247293a75f3da3fe9db6b10c59cbd7d556f6667c44237c5d13",
+    "6009af0e844bbb381386a21e68ed711e5edcc30dc4cbc1e93f1443d2f25aba7a",
+    "629f000a0956c3ad517172ee9cfeb481409e5f18048c6c35978bcdcb1ef92380",
+    "ce12423212a77eff9ebb6f4cbc831df5a53e69908db2812421bb6a7fa2d56a0b",
+    "988e2694599b7f41f105f8f2886a9125be69b56443906487608d1bc220a6879f",
+    "addbe78a4e03f2072b7a8a97fc578c88800129f0ac3aa42ff4b440876b517d82",
+    "7f94ea4b014afbc6ad2b2da080112c58ce76f5c61628268eeeb66ceaad77df20",
+    "4f20cfc88405d77f2765f43477083eda0fe3d9494d679f9482efa484efd86b45",
+    "846dcfb434dc75b6b7027dbb1fed1cd180b5c2829a7b25bbe148ea1d17b1ab8c"
+  ],
+  "digest": "b0e99ea882c9be4cb2759f400e6869d51bf8ad974d16ff0d94a37374f7a90501",
+  "totals": {
+    "precision": {
+      "pooled": {
+        "correct": 256,
+        "n": 256
+      },
+      "single": {
+        "correct": 156,
+        "n": 256
+      },
+      "shuffled": {
+        "correct": 124,
+        "n": 256
+      },
+      "dense": {
+        "correct": 224,
+        "n": 256
+      },
+      "unpenalized": {
+        "correct": 234,
+        "n": 256
+      }
+    },
+    "replication": {
+      "pooled": {
+        "correct": 15531,
+        "n": 16384
+      },
+      "single": {
+        "correct": 10803,
+        "n": 16384
+      },
+      "shuffled": {
+        "correct": 13673,
+        "n": 16384
+      },
+      "dense": {
+        "correct": 13626,
+        "n": 16384
+      },
+      "unpenalized": {
+        "correct": 15602,
+        "n": 16384
+      }
+    },
+    "recall": {
+      "pooled": {
+        "correct": 387,
+        "n": 400
+      },
+      "single": {
+        "correct": 327,
+        "n": 400
+      },
+      "shuffled": {
+        "correct": 21,
+        "n": 400
+      },
+      "dense": {
+        "correct": 360,
+        "n": 400
+      },
+      "unpenalized": {
+        "correct": 397,
+        "n": 400
+      }
+    },
+    "nonunit": {
+      "pooled": {
+        "correct": 195,
+        "n": 208
+      },
+      "single": {
+        "correct": 156,
+        "n": 208
+      },
+      "shuffled": {
+        "correct": 0,
+        "n": 208
+      },
+      "dense": {
+        "correct": 180,
+        "n": 208
+      },
+      "unpenalized": {
+        "correct": 205,
+        "n": 208
+      }
+    },
+    "independent": {
+      "pooled": {
+        "correct": 199,
+        "n": 208
+      },
+      "single": {
+        "correct": 201,
+        "n": 208
+      },
+      "shuffled": {
+        "correct": 21,
+        "n": 208
+      },
+      "dense": {
+        "correct": 203,
+        "n": 208
+      },
+      "unpenalized": {
+        "correct": 205,
+        "n": 208
+      }
+    },
+    "false": {
+      "pooled": {
+        "correct": 16,
+        "n": 31248
+      },
+      "single": {
+        "correct": 1036,
+        "n": 31248
+      },
+      "shuffled": {
+        "correct": 0,
+        "n": 31248
+      },
+      "dense": {
+        "correct": 40,
+        "n": 31248
+      },
+      "unpenalized": {
+        "correct": 524,
+        "n": 31248
+      }
+    },
+    "factor_two": {
+      "pooled": {
+        "correct": 16,
+        "n": 16
+      },
+      "single": {
+        "correct": 14,
+        "n": 16
+      },
+      "shuffled": {
+        "correct": 0,
+        "n": 16
+      },
+      "dense": {
+        "correct": 16,
+        "n": 16
+      },
+      "unpenalized": {
+        "correct": 16,
+        "n": 16
+      }
+    }
+  },
+  "rates": {
+    "precision": {
+      "pooled": 1.0,
+      "single": 0.609375,
+      "shuffled": 0.484375,
+      "dense": 0.875,
+      "unpenalized": 0.9140625
+    },
+    "replication": {
+      "pooled": 0.94793701,
+      "single": 0.65936279,
+      "shuffled": 0.83453369,
+      "dense": 0.83166504,
+      "unpenalized": 0.95227051
+    },
+    "recall": {
+      "pooled": 0.9675,
+      "single": 0.8175,
+      "shuffled": 0.0525,
+      "dense": 0.9,
+      "unpenalized": 0.9925
+    },
+    "nonunit": {
+      "pooled": 0.9375,
+      "single": 0.75,
+      "shuffled": 0.0,
+      "dense": 0.86538462,
+      "unpenalized": 0.98557692
+    },
+    "independent": {
+      "pooled": 0.95673077,
+      "single": 0.96634615,
+      "shuffled": 0.10096154,
+      "dense": 0.97596154,
+      "unpenalized": 0.98557692
+    },
+    "false": {
+      "pooled": 0.00051203,
+      "single": 0.03315412,
+      "shuffled": 0.0,
+      "dense": 0.00128008,
+      "unpenalized": 0.01676907
+    },
+    "factor_two": {
+      "pooled": 1.0,
+      "single": 0.875,
+      "shuffled": 0.0,
+      "dense": 1.0,
+      "unpenalized": 1.0
+    }
+  },
+  "paired": {
+    "precision/pooled-single": {
+      "gain": 0.390625,
+      "se": 0.03630922,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "precision/pooled-shuffled": {
+      "gain": 0.515625,
+      "se": 0.02246235,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "precision/pooled-dense": {
+      "gain": 0.125,
+      "se": 0.0,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "precision/pooled-unpenalized": {
+      "gain": 0.0859375,
+      "se": 0.03320695,
+      "wins": 7,
+      "ties": 9,
+      "blocks": 16
+    },
+    "replication/pooled-single": {
+      "gain": 0.28857422,
+      "se": 0.02696135,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "replication/pooled-shuffled": {
+      "gain": 0.11340332,
+      "se": 0.01186462,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "replication/pooled-dense": {
+      "gain": 0.11627197,
+      "se": 0.00204548,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "replication/pooled-unpenalized": {
+      "gain": -0.0043335,
+      "se": 0.00411237,
+      "wins": 4,
+      "ties": 2,
+      "blocks": 16
+    },
+    "recall/pooled-single": {
+      "gain": 0.15,
+      "se": 0.02744692,
+      "wins": 14,
+      "ties": 2,
+      "blocks": 16
+    },
+    "recall/pooled-shuffled": {
+      "gain": 0.915,
+      "se": 0.01147461,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "recall/pooled-dense": {
+      "gain": 0.0675,
+      "se": 0.0208866,
+      "wins": 10,
+      "ties": 4,
+      "blocks": 16
+    },
+    "recall/pooled-unpenalized": {
+      "gain": -0.025,
+      "se": 0.00619139,
+      "wins": 0,
+      "ties": 7,
+      "blocks": 16
+    },
+    "nonunit/pooled-single": {
+      "gain": 0.1875,
+      "se": 0.03437864,
+      "wins": 14,
+      "ties": 2,
+      "blocks": 16
+    },
+    "nonunit/pooled-shuffled": {
+      "gain": 0.9375,
+      "se": 0.01259823,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "nonunit/pooled-dense": {
+      "gain": 0.07211538,
+      "se": 0.02577091,
+      "wins": 9,
+      "ties": 5,
+      "blocks": 16
+    },
+    "nonunit/pooled-unpenalized": {
+      "gain": -0.04807692,
+      "se": 0.01190652,
+      "wins": 0,
+      "ties": 7,
+      "blocks": 16
+    },
+    "independent/pooled-single": {
+      "gain": -0.00961538,
+      "se": 0.01841206,
+      "wins": 4,
+      "ties": 5,
+      "blocks": 16
+    },
+    "independent/pooled-shuffled": {
+      "gain": 0.85576923,
+      "se": 0.01841206,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "independent/pooled-dense": {
+      "gain": -0.01923077,
+      "se": 0.01110289,
+      "wins": 1,
+      "ties": 10,
+      "blocks": 16
+    },
+    "independent/pooled-unpenalized": {
+      "gain": -0.02884615,
+      "se": 0.00961538,
+      "wins": 0,
+      "ties": 10,
+      "blocks": 16
+    },
+    "false/pooled-single": {
+      "gain": -0.03264209,
+      "se": 0.0016148,
+      "wins": 0,
+      "ties": 0,
+      "blocks": 16
+    },
+    "false/pooled-shuffled": {
+      "gain": 0.00051203,
+      "se": 0.00026851,
+      "wins": 4,
+      "ties": 12,
+      "blocks": 16
+    },
+    "false/pooled-dense": {
+      "gain": -0.00076805,
+      "se": 0.00012367,
+      "wins": 1,
+      "ties": 2,
+      "blocks": 16
+    },
+    "false/pooled-unpenalized": {
+      "gain": -0.01625704,
+      "se": 0.00035444,
+      "wins": 0,
+      "ties": 0,
+      "blocks": 16
+    },
+    "factor_two/pooled-single": {
+      "gain": 0.125,
+      "se": 0.08539126,
+      "wins": 2,
+      "ties": 14,
+      "blocks": 16
+    },
+    "factor_two/pooled-shuffled": {
+      "gain": 1.0,
+      "se": 0.0,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "factor_two/pooled-dense": {
+      "gain": 0.0,
+      "se": 0.0,
+      "wins": 0,
+      "ties": 16,
+      "blocks": 16
+    },
+    "factor_two/pooled-unpenalized": {
+      "gain": 0.0,
+      "se": 0.0,
+      "wins": 0,
+      "ties": 16,
+      "blocks": 16
+    }
+  }
+}
