@@ -1,0 +1,179 @@
+{
+  "commit": "bd676ca1e8051186db35f69c56f8068d3d909e07",
+  "peak_cuda_reserved_bytes": 142606336,
+  "runs": {
+    "91": {
+      "all": {
+        "candidates": 96190,
+        "cpu_gpu_checks": 0,
+        "episodes": 65536,
+        "fit_errors": 188326,
+        "fit_signatures": 36168,
+        "fresh_errors": 787705,
+        "fresh_pass": 0,
+        "integer_checks": 16,
+        "reused_pass": 2548
+      },
+      "recurrent": {
+        "candidates": 11860,
+        "cpu_gpu_checks": 0,
+        "episodes": 65536,
+        "fit_errors": 254702,
+        "fit_signatures": 5054,
+        "fresh_errors": 787039,
+        "fresh_pass": 0,
+        "integer_checks": 16,
+        "reused_pass": 430
+      }
+    },
+    "92": {
+      "all": {
+        "candidates": 96190,
+        "cpu_gpu_checks": 0,
+        "episodes": 65536,
+        "fit_errors": 183881,
+        "fit_signatures": 40490,
+        "fresh_errors": 785793,
+        "fresh_pass": 0,
+        "integer_checks": 16,
+        "reused_pass": 2817
+      },
+      "recurrent": {
+        "candidates": 11860,
+        "cpu_gpu_checks": 0,
+        "episodes": 65536,
+        "fit_errors": 248046,
+        "fit_signatures": 5976,
+        "fresh_errors": 786627,
+        "fresh_pass": 0,
+        "integer_checks": 16,
+        "reused_pass": 500
+      }
+    },
+    "93": {
+      "all": {
+        "candidates": 96190,
+        "cpu_gpu_checks": 0,
+        "episodes": 65536,
+        "fit_errors": 184802,
+        "fit_signatures": 41156,
+        "fresh_errors": 786467,
+        "fresh_pass": 0,
+        "integer_checks": 16,
+        "reused_pass": 2913
+      },
+      "recurrent": {
+        "candidates": 11860,
+        "cpu_gpu_checks": 0,
+        "episodes": 65536,
+        "fit_errors": 250136,
+        "fit_signatures": 5808,
+        "fresh_errors": 787089,
+        "fresh_pass": 0,
+        "integer_checks": 16,
+        "reused_pass": 490
+      }
+    },
+    "94": {
+      "all": {
+        "candidates": 96190,
+        "cpu_gpu_checks": 0,
+        "episodes": 65536,
+        "fit_errors": 185312,
+        "fit_signatures": 40002,
+        "fresh_errors": 785789,
+        "fresh_pass": 0,
+        "integer_checks": 16,
+        "reused_pass": 2836
+      },
+      "recurrent": {
+        "candidates": 11860,
+        "cpu_gpu_checks": 0,
+        "episodes": 65536,
+        "fit_errors": 247777,
+        "fit_signatures": 6346,
+        "fresh_errors": 786326,
+        "fresh_pass": 0,
+        "integer_checks": 16,
+        "reused_pass": 514
+      }
+    },
+    "95": {
+      "all": {
+        "candidates": 96190,
+        "cpu_gpu_checks": 0,
+        "episodes": 65536,
+        "fit_errors": 183880,
+        "fit_signatures": 41416,
+        "fresh_errors": 787909,
+        "fresh_pass": 1,
+        "integer_checks": 16,
+        "reused_pass": 2944
+      },
+      "recurrent": {
+        "candidates": 11860,
+        "cpu_gpu_checks": 0,
+        "episodes": 65536,
+        "fit_errors": 248390,
+        "fit_signatures": 6296,
+        "fresh_errors": 786868,
+        "fresh_pass": 0,
+        "integer_checks": 16,
+        "reused_pass": 500
+      }
+    }
+  },
+  "seconds": 8.123,
+  "settings": {
+    "batch": 256,
+    "chance_fresh_pass": 1.4901161193847656e-06,
+    "device": "cuda",
+    "episodes_per_seed": 65536,
+    "fit_probes": 24,
+    "maximum_errors": 1,
+    "rule_counts": {
+      "all": 139,
+      "recurrent": 49
+    },
+    "seeds": [
+      91,
+      92,
+      93,
+      94,
+      95
+    ],
+    "smoke": false,
+    "validation_probes": 24
+  },
+  "totals": {
+    "all": {
+      "cpu_gpu_checks": 0,
+      "episodes": 327680,
+      "fit_errors": 926201,
+      "fresh_errors": 3933663,
+      "fresh_pass": 1,
+      "fresh_rate": 3.0517578125e-06,
+      "integer_checks": 80,
+      "reused_pass": 14058,
+      "reused_rate": 0.042901611328125
+    },
+    "recurrent": {
+      "cpu_gpu_checks": 0,
+      "episodes": 327680,
+      "fit_errors": 1249051,
+      "fresh_errors": 3933949,
+      "fresh_pass": 0,
+      "fresh_rate": 0.0,
+      "integer_checks": 80,
+      "reused_pass": 2434,
+      "reused_rate": 0.007427978515625
+    }
+  },
+  "versions": {
+    "cuda": "13.2",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "numpy": "2.3.5",
+    "python": "3.12.3",
+    "torch": "2.16.0+cu132"
+  }
+}
