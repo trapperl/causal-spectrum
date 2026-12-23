@@ -1,0 +1,96 @@
+{
+  "commit": "68b9939900d6ddf0c22a6cf81553b1465000a7bc",
+  "peer_samples": {
+    "059": {
+      "study": "059",
+      "profile": "overnight",
+      "blocks": 16,
+      "pairs": 46,
+      "index": 9,
+      "base": 13900900,
+      "replayed_cells": 72,
+      "changed_cells": 0,
+      "max_count_error": 0,
+      "max_model_error": null
+    }
+  },
+  "suite_hash": "72733c60b9d32f40a51ee2cf2b5ac72b2022ba83e96adf5a536188bd451f9b60",
+  "model_digest": "c8f12e9bfc711e27d185101daf0b861204efa87a8450ad38e79774b75caf0ba7",
+  "score_digest": "5483297ff5293ee04cdcb5dba1c6e018e22fde58d5f643696bd7899202412bd3",
+  "summary_digest": "811e0ac7de269e8278526ead4880e0231009496ec3e9c0a84acc7614a7d4889a",
+  "smoke_digest": "620579f20497e024f1cfb5f25d392e0eb276982fd9f40ed0c15194423f4e899c",
+  "subject": {
+    "base": 13900000,
+    "system": 2,
+    "dt": 0.02,
+    "transitions": 8352,
+    "change_tick": 5093,
+    "alarm_tick": 5097,
+    "attempts": [
+      "Settled",
+      "Settled",
+      "Missed",
+      "Settled"
+    ]
+  },
+  "exploratory_torque_check": {
+    "block_0": {
+      "base": 13900000,
+      "system": 2,
+      "tip_mass": 0.7082874989570932,
+      "length_before": 0.4,
+      "length_after": 0.33550429120988684,
+      "revised": {
+        "denominator_frequency": [
+          0,
+          2
+        ],
+        "factor": -0.5178940575084351,
+        "shoulder_torque": 5.607991474338487,
+        "other_shoulder_torque_terms": 0
+      },
+      "refitted": {
+        "denominator_frequency": [
+          0,
+          2
+        ],
+        "factor": -0.5179436355368537,
+        "shoulder_torque": 7.971064556364183,
+        "other_shoulder_torque_terms": 0
+      },
+      "analytic_factor": -0.5178753239340996,
+      "predicted_ratio": 1.4214245892422588,
+      "observed_ratio": 1.4213760118642909,
+      "relative_error": 3.417513551939866e-05
+    },
+    "block_9_cpu_review": {
+      "base": 13900900,
+      "system": 1,
+      "tip_mass": 0.4439886917719313,
+      "length_before": 0.4,
+      "length_after": 0.46719539031836776,
+      "revised": {
+        "denominator_frequency": [
+          0,
+          2
+        ],
+        "factor": -0.4567763828658332,
+        "shoulder_torque": 6.379160955948969,
+        "other_shoulder_torque_terms": 0
+      },
+      "refitted": {
+        "denominator_frequency": [
+          0,
+          2
+        ],
+        "factor": -0.4568051490398772,
+        "shoulder_torque": 4.675681836002069,
+        "other_shoulder_torque_terms": 0
+      },
+      "analytic_factor": -0.4567798040725211,
+      "predicted_ratio": 0.7330319166927275,
+      "observed_ratio": 0.7329618845314919,
+      "relative_error": 9.553766983505518e-05
+    }
+  }
+}
