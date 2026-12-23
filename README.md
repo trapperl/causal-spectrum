@@ -4,6 +4,8 @@
 
 ## Binary Causal Spectrum
 
+The [logic experiment](binary/LOGIC.md) learned which inputs determine each output from single actions. It recovered all 160 sets of dependencies and correctly applied the rules over 16 actions on held-out states. The study includes a restart test, smaller training sets, noise and cases where the evidence leaves an answer unresolved.
+
 This branch preserves the [binary motion pilot](binary/README.md), its [implementation](binary/bitmotion.py), [tests](binary/test_bits.py), [results](binary/results.json) and [floating-point comparisons](binary/baseline.json). From the repository root, run the tests with Python 3.12 and NumPy 2.3.5.
 
 ~~~sh
