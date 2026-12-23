@@ -1,0 +1,33 @@
+{
+  "main": {
+    "trials": 2048,
+    "distinct_maps": 884,
+    "distinct_correct": 884,
+    "shift_correct": 2048,
+    "certified": 2048,
+    "simplified": 2048,
+    "certified_and_correct": 2048
+  },
+  "stress": {
+    "base": 5500300,
+    "systems": 128,
+    "comparisons": {
+      "original": {
+        "certified": 128,
+        "shift_correct": 128
+      },
+      "larger_shear": {
+        "certified": 99,
+        "shift_correct": 113
+      },
+      "noisy_selection": {
+        "certified": 113,
+        "shift_correct": 115
+      },
+      "noisy_fit": {
+        "certified": 128,
+        "shift_correct": 128
+      }
+    }
+  }
+}

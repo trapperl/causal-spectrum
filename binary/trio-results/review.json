@@ -1,0 +1,82 @@
+{
+  "035": {
+    "index": 6,
+    "base": 3700600,
+    "scores": 16,
+    "different": 0,
+    "largest_difference": 0,
+    "paired": 12
+  },
+  "036": {
+    "index": 13,
+    "base": 3801300,
+    "scores": 12,
+    "different": 0,
+    "largest_difference": 0,
+    "paired": 8
+  },
+  "037": {
+    "index": 5,
+    "base": 3900500,
+    "scores": 16,
+    "different": 0,
+    "largest_difference": 0,
+    "paired": 12
+  },
+  "038": {
+    "index": 12,
+    "base": 4001200,
+    "scores": 20,
+    "different": 0,
+    "largest_difference": 0,
+    "paired": 16
+  },
+  "039": {
+    "index": 4,
+    "base": 4100400,
+    "scores": 35,
+    "different": 0,
+    "largest_difference": 0,
+    "paired": 28
+  },
+  "040": {
+    "index": 11,
+    "base": 4201100,
+    "scores": 32,
+    "different": 0,
+    "largest_difference": 0,
+    "paired": 25
+  },
+  "041": {
+    "index": 3,
+    "base": 4300300,
+    "scores": 56,
+    "different": 0,
+    "largest_difference": 0,
+    "paired": 48
+  },
+  "042": {
+    "index": 10,
+    "base": 4401000,
+    "scores": 56,
+    "different": 0,
+    "largest_difference": 0,
+    "paired": 44
+  },
+  "043": {
+    "index": 2,
+    "base": 4500200,
+    "scores": 107,
+    "different": 0,
+    "largest_difference": 0,
+    "paired": 90
+  },
+  "044": {
+    "index": 9,
+    "base": 4600900,
+    "scores": 45,
+    "different": 0,
+    "largest_difference": 0,
+    "paired": 36
+  }
+}
