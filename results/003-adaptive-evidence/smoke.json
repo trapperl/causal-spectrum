@@ -1,0 +1,138 @@
+{
+  "identity": {
+    "settings": {
+      "profile": "overnight",
+      "device": "cuda",
+      "size": "full",
+      "episodes_per_seed": 61440,
+      "blocks": 320,
+      "layout": [
+        4,
+        2,
+        4,
+        2
+      ],
+      "phases": [
+        "train",
+        "dev",
+        "standard",
+        "stress"
+      ],
+      "offsets": [
+        0,
+        10,
+        20,
+        30
+      ],
+      "base": 400000,
+      "stride": 100,
+      "smoke_base": 299800,
+      "timing_base": 299900,
+      "limit_seconds": 28800,
+      "checkpoint_timeout_seconds": 1500,
+      "validation": "4 new per 12",
+      "future_feedback_bits": 32,
+      "clean_audit_bits": 64,
+      "candidate_count": 96190,
+      "local_endings": 39,
+      "noise_percent": [
+        0,
+        10,
+        20
+      ],
+      "stress_percent": [
+        5,
+        15,
+        30
+      ]
+    },
+    "versions": {
+      "python": "3.12.3",
+      "numpy": "2.3.5",
+      "torch": "2.16.0+cu132",
+      "cuda": "13.2",
+      "device": "NVIDIA GeForce RTX 4090"
+    },
+    "commit": "73a5ac296f0494a524fcff5231c19eb020348595",
+    "bank": "7cfe98d7d622528e35b037d793895fe34c85de544b2cccde9ffbdc7f7f51d7d5",
+    "reference": "a6066fb990697ecb43a009b097bf040923f927b88c798f7cb3cb8e11bc0ae9d1",
+    "code": "d3799b11dd50e25dc6f870e4ceb86517ef64c32fb7e8d5fbcdd14d661f3abaf3"
+  },
+  "status": "ready",
+  "smoke_digest": "f046a1df079a14c4b02ef8eec553418b001991df5f2f7c6a5429d7cd365f8faf",
+  "parity_prefixes": 3840,
+  "cuda_cpu_prefixes": 3840,
+  "timing_digest": "b2908442396a0a9bce9ea6efd09ddd888da1c672ba026347483852f56917dae5",
+  "timing_seconds": 21.3861,
+  "phase_seconds": {
+    "train": 6.5461,
+    "dev": 3.2697,
+    "learn": 0.9375,
+    "standard": 7.0876,
+    "stress": 3.5448
+  },
+  "episodes_per_second": 34474.77,
+  "estimated_full_seconds": 8373,
+  "timing_rates": {
+    "trust": {
+      "cost_per_episode": 0.4666988,
+      "coverage": 1.0,
+      "answered_accuracy": 0.5333012,
+      "mean_evidence": 0.0,
+      "search_fraction": 0.0
+    },
+    "full_search": {
+      "cost_per_episode": 0.257324,
+      "coverage": 1.0,
+      "answered_accuracy": 0.852051,
+      "mean_evidence": 96.0,
+      "search_fraction": 1.0
+    },
+    "adaptive": {
+      "cost_per_episode": 0.1627529,
+      "coverage": 0.732609,
+      "answered_accuracy": 0.968374,
+      "mean_evidence": 35.3978,
+      "search_fraction": 0.6237671
+    },
+    "fixed": {
+      "cost_per_episode": 0.1777412,
+      "coverage": 0.718575,
+      "answered_accuracy": 0.951183,
+      "mean_evidence": 36.0,
+      "search_fraction": 0.6890503
+    },
+    "memory": {
+      "cost_per_episode": 0.2313144,
+      "coverage": 0.4145549,
+      "answered_accuracy": 0.9677487,
+      "mean_evidence": 17.09844,
+      "search_fraction": 0.0
+    },
+    "fixed_24": {
+      "cost_per_episode": 0.1889954,
+      "coverage": 0.6651326,
+      "answered_accuracy": 0.9398248,
+      "mean_evidence": 24.0,
+      "search_fraction": 0.6670573
+    },
+    "fixed_48": {
+      "cost_per_episode": 0.1739745,
+      "coverage": 0.7443563,
+      "answered_accuracy": 0.9607308,
+      "mean_evidence": 48.0,
+      "search_fraction": 0.6394653
+    },
+    "fixed_96": {
+      "cost_per_episode": 0.1901241,
+      "coverage": 0.7855957,
+      "answered_accuracy": 0.9838829,
+      "mean_evidence": 96.0,
+      "search_fraction": 0.6407104
+    }
+  },
+  "resources": {
+    "host_peak_bytes": 1113919488,
+    "cuda_reserved_peak_bytes": 341835776
+  }
+}
