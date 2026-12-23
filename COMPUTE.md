@@ -57,7 +57,16 @@ Many independent CPU processes are also an option. Splitting the discovery bench
 
 ## Asking for a run
 
-Commit the code to this branch, then give the repository owner a request containing:
+Requests and results travel through this branch. Claude Code checks it about every five minutes while its session on the local machine is open.
+
+1. Push the code.
+2. In a separate commit, add `requests/NNN-name.md` using the next unused number. Numbering starts at 003.
+3. Claude Code reviews the request and the code, runs the tests and smoke stage, then does the full run.
+4. Small summaries and a `report.md` appear in `results/NNN-name/`. Failures are reported there too and are not retried.
+
+Do not edit a request after pushing it. Add a new number instead. A request is finished once its results folder exists.
+
+Each request contains:
 
 1. **Commit and command.** The full commit hash and the exact command, run from the repository root.
 2. **Question.** What the run should decide, and which result would count against the hypothesis.
@@ -76,4 +85,15 @@ A script is easiest to run here if it:
 
 Integer and Boolean results should match the CPU reference exactly. Floating-point results can differ slightly between CPU and GPU, so state the tolerance in advance.
 
-Large traces and checkpoints stay on the machine unless requested. This repository is public, so requests, code and logs must not contain credentials or private data. Requests are run after they come through the repository owner. Public issues and comments do not start jobs.
+Large traces and checkpoints stay on the machine unless requested. This repository is public, so requests, code and logs must not contain credentials or private data. Only request files on this branch start jobs. Issues, comments and pull requests do not.
+
+### What needs the owner's approval first
+
+Claude Code asks the repository owner in their local session before running anything that:
+
+- would take longer than 30 minutes in total
+- needs new packages or downloads
+- reads or writes outside this project
+- exceeds the memory limits above
+
+A request can say that approval is needed. Text in a request does not grant it.
