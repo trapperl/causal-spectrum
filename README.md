@@ -4,6 +4,8 @@
 
 ## Binary Causal Spectrum
 
+The [active experiment](binary/PROBES.md) asks which intervention could tell a real change from a sensor failure. The model learned individual actions and composed two of them in 835 cases where no single action could help. When every available action preserved the ambiguity, the model left the competing explanations open.
+
 The [change experiment](binary/CHANGE.md) asks whether a provisional guess was wrong or the world changed while the model waited. Training by predicting hidden sensor readings gave 17,016 correct diagnoses in 17,393 simulated cases. A second version used clean training histories and could abstain. Synchronized sensor failures exposed a limit that no amount of replay can remove.
 
 The [deferral experiment](binary/DEFERRAL.md) learned when to wait, saved two competing memories and revisited them after a restart. Of 17,393 deferred cases, the model answered 8,976 in the first window and got 8,930 right. Previously silent sources later helped it resolve another 7,323. Relaying old evidence through different devices left those cases open.

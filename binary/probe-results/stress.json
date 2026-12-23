@@ -1,0 +1,70 @@
+{
+  "totals": {
+    "called_frame": 72,
+    "called_output": 81,
+    "called_world": 8189,
+    "different_actions": 707,
+    "logs": 8760,
+    "matched_readings": 82505,
+    "open": 418,
+    "reverse_fails": 707,
+    "two_step": 835
+  },
+  "worlds": {
+    "11": {
+      "called_frame": 18,
+      "called_output": 17,
+      "called_world": 1589,
+      "different_actions": 138,
+      "logs": 1696,
+      "matched_readings": 16095,
+      "open": 72,
+      "reverse_fails": 138,
+      "two_step": 160
+    },
+    "22": {
+      "called_frame": 10,
+      "called_output": 15,
+      "called_world": 1658,
+      "different_actions": 139,
+      "logs": 1761,
+      "matched_readings": 16595,
+      "open": 78,
+      "reverse_fails": 139,
+      "two_step": 167
+    },
+    "33": {
+      "called_frame": 10,
+      "called_output": 14,
+      "called_world": 1645,
+      "different_actions": 150,
+      "logs": 1753,
+      "matched_readings": 16495,
+      "open": 84,
+      "reverse_fails": 150,
+      "two_step": 177
+    },
+    "44": {
+      "called_frame": 16,
+      "called_output": 13,
+      "called_world": 1663,
+      "different_actions": 143,
+      "logs": 1792,
+      "matched_readings": 16800,
+      "open": 100,
+      "reverse_fails": 143,
+      "two_step": 164
+    },
+    "55": {
+      "called_frame": 18,
+      "called_output": 22,
+      "called_world": 1634,
+      "different_actions": 137,
+      "logs": 1758,
+      "matched_readings": 16520,
+      "open": 84,
+      "reverse_fails": 137,
+      "two_step": 167
+    }
+  }
+}
