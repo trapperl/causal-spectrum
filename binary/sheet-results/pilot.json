@@ -1,0 +1,2131 @@
+{
+  "backend": "cpu",
+  "books_per_seed": 4,
+  "completed": 2,
+  "digest": "13471d5f2e8b050128fb40d349ab691ac136782a7fad639c7cc5ea65b409e59e",
+  "paired": {
+    "all/carry-fresh": {
+      "edits": {
+        "blocks": 2,
+        "gain": 72.375,
+        "se": 0.75,
+        "ties": 0,
+        "wins": 2
+      },
+      "quick": {
+        "blocks": 2,
+        "gain": 0.734375,
+        "se": 0.046875,
+        "ties": 0,
+        "wins": 2
+      },
+      "solved": {
+        "blocks": 2,
+        "gain": 0.046875,
+        "se": 0.015625,
+        "ties": 0,
+        "wins": 2
+      }
+    },
+    "all/fresh-random": {
+      "edits": {
+        "blocks": 2,
+        "gain": 11.0625,
+        "se": 0.5625,
+        "ties": 0,
+        "wins": 2
+      },
+      "quick": {
+        "blocks": 2,
+        "gain": 0.0,
+        "se": 0.0,
+        "ties": 2,
+        "wins": 0
+      },
+      "solved": {
+        "blocks": 2,
+        "gain": -0.0625,
+        "se": 0.03125,
+        "ties": 0,
+        "wins": 0
+      }
+    },
+    "all/practice-fresh": {
+      "edits": {
+        "blocks": 2,
+        "gain": 39.375,
+        "se": 0.375,
+        "ties": 0,
+        "wins": 2
+      },
+      "quick": {
+        "blocks": 2,
+        "gain": 0.3125,
+        "se": 0.03125,
+        "ties": 0,
+        "wins": 2
+      },
+      "solved": {
+        "blocks": 2,
+        "gain": 0.015625,
+        "se": 0.015625,
+        "ties": 1,
+        "wins": 1
+      }
+    },
+    "all/practice-random_practice": {
+      "edits": {
+        "blocks": 2,
+        "gain": 0.9375,
+        "se": 0.5625,
+        "ties": 0,
+        "wins": 2
+      },
+      "quick": {
+        "blocks": 2,
+        "gain": 0.046875,
+        "se": 0.015625,
+        "ties": 0,
+        "wins": 2
+      },
+      "solved": {
+        "blocks": 2,
+        "gain": 0.015625,
+        "se": 0.015625,
+        "ties": 1,
+        "wins": 1
+      }
+    },
+    "goal_1/carry-fresh": {
+      "edits": {
+        "blocks": 2,
+        "gain": 0.0,
+        "se": 0.0,
+        "ties": 2,
+        "wins": 0
+      },
+      "quick": {
+        "blocks": 2,
+        "gain": 0.0,
+        "se": 0.0,
+        "ties": 2,
+        "wins": 0
+      },
+      "solved": {
+        "blocks": 2,
+        "gain": 0.0,
+        "se": 0.0,
+        "ties": 2,
+        "wins": 0
+      }
+    },
+    "goal_1/fresh-random": {
+      "edits": {
+        "blocks": 2,
+        "gain": 16.5,
+        "se": 7.5,
+        "ties": 0,
+        "wins": 2
+      },
+      "quick": {
+        "blocks": 2,
+        "gain": 0.0,
+        "se": 0.0,
+        "ties": 2,
+        "wins": 0
+      },
+      "solved": {
+        "blocks": 2,
+        "gain": -0.125,
+        "se": 0.125,
+        "ties": 1,
+        "wins": 0
+      }
+    },
+    "goal_1/practice-fresh": {
+      "edits": {
+        "blocks": 2,
+        "gain": 0.0,
+        "se": 0.0,
+        "ties": 2,
+        "wins": 0
+      },
+      "quick": {
+        "blocks": 2,
+        "gain": 0.0,
+        "se": 0.0,
+        "ties": 2,
+        "wins": 0
+      },
+      "solved": {
+        "blocks": 2,
+        "gain": 0.0,
+        "se": 0.0,
+        "ties": 2,
+        "wins": 0
+      }
+    },
+    "goal_1/practice-random_practice": {
+      "edits": {
+        "blocks": 2,
+        "gain": 0.0,
+        "se": 0.0,
+        "ties": 2,
+        "wins": 0
+      },
+      "quick": {
+        "blocks": 2,
+        "gain": 0.0,
+        "se": 0.0,
+        "ties": 2,
+        "wins": 0
+      },
+      "solved": {
+        "blocks": 2,
+        "gain": 0.0,
+        "se": 0.0,
+        "ties": 2,
+        "wins": 0
+      }
+    },
+    "goal_2/carry-fresh": {
+      "edits": {
+        "blocks": 2,
+        "gain": 75.0,
+        "se": 12.0,
+        "ties": 0,
+        "wins": 2
+      },
+      "quick": {
+        "blocks": 2,
+        "gain": 0.75,
+        "se": 0.0,
+        "ties": 0,
+        "wins": 2
+      },
+      "solved": {
+        "blocks": 2,
+        "gain": 0.0,
+        "se": 0.0,
+        "ties": 2,
+        "wins": 0
+      }
+    },
+    "goal_2/fresh-random": {
+      "edits": {
+        "blocks": 2,
+        "gain": 6.0,
+        "se": 6.0,
+        "ties": 1,
+        "wins": 1
+      },
+      "quick": {
+        "blocks": 2,
+        "gain": 0.0,
+        "se": 0.0,
+        "ties": 2,
+        "wins": 0
+      },
+      "solved": {
+        "blocks": 2,
+        "gain": 0.0,
+        "se": 0.0,
+        "ties": 2,
+        "wins": 0
+      }
+    },
+    "goal_2/practice-fresh": {
+      "edits": {
+        "blocks": 2,
+        "gain": 12.0,
+        "se": 3.0,
+        "ties": 0,
+        "wins": 2
+      },
+      "quick": {
+        "blocks": 2,
+        "gain": 0.0,
+        "se": 0.0,
+        "ties": 2,
+        "wins": 0
+      },
+      "solved": {
+        "blocks": 2,
+        "gain": 0.0,
+        "se": 0.0,
+        "ties": 2,
+        "wins": 0
+      }
+    },
+    "goal_2/practice-random_practice": {
+      "edits": {
+        "blocks": 2,
+        "gain": 3.0,
+        "se": 0.0,
+        "ties": 0,
+        "wins": 2
+      },
+      "quick": {
+        "blocks": 2,
+        "gain": 0.0,
+        "se": 0.0,
+        "ties": 2,
+        "wins": 0
+      },
+      "solved": {
+        "blocks": 2,
+        "gain": 0.125,
+        "se": 0.125,
+        "ties": 1,
+        "wins": 1
+      }
+    },
+    "goal_3/carry-fresh": {
+      "edits": {
+        "blocks": 2,
+        "gain": 82.5,
+        "se": 1.5,
+        "ties": 0,
+        "wins": 2
+      },
+      "quick": {
+        "blocks": 2,
+        "gain": 1.0,
+        "se": 0.0,
+        "ties": 0,
+        "wins": 2
+      },
+      "solved": {
+        "blocks": 2,
+        "gain": 0.25,
+        "se": 0.0,
+        "ties": 0,
+        "wins": 2
+      }
+    },
+    "goal_3/fresh-random": {
+      "edits": {
+        "blocks": 2,
+        "gain": 9.0,
+        "se": 6.0,
+        "ties": 0,
+        "wins": 2
+      },
+      "quick": {
+        "blocks": 2,
+        "gain": 0.0,
+        "se": 0.0,
+        "ties": 2,
+        "wins": 0
+      },
+      "solved": {
+        "blocks": 2,
+        "gain": -0.25,
+        "se": 0.0,
+        "ties": 0,
+        "wins": 0
+      }
+    },
+    "goal_3/practice-fresh": {
+      "edits": {
+        "blocks": 2,
+        "gain": 21.0,
+        "se": 3.0,
+        "ties": 0,
+        "wins": 2
+      },
+      "quick": {
+        "blocks": 2,
+        "gain": 0.0,
+        "se": 0.0,
+        "ties": 2,
+        "wins": 0
+      },
+      "solved": {
+        "blocks": 2,
+        "gain": 0.125,
+        "se": 0.125,
+        "ties": 1,
+        "wins": 1
+      }
+    },
+    "goal_3/practice-random_practice": {
+      "edits": {
+        "blocks": 2,
+        "gain": -3.0,
+        "se": 0.0,
+        "ties": 0,
+        "wins": 0
+      },
+      "quick": {
+        "blocks": 2,
+        "gain": 0.0,
+        "se": 0.0,
+        "ties": 2,
+        "wins": 0
+      },
+      "solved": {
+        "blocks": 2,
+        "gain": 0.0,
+        "se": 0.0,
+        "ties": 2,
+        "wins": 0
+      }
+    },
+    "goal_4/carry-fresh": {
+      "edits": {
+        "blocks": 2,
+        "gain": 82.5,
+        "se": 1.5,
+        "ties": 0,
+        "wins": 2
+      },
+      "quick": {
+        "blocks": 2,
+        "gain": 0.875,
+        "se": 0.125,
+        "ties": 0,
+        "wins": 2
+      },
+      "solved": {
+        "blocks": 2,
+        "gain": 0.0,
+        "se": 0.0,
+        "ties": 2,
+        "wins": 0
+      }
+    },
+    "goal_4/fresh-random": {
+      "edits": {
+        "blocks": 2,
+        "gain": 13.5,
+        "se": 1.5,
+        "ties": 0,
+        "wins": 2
+      },
+      "quick": {
+        "blocks": 2,
+        "gain": 0.0,
+        "se": 0.0,
+        "ties": 2,
+        "wins": 0
+      },
+      "solved": {
+        "blocks": 2,
+        "gain": 0.0,
+        "se": 0.0,
+        "ties": 2,
+        "wins": 0
+      }
+    },
+    "goal_4/practice-fresh": {
+      "edits": {
+        "blocks": 2,
+        "gain": 37.5,
+        "se": 4.5,
+        "ties": 0,
+        "wins": 2
+      },
+      "quick": {
+        "blocks": 2,
+        "gain": 0.25,
+        "se": 0.0,
+        "ties": 0,
+        "wins": 2
+      },
+      "solved": {
+        "blocks": 2,
+        "gain": 0.0,
+        "se": 0.0,
+        "ties": 2,
+        "wins": 0
+      }
+    },
+    "goal_4/practice-random_practice": {
+      "edits": {
+        "blocks": 2,
+        "gain": 1.5,
+        "se": 7.5,
+        "ties": 0,
+        "wins": 1
+      },
+      "quick": {
+        "blocks": 2,
+        "gain": 0.25,
+        "se": 0.0,
+        "ties": 0,
+        "wins": 2
+      },
+      "solved": {
+        "blocks": 2,
+        "gain": 0.0,
+        "se": 0.0,
+        "ties": 2,
+        "wins": 0
+      }
+    },
+    "goal_5/carry-fresh": {
+      "edits": {
+        "blocks": 2,
+        "gain": 82.5,
+        "se": 4.5,
+        "ties": 0,
+        "wins": 2
+      },
+      "quick": {
+        "blocks": 2,
+        "gain": 0.75,
+        "se": 0.0,
+        "ties": 0,
+        "wins": 2
+      },
+      "solved": {
+        "blocks": 2,
+        "gain": 0.25,
+        "se": 0.25,
+        "ties": 1,
+        "wins": 1
+      }
+    },
+    "goal_5/fresh-random": {
+      "edits": {
+        "blocks": 2,
+        "gain": 12.0,
+        "se": 3.0,
+        "ties": 0,
+        "wins": 2
+      },
+      "quick": {
+        "blocks": 2,
+        "gain": 0.0,
+        "se": 0.0,
+        "ties": 2,
+        "wins": 0
+      },
+      "solved": {
+        "blocks": 2,
+        "gain": -0.25,
+        "se": 0.25,
+        "ties": 1,
+        "wins": 0
+      }
+    },
+    "goal_5/practice-fresh": {
+      "edits": {
+        "blocks": 2,
+        "gain": 42.0,
+        "se": 6.0,
+        "ties": 0,
+        "wins": 2
+      },
+      "quick": {
+        "blocks": 2,
+        "gain": 0.125,
+        "se": 0.125,
+        "ties": 1,
+        "wins": 1
+      },
+      "solved": {
+        "blocks": 2,
+        "gain": 0.125,
+        "se": 0.125,
+        "ties": 1,
+        "wins": 1
+      }
+    },
+    "goal_5/practice-random_practice": {
+      "edits": {
+        "blocks": 2,
+        "gain": -1.5,
+        "se": 1.5,
+        "ties": 1,
+        "wins": 0
+      },
+      "quick": {
+        "blocks": 2,
+        "gain": 0.125,
+        "se": 0.125,
+        "ties": 1,
+        "wins": 1
+      },
+      "solved": {
+        "blocks": 2,
+        "gain": 0.0,
+        "se": 0.0,
+        "ties": 2,
+        "wins": 0
+      }
+    },
+    "goal_6/carry-fresh": {
+      "edits": {
+        "blocks": 2,
+        "gain": 88.5,
+        "se": 4.5,
+        "ties": 0,
+        "wins": 2
+      },
+      "quick": {
+        "blocks": 2,
+        "gain": 1.0,
+        "se": 0.0,
+        "ties": 0,
+        "wins": 2
+      },
+      "solved": {
+        "blocks": 2,
+        "gain": 0.0,
+        "se": 0.0,
+        "ties": 2,
+        "wins": 0
+      }
+    },
+    "goal_6/fresh-random": {
+      "edits": {
+        "blocks": 2,
+        "gain": 7.5,
+        "se": 4.5,
+        "ties": 0,
+        "wins": 2
+      },
+      "quick": {
+        "blocks": 2,
+        "gain": 0.0,
+        "se": 0.0,
+        "ties": 2,
+        "wins": 0
+      },
+      "solved": {
+        "blocks": 2,
+        "gain": 0.0,
+        "se": 0.0,
+        "ties": 2,
+        "wins": 0
+      }
+    },
+    "goal_6/practice-fresh": {
+      "edits": {
+        "blocks": 2,
+        "gain": 64.5,
+        "se": 1.5,
+        "ties": 0,
+        "wins": 2
+      },
+      "quick": {
+        "blocks": 2,
+        "gain": 0.625,
+        "se": 0.125,
+        "ties": 0,
+        "wins": 2
+      },
+      "solved": {
+        "blocks": 2,
+        "gain": 0.0,
+        "se": 0.0,
+        "ties": 2,
+        "wins": 0
+      }
+    },
+    "goal_6/practice-random_practice": {
+      "edits": {
+        "blocks": 2,
+        "gain": 3.0,
+        "se": 3.0,
+        "ties": 1,
+        "wins": 1
+      },
+      "quick": {
+        "blocks": 2,
+        "gain": 0.0,
+        "se": 0.0,
+        "ties": 2,
+        "wins": 0
+      },
+      "solved": {
+        "blocks": 2,
+        "gain": 0.0,
+        "se": 0.0,
+        "ties": 2,
+        "wins": 0
+      }
+    },
+    "goal_7/carry-fresh": {
+      "edits": {
+        "blocks": 2,
+        "gain": 88.5,
+        "se": 7.5,
+        "ties": 0,
+        "wins": 2
+      },
+      "quick": {
+        "blocks": 2,
+        "gain": 0.875,
+        "se": 0.125,
+        "ties": 0,
+        "wins": 2
+      },
+      "solved": {
+        "blocks": 2,
+        "gain": -0.125,
+        "se": 0.125,
+        "ties": 1,
+        "wins": 0
+      }
+    },
+    "goal_7/fresh-random": {
+      "edits": {
+        "blocks": 2,
+        "gain": 7.5,
+        "se": 7.5,
+        "ties": 1,
+        "wins": 1
+      },
+      "quick": {
+        "blocks": 2,
+        "gain": 0.0,
+        "se": 0.0,
+        "ties": 2,
+        "wins": 0
+      },
+      "solved": {
+        "blocks": 2,
+        "gain": 0.125,
+        "se": 0.125,
+        "ties": 1,
+        "wins": 1
+      }
+    },
+    "goal_7/practice-fresh": {
+      "edits": {
+        "blocks": 2,
+        "gain": 67.5,
+        "se": 7.5,
+        "ties": 0,
+        "wins": 2
+      },
+      "quick": {
+        "blocks": 2,
+        "gain": 0.875,
+        "se": 0.125,
+        "ties": 0,
+        "wins": 2
+      },
+      "solved": {
+        "blocks": 2,
+        "gain": -0.125,
+        "se": 0.125,
+        "ties": 1,
+        "wins": 0
+      }
+    },
+    "goal_7/practice-random_practice": {
+      "edits": {
+        "blocks": 2,
+        "gain": 1.5,
+        "se": 1.5,
+        "ties": 1,
+        "wins": 1
+      },
+      "quick": {
+        "blocks": 2,
+        "gain": 0.0,
+        "se": 0.0,
+        "ties": 2,
+        "wins": 0
+      },
+      "solved": {
+        "blocks": 2,
+        "gain": 0.0,
+        "se": 0.0,
+        "ties": 2,
+        "wins": 0
+      }
+    },
+    "goal_8/carry-fresh": {
+      "edits": {
+        "blocks": 2,
+        "gain": 79.5,
+        "se": 1.5,
+        "ties": 0,
+        "wins": 2
+      },
+      "quick": {
+        "blocks": 2,
+        "gain": 0.625,
+        "se": 0.125,
+        "ties": 0,
+        "wins": 2
+      },
+      "solved": {
+        "blocks": 2,
+        "gain": 0.0,
+        "se": 0.0,
+        "ties": 2,
+        "wins": 0
+      }
+    },
+    "goal_8/fresh-random": {
+      "edits": {
+        "blocks": 2,
+        "gain": 16.5,
+        "se": 1.5,
+        "ties": 0,
+        "wins": 2
+      },
+      "quick": {
+        "blocks": 2,
+        "gain": 0.0,
+        "se": 0.0,
+        "ties": 2,
+        "wins": 0
+      },
+      "solved": {
+        "blocks": 2,
+        "gain": 0.0,
+        "se": 0.0,
+        "ties": 2,
+        "wins": 0
+      }
+    },
+    "goal_8/practice-fresh": {
+      "edits": {
+        "blocks": 2,
+        "gain": 70.5,
+        "se": 1.5,
+        "ties": 0,
+        "wins": 2
+      },
+      "quick": {
+        "blocks": 2,
+        "gain": 0.625,
+        "se": 0.125,
+        "ties": 0,
+        "wins": 2
+      },
+      "solved": {
+        "blocks": 2,
+        "gain": 0.0,
+        "se": 0.0,
+        "ties": 2,
+        "wins": 0
+      }
+    },
+    "goal_8/practice-random_practice": {
+      "edits": {
+        "blocks": 2,
+        "gain": 3.0,
+        "se": 0.0,
+        "ties": 0,
+        "wins": 2
+      },
+      "quick": {
+        "blocks": 2,
+        "gain": 0.0,
+        "se": 0.0,
+        "ties": 2,
+        "wins": 0
+      },
+      "solved": {
+        "blocks": 2,
+        "gain": 0.0,
+        "se": 0.0,
+        "ties": 2,
+        "wins": 0
+      }
+    },
+    "later/carry-fresh": {
+      "edits": {
+        "blocks": 2,
+        "gain": 82.71428571,
+        "se": 0.85714286,
+        "ties": 0,
+        "wins": 2
+      },
+      "quick": {
+        "blocks": 2,
+        "gain": 0.83928571,
+        "se": 0.05357143,
+        "ties": 0,
+        "wins": 2
+      },
+      "solved": {
+        "blocks": 2,
+        "gain": 0.05357143,
+        "se": 0.01785714,
+        "ties": 0,
+        "wins": 2
+      }
+    },
+    "later/fresh-random": {
+      "edits": {
+        "blocks": 2,
+        "gain": 10.28571429,
+        "se": 0.42857143,
+        "ties": 0,
+        "wins": 2
+      },
+      "quick": {
+        "blocks": 2,
+        "gain": 0.0,
+        "se": 0.0,
+        "ties": 2,
+        "wins": 0
+      },
+      "solved": {
+        "blocks": 2,
+        "gain": -0.05357143,
+        "se": 0.01785714,
+        "ties": 0,
+        "wins": 0
+      }
+    },
+    "later/practice-fresh": {
+      "edits": {
+        "blocks": 2,
+        "gain": 45.0,
+        "se": 0.42857143,
+        "ties": 0,
+        "wins": 2
+      },
+      "quick": {
+        "blocks": 2,
+        "gain": 0.35714286,
+        "se": 0.03571429,
+        "ties": 0,
+        "wins": 2
+      },
+      "solved": {
+        "blocks": 2,
+        "gain": 0.01785714,
+        "se": 0.01785714,
+        "ties": 1,
+        "wins": 1
+      }
+    },
+    "later/practice-random_practice": {
+      "edits": {
+        "blocks": 2,
+        "gain": 1.07142857,
+        "se": 0.64285714,
+        "ties": 0,
+        "wins": 2
+      },
+      "quick": {
+        "blocks": 2,
+        "gain": 0.05357143,
+        "se": 0.01785714,
+        "ties": 0,
+        "wins": 2
+      },
+      "solved": {
+        "blocks": 2,
+        "gain": 0.01785714,
+        "se": 0.01785714,
+        "ties": 1,
+        "wins": 1
+      }
+    },
+    "remapped/recognize-blind": {
+      "edits": {
+        "blocks": 2,
+        "gain": -10.0,
+        "se": 0.0,
+        "ties": 0,
+        "wins": 0
+      },
+      "quick": {
+        "blocks": 2,
+        "gain": 0.625,
+        "se": 0.125,
+        "ties": 0,
+        "wins": 2
+      },
+      "solved": {
+        "blocks": 2,
+        "gain": 0.625,
+        "se": 0.125,
+        "ties": 0,
+        "wins": 2
+      }
+    },
+    "remapped/recognize-fixed": {
+      "edits": {
+        "blocks": 2,
+        "gain": 27.0,
+        "se": 0.0,
+        "ties": 0,
+        "wins": 2
+      },
+      "quick": {
+        "blocks": 2,
+        "gain": 0.625,
+        "se": 0.125,
+        "ties": 0,
+        "wins": 2
+      },
+      "solved": {
+        "blocks": 2,
+        "gain": 0.0,
+        "se": 0.0,
+        "ties": 2,
+        "wins": 0
+      }
+    },
+    "remapped/recognize-fresh": {
+      "edits": {
+        "blocks": 2,
+        "gain": 69.5,
+        "se": 1.5,
+        "ties": 0,
+        "wins": 2
+      },
+      "quick": {
+        "blocks": 2,
+        "gain": 0.625,
+        "se": 0.125,
+        "ties": 0,
+        "wins": 2
+      },
+      "solved": {
+        "blocks": 2,
+        "gain": 0.0,
+        "se": 0.0,
+        "ties": 2,
+        "wins": 0
+      }
+    }
+  },
+  "plans": 34449624,
+  "rates": {
+    "all": {
+      "carry": {
+        "exact": 0.84375,
+        "exact_by_24": 0.734375,
+        "heldout_accuracy": 0.9765625,
+        "mean_edits": 12.0,
+        "mean_searches": 2.0,
+        "zero_edit_exact": 0.65625
+      },
+      "fresh": {
+        "exact": 0.796875,
+        "exact_by_24": 0.0,
+        "heldout_accuracy": 0.9716797,
+        "mean_edits": 84.375,
+        "mean_searches": 8.03125,
+        "zero_edit_exact": 0.0
+      },
+      "practice": {
+        "exact": 0.8125,
+        "exact_by_24": 0.3125,
+        "heldout_accuracy": 0.9710286,
+        "mean_edits": 45.0,
+        "mean_searches": 4.75,
+        "zero_edit_exact": 0.015625
+      },
+      "random": {
+        "exact": 0.859375,
+        "exact_by_24": 0.0,
+        "heldout_accuracy": 0.9788411,
+        "mean_edits": 95.4375,
+        "mean_searches": 8.953125,
+        "zero_edit_exact": 0.0
+      },
+      "random_practice": {
+        "exact": 0.796875,
+        "exact_by_24": 0.265625,
+        "heldout_accuracy": 0.9697266,
+        "mean_edits": 45.9375,
+        "mean_searches": 4.828125,
+        "zero_edit_exact": 0.0
+      }
+    },
+    "goal_1": {
+      "carry": {
+        "exact": 0.75,
+        "exact_by_24": 0.0,
+        "heldout_accuracy": 0.96875,
+        "mean_edits": 79.5,
+        "mean_searches": 7.625,
+        "zero_edit_exact": 0.0
+      },
+      "fresh": {
+        "exact": 0.75,
+        "exact_by_24": 0.0,
+        "heldout_accuracy": 0.96875,
+        "mean_edits": 79.5,
+        "mean_searches": 7.625,
+        "zero_edit_exact": 0.0
+      },
+      "practice": {
+        "exact": 0.75,
+        "exact_by_24": 0.0,
+        "heldout_accuracy": 0.96875,
+        "mean_edits": 79.5,
+        "mean_searches": 7.625,
+        "zero_edit_exact": 0.0
+      },
+      "random": {
+        "exact": 0.875,
+        "exact_by_24": 0.0,
+        "heldout_accuracy": 0.9869792,
+        "mean_edits": 96.0,
+        "mean_searches": 9.0,
+        "zero_edit_exact": 0.0
+      },
+      "random_practice": {
+        "exact": 0.75,
+        "exact_by_24": 0.0,
+        "heldout_accuracy": 0.96875,
+        "mean_edits": 79.5,
+        "mean_searches": 7.625,
+        "zero_edit_exact": 0.0
+      }
+    },
+    "goal_2": {
+      "carry": {
+        "exact": 0.875,
+        "exact_by_24": 0.75,
+        "heldout_accuracy": 0.9765625,
+        "mean_edits": 13.5,
+        "mean_searches": 2.125,
+        "zero_edit_exact": 0.375
+      },
+      "fresh": {
+        "exact": 0.875,
+        "exact_by_24": 0.0,
+        "heldout_accuracy": 0.9765625,
+        "mean_edits": 88.5,
+        "mean_searches": 8.375,
+        "zero_edit_exact": 0.0
+      },
+      "practice": {
+        "exact": 0.875,
+        "exact_by_24": 0.0,
+        "heldout_accuracy": 0.9765625,
+        "mean_edits": 76.5,
+        "mean_searches": 7.375,
+        "zero_edit_exact": 0.0
+      },
+      "random": {
+        "exact": 0.875,
+        "exact_by_24": 0.0,
+        "heldout_accuracy": 0.9765625,
+        "mean_edits": 94.5,
+        "mean_searches": 8.875,
+        "zero_edit_exact": 0.0
+      },
+      "random_practice": {
+        "exact": 0.75,
+        "exact_by_24": 0.0,
+        "heldout_accuracy": 0.9635417,
+        "mean_edits": 79.5,
+        "mean_searches": 7.625,
+        "zero_edit_exact": 0.0
+      }
+    },
+    "goal_3": {
+      "carry": {
+        "exact": 1.0,
+        "exact_by_24": 1.0,
+        "heldout_accuracy": 1.0,
+        "mean_edits": 3.0,
+        "mean_searches": 1.25,
+        "zero_edit_exact": 0.75
+      },
+      "fresh": {
+        "exact": 0.75,
+        "exact_by_24": 0.0,
+        "heldout_accuracy": 0.9739583,
+        "mean_edits": 85.5,
+        "mean_searches": 8.125,
+        "zero_edit_exact": 0.0
+      },
+      "practice": {
+        "exact": 0.875,
+        "exact_by_24": 0.0,
+        "heldout_accuracy": 0.9895833,
+        "mean_edits": 64.5,
+        "mean_searches": 6.375,
+        "zero_edit_exact": 0.0
+      },
+      "random": {
+        "exact": 1.0,
+        "exact_by_24": 0.0,
+        "heldout_accuracy": 1.0,
+        "mean_edits": 94.5,
+        "mean_searches": 8.875,
+        "zero_edit_exact": 0.0
+      },
+      "random_practice": {
+        "exact": 0.875,
+        "exact_by_24": 0.0,
+        "heldout_accuracy": 0.9895833,
+        "mean_edits": 61.5,
+        "mean_searches": 6.125,
+        "zero_edit_exact": 0.0
+      }
+    },
+    "goal_4": {
+      "carry": {
+        "exact": 0.875,
+        "exact_by_24": 0.875,
+        "heldout_accuracy": 0.9895833,
+        "mean_edits": 0.0,
+        "mean_searches": 1.0,
+        "zero_edit_exact": 0.875
+      },
+      "fresh": {
+        "exact": 0.875,
+        "exact_by_24": 0.0,
+        "heldout_accuracy": 0.9895833,
+        "mean_edits": 82.5,
+        "mean_searches": 7.875,
+        "zero_edit_exact": 0.0
+      },
+      "practice": {
+        "exact": 0.875,
+        "exact_by_24": 0.25,
+        "heldout_accuracy": 0.9895833,
+        "mean_edits": 45.0,
+        "mean_searches": 4.75,
+        "zero_edit_exact": 0.0
+      },
+      "random": {
+        "exact": 0.875,
+        "exact_by_24": 0.0,
+        "heldout_accuracy": 0.9895833,
+        "mean_edits": 96.0,
+        "mean_searches": 9.0,
+        "zero_edit_exact": 0.0
+      },
+      "random_practice": {
+        "exact": 0.875,
+        "exact_by_24": 0.0,
+        "heldout_accuracy": 0.9895833,
+        "mean_edits": 46.5,
+        "mean_searches": 4.875,
+        "zero_edit_exact": 0.0
+      }
+    },
+    "goal_5": {
+      "carry": {
+        "exact": 0.75,
+        "exact_by_24": 0.75,
+        "heldout_accuracy": 0.9375,
+        "mean_edits": 0.0,
+        "mean_searches": 1.0,
+        "zero_edit_exact": 0.75
+      },
+      "fresh": {
+        "exact": 0.5,
+        "exact_by_24": 0.0,
+        "heldout_accuracy": 0.9114583,
+        "mean_edits": 82.5,
+        "mean_searches": 7.875,
+        "zero_edit_exact": 0.0
+      },
+      "practice": {
+        "exact": 0.625,
+        "exact_by_24": 0.125,
+        "heldout_accuracy": 0.8958333,
+        "mean_edits": 40.5,
+        "mean_searches": 4.375,
+        "zero_edit_exact": 0.0
+      },
+      "random": {
+        "exact": 0.75,
+        "exact_by_24": 0.0,
+        "heldout_accuracy": 0.9375,
+        "mean_edits": 94.5,
+        "mean_searches": 8.875,
+        "zero_edit_exact": 0.0
+      },
+      "random_practice": {
+        "exact": 0.625,
+        "exact_by_24": 0.0,
+        "heldout_accuracy": 0.90625,
+        "mean_edits": 39.0,
+        "mean_searches": 4.25,
+        "zero_edit_exact": 0.0
+      }
+    },
+    "goal_6": {
+      "carry": {
+        "exact": 1.0,
+        "exact_by_24": 1.0,
+        "heldout_accuracy": 1.0,
+        "mean_edits": 0.0,
+        "mean_searches": 1.0,
+        "zero_edit_exact": 1.0
+      },
+      "fresh": {
+        "exact": 1.0,
+        "exact_by_24": 0.0,
+        "heldout_accuracy": 1.0,
+        "mean_edits": 88.5,
+        "mean_searches": 8.375,
+        "zero_edit_exact": 0.0
+      },
+      "practice": {
+        "exact": 1.0,
+        "exact_by_24": 0.625,
+        "heldout_accuracy": 1.0,
+        "mean_edits": 24.0,
+        "mean_searches": 3.0,
+        "zero_edit_exact": 0.0
+      },
+      "random": {
+        "exact": 1.0,
+        "exact_by_24": 0.0,
+        "heldout_accuracy": 1.0,
+        "mean_edits": 96.0,
+        "mean_searches": 9.0,
+        "zero_edit_exact": 0.0
+      },
+      "random_practice": {
+        "exact": 1.0,
+        "exact_by_24": 0.625,
+        "heldout_accuracy": 1.0,
+        "mean_edits": 27.0,
+        "mean_searches": 3.25,
+        "zero_edit_exact": 0.0
+      }
+    },
+    "goal_7": {
+      "carry": {
+        "exact": 0.875,
+        "exact_by_24": 0.875,
+        "heldout_accuracy": 0.9869792,
+        "mean_edits": 0.0,
+        "mean_searches": 1.0,
+        "zero_edit_exact": 0.875
+      },
+      "fresh": {
+        "exact": 1.0,
+        "exact_by_24": 0.0,
+        "heldout_accuracy": 1.0,
+        "mean_edits": 88.5,
+        "mean_searches": 8.375,
+        "zero_edit_exact": 0.0
+      },
+      "practice": {
+        "exact": 0.875,
+        "exact_by_24": 0.875,
+        "heldout_accuracy": 0.9869792,
+        "mean_edits": 21.0,
+        "mean_searches": 2.75,
+        "zero_edit_exact": 0.0
+      },
+      "random": {
+        "exact": 0.875,
+        "exact_by_24": 0.0,
+        "heldout_accuracy": 0.9869792,
+        "mean_edits": 96.0,
+        "mean_searches": 9.0,
+        "zero_edit_exact": 0.0
+      },
+      "random_practice": {
+        "exact": 0.875,
+        "exact_by_24": 0.875,
+        "heldout_accuracy": 0.9869792,
+        "mean_edits": 22.5,
+        "mean_searches": 2.875,
+        "zero_edit_exact": 0.0
+      }
+    },
+    "goal_8": {
+      "carry": {
+        "exact": 0.625,
+        "exact_by_24": 0.625,
+        "heldout_accuracy": 0.953125,
+        "mean_edits": 0.0,
+        "mean_searches": 1.0,
+        "zero_edit_exact": 0.625
+      },
+      "fresh": {
+        "exact": 0.625,
+        "exact_by_24": 0.0,
+        "heldout_accuracy": 0.953125,
+        "mean_edits": 79.5,
+        "mean_searches": 7.625,
+        "zero_edit_exact": 0.0
+      },
+      "practice": {
+        "exact": 0.625,
+        "exact_by_24": 0.625,
+        "heldout_accuracy": 0.9609375,
+        "mean_edits": 9.0,
+        "mean_searches": 1.75,
+        "zero_edit_exact": 0.125
+      },
+      "random": {
+        "exact": 0.625,
+        "exact_by_24": 0.0,
+        "heldout_accuracy": 0.953125,
+        "mean_edits": 96.0,
+        "mean_searches": 9.0,
+        "zero_edit_exact": 0.0
+      },
+      "random_practice": {
+        "exact": 0.625,
+        "exact_by_24": 0.625,
+        "heldout_accuracy": 0.953125,
+        "mean_edits": 12.0,
+        "mean_searches": 2.0,
+        "zero_edit_exact": 0.0
+      }
+    },
+    "later": {
+      "carry": {
+        "exact": 0.8571429,
+        "exact_by_24": 0.8392857,
+        "heldout_accuracy": 0.9776786,
+        "mean_edits": 2.357143,
+        "mean_searches": 1.196429,
+        "zero_edit_exact": 0.75
+      },
+      "fresh": {
+        "exact": 0.8035714,
+        "exact_by_24": 0.0,
+        "heldout_accuracy": 0.9720982,
+        "mean_edits": 85.071429,
+        "mean_searches": 8.089286,
+        "zero_edit_exact": 0.0
+      },
+      "practice": {
+        "exact": 0.8214286,
+        "exact_by_24": 0.3571429,
+        "heldout_accuracy": 0.9713542,
+        "mean_edits": 40.071429,
+        "mean_searches": 4.339286,
+        "zero_edit_exact": 0.0178571
+      },
+      "random": {
+        "exact": 0.8571429,
+        "exact_by_24": 0.0,
+        "heldout_accuracy": 0.9776786,
+        "mean_edits": 95.357143,
+        "mean_searches": 8.946429,
+        "zero_edit_exact": 0.0
+      },
+      "random_practice": {
+        "exact": 0.8035714,
+        "exact_by_24": 0.3035714,
+        "heldout_accuracy": 0.9698661,
+        "mean_edits": 41.142857,
+        "mean_searches": 4.428571,
+        "zero_edit_exact": 0.0
+      }
+    },
+    "remapped": {
+      "blind": {
+        "exact": 0.0,
+        "exact_by_24": 0.0,
+        "heldout_accuracy": 0.2942708,
+        "mean_edits": 0.0,
+        "mean_searches": 1.0,
+        "zero_edit_exact": 0.0
+      },
+      "fixed": {
+        "exact": 0.625,
+        "exact_by_24": 0.0,
+        "heldout_accuracy": 0.9609375,
+        "mean_edits": 37.0,
+        "mean_searches": 1.0,
+        "zero_edit_exact": 0.0
+      },
+      "fresh": {
+        "exact": 0.625,
+        "exact_by_24": 0.0,
+        "heldout_accuracy": 0.9609375,
+        "mean_edits": 79.5,
+        "mean_searches": 7.625,
+        "zero_edit_exact": 0.0
+      },
+      "recognize": {
+        "exact": 0.625,
+        "exact_by_24": 0.625,
+        "heldout_accuracy": 0.9609375,
+        "mean_edits": 10.0,
+        "mean_searches": 1.0,
+        "zero_edit_exact": 0.0
+      }
+    }
+  },
+  "seeds": [
+    749500,
+    749600
+  ],
+  "smoke_digest": "0dae7c049877dd439ec06871b753f2cbca60729491d0760686d4ad5f79814906",
+  "totals": {
+    "all": {
+      "carry": {
+        "edits": 768,
+        "example_failures": 0,
+        "free": 42,
+        "heldout_errors": 72,
+        "n": 64,
+        "overfit": 10,
+        "quick": 47,
+        "searches": 128,
+        "solved": 54,
+        "ties": 60
+      },
+      "fresh": {
+        "edits": 5400,
+        "example_failures": 0,
+        "free": 0,
+        "heldout_errors": 87,
+        "n": 64,
+        "overfit": 13,
+        "quick": 0,
+        "searches": 514,
+        "solved": 51,
+        "ties": 54
+      },
+      "practice": {
+        "edits": 2880,
+        "example_failures": 0,
+        "free": 1,
+        "heldout_errors": 89,
+        "n": 64,
+        "overfit": 12,
+        "quick": 20,
+        "searches": 304,
+        "solved": 52,
+        "ties": 57
+      },
+      "random": {
+        "edits": 6108,
+        "example_failures": 0,
+        "free": 0,
+        "heldout_errors": 65,
+        "n": 64,
+        "overfit": 9,
+        "quick": 0,
+        "searches": 573,
+        "solved": 55,
+        "ties": 64
+      },
+      "random_practice": {
+        "edits": 2940,
+        "example_failures": 0,
+        "free": 0,
+        "heldout_errors": 93,
+        "n": 64,
+        "overfit": 13,
+        "quick": 17,
+        "searches": 309,
+        "solved": 51,
+        "ties": 56
+      }
+    },
+    "goal_1": {
+      "carry": {
+        "edits": 636,
+        "example_failures": 0,
+        "free": 0,
+        "heldout_errors": 12,
+        "n": 8,
+        "overfit": 2,
+        "quick": 0,
+        "searches": 61,
+        "solved": 6,
+        "ties": 5
+      },
+      "fresh": {
+        "edits": 636,
+        "example_failures": 0,
+        "free": 0,
+        "heldout_errors": 12,
+        "n": 8,
+        "overfit": 2,
+        "quick": 0,
+        "searches": 61,
+        "solved": 6,
+        "ties": 5
+      },
+      "practice": {
+        "edits": 636,
+        "example_failures": 0,
+        "free": 0,
+        "heldout_errors": 12,
+        "n": 8,
+        "overfit": 2,
+        "quick": 0,
+        "searches": 61,
+        "solved": 6,
+        "ties": 5
+      },
+      "random": {
+        "edits": 768,
+        "example_failures": 0,
+        "free": 0,
+        "heldout_errors": 5,
+        "n": 8,
+        "overfit": 1,
+        "quick": 0,
+        "searches": 72,
+        "solved": 7,
+        "ties": 8
+      },
+      "random_practice": {
+        "edits": 636,
+        "example_failures": 0,
+        "free": 0,
+        "heldout_errors": 12,
+        "n": 8,
+        "overfit": 2,
+        "quick": 0,
+        "searches": 61,
+        "solved": 6,
+        "ties": 5
+      }
+    },
+    "goal_2": {
+      "carry": {
+        "edits": 108,
+        "example_failures": 0,
+        "free": 3,
+        "heldout_errors": 9,
+        "n": 8,
+        "overfit": 1,
+        "quick": 6,
+        "searches": 17,
+        "solved": 7,
+        "ties": 7
+      },
+      "fresh": {
+        "edits": 708,
+        "example_failures": 0,
+        "free": 0,
+        "heldout_errors": 9,
+        "n": 8,
+        "overfit": 1,
+        "quick": 0,
+        "searches": 67,
+        "solved": 7,
+        "ties": 8
+      },
+      "practice": {
+        "edits": 612,
+        "example_failures": 0,
+        "free": 0,
+        "heldout_errors": 9,
+        "n": 8,
+        "overfit": 1,
+        "quick": 0,
+        "searches": 59,
+        "solved": 7,
+        "ties": 7
+      },
+      "random": {
+        "edits": 756,
+        "example_failures": 0,
+        "free": 0,
+        "heldout_errors": 9,
+        "n": 8,
+        "overfit": 1,
+        "quick": 0,
+        "searches": 71,
+        "solved": 7,
+        "ties": 8
+      },
+      "random_practice": {
+        "edits": 636,
+        "example_failures": 0,
+        "free": 0,
+        "heldout_errors": 14,
+        "n": 8,
+        "overfit": 2,
+        "quick": 0,
+        "searches": 61,
+        "solved": 6,
+        "ties": 8
+      }
+    },
+    "goal_3": {
+      "carry": {
+        "edits": 24,
+        "example_failures": 0,
+        "free": 6,
+        "heldout_errors": 0,
+        "n": 8,
+        "overfit": 0,
+        "quick": 8,
+        "searches": 10,
+        "solved": 8,
+        "ties": 8
+      },
+      "fresh": {
+        "edits": 684,
+        "example_failures": 0,
+        "free": 0,
+        "heldout_errors": 10,
+        "n": 8,
+        "overfit": 2,
+        "quick": 0,
+        "searches": 65,
+        "solved": 6,
+        "ties": 7
+      },
+      "practice": {
+        "edits": 516,
+        "example_failures": 0,
+        "free": 0,
+        "heldout_errors": 4,
+        "n": 8,
+        "overfit": 1,
+        "quick": 0,
+        "searches": 51,
+        "solved": 7,
+        "ties": 7
+      },
+      "random": {
+        "edits": 756,
+        "example_failures": 0,
+        "free": 0,
+        "heldout_errors": 0,
+        "n": 8,
+        "overfit": 0,
+        "quick": 0,
+        "searches": 71,
+        "solved": 8,
+        "ties": 8
+      },
+      "random_practice": {
+        "edits": 492,
+        "example_failures": 0,
+        "free": 0,
+        "heldout_errors": 4,
+        "n": 8,
+        "overfit": 1,
+        "quick": 0,
+        "searches": 49,
+        "solved": 7,
+        "ties": 7
+      }
+    },
+    "goal_4": {
+      "carry": {
+        "edits": 0,
+        "example_failures": 0,
+        "free": 7,
+        "heldout_errors": 4,
+        "n": 8,
+        "overfit": 1,
+        "quick": 7,
+        "searches": 8,
+        "solved": 7,
+        "ties": 8
+      },
+      "fresh": {
+        "edits": 660,
+        "example_failures": 0,
+        "free": 0,
+        "heldout_errors": 4,
+        "n": 8,
+        "overfit": 1,
+        "quick": 0,
+        "searches": 63,
+        "solved": 7,
+        "ties": 7
+      },
+      "practice": {
+        "edits": 360,
+        "example_failures": 0,
+        "free": 0,
+        "heldout_errors": 4,
+        "n": 8,
+        "overfit": 1,
+        "quick": 2,
+        "searches": 38,
+        "solved": 7,
+        "ties": 8
+      },
+      "random": {
+        "edits": 768,
+        "example_failures": 0,
+        "free": 0,
+        "heldout_errors": 4,
+        "n": 8,
+        "overfit": 1,
+        "quick": 0,
+        "searches": 72,
+        "solved": 7,
+        "ties": 8
+      },
+      "random_practice": {
+        "edits": 372,
+        "example_failures": 0,
+        "free": 0,
+        "heldout_errors": 4,
+        "n": 8,
+        "overfit": 1,
+        "quick": 0,
+        "searches": 39,
+        "solved": 7,
+        "ties": 7
+      }
+    },
+    "goal_5": {
+      "carry": {
+        "edits": 0,
+        "example_failures": 0,
+        "free": 6,
+        "heldout_errors": 24,
+        "n": 8,
+        "overfit": 2,
+        "quick": 6,
+        "searches": 8,
+        "solved": 6,
+        "ties": 8
+      },
+      "fresh": {
+        "edits": 660,
+        "example_failures": 0,
+        "free": 0,
+        "heldout_errors": 34,
+        "n": 8,
+        "overfit": 4,
+        "quick": 0,
+        "searches": 63,
+        "solved": 4,
+        "ties": 7
+      },
+      "practice": {
+        "edits": 324,
+        "example_failures": 0,
+        "free": 0,
+        "heldout_errors": 40,
+        "n": 8,
+        "overfit": 3,
+        "quick": 1,
+        "searches": 35,
+        "solved": 5,
+        "ties": 8
+      },
+      "random": {
+        "edits": 756,
+        "example_failures": 0,
+        "free": 0,
+        "heldout_errors": 24,
+        "n": 8,
+        "overfit": 2,
+        "quick": 0,
+        "searches": 71,
+        "solved": 6,
+        "ties": 8
+      },
+      "random_practice": {
+        "edits": 312,
+        "example_failures": 0,
+        "free": 0,
+        "heldout_errors": 36,
+        "n": 8,
+        "overfit": 3,
+        "quick": 0,
+        "searches": 34,
+        "solved": 5,
+        "ties": 7
+      }
+    },
+    "goal_6": {
+      "carry": {
+        "edits": 0,
+        "example_failures": 0,
+        "free": 8,
+        "heldout_errors": 0,
+        "n": 8,
+        "overfit": 0,
+        "quick": 8,
+        "searches": 8,
+        "solved": 8,
+        "ties": 8
+      },
+      "fresh": {
+        "edits": 708,
+        "example_failures": 0,
+        "free": 0,
+        "heldout_errors": 0,
+        "n": 8,
+        "overfit": 0,
+        "quick": 0,
+        "searches": 67,
+        "solved": 8,
+        "ties": 7
+      },
+      "practice": {
+        "edits": 192,
+        "example_failures": 0,
+        "free": 0,
+        "heldout_errors": 0,
+        "n": 8,
+        "overfit": 0,
+        "quick": 5,
+        "searches": 24,
+        "solved": 8,
+        "ties": 6
+      },
+      "random": {
+        "edits": 768,
+        "example_failures": 0,
+        "free": 0,
+        "heldout_errors": 0,
+        "n": 8,
+        "overfit": 0,
+        "quick": 0,
+        "searches": 72,
+        "solved": 8,
+        "ties": 8
+      },
+      "random_practice": {
+        "edits": 216,
+        "example_failures": 0,
+        "free": 0,
+        "heldout_errors": 0,
+        "n": 8,
+        "overfit": 0,
+        "quick": 5,
+        "searches": 26,
+        "solved": 8,
+        "ties": 7
+      }
+    },
+    "goal_7": {
+      "carry": {
+        "edits": 0,
+        "example_failures": 0,
+        "free": 7,
+        "heldout_errors": 5,
+        "n": 8,
+        "overfit": 1,
+        "quick": 7,
+        "searches": 8,
+        "solved": 7,
+        "ties": 8
+      },
+      "fresh": {
+        "edits": 708,
+        "example_failures": 0,
+        "free": 0,
+        "heldout_errors": 0,
+        "n": 8,
+        "overfit": 0,
+        "quick": 0,
+        "searches": 67,
+        "solved": 8,
+        "ties": 7
+      },
+      "practice": {
+        "edits": 168,
+        "example_failures": 0,
+        "free": 0,
+        "heldout_errors": 5,
+        "n": 8,
+        "overfit": 1,
+        "quick": 7,
+        "searches": 22,
+        "solved": 7,
+        "ties": 8
+      },
+      "random": {
+        "edits": 768,
+        "example_failures": 0,
+        "free": 0,
+        "heldout_errors": 5,
+        "n": 8,
+        "overfit": 1,
+        "quick": 0,
+        "searches": 72,
+        "solved": 7,
+        "ties": 8
+      },
+      "random_practice": {
+        "edits": 180,
+        "example_failures": 0,
+        "free": 0,
+        "heldout_errors": 5,
+        "n": 8,
+        "overfit": 1,
+        "quick": 7,
+        "searches": 23,
+        "solved": 7,
+        "ties": 7
+      }
+    },
+    "goal_8": {
+      "carry": {
+        "edits": 0,
+        "example_failures": 0,
+        "free": 5,
+        "heldout_errors": 18,
+        "n": 8,
+        "overfit": 3,
+        "quick": 5,
+        "searches": 8,
+        "solved": 5,
+        "ties": 8
+      },
+      "fresh": {
+        "edits": 636,
+        "example_failures": 0,
+        "free": 0,
+        "heldout_errors": 18,
+        "n": 8,
+        "overfit": 3,
+        "quick": 0,
+        "searches": 61,
+        "solved": 5,
+        "ties": 6
+      },
+      "practice": {
+        "edits": 72,
+        "example_failures": 0,
+        "free": 1,
+        "heldout_errors": 15,
+        "n": 8,
+        "overfit": 3,
+        "quick": 5,
+        "searches": 14,
+        "solved": 5,
+        "ties": 8
+      },
+      "random": {
+        "edits": 768,
+        "example_failures": 0,
+        "free": 0,
+        "heldout_errors": 18,
+        "n": 8,
+        "overfit": 3,
+        "quick": 0,
+        "searches": 72,
+        "solved": 5,
+        "ties": 8
+      },
+      "random_practice": {
+        "edits": 96,
+        "example_failures": 0,
+        "free": 0,
+        "heldout_errors": 18,
+        "n": 8,
+        "overfit": 3,
+        "quick": 5,
+        "searches": 16,
+        "solved": 5,
+        "ties": 8
+      }
+    },
+    "later": {
+      "carry": {
+        "edits": 132,
+        "example_failures": 0,
+        "free": 42,
+        "heldout_errors": 60,
+        "n": 56,
+        "overfit": 8,
+        "quick": 47,
+        "searches": 67,
+        "solved": 48,
+        "ties": 55
+      },
+      "fresh": {
+        "edits": 4764,
+        "example_failures": 0,
+        "free": 0,
+        "heldout_errors": 75,
+        "n": 56,
+        "overfit": 11,
+        "quick": 0,
+        "searches": 453,
+        "solved": 45,
+        "ties": 49
+      },
+      "practice": {
+        "edits": 2244,
+        "example_failures": 0,
+        "free": 1,
+        "heldout_errors": 77,
+        "n": 56,
+        "overfit": 10,
+        "quick": 20,
+        "searches": 243,
+        "solved": 46,
+        "ties": 52
+      },
+      "random": {
+        "edits": 5340,
+        "example_failures": 0,
+        "free": 0,
+        "heldout_errors": 60,
+        "n": 56,
+        "overfit": 8,
+        "quick": 0,
+        "searches": 501,
+        "solved": 48,
+        "ties": 56
+      },
+      "random_practice": {
+        "edits": 2304,
+        "example_failures": 0,
+        "free": 0,
+        "heldout_errors": 81,
+        "n": 56,
+        "overfit": 11,
+        "quick": 17,
+        "searches": 248,
+        "solved": 45,
+        "ties": 51
+      }
+    },
+    "remapped": {
+      "blind": {
+        "edits": 0,
+        "example_failures": 8,
+        "free": 0,
+        "heldout_errors": 271,
+        "n": 8,
+        "overfit": 0,
+        "quick": 0,
+        "searches": 8,
+        "solved": 0,
+        "ties": 8
+      },
+      "fixed": {
+        "edits": 296,
+        "example_failures": 0,
+        "free": 0,
+        "heldout_errors": 15,
+        "n": 8,
+        "overfit": 3,
+        "quick": 0,
+        "searches": 8,
+        "solved": 5,
+        "ties": 8
+      },
+      "fresh": {
+        "edits": 636,
+        "example_failures": 0,
+        "free": 0,
+        "heldout_errors": 15,
+        "n": 8,
+        "overfit": 3,
+        "quick": 0,
+        "searches": 61,
+        "solved": 5,
+        "ties": 6
+      },
+      "recognize": {
+        "edits": 80,
+        "example_failures": 0,
+        "free": 0,
+        "heldout_errors": 15,
+        "n": 8,
+        "overfit": 3,
+        "quick": 5,
+        "searches": 8,
+        "solved": 5,
+        "ties": 8
+      }
+    }
+  }
+}
