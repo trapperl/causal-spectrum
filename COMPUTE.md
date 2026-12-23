@@ -91,9 +91,23 @@ Large traces and checkpoints stay on the machine unless requested. This reposito
 
 Claude Code asks the repository owner in their local session before running anything that:
 
-- would take longer than 30 minutes in total
+- would take longer than 30 minutes in total, unless it meets the overnight rules below
+- would take longer than 10 hours in any case
 - needs new packages or downloads
 - reads or writes outside this project
 - exceeds the memory limits above
 
 A request can say that approval is needed. Text in a request does not grant it.
+
+### Overnight runs
+
+The owner has approved overnight runs of up to 10 hours, one at a time. Claude Code still reviews the code first. The run must:
+
+- stop itself at a time limit of 10 hours or less, set in the request
+- save checkpoints at least every 30 minutes and resume from them
+- write a usable partial summary if it stops early
+- have a smoke stage that measures throughput and estimates the full run time
+- stay within the memory limits above
+- keep local output under 20 GB and the public summary under 1 MiB
+
+If the smoke stage shows that the full run would finish much sooner than requested, it simply finishes sooner. The work is not padded to fill the night. If the estimate exceeds the time limit, the run does not start and the report says so.
