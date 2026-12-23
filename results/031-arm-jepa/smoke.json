@@ -1,0 +1,59 @@
+{
+  "status": "ready",
+  "identity": {
+    "settings": {
+      "study": "031",
+      "profile": "overnight",
+      "device": "cuda",
+      "training_device": "cpu",
+      "blocks": 16,
+      "machines": 128,
+      "base": 3300000,
+      "stride": 100,
+      "smoke_base": 3299800,
+      "smoke_machines": 16,
+      "timing_base": 3299900,
+      "limit_seconds": 5400,
+      "checkpoint_timeout_seconds": 1500,
+      "cuda_allocator_bytes": 2147483648
+    },
+    "versions": {
+      "python": "3.12.3",
+      "numpy": "2.3.5",
+      "torch": "2.16.0+cu132",
+      "cuda": "13.2",
+      "device": "NVIDIA GeForce RTX 4090"
+    },
+    "commit": "a72a3a4a6eeab89e770906f501736038e8255194",
+    "bank": "7cfe98d7d622528e35b037d793895fe34c85de544b2cccde9ffbdc7f7f51d7d5",
+    "reference": "a6066fb990697ecb43a009b097bf040923f927b88c798f7cb3cb8e11bc0ae9d1",
+    "code": "d3799b11dd50e25dc6f870e4ceb86517ef64c32fb7e8d5fbcdd14d661f3abaf3",
+    "scientist_code": "526792c0c0d3610e54fba5aaa21266eef28462566f1929dab7c900777b8d3925",
+    "scientist_reference": "5b3c8f95abe4ea5d7009538a1e2c47551c53df11a263260dad81ff03fea2e82b",
+    "cumulative_code": "f25a647fc24dd2d662090458857c36d03e3e4848413fc4ef50293879b0219d83",
+    "cumulative_reference": "87a1361ad56758da7b6eb8c8cbc933222e9e72d5e6941f8de13571c49ee8b72a",
+    "archive_code": "eff9891a33486722b05319ea54ed4f3e82fa010e4d6e7f19158786ffd51fc785",
+    "archive_reference": "5c432e22e852ae410bf305c963077a24e725689843e3f456cf5eb4d0633b437a",
+    "batch_code": "d79ecd2031f768a6527e1c3d3984172f061dace9c5f245b550b66bc988830f66",
+    "batch_reference": "ba81d69d220ff34e861fb6039380a92162df04edd933732907b35a922f7bb72c"
+  },
+  "cuda_cpu_comparisons": 10512,
+  "parity_comparisons": 10512,
+  "smoke_digest": "7e1c2cfd4efa4ddf3f532bdf86e7a8636681b5ab1019631980a557fcb9cb194e",
+  "timing_digest": "d1ff74998cd861c4374d11c2cb0331f3b906a1ad2bd69197b13e7f62d846ff8f",
+  "timing_seconds": 0.362011896,
+  "timing_cpu_seconds": 0.361740255,
+  "phase_seconds": {
+    "fit": 0.35596682,
+    "planning": 0.001943357,
+    "other": 0.003784883
+  },
+  "elapsed_seconds": 1.870417,
+  "process_cpu_seconds": 0.9148,
+  "machines_per_second": 353.58,
+  "estimated_full_seconds": 15,
+  "resources": {
+    "host_peak_bytes": 874618880,
+    "cuda_reserved_peak_bytes": 25165824
+  }
+}
