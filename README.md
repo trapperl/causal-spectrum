@@ -4,6 +4,8 @@
 
 ## Binary Causal Spectrum
 
+The [reuse experiment](binary/REUSE.md) asks when old discoveries help with new problems. On 300 fresh simulated tasks, learning when to reuse previous rules recovered 221 exact solutions, compared with 157 for always reusing them and 95 for always starting over. Rare exceptions still caused false beliefs.
+
 The [hypothesis discovery experiment](binary/DISCOVERY.md) asks whether a model can build a new explanation when all three earlier ones fail. The learner constructed exact predictive rules in 477 of 479 structured simulations that required new behavior. The study also covers unstructured readings, randomly generated machines and an effect that stayed hidden until action 17.
 
 The [active experiment](binary/PROBES.md) asks which intervention could tell a real change from a sensor failure. The model learned individual actions and composed two of them in 835 cases where no single action could help. When every available action preserved the ambiguity, the model left the competing explanations open.

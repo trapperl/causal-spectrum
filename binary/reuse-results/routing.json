@@ -1,0 +1,185 @@
+{
+  "cutoff": 3,
+  "totals": {
+    "all": {
+      "cold": {
+        "accepted": 101,
+        "accepted_exact": 95,
+        "correct": 29419,
+        "exact": 95,
+        "n": 300,
+        "queries": 138514,
+        "readings": 2707194,
+        "tests": 38400,
+        "warm": 0,
+        "wrong_accept": 6
+      },
+      "learned": {
+        "accepted": 245,
+        "accepted_exact": 221,
+        "correct": 36862,
+        "exact": 221,
+        "n": 300,
+        "queries": 96607,
+        "readings": 1827147,
+        "tests": 38400,
+        "warm": 209,
+        "wrong_accept": 24
+      },
+      "warm": {
+        "accepted": 180,
+        "accepted_exact": 157,
+        "correct": 33740,
+        "exact": 157,
+        "n": 300,
+        "queries": 91301,
+        "readings": 1715721,
+        "tests": 38400,
+        "warm": 300,
+        "wrong_accept": 23
+      }
+    },
+    "near": {
+      "cold": {
+        "accepted": 4,
+        "accepted_exact": 0,
+        "correct": 8643,
+        "exact": 0,
+        "n": 100,
+        "queries": 50693,
+        "readings": 997353,
+        "tests": 12800,
+        "warm": 0,
+        "wrong_accept": 4
+      },
+      "learned": {
+        "accepted": 76,
+        "accepted_exact": 54,
+        "correct": 12669,
+        "exact": 54,
+        "n": 100,
+        "queries": 39093,
+        "readings": 753753,
+        "tests": 12800,
+        "warm": 98,
+        "wrong_accept": 22
+      },
+      "warm": {
+        "accepted": 76,
+        "accepted_exact": 54,
+        "correct": 12673,
+        "exact": 54,
+        "n": 100,
+        "queries": 39093,
+        "readings": 753753,
+        "tests": 12800,
+        "warm": 100,
+        "wrong_accept": 22
+      }
+    },
+    "pair": {
+      "cold": {
+        "accepted": 23,
+        "accepted_exact": 23,
+        "correct": 9499,
+        "exact": 23,
+        "n": 100,
+        "queries": 47973,
+        "readings": 940233,
+        "tests": 12800,
+        "warm": 0,
+        "wrong_accept": 0
+      },
+      "learned": {
+        "accepted": 99,
+        "accepted_exact": 99,
+        "correct": 12778,
+        "exact": 99,
+        "n": 100,
+        "queries": 17936,
+        "readings": 309456,
+        "tests": 12800,
+        "warm": 99,
+        "wrong_accept": 0
+      },
+      "warm": {
+        "accepted": 99,
+        "accepted_exact": 99,
+        "correct": 12778,
+        "exact": 99,
+        "n": 100,
+        "queries": 17936,
+        "readings": 309456,
+        "tests": 12800,
+        "warm": 100,
+        "wrong_accept": 0
+      }
+    },
+    "unrelated": {
+      "cold": {
+        "accepted": 74,
+        "accepted_exact": 72,
+        "correct": 11277,
+        "exact": 72,
+        "n": 100,
+        "queries": 39848,
+        "readings": 769608,
+        "tests": 12800,
+        "warm": 0,
+        "wrong_accept": 2
+      },
+      "learned": {
+        "accepted": 70,
+        "accepted_exact": 68,
+        "correct": 11415,
+        "exact": 68,
+        "n": 100,
+        "queries": 39578,
+        "readings": 763938,
+        "tests": 12800,
+        "warm": 12,
+        "wrong_accept": 2
+      },
+      "warm": {
+        "accepted": 5,
+        "accepted_exact": 4,
+        "correct": 8289,
+        "exact": 4,
+        "n": 100,
+        "queries": 34272,
+        "readings": 652512,
+        "tests": 12800,
+        "warm": 100,
+        "wrong_accept": 1
+      }
+    }
+  },
+  "training_scores": [
+    29468,
+    34705,
+    36222,
+    36892,
+    36947,
+    36932,
+    36765,
+    36615,
+    36334,
+    35783,
+    35543,
+    35412,
+    34826,
+    34552,
+    34095,
+    34034,
+    33772,
+    33702,
+    33647,
+    33647,
+    33647,
+    33647,
+    33647,
+    33647,
+    33647,
+    33647
+  ]
+}
