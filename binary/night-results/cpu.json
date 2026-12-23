@@ -1,0 +1,129 @@
+{
+  "base": 299800,
+  "digest": "f046a1df079a14c4b02ef8eec553418b001991df5f2f7c6a5429d7cd365f8faf",
+  "episodes_per_seed": 120,
+  "rates": {
+    "standard": {
+      "adaptive": {
+        "answered_accuracy": 0.9260728,
+        "cost_per_episode": 0.2285156,
+        "coverage": 0.5583333,
+        "mean_evidence": 31.6,
+        "search_fraction": 0.2916667
+      },
+      "fixed": {
+        "answered_accuracy": 0.8980035,
+        "cost_per_episode": 0.2645833,
+        "coverage": 0.6,
+        "mean_evidence": 60.0,
+        "search_fraction": 0.4666667
+      },
+      "fixed_24": {
+        "answered_accuracy": 0.807224,
+        "cost_per_episode": 0.278125,
+        "coverage": 0.6416667,
+        "mean_evidence": 24.0,
+        "search_fraction": 0.5
+      },
+      "fixed_48": {
+        "answered_accuracy": 0.8238324,
+        "cost_per_episode": 0.2731771,
+        "coverage": 0.7583333,
+        "mean_evidence": 48.0,
+        "search_fraction": 0.6166667
+      },
+      "fixed_96": {
+        "answered_accuracy": 0.9139747,
+        "cost_per_episode": 0.2558594,
+        "coverage": 0.7416667,
+        "mean_evidence": 96.0,
+        "search_fraction": 0.6083333
+      },
+      "full_search": {
+        "answered_accuracy": 0.8494792,
+        "cost_per_episode": 0.2598958,
+        "coverage": 1.0,
+        "mean_evidence": 96.0,
+        "search_fraction": 1.0
+      },
+      "memory": {
+        "answered_accuracy": 0.9103125,
+        "cost_per_episode": 0.2587891,
+        "coverage": 0.4166667,
+        "mean_evidence": 21.4,
+        "search_fraction": 0.0
+      },
+      "trust": {
+        "answered_accuracy": 0.5342448,
+        "cost_per_episode": 0.4657552,
+        "coverage": 1.0,
+        "mean_evidence": 0.0,
+        "search_fraction": 0.0
+      }
+    },
+    "stress": {
+      "adaptive": {
+        "answered_accuracy": 0.7079327,
+        "cost_per_episode": 0.3474935,
+        "coverage": 0.65,
+        "mean_evidence": 32.5,
+        "search_fraction": 0.3583333
+      },
+      "fixed": {
+        "answered_accuracy": 0.6856519,
+        "cost_per_episode": 0.3911458,
+        "coverage": 0.775,
+        "mean_evidence": 60.0,
+        "search_fraction": 0.7416667
+      },
+      "fixed_24": {
+        "answered_accuracy": 0.6674107,
+        "cost_per_episode": 0.3697917,
+        "coverage": 0.8166667,
+        "mean_evidence": 24.0,
+        "search_fraction": 0.75
+      },
+      "fixed_48": {
+        "answered_accuracy": 0.6797633,
+        "cost_per_episode": 0.3829427,
+        "coverage": 0.8583333,
+        "mean_evidence": 48.0,
+        "search_fraction": 0.8
+      },
+      "fixed_96": {
+        "answered_accuracy": 0.7032752,
+        "cost_per_episode": 0.4091146,
+        "coverage": 0.8666667,
+        "mean_evidence": 96.0,
+        "search_fraction": 0.7916667
+      },
+      "full_search": {
+        "answered_accuracy": 0.7240885,
+        "cost_per_episode": 0.3852865,
+        "coverage": 1.0,
+        "mean_evidence": 96.0,
+        "search_fraction": 1.0
+      },
+      "memory": {
+        "answered_accuracy": 0.7376078,
+        "cost_per_episode": 0.3326497,
+        "coverage": 0.4833333,
+        "mean_evidence": 28.9,
+        "search_fraction": 0.0
+      },
+      "trust": {
+        "answered_accuracy": 0.6714844,
+        "cost_per_episode": 0.3285156,
+        "coverage": 1.0,
+        "mean_evidence": 0.0,
+        "search_fraction": 0.0
+      }
+    }
+  },
+  "search": {
+    "299800": "ea71e96ca759edc4f322cd025f01af9208282893e46f8e76a4ede799f01e1de2",
+    "299810": "97bd9b16f81df21820e7c78784e3b3f36dceb0c1e46fbbda61e0079878440250",
+    "299820": "12ff28430c4d357ced9de27c933010e1cb3468ea89f56153f7fb1ef7298ddcf9",
+    "299830": "2d6769f8178da18728fa3bca0125d37307094618ee1742aea725a7ed663f1a15"
+  }
+}
