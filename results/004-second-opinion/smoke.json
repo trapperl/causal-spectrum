@@ -1,0 +1,76 @@
+{
+  "identity": {
+    "settings": {
+      "study": "004",
+      "profile": "overnight",
+      "device": "cuda",
+      "size": "full",
+      "candidate_count": 96190,
+      "episodes_per_seed": 61440,
+      "blocks": 640,
+      "base": 500000,
+      "stride": 100,
+      "layout": [
+        4,
+        2,
+        4,
+        2
+      ],
+      "phases": [
+        "train",
+        "dev",
+        "standard",
+        "stress"
+      ],
+      "offsets": [
+        0,
+        10,
+        20,
+        30
+      ],
+      "smoke_base": 499800,
+      "smoke_offsets": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "timing_base": 499900,
+      "limit_seconds": 32400,
+      "checkpoint_timeout_seconds": 1500
+    },
+    "versions": {
+      "python": "3.12.3",
+      "numpy": "2.3.5",
+      "torch": "2.16.0+cu132",
+      "cuda": "13.2",
+      "device": "NVIDIA GeForce RTX 4090"
+    },
+    "commit": "f91c3838f3775bb0e4446f5bb035167877935eba",
+    "bank": "7cfe98d7d622528e35b037d793895fe34c85de544b2cccde9ffbdc7f7f51d7d5",
+    "reference": "a6066fb990697ecb43a009b097bf040923f927b88c798f7cb3cb8e11bc0ae9d1",
+    "code": "d3799b11dd50e25dc6f870e4ceb86517ef64c32fb7e8d5fbcdd14d661f3abaf3",
+    "opinion_code": "12a545601f2ac084c4676b936380dfaaa6a42879cad08ecf225e74d0f859bc9c",
+    "opinion_reference": "cba7fd8cc0f6da5c661ed823276db74d6ffbc76b5db77a71feedd370ee0419f9"
+  },
+  "status": "ready",
+  "smoke_digest": "9bbbfc228d1f4bc2c8130c14722906c537c6c933bc71b808077d16165f104a20",
+  "parity_prefixes": 5760,
+  "cuda_cpu_prefixes": 5760,
+  "timing_seconds": 39.8097,
+  "timing_digest": "de1889d7a9ac4f88763ba603be9b56604bf92803af1626073cc725757463f1be",
+  "phase_seconds": {
+    "primary": 9.4218,
+    "secondary": 9.7832,
+    "standard": 14.3466,
+    "stress": 6.2579
+  },
+  "episodes_per_second": 18520.13,
+  "estimated_full_seconds": 29620,
+  "resources": {
+    "host_peak_bytes": 1097900032,
+    "cuda_reserved_peak_bytes": 341835776
+  }
+}
