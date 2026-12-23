@@ -1,0 +1,57 @@
+{
+  "status": "ready",
+  "identity": {
+    "settings": {
+      "study": "026",
+      "profile": "overnight",
+      "device": "cuda",
+      "training_device": "cpu",
+      "blocks": 16,
+      "machines": 256,
+      "base": 2800000,
+      "stride": 100,
+      "smoke_base": 2799800,
+      "smoke_machines": 16,
+      "timing_base": 2799900,
+      "limit_seconds": 5400,
+      "checkpoint_timeout_seconds": 1500,
+      "cuda_allocator_bytes": 2147483648
+    },
+    "versions": {
+      "python": "3.12.3",
+      "numpy": "2.3.5",
+      "torch": "2.16.0+cu132",
+      "cuda": "13.2",
+      "device": "NVIDIA GeForce RTX 4090"
+    },
+    "commit": "757a444d3a04435a8e33ac1c0187bcbd0f56a165",
+    "bank": "7cfe98d7d622528e35b037d793895fe34c85de544b2cccde9ffbdc7f7f51d7d5",
+    "reference": "a6066fb990697ecb43a009b097bf040923f927b88c798f7cb3cb8e11bc0ae9d1",
+    "code": "d3799b11dd50e25dc6f870e4ceb86517ef64c32fb7e8d5fbcdd14d661f3abaf3",
+    "scientist_code": "526792c0c0d3610e54fba5aaa21266eef28462566f1929dab7c900777b8d3925",
+    "scientist_reference": "5b3c8f95abe4ea5d7009538a1e2c47551c53df11a263260dad81ff03fea2e82b",
+    "cumulative_code": "f25a647fc24dd2d662090458857c36d03e3e4848413fc4ef50293879b0219d83",
+    "cumulative_reference": "87a1361ad56758da7b6eb8c8cbc933222e9e72d5e6941f8de13571c49ee8b72a",
+    "archive_code": "eff9891a33486722b05319ea54ed4f3e82fa010e4d6e7f19158786ffd51fc785",
+    "archive_reference": "5c432e22e852ae410bf305c963077a24e725689843e3f456cf5eb4d0633b437a"
+  },
+  "cuda_cpu_comparisons": 110000,
+  "parity_comparisons": 110000,
+  "smoke_digest": "4cef0b26903767d5a0914ae0fc9c7dbfa1c0cf2f1e73810978109bc3e6397f14",
+  "timing_digest": "ef2ddf7488dc86890d5ee123af44d0a6016ce7943c7d0fb3047a658a8a2772cc",
+  "timing_seconds": 0.474545853,
+  "timing_cpu_seconds": 0.473103504,
+  "phase_seconds": {
+    "fit": 0.327089324,
+    "planning": 0.014866157,
+    "other": 0.131785057
+  },
+  "elapsed_seconds": 1.688538,
+  "process_cpu_seconds": 0.732292,
+  "machines_per_second": 539.463,
+  "estimated_full_seconds": 18,
+  "resources": {
+    "host_peak_bytes": 892612608,
+    "cuda_reserved_peak_bytes": 184549376
+  }
+}
