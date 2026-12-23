@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mystery Machine · Causal Spectrum</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:light;--ink:#182324;--sub:#506064;--muted:#687878;--orange:#ff672d;--edge:#d1d9d7;--teal:#007a69;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+body{margin:0;background:#f3f5f3;color:var(--ink);font:16px/1.42 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+h1,h2,p{margin:0}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer;touch-action:manipulation}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:9px;padding:10px 15px;background:white;border:1px solid #c9d2cf;font-size:14px;font-weight:600;box-shadow:0 1px 2px #152a2810;white-space:nowrap}
+button:hover{border-color:#6c8280}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #1589cc;outline-offset:3px}button:active{transform:translateY(1px)}svg{vertical-align:middle}
+.nav{border-bottom:1px solid var(--edge);background:#fbfcfb}.wrap{max-width:1232px;margin:auto;padding:0 32px}.bar,.brand,.tools,.row,.top,.spread,.actions,.tabs,.line,.playback{display:flex;align-items:center;gap:10px}.bar,.spread,.top{justify-content:space-between}
+.bar{height:70px}.brand{font-weight:740;letter-spacing:-.55px;font-size:19px}.brand svg{width:36px;height:36px}.line{border-left:1px solid var(--edge);padding-left:17px;margin-left:9px}
+.meta,.eyebrow,.plate,.micro{font:600 12px/1.3 var(--mono);letter-spacing:1.3px;text-transform:uppercase}.meta{color:var(--sub)}.lite{background:transparent;border:0;box-shadow:none;padding:9px 10px}.lite:hover{background:#e6ebe9}.tools{gap:5px}
+.top{padding:29px 0 24px;align-items:flex-end}h1{font-size:clamp(34px,4vw,47px);letter-spacing:-2px;line-height:1.12}.sub{color:var(--sub);margin-top:7px}.playback{gap:8px;flex-shrink:0}.primary{background:var(--orange);color:#281a12;border-color:#ea5b26;min-width:108px}.primary:hover{background:#ff8249}.icon{width:43px;height:43px;padding:0}.speed{font-family:var(--mono);min-width:61px}
+.grid{display:grid;grid-template-columns:minmax(0,1.58fr) minmax(340px,1fr);gap:20px;align-items:stretch}
+.console{position:relative;padding:26px 32px 28px;border-radius:21px;background:linear-gradient(128deg,#414748,#2a3134 59%,#363e40);border:1px solid #1c2426;box-shadow:inset 0 2px 1px #ffffff40,inset 0 -5px 0 #11181b99,0 6px 10px #29343721;color:#eef4f0;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.console:before{content:"";position:absolute;inset:0;border-radius:20px;background:repeating-linear-gradient(0deg,transparent 0 2px,#fff1 2px 3px);opacity:.23;pointer-events:none;z-index:-1}
+.screw{position:absolute;width:11px;height:11px;background:linear-gradient(#889193,#444c50);border-radius:50%;box-shadow:0 1px 2px #111,inset 0 1px #acb5b5}.screw:after{content:"";position:absolute;inset:5px 1px;background:#222a2b;transform:rotate(-39deg)}
+.plate{color:#bfc9c9;letter-spacing:1.45px}.mini{font:13px var(--mono);color:#c8d2d2}.led{height:9px;width:9px;display:inline-block;background:#7df2bd;border-radius:50%;box-shadow:0 0 9px #5affba;vertical-align:1px;margin-right:6px}
+.readout{display:grid;grid-template-columns:1fr 108px;gap:14px}.scope,.num{background:#0b191b;border:3px solid #151a1b;box-shadow:inset 1px 3px 12px #0008,0 2px 1px #ffffff22;border-radius:10px;overflow:hidden}
+.scope{background-color:#0c2224;background-image:linear-gradient(#53837d22 1px,transparent 1px),linear-gradient(90deg,#53837d22 1px,transparent 1px);background-size:20px 20px;display:flex;align-items:center;padding:6px 8px}
+.scope svg{width:100%;height:111px;overflow:visible}.num{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px}.num .micro{color:#c2cec8;font-size:11px}.num svg{height:65px;width:82px;filter:drop-shadow(0 0 4px #ff88332e)}
+.outputs{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}.lights,.switches,.keys,.fore{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;align-items:center;justify-items:center;gap:6px}
+.bulb{display:block;width:clamp(32px,3.6vw,44px);aspect-ratio:1;border-radius:50%;border:4px solid #172022;background:radial-gradient(ellipse at 39% 21%,#ccc2a766 0,#634127 19%,#352820 62%,#594339);box-shadow:0 2px 0 #6b7374,0 -1px 0 #121818,inset 0 1px 3px #000;transition:background .17s}
+.bulb.on{background:radial-gradient(ellipse at 42% 34%,#fffce7 1%,#ffe492 20%,#ffad26 56%,#ed6813);box-shadow:0 0 24px #ffa91b8f,0 0 8px #ffaf2d88,inset 0 -2px 4px #dd6708,0 2px 0 #858078}
+.lab{font:600 12px var(--mono);letter-spacing:1px;color:#d5dcdc;text-align:center;margin:10px 0 0}.racklabel{display:flex;align-items:center;gap:10px;margin:0 0 13px;color:#c4cecf;font:600 12px var(--mono);letter-spacing:1.25px;text-transform:uppercase}.racklabel:after{content:"";height:1px;background:#ffffff28;flex:1}
+.fore{background:#1e2729;border:1px solid #465153;border-radius:9px;padding:9px 8px;box-shadow:inset 0 2px 4px #0003}.fore span{font:23px var(--mono);color:#9aadae}.fore .def{color:#8cedc0}.forecast{display:flex;justify-content:space-between;align-items:center;min-height:26px;font:13px var(--mono);color:#daece7}
+.controls{display:grid;grid-template-columns:1fr 1.26fr;gap:24px;border-top:1px solid #1e2425;box-shadow:inset 0 1px #ffffff21;padding-top:19px}
+.switch{width:100%;background:none;border:0;padding:0;display:block;box-shadow:none}.lever{display:block;width:30px;height:53px;margin:auto;border-radius:8px;border:3px solid #1b2122;background:linear-gradient(90deg,#101416,#242c2e 45%,#101616);box-shadow:0 1px #697375,inset 0 2px 4px #0009;position:relative}
+.lever:before{content:"";position:absolute;inset:3px;background:linear-gradient(90deg,#999e9c,#f1f1e8 45%,#989f9b);height:22px;top:22px;border-radius:4px;box-shadow:0 2px 3px #000a,inset 0 -4px #767f7e,inset 0 2px white;transition:top .1s}
+.switch[aria-pressed=true] .lever:before{top:3px}.switch[aria-pressed=true] .lever{background:linear-gradient(#161e21 50%,#00806f)}
+.key{width:100%;max-width:70px;height:54px;background:linear-gradient(135deg,#faf8ef,#ccd1ca);border:3px solid #141a1c;box-shadow:inset 0 -6px #969e99,inset 0 2px white,0 3px 4px #0007,0 1px #ffffff66;color:#232c2d;font:700 22px var(--mono);border-radius:11px;padding:0 0 4px}
+.key.armed{background:linear-gradient(135deg,#ff9856,#ff6027);box-shadow:inset 0 -6px #be471f,inset 0 2px #ffb689,0 0 12px #ff6c3044}.key.hit{transform:translateY(3px);box-shadow:inset 0 -2px #933a18}.key:hover,.switch:hover .lever{border-color:#99e9cc}
+.consoleFoot{display:flex;align-items:center;justify-content:space-between;border-radius:6px;gap:8px;color:#d2dada;font:13px var(--mono);min-height:22px}.consoleFoot strong{color:#ffa571;font-weight:600}
+.card{background:white;border:1px solid var(--edge);border-radius:18px;box-shadow:0 2px 3px #22353307;padding:22px 24px;min-width:0}
+h2{font-size:20px;letter-spacing:-.55px}.badge{font:600 12px var(--mono);letter-spacing:.45px;border-radius:6px;padding:5px 8px;color:var(--teal);background:#e0f5ee;text-transform:uppercase}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid #e0e6e3;padding:20px 0 15px;gap:8px}.stat b{display:block;font:600 26px/1.2 var(--mono);letter-spacing:-1px}.stat span{display:block;font-size:13px;color:var(--sub);margin-top:3px}
+.map{display:grid;grid-template-columns:24px repeat(4,1fr);gap:5px;align-items:center;margin:12px 0}.map label{font:600 13px var(--mono);color:var(--sub);text-align:center}.cell{padding:0;height:32px;border:1px solid transparent;border-radius:5px;background:#eef2f1;font:600 14px var(--mono);box-shadow:none;position:relative}
+.cell[data-c="1"]{background:#d8eee9}.cell[data-c="2"]{background:#a3ded0}.cell[data-c="3"]{background:#62c1ae}.cell[data-c="4"]{background:#087b68;color:white}.cell.focus{outline:2px solid #182324;outline-offset:1px}.cell.warn{outline:2px solid var(--orange)}.details{font-size:14px;min-height:42px;color:#445957}.details b{color:#132c26}.legend{font:12px var(--mono);color:#516462}
+.insight{margin-top:13px;padding:12px 14px;background:#f1f6f4;border-radius:10px;font-size:14px;color:#344947;min-height:82px}.insight b{color:#152b28;display:block;margin-bottom:4px}
+.actions{margin-top:17px;gap:8px;flex-wrap:wrap}.actions button{flex:1;min-width:fit-content}
+.lower{margin:20px 0;grid-template-columns:minmax(0,1.58fr) minmax(340px,1fr)}.small{font-size:14px;color:var(--sub)}.record{display:grid;grid-template-columns:48px 1fr;gap:6px;padding:12px 0;border-top:1px solid #e7ecea;font-size:14px}.record:first-child{border:0}.record b{font:600 14px/1.5 var(--mono);color:#415651}.record.warn{color:#a33610}.record.win{color:#00695c}#log{max-height:258px;overflow:auto;margin-top:10px}
+.bubble{font-size:15px;padding:10px 0;white-space:pre-line;overflow-wrap:anywhere}.bubble.user{font-weight:600;color:#007662}#answers{max-height:212px;overflow:auto;margin:8px 0}.ask{display:flex;gap:7px;margin-top:10px}input,select{padding:10px;border:1px solid #b9c9c7;min-width:0;border-radius:8px;background:white}.ask input{flex:1;width:100px}.ask button{background:#213634;color:white}.chips{display:flex;gap:6px;flex-wrap:wrap}.chips button{font-size:13px;border-radius:20px;padding:6px 10px;font-weight:500}
+dialog{border:1px solid var(--edge);border-radius:18px;max-width:min(510px,94vw);padding:24px;color:inherit;box-shadow:0 15px 75px #11232733}dialog::backdrop{background:#10202075}dialog p{margin:13px 0}dialog .spread{margin-bottom:12px}dialog .close{font-size:23px;line-height:1;padding:5px 10px}dialog code{font:14px var(--mono);overflow-wrap:anywhere}
+#summary{background:#f1f6f4;border-radius:10px;white-space:pre-line;line-height:1.6;padding:15px;margin:15px 0}progress{width:100%;accent-color:#00866d}
+footer{padding:0 0 35px;font-size:13px;color:var(--sub)}
+@media(max-width:1020px){.wrap{padding:0 19px}.console{padding:26px 22px}.grid{grid-template-columns:1.4fr 1fr;gap:13px}.card{padding:18px}.top{align-items:flex-start;flex-wrap:wrap}.controls,.outputs{gap:12px}.line{display:none}.actions button{font-size:13px;padding:10px}.top .sub{max-width:450px}}
+@media(max-width:815px){.grid{grid-template-columns:1fr}.wrap{max-width:700px}.line{display:none}.bar{height:60px}.brand{font-size:17px}.brand svg{width:30px}.top{padding:20px 0 16px}.tools{gap:1px}.tools button{padding:9px}.playback{width:100%;justify-content:space-between}.playback button{flex:auto}.playback .icon{flex:none}.sub{font-size:15px}.actions{margin:12px 0 4px}.console{gap:16px}.readout{grid-template-columns:1fr 92px}.num svg{height:54px;width:74px}.scope svg{height:85px}}
+@media(max-width:475px){.wrap{padding:0 11px}.brand{font-size:16px;gap:6px}.brand svg{width:27px}.tools button{font-size:13px;padding:7px}.playback{gap:5px}.playback button{padding:9px;min-width:0}.playback .primary{min-width:89px}.console{padding:22px 16px 24px;gap:14px}.console .plate,.micro{font-size:11px}.scope svg{height:78px}.keys,.lights,.switches,.fore{gap:3px}.key{font-size:18px;height:48px;border-width:2px}.lever{height:47px;width:26px}.lever:before{height:19px;top:20px}.racklabel{font-size:10px;letter-spacing:1px}.consoleFoot{font-size:12px}.controls{gap:11px}.lab{font-size:11px}.bulb{border-width:3px;width:29px}.card{padding:17px}.mini{font-size:12px}.num svg{width:66px}.bar .tools svg{display:none}.readout{gap:8px;grid-template-columns:1fr 79px}.fore{padding:6px}.fore span{font-size:21px}.top{gap:13px}h1{font-size:32px}.brand{letter-spacing:-.7px}.tools{gap:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<nav class="nav"><div class="wrap bar">
+<div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#1a2a2b"/><path d="M7 21v-6m5 12V9m6 14V5m6 23V11m5 10v-5" fill="none" stroke="#ff7b3a" stroke-linecap="round" stroke-width="2.8"/></svg>Causal Spectrum <span class="line meta">Experiment 009</span></div>
+<div class="tools"><button class="lite" id="guide">How it works</button><button id="gpu"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 9h3l2-6 4 10 2-5h3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>GPU monitor</button></div>
+</div></nav>
+<main class="wrap">
+<section class="top"><div><h1>Mystery Machine</h1><p class="sub">Watch a learner discover what each button does to the lights.</p></div>
+<div class="playback"><button id="new" title="Start a fresh machine">New machine</button><button class="speed" id="speed" title="Change speed">1×</button><button id="step"><svg viewBox="0 0 16 16" width="15" height="15"><path fill="currentColor" d="M2 2v12l9-6zm10 0h2v12h-2z"/></svg>Step</button><button class="primary" id="play">Pause</button></div></section>
+<div class="grid">
+<section class="console" aria-label="Interactive control panel">
+<i class="screw" style="top:10px;left:10px"></i><i class="screw" style="top:10px;right:10px"></i><i class="screw" style="bottom:12px;left:10px"></i><i class="screw" style="bottom:12px;right:10px"></i>
+<div class="spread"><span class="plate"><i class="led" id="led"></i><span id="status">Auto</span></span><span class="mini" id="serial"></span></div>
+<div class="readout"><div class="scope"><svg id="trace" viewBox="0 0 400 104" role="img" aria-label="Recent lamp states"></svg></div><div class="num"><div class="micro">Output</div><svg id="number" viewBox="0 0 78 62" role="img"></svg></div></div>
+<div class="outputs">
+<div><div class="racklabel">Lamps</div><div class="lights" id="lamps"></div></div>
+<div><div class="racklabel">Next lamp state</div><div class="fore" id="forecast"></div><div class="forecast" id="anticipate"></div></div>
+</div>
+<div class="controls"><div><div class="racklabel">Input switches</div><div class="switches" id="switches"></div></div><div><div class="racklabel">Push buttons</div><div class="keys" id="keys"></div></div></div>
+<div class="consoleFoot"><span id="upnext"></span><strong id="pressNo"></strong></div>
+</section>
+<section class="card">
+<div class="spread"><h2>Learning progress</h2><span class="badge" id="phase">Exploring</span></div>
+<div class="stats"><div class="stat"><b id="steps">0</b><span>Presses</span></div><div class="stat"><b id="learned">0/16</b><span>Rules found</span></div><div class="stat"><b id="coverage">0%</b><span>Predictable</span></div></div>
+<div class="spread" style="margin-top:17px"><span class="meta">Rule map</span><span class="legend">Candidates left</span></div>
+<div class="map" id="map"></div><div class="details" id="detail"></div>
+<div class="insight"><b id="reasonHead"></b><span id="reason"></span></div>
+</section>
+</div>
+<div class="actions"><button id="goal">Try a goal</button><button id="drift">Change a hidden rule</button><button id="restart">Restart from memory</button><button id="reset">Forget rules</button></div>
+<div class="grid lower">
+<section class="card"><div class="spread"><h2>Experiment log</h2><button class="lite" id="export">Save log</button></div><div id="log"></div></section>
+<section class="card"><div class="spread"><h2>Ask the learner</h2><span class="badge" id="mode">Local rules</span></div>
+<div id="answers" role="log"></div>
+<div class="chips"><button>Why this press?</button><button>What changed?</button><button>Explain A1</button></div>
+<form class="ask" id="ask"><input placeholder="Ask about the machine…" aria-label="Ask the learner" id="question" maxlength="2000" required><button>Ask</button></form></section></div>
+<footer class="spread"><span id="storage"></span><span>Live browser simulation</span></footer>
+</main>
+<dialog id="modal"><div class="spread"><h2 id="title"></h2><button class="lite close" aria-label="Close dialog">×</button></div><div id="content"></div></dialog>
+<script id="engine">
+'use strict';
+// Only Rig has access to the hidden wiring. Observer gets (press, toggle mask).
+const names = 'ABCD', pairs=[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];
+const bit=(x,i)=>(x>>>i)&1, four=[0,1,2,3];
+const codes=Array.from(new Set(pairs.flatMap(([u,v])=>
+  Array.from({length:16},(_,f)=>{
+    let h=0;
+    for(let x=0;x<16;x++)h|=bit(f,bit(x,u)+2*bit(x,v))<<x;
+    return h;
+  })))).sort((a,b)=>a-b);
+const maskAt=(row,x)=>row.reduce((s,c,i)=>s|(bit(c,x)<<i),0);
+const listBits=(x,prefix)=>four.filter(i=>bit(x,i)).map(i=>prefix+(i+1)).join(', ')||'none';
+function describe(code){
+  const dep=four.filter(i=>Array.from({length:16},(_,x)=>bit(code,x)!==bit(code,x^(1<<i))).some(Boolean));
+  if(!dep.length)return code?'Always toggles':'Never toggles';
+  const [a,b]=dep.map(i=>'S'+(i+1));
+  if(!b)return 'Toggle if '+a+' is '+(bit(code,0)?'off':'on');
+  const on=[];
+  for(let j=0;j<4;j++)if(bit(code,(bit(j,0)<<dep[0])|(bit(j,1)<<dep[1])))on.push(j);
+  if(on.length===2)return 'Toggle if '+a+' and '+b+(on.includes(0)?' match':' differ');
+  const p=on.length===1?on[0]:four.find(j=>!on.includes(j));
+  return (on.length===1?'Toggle if ':'Toggle unless ')+a+' is '+(bit(p,0)?'on':'off')+' and '+b+' is '+(bit(p,1)?'on':'off');
+}
+function rng(seed){
+  let s=seed>>>0;
+  return n=>{s=(Math.imul(1664525,s)+1013904223)>>>0;return Math.floor((s/4294967296)*n)};
+}
+class Rig{
+  constructor(seed, wiring){
+    const draw=rng(seed);
+    this.wiring=wiring||four.map(()=>four.map(()=>codes[draw(codes.length)]));
+    this.lamps=0;
+  }
+  press(action){
+    const delta=maskAt(this.wiring[action>>4],action&15);
+    this.lamps ^= delta;
+    return delta;
+  }
+  change(i){this.wiring[i>>2][i&3]^=65535}
+  challenge(){
+    for(let x=0;x<16;x++){
+      const one=this.wiring.map(row=>maskAt(row,x));
+      for(const [a,b] of pairs){
+        const target=one[a]^one[b];
+        if(target&&!one.includes(target))return {x,target};
+      }
+    }
+    return null;
+  }
+}
+class Observer{
+  constructor(data){
+    this.pools=data?data.pools:Array.from({length:16},()=>codes.slice());
+    this.step=data?data.step:0;
+  }
+  inspect(action){
+    const base=action&48, x=action&15;
+    let known=0,pred=0,score=0;
+    const votes=four.map(i=>{
+      const pool=this.pools[(base>>2)+i];
+      const n=pool.length, yes=pool.reduce((s,c)=>s+bit(c,x),0);
+      if(!yes||yes===n)known|=1<<i;
+      if(yes===n)pred|=1<<i;
+      score+=yes*(n-yes);
+      return [yes,n];
+    });
+    return {action,known,pred,score,votes};
+  }
+  choose(){
+    let best=this.inspect(0);
+    for(let a=1;a<64;a++){
+      const h=this.inspect(a);
+      if(h.score>best.score)best=h;
+    }
+    return best.score?best:this.inspect((this.step%4)*16+((this.step>>2)%16));
+  }
+  learn(action,actual){
+    const offset=(action>>4)*4;
+    let conflict=0,removed=0;
+    for(let i=0;i<4;i++){
+      const fits=c=>bit(c,action&15)===bit(actual,i),pool=this.pools[offset+i];
+      const next=pool.filter(fits);
+      if(!next.length)conflict|=1<<i;
+      else removed+=pool.length-next.length;
+      this.pools[offset+i]=next.length?next:codes.filter(fits);
+    }
+    this.step++;
+    return {conflict,removed};
+  }
+  solved(){return this.pools.filter(p=>p.length===1).length}
+  plan(x,target){
+    const forecasts=four.map(b=>this.inspect(b*16+x));
+    return pairs.find(([a,b])=>forecasts[a].known===15&&forecasts[b].known===15&&
+      (forecasts[a].pred^forecasts[b].pred)===target)||null;
+  }
+  coverage(){
+    let k=0;
+    for(let a=0;a<64;a++)for(let i=0,m=this.inspect(a).known;i<4;i++)k+=bit(m,i);
+    return k;
+  }
+}
+</script>
+<script>
+const $=id=>document.getElementById(id), localHost=['localhost','127.0.0.1'].includes(location.hostname);
+const storageKey='causal-spectrum.009.v1',pad=n=>String(n).padStart(2,'0');
+const showBits=(x,k=15)=>four.map(i=>bit(k,i)?bit(x,i):'?').join('');
+let rig,mind,seed,records,series,changes,restarts,chosen,inspectCell,override;
+let playing=false,timer=null,pending=null,speed=1,model=null,chat=[],monitor=null,chatEpoch=0;
+function remember(){
+  try{
+    localStorage.setItem(storageKey,JSON.stringify({seed,rig,mind,records,series,changes,restarts}));
+    $('storage').textContent='Memory saved in this browser';
+  }catch{$('storage').textContent='Memory lasts until this tab closes'}
+}
+function note(text,kind=''){
+  records.unshift({step:mind.step,text,kind});records.length=Math.min(120,records.length);
+}
+function fresh(number,retain=false){
+  seed=number;
+  if(!retain)rig=new Rig(seed);
+  mind=new Observer();series=[rig.lamps];records=[];changes=0;restarts=0;
+  inspectCell=null;override=null;chat=[];chatEpoch++;
+  $('answers').replaceChildren();
+  note('Ready. Each button has four unknown lamp rules. Each rule starts with 70 candidates.');
+  say('assistant','Ask why I chose a test, or select any cell in the rule map to inspect my evidence.');
+}
+function restore(){
+  try{
+    const data=JSON.parse(localStorage.getItem(storageKey));
+    if(!data||data.mind.pools.length!==16||!data.mind.pools.every(p=>p.length&&p.every(v=>codes.includes(v))))return false;
+    fresh(data.seed);rig=new Rig(seed,data.rig.wiring);rig.lamps=data.rig.lamps;
+    mind=new Observer(data.mind);records=data.records;series=data.series;
+    changes=data.changes;restarts=data.restarts;note('Restored the previous machine and candidate rules. Press Play to continue.');
+    return true;
+  }catch{return false}
+}
+function reloadMind(){
+  mind=new Observer(JSON.parse(JSON.stringify(mind)));restarts++;
+  note('Memory restored. '+mind.solved()+' rules identified and '+(16-mind.solved())+' still open.','win');
+}
+function rewire(){
+  const id=rng(seed+Math.imul(changes+1,6791))(16);
+  rig.change(id);changes++;
+  note('The simulator changed one hidden rule. The learner received no alert.','warn');
+}
+function rules(i){
+  const p=mind.pools[i],name=names[i>>2]+' / L'+(1+(i&3));
+  if(p.length===1)return name+' · '+describe(p[0])+'.';
+  let uncertain=0, first=-1;
+  for(let x=0;x<16;x++)if(!p.every(c=>bit(c,x)===bit(p[0],x))){uncertain++;if(first===-1)first=x}
+  return name+' · '+p.length+' rules fit. They disagree on '+uncertain+' of 16 inputs. Try '+showBits(first)+' in S1–S4 order.';
+}
+function reasoning(h){
+  if(override!==null)return 'You set the controls. I will compare the lamps I can predict with the next reading.';
+  if(!h.score)return 'All rules have one candidate. I am checking each button in turn for changes.';
+  const i=h.votes.map(([y,n])=>y*(n-y));
+  const j=i.indexOf(Math.max(...i)), [yes,n]=h.votes[j];
+  return 'This test separates the most competing rules. For L'+(j+1)+', '+yes+' predict a toggle and '+(n-yes)+' predict no change.';
+}
+function getNext(){
+  return override===null?mind.choose():mind.inspect(override);
+}
+const paths=['M8 4h22','M33 7v21','M33 34v21','M8 58h22','M5 34v21','M5 7v21','M8 31h22'];
+function readout(){
+  const strokes=['abcdef','bc','abdeg','abcdg','bcfg','acdfg','acdefg','abc','abcdefg','abcdfg'];
+  $('number').innerHTML=pad(rig.lamps).split('').map((d,i)=>'<g transform="translate('+i*39+' 0)">'+paths.map((p,j)=>
+    '<path d="'+p+'" stroke-width="5" stroke="'+(strokes[+d].includes('abcdefg'[j])?'#ffac55':'#312d27')+'"/>').join('')+'</g>').join('');
+  $('number').setAttribute('aria-label','Output '+rig.lamps);
+  $('trace').innerHTML=four.map(i=>{
+    const row=series.slice(-25),y=j=>22+i*24-14*bit(row[j],i);
+    let d='M'+(390-(row.length-1)*14)+' '+y(0);
+    for(let j=1;j<row.length;j++)d+='h14V'+y(j);
+    const col=['#77eec2','#6de1db','#a1d8ff','#ffc17c'][i];
+    return '<text x="4" y="'+(20+24*i)+'" fill="'+col+'" font-size="13" font-family="monospace">L'+(i+1)+'</text>'+
+      '<path stroke="'+col+'" opacity=".17" d="M34 '+(22+i*24)+'H390"/>'+
+      '<path d="'+d+'" stroke="'+col+'" stroke-width="2" fill="none"/>'+
+      '<circle cx="390" cy="'+y(row.length-1)+'" r="3" fill="'+col+'"/>';
+  }).join('');
+}
+function build(){
+  $('lamps').innerHTML=four.map(i=>'<div><span class="bulb" id="lamp'+i+'"></span><div class="lab">L'+(i+1)+'</div></div>').join('');
+  $('switches').innerHTML=four.map(i=>'<button class="switch" id="s'+i+'" aria-pressed="false"><span class="lever"></span><div class="lab">S'+(i+1)+'</div></button>').join('');
+  $('keys').innerHTML=four.map(i=>'<button class="key" id="b'+i+'">'+names[i]+'</button>').join('');
+  $('map').innerHTML='<span></span>'+four.map(i=>'<label>L'+(i+1)+'</label>').join('')+
+    four.map(b=>'<label>'+names[b]+'</label>'+four.map(i=>'<button class="cell" id="c'+(4*b+i)+'"></button>').join('')).join('');
+  four.forEach(i=>{
+    $('s'+i).onclick=()=>{pause();override=chosen.action^(1<<i);render()};
+    $('b'+i).onclick=()=>{
+      pause();override=16*i+(chosen.action&15);render();pending=setTimeout(()=>{pending=null;press()},800);
+    };
+    for(let j=0;j<4;j++){
+      const k=i*4+j;
+      $('c'+k).onclick=()=>{inspectCell=inspectCell===k?null:k;render()};
+    }
+  });
+}
+function render(){
+  chosen=getNext();
+  const a=chosen.action,b=a>>4,x=a&15,solved=mind.solved();
+  $('steps').textContent=mind.step;
+  $('learned').textContent=solved+'/16';
+  $('coverage').textContent=Math.round(100*mind.coverage()/256)+'%';
+  $('coverage').title='Share of the 256 button, input and lamp effects with a unanimous prediction.';
+  $('status').textContent=playing?'Auto run':override===null?'Paused':'Manual';
+  $('led').style.opacity=playing?1:.35;
+  $('serial').textContent='MM-09 · '+seed.toString(16).toUpperCase().padStart(6,'0');
+  $('phase').textContent=solved===16?'Checking':records.some(e=>e.conflict)?'Relearning':'Exploring';
+  $('play').innerHTML=playing?'<svg width="14" height="14"><path d="M4 1v12m6-12v12" stroke="currentColor" stroke-width="3"/></svg> Pause':'<svg width="14" height="14"><path fill="currentColor" d="M2 0v14l11-7z"/></svg> Play';
+  $('speed').textContent=speed+'×';
+  $('forecast').innerHTML=showBits(chosen.pred^rig.lamps,chosen.known).split('').map(d=>'<span class="'+(d==='?'?'':'def')+'">'+d+'</span>').join('');
+  $('anticipate').textContent='For '+names[b]+'   ·   ? unknown';
+  four.forEach(i=>{
+    $('s'+i).setAttribute('aria-pressed',String(Boolean(bit(x,i))));
+    $('b'+i).classList.toggle('armed',i===b);
+    $('lamp'+i).classList.toggle('on',!!bit(rig.lamps,i));
+    $('lamp'+i).setAttribute('aria-label','Lamp '+(i+1)+(bit(rig.lamps,i)?' on':' off'));
+  });
+  $('upnext').textContent='Next press  '+names[b]+'   ·   S1–S4  '+showBits(x);
+  $('pressNo').textContent=mind.step<48?'Change at 48':mind.step<64?'Goal at 64':'Open run';
+  $('reasonHead').textContent=(override!==null?'Manual choice':chosen.score?'Why press '+names[b]+'?':'Checking memory');
+  $('reason').textContent=reasoning(chosen);
+  const selected=inspectCell??(b*4+chosen.votes.map(([y,n])=>y*(n-y)).indexOf(Math.max(...chosen.votes.map(([y,n])=>y*(n-y)))));
+  mind.pools.forEach((p,i)=>{
+    let e=$('c'+i);e.dataset.c=p.length===1?4:p.length<=4?3:p.length<=12?2:p.length<=35?1:0;
+    e.textContent=p.length===1?'✓':p.length;e.title=rules(i);e.setAttribute('aria-label',e.title);
+    e.classList.toggle('focus',i===selected);
+    e.classList.toggle('warn',records[0]?.conflict===i+1);
+  });
+  $('detail').textContent=rules(selected);
+  $('log').replaceChildren();
+  for(const item of records.slice(0,50)){
+    const r=document.createElement('div'),s=document.createElement('b'),p=document.createElement('span');
+    r.className='record '+(item.kind==='warn'?'warn':item.kind==='win'?'win':'');s.textContent='#'+pad(item.step);p.textContent=item.text;r.append(s,p);$('log').append(r);
+  }
+  readout();
+}
+function press(){
+  const h=chosen,a=h.action,b=a>>4,old=rig.lamps,was=mind.solved();
+  const actual=rig.press(a),change=mind.learn(a,actual);
+  series.push(rig.lamps);series=series.slice(-32);override=null;
+  let msg=names[b]+' · '+showBits(a&15)+'    Predicted '+showBits(old^h.pred,h.known)+', saw '+showBits(rig.lamps)+'. ';
+  if(change.conflict){
+    msg+='Contradiction on '+listBits(change.conflict,'L')+'. Reopened only the conflicting rules.';
+    note(msg,'warn');
+    const lamp=four.find(i=>bit(change.conflict,i));
+    records[0].conflict=b*4+lamp+1;inspectCell=b*4+lamp;
+  }else{
+    const gain=mind.solved()-was;
+    note(msg+(gain?gain+' more '+(gain===1?'rule':'rules')+' identified.':change.removed?change.removed+' candidates removed.':'Prediction confirmed.'),gain?'win':'');
+  }
+  if(mind.step===32)reloadMind();
+  if(mind.step===48)rewire();
+  if(mind.step===64){playing=false;autoGoal()}
+  remember();render();
+  $('b'+b).classList.add('hit');setTimeout(()=>$('b'+b).classList.remove('hit'),180);
+}
+function schedule(){
+  clearTimeout(timer);if(playing)timer=setTimeout(()=>{press();schedule()},1650/speed);
+}
+function pause(){
+  playing=false;clearTimeout(timer);clearTimeout(pending);pending=null;
+}
+function setRun(run){pause();playing=run;if(run)override=null;render();schedule()}
+function goalText(x,target){
+  const pair=mind.plan(x,target);
+  if(!pair)return 'No confirmed pair yet. I need more observations, or this target may be unreachable.';
+  const [a,b]=pair;
+  const clone=new Rig(seed,rig.wiring);
+  clone.press(a*16+x);const intermediate=clone.lamps;clone.press(b*16+x);
+  return names[a]+' then '+names[b]+' from all off. The display went from 00 to '+pad(intermediate)+' to '+pad(clone.lamps)+'. '+(clone.lamps===target?'Goal reached.':'Goal missed. A learned rule may have changed.');
+}
+function autoGoal(){
+  const task=rig.challenge();
+  note(task?'Two-press challenge on a copy · input '+showBits(task.x)+', goal '+pad(task.target)+'. '+goalText(task.x,task.target):'No target needs two presses on this machine.');
+}
+function openPanel(title,html){
+  setRun(false);$('title').textContent=title;$('content').innerHTML=html;$('modal').showModal();
+}
+function say(role,text){
+  const box=document.createElement('div');box.className='bubble '+role;box.textContent=text;$('answers').append(box);
+  $('answers').scrollTop=$('answers').scrollHeight;chat.push({role,content:text});chat=chat.slice(-8);
+}
+function answer(q){
+  const found=q.toLowerCase().match(/\b([a-d])\s*(?:\/|,|and)?\s*(?:l|lamp)?\s*([1-4])\b/);
+  if(found)return rules(names.indexOf(found[1].toUpperCase())*4+Number(found[2])-1);
+  if(/chang|contradict|rewir|wrong/.test(q)){
+    const e=records.find(r=>r.conflict);
+    return e?'Most recent contradiction at press '+e.step+'. '+e.text:'I have not seen a contradiction in my recent observations. A hidden change can go unnoticed until I test the affected button.';
+  }
+  if(/why|next|predict|press/.test(q))return 'I chose '+names[chosen.action>>4]+' with switches '+showBits(chosen.action&15)+'. '+reasoning(chosen)+' My forecast is '+showBits(chosen.pred^rig.lamps,chosen.known)+'. A question mark means the remaining rules disagree.';
+  if(/goal|plan|target/.test(q))return 'I combine the toggles of two buttons to plan a change. Try a goal runs the plan on a copy and checks the result without teaching me the answer.';
+  if(/know|learn|progress|evidence|memory/.test(q))return 'I have identified '+mind.solved()+' of 16 rules after '+mind.step+' presses. I can predict '+mind.coverage()+' of 256 lamp effects. A hidden change can make those predictions stale.';
+  return 'I can explain a button and lamp pair such as B2, my next press, changes, goals or progress. For free-form chat use the optional local model in the Python viewer.';
+}
+async function ask(q){
+  q=q.trim();if(!q)return;
+  const before=chat.slice(-8),epoch=chatEpoch;
+  say('user',q);$('question').value='';
+  if(!model){say('assistant',answer(q.toLowerCase()));return}
+  const context=JSON.stringify({presses:mind.step,lamps:rig.lamps,bitOrder:'S1 or L1 first',nextButton:names[chosen.action>>4],nextSwitches:showBits(chosen.action&15),forecast:showBits(chosen.pred^rig.lamps,chosen.known),why:reasoning(chosen),rules:mind.pools.map((_,i)=>rules(i)),recent:records.filter(e=>!e.text.includes('simulator')).slice(0,8)});
+  try{
+    $('mode').textContent='Thinking';
+    const r=await fetch('/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,history:before,context})});
+    const data=await r.json();if(!r.ok||!data.answer)throw Error();
+    if(epoch===chatEpoch)say('assistant',data.answer);
+  }catch{if(epoch===chatEpoch)say('assistant','Local model unavailable. '+answer(q.toLowerCase()))}
+  finally{$('mode').textContent='Local LLM'}
+}
+async function poll(){
+  const box=$('summary');if(!box)return;
+  try{
+    const response=await fetch('/live.json',{cache:'no-store'});
+    if(!response.ok)throw Error();
+    const d=await response.json();
+    if(d.status==='waiting'){box.textContent='Waiting for the local benchmark to start.';return}
+    if(d.study!=='009')throw Error();
+    const lines=[d.device.toUpperCase()+' · '+d.phase+' · '+d.status,d.completed+' of '+d.blocks+' blocks  ·  '+Math.round(d.elapsed_seconds)+' s'];
+    $('meter').max=d.blocks;$('meter').value=d.completed;
+    if(d.machines_per_second)lines.push(Math.round(d.machines_per_second)+' machines/s in timing block');
+    for(const [m,v] of Object.entries(d.rates?.drift||{})){
+      lines.push(m+'   ·   '+(100*v.post_exact).toFixed(1)+'% recovered   ·   '+v.post_probes.toFixed(2)+' presses');
+    }
+    lines.push('Updated '+new Date(d.updated_at*1000).toLocaleTimeString());
+    if(['running','timing','checking'].includes(d.status)&&Date.now()/1000-d.updated_at>120)lines.push('No update for two minutes. Check the local process.');
+    box.textContent=lines.join('\n');
+  }catch{box.textContent='Could not read the local progress file. Retrying…'}
+}
+$('play').onclick=()=>setRun(!playing);
+$('speed').onclick=()=>{speed=({0.5:1,1:2,2:4,4:0.5})[speed];render();schedule()};
+$('step').onclick=()=>{pause();press()};
+$('new').onclick=()=>{pause();const next=crypto.getRandomValues(new Uint32Array(1))[0]%16777216;fresh(next);remember();setRun(true)};
+$('restart').onclick=()=>{pause();reloadMind();remember();render()};
+$('reset').onclick=()=>{pause();fresh(seed,true);note('Forgot all candidate filters. The same machine and lamps remain.');remember();render()};
+$('drift').onclick=()=>{const run=playing;pause();rewire();remember();setRun(run)};
+$('export').onclick=()=>{
+  const url=URL.createObjectURL(new Blob([JSON.stringify({seed,steps:mind.step,events:records.slice().reverse(),memory:mind},null,2)],{type:'application/json'}));
+  const a=document.createElement('a');a.href=url;a.download='machine-'+seed+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+};
+$('modal').querySelector('.close').onclick=()=>$('modal').close();
+$('modal').addEventListener('close',()=>{clearInterval(monitor);monitor=null});
+$('guide').onclick=()=>openPanel('How the machine works','<p>Four switches set the input. Pressing A, B, C or D may toggle any of the four lamps. The display adds 1, 2, 4 and 8 for lit lamps L1 through L4.</p><p>The learner starts with 70 rules per button and lamp. Each uses at most two switches. A test removes rules that predicted the wrong result. A check mark means one rule remains. Select a map cell to see its evidence.</p><p><b>Predictable</b> measures how many lamp effects all remaining rules agree on. Agreement can be wrong after a change.</p><p>Use Step for one test or set a switch to take over. A manual button shows its forecast briefly before firing. Play resumes exploration.</p><p>At press 32 the learner reloads its memory. At 48 the machine changes a rule without warning the learner. At 64 a two-button challenge runs and pauses. Use Play to keep going.</p><p>New machine replaces this session. Save log exports the last 120 events. Your browser stores the latest machine if local storage is available.</p>');
+$('goal').onclick=()=>{
+  const trial=rig.challenge()||{x:0,target:1};
+  const options=f=>Array.from({length:16},(_,j)=>'<option value="'+j+'">'+f(j)+'</option>').join('');
+  openPanel('Plan two presses','<p>Try to reach a lamp state on a copy starting at 00. A suggested challenge has no one-button shortcut. You can also set your own target.</p><div class="row"><label>Switches<br><select id="gx">'+options(j=>showBits(j))+'</select></label><label>Target<br><select id="gt">'+options(j=>pad(j))+'</select></label><button class="primary" id="solve">Test plan</button></div><div id="summary">The learner must agree on both button effects before committing.</div>');
+  $('gx').value=trial.x;$('gt').value=trial.target;
+  $('solve').onclick=()=>{const result=goalText(+$('gx').value,+$('gt').value);$('summary').textContent=result;note('Goal '+pad(+$('gt').value)+' · '+result);remember();render()};
+};
+$('gpu').onclick=()=>{
+  openPanel('RTX 4090 monitor','<p>Experiment 009 evaluates independent machines in batches. The interactive machine runs in your browser.</p>'+(localHost?'<progress id="meter" value="0" max="1"></progress><div id="summary">Reading local progress…</div>':'<p>To follow the GPU run, open the checkout on the 4090 computer and run</p><p><code>python binary/machine_watch.py</code></p><p>Open <code>http://127.0.0.1:8765</code> there, then select GPU monitor. This page cannot read another computer’s progress file.</p>'));
+  if(localHost){poll();monitor=setInterval(poll,1500)}
+};
+$('ask').onsubmit=event=>{event.preventDefault();ask($('question').value)};
+document.querySelectorAll('.chips button').forEach(button=>button.onclick=()=>ask(button.textContent));
+if(localHost)fetch('/settings.json').then(r=>r.json()).then(v=>{if(v.model){model=v.model;$('mode').textContent='Local LLM';$('mode').title=model}}).catch(()=>{});
+build();
+const restored=restore();
+if(!restored)fresh(9);
+setRun(!restored&&!matchMedia('(prefers-reduced-motion: reduce)').matches);
+</script>
+</body></html>
