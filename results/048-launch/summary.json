@@ -1,0 +1,1142 @@
+{
+  "status": "complete",
+  "identity": {
+    "settings": {
+      "study": "048",
+      "profile": "overnight",
+      "device": "cuda",
+      "training_device": "cpu",
+      "blocks": 16,
+      "machines": 128,
+      "base": 7800000,
+      "stride": 100,
+      "smoke_base": 7799800,
+      "smoke_machines": 16,
+      "timing_base": 7799900,
+      "limit_seconds": 5400,
+      "checkpoint_timeout_seconds": 1500,
+      "cuda_allocator_bytes": 2147483648
+    },
+    "versions": {
+      "python": "3.12.3",
+      "numpy": "2.3.5",
+      "torch": "2.16.0+cu132",
+      "cuda": "13.2",
+      "device": "NVIDIA GeForce RTX 4090"
+    },
+    "commit": "6b44941cd1f7e2f139a2bb8b5760bb17c45bf71b",
+    "bank": "7cfe98d7d622528e35b037d793895fe34c85de544b2cccde9ffbdc7f7f51d7d5",
+    "reference": "a6066fb990697ecb43a009b097bf040923f927b88c798f7cb3cb8e11bc0ae9d1",
+    "code": "d3799b11dd50e25dc6f870e4ceb86517ef64c32fb7e8d5fbcdd14d661f3abaf3",
+    "scientist_code": "526792c0c0d3610e54fba5aaa21266eef28462566f1929dab7c900777b8d3925",
+    "scientist_reference": "5b3c8f95abe4ea5d7009538a1e2c47551c53df11a263260dad81ff03fea2e82b",
+    "cumulative_code": "f25a647fc24dd2d662090458857c36d03e3e4848413fc4ef50293879b0219d83",
+    "cumulative_reference": "87a1361ad56758da7b6eb8c8cbc933222e9e72d5e6941f8de13571c49ee8b72a",
+    "archive_code": "eff9891a33486722b05319ea54ed4f3e82fa010e4d6e7f19158786ffd51fc785",
+    "archive_reference": "5c432e22e852ae410bf305c963077a24e725689843e3f456cf5eb4d0633b437a",
+    "batch_code": "d79ecd2031f768a6527e1c3d3984172f061dace9c5f245b550b66bc988830f66",
+    "batch_reference": "ba81d69d220ff34e861fb6039380a92162df04edd933732907b35a922f7bb72c",
+    "trio_code": "6de291101b3f74ef78eaee5c463738340edd989900a3cb1a269d85762e8396c9",
+    "trio_reference": "80d6a79d1802a97cbc6aff28d32de1658cd509edff5ac81900d51f5fa6d3b2e8",
+    "suite_code": "38e75dd6644cc51ab32becac84ee932396b8bd96375a26c50c9bcdad76828fbf",
+    "suite_reference": "98bba2296aad28e054b2434778638a87332d5bce9281221dc3539f0a21114002"
+  },
+  "plan": "f800b7d28d3f28c171aaebe8d60a2be897c2d3a7c3a724803af5ffaf82810746",
+  "smoke": "b008efdf833a48758586a2f00b81cf27b777766390a6c051ec818486efc41136",
+  "estimate_seconds": 13,
+  "resources": {
+    "host_peak_bytes": 830390272,
+    "cuda_reserved_peak_bytes": 25165824
+  },
+  "completed": 16,
+  "model_digest": "69dac94f2910c419078506451727f81d21ae600cadd6bec16c341a1982adbfb0",
+  "elapsed_seconds": 7.108461,
+  "timing": {
+    "blocks": 16,
+    "machines": 2048,
+    "block_phase_seconds": [
+      {
+        "fit": 0.117838589,
+        "planning": 0.119004955,
+        "other": 0.076473053
+      },
+      {
+        "fit": 0.110093809,
+        "planning": 0.101947039,
+        "other": 0.002808414
+      },
+      {
+        "fit": 0.114571295,
+        "planning": 0.105573018,
+        "other": 0.002863205
+      },
+      {
+        "fit": 0.112457065,
+        "planning": 0.106903592,
+        "other": 0.002853301
+      },
+      {
+        "fit": 0.111300934,
+        "planning": 0.103526727,
+        "other": 0.002954966
+      },
+      {
+        "fit": 0.111514859,
+        "planning": 0.105661927,
+        "other": 0.00324612
+      },
+      {
+        "fit": 0.110735895,
+        "planning": 0.101999115,
+        "other": 0.002709942
+      },
+      {
+        "fit": 0.109718579,
+        "planning": 0.100210547,
+        "other": 0.002696702
+      },
+      {
+        "fit": 0.113363915,
+        "planning": 0.103560515,
+        "other": 0.002758343
+      },
+      {
+        "fit": 0.109784848,
+        "planning": 0.101358691,
+        "other": 0.002780484
+      },
+      {
+        "fit": 0.110080518,
+        "planning": 0.100612525,
+        "other": 0.002791713
+      },
+      {
+        "fit": 0.109870854,
+        "planning": 0.10128443,
+        "other": 0.002868366
+      },
+      {
+        "fit": 0.110996643,
+        "planning": 0.105370001,
+        "other": 0.003044158
+      },
+      {
+        "fit": 0.11003745,
+        "planning": 0.101591562,
+        "other": 0.002770794
+      },
+      {
+        "fit": 0.109233492,
+        "planning": 0.100870421,
+        "other": 0.002916857
+      },
+      {
+        "fit": 0.110311689,
+        "planning": 0.102586958,
+        "other": 0.002880175
+      }
+    ],
+    "block_wall_seconds": [
+      0.313316597,
+      0.214849262,
+      0.223007518,
+      0.222213958,
+      0.217782627,
+      0.220422906,
+      0.215444952,
+      0.212625828,
+      0.219682773,
+      0.213924023,
+      0.213484756,
+      0.21402365,
+      0.219410802,
+      0.214399806,
+      0.21302077,
+      0.215778822
+    ],
+    "block_cpu_seconds": [
+      0.306027109,
+      0.214941695,
+      0.223086904,
+      0.222312131,
+      0.21785872,
+      0.218256067,
+      0.215524335,
+      0.212714201,
+      0.219778659,
+      0.214002378,
+      0.21359542,
+      0.214106119,
+      0.219448249,
+      0.214498075,
+      0.21310106,
+      0.214564841
+    ],
+    "compute_seconds": 3.56338905,
+    "process_cpu_seconds": 3.553815963,
+    "fit_seconds": 1.781910434,
+    "phase_seconds": {
+      "fit": 1.781910434,
+      "planning": 1.662062023,
+      "other": 0.119416593
+    },
+    "phase_seconds_per_block": {
+      "fit": 0.111369402,
+      "planning": 0.103878876,
+      "other": 0.007463537
+    },
+    "phase_seconds_per_machine": {
+      "fit": 0.000870073454,
+      "planning": 0.000811553722,
+      "other": 5.8308883e-05
+    },
+    "machines_per_second": 574.733764,
+    "elapsed_machines_per_second": 288.10737,
+    "worlds": 2048
+  },
+  "score_columns": [
+    "reach/track",
+    "reach/open",
+    "reach/shuffle",
+    "reach/direct",
+    "reach/passive",
+    "entry/track",
+    "entry/open",
+    "entry/shuffle",
+    "entry/direct",
+    "entry/passive",
+    "capture/track",
+    "capture/open",
+    "capture/shuffle",
+    "capture/direct",
+    "capture/passive",
+    "balance/track",
+    "balance/open",
+    "balance/shuffle",
+    "balance/direct",
+    "balance/passive",
+    "settle/track",
+    "settle/open",
+    "settle/shuffle",
+    "settle/direct",
+    "settle/passive",
+    "overspeed/track",
+    "overspeed/open",
+    "overspeed/shuffle",
+    "overspeed/direct",
+    "overspeed/passive"
+  ],
+  "block_scores": [
+    [
+      67,
+      64,
+      0,
+      0,
+      0,
+      55,
+      0,
+      0,
+      0,
+      0,
+      46,
+      0,
+      0,
+      0,
+      0,
+      46,
+      0,
+      0,
+      0,
+      0,
+      46,
+      0,
+      0,
+      0,
+      0,
+      39,
+      8,
+      0,
+      0,
+      0
+    ],
+    [
+      55,
+      54,
+      0,
+      0,
+      0,
+      47,
+      1,
+      0,
+      0,
+      0,
+      45,
+      0,
+      0,
+      0,
+      0,
+      44,
+      0,
+      0,
+      0,
+      0,
+      42,
+      0,
+      0,
+      0,
+      0,
+      42,
+      6,
+      0,
+      0,
+      0
+    ],
+    [
+      61,
+      70,
+      0,
+      0,
+      0,
+      54,
+      1,
+      0,
+      0,
+      0,
+      52,
+      0,
+      0,
+      0,
+      0,
+      52,
+      0,
+      0,
+      0,
+      0,
+      50,
+      0,
+      0,
+      0,
+      0,
+      35,
+      6,
+      0,
+      0,
+      0
+    ],
+    [
+      58,
+      63,
+      0,
+      0,
+      0,
+      47,
+      1,
+      0,
+      0,
+      0,
+      44,
+      0,
+      0,
+      0,
+      0,
+      44,
+      0,
+      0,
+      0,
+      0,
+      40,
+      0,
+      0,
+      0,
+      0,
+      44,
+      9,
+      0,
+      0,
+      0
+    ],
+    [
+      63,
+      60,
+      0,
+      0,
+      0,
+      57,
+      1,
+      0,
+      0,
+      0,
+      54,
+      0,
+      0,
+      0,
+      0,
+      54,
+      0,
+      0,
+      0,
+      0,
+      53,
+      0,
+      0,
+      0,
+      0,
+      28,
+      7,
+      0,
+      0,
+      0
+    ],
+    [
+      66,
+      59,
+      0,
+      0,
+      0,
+      55,
+      2,
+      0,
+      0,
+      0,
+      53,
+      0,
+      0,
+      0,
+      0,
+      52,
+      0,
+      0,
+      0,
+      0,
+      50,
+      0,
+      0,
+      0,
+      0,
+      34,
+      9,
+      0,
+      0,
+      0
+    ],
+    [
+      66,
+      56,
+      0,
+      0,
+      0,
+      57,
+      0,
+      0,
+      0,
+      0,
+      53,
+      0,
+      0,
+      0,
+      0,
+      52,
+      0,
+      0,
+      0,
+      0,
+      50,
+      0,
+      0,
+      0,
+      0,
+      30,
+      7,
+      0,
+      0,
+      0
+    ],
+    [
+      63,
+      63,
+      0,
+      0,
+      0,
+      53,
+      2,
+      0,
+      0,
+      0,
+      50,
+      0,
+      0,
+      0,
+      0,
+      50,
+      0,
+      0,
+      0,
+      0,
+      48,
+      0,
+      0,
+      0,
+      0,
+      35,
+      4,
+      0,
+      0,
+      0
+    ],
+    [
+      56,
+      55,
+      0,
+      0,
+      0,
+      49,
+      3,
+      0,
+      0,
+      0,
+      47,
+      1,
+      0,
+      0,
+      0,
+      47,
+      1,
+      0,
+      0,
+      0,
+      45,
+      1,
+      0,
+      0,
+      0,
+      39,
+      5,
+      0,
+      0,
+      0
+    ],
+    [
+      50,
+      54,
+      0,
+      0,
+      0,
+      44,
+      0,
+      0,
+      0,
+      0,
+      44,
+      0,
+      0,
+      0,
+      0,
+      44,
+      0,
+      0,
+      0,
+      0,
+      44,
+      0,
+      0,
+      0,
+      0,
+      38,
+      8,
+      0,
+      0,
+      0
+    ],
+    [
+      60,
+      57,
+      0,
+      0,
+      0,
+      51,
+      0,
+      0,
+      0,
+      0,
+      47,
+      0,
+      0,
+      0,
+      0,
+      47,
+      0,
+      0,
+      0,
+      0,
+      45,
+      0,
+      0,
+      0,
+      0,
+      32,
+      10,
+      0,
+      0,
+      0
+    ],
+    [
+      56,
+      63,
+      0,
+      0,
+      0,
+      51,
+      1,
+      0,
+      0,
+      0,
+      49,
+      0,
+      0,
+      0,
+      0,
+      49,
+      0,
+      0,
+      0,
+      0,
+      49,
+      0,
+      0,
+      0,
+      0,
+      24,
+      9,
+      0,
+      0,
+      0
+    ],
+    [
+      70,
+      68,
+      0,
+      0,
+      0,
+      57,
+      1,
+      0,
+      0,
+      0,
+      53,
+      0,
+      0,
+      0,
+      0,
+      52,
+      0,
+      0,
+      0,
+      0,
+      51,
+      0,
+      0,
+      0,
+      0,
+      34,
+      12,
+      0,
+      0,
+      0
+    ],
+    [
+      61,
+      60,
+      0,
+      0,
+      0,
+      51,
+      0,
+      0,
+      0,
+      0,
+      45,
+      0,
+      0,
+      0,
+      0,
+      45,
+      0,
+      0,
+      0,
+      0,
+      40,
+      0,
+      0,
+      0,
+      0,
+      31,
+      10,
+      0,
+      0,
+      0
+    ],
+    [
+      72,
+      70,
+      0,
+      0,
+      0,
+      63,
+      0,
+      0,
+      0,
+      0,
+      57,
+      0,
+      0,
+      0,
+      0,
+      56,
+      0,
+      0,
+      0,
+      0,
+      54,
+      0,
+      0,
+      0,
+      0,
+      24,
+      14,
+      0,
+      0,
+      0
+    ],
+    [
+      66,
+      65,
+      0,
+      0,
+      0,
+      55,
+      0,
+      0,
+      0,
+      0,
+      51,
+      0,
+      0,
+      0,
+      0,
+      51,
+      0,
+      0,
+      0,
+      0,
+      50,
+      0,
+      0,
+      0,
+      0,
+      33,
+      12,
+      0,
+      0,
+      0
+    ]
+  ],
+  "denominators": [
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128
+  ],
+  "block_digests": [
+    "aef7a6a7dd4bdc4bbc3ed06bf3d90e6d025220bf9e8a48d22edfb646b945bb8d",
+    "c68c3640fc9cb8841a4d8b71f30f21a0f97a06664f15f42124df166ea185c4fa",
+    "8fe1c99724fbd1ed7a2fa3b0634949a3729a33e6275aa9af125e4df38622fc3f",
+    "424dcfd29ae13ed798f55cc023934e8be9bcc2534cf305ad2e2ba1bcb81efdb2",
+    "430df6dc576e1c93f4a0e0413accf44d99f3736f735a070965b459ad185a1892",
+    "bb58dfba939641933e38341c17b3945e4fc0e6187eb07b4632d9f37ccbcaac87",
+    "eecdf1bf9e6df183ffb1c2d6b5f976624832d47211414e3c84fd05b17a9f306b",
+    "95593229896c50ddcdee543c6b16640f172aecf8b3743af381a174abb012253a",
+    "5c46f450803ecc3b2912e631de469de7a5be7525bcfe987f77208dbe6608345c",
+    "a9100a503cdaa1cbc659faa8da73a6ced74e5bfe176762504da66ad7fd632716",
+    "a88f5e14b62bfb7d87591f52ff9a664ed071485c6ac261bbe390cd888eb6b500",
+    "781b292ea70121976dd0a998d0f253e1330a86feadb37a39f1c1bc70d6d9b27c",
+    "77a5eec9fcac773c504616c8ff1bb929d25e370e921629ec640a0dec270f3715",
+    "3257cb6fb1889824469b347d3b6bb53b797883a359885658646dd015018da9fb",
+    "0a421a60df43bd0aeb39dc6b00a6bc040db26735212238d596307fe1e34b7b8a",
+    "342d82da9093355debe1a6587aeff6f4c203bb73a6216daf0a3ae762a82f4a5f"
+  ],
+  "digest": "067d5f304fa2a20922d3932c6612d84b8e6a378505b51304067d6e3009f02deb",
+  "totals": {
+    "reach": {
+      "track": {
+        "correct": 990,
+        "n": 2048
+      },
+      "open": {
+        "correct": 981,
+        "n": 2048
+      },
+      "shuffle": {
+        "correct": 0,
+        "n": 2048
+      },
+      "direct": {
+        "correct": 0,
+        "n": 2048
+      },
+      "passive": {
+        "correct": 0,
+        "n": 2048
+      }
+    },
+    "entry": {
+      "track": {
+        "correct": 846,
+        "n": 2048
+      },
+      "open": {
+        "correct": 13,
+        "n": 2048
+      },
+      "shuffle": {
+        "correct": 0,
+        "n": 2048
+      },
+      "direct": {
+        "correct": 0,
+        "n": 2048
+      },
+      "passive": {
+        "correct": 0,
+        "n": 2048
+      }
+    },
+    "capture": {
+      "track": {
+        "correct": 790,
+        "n": 2048
+      },
+      "open": {
+        "correct": 1,
+        "n": 2048
+      },
+      "shuffle": {
+        "correct": 0,
+        "n": 2048
+      },
+      "direct": {
+        "correct": 0,
+        "n": 2048
+      },
+      "passive": {
+        "correct": 0,
+        "n": 2048
+      }
+    },
+    "balance": {
+      "track": {
+        "correct": 785,
+        "n": 2048
+      },
+      "open": {
+        "correct": 1,
+        "n": 2048
+      },
+      "shuffle": {
+        "correct": 0,
+        "n": 2048
+      },
+      "direct": {
+        "correct": 0,
+        "n": 2048
+      },
+      "passive": {
+        "correct": 0,
+        "n": 2048
+      }
+    },
+    "settle": {
+      "track": {
+        "correct": 757,
+        "n": 2048
+      },
+      "open": {
+        "correct": 1,
+        "n": 2048
+      },
+      "shuffle": {
+        "correct": 0,
+        "n": 2048
+      },
+      "direct": {
+        "correct": 0,
+        "n": 2048
+      },
+      "passive": {
+        "correct": 0,
+        "n": 2048
+      }
+    },
+    "overspeed": {
+      "track": {
+        "correct": 542,
+        "n": 2048
+      },
+      "open": {
+        "correct": 136,
+        "n": 2048
+      },
+      "shuffle": {
+        "correct": 0,
+        "n": 2048
+      },
+      "direct": {
+        "correct": 0,
+        "n": 2048
+      },
+      "passive": {
+        "correct": 0,
+        "n": 2048
+      }
+    }
+  },
+  "rates": {
+    "reach": {
+      "track": 0.48339844,
+      "open": 0.47900391,
+      "shuffle": 0.0,
+      "direct": 0.0,
+      "passive": 0.0
+    },
+    "entry": {
+      "track": 0.41308594,
+      "open": 0.00634766,
+      "shuffle": 0.0,
+      "direct": 0.0,
+      "passive": 0.0
+    },
+    "capture": {
+      "track": 0.38574219,
+      "open": 0.00048828,
+      "shuffle": 0.0,
+      "direct": 0.0,
+      "passive": 0.0
+    },
+    "balance": {
+      "track": 0.38330078,
+      "open": 0.00048828,
+      "shuffle": 0.0,
+      "direct": 0.0,
+      "passive": 0.0
+    },
+    "settle": {
+      "track": 0.36962891,
+      "open": 0.00048828,
+      "shuffle": 0.0,
+      "direct": 0.0,
+      "passive": 0.0
+    },
+    "overspeed": {
+      "track": 0.26464844,
+      "open": 0.06640625,
+      "shuffle": 0.0,
+      "direct": 0.0,
+      "passive": 0.0
+    }
+  },
+  "paired": {
+    "reach/track-open": {
+      "gain": 0.00439453,
+      "se": 0.00948741,
+      "wins": 11,
+      "ties": 1,
+      "blocks": 16
+    },
+    "reach/track-shuffle": {
+      "gain": 0.48339844,
+      "se": 0.01156309,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "reach/track-direct": {
+      "gain": 0.48339844,
+      "se": 0.01156309,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "reach/track-passive": {
+      "gain": 0.48339844,
+      "se": 0.01156309,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "entry/track-open": {
+      "gain": 0.40673828,
+      "se": 0.00979082,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "entry/track-shuffle": {
+      "gain": 0.41308594,
+      "se": 0.00932263,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "entry/track-direct": {
+      "gain": 0.41308594,
+      "se": 0.00932263,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "entry/track-passive": {
+      "gain": 0.41308594,
+      "se": 0.00932263,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "capture/track-open": {
+      "gain": 0.38525391,
+      "se": 0.00802823,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "capture/track-shuffle": {
+      "gain": 0.38574219,
+      "se": 0.00793764,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "capture/track-direct": {
+      "gain": 0.38574219,
+      "se": 0.00793764,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "capture/track-passive": {
+      "gain": 0.38574219,
+      "se": 0.00793764,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "balance/track-open": {
+      "gain": 0.3828125,
+      "se": 0.00761468,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "balance/track-shuffle": {
+      "gain": 0.38330078,
+      "se": 0.00752967,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "balance/track-direct": {
+      "gain": 0.38330078,
+      "se": 0.00752967,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "balance/track-passive": {
+      "gain": 0.38330078,
+      "se": 0.00752967,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "settle/track-open": {
+      "gain": 0.36914062,
+      "se": 0.00854329,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "settle/track-shuffle": {
+      "gain": 0.36962891,
+      "se": 0.0084601,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "settle/track-direct": {
+      "gain": 0.36962891,
+      "se": 0.0084601,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "settle/track-passive": {
+      "gain": 0.36962891,
+      "se": 0.0084601,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "overspeed/track-open": {
+      "gain": 0.19824219,
+      "se": 0.01433253,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "overspeed/track-shuffle": {
+      "gain": 0.26464844,
+      "se": 0.01125097,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "overspeed/track-direct": {
+      "gain": 0.26464844,
+      "se": 0.01125097,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    },
+    "overspeed/track-passive": {
+      "gain": 0.26464844,
+      "se": 0.01125097,
+      "wins": 16,
+      "ties": 0,
+      "blocks": 16
+    }
+  }
+}
