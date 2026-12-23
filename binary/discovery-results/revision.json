@@ -1,0 +1,50 @@
+{
+  "delayed": {
+    "after": 14495,
+    "before": 1902,
+    "exact": 120,
+    "kept": 0,
+    "n": 120,
+    "open": 0,
+    "queries": 90951,
+    "revised": 120,
+    "states": 2160,
+    "tests": 14495
+  },
+  "known": {
+    "after": 14503,
+    "before": 14503,
+    "exact": 120,
+    "kept": 120,
+    "n": 120,
+    "open": 0,
+    "queries": 1440,
+    "revised": 0,
+    "states": 120,
+    "tests": 14503
+  },
+  "random_bits": {
+    "after": 7235,
+    "before": 7235,
+    "exact": 0,
+    "kept": 0,
+    "n": 120,
+    "open": 120,
+    "queries": 20053,
+    "revised": 0,
+    "states": 120,
+    "tests": 14502
+  },
+  "varied": {
+    "after": 14501,
+    "before": 3043,
+    "exact": 120,
+    "kept": 0,
+    "n": 120,
+    "open": 0,
+    "queries": 163394,
+    "revised": 120,
+    "states": 2948,
+    "tests": 14501
+  }
+}
