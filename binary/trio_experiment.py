@@ -1,0 +1,148 @@
+"""035–044. Common scoring, timings and compact evidence for three batches."""
+from hashlib import sha256
+from importlib import import_module
+import json
+from pathlib import Path
+from time import perf_counter, process_time
+
+from batch_experiment import Ranker
+from glide_experiment import fingerprint, fixture, _paired
+from inquiry_run import LIMIT, check_model
+from night_run import CAP, WATCHDOG
+from world_run import timing_sample
+
+
+ROOT = Path(__file__).resolve().parent
+REFERENCE = ROOT/'trio-results'/'cpu.json'
+STUDIES = tuple(f'{i:03d}' for i in range(35, 45))
+MODULES = dict(zip(STUDIES, ['trio_math']*3 + ['trio_arm']*3 + ['trio_world']*3 + ['trio_balance']))
+
+
+def module(study):
+    if study not in MODULES:
+        raise ValueError('Unknown study')
+    return import_module(MODULES[study])
+
+
+def settings(study, profile):
+    if study not in MODULES or profile not in ('pilot', 'overnight'):
+        raise ValueError('Unknown study or profile')
+    main = (int(study)+2)*100_000
+    pilot = profile == 'pilot'
+    return dict(study=study, profile=profile, device='cpu' if pilot else 'cuda',
+                training_device='cpu', blocks=2 if pilot else 16, machines=32 if pilot else 128,
+                base=main-500 if pilot else main, stride=100, smoke_base=main-200,
+                smoke_machines=16, timing_base=main-(600 if pilot else 100),
+                limit_seconds=LIMIT, checkpoint_timeout_seconds=WATCHDOG,
+                cuda_allocator_bytes=CAP)
+
+
+def source_hash():
+    return fingerprint({p.name: sha256(p.read_bytes()).hexdigest()
+                        for p in sorted(ROOT.glob('trio_*.py'))})
+
+
+def groups(study):
+    return module(study).GROUPS[study]
+
+
+def columns(study):
+    return [g+'/'+m for g, methods in groups(study).items() for m in methods]
+
+
+def costs(study):
+    return 625 + module(study).comparisons(study)
+
+
+def truth(study):
+    """Rebuild the small planning fixture using the CPU oracle."""
+    cfg = settings(study, 'pilot')
+    n = cfg['smoke_machines']
+    return dict(digest=fingerprint(fixture(cfg['smoke_base'], n)), comparisons=n*costs(study))
+
+
+def block(study, base, n, torch=None, verify=False, guard=lambda: None, *, trace=None):
+    experiment = module(study)
+    if type(n) is not int or n < 16 or n % 16:
+        raise ValueError('Expected a positive multiple of 16')
+    guard()
+    if torch is not None:
+        torch.cuda.synchronize()
+    start, cpu = perf_counter(), process_time()
+    core = fixture(base, n, torch, verify)
+    tick = perf_counter()
+    rank = Ranker(torch, verify)
+    totals, model = experiment.run(study, base, n, rank, guard, trace=trace)
+    if torch is not None:
+        torch.cuda.synchronize()
+    stop = perf_counter()
+    timing = timing_sample(dict(fit=stop-tick-rank.seconds, planning=rank.seconds,
+                                other=tick-start), stop-start, process_time()-cpu)
+    guard()
+    check_model(model)
+    if set(totals) != set(groups(study)) or any(
+            set(totals[g]) != set(ms) for g, ms in groups(study).items()):
+        raise ValueError('Unexpected measurement schema')
+    names = columns(study)
+    cells = [totals[g][m] for g, ms in groups(study).items() for m in ms]
+    data = dict(study=study, base=base, n=n, fixture=fingerprint(core),
+                comparisons=core['count']+rank.count, model=model, timing=timing,
+                scores=[t['correct'] for t in cells], sizes=[t['n'] for t in cells])
+    if (rank.count <= 0 or data['comparisons'] != n*costs(study)
+            or len(set(names)) != len(names)):
+        raise ValueError('Invalid candidate count or duplicate scores')
+    decode(study, data['scores'], data['sizes'])
+    return data
+
+
+def decode(study, scores, sizes):
+    names = columns(study)
+    if len(scores) != len(names) or len(sizes) != len(names):
+        raise ValueError('Missing scores or denominators')
+    totals = {}
+    for col, value, size in zip(names, scores, sizes):
+        if type(value) is not int or type(size) is not int or size < 1 or not 0 <= value <= size:
+            raise ValueError('Invalid cell counts')
+        g, m = col.split('/')
+        row = totals.setdefault(g, {})
+        if row and size != next(iter(row.values()))['n']:
+            raise ValueError('Mismatched paired denominators')
+        row[m] = dict(correct=value, n=size)
+    return totals
+
+
+def aggregate(study, scores, sizes):
+    """Reconstruct every cell and paired comparison from integer counts."""
+    names = columns(study)
+    count = len(scores)
+    for row in scores:
+        decode(study, row, sizes)
+    if not count:
+        return dict(totals={}, rates={}, paired={})
+    totals = decode(study, [sum(col) for col in zip(*scores)], [n*count for n in sizes])
+    rates = {g: {m: round(t['correct']/t['n'], 8) for m, t in by.items()}
+             for g, by in totals.items()}
+    paired = {}
+    for g, methods in groups(study).items():
+        left = names.index(g+'/'+methods[0])
+        for other in methods[1:]:
+            right = names.index(g+'/'+other)
+            delta = [row[left]-row[right] for row in scores]
+            paired[f'{g}/{methods[0]}-{other}'] = _paired(dict(
+                blocks=count, n=count*sizes[left], gain=sum(delta),
+                squares=sum(d*d for d in delta), wins=sum(d > 0 for d in delta),
+                ties=delta.count(0)))
+    return dict(totals=totals, rates=rates, paired=paired)
+
+
+def proof_rows(model, n):
+    """Use one short line of signed decimal coefficients per world in the summary."""
+    rows = model['proofs']
+    if len(rows) != n or any(len(row) != 29 or any(type(i) is not int for i in row)
+                             for row in rows):
+        raise ValueError('Incomplete proof ledger')
+    return [' '.join(map(str, row)) for row in rows]
+
+
+if __name__ == '__main__':
+    print(json.dumps({s: truth(s) for s in STUDIES}, indent=2))
