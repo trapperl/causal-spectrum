@@ -4,6 +4,8 @@
 
 ## Binary Causal Spectrum
 
+The [memory recovery experiment](binary/RECOVERY.md) introduced one false tap at an undisclosed time. With noisy cross-checks, the model restored its full memory in 5,110 of 5,120 test episodes by the 48th reading. Half recovered and stayed correct by reading 12. The study includes false alarms, a control without new evidence and a two-error case where the same clues cannot identify the right memory.
+
 The [sensory memory experiment](binary/SENSES.md) learned to remember a tone, track taps and use a later light to decide which memory mattered. It predicted both outcomes on 10,240 held-out simulations, including a version using shuffled signed bytes. Swapping the memories between episodes reduced each prediction to about chance. Changing the task exposed a missing way to group readings, which we tested in ten new worlds.
 
 The [logic experiment](binary/LOGIC.md) learned which inputs determine each output from single actions. It recovered all 160 sets of dependencies and correctly applied the rules over 16 actions on held-out states. The study includes a restart test, smaller training sets, noise and cases where the evidence leaves an answer unresolved.
