@@ -1,0 +1,634 @@
+{
+  "bases": [
+    1198100,
+    1198200
+  ],
+  "worlds_per_block": 128,
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.3.5"
+  },
+  "cpu_block_seconds": [
+    {
+      "wall": 1.2887176189997263,
+      "fit_64": 0.0071063709997361,
+      "inference_64": 0.024676544000158174
+    },
+    {
+      "wall": 0.9271989060002852,
+      "fit_64": 0.012165538999852288,
+      "inference_64": 0.018169124999985797
+    }
+  ],
+  "peak_process_KiB": 84692,
+  "example": {
+    "accuracy_counts": {
+      "worlds": 1,
+      "n": 256,
+      "eligible": 256,
+      "answered": 256,
+      "correct": 256,
+      "wrong": 0,
+      "bits": 1024,
+      "bit_correct": 1024,
+      "bit_wrong": 0,
+      "queries": 256
+    },
+    "timing_ns_101_repetitions": {
+      "fit": {
+        "median": 100909,
+        "p95": 1426320
+      },
+      "predict_one": {
+        "median": 40610,
+        "p95": 202230
+      }
+    }
+  },
+  "block_digests": [
+    "253094c974d9b5b6ab93ae255fa065ea9e343f008cc3d4ba93cb9796fabf1fe9",
+    "49054f9affe9f17b56b324af3d126e9fb6be4bdd1d903dcfa0fd62b56ee83de8"
+  ],
+  "rates": {
+    "curve": {
+      "t8": {
+        "coverage": 1.0,
+        "exact": 0.36378479,
+        "bit_accuracy": 0.7572403,
+        "queries_per_world": 32.0
+      },
+      "t16": {
+        "coverage": 1.0,
+        "exact": 0.50546265,
+        "bit_accuracy": 0.83073044,
+        "queries_per_world": 64.0
+      },
+      "t32": {
+        "coverage": 1.0,
+        "exact": 0.74087524,
+        "bit_accuracy": 0.92169189,
+        "queries_per_world": 128.0
+      },
+      "t64": {
+        "coverage": 1.0,
+        "exact": 0.9780426,
+        "bit_accuracy": 0.99423981,
+        "queries_per_world": 256.0
+      },
+      "t128": {
+        "coverage": 1.0,
+        "exact": 1.0,
+        "bit_accuracy": 1.0,
+        "queries_per_world": 512.0
+      }
+    },
+    "clean": {
+      "learned": {
+        "coverage": 1.0,
+        "exact": 0.9780426,
+        "bit_accuracy": 0.99423981,
+        "queries_per_world": 256.0
+      },
+      "persistence": {
+        "coverage": 1.0,
+        "exact": 0.06045532,
+        "bit_accuracy": 0.49719238,
+        "queries_per_world": 0.0
+      },
+      "nearest": {
+        "coverage": 1.0,
+        "exact": 0.49250793,
+        "bit_accuracy": 0.83597183,
+        "queries_per_world": 256.0
+      }
+    },
+    "degree": {
+      "d2": {
+        "coverage": 1.0,
+        "exact": 0.9780426,
+        "bit_accuracy": 0.99423981,
+        "queries_per_world": 256.0
+      },
+      "d1": {
+        "coverage": 1.0,
+        "exact": 0.53211975,
+        "bit_accuracy": 0.85401917,
+        "queries_per_world": 256.0
+      },
+      "d3": {
+        "coverage": 1.0,
+        "exact": 0.94929504,
+        "bit_accuracy": 0.98556137,
+        "queries_per_world": 256.0
+      }
+    },
+    "uncertainty": {
+      "all": {
+        "coverage": 1.0,
+        "exact": 0.9780426,
+        "bit_accuracy": 0.99423981,
+        "queries_per_world": 256.0
+      },
+      "margin": {
+        "coverage": 0.5,
+        "exact": 1.0,
+        "bit_accuracy": 1.0,
+        "queries_per_world": 256.0
+      }
+    },
+    "noise": {
+      "clean": {
+        "coverage": 1.0,
+        "exact": 0.9780426,
+        "bit_accuracy": 0.99423981,
+        "queries_per_world": 256.0
+      },
+      "p10": {
+        "coverage": 1.0,
+        "exact": 0.82925415,
+        "bit_accuracy": 0.95326996,
+        "queries_per_world": 256.0
+      },
+      "p20": {
+        "coverage": 1.0,
+        "exact": 0.57261658,
+        "bit_accuracy": 0.8682251,
+        "queries_per_world": 256.0
+      }
+    },
+    "uncertainty_noisy": {
+      "all": {
+        "coverage": 1.0,
+        "exact": 0.57261658,
+        "bit_accuracy": 0.8682251,
+        "queries_per_world": 256.0
+      },
+      "margin": {
+        "coverage": 0.5,
+        "exact": 0.73968506,
+        "bit_accuracy": 0.92642212,
+        "queries_per_world": 256.0
+      }
+    },
+    "rollout": {
+      "step1": {
+        "coverage": 1.0,
+        "exact": 0.88598633,
+        "bit_accuracy": 0.96903992,
+        "queries_per_world": 256.0
+      },
+      "step2": {
+        "coverage": 1.0,
+        "exact": 0.82910156,
+        "bit_accuracy": 0.94271851,
+        "queries_per_world": 256.0
+      },
+      "step4": {
+        "coverage": 1.0,
+        "exact": 0.76635742,
+        "bit_accuracy": 0.90733337,
+        "queries_per_world": 256.0
+      },
+      "step8": {
+        "coverage": 1.0,
+        "exact": 0.70697021,
+        "bit_accuracy": 0.87556458,
+        "queries_per_world": 256.0
+      },
+      "teacher8": {
+        "coverage": 1.0,
+        "exact": 0.88580322,
+        "bit_accuracy": 0.96908569,
+        "queries_per_world": 256.0
+      }
+    },
+    "planning": {
+      "learned": {
+        "coverage": 1.0,
+        "exact": 0.86498534,
+        "bit_accuracy": 0.95334636,
+        "queries_per_world": 256.0
+      },
+      "blind": {
+        "coverage": 1.0,
+        "exact": 0.12933561,
+        "bit_accuracy": 0.54537128,
+        "queries_per_world": 256.0
+      }
+    },
+    "change": {
+      "updated": {
+        "coverage": 1.0,
+        "exact": 0.978302,
+        "bit_accuracy": 0.99423218,
+        "queries_per_world": 512.0
+      },
+      "frozen": {
+        "coverage": 1.0,
+        "exact": 0.73387146,
+        "bit_accuracy": 0.93214417,
+        "queries_per_world": 256.0
+      }
+    },
+    "changed_bit": {
+      "updated": {
+        "coverage": 1.0,
+        "exact": 0.99389648,
+        "bit_accuracy": 0.99389648,
+        "queries_per_world": 512.0
+      },
+      "frozen": {
+        "coverage": 1.0,
+        "exact": 0.00323486,
+        "bit_accuracy": 0.00323486,
+        "queries_per_world": 256.0
+      }
+    },
+    "stable_update": {
+      "updated": {
+        "coverage": 1.0,
+        "exact": 0.97833252,
+        "bit_accuracy": 0.99423981,
+        "queries_per_world": 512.0
+      },
+      "frozen": {
+        "coverage": 1.0,
+        "exact": 0.9780426,
+        "bit_accuracy": 0.99423981,
+        "queries_per_world": 256.0
+      }
+    },
+    "misspecified": {
+      "d2": {
+        "coverage": 1.0,
+        "exact": 0.08952332,
+        "bit_accuracy": 0.48243713,
+        "queries_per_world": 256.0
+      },
+      "d3": {
+        "coverage": 1.0,
+        "exact": 0.97511292,
+        "bit_accuracy": 0.99213409,
+        "queries_per_world": 256.0
+      }
+    },
+    "alarm": {
+      "host": {
+        "coverage": 1.0,
+        "exact": 0.63911438,
+        "bit_accuracy": 0.63911438,
+        "queries_per_world": 512.0
+      },
+      "attached": {
+        "coverage": 1.0,
+        "exact": 0.8817749,
+        "bit_accuracy": 0.8817749,
+        "queries_per_world": 512.0
+      },
+      "mismatched": {
+        "coverage": 1.0,
+        "exact": 0.64692688,
+        "bit_accuracy": 0.64692688,
+        "queries_per_world": 512.0
+      }
+    }
+  },
+  "paired": {
+    "clean/learned-persistence": {
+      "correct": {
+        "gain": 0.91758728,
+        "se": 0.00144958,
+        "wins": 2,
+        "ties": 0,
+        "blocks": 2
+      },
+      "bit_correct": {
+        "gain": 0.49704742,
+        "se": 0.00061035,
+        "wins": 2,
+        "ties": 0,
+        "blocks": 2
+      }
+    },
+    "clean/learned-nearest": {
+      "correct": {
+        "gain": 0.48553467,
+        "se": 0.00378418,
+        "wins": 2,
+        "ties": 0,
+        "blocks": 2
+      },
+      "bit_correct": {
+        "gain": 0.15826797,
+        "se": 0.00017166,
+        "wins": 2,
+        "ties": 0,
+        "blocks": 2
+      }
+    },
+    "curve/t16-t8": {
+      "correct": {
+        "gain": 0.14167786,
+        "se": 0.00041199,
+        "wins": 2,
+        "ties": 0,
+        "blocks": 2
+      },
+      "bit_correct": {
+        "gain": 0.07349014,
+        "se": 1.907e-05,
+        "wins": 2,
+        "ties": 0,
+        "blocks": 2
+      }
+    },
+    "curve/t32-t16": {
+      "correct": {
+        "gain": 0.2354126,
+        "se": 0.00231934,
+        "wins": 2,
+        "ties": 0,
+        "blocks": 2
+      },
+      "bit_correct": {
+        "gain": 0.09096146,
+        "se": 0.00038528,
+        "wins": 2,
+        "ties": 0,
+        "blocks": 2
+      }
+    },
+    "curve/t64-t32": {
+      "correct": {
+        "gain": 0.23716736,
+        "se": 0.00190735,
+        "wins": 2,
+        "ties": 0,
+        "blocks": 2
+      },
+      "bit_correct": {
+        "gain": 0.07254791,
+        "se": 0.00110626,
+        "wins": 2,
+        "ties": 0,
+        "blocks": 2
+      }
+    },
+    "curve/t128-t64": {
+      "correct": {
+        "gain": 0.0219574,
+        "se": 0.00038147,
+        "wins": 2,
+        "ties": 0,
+        "blocks": 2
+      },
+      "bit_correct": {
+        "gain": 0.00576019,
+        "se": 3.052e-05,
+        "wins": 2,
+        "ties": 0,
+        "blocks": 2
+      }
+    },
+    "degree/d2-d1": {
+      "correct": {
+        "gain": 0.44592285,
+        "se": 0.00170898,
+        "wins": 2,
+        "ties": 0,
+        "blocks": 2
+      },
+      "bit_correct": {
+        "gain": 0.14022064,
+        "se": 0.00115204,
+        "wins": 2,
+        "ties": 0,
+        "blocks": 2
+      }
+    },
+    "degree/d2-d3": {
+      "correct": {
+        "gain": 0.02874756,
+        "se": 0.00076294,
+        "wins": 2,
+        "ties": 0,
+        "blocks": 2
+      },
+      "bit_correct": {
+        "gain": 0.00867844,
+        "se": 0.00016403,
+        "wins": 2,
+        "ties": 0,
+        "blocks": 2
+      }
+    },
+    "noise/clean-p10": {
+      "correct": {
+        "gain": 0.14878845,
+        "se": 0.00398254,
+        "wins": 2,
+        "ties": 0,
+        "blocks": 2
+      },
+      "bit_correct": {
+        "gain": 0.04096985,
+        "se": 0.00099945,
+        "wins": 2,
+        "ties": 0,
+        "blocks": 2
+      }
+    },
+    "noise/clean-p20": {
+      "correct": {
+        "gain": 0.40542603,
+        "se": 6.104e-05,
+        "wins": 2,
+        "ties": 0,
+        "blocks": 2
+      },
+      "bit_correct": {
+        "gain": 0.12601471,
+        "se": 0.00020599,
+        "wins": 2,
+        "ties": 0,
+        "blocks": 2
+      }
+    },
+    "rollout/step1-step8": {
+      "correct": {
+        "gain": 0.17901611,
+        "se": 0.00543213,
+        "wins": 2,
+        "ties": 0,
+        "blocks": 2
+      },
+      "bit_correct": {
+        "gain": 0.09347534,
+        "se": 0.00289917,
+        "wins": 2,
+        "ties": 0,
+        "blocks": 2
+      }
+    },
+    "rollout/teacher8-step8": {
+      "correct": {
+        "gain": 0.17883301,
+        "se": 0.00085449,
+        "wins": 2,
+        "ties": 0,
+        "blocks": 2
+      },
+      "bit_correct": {
+        "gain": 0.09352112,
+        "se": 0.00184631,
+        "wins": 2,
+        "ties": 0,
+        "blocks": 2
+      }
+    },
+    "planning/learned-blind": {
+      "correct": {
+        "gain": 0.73529053,
+        "se": 0.00396729,
+        "wins": 2,
+        "ties": 0,
+        "blocks": 2
+      },
+      "bit_correct": {
+        "gain": 0.40777588,
+        "se": 0.0027771,
+        "wins": 2,
+        "ties": 0,
+        "blocks": 2
+      }
+    },
+    "change/updated-frozen": {
+      "correct": {
+        "gain": 0.24443054,
+        "se": 0.00184631,
+        "wins": 2,
+        "ties": 0,
+        "blocks": 2
+      },
+      "bit_correct": {
+        "gain": 0.06208801,
+        "se": 0.00036621,
+        "wins": 2,
+        "ties": 0,
+        "blocks": 2
+      }
+    },
+    "changed_bit/updated-frozen": {
+      "correct": {
+        "gain": 0.99066162,
+        "se": 0.00128174,
+        "wins": 2,
+        "ties": 0,
+        "blocks": 2
+      },
+      "bit_correct": {
+        "gain": 0.99066162,
+        "se": 0.00128174,
+        "wins": 2,
+        "ties": 0,
+        "blocks": 2
+      }
+    },
+    "stable_update/updated-frozen": {
+      "correct": {
+        "gain": 0.00028992,
+        "se": 0.00227356,
+        "wins": 1,
+        "ties": 0,
+        "blocks": 2
+      },
+      "bit_correct": {
+        "gain": 0.0,
+        "se": 0.00035095,
+        "wins": 1,
+        "ties": 0,
+        "blocks": 2
+      }
+    },
+    "misspecified/d3-d2": {
+      "correct": {
+        "gain": 0.8855896,
+        "se": 0.00137329,
+        "wins": 2,
+        "ties": 0,
+        "blocks": 2
+      },
+      "bit_correct": {
+        "gain": 0.50969696,
+        "se": 0.00100708,
+        "wins": 2,
+        "ties": 0,
+        "blocks": 2
+      }
+    },
+    "alarm/attached-host": {
+      "correct": {
+        "gain": 0.24266052,
+        "se": 0.00111389,
+        "wins": 2,
+        "ties": 0,
+        "blocks": 2
+      },
+      "bit_correct": {
+        "gain": 0.24266052,
+        "se": 0.00111389,
+        "wins": 2,
+        "ties": 0,
+        "blocks": 2
+      }
+    },
+    "alarm/attached-mismatched": {
+      "correct": {
+        "gain": 0.23484802,
+        "se": 0.00071716,
+        "wins": 2,
+        "ties": 0,
+        "blocks": 2
+      },
+      "bit_correct": {
+        "gain": 0.23484802,
+        "se": 0.00071716,
+        "wins": 2,
+        "ties": 0,
+        "blocks": 2
+      }
+    },
+    "uncertainty/margin-random": {
+      "correct": {
+        "gain": 0.0219574,
+        "se": 0.00038147,
+        "wins": 2,
+        "ties": 0,
+        "blocks": 2
+      },
+      "bit_correct": {
+        "gain": 0.00576019,
+        "se": 3.052e-05,
+        "wins": 2,
+        "ties": 0,
+        "blocks": 2
+      }
+    },
+    "uncertainty_noisy/margin-random": {
+      "correct": {
+        "gain": 0.16706848,
+        "se": 0.00672913,
+        "wins": 2,
+        "ties": 0,
+        "blocks": 2
+      },
+      "bit_correct": {
+        "gain": 0.05819702,
+        "se": 0.00191498,
+        "wins": 2,
+        "ties": 0,
+        "blocks": 2
+      }
+    }
+  }
+}
