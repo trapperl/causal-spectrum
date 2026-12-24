@@ -1,6 +1,6 @@
-# Causal Spectrum · CPU experiments 106–115
+# Causal Spectrum · CPU experiments 106–116
 
-**Resume here.** Experiments 106–115 are complete on `binary-causal-spectrum`. Check the branch for later work before numbering a new study. The next proposal is 116. All work in this batch ran on CPU. No GPU or external run is pending for these experiments.
+**Resume here.** Experiments 106–116 are complete on `binary-causal-spectrum`. Check the branch for later work before numbering a new study. The next proposal is 117. All work in this batch ran on CPU. No GPU or external run is pending for these experiments.
 
 The model can now use a learned prediction graph to choose between explanations for what it observed. It can also design boards that make the explanations easier to distinguish. The strongest result concerns the number of observations needed on a new layout. It assumes a deterministic synthetic world, a known search window and the ability to place grains and reset the board.
 
@@ -18,6 +18,7 @@ The model can now use a learned prediction graph to choose between explanations 
 | [113 · Group residues](../results/113-buckets/report.md) | Test every triple that cost 16 boards in 112 | Four boards per command gave 312/312 exact paths and all 718,848 links. Shuffling gave 0/312 paths. |
 | [114 · Missing directions](../results/114-inquiry/report.md) | Ask for one more observation when no known direction fits an origin | 82/82 queries revealed a new direction, but 18 missing sets went undetected. Recovery was 87.5%, below the 90% requirement. |
 | [115 · Replay and repair](../results/115-repair/report.md) | Use prediction errors to locate missing links and match material classes across commands | 144/144 primary paths exact against 120/144 for 114 on the same seeds. All 24 blocked cases required a target query for the selective policy. |
+| [116 · What to observe](../results/116-observe/report.md) | Separate hidden choices from spatial guesses and choose one board using modular projections and binary equations | 96/96 primary paths against 4/96 uniform and 90/96 fixed command. Missed the required gain over fixed. Proved one board insufficient on 24/24 coupled layouts. |
 
 Experiments 106–113 and 115 passed their own criteria. Experiment 114 missed its direction recovery threshold. The previous [101–105 handoff](SCOPE.md) explains how the graph first asks for command and current state. A full rerun of 106–110 reproduced all five result digests before the new experiments.
 
@@ -47,17 +48,25 @@ To rebuild a map it counted possible and required senders at each destination. I
 
 The [development pilot](../results/115-repair/pilot.json) exposed a limitation. In one world, 188 sites could each take two different labels without changing the observations for either command. Both held-out paths failed despite perfect calibration replay. The [counterexample](../results/115-repair/ambiguity.json) allows arbitrary shared label maps. The scored sample did not contain this same ambiguity.
 
-## Next proposed study · 116
+### What 116 could distinguish
 
-Can the learner design a board to distinguish several remaining explanations at once? Use fresh worlds with both commands missing a direction, including deliberately indistinguishable blocked alternatives. Keep 115's original observation costs visible. Give the new policy one additional target board, compare with a random board at the same cost and with 115's unchanged result, and count the grains placed as well as transitions. Choose origins where the surviving maps disagree, then separate their candidate arrivals so several can be tested together. Measure remaining ambiguity, falsely resolved links and exact paths. Report which ambiguities remain under the one-board limit.
+The [learner](scope_measure.py) detected 9,327 independently hidden choices in 48 fresh primary worlds. The original panels contained no further evidence to resolve them. Spatial interpolation cut wrong links from 9,410 to 554 while leaving every guess provisional. One planned observation per world resolved all of them. Choosing the command gained 6.25 percentage points in exact paths over fixed command 0, short of the required 7.06 points (twice the paired standard error). The [frozen study](../results/116-observe/protocol.md) therefore missed.
+
+All 616 remaining planned link errors were in 24 coupled worlds. None were marked certain. The [proof and independent check](../results/116-observe/math.md) distinguish 9,483 unresolved sites from 8,467 independent choices after the new boards. The analysis assumes arbitrary shared label maps with the inferred directions.
+
+## Next proposed study · 117
+
+Can the learner select representatives of the still-free components and separate them on a further board? Build those components from observed equations alone. Measure certified progress, errors, grain counts, remaining independent choices and exact paths against equal-cost controls on fresh coupled and ordinary worlds. Include reusing a fixed command and querying the least confident sites. Keep the 116 score frozen.
 
 ## Reproduce and verify
 
-Use Python 3.12.16 and NumPy 2.3.5 from the project root. The first two commands cover 88 and four tests respectively. Each numbered audit checks the saved evidence and decision. Studies 111–115 regenerate the calibrations and forecasts. Verification of 114 should reproduce a failed recovery decision. The separate 115 pilot should reproduce its own missed decision.
+Use Python 3.12.16 and NumPy 2.3.5 from the project root. The four test commands cover 119 tests. Each numbered audit checks the saved evidence and decision. Studies 111–116 regenerate the calibrations and forecasts. Verification of 114 and 116 should reproduce missed decisions. The separate 115 pilot also missed.
 
 ~~~sh
 python -m unittest discover -s binary -p 'test_scope*.py'
 python -m unittest discover -s binary -p 'test_stencil_world.py'
+python -m unittest discover -s binary -p 'test_replay116.py'
+python -m unittest discover -s binary -p 'test_dimensions116.py'
 for folder in results/10[6-9]-* results/11[0-5]-*; do
     python binary/scope_run.py "$folder" --audit
 done
@@ -70,8 +79,12 @@ python binary/ambiguity114.py
 python binary/scope_run.py results/115-repair --pilot --audit
 python binary/replay_repair115.py
 python binary/ambiguity115.py
+python binary/scope_run.py results/116-observe --pilot --audit
+python binary/scope_run.py results/116-observe --audit
+python binary/replay116.py
+python binary/dimensions116.py
 ~~~
 
-To rerun a study from its seed, use a new destination such as `python binary/scope_run.py runs/115-repair`. Add `--pilot` for smaller development runs. The runner refuses to overwrite records. Full seeds run from 20600000 to 21500000 in steps of 100000. Timings include overlapping CPU work.
+To rerun a study from its seed, use a new destination such as `python binary/scope_run.py runs/116-observe`. Add `--pilot` for smaller development runs. The runner refuses to overwrite records. Full seeds run from 20600000 to 21600000 in steps of 100000. Timings include overlapping CPU work.
 
 An exact path requires every cell right at every step. Motion IoU counts correctly predicted changes divided by the union of actual and predicted changes, requiring both endpoints to match. For crossing and collision events, all involved sources and the destination must match before and after the move. The two complementary paths per world are dependent. Paired comparisons use worlds as the units and require mean gains above two paired standard errors where specified.

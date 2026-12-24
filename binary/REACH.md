@@ -1,6 +1,6 @@
 # Causal Spectrum · CPU experiments 096–100
 
-**[Resume with experiments 106–115 and the next proposed test](ROUTES.md).** [115](../results/115-repair/report.md) tested how to detect and repair missed directions by replaying the original observations. The [106 replay](../results/106-bands/audit.md) explains both earlier missed forecasts.
+**[Resume with experiments 106–116 and the next proposed test](ROUTES.md).** [116](../results/116-observe/report.md) measured what remains unknown after perfect replay. It got 96/96 primary paths, missed the fixed-command comparison and proved one board insufficient on all 24 coupled worlds. The [106 replay](../results/106-bands/audit.md) explains both earlier missed forecasts.
 
 **[Continue with CPU experiments 101–105](SCOPE.md).** The five studies are complete on `binary-causal-spectrum`. Their [code, tests and scored records](https://github.com/trapperl/causal-spectrum/commit/fec9e8b136c938f74b76738688bba5c88fa5688b) are saved together. No GPU requests were created. The follow-up questions have been tested in the next batch.
 
