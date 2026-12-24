@@ -1,0 +1,66 @@
+# Causal Spectrum · Project goals
+
+Build a world model that can run on an ordinary computer, learn from experience, and share what it discovers. We want it to notice when several explanations fit the same evidence, choose an observation that separates them, and use the answer to make better decisions.
+
+## Our three priorities
+
+| Goal | What would count as progress |
+|---|---|
+| **1. Outperform transformers.** | Beat strong transformer baselines on fresh tasks with the same information and comparable resources. Start with prediction and planning, then test whether the advantage carries across tasks and domains. State exactly where each model wins. |
+| **2. Eliminate floating-point arithmetic.** | Learn, update memory, predict, rank alternatives and plan using bits, integers or fixed-point arithmetic. Audit each stage, including table construction. Measure any loss of accuracy and check for overflow. Track floating point used only for reporting separately. |
+| **3. Match transformer performance on ordinary RAM.** | Run the complete model on a consumer CPU using system RAM, with no dedicated GPU required. Match a transformer on task quality and response time. Publish the hardware, peak RAM, throughput and latency so another person can reproduce the comparison. |
+
+A first head-to-head test could give both models the same observations, starting board and 32-step goal in unfamiliar worlds. Set the CPU time and RAM limits before testing. Count exact goals, prediction errors and observations used. Report training time and memory separately. A win here would establish a result for this particular planning task. Broader claims need broader tests.
+
+## Abilities worth building
+
+### 4. Keep learning without forgetting
+
+Learn a new rule while running. When an old situation returns, recall the right rule without relearning it. Track how much memory each addition costs and rerun the earlier tests after every update.
+
+### 5. Install and combine skills independently
+
+Train a capability separately, load it into a running model, and remove it again. Try modules for mathematics, mechanical reasoning, navigation, language and scientific reasoning. Check whether old abilities survive and whether a combination solves problems that none of the individual modules could solve under the same total budget.
+
+### 6. Recognize what is missing
+
+Distinguish what the model observed, what it can deduce, what needs another observation and what the available evidence cannot resolve. Even after perfect predictions, look for alternative explanations. Choose a test that resolves several connected unknowns at once, or explain why the available tests cannot distinguish them.
+
+### 7. Discover how an unfamiliar world works
+
+Give the model a world whose laws are hidden. Let it form competing hypotheses, design experiments, revise its explanation and look for conserved quantities. Ask it to predict the effects of an intervention it has never seen. Record which assumptions we supplied and which relationships it discovered.
+
+### 8. Decide how long to think
+
+Give a useful answer quickly, improve it as more time becomes available and learn when further search is unlikely to help. Measure quality across time budgets, from milliseconds to minutes. Separately test predictions at short, medium and long horizons. A model may have to look far ahead even when it must answer quickly.
+
+### 9. Share discoveries between models
+
+Let two independently trained models exchange a compact rule or skill without sending their entire training histories. Have the recipient test the discovery, identify where it applies and investigate conflicts with existing knowledge. The long-term aim is for people running local copies to benefit from each other's discoveries.
+
+### 10. Discover better mathematics
+
+Let the model propose its own shortcuts for prediction, inference or planning. Compare each shortcut with a trusted calculation, search for counterexamples and measure the work saved. Keep a record of the conditions under which it works. Distinguish shortcuts the model discovered from mathematics we programmed into it.
+
+### 11. Make the whole system efficient and inspectable
+
+Compress learned knowledge, update only the parts that need to change and make decisions reproducible. Count the full cost of the graph, link tables, skill modules, memory, interpreter and search workspace. Track time, peak RAM and energy where measurable. Preserve enough evidence to replay a decision and explain why it changed.
+
+## Where the evidence stands after experiment 122
+
+The three headline goals remain open. The current results come from controlled tasks. They give us concrete starting points for the next tests.
+
+| What we have seen | What remains open |
+|---|---|
+| [093](results/093-memory-pressure/report.md) recalled the right compact rule on all 72 returns across three unfamiliar materials. | Can memory continue growing without damaging old skills or exceeding a practical RAM budget? |
+| [113](results/113-buckets/report.md) reduced target observations from 16 boards to four per command and kept all 312 paths exact. [119](results/119-counter/report.md) distinguished 23 explanations in each of 48 ambiguous cases using one or two grains. | Can the model discover its own tests when the available interventions and physical rules change? |
+| [122](results/122-retain/report.md) kept all 404 original successes on fresh goals and added three with a separately fitted planner. A simpler retry also added three at the same cost. | Can the model learn when to use each skill and reliably outperform equally costly alternatives? A general advantage from combining skills is still unproven. |
+| The [CPU studies](binary/ROUTES.md) reused a 74-byte prediction graph. The [122 ranking module](results/122-retain/math.md) uses floating-point coefficients and calculations. | The graph size excludes routing, memory and search. We still need an end-to-end integer implementation and a matched transformer comparison. |
+
+## A demonstration to aim for
+
+Two ordinary computers start with different experiences. One discovers a rule in an unfamiliar world and sends a compact description to the other. The second tests it, resolves a conflict with an older rule and uses both to solve a problem neither model could solve alone. Both can still perform their earlier tasks. Someone else can replay the discovery and check the arithmetic, time and memory costs.
+
+## How to revisit these goals
+
+When an experiment changes the evidence, link its report here and say which goal moved, what it cost, which earlier abilities were checked and what is still uncertain. Keep the next experiment in the [research handoff](binary/ROUTES.md). The [scaling proposal](binary/PLANNING-SCALE.md) covers when a larger training run would be informative.

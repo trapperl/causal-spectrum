@@ -1,5 +1,7 @@
 # Causal Spectrum · CPU experiments 106–122
 
+[Project goals](../GOALS.md) · [Scaling proposal](PLANNING-SCALE.md)
+
 **Resume here.** Experiments 106–122 are complete on `binary-causal-spectrum`. Check the branch for later work before numbering a new study. The next proposal is 123. All work in this batch ran on CPU. No GPU or external run is pending for these experiments.
 
 The model can now use a learned prediction graph to choose between explanations for what it observed. It can also design boards that make the explanations easier to distinguish. The strongest result concerns the number of observations needed on a new layout. It assumes a deterministic synthetic world, a known search window and the ability to place grains and reset the board.

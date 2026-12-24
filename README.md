@@ -4,6 +4,8 @@
 
 ## Binary Causal Spectrum
 
+See the [eleven project goals and how to test them](GOALS.md). The [research handoff](binary/ROUTES.md) tracks the latest experiments.
+
 The [experiment 003 handoff](binary/NIGHT.md) explains how the model learns when to trust memory, gather more evidence or search for a new rule. It lists the GitHub mailbox paths and how to read the overnight results.
 
 The [bias experiment](binary/BIAS.md) asks when a model should question its own memory. It repaired 85 of 87 previously accepted wrong rules with 4,096 noisy histories per rule. Shared sensor faults still fooled it.
