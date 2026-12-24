@@ -1,6 +1,6 @@
-# Causal Spectrum · CPU experiments 106–119
+# Causal Spectrum · CPU experiments 106–120
 
-**Resume here.** Experiments 106–119 are complete on `binary-causal-spectrum`. Check the branch for later work before numbering a new study. The next proposal is 120. All work in this batch ran on CPU. No GPU or external run is pending for these experiments.
+**Resume here.** Experiments 106–120 are complete on `binary-causal-spectrum`. Check the branch for later work before numbering a new study. The next proposal is 121. All work in this batch ran on CPU. No GPU or external run is pending for these experiments.
 
 The model can now use a learned prediction graph to choose between explanations for what it observed. It can also design boards that make the explanations easier to distinguish. The strongest result concerns the number of observations needed on a new layout. It assumes a deterministic synthetic world, a known search window and the ability to place grains and reset the board.
 
@@ -22,6 +22,7 @@ The model can now use a learned prediction graph to choose between explanations 
 | [117 · Connected choices](../results/117-groups/report.md) | Infer signed components from measurements and select independent representatives for a second board | 88/96 primary paths against 0/96 after 116 and 32/96 probing every unresolved site. Missed one grouping check. |
 | [118 · Two planned boards](../results/118-pair/report.md) | Plan both observations before either answer and use the learned routes to choose commands for a goal | 48/48 shuffled paths against 2/48 for 117. Certified 167/168 maps and reached 669/672 goals. One unsupported world caused three missed checks. |
 | [119 · Counterfactual tests](../results/119-counter/report.md) | Seek hidden alternatives after perfect replay and estimate the effects of unknown future commands | 72/72 maps and 144/144 paths. Reached 46/72 long goals against 9/72 for a wider search. Passed all ten checks. |
+| [120 · Planning horizons](../results/120-horizons/report.md) | Learn how to weight cells and regions, and keep extra plans early under equal budgets | Missed all three primary gains. A separate log-loss rule reached 42/72 at 32 steps against 35/72 for 119. |
 
 Experiments 106–113 and 115 passed their own criteria. Experiment 114 missed its direction recovery threshold. The previous [101–105 handoff](SCOPE.md) explains how the graph first asks for command and current state. A full rerun of 106–110 reproduced all five result digests before the new experiments.
 
@@ -31,7 +32,7 @@ Both misses occurred in world 20600003. In one group all 46 training examples sh
 
 ### What the system learned and what it was given
 
-Experiments 111–119 load exactly the [110 graph](../results/110-probes/summary.json). Its 74 bytes exclude the routing program, interpreter, probe search and per-layout link tables. The router supplies the current and destination states, command and capped proposal counts. The graph predicts the next state. The simulator generates observations and scores forecasts. It is never called by the forecast loop.
+Experiments 111–120 load exactly the [110 graph](../results/110-probes/summary.json). Its 74 bytes exclude the routing program, interpreter, probe search and per-layout link tables. The router supplies the current and destination states, command and capped proposal counts. The graph predicts the next state. The simulator generates observations and scores forecasts. It is never called by the forecast loop.
 
 In 112 and 113 each world has its own directions. The learner intersects the positions of observed arrivals across repeated departures from each origin. A single surviving displacement certifies a direction under fixed links and complete observations inside the window. The planner then colors the board using those directions. It separates potential destinations, so even a failure to move can identify a link. On each target layout, the model compares the observed departures and arrivals with the graph's predictions under each possible direction.
 
@@ -77,15 +78,21 @@ The [learner](scope_alternatives.py) found 23 explanations that replayed the ori
 
 The [planner](scope_flow.py) ranked eight prefixes using a mean-field approximation to the rest of each plan. It reached 46/72 goals at 24 steps with 350 exact transitions and 3,662 approximate updates per goal. All 72 chosen outcomes were predicted correctly. [Search traces](../results/119-counter/trace.json) show where the successful sequence fell out of consideration. The [exploratory timescale test](timescales119.py) measures which spatial details preserve the effect of the first action over 1–64 steps.
 
-## Next proposed study · 120
+### What improved search in 120
 
-Can the model learn which details to preserve at different horizons? In 119, 12 × 12 averages predicted regional density well at 64 steps but identified the first command only 53.6% of the time. Cells identified it 66.8% of the time. On development worlds measure both future occupancy accuracy and the ability to distinguish the consequences of competing actions. Use those measurements to weight individual cells and regional counts at different remaining depths. Freeze the weights and compare with 119's cell-only planner, fixed regional scales and an equal-weight mixture on fresh goals.
+The [training procedure](weights120.py) recovered 119's previous observations. It used typical forecast error and the ability to tell two interventions apart to weight individual cells, 4 × 4 and 12 × 12 squares. The fit put at least 96.47% of the normalized weight on cells. On 144 fresh 24- and 32-step goals, 119 reached 91, learned weights reached 90, early widening 88 and both together 86. Widening preserved five extra 32-step solutions through step ten on balance. The advantage disappeared by step 16.
 
-Test a separate allocation change. In 119, 20 of 26 missed solutions were discarded by step 8. Try a wider beam early and a narrower one late under the same total update budget. Keep exact predictions for retained prefixes and report search work separately. Test 8, 16, 24 and 32 steps. Track when the original solution drops out, whether any solution succeeds and whether the model correctly predicts its chosen outcome.
+The [planner](scope_beam.py) also tested marginal log loss, which penalizes confidently predicting the wrong occupancy. It reached 100/144 at the original width and correctly predicted all its chosen endpoints. The [first-loss replay](../results/120-horizons/choices.json) found 25 of 53 discarded solutions would have survived that particular ranking under log loss. In the reverse direction squared error would have kept seven of 44 dropped by log loss. These are single-decision comparisons.
+
+## Next proposed study · 121
+
+Does penalizing confident mistakes improve search on new worlds? Name fixed-width log loss versus 119's squared error as the primary comparison. Keep the same learned routes, goals and update limits, with 24 and 32 steps as the paired long tasks. Check calibration of extreme probabilities by remaining horizon on development cases.
+
+As a separate comparison, test whether disagreement helps choose which prefixes to preserve. With eight slots, compare log loss alone to reserving one or two slots for prefixes favored by squared error when rankings diverge. Freeze any choice of slots and probability floor before scoring. Measure how often rescued prefixes actually reach a goal and what other solutions were lost. Preserve the full decision even if an exploratory arm wins.
 
 ## Reproduce and verify
 
-Use Python 3.12.16 and NumPy 2.3.5 from the project root. The ten test commands cover 192 tests. Each numbered audit checks the saved evidence and decision. Studies 111–119 regenerate the calibrations and forecasts. Verification of 114, 116, 117 and 118 should reproduce missed decisions. The separate 115 and 119 pilots also missed.
+Use Python 3.12.16 and NumPy 2.3.5 from the project root. The eleven test commands cover 212 tests. Each numbered audit checks the saved evidence and decision. Studies 111–120 regenerate the calibrations and forecasts. Verification of 114, 116, 117, 118 and 120 should reproduce missed decisions. The 115, 119 and 120 pilots also missed. On Linux, 120 can compile its optional CPU kernel with GCC. The NumPy reference runs when compilation is unavailable.
 
 ~~~sh
 python -m unittest discover -s binary -p 'test_scope*.py'
@@ -98,6 +105,7 @@ python -m unittest discover -s binary -p 'test_check_goals118.py'
 python -m unittest discover -s binary -p 'test_certify118.py'
 python -m unittest discover -s binary -p 'test_omission118.py'
 python -m unittest discover -s binary -p 'test_timescales119.py'
+python -m unittest discover -s binary -p 'test_*120.py'
 for folder in results/10[6-9]-* results/11[0-5]-*; do
     python binary/scope_run.py "$folder" --audit
 done
@@ -132,8 +140,14 @@ python binary/replay119.py
 python binary/trace119.py
 python binary/timescales119.py
 python binary/plot119.py
+python binary/weights120.py | cmp - results/120-horizons/weights.json
+python binary/scope_run.py results/120-horizons --pilot --audit
+python binary/scope_run.py results/120-horizons --audit
+python binary/replay120.py
+python binary/choices120.py
+python binary/plot120.py
 ~~~
 
-To rerun a study from its seed, use a new destination such as `python binary/scope_run.py runs/119-counter`. Add `--pilot` for smaller development runs. The runner refuses to overwrite records. Full starting seeds run from 20600000 to 21900000 in steps of 100000. Timings include overlapping CPU work.
+To rerun a study from its seed, use a new destination such as `python binary/scope_run.py runs/120-horizons`. Add `--pilot` for smaller development runs. The runner refuses to overwrite records. Full starting seeds run from 20600000 to 22000000 in steps of 100000. Timings include overlapping CPU work.
 
 An exact path requires every cell right at every step. Motion IoU counts correctly predicted changes divided by the union of actual and predicted changes, requiring both endpoints to match. For crossing and collision events, all involved sources and the destination must match before and after the move. The two complementary paths per world are dependent. Paired comparisons use worlds as the units and require mean gains above two paired standard errors where specified.

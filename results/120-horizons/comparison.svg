@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1255" height="638" viewBox="0 0 1255 638"
+     role="img" aria-labelledby="title desc">
+<title id="title">Exact goals and surviving plans</title>
+<desc id="desc">Each method faces 72 worlds per horizon. Counts of exact goals at 8, 16, 24 and 32 steps are followed by the first losses of the generating sequence in the 32-step search. Cells (119) reached 72, 68, 56, 35 goals. Counts of first losses were 6 at step 4, 7 at step 5, 2 at step 6, 6 at step 7, 4 at step 8, 2 at step 9, 4 at step 10, 1 at step 11, 1 at step 13, 1 at step 15, 2 at step 16, 1 at step 21. Horizon weights reached 72, 67, 55, 35 goals. Counts of first losses were 6 at step 4, 6 at step 5, 5 at step 6, 4 at step 7, 5 at step 8, 1 at step 9, 4 at step 10, 1 at step 11, 1 at step 14, 1 at step 15, 2 at step 16, 1 at step 21. Wider early reached 72, 66, 53, 35 goals. Counts of first losses were 1 at step 4, 5 at step 5, 5 at step 6, 5 at step 7, 4 at step 8, 3 at step 9, 3 at step 10, 4 at step 11, 1 at step 12, 1 at step 13, 2 at step 14, 1 at step 15, 1 at step 16, 1 at step 21. Both changes reached 72, 64, 52, 34 goals. Counts of first losses were 1 at step 4, 5 at step 5, 5 at step 6, 8 at step 7, 4 at step 8, 2 at step 9, 3 at step 10, 3 at step 11, 1 at step 12, 1 at step 14, 2 at step 15, 2 at step 16, 1 at step 21. Log loss reached 72, 68, 58, 42 goals. Counts of first losses were 3 at step 4, 5 at step 5, 3 at step 6, 4 at step 7, 4 at step 8, 3 at step 9, 1 at step 10, 1 at step 11, 3 at step 13, 1 at step 14, 1 at step 16, 1 at step 23.</desc>
+<rect width="1255" height="638" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="30" y="42" font-size="28" fill="#122D43" text-anchor="start" font-weight="bold">Goals reached exactly</text>
+<text x="30" y="73" font-size="18" fill="#425469" text-anchor="start" font-weight="normal">Each method faces the same 72 worlds at each planning horizon.</text>
+<path d="M30 331H1225" stroke="#DCE4EB" fill="none" stroke-width="1.5"/>
+<text x="30" y="376" font-size="26" fill="#122D43" text-anchor="start" font-weight="bold">How long did the original plan survive?</text>
+<text x="30" y="405" font-size="18" fill="#425469" text-anchor="start" font-weight="normal">Each curve shows the share of worlds where the original 32-step plan was still possible.</text>
+<text x="76" y="277" font-size="15" fill="#425469" text-anchor="end" font-weight="normal">0%</text>
+<path d="M96 272h204" stroke="#ACBBC7" fill="none" stroke-width="1.5"/>
+<path d="M327 272h204" stroke="#ACBBC7" fill="none" stroke-width="1.5"/>
+<path d="M558 272h204" stroke="#ACBBC7" fill="none" stroke-width="1.5"/>
+<path d="M789 272h204" stroke="#ACBBC7" fill="none" stroke-width="1.5"/>
+<path d="M1020 272h204" stroke="#ACBBC7" fill="none" stroke-width="1.5"/>
+<text x="76" y="214.5" font-size="15" fill="#425469" text-anchor="end" font-weight="normal">50%</text>
+<path d="M96 209.5h204" stroke="#DCE4EB" fill="none" stroke-width="1.5"/>
+<path d="M327 209.5h204" stroke="#DCE4EB" fill="none" stroke-width="1.5"/>
+<path d="M558 209.5h204" stroke="#DCE4EB" fill="none" stroke-width="1.5"/>
+<path d="M789 209.5h204" stroke="#DCE4EB" fill="none" stroke-width="1.5"/>
+<path d="M1020 209.5h204" stroke="#DCE4EB" fill="none" stroke-width="1.5"/>
+<text x="76" y="152" font-size="15" fill="#425469" text-anchor="end" font-weight="normal">100%</text>
+<path d="M96 147h204" stroke="#DCE4EB" fill="none" stroke-width="1.5"/>
+<path d="M327 147h204" stroke="#DCE4EB" fill="none" stroke-width="1.5"/>
+<path d="M558 147h204" stroke="#DCE4EB" fill="none" stroke-width="1.5"/>
+<path d="M789 147h204" stroke="#DCE4EB" fill="none" stroke-width="1.5"/>
+<path d="M1020 147h204" stroke="#DCE4EB" fill="none" stroke-width="1.5"/>
+<text x="76" y="588" font-size="15" fill="#425469" text-anchor="end" font-weight="normal">0%</text>
+<path d="M96 583h204" stroke="#ACBBC7" fill="none" stroke-width="1.5"/>
+<path d="M327 583h204" stroke="#ACBBC7" fill="none" stroke-width="1.5"/>
+<path d="M558 583h204" stroke="#ACBBC7" fill="none" stroke-width="1.5"/>
+<path d="M789 583h204" stroke="#ACBBC7" fill="none" stroke-width="1.5"/>
+<path d="M1020 583h204" stroke="#ACBBC7" fill="none" stroke-width="1.5"/>
+<text x="76" y="533.0" font-size="15" fill="#425469" text-anchor="end" font-weight="normal">50%</text>
+<path d="M96 528.0h204" stroke="#DCE4EB" fill="none" stroke-width="1.5"/>
+<path d="M327 528.0h204" stroke="#DCE4EB" fill="none" stroke-width="1.5"/>
+<path d="M558 528.0h204" stroke="#DCE4EB" fill="none" stroke-width="1.5"/>
+<path d="M789 528.0h204" stroke="#DCE4EB" fill="none" stroke-width="1.5"/>
+<path d="M1020 528.0h204" stroke="#DCE4EB" fill="none" stroke-width="1.5"/>
+<text x="76" y="478" font-size="15" fill="#425469" text-anchor="end" font-weight="normal">100%</text>
+<path d="M96 473h204" stroke="#DCE4EB" fill="none" stroke-width="1.5"/>
+<path d="M327 473h204" stroke="#DCE4EB" fill="none" stroke-width="1.5"/>
+<path d="M558 473h204" stroke="#DCE4EB" fill="none" stroke-width="1.5"/>
+<path d="M789 473h204" stroke="#DCE4EB" fill="none" stroke-width="1.5"/>
+<path d="M1020 473h204" stroke="#DCE4EB" fill="none" stroke-width="1.5"/>
+<text x="198" y="113" font-size="18" fill="#145990" text-anchor="middle" font-weight="bold">Cells (119)</text>
+<text x="198" y="452" font-size="18" fill="#145990" text-anchor="middle" font-weight="bold">Cells (119)</text>
+<rect x="104" y="147.000" width="32" height="125.000" fill="#145990"/>
+<text x="120" y="139.0" font-size="14" fill="#122D43" text-anchor="middle" font-weight="normal">100%</text>
+<text x="120" y="295" font-size="16" fill="#425469" text-anchor="middle" font-weight="normal">8</text>
+<rect x="156" y="153.944" width="32" height="118.056" fill="#145990"/>
+<text x="172" y="145.94" font-size="14" fill="#122D43" text-anchor="middle" font-weight="normal">94.4%</text>
+<text x="172" y="295" font-size="16" fill="#425469" text-anchor="middle" font-weight="normal">16</text>
+<rect x="208" y="174.778" width="32" height="97.222" fill="#145990"/>
+<text x="224" y="166.78" font-size="14" fill="#122D43" text-anchor="middle" font-weight="normal">77.8%</text>
+<text x="224" y="295" font-size="16" fill="#425469" text-anchor="middle" font-weight="normal">24</text>
+<rect x="260" y="211.236" width="32" height="60.764" fill="#145990"/>
+<text x="276" y="203.24" font-size="14" fill="#122D43" text-anchor="middle" font-weight="normal">48.6%</text>
+<text x="276" y="295" font-size="16" fill="#425469" text-anchor="middle" font-weight="normal">32</text>
+<text x="198" y="316" font-size="14" fill="#425469" text-anchor="middle" font-weight="normal">Steps to goal</text>
+<text x="96.0" y="605" font-size="15" fill="#425469" text-anchor="middle" font-weight="normal">0</text>
+<text x="147.0" y="605" font-size="15" fill="#425469" text-anchor="middle" font-weight="normal">8</text>
+<path d="M147.0 473v110" stroke="#E8EDF1" fill="none" stroke-width="1"/>
+<text x="198.0" y="605" font-size="15" fill="#425469" text-anchor="middle" font-weight="normal">16</text>
+<path d="M198.0 473v110" stroke="#E8EDF1" fill="none" stroke-width="1"/>
+<text x="249.0" y="605" font-size="15" fill="#425469" text-anchor="middle" font-weight="normal">24</text>
+<path d="M249.0 473v110" stroke="#E8EDF1" fill="none" stroke-width="1"/>
+<text x="300.0" y="605" font-size="15" fill="#425469" text-anchor="middle" font-weight="normal">32</text>
+<text x="198" y="626" font-size="14" fill="#425469" text-anchor="middle" font-weight="normal">Search step</text>
+<path d="M96 473H121.500V482.167H127.875V492.861H134.250V495.917H140.625V505.083H147.000V511.194H153.375V514.250H159.750V520.361H166.125V521.889H178.875V523.417H191.625V524.944H198.000V528.000H229.875V529.528H300V583H96Z" fill="#145990" fill-opacity="0.09"/>
+<path d="M96 473H121.500V482.167H127.875V492.861H134.250V495.917H140.625V505.083H147.000V511.194H153.375V514.250H159.750V520.361H166.125V521.889H178.875V523.417H191.625V524.944H198.000V528.000H229.875V529.528H300" stroke="#145990" fill="none" stroke-width="3"/>
+<circle cx="300" cy="529.528" r="4" fill="#145990"/>
+<text x="429" y="113" font-size="18" fill="#006E62" text-anchor="middle" font-weight="bold">Horizon weights</text>
+<text x="429" y="452" font-size="18" fill="#006E62" text-anchor="middle" font-weight="bold">Horizon weights</text>
+<rect x="335" y="147.000" width="32" height="125.000" fill="#006E62"/>
+<text x="351" y="139.0" font-size="14" fill="#122D43" text-anchor="middle" font-weight="normal">100%</text>
+<text x="351" y="295" font-size="16" fill="#425469" text-anchor="middle" font-weight="normal">8</text>
+<rect x="387" y="155.681" width="32" height="116.319" fill="#006E62"/>
+<text x="403" y="147.68" font-size="14" fill="#122D43" text-anchor="middle" font-weight="normal">93.1%</text>
+<text x="403" y="295" font-size="16" fill="#425469" text-anchor="middle" font-weight="normal">16</text>
+<rect x="439" y="176.514" width="32" height="95.486" fill="#006E62"/>
+<text x="455" y="168.51" font-size="14" fill="#122D43" text-anchor="middle" font-weight="normal">76.4%</text>
+<text x="455" y="295" font-size="16" fill="#425469" text-anchor="middle" font-weight="normal">24</text>
+<rect x="491" y="211.236" width="32" height="60.764" fill="#006E62"/>
+<text x="507" y="203.24" font-size="14" fill="#122D43" text-anchor="middle" font-weight="normal">48.6%</text>
+<text x="507" y="295" font-size="16" fill="#425469" text-anchor="middle" font-weight="normal">32</text>
+<text x="429" y="316" font-size="14" fill="#425469" text-anchor="middle" font-weight="normal">Steps to goal</text>
+<text x="327.0" y="605" font-size="15" fill="#425469" text-anchor="middle" font-weight="normal">0</text>
+<text x="378.0" y="605" font-size="15" fill="#425469" text-anchor="middle" font-weight="normal">8</text>
+<path d="M378.0 473v110" stroke="#E8EDF1" fill="none" stroke-width="1"/>
+<text x="429.0" y="605" font-size="15" fill="#425469" text-anchor="middle" font-weight="normal">16</text>
+<path d="M429.0 473v110" stroke="#E8EDF1" fill="none" stroke-width="1"/>
+<text x="480.0" y="605" font-size="15" fill="#425469" text-anchor="middle" font-weight="normal">24</text>
+<path d="M480.0 473v110" stroke="#E8EDF1" fill="none" stroke-width="1"/>
+<text x="531.0" y="605" font-size="15" fill="#425469" text-anchor="middle" font-weight="normal">32</text>
+<text x="429" y="626" font-size="14" fill="#425469" text-anchor="middle" font-weight="normal">Search step</text>
+<path d="M327 473H352.500V482.167H358.875V491.333H365.250V498.972H371.625V505.083H378.000V512.722H384.375V514.250H390.750V520.361H397.125V521.889H416.250V523.417H422.625V524.944H429.000V528.000H460.875V529.528H531V583H327Z" fill="#006E62" fill-opacity="0.09"/>
+<path d="M327 473H352.500V482.167H358.875V491.333H365.250V498.972H371.625V505.083H378.000V512.722H384.375V514.250H390.750V520.361H397.125V521.889H416.250V523.417H422.625V524.944H429.000V528.000H460.875V529.528H531" stroke="#006E62" fill="none" stroke-width="3"/>
+<circle cx="531" cy="529.528" r="4" fill="#006E62"/>
+<text x="660" y="113" font-size="18" fill="#A64705" text-anchor="middle" font-weight="bold">Wider early</text>
+<text x="660" y="452" font-size="18" fill="#A64705" text-anchor="middle" font-weight="bold">Wider early</text>
+<rect x="566" y="147.000" width="32" height="125.000" fill="#A64705"/>
+<text x="582" y="139.0" font-size="14" fill="#122D43" text-anchor="middle" font-weight="normal">100%</text>
+<text x="582" y="295" font-size="16" fill="#425469" text-anchor="middle" font-weight="normal">8</text>
+<rect x="618" y="157.417" width="32" height="114.583" fill="#A64705"/>
+<text x="634" y="149.42" font-size="14" fill="#122D43" text-anchor="middle" font-weight="normal">91.7%</text>
+<text x="634" y="295" font-size="16" fill="#425469" text-anchor="middle" font-weight="normal">16</text>
+<rect x="670" y="179.986" width="32" height="92.014" fill="#A64705"/>
+<text x="686" y="171.99" font-size="14" fill="#122D43" text-anchor="middle" font-weight="normal">73.6%</text>
+<text x="686" y="295" font-size="16" fill="#425469" text-anchor="middle" font-weight="normal">24</text>
+<rect x="722" y="211.236" width="32" height="60.764" fill="#A64705"/>
+<text x="738" y="203.24" font-size="14" fill="#122D43" text-anchor="middle" font-weight="normal">48.6%</text>
+<text x="738" y="295" font-size="16" fill="#425469" text-anchor="middle" font-weight="normal">32</text>
+<text x="660" y="316" font-size="14" fill="#425469" text-anchor="middle" font-weight="normal">Steps to goal</text>
+<text x="558.0" y="605" font-size="15" fill="#425469" text-anchor="middle" font-weight="normal">0</text>
+<text x="609.0" y="605" font-size="15" fill="#425469" text-anchor="middle" font-weight="normal">8</text>
+<path d="M609.0 473v110" stroke="#E8EDF1" fill="none" stroke-width="1"/>
+<text x="660.0" y="605" font-size="15" fill="#425469" text-anchor="middle" font-weight="normal">16</text>
+<path d="M660.0 473v110" stroke="#E8EDF1" fill="none" stroke-width="1"/>
+<text x="711.0" y="605" font-size="15" fill="#425469" text-anchor="middle" font-weight="normal">24</text>
+<path d="M711.0 473v110" stroke="#E8EDF1" fill="none" stroke-width="1"/>
+<text x="762.0" y="605" font-size="15" fill="#425469" text-anchor="middle" font-weight="normal">32</text>
+<text x="660" y="626" font-size="14" fill="#425469" text-anchor="middle" font-weight="normal">Search step</text>
+<path d="M558 473H583.500V474.528H589.875V482.167H596.250V489.806H602.625V497.444H609.000V503.556H615.375V508.139H621.750V512.722H628.125V518.833H634.500V520.361H640.875V521.889H647.250V524.944H653.625V526.472H660.000V528.000H691.875V529.528H762V583H558Z" fill="#A64705" fill-opacity="0.09"/>
+<path d="M558 473H583.500V474.528H589.875V482.167H596.250V489.806H602.625V497.444H609.000V503.556H615.375V508.139H621.750V512.722H628.125V518.833H634.500V520.361H640.875V521.889H647.250V524.944H653.625V526.472H660.000V528.000H691.875V529.528H762" stroke="#A64705" fill="none" stroke-width="3"/>
+<circle cx="762" cy="529.528" r="4" fill="#A64705"/>
+<text x="891" y="113" font-size="18" fill="#754787" text-anchor="middle" font-weight="bold">Both changes</text>
+<text x="891" y="452" font-size="18" fill="#754787" text-anchor="middle" font-weight="bold">Both changes</text>
+<rect x="797" y="147.000" width="32" height="125.000" fill="#754787"/>
+<text x="813" y="139.0" font-size="14" fill="#122D43" text-anchor="middle" font-weight="normal">100%</text>
+<text x="813" y="295" font-size="16" fill="#425469" text-anchor="middle" font-weight="normal">8</text>
+<rect x="849" y="160.889" width="32" height="111.111" fill="#754787"/>
+<text x="865" y="152.89" font-size="14" fill="#122D43" text-anchor="middle" font-weight="normal">88.9%</text>
+<text x="865" y="295" font-size="16" fill="#425469" text-anchor="middle" font-weight="normal">16</text>
+<rect x="901" y="181.722" width="32" height="90.278" fill="#754787"/>
+<text x="917" y="173.72" font-size="14" fill="#122D43" text-anchor="middle" font-weight="normal">72.2%</text>
+<text x="917" y="295" font-size="16" fill="#425469" text-anchor="middle" font-weight="normal">24</text>
+<rect x="953" y="212.972" width="32" height="59.028" fill="#754787"/>
+<text x="969" y="204.97" font-size="14" fill="#122D43" text-anchor="middle" font-weight="normal">47.2%</text>
+<text x="969" y="295" font-size="16" fill="#425469" text-anchor="middle" font-weight="normal">32</text>
+<text x="891" y="316" font-size="14" fill="#425469" text-anchor="middle" font-weight="normal">Steps to goal</text>
+<text x="789.0" y="605" font-size="15" fill="#425469" text-anchor="middle" font-weight="normal">0</text>
+<text x="840.0" y="605" font-size="15" fill="#425469" text-anchor="middle" font-weight="normal">8</text>
+<path d="M840.0 473v110" stroke="#E8EDF1" fill="none" stroke-width="1"/>
+<text x="891.0" y="605" font-size="15" fill="#425469" text-anchor="middle" font-weight="normal">16</text>
+<path d="M891.0 473v110" stroke="#E8EDF1" fill="none" stroke-width="1"/>
+<text x="942.0" y="605" font-size="15" fill="#425469" text-anchor="middle" font-weight="normal">24</text>
+<path d="M942.0 473v110" stroke="#E8EDF1" fill="none" stroke-width="1"/>
+<text x="993.0" y="605" font-size="15" fill="#425469" text-anchor="middle" font-weight="normal">32</text>
+<text x="891" y="626" font-size="14" fill="#425469" text-anchor="middle" font-weight="normal">Search step</text>
+<path d="M789 473H814.500V474.528H820.875V482.167H827.250V489.806H833.625V502.028H840.000V508.139H846.375V511.194H852.750V515.778H859.125V520.361H865.500V521.889H878.250V523.417H884.625V526.472H891.000V529.528H922.875V531.056H993V583H789Z" fill="#754787" fill-opacity="0.09"/>
+<path d="M789 473H814.500V474.528H820.875V482.167H827.250V489.806H833.625V502.028H840.000V508.139H846.375V511.194H852.750V515.778H859.125V520.361H865.500V521.889H878.250V523.417H884.625V526.472H891.000V529.528H922.875V531.056H993" stroke="#754787" fill="none" stroke-width="3"/>
+<circle cx="993" cy="531.056" r="4" fill="#754787"/>
+<text x="1122" y="113" font-size="18" fill="#9F2B5A" text-anchor="middle" font-weight="bold">Log loss</text>
+<text x="1122" y="452" font-size="18" fill="#9F2B5A" text-anchor="middle" font-weight="bold">Log loss</text>
+<rect x="1028" y="147.000" width="32" height="125.000" fill="#9F2B5A"/>
+<text x="1044" y="139.0" font-size="14" fill="#122D43" text-anchor="middle" font-weight="normal">100%</text>
+<text x="1044" y="295" font-size="16" fill="#425469" text-anchor="middle" font-weight="normal">8</text>
+<rect x="1080" y="153.944" width="32" height="118.056" fill="#9F2B5A"/>
+<text x="1096" y="145.94" font-size="14" fill="#122D43" text-anchor="middle" font-weight="normal">94.4%</text>
+<text x="1096" y="295" font-size="16" fill="#425469" text-anchor="middle" font-weight="normal">16</text>
+<rect x="1132" y="171.306" width="32" height="100.694" fill="#9F2B5A"/>
+<text x="1148" y="163.31" font-size="14" fill="#122D43" text-anchor="middle" font-weight="normal">80.6%</text>
+<text x="1148" y="295" font-size="16" fill="#425469" text-anchor="middle" font-weight="normal">24</text>
+<rect x="1184" y="199.083" width="32" height="72.917" fill="#9F2B5A"/>
+<text x="1200" y="191.08" font-size="14" fill="#122D43" text-anchor="middle" font-weight="normal">58.3%</text>
+<text x="1200" y="295" font-size="16" fill="#425469" text-anchor="middle" font-weight="normal">32</text>
+<text x="1122" y="316" font-size="14" fill="#425469" text-anchor="middle" font-weight="normal">Steps to goal</text>
+<text x="1020.0" y="605" font-size="15" fill="#425469" text-anchor="middle" font-weight="normal">0</text>
+<text x="1071.0" y="605" font-size="15" fill="#425469" text-anchor="middle" font-weight="normal">8</text>
+<path d="M1071.0 473v110" stroke="#E8EDF1" fill="none" stroke-width="1"/>
+<text x="1122.0" y="605" font-size="15" fill="#425469" text-anchor="middle" font-weight="normal">16</text>
+<path d="M1122.0 473v110" stroke="#E8EDF1" fill="none" stroke-width="1"/>
+<text x="1173.0" y="605" font-size="15" fill="#425469" text-anchor="middle" font-weight="normal">24</text>
+<path d="M1173.0 473v110" stroke="#E8EDF1" fill="none" stroke-width="1"/>
+<text x="1224.0" y="605" font-size="15" fill="#425469" text-anchor="middle" font-weight="normal">32</text>
+<text x="1122" y="626" font-size="14" fill="#425469" text-anchor="middle" font-weight="normal">Search step</text>
+<path d="M1020 473H1045.500V477.583H1051.875V485.222H1058.250V489.806H1064.625V495.917H1071.000V502.028H1077.375V506.611H1083.750V508.139H1090.125V509.667H1102.875V514.250H1109.250V515.778H1122.000V517.306H1166.625V518.833H1224V583H1020Z" fill="#9F2B5A" fill-opacity="0.09"/>
+<path d="M1020 473H1045.500V477.583H1051.875V485.222H1058.250V489.806H1064.625V495.917H1071.000V502.028H1077.375V506.611H1083.750V508.139H1090.125V509.667H1102.875V514.250H1109.250V515.778H1122.000V517.306H1166.625V518.833H1224" stroke="#9F2B5A" fill="none" stroke-width="3"/>
+<circle cx="1224" cy="518.833" r="4" fill="#9F2B5A"/>
+</g>
+</svg>

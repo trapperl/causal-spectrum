@@ -1,6 +1,6 @@
 # Causal Spectrum · CPU experiments 096–100
 
-**[Resume with experiments 106–119 and the next proposed test](ROUTES.md).** [119](../results/119-counter/report.md) tested alternative explanations even when every observation already fit. It recovered all 72 maps and reached 46/72 goals with 24 commands. The [timescale test](../results/119-counter/timescales.svg) measures how long the first action remains identifiable. The [106 replay](../results/106-bands/audit.md) explains both earlier missed forecasts.
+**[Resume with experiments 106–120 and the next proposed test](ROUTES.md).** [120](../results/120-horizons/report.md) tested which details to keep and when to explore more plans. Neither primary change beat 119. A secondary log-loss comparison reached 100/144 long goals against 91/144. The [106 replay](../results/106-bands/audit.md) explains both earlier missed forecasts.
 
 **[Continue with CPU experiments 101–105](SCOPE.md).** The five studies are complete on `binary-causal-spectrum`. Their [code, tests and scored records](https://github.com/trapperl/causal-spectrum/commit/fec9e8b136c938f74b76738688bba5c88fa5688b) are saved together. No GPU requests were created. The follow-up questions have been tested in the next batch.
 
