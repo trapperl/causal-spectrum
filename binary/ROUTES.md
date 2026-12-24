@@ -134,6 +134,8 @@ The [post-score diagnostic](../results/127-anchor/misses.json) traced the three 
 
 [128](HYBRID128.md) uses the frozen 126 networks to prioritize unknown directions and complete maps that obey all observations. The 127 theorem permits one fully readable 36-grain question on either axis. The solver receives a 26-mask family covering both streams. Compare against the original networks, a count-based design with a spatial vote, and multiple decoders on exactly the same board. The additional geometry and action space are supplied. Check `requests/128-hybrid.md` and `results/128-hybrid/` on the [compute branch](../COMPUTE.md). Only a returned record establishes the outcome.
 
+An [illustrated CPU check](PRACTICE128.md) used practice worlds only. With the same untrained neighbor vote, designing one board gave 230 exact regional paths against 23 after choosing from eight by coverage. The trained comparison is separate.
+
 The twelve mixed cases from 125 still pose a separate question. Candidate pairs there can vary by site. The 128 proof assumes two fixed shifts per command.
 
 ## Reproduce and verify
