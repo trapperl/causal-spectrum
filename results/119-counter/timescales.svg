@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="944" height="594" viewBox="0 0 944 594"
+     role="img" aria-labelledby="title desc">
+<title id="title">Can the model identify the first action?</title>
+<desc id="desc">Mean accuracy at horizons 1, 2, 4, 8, 16, 24, 32, 64 steps. Random choice averages 50%. Cells in order, 100.0%, 100.0%, 100.0%, 96.2%, 86.4%, 80.5%, 75.0%, 66.8%. 4 × 4 regions in order, 100.0%, 100.0%, 82.0%, 74.0%, 69.7%, 65.3%, 63.4%, 56.4%. 12 × 12 regions in order, 100.0%, 84.6%, 71.1%, 67.8%, 65.0%, 60.9%, 58.0%, 53.6%.</desc>
+<rect width="944" height="594" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#142D41">
+<text x="36" y="48" font-size="30" font-weight="bold">Can the model identify the first action?</text>
+<text x="36" y="82" font-size="19" fill="#44596C">The model sees the start and goal boards. All commands are hidden.</text>
+<path d="M36 122h46" fill="none" stroke="#005A9C" stroke-width="3.5"/>
+<g transform="translate(59.00 122.00)" fill="#005A9C" stroke="white" stroke-width="1.5"><circle r="5.5"/></g>
+<text x="96" y="129" font-size="19" font-weight="bold">Cells</text>
+<path d="M243 122h46" fill="none" stroke="#AB4500" stroke-width="3.5"/>
+<g transform="translate(266.00 122.00)" fill="#AB4500" stroke="white" stroke-width="1.5"><rect x="-5" y="-5" width="10" height="10"/></g>
+<text x="303" y="129" font-size="19" font-weight="bold">4 × 4 regions</text>
+<path d="M523 122h46" fill="none" stroke="#007362" stroke-width="3.5"/>
+<g transform="translate(546.00 122.00)" fill="#007362" stroke="white" stroke-width="1.5"><path d="M0 -7L7 6H-7Z"/></g>
+<text x="583" y="129" font-size="19" font-weight="bold">12 × 12 regions</text>
+<text x="36" y="168" font-size="16" fill="#44596C">Mean accuracy</text>
+<path d="M98 496.00H826" stroke="#DCE4EB" stroke-width="1.5"/>
+<text x="83" y="502.00" font-size="16" text-anchor="end">40%</text>
+<path d="M98 445.67H826" stroke="#576875" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="83" y="451.67" font-size="16" text-anchor="end">50%</text>
+<path d="M98 395.33H826" stroke="#DCE4EB" stroke-width="1.5"/>
+<text x="83" y="401.33" font-size="16" text-anchor="end">60%</text>
+<path d="M98 345.00H826" stroke="#DCE4EB" stroke-width="1.5"/>
+<text x="83" y="351.00" font-size="16" text-anchor="end">70%</text>
+<path d="M98 294.67H826" stroke="#DCE4EB" stroke-width="1.5"/>
+<text x="83" y="300.67" font-size="16" text-anchor="end">80%</text>
+<path d="M98 244.33H826" stroke="#DCE4EB" stroke-width="1.5"/>
+<text x="83" y="250.33" font-size="16" text-anchor="end">90%</text>
+<path d="M98 194.00H826" stroke="#ABBBC8" stroke-width="1.5"/>
+<text x="83" y="200.00" font-size="16" text-anchor="end">100%</text>
+<text x="840" y="451.67" font-size="17" fill="#44596C">Chance</text>
+<text x="98.00" y="526" font-size="17" text-anchor="middle">1</text>
+<text x="219.33" y="526" font-size="17" text-anchor="middle">2</text>
+<text x="340.67" y="526" font-size="17" text-anchor="middle">4</text>
+<text x="462.00" y="526" font-size="17" text-anchor="middle">8</text>
+<text x="583.33" y="526" font-size="17" text-anchor="middle">16</text>
+<text x="654.31" y="526" font-size="17" text-anchor="middle">24</text>
+<text x="704.67" y="526" font-size="17" text-anchor="middle">32</text>
+<text x="826.00" y="526" font-size="17" text-anchor="middle">64</text>
+<text x="462" y="565" text-anchor="middle" font-size="18">Steps to goal (log scale)</text>
+<polyline points="98.00,194.00 219.33,194.00 340.67,194.00 462.00,213.22 583.33,262.38 654.31,292.31 704.67,319.61 826.00,361.34" fill="none" stroke="#005A9C" stroke-width="3.5" stroke-linejoin="round"/>
+<polyline points="98.00,194.00 219.33,194.00 340.67,284.44 462.00,324.64 583.33,346.27 654.31,368.55 704.67,378.16 826.00,413.55" fill="none" stroke="#AB4500" stroke-width="3.5" stroke-linejoin="round"/>
+<polyline points="98.00,194.00 219.33,271.55 340.67,339.28 462.00,355.88 583.33,370.30 654.31,390.61 704.67,405.47 826.00,427.32" fill="none" stroke="#007362" stroke-width="3.5" stroke-linejoin="round"/>
+<g transform="translate(98.00 194.00)" fill="#005A9C" stroke="white" stroke-width="1.5"><circle r="5.5"/></g>
+<g transform="translate(219.33 194.00)" fill="#005A9C" stroke="white" stroke-width="1.5"><circle r="5.5"/></g>
+<g transform="translate(340.67 194.00)" fill="#005A9C" stroke="white" stroke-width="1.5"><circle r="5.5"/></g>
+<g transform="translate(462.00 213.22)" fill="#005A9C" stroke="white" stroke-width="1.5"><circle r="5.5"/></g>
+<g transform="translate(583.33 262.38)" fill="#005A9C" stroke="white" stroke-width="1.5"><circle r="5.5"/></g>
+<g transform="translate(654.31 292.31)" fill="#005A9C" stroke="white" stroke-width="1.5"><circle r="5.5"/></g>
+<g transform="translate(704.67 319.61)" fill="#005A9C" stroke="white" stroke-width="1.5"><circle r="5.5"/></g>
+<g transform="translate(826.00 361.34)" fill="#005A9C" stroke="white" stroke-width="1.5"><circle r="5.5"/></g>
+<g transform="translate(98.00 194.00)" fill="#AB4500" stroke="white" stroke-width="1.5"><rect x="-5" y="-5" width="10" height="10"/></g>
+<g transform="translate(219.33 194.00)" fill="#AB4500" stroke="white" stroke-width="1.5"><rect x="-5" y="-5" width="10" height="10"/></g>
+<g transform="translate(340.67 284.44)" fill="#AB4500" stroke="white" stroke-width="1.5"><rect x="-5" y="-5" width="10" height="10"/></g>
+<g transform="translate(462.00 324.64)" fill="#AB4500" stroke="white" stroke-width="1.5"><rect x="-5" y="-5" width="10" height="10"/></g>
+<g transform="translate(583.33 346.27)" fill="#AB4500" stroke="white" stroke-width="1.5"><rect x="-5" y="-5" width="10" height="10"/></g>
+<g transform="translate(654.31 368.55)" fill="#AB4500" stroke="white" stroke-width="1.5"><rect x="-5" y="-5" width="10" height="10"/></g>
+<g transform="translate(704.67 378.16)" fill="#AB4500" stroke="white" stroke-width="1.5"><rect x="-5" y="-5" width="10" height="10"/></g>
+<g transform="translate(826.00 413.55)" fill="#AB4500" stroke="white" stroke-width="1.5"><rect x="-5" y="-5" width="10" height="10"/></g>
+<g transform="translate(98.00 194.00)" fill="#007362" stroke="white" stroke-width="1.5"><path d="M0 -7L7 6H-7Z"/></g>
+<g transform="translate(219.33 271.55)" fill="#007362" stroke="white" stroke-width="1.5"><path d="M0 -7L7 6H-7Z"/></g>
+<g transform="translate(340.67 339.28)" fill="#007362" stroke="white" stroke-width="1.5"><path d="M0 -7L7 6H-7Z"/></g>
+<g transform="translate(462.00 355.88)" fill="#007362" stroke="white" stroke-width="1.5"><path d="M0 -7L7 6H-7Z"/></g>
+<g transform="translate(583.33 370.30)" fill="#007362" stroke="white" stroke-width="1.5"><path d="M0 -7L7 6H-7Z"/></g>
+<g transform="translate(654.31 390.61)" fill="#007362" stroke="white" stroke-width="1.5"><path d="M0 -7L7 6H-7Z"/></g>
+<g transform="translate(704.67 405.47)" fill="#007362" stroke="white" stroke-width="1.5"><path d="M0 -7L7 6H-7Z"/></g>
+<g transform="translate(826.00 427.32)" fill="#007362" stroke="white" stroke-width="1.5"><path d="M0 -7L7 6H-7Z"/></g>
+</g>
+</svg>

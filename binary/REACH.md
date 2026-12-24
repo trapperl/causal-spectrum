@@ -1,6 +1,6 @@
 # Causal Spectrum · CPU experiments 096–100
 
-**[Resume with experiments 106–118 and the next proposed test](ROUTES.md).** [118](../results/118-pair/report.md) planned two observations together, certified 167/168 maps and reached 669/672 goals. One missing direction defeated three checks. A separate [one-grain replay](../results/118-pair/omission.json) corrected all 838 wrong links in that world. The [106 replay](../results/106-bands/audit.md) explains both earlier missed forecasts.
+**[Resume with experiments 106–119 and the next proposed test](ROUTES.md).** [119](../results/119-counter/report.md) tested alternative explanations even when every observation already fit. It recovered all 72 maps and reached 46/72 goals with 24 commands. The [timescale test](../results/119-counter/timescales.svg) measures how long the first action remains identifiable. The [106 replay](../results/106-bands/audit.md) explains both earlier missed forecasts.
 
 **[Continue with CPU experiments 101–105](SCOPE.md).** The five studies are complete on `binary-causal-spectrum`. Their [code, tests and scored records](https://github.com/trapperl/causal-spectrum/commit/fec9e8b136c938f74b76738688bba5c88fa5688b) are saved together. No GPU requests were created. The follow-up questions have been tested in the next batch.
 
