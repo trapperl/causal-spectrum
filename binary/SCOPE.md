@@ -1,6 +1,6 @@
 # Causal Spectrum · CPU experiments 101–105
 
-**Resume here.** 101–105 are complete on `binary-causal-spectrum`. All five used CPU. No requests were sent to Claude Code or the 4090. The next proposed study is 106. Check the branch for later work before numbering a new study. The [previous handoff](REACH.md) explains the switch from integer prefix voting to the conditional graphs in 099.
+**[Continue with experiments 106–113](ROUTES.md).** 101–105 are complete on `binary-causal-spectrum`. All five used CPU. No requests were sent to Claude Code or the 4090. The [previous handoff](REACH.md) explains the switch from integer prefix voting to the conditional graphs in 099.
 
 ## What worked
 
@@ -38,6 +38,6 @@ python binary/scope_replay.py
 
 The 22 tests passed. Full seeds are 20100000 through 20500000 in increments of 100000. To reproduce a study into a new directory, use its numbered folder name, for example `python binary/scope_run.py runs/105-transfer`. Add `--pilot` for development seeds. The runner refuses to overwrite a record. Timings overlap with other CPU work.
 
-## Proposed next study
+## Follow-up on mixed regions
 
-**106 is unrun.** Check whether the benefit survives when one graph must handle several kinds of motion in the same scene. Use mixed regions without a supplied material map, require motion across boundaries, and report interior and boundary errors separately. Compare the 102 graph against 099, a single-rule control and a diagnostic given the true region identity. Keep the learner and simulator separate, use new seeds, and commit the result even on a miss.
+**[106 is complete](../results/106-bands/report.md).** One graph handled three hidden motion rules and predicted 46 of 48 paths exactly. The [post-score replay](../results/106-bands/audit.md) traces both misses to one tied address. See the [current handoff](ROUTES.md) for mixed materials, moving regions and the later work on choosing informative observations.

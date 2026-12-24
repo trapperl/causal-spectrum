@@ -1,5 +1,7 @@
 # Causal Spectrum · CPU experiments 096–100
 
+**[Resume with experiments 106–113 and the next proposed test](ROUTES.md).** The [106 replay](../results/106-bands/audit.md) explains both missed forecasts. The original scored results are unchanged.
+
 **[Continue with CPU experiments 101–105](SCOPE.md).** The five studies are complete on `binary-causal-spectrum`. Their [code, tests and scored records](https://github.com/trapperl/causal-spectrum/commit/fec9e8b136c938f74b76738688bba5c88fa5688b) are saved together. No GPU requests were created. The follow-up questions have been tested in the next batch.
 
 The project goal is a world model that learns what will happen under different actions from observations. The current examples are discrete synthetic worlds with wraparound edges. The learner receives board states and commands. A simulator generates observations and evaluates the forecasts. It supplies no motion equations to the learned predictor. The program still supplies translation symmetry, the set of candidate inputs, and, for 100, a menu of plans and a scoring function.
