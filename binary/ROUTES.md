@@ -1,8 +1,8 @@
-# Causal Spectrum · CPU experiments 106–123
+# Causal Spectrum · CPU experiments 106–124
 
 [Project goals](../GOALS.md) · [Scaling proposal](PLANNING-SCALE.md)
 
-**Resume here.** Experiments 106–123 are complete on `binary-causal-spectrum`. Check the branch for later work before numbering a new study. The next proposal is 124. All work in this batch ran on CPU. No GPU or external run is pending for these experiments.
+**Resume here.** Experiments 106–124 are complete on `binary-causal-spectrum`. Check the branch for later work before numbering a new study. The next proposal is 125. All work in this batch ran on CPU. No GPU or external run is pending for these experiments.
 
 The model can now use a learned prediction graph to choose between explanations for what it observed. It can also design boards that make the explanations easier to distinguish. The strongest result concerns the number of observations needed on a new layout. It assumes a deterministic synthetic world, a known search window and the ability to place grains and reset the board.
 
@@ -28,6 +28,7 @@ The model can now use a learned prediction graph to choose between explanations 
 | [121 · Ranking disagreement](../results/121-disagreement/report.md) | Replicate log loss and reserve slots for alternatives on disputed choices | Passed. Log loss reached 165/240 long goals against 133/240. Reserving one or two slots reached 154 and 144. |
 | [122 · Separate planner training](../results/122-retain/report.md) | Fit a second ranking on discarded and retained choices and attach it behind a forecast check | Kept all 404 successes and added three. A time-based floor tied the result. Missed the three required gains. |
 | [123 · Completed plans](../results/123-outcomes/report.md) | Learn when to make one change from paired completions | Kept 395 and added four. Tied step seven on long goals. The 122 retry added eight overall. Missed all five required gains. |
+| [124 · Extra protection](../results/124-guard/report.md) | Time a retry from the first search and keep a child of each new candidate | Solved 389/480 against 384 for log and 392 for the 122 retry. All 28 incorrect forecasts came from one unresolved map. |
 
 Experiments 106–113 and 115 passed their own criteria. Experiment 114 missed its direction recovery threshold. The previous [101–105 handoff](SCOPE.md) explains how the graph first asks for command and current state. A full rerun of 106–110 reproduced all five result digests before the new experiments.
 
@@ -37,7 +38,7 @@ Both misses occurred in world 20600003. In one group all 46 training examples sh
 
 ### What the system learned and what it was given
 
-Experiments 111–123 load exactly the [110 graph](../results/110-probes/summary.json). Its 74 bytes exclude the routing program, interpreter, probe search and per-layout link tables. The router supplies the current and destination states, command and capped proposal counts. The graph predicts the next state. The simulator generates observations and scores forecasts. It is never called by the forecast loop.
+Experiments 111–124 load exactly the [110 graph](../results/110-probes/summary.json). Its 74 bytes exclude the routing program, interpreter, probe search and per-layout link tables. The router supplies the current and destination states, command and capped proposal counts. The graph predicts the next state. The simulator generates observations and scores forecasts. It is never called by the forecast loop.
 
 In 112 and 113 each world has its own directions. The learner intersects the positions of observed arrivals across repeated departures from each origin. A single surviving displacement certifies a direction under fixed links and complete observations inside the window. The planner then colors the board using those directions. It separates potential destinations, so even a failure to move can identify a link. On each target layout, the model compares the observed departures and arrivals with the graph's predictions under each possible direction.
 
@@ -107,15 +108,23 @@ The [trainer](train123.py) compared both sides of 1,344 decisions on 84 previous
 
 On 120 fresh worlds [123](../results/123-outcomes/report.md) reached 399/480 goals with protection against 395 for log alone and 403 for the earlier 122 retry. It reached 162/240 long goals, tying the fixed step-seven change. On four of five direct long rescues the generating prefix was lost again immediately. The original log gap at step eight remained a better early warning. Keep 122 available. Its [407 prior successes](../results/123-outcomes/legacy.json) reproduced with that retry selected. Replacing it missed its three previous additions.
 
-## Next proposed study · 124
+### What one extra step changed in 124
 
-Can a retry use **where the first search went wrong**? The first pass already has the full sequence of best-to-eighth gaps when it requests a retry. Use earlier worlds to test whether changes in these gaps, the number of distinct parents and the final predicted error can locate a useful intervention. On training worlds compare a one-step change with a second step that protects its new candidates for one more decision. Fit on completed outcomes. Include a fixed two-step control and compare against the frozen 122 and 123 retries at identical board budgets. Report error reduction, exact rescues, prior skills and the extra cost of retaining the trace. Never pass the generating word or the actual loss step to the planner.
+[124](../results/124-guard/report.md) used the first search's score gaps, parent counts and predicted error to time a second search. The [timing model](../results/124-guard/math.md) learned from completed outcomes at all 16 intervention times on 84 historical misses. On 120 fresh worlds it retained all 384 log successes and added five. The 122 retry added eight at equal work. On the 86 long retries, protection displaced six correct prefixes and kept one additional prefix alive for the next decision. It added one long success by changing which other prefixes competed. None of the six required gains cleared the threshold. All previous 122 and 123 choices reproduced.
+
+All 28 incorrect endpoint forecasts came from world 22400028. Two alignments survived. Under the inferred displacement sets and arbitrary shared target maps, the [post-score certificate](../results/124-guard/alignment.md) showed that 1,440 independent choices and one alignment bit were unresolved. Two additional reset boards with 1,441 grains recovered every link and both paths. The original planner then solved all four goals. Both costs were minimal under the stated assumptions. Keep the scored misses and the diagnostic separate.
+
+## Next proposed study · 125
+
+Can the model recognize and resolve ambiguous command alignments before planning? Start with the [124 diagnostic](alignment124.py). Generate fresh layouts with two surviving alignments, including changed source pairings, and controls with a unique alignment. Fit no rule to the answer key. Require the learner to detect the ambiguity from the original observations, choose an informative witness and design both additional boards before either response. Verify that the construction's conditions hold or explicitly retain uncertainty. Include cases where the ambiguous origins use different shift pairs or no single witness suffices.
+
+Compare at matched board and grain counts with shuffled probes and the frozen observation procedure. Count false certifications, query cost, links, exact paths and subsequent planning outcomes. Keep log, 122, 123 and 124 available. Check that previously solved layouts incur no unnecessary observations. Report how often the lower bound can be certified and where it fails.
 
 Start on CPU. The [4090 proposal](PLANNING-SCALE.md) explains how to test more training worlds and added capacity separately. No GPU request has been made.
 
 ## Reproduce and verify
 
-Use Python 3.12.16 and NumPy 2.3.5 from the project root. The fourteen test commands cover 278 tests. Each numbered audit checks the saved evidence and decision. Studies 111–123 regenerate the calibrations and forecasts. Verification of 114, 116, 117, 118 and 120 should reproduce missed decisions. The 115, 119, 120, 121, 122 and 123 pilots also missed. On Linux, 120–123 can compile the optional CPU kernel with GCC. The NumPy reference runs when compilation is unavailable.
+Use Python 3.12.16 and NumPy 2.3.5 from the project root. The fifteen test commands cover 314 tests. Each numbered audit checks the saved evidence and decision. Studies 111–124 regenerate the calibrations and forecasts. Verification of 114, 116, 117, 118 and 120 should reproduce missed decisions. The 115, 119, 120, 121, 122, 123 and 124 pilots also missed. On Linux, 120–124 can compile the optional CPU kernel with GCC. The NumPy reference runs when compilation is unavailable.
 
 ~~~sh
 python -m unittest discover -s binary -p 'test_scope*.py'
@@ -132,6 +141,7 @@ python -m unittest discover -s binary -p 'test_*120.py'
 python -m unittest discover -s binary -p 'test_*121.py'
 python -m unittest discover -s binary -p 'test_*122.py'
 python -m unittest discover -s binary -p 'test_*123.py'
+python -m unittest discover -s binary -p 'test_*124.py'
 for folder in results/10[6-9]-* results/11[0-5]-*; do
     python binary/scope_run.py "$folder" --audit
 done
@@ -197,8 +207,19 @@ python binary/replay123.py | cmp - results/123-outcomes/replay.json
 python binary/legacy123.py | cmp - results/123-outcomes/legacy.json
 python binary/timing123.py | cmp - results/123-outcomes/timing.json
 python binary/plot123.py | cmp - results/123-outcomes/comparison.svg
+python binary/collect124.py | cmp - results/124-guard/training.json
+python binary/train124.py | cmp - results/124-guard/model.json
+python binary/scope_run.py results/124-guard --pilot --audit
+python binary/scope_run.py results/124-guard --audit
+python binary/replay124.py --pilot | cmp - results/124-guard/pilot-replay.json
+python binary/replay124.py | cmp - results/124-guard/replay.json
+python binary/legacy124.py | cmp - results/124-guard/legacy.json
+python binary/precision124.py | cmp - results/124-guard/precision.json
+python binary/alignment124.py | cmp - results/124-guard/alignment.json
+python binary/diagnose124.py | cmp - results/124-guard/diagnosis.json
+python binary/plot124.py | cmp - results/124-guard/comparison.svg
 ~~~
 
-To rerun a study from its seed, use a new destination such as `python binary/scope_run.py runs/123-outcomes`. Add `--pilot` for smaller development runs. The runner refuses to overwrite records. Full starting seeds run from 20600000 to 22300000 in steps of 100000. Timings include overlapping CPU work.
+To rerun a study from its seed, use a new destination such as `python binary/scope_run.py runs/124-guard`. Add `--pilot` for smaller development runs. The runner refuses to overwrite records. Full starting seeds run from 20600000 to 22400000 in steps of 100000. Timings include overlapping CPU work.
 
 An exact path requires every cell right at every step. Motion IoU counts correctly predicted changes divided by the union of actual and predicted changes, requiring both endpoints to match. For crossing and collision events, all involved sources and the destination must match before and after the move. The two complementary paths per world are dependent. Paired comparisons use worlds as the units and require mean gains above two paired standard errors where specified.

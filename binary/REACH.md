@@ -2,7 +2,7 @@
 
 [Project goals and evidence](../GOALS.md) · [Current research handoff](ROUTES.md)
 
-**[Resume with experiments 106–123 and the proposal for 124](ROUTES.md).** [123](../results/123-outcomes/report.md) trained on completed plans and kept all 395 fresh log successes while adding four. On the same goals the [122 retry](../results/122-retain/report.md) added eight. See [123's arithmetic and usage guide](../results/123-outcomes/math.md), the [4090 proposal](PLANNING-SCALE.md) and the [106 replay](../results/106-bands/audit.md).
+**[Resume with experiments 106–124 and the proposal for 125](ROUTES.md).** [124](../results/124-guard/report.md) preserved all 384 fresh log successes and added five. The 122 retry added eight at the same cost. Every incorrect endpoint forecast came from one map. A [separate proof and diagnostic](../results/124-guard/alignment.md) resolved its ambiguity using two additional observations. See [124's timing model](../results/124-guard/math.md), the [4090 proposal](PLANNING-SCALE.md) and the [106 replay](../results/106-bands/audit.md).
 
 **[Continue with CPU experiments 101–105](SCOPE.md).** The five studies are complete on `binary-causal-spectrum`. Their [code, tests and scored records](https://github.com/trapperl/causal-spectrum/commit/fec9e8b136c938f74b76738688bba5c88fa5688b) are saved together. No GPU requests were created. The follow-up questions have been tested in the next batch.
 

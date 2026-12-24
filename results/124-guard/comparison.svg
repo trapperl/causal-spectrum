@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="530" viewBox="0 0 1000 530"
+ role="img" aria-labelledby="title desc">
+<title id="title">What did one more step of protection change?</title><desc id="desc">Goal prefix one step later in 29 ordinary and 24 guarded retries. Generating word at the end in 2 ordinary and 3 guarded retries. Exact final board in 2 ordinary and 3 guarded retries.</desc>
+<rect width="1000" height="530" fill="white"/><g font-family="DejaVu Sans,sans-serif">
+<text x="30" y="44" font-size="27" font-weight="bold" fill="#162e42">What did one more step of protection change?</text>
+<text x="30" y="79" font-size="17" font-weight="normal" fill="#465d6e">On 86 retries at 24 or 32 steps, both methods promoted the same four plans at the same step.</text>
+<rect x="320" y="113" width="16.00" height="16" fill="#426991"/>
+<text x="345" y="127" font-size="17" font-weight="bold" fill="#426991">Ordinary next step</text>
+<rect x="595" y="113" width="16.00" height="16" fill="#007567"/>
+<text x="620" y="127" font-size="17" font-weight="bold" fill="#007567">One child per new parent</text>
+<text x="30" y="197" font-size="18" font-weight="normal" fill="#162e42">Goal prefix one step later</text>
+<rect x="320" y="165" width="565.00" height="20" fill="#426991"/>
+<text x="895" y="181" font-size="17" font-weight="bold" fill="#426991">29</text>
+<rect x="320" y="194" width="467.59" height="20" fill="#007567"/>
+<text x="798" y="210" font-size="17" font-weight="bold" fill="#007567">24</text>
+<text x="30" y="289" font-size="18" font-weight="normal" fill="#162e42">Generating word at the end</text>
+<rect x="320" y="257" width="38.97" height="20" fill="#426991"/>
+<text x="369" y="273" font-size="17" font-weight="bold" fill="#426991">2</text>
+<rect x="320" y="286" width="58.45" height="20" fill="#007567"/>
+<text x="388" y="302" font-size="17" font-weight="bold" fill="#007567">3</text>
+<text x="30" y="381" font-size="18" font-weight="bold" fill="#162e42">Exact final board</text>
+<rect x="320" y="349" width="38.97" height="20" fill="#426991"/>
+<text x="369" y="365" font-size="17" font-weight="bold" fill="#426991">2</text>
+<rect x="320" y="378" width="58.45" height="20" fill="#007567"/>
+<text x="388" y="394" font-size="17" font-weight="bold" fill="#007567">3</text>
+<rect x="30" y="425" width="930.00" height="1" fill="#cedce3"/>
+<text x="30" y="463" font-size="17" font-weight="normal" fill="#465d6e">The rule changed which candidates survived in 86 of 86 cases. Each search used the same budget.</text>
+<text x="30" y="493" font-size="17" font-weight="normal" fill="#465d6e">The first two rows track the generating commands. Any word reaching the goal counts in the last row.</text>
+</g></svg>
