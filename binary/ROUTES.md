@@ -1,8 +1,8 @@
 # Causal Spectrum · CPU experiments 106–125 and 127
 
-[Project goals](../GOALS.md) · [Scaling proposal](PLANNING-SCALE.md) · [126 GPU results](../results/126-inquiry/report.md) · [128 protocol](HYBRID128.md)
+[Project goals](../GOALS.md) · [Scaling proposal](PLANNING-SCALE.md) · [126 GPU results](../results/126-inquiry/report.md) · [128 results](../results/128-hybrid/report.md) · [129 training protocol](RANK129.md)
 
-**Resume here.** CPU experiments 106–125 and [127](../results/127-anchor/report.md) are complete on `binary-causal-spectrum`. The model can now place one grain under both commands to create a missing witness. The [126 GPU run](../results/126-inquiry/report.md) is complete. [128](HYBRID128.md) tests the trained models with the board design theorem. Check the branch for its request and results before starting another job.
+**Resume here.** CPU experiments 106–125 and [127](../results/127-anchor/report.md) are complete on `binary-causal-spectrum`. The model can now place one grain under both commands to create a missing witness. The [126 GPU run](../results/126-inquiry/report.md) and [128 hybrid evaluation](../results/128-hybrid/report.md) are complete. [129](RANK129.md) trains a model to rank questions by their effect on a 16-step forecast. Check the branch for the numbered request and results before starting any new job.
 
 The model can now use a learned prediction graph to choose between explanations for what it observed. It can also design boards that make the explanations easier to distinguish. The strongest result concerns the number of observations needed on a new layout. It assumes a deterministic synthetic world, a known search window and the ability to place grains and reset the board.
 
@@ -132,9 +132,11 @@ The [post-score diagnostic](../results/127-anchor/misses.json) traced the three 
 
 ### Combining 126 and 127 in 128
 
-[128](HYBRID128.md) uses the frozen 126 networks to prioritize unknown directions and complete maps that obey all observations. The 127 theorem permits one fully readable 36-grain question on either axis. The solver receives a 26-mask family covering both streams. Compare against the original networks, a count-based design with a spatial vote, and multiple decoders on exactly the same board. The additional geometry and action space are supplied. Check `requests/128-hybrid.md` and `results/128-hybrid/` on the [compute branch](../COMPUTE.md). Only a returned record establishes the outcome.
+[128](../results/128-hybrid/report.md) passed all six primary motion comparisons using one 36-grain observation. The original large model got 363 familiar and zero regional paths right. The hybrid got 3,215 and 3,198 out of 4,096. The supplied 26-mask family covered both test streams. [Numerical results](../results/128-hybrid/summary.json) show that the count and uncertainty designs each certified about 261 regional directions. Holding the decoder fixed, choosing the uncertain links increased exact paths from 1,525 to 3,198. The untrained neighbor vote on the same learned placement reached 2,997. The [illustrated practice check](PRACTICE128.md) used no weights.
 
-An [illustrated CPU check](PRACTICE128.md) used practice worlds only. With the same untrained neighbor vote, designing one board gave 230 exact regional paths against 23 after choosing from eight by coverage. The trained comparison is separate.
+### Learning to choose an experiment in 129
+
+[129](RANK129.md) moves to 24 × 24 worlds, irregular boundaries and 16-step self-fed forecasts. It uses the forest theorem from 127 and the variance baseline from 128. All 32 candidates measure exactly 144 new directions. A second network learns to rank these alternatives by downstream errors under a common frozen decoder. No list of possible regions is provided. Check `requests/129-rank.md` and `results/129-rank/` on the [compute branch](../COMPUTE.md). Only the returned record establishes the outcome.
 
 The twelve mixed cases from 125 still pose a separate question. Candidate pairs there can vary by site. The 128 proof assumes two fixed shifts per command.
 
