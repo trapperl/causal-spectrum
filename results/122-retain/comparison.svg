@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="698" viewBox="0 0 1000 698"
+     role="img" aria-labelledby="title desc">
+<title id="title">How many long goals did each planner solve?</title>
+<desc id="desc">120 exact goals at each horizon. The log baseline solved 164 goals. Each protected method tried 76 more searches. Time-based floor alone solved 97 and 66 goals at 24 and 32 steps, gaining 3 and losing 4 versus the log baseline. Time-based floor with protection solved 97 and 70 goals at 24 and 32 steps, gaining 3 and losing 0 versus the log baseline. No history alone solved 96 and 52 goals at 24 and 32 steps, gaining 2 and losing 18 versus the log baseline. No history with protection solved 99 and 67 goals at 24 and 32 steps, gaining 2 and losing 0 versus the log baseline. Survivors only alone solved 98 and 67 goals at 24 and 32 steps, gaining 1 and losing 0 versus the log baseline. Survivors only with protection solved 98 and 67 goals at 24 and 32 steps, gaining 1 and losing 0 versus the log baseline. Full ranker alone solved 97 and 54 goals at 24 and 32 steps, gaining 3 and losing 16 versus the log baseline. Full ranker with protection solved 98 and 69 goals at 24 and 32 steps, gaining 3 and losing 0 versus the log baseline.</desc>
+<rect width="1000" height="698" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="28" y="40" fill="#102E45" font-size="26" font-weight="bold" text-anchor="start">How many long goals did each planner solve?</text>
+<text x="28" y="72" fill="#405869" font-size="17" font-weight="normal" text-anchor="start">Each horizon has 120 goals. Bars show the total reached out of 240.</text>
+<rect x="214" y="94" width="368" height="37" fill="#1C6090"/>
+<text x="398" y="119" fill="white" font-size="18" font-weight="bold" text-anchor="middle">One search</text>
+<text x="258" y="158" fill="#405869" font-size="17" font-weight="normal" text-anchor="middle">24 steps</text>
+<text x="354" y="158" fill="#405869" font-size="17" font-weight="normal" text-anchor="middle">32 steps</text>
+<text x="488" y="158" fill="#405869" font-size="17" font-weight="normal" text-anchor="middle">Both</text>
+<rect x="604" y="94" width="368" height="37" fill="#006E61"/>
+<text x="788" y="119" fill="white" font-size="18" font-weight="bold" text-anchor="middle">Protected retry</text>
+<text x="648" y="158" fill="#405869" font-size="17" font-weight="normal" text-anchor="middle">24 steps</text>
+<text x="744" y="158" fill="#405869" font-size="17" font-weight="normal" text-anchor="middle">32 steps</text>
+<text x="878" y="158" fill="#405869" font-size="17" font-weight="normal" text-anchor="middle">Both</text>
+<text x="28" y="194" fill="#102E45" font-size="18" font-weight="bold" text-anchor="start">Log baseline</text>
+<text x="258" y="194" fill="#102E45" font-size="18" font-weight="normal" text-anchor="middle">97</text>
+<text x="354" y="194" fill="#102E45" font-size="18" font-weight="normal" text-anchor="middle">67</text>
+<rect x="412" y="181" width="111" height="14" fill="#DAE3EA"/>
+<rect x="412" y="181" width="75.85" height="14" fill="#52677A"/>
+<text x="574" y="194" fill="#102E45" font-size="18" font-weight="bold" text-anchor="end">164</text>
+<text x="648" y="194" fill="#102E45" font-size="18" font-weight="normal" text-anchor="middle">97</text>
+<text x="744" y="194" fill="#102E45" font-size="18" font-weight="normal" text-anchor="middle">67</text>
+<rect x="802" y="181" width="111" height="14" fill="#DAE3EA"/>
+<rect x="802" y="181" width="75.85" height="14" fill="#52677A"/>
+<text x="964" y="194" fill="#102E45" font-size="18" font-weight="bold" text-anchor="end">164</text>
+<text x="28" y="232" fill="#102E45" font-size="18" font-weight="normal" text-anchor="start">Time-based floor</text>
+<text x="258" y="232" fill="#102E45" font-size="18" font-weight="normal" text-anchor="middle">97</text>
+<text x="354" y="232" fill="#102E45" font-size="18" font-weight="normal" text-anchor="middle">66</text>
+<rect x="412" y="219" width="111" height="14" fill="#DAE3EA"/>
+<rect x="412" y="219" width="75.39" height="14" fill="#1C6090"/>
+<text x="574" y="232" fill="#102E45" font-size="18" font-weight="bold" text-anchor="end">163</text>
+<text x="648" y="232" fill="#102E45" font-size="18" font-weight="normal" text-anchor="middle">97</text>
+<text x="744" y="232" fill="#102E45" font-size="18" font-weight="normal" text-anchor="middle">70</text>
+<rect x="802" y="219" width="111" height="14" fill="#DAE3EA"/>
+<rect x="802" y="219" width="77.24" height="14" fill="#006E61"/>
+<text x="964" y="232" fill="#102E45" font-size="18" font-weight="bold" text-anchor="end">167</text>
+<text x="28" y="270" fill="#102E45" font-size="18" font-weight="normal" text-anchor="start">No history</text>
+<text x="258" y="270" fill="#102E45" font-size="18" font-weight="normal" text-anchor="middle">96</text>
+<text x="354" y="270" fill="#102E45" font-size="18" font-weight="normal" text-anchor="middle">52</text>
+<rect x="412" y="257" width="111" height="14" fill="#DAE3EA"/>
+<rect x="412" y="257" width="68.45" height="14" fill="#1C6090"/>
+<text x="574" y="270" fill="#102E45" font-size="18" font-weight="bold" text-anchor="end">148</text>
+<text x="648" y="270" fill="#102E45" font-size="18" font-weight="normal" text-anchor="middle">99</text>
+<text x="744" y="270" fill="#102E45" font-size="18" font-weight="normal" text-anchor="middle">67</text>
+<rect x="802" y="257" width="111" height="14" fill="#DAE3EA"/>
+<rect x="802" y="257" width="76.78" height="14" fill="#006E61"/>
+<text x="964" y="270" fill="#102E45" font-size="18" font-weight="bold" text-anchor="end">166</text>
+<text x="28" y="308" fill="#102E45" font-size="18" font-weight="normal" text-anchor="start">Survivors only</text>
+<text x="258" y="308" fill="#102E45" font-size="18" font-weight="normal" text-anchor="middle">98</text>
+<text x="354" y="308" fill="#102E45" font-size="18" font-weight="normal" text-anchor="middle">67</text>
+<rect x="412" y="295" width="111" height="14" fill="#DAE3EA"/>
+<rect x="412" y="295" width="76.31" height="14" fill="#1C6090"/>
+<text x="574" y="308" fill="#102E45" font-size="18" font-weight="bold" text-anchor="end">165</text>
+<text x="648" y="308" fill="#102E45" font-size="18" font-weight="normal" text-anchor="middle">98</text>
+<text x="744" y="308" fill="#102E45" font-size="18" font-weight="normal" text-anchor="middle">67</text>
+<rect x="802" y="295" width="111" height="14" fill="#DAE3EA"/>
+<rect x="802" y="295" width="76.31" height="14" fill="#006E61"/>
+<text x="964" y="308" fill="#102E45" font-size="18" font-weight="bold" text-anchor="end">165</text>
+<rect x="20" y="321" width="960" height="37" fill="#EAF3F6"/>
+<text x="28" y="346" fill="#102E45" font-size="18" font-weight="bold" text-anchor="start">Full ranker</text>
+<text x="258" y="346" fill="#102E45" font-size="18" font-weight="bold" text-anchor="middle">97</text>
+<text x="354" y="346" fill="#102E45" font-size="18" font-weight="bold" text-anchor="middle">54</text>
+<rect x="412" y="333" width="111" height="14" fill="#DAE3EA"/>
+<rect x="412" y="333" width="69.84" height="14" fill="#1C6090"/>
+<text x="574" y="346" fill="#102E45" font-size="18" font-weight="bold" text-anchor="end">151</text>
+<text x="648" y="346" fill="#102E45" font-size="18" font-weight="bold" text-anchor="middle">98</text>
+<text x="744" y="346" fill="#102E45" font-size="18" font-weight="bold" text-anchor="middle">69</text>
+<rect x="802" y="333" width="111" height="14" fill="#DAE3EA"/>
+<rect x="802" y="333" width="77.24" height="14" fill="#006E61"/>
+<text x="964" y="346" fill="#102E45" font-size="18" font-weight="bold" text-anchor="end">167</text>
+<text x="28" y="407" fill="#102E45" font-size="23" font-weight="bold" text-anchor="start">Goals gained or lost against the log baseline</text>
+<rect x="214" y="425" width="368" height="33" fill="#EBF2FA"/>
+<text x="272" y="448" fill="#1C6090" font-size="17" font-weight="bold" text-anchor="middle">Gained</text>
+<text x="398" y="448" fill="#1C6090" font-size="17" font-weight="bold" text-anchor="middle">Lost</text>
+<text x="524" y="448" fill="#1C6090" font-size="17" font-weight="bold" text-anchor="middle">Net</text>
+<rect x="604" y="425" width="368" height="33" fill="#E6F4EF"/>
+<text x="662" y="448" fill="#006E61" font-size="17" font-weight="bold" text-anchor="middle">Gained</text>
+<text x="788" y="448" fill="#006E61" font-size="17" font-weight="bold" text-anchor="middle">Lost</text>
+<text x="914" y="448" fill="#006E61" font-size="17" font-weight="bold" text-anchor="middle">Net</text>
+<text x="28" y="489" fill="#102E45" font-size="18" font-weight="normal" text-anchor="start">Time-based floor</text>
+<text x="272" y="489" fill="#102E45" font-size="18" font-weight="normal" text-anchor="middle">3</text>
+<text x="398" y="489" fill="#102E45" font-size="18" font-weight="normal" text-anchor="middle">4</text>
+<text x="524" y="489" fill="#1C6090" font-size="18" font-weight="bold" text-anchor="middle">-1</text>
+<text x="662" y="489" fill="#102E45" font-size="18" font-weight="normal" text-anchor="middle">3</text>
+<text x="788" y="489" fill="#102E45" font-size="18" font-weight="normal" text-anchor="middle">0</text>
+<text x="914" y="489" fill="#006E61" font-size="18" font-weight="bold" text-anchor="middle">+3</text>
+<text x="28" y="523" fill="#102E45" font-size="18" font-weight="normal" text-anchor="start">No history</text>
+<text x="272" y="523" fill="#102E45" font-size="18" font-weight="normal" text-anchor="middle">2</text>
+<text x="398" y="523" fill="#102E45" font-size="18" font-weight="normal" text-anchor="middle">18</text>
+<text x="524" y="523" fill="#1C6090" font-size="18" font-weight="bold" text-anchor="middle">-16</text>
+<text x="662" y="523" fill="#102E45" font-size="18" font-weight="normal" text-anchor="middle">2</text>
+<text x="788" y="523" fill="#102E45" font-size="18" font-weight="normal" text-anchor="middle">0</text>
+<text x="914" y="523" fill="#006E61" font-size="18" font-weight="bold" text-anchor="middle">+2</text>
+<text x="28" y="557" fill="#102E45" font-size="18" font-weight="normal" text-anchor="start">Survivors only</text>
+<text x="272" y="557" fill="#102E45" font-size="18" font-weight="normal" text-anchor="middle">1</text>
+<text x="398" y="557" fill="#102E45" font-size="18" font-weight="normal" text-anchor="middle">0</text>
+<text x="524" y="557" fill="#1C6090" font-size="18" font-weight="bold" text-anchor="middle">+1</text>
+<text x="662" y="557" fill="#102E45" font-size="18" font-weight="normal" text-anchor="middle">1</text>
+<text x="788" y="557" fill="#102E45" font-size="18" font-weight="normal" text-anchor="middle">0</text>
+<text x="914" y="557" fill="#006E61" font-size="18" font-weight="bold" text-anchor="middle">+1</text>
+<rect x="20" y="567" width="960" height="35" fill="#EAF3F6"/>
+<text x="28" y="591" fill="#102E45" font-size="18" font-weight="bold" text-anchor="start">Full ranker</text>
+<text x="272" y="591" fill="#102E45" font-size="18" font-weight="normal" text-anchor="middle">3</text>
+<text x="398" y="591" fill="#102E45" font-size="18" font-weight="normal" text-anchor="middle">16</text>
+<text x="524" y="591" fill="#1C6090" font-size="18" font-weight="bold" text-anchor="middle">-13</text>
+<text x="662" y="591" fill="#102E45" font-size="18" font-weight="normal" text-anchor="middle">3</text>
+<text x="788" y="591" fill="#102E45" font-size="18" font-weight="normal" text-anchor="middle">0</text>
+<text x="914" y="591" fill="#006E61" font-size="18" font-weight="bold" text-anchor="middle">+3</text>
+<text x="28" y="643" fill="#405869" font-size="17" font-weight="normal" text-anchor="start">Each protected method starts with log loss. It retries only on a predicted miss,</text>
+<text x="28" y="671" fill="#405869" font-size="17" font-weight="normal" text-anchor="start">adding 76 searches over 240 goals. The lower predicted error wins. Ties keep the original.</text>
+</g>
+</svg>

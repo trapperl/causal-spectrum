@@ -1,6 +1,6 @@
 # Causal Spectrum · CPU experiments 096–100
 
-**[Resume with experiments 106–121 and the next proposed test](ROUTES.md).** [121](../results/121-disagreement/report.md) reached 165/240 long goals against 133/240 by changing how the planner ranked partial command sequences. It reused the predictor from 110. See the [4090 scaling proposal](PLANNING-SCALE.md) and the [106 replay](../results/106-bands/audit.md).
+**[Resume with experiments 106–122 and the next proposed test](ROUTES.md).** [122](../results/122-retain/report.md) trained a separate planner on discarded and retained possibilities. A protected retry preserved all 404 fresh successes and added three, tying a simpler control. The [module and usage guide](../results/122-retain/math.md) show how to attach and remove it. See the [4090 proposal](PLANNING-SCALE.md) and the [106 replay](../results/106-bands/audit.md).
 
 **[Continue with CPU experiments 101–105](SCOPE.md).** The five studies are complete on `binary-causal-spectrum`. Their [code, tests and scored records](https://github.com/trapperl/causal-spectrum/commit/fec9e8b136c938f74b76738688bba5c88fa5688b) are saved together. No GPU requests were created. The follow-up questions have been tested in the next batch.
 
