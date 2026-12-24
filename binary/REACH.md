@@ -1,6 +1,6 @@
 # Causal Spectrum · CPU experiments 096–100
 
-[Project goals and evidence](../GOALS.md) · [Current research handoff](ROUTES.md) · [126 training on the RTX 4090](INQUIRY126.md)
+[Project goals and evidence](../GOALS.md) · [Current research handoff](ROUTES.md) · [126 results](../results/126-inquiry/report.md) · [128 hybrid protocol](HYBRID128.md)
 
 **[Resume with CPU experiments 106–125 and 127](ROUTES.md).** [127](../results/127-anchor/report.md) created a witness when 125 could find none. Two boards sufficed on 31 of 32 primary layouts. With the three-board fallback the model recovered all 96 maps and all 192 paths, including stress controls. See the [illustrated case](../results/127-anchor/boards.svg), [proof](../results/127-anchor/math.md) and [independent replay](../results/127-anchor/replay.json).
 

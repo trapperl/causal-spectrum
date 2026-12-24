@@ -1,8 +1,8 @@
 # Causal Spectrum · CPU experiments 106–125 and 127
 
-[Project goals](../GOALS.md) · [Scaling proposal](PLANNING-SCALE.md) · [126 training protocol](INQUIRY126.md)
+[Project goals](../GOALS.md) · [Scaling proposal](PLANNING-SCALE.md) · [126 GPU results](../results/126-inquiry/report.md) · [128 protocol](HYBRID128.md)
 
-**Resume here.** CPU experiments 106–125 and [127](../results/127-anchor/report.md) are complete on `binary-causal-spectrum`. The model can now place one grain under both commands to create a missing witness. The [126 GPU study](INQUIRY126.md) is separate. Check the branch for its results and any later work before starting a new study.
+**Resume here.** CPU experiments 106–125 and [127](../results/127-anchor/report.md) are complete on `binary-causal-spectrum`. The model can now place one grain under both commands to create a missing witness. The [126 GPU run](../results/126-inquiry/report.md) is complete. [128](HYBRID128.md) tests the trained models with the board design theorem. Check the branch for its request and results before starting another job.
 
 The model can now use a learned prediction graph to choose between explanations for what it observed. It can also design boards that make the explanations easier to distinguish. The strongest result concerns the number of observations needed on a new layout. It assumes a deterministic synthetic world, a known search window and the ability to place grains and reset the board.
 
@@ -122,9 +122,7 @@ In [125](../results/125-witness/report.md) the learner detected both surviving a
 
 ### RTX 4090 training · 126
 
-[126](INQUIRY126.md) trains a 102.9M-parameter spatial model, a 7.1M version and a 99.4M transformer. Each must choose one extra observation and infer the hidden directions for both commands. The regional test changes how commands are paired in half the world. The benchmark is a new 12 × 12 task with dense supervised training labels. It retains the 110 prediction graph. Keep this comparison separate from 125's exact guarantees.
-
-Check `requests/126-inquiry.md` and `results/126-inquiry/` on this branch before any new job. The request is immutable once submitted. A request alone proves neither launch nor completion. See [the mailbox and resource limits](../COMPUTE.md).
+[126](../results/126-inquiry/report.md) finished in 1,365 seconds including evaluation. The 102.9M spatial model beat the 99.4M transformer, random choice and no extra question on both streams. It passed eight of ten comparisons. On regional worlds it tied coverage within the uncertainty of the estimate and lost to the 7.1M spatial model. The [unrounded record](../results/126-inquiry/summary.json) gives one exact regional board pair and zero complete paths for large active across 4,096 worlds. This supervised 12 × 12 task retains the 110 graph. All three exports stay on the owner's machine.
 
 ### Creating a witness in 127
 
@@ -132,9 +130,11 @@ Check `requests/126-inquiry.md` and `results/126-inquiry/` on this branch before
 
 The [post-score diagnostic](../results/127-anchor/misses.json) traced the three log misses to steps four and five. Keeping 16 candidates instead of eight recovered all three with 75.2% more board updates per goal. The scored result stays at 93/96. Test whether spending extra work early can improve planning under matched budgets on fresh layouts.
 
-### Next proposed study · 128
+### Combining 126 and 127 in 128
 
-Review 126's returned results before freezing 128. A candidate for the next CPU study is the twelve 125 mixed cases. Each command can have different candidate pairs at different sites. Check which local ambiguities can still be separated by a shared site and which require further probes. Preserve the guarantees on 125 and 127, report unresolved cases, and measure full costs. Keep this mathematical extension distinct from evaluating learned acquisition on 126's smaller boards.
+[128](HYBRID128.md) uses the frozen 126 networks to prioritize unknown directions and complete maps that obey all observations. The 127 theorem permits one fully readable 36-grain question on either axis. The solver receives a 26-mask family covering both streams. Compare against the original networks, a count-based design with a spatial vote, and multiple decoders on exactly the same board. The additional geometry and action space are supplied. Check `requests/128-hybrid.md` and `results/128-hybrid/` on the [compute branch](../COMPUTE.md). Only a returned record establishes the outcome.
+
+The twelve mixed cases from 125 still pose a separate question. Candidate pairs there can vary by site. The 128 proof assumes two fixed shifts per command.
 
 ## Reproduce and verify
 
