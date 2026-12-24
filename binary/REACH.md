@@ -2,7 +2,7 @@
 
 [Project goals and evidence](../GOALS.md) · [Current research handoff](ROUTES.md) · [126 training on the RTX 4090](INQUIRY126.md)
 
-**[Resume with experiments 106–125](ROUTES.md).** [125](../results/125-witness/report.md) resolved every link in 24 two-alignment worlds using two extra boards each. It reached 24 goals against one at matched cost after shuffling. The procedure retained uncertainty in 24 harder cases. See the [124 proof](../results/124-guard/alignment.md) and [125 replay](../results/125-witness/replay.json).
+**[Resume with CPU experiments 106–125 and 127](ROUTES.md).** [127](../results/127-anchor/report.md) created a witness when 125 could find none. Two boards sufficed on 31 of 32 primary layouts. With the three-board fallback the model recovered all 96 maps and all 192 paths, including stress controls. See the [illustrated case](../results/127-anchor/boards.svg), [proof](../results/127-anchor/math.md) and [independent replay](../results/127-anchor/replay.json).
 
 **[Continue with CPU experiments 101–105](SCOPE.md).** The five studies are complete on `binary-causal-spectrum`. Their [code, tests and scored records](https://github.com/trapperl/causal-spectrum/commit/fec9e8b136c938f74b76738688bba5c88fa5688b) are saved together. No GPU requests were created. The follow-up questions have been tested in the next batch.
 

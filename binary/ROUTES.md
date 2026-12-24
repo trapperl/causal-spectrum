@@ -1,8 +1,8 @@
-# Causal Spectrum · CPU experiments 106–125
+# Causal Spectrum · CPU experiments 106–125 and 127
 
 [Project goals](../GOALS.md) · [Scaling proposal](PLANNING-SCALE.md) · [126 training protocol](INQUIRY126.md)
 
-**Resume here.** Experiments 106–125 are complete on `binary-causal-spectrum`. Check the branch for later work before numbering a new study. The [125 study](../results/125-witness/report.md) checked the two-board proof on fresh cases. All work through 125 in this batch ran on CPU.
+**Resume here.** CPU experiments 106–125 and [127](../results/127-anchor/report.md) are complete on `binary-causal-spectrum`. The model can now place one grain under both commands to create a missing witness. The [126 GPU study](INQUIRY126.md) is separate. Check the branch for its results and any later work before starting a new study.
 
 The model can now use a learned prediction graph to choose between explanations for what it observed. It can also design boards that make the explanations easier to distinguish. The strongest result concerns the number of observations needed on a new layout. It assumes a deterministic synthetic world, a known search window and the ability to place grains and reset the board.
 
@@ -30,6 +30,7 @@ The model can now use a learned prediction graph to choose between explanations 
 | [123 · Completed plans](../results/123-outcomes/report.md) | Learn when to make one change from paired completions | Kept 395 and added four. Tied step seven on long goals. The 122 retry added eight overall. Missed all five required gains. |
 | [124 · Extra protection](../results/124-guard/report.md) | Time a retry from the first search and keep a child of each new candidate | Solved 389/480 against 384 for log and 392 for the 122 retry. All 28 incorrect forecasts came from one unresolved map. |
 | [125 · Witness](../results/125-witness/report.md) | Choose a separating site and both probes before observing either reply | On 24 targeted worlds, recovered all links and 48 paths and reached 24 goals, against one goal after shuffling. Abstained on all 24 stress cases. |
+| [127 · Shared site](../results/127-anchor/report.md) | Create a witness under both commands, prove when a third board is necessary | Two boards sufficed on 31/32 primary layouts. With the third-board fallback, exact on 96 maps and 192 paths. Log reached 93 goals and 122 reached 95. |
 
 Experiments 106–113 and 115 passed their own criteria. Experiment 114 missed its direction recovery threshold. The previous [101–105 handoff](SCOPE.md) explains how the graph first asks for command and current state. A full rerun of 106–110 reproduced all five result digests before the new experiments.
 
@@ -39,7 +40,7 @@ Both misses occurred in world 20600003. In one group all 46 training examples sh
 
 ### What the system learned and what it was given
 
-Experiments 111–125 load exactly the [110 graph](../results/110-probes/summary.json). Its 74 bytes exclude the routing program, interpreter, probe search and per-layout link tables. The router supplies the current and destination states, command and capped proposal counts. The graph predicts the next state. The simulator generates observations and scores forecasts. It is never called by the forecast loop.
+Experiments 111–125 and 127 load exactly the [110 graph](../results/110-probes/summary.json). Its 74 bytes exclude the routing program, interpreter, probe search and per-layout link tables. The router supplies the current and destination states, command and capped proposal counts. The graph predicts the next state. The simulator generates observations and scores forecasts. It is never called by the forecast loop.
 
 In 112 and 113 each world has its own directions. The learner intersects the positions of observed arrivals across repeated departures from each origin. A single surviving displacement certifies a direction under fixed links and complete observations inside the window. The planner then colors the board using those directions. It separates potential destinations, so even a failure to move can identify a link. On each target layout, the model compares the observed departures and arrivals with the graph's predictions under each possible direction.
 
@@ -125,11 +126,19 @@ In [125](../results/125-witness/report.md) the learner detected both surviving a
 
 Check `requests/126-inquiry.md` and `results/126-inquiry/` on this branch before any new job. The request is immutable once submitted. A request alone proves neither launch nor completion. See [the mailbox and resource limits](../COMPUTE.md).
 
-The next CPU question is how to handle a missing witness. Try measuring the free origins under one command, then placing a single grain at one of them under the other command. Test whether the third board can be avoided, and account for the two measurements of the same origin. Keep mixed displacement pairs separate.
+### Creating a witness in 127
+
+[127](../results/127-anchor/report.md) measured one free origin twice and the other free origins once. A [graph test](../results/127-anchor/math.md) determined whether the boards would reveal every binary choice. Both versions of each layout shared the same calibration and questions. Among 32 fresh primary layouts, two boards sufficed for 31. The remaining layout and 16 stress layouts required three for guaranteed identification at the minimum grain budget. No search reached its cap. The [two methods can be used together](observe127.py). In the historical rerun the twelve 125 blind layouts gained 24 exact paths. All 48 other cases kept their decisions.
+
+The [post-score diagnostic](../results/127-anchor/misses.json) traced the three log misses to steps four and five. Keeping 16 candidates instead of eight recovered all three with 75.2% more board updates per goal. The scored result stays at 93/96. Test whether spending extra work early can improve planning under matched budgets on fresh layouts.
+
+### Next proposed study · 128
+
+Review 126's returned results before freezing 128. A candidate for the next CPU study is the twelve 125 mixed cases. Each command can have different candidate pairs at different sites. Check which local ambiguities can still be separated by a shared site and which require further probes. Preserve the guarantees on 125 and 127, report unresolved cases, and measure full costs. Keep this mathematical extension distinct from evaluating learned acquisition on 126's smaller boards.
 
 ## Reproduce and verify
 
-Use Python 3.12.16 and NumPy 2.3.5 from the project root. The sixteen test commands cover 323 tests. Each numbered audit checks the saved evidence and decision. Studies 111–125 regenerate the calibrations and forecasts. Verification of 114, 116, 117, 118 and 120 should reproduce missed decisions. The 115, 119, 120, 121, 122, 123, 124 and 125 pilots also missed. On Linux, 120–125 can compile the optional CPU kernel with GCC. The NumPy reference runs when compilation is unavailable.
+Use Python 3.12.16 and NumPy 2.3.5 from the project root. The seventeen test commands cover 346 tests. Each numbered audit checks the saved evidence and decision. Studies 111–125 and 127 regenerate the calibrations and forecasts. Verification of 114, 116, 117, 118 and 120 should reproduce missed decisions. The 115, 119, 120, 121, 122, 123, 124 and 125 pilots also missed. On Linux, 120–125 and 127 can compile the optional CPU kernel with GCC. The NumPy reference runs when compilation is unavailable.
 
 ~~~sh
 python -m unittest discover -s binary -p 'test_scope*.py'
@@ -148,6 +157,7 @@ python -m unittest discover -s binary -p 'test_*122.py'
 python -m unittest discover -s binary -p 'test_*123.py'
 python -m unittest discover -s binary -p 'test_*124.py'
 python -m unittest discover -s binary -p 'test_*125.py'
+python -m unittest discover -s binary -p 'test_*127.py'
 for folder in results/10[6-9]-* results/11[0-5]-*; do
     python binary/scope_run.py "$folder" --audit
 done
@@ -227,8 +237,18 @@ python binary/plot124.py | cmp - results/124-guard/comparison.svg
 python binary/scope_run.py results/125-witness --pilot --audit
 python binary/scope_run.py results/125-witness --audit
 python binary/replay125.py | cmp - results/125-witness/replay.json
+python binary/plot125.py | cmp - results/125-witness/boards.svg
+python binary/scope_run.py results/127-anchor --pilot --audit
+python binary/scope_run.py results/127-anchor --audit
+python binary/theorem127.py
+python binary/catalog127.py | cmp - results/127-anchor/catalog.json
+python binary/legacy127.py | cmp - results/127-anchor/legacy.json
+python binary/replay127.py --pilot
+python binary/replay127.py | cmp - results/127-anchor/replay.json
+python binary/misses127.py | cmp - results/127-anchor/misses.json
+python binary/plot127.py | cmp - results/127-anchor/boards.svg
 ~~~
 
-To rerun a study from its seed, use a new destination such as `python binary/scope_run.py runs/124-guard`. Add `--pilot` for smaller development runs. The runner refuses to overwrite records. Full starting seeds run from 20600000 to 22500000 in steps of 100000. Timings include overlapping CPU work.
+To rerun a study from its seed, use a new destination such as `python binary/scope_run.py runs/127-anchor`. Add `--pilot` for smaller development runs. The runner refuses to overwrite records. Full starting seeds run from 20600000 to 22500000 in steps of 100000 for 106–125. Experiment 127 starts at 22700000. Timings include overlapping CPU work.
 
-An exact path requires every cell right at every step. Motion IoU counts correctly predicted changes divided by the union of actual and predicted changes, requiring both endpoints to match. For crossing and collision events, all involved sources and the destination must match before and after the move. The two complementary paths per world are dependent. Paired comparisons use worlds as the units and require mean gains above two paired standard errors where specified.
+An exact path requires every cell right at every step. Motion IoU counts correctly predicted changes divided by the union of actual and predicted changes, requiring both endpoints to match. For crossing and collision events, all involved sources and the destination must match before and after the move. The two complementary paths per world are dependent. Paired comparisons use worlds as the units through 125 and whole layouts with both pairings averaged in 127. Require mean gains above two paired standard errors where specified.

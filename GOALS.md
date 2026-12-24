@@ -46,7 +46,7 @@ Let the model propose its own shortcuts for prediction, inference or planning. C
 
 Compress learned knowledge, update only the parts that need to change and make decisions reproducible. Count the full cost of the graph, link tables, skill modules, memory, interpreter and search workspace. Track time, peak RAM and energy where measurable. Preserve enough evidence to replay a decision and explain why it changed.
 
-## Where the evidence stands after experiment 125
+## Where the evidence stands after experiment 127
 
 The three headline goals remain open. The current results come from controlled tasks. They give us concrete starting points for the next tests.
 
@@ -59,6 +59,7 @@ The three headline goals remain open. The current results come from controlled t
 | [124](results/124-guard/report.md) used up to 93 packed trace bytes and retained all 384 initial successes. It added five for 35% more updates. The 122 retry added eight. Previous choices were unchanged. | Can a trace identify when a failed forecast needs another observation instead of more search? The extra step displaced more correct prefixes than it rescued. |
 | The [124 alignment diagnostic](results/124-guard/alignment.md) established a minimum of two extra boards and 1,441 grains for one unresolved target. It recovered all links and four goals after scoring. | The next study tested the proof on fresh layouts with and without its assumptions. |
 | [125](results/125-witness/report.md) certified all 24 targeted maps at the minimum two extra boards each. Log reached 24/24 goals and shuffling reached 1/24. No extra questions on 12 solved layouts. | Goals 6 and 7 advanced under explicit assumptions. There was no certificate on 24 harder layouts, and one reachable goal was missed despite an exact map. |
+| [127](results/127-anchor/report.md) created a missing witness. Two boards sufficed on 31/32 primary layouts. All 96 maps and 192 paths were exact with the fallback. The 122 retry reached 95 goals. In the 125 replay all 12 blind layouts were recovered and all 48 other decisions preserved. | The proof for goals 6 and 7 requires a common pair of horizontal shifts per command. The 12 mixed cases remain open. A wider search solved every 127 goal after scoring at 75.2% more updates than log. Test goal 8 at matched cost on fresh layouts. |
 | [123's integer stopping rule](results/123-outcomes/math.md) agreed with exact rational arithmetic on all 1,344 training decisions. The weights and three distinct threshold tables would take 160 bytes packed. | Projections and loss calculations still use floating point. Test the full search with integer probabilities, check for overflows and measure total memory. |
 | The [CPU studies](binary/ROUTES.md) reused a 74-byte prediction graph. The [122 ranking module](results/122-retain/math.md) uses floating-point coefficients and calculations. | The graph size excludes routing, memory and search. We still need an end-to-end integer implementation and a matched transformer comparison. |
 
