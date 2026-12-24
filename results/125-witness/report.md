@@ -29,6 +29,12 @@ All three two-board schedules identified the global alignment in every primary w
 
 Log and the protected 122, 123 and 124 planners each solved 24/24 after design. When log already forecasts a hit, the retry is skipped. With shuffling the corresponding goal counts were 1, 2, 1 and 1. A lucky realized goal can still have an incorrect forecast. Every selected endpoint forecast on the shuffled primary worlds was wrong.
 
+### A changed pairing, cell by cell
+
+![The same 1,404 placements using row order, shuffling and planned stripes, followed by the remaining uncertain origins in orange.](boards.svg)
+
+World 22500001 is the first changed-pairing case. Each top panel overlays two separate boards, with the same witness circled. The lower row marks unresolved origins in orange. Some guesses there happened to be correct. A site can have two uncertain links, so the number of wrong links and the number of unresolved sites differ. The [figure generator](../../binary/plot125.py) checks every panel response and route digest against the scored record.
+
 ## Where the proof stops
 
 | Control group | Worlds | Additional boards | Exact maps | Exact paths | Log goals |
@@ -47,4 +53,5 @@ The [pilot](pilot.json) missed the planning threshold over shuffling. The final 
 OPENBLAS_NUM_THREADS=1 python binary/scope_run.py results/125-witness --pilot --audit
 OPENBLAS_NUM_THREADS=1 python binary/scope_run.py results/125-witness --audit
 OPENBLAS_NUM_THREADS=1 python binary/replay125.py | cmp - results/125-witness/replay.json
+python binary/plot125.py | cmp - results/125-witness/boards.svg
 ~~~
