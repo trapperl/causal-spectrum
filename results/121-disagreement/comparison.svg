@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="736" viewBox="0 0 1000 736"
+     role="img" aria-labelledby="title desc">
+<title id="title">Goals reached exactly</title>
+<desc id="desc">Exact hits out of 120 worlds at 8, 16, 24 and 32 steps. Gains and losses compare each method with log loss at 24 and 32 steps. Squared loss reached 120, 113, 80, 53 goals. 0 gains and 32 losses. Log loss reached 120, 116, 93, 72 goals. Reserve one reached 120, 114, 87, 67 goals. 1 gains and 12 losses. Of 5 tasks with a saved prefix, 0 hit the goal and 0 gained over log loss. Reserve two reached 120, 113, 85, 59 goals. 1 gains and 22 losses. Of 5 tasks with a saved prefix, 0 hit the goal and 0 gained over log loss. Near (rank 9) reached 120, 114, 90, 67 goals. 3 gains and 11 losses. Of 8 tasks with a saved prefix, 3 hit the goal and 2 gained over log loss.</desc>
+<rect width="1000" height="736" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="28" y="41" font-size="27" fill="#122D43" text-anchor="start" font-weight="bold">Goals reached exactly</text>
+<text x="28" y="72" font-size="17" fill="#425469" text-anchor="start" font-weight="normal">Each method faces the same 120 worlds per horizon and keeps up to eight plans per step.</text>
+<text x="285" y="112" font-size="18" fill="#122D43" text-anchor="middle" font-weight="bold">8 steps</text>
+<text x="480" y="112" font-size="18" fill="#122D43" text-anchor="middle" font-weight="bold">16 steps</text>
+<text x="675" y="112" font-size="18" fill="#122D43" text-anchor="middle" font-weight="bold">24 steps</text>
+<text x="870" y="112" font-size="18" fill="#122D43" text-anchor="middle" font-weight="bold">32 steps</text>
+<text x="28" y="145" font-size="18" fill="#145990" text-anchor="start" font-weight="bold">Squared loss</text>
+<rect x="205" y="131" width="122" height="16" fill="#E6EDF2"/>
+<rect x="205" y="131" width="122.0" height="16" fill="#145990"/>
+<text x="372" y="145" font-size="18" fill="#122D43" text-anchor="end" font-weight="normal">120</text>
+<rect x="400" y="131" width="122" height="16" fill="#E6EDF2"/>
+<rect x="400" y="131" width="114.88" height="16" fill="#145990"/>
+<text x="567" y="145" font-size="18" fill="#122D43" text-anchor="end" font-weight="normal">113</text>
+<rect x="595" y="131" width="122" height="16" fill="#E6EDF2"/>
+<rect x="595" y="131" width="81.33" height="16" fill="#145990"/>
+<text x="762" y="145" font-size="18" fill="#122D43" text-anchor="end" font-weight="normal">80</text>
+<rect x="790" y="131" width="122" height="16" fill="#E6EDF2"/>
+<rect x="790" y="131" width="53.88" height="16" fill="#145990"/>
+<text x="957" y="145" font-size="18" fill="#122D43" text-anchor="end" font-weight="normal">53</text>
+<text x="28" y="184" font-size="18" fill="#9F2B5A" text-anchor="start" font-weight="bold">Log loss</text>
+<rect x="205" y="170" width="122" height="16" fill="#E6EDF2"/>
+<rect x="205" y="170" width="122.0" height="16" fill="#9F2B5A"/>
+<text x="372" y="184" font-size="18" fill="#122D43" text-anchor="end" font-weight="normal">120</text>
+<rect x="400" y="170" width="122" height="16" fill="#E6EDF2"/>
+<rect x="400" y="170" width="117.93" height="16" fill="#9F2B5A"/>
+<text x="567" y="184" font-size="18" fill="#122D43" text-anchor="end" font-weight="normal">116</text>
+<rect x="595" y="170" width="122" height="16" fill="#E6EDF2"/>
+<rect x="595" y="170" width="94.55" height="16" fill="#9F2B5A"/>
+<text x="762" y="184" font-size="18" fill="#122D43" text-anchor="end" font-weight="normal">93</text>
+<rect x="790" y="170" width="122" height="16" fill="#E6EDF2"/>
+<rect x="790" y="170" width="73.2" height="16" fill="#9F2B5A"/>
+<text x="957" y="184" font-size="18" fill="#122D43" text-anchor="end" font-weight="normal">72</text>
+<text x="28" y="223" font-size="18" fill="#006E62" text-anchor="start" font-weight="bold">Reserve one</text>
+<rect x="205" y="209" width="122" height="16" fill="#E6EDF2"/>
+<rect x="205" y="209" width="122.0" height="16" fill="#006E62"/>
+<text x="372" y="223" font-size="18" fill="#122D43" text-anchor="end" font-weight="normal">120</text>
+<rect x="400" y="209" width="122" height="16" fill="#E6EDF2"/>
+<rect x="400" y="209" width="115.9" height="16" fill="#006E62"/>
+<text x="567" y="223" font-size="18" fill="#122D43" text-anchor="end" font-weight="normal">114</text>
+<rect x="595" y="209" width="122" height="16" fill="#E6EDF2"/>
+<rect x="595" y="209" width="88.45" height="16" fill="#006E62"/>
+<text x="762" y="223" font-size="18" fill="#122D43" text-anchor="end" font-weight="normal">87</text>
+<rect x="790" y="209" width="122" height="16" fill="#E6EDF2"/>
+<rect x="790" y="209" width="68.12" height="16" fill="#006E62"/>
+<text x="957" y="223" font-size="18" fill="#122D43" text-anchor="end" font-weight="normal">67</text>
+<text x="28" y="262" font-size="18" fill="#754787" text-anchor="start" font-weight="bold">Reserve two</text>
+<rect x="205" y="248" width="122" height="16" fill="#E6EDF2"/>
+<rect x="205" y="248" width="122.0" height="16" fill="#754787"/>
+<text x="372" y="262" font-size="18" fill="#122D43" text-anchor="end" font-weight="normal">120</text>
+<rect x="400" y="248" width="122" height="16" fill="#E6EDF2"/>
+<rect x="400" y="248" width="114.88" height="16" fill="#754787"/>
+<text x="567" y="262" font-size="18" fill="#122D43" text-anchor="end" font-weight="normal">113</text>
+<rect x="595" y="248" width="122" height="16" fill="#E6EDF2"/>
+<rect x="595" y="248" width="86.42" height="16" fill="#754787"/>
+<text x="762" y="262" font-size="18" fill="#122D43" text-anchor="end" font-weight="normal">85</text>
+<rect x="790" y="248" width="122" height="16" fill="#E6EDF2"/>
+<rect x="790" y="248" width="59.98" height="16" fill="#754787"/>
+<text x="957" y="262" font-size="18" fill="#122D43" text-anchor="end" font-weight="normal">59</text>
+<text x="28" y="301" font-size="18" fill="#A64705" text-anchor="start" font-weight="bold">Near (rank 9)</text>
+<rect x="205" y="287" width="122" height="16" fill="#E6EDF2"/>
+<rect x="205" y="287" width="122.0" height="16" fill="#A64705"/>
+<text x="372" y="301" font-size="18" fill="#122D43" text-anchor="end" font-weight="normal">120</text>
+<rect x="400" y="287" width="122" height="16" fill="#E6EDF2"/>
+<rect x="400" y="287" width="115.9" height="16" fill="#A64705"/>
+<text x="567" y="301" font-size="18" fill="#122D43" text-anchor="end" font-weight="normal">114</text>
+<rect x="595" y="287" width="122" height="16" fill="#E6EDF2"/>
+<rect x="595" y="287" width="91.5" height="16" fill="#A64705"/>
+<text x="762" y="301" font-size="18" fill="#122D43" text-anchor="end" font-weight="normal">90</text>
+<rect x="790" y="287" width="122" height="16" fill="#E6EDF2"/>
+<rect x="790" y="287" width="68.12" height="16" fill="#A64705"/>
+<text x="957" y="301" font-size="18" fill="#122D43" text-anchor="end" font-weight="normal">67</text>
+<rect x="28" y="327" width="944" height="2" fill="#DCE4EB"/>
+<text x="28" y="372" font-size="25" fill="#122D43" text-anchor="start" font-weight="bold">Results on the 240 goals at 24 and 32 steps</text>
+<text x="28" y="403" font-size="17" fill="#425469" text-anchor="start" font-weight="normal">A gain means the method reached a goal that log loss missed. A loss means the reverse.</text>
+<rect x="210" y="425" width="366" height="37" fill="#EAF1F6"/>
+<text x="393" y="450" font-size="18" fill="#122D43" text-anchor="middle" font-weight="bold">All tasks vs log loss</text>
+<rect x="606" y="425" width="366" height="37" fill="#EAF1F6"/>
+<text x="789" y="450" font-size="18" fill="#122D43" text-anchor="middle" font-weight="bold">Tasks with a saved prefix</text>
+<text x="271" y="487" font-size="17" fill="#425469" text-anchor="middle" font-weight="normal">Gains</text>
+<text x="393" y="487" font-size="17" fill="#425469" text-anchor="middle" font-weight="normal">Losses</text>
+<text x="515" y="487" font-size="17" fill="#425469" text-anchor="middle" font-weight="normal">Net</text>
+<text x="667" y="487" font-size="17" fill="#425469" text-anchor="middle" font-weight="normal">Tasks</text>
+<text x="789" y="487" font-size="17" fill="#425469" text-anchor="middle" font-weight="normal">Hits</text>
+<text x="911" y="487" font-size="17" fill="#425469" text-anchor="middle" font-weight="normal">Gains</text>
+<rect x="28" y="497" width="944" height="1" fill="#DCE4EB"/>
+<text x="28" y="522" font-size="18" fill="#145990" text-anchor="start" font-weight="bold">Squared loss</text>
+<text x="271" y="522" font-size="18" fill="#122D43" text-anchor="middle" font-weight="normal">0</text>
+<text x="393" y="522" font-size="18" fill="#122D43" text-anchor="middle" font-weight="normal">32</text>
+<text x="515" y="522" font-size="18" fill="#122D43" text-anchor="middle" font-weight="bold">-32</text>
+<text x="667" y="522" font-size="18" fill="#122D43" text-anchor="middle" font-weight="normal">—</text>
+<text x="789" y="522" font-size="18" fill="#122D43" text-anchor="middle" font-weight="normal">—</text>
+<text x="911" y="522" font-size="18" fill="#122D43" text-anchor="middle" font-weight="normal">—</text>
+<rect x="28" y="534" width="944" height="1" fill="#DCE4EB"/>
+<text x="28" y="559" font-size="18" fill="#006E62" text-anchor="start" font-weight="bold">Reserve one</text>
+<text x="271" y="559" font-size="18" fill="#122D43" text-anchor="middle" font-weight="normal">1</text>
+<text x="393" y="559" font-size="18" fill="#122D43" text-anchor="middle" font-weight="normal">12</text>
+<text x="515" y="559" font-size="18" fill="#122D43" text-anchor="middle" font-weight="bold">-11</text>
+<text x="667" y="559" font-size="18" fill="#122D43" text-anchor="middle" font-weight="normal">5</text>
+<text x="789" y="559" font-size="18" fill="#122D43" text-anchor="middle" font-weight="normal">0</text>
+<text x="911" y="559" font-size="18" fill="#122D43" text-anchor="middle" font-weight="normal">0</text>
+<rect x="28" y="571" width="944" height="1" fill="#DCE4EB"/>
+<text x="28" y="596" font-size="18" fill="#754787" text-anchor="start" font-weight="bold">Reserve two</text>
+<text x="271" y="596" font-size="18" fill="#122D43" text-anchor="middle" font-weight="normal">1</text>
+<text x="393" y="596" font-size="18" fill="#122D43" text-anchor="middle" font-weight="normal">22</text>
+<text x="515" y="596" font-size="18" fill="#122D43" text-anchor="middle" font-weight="bold">-21</text>
+<text x="667" y="596" font-size="18" fill="#122D43" text-anchor="middle" font-weight="normal">5</text>
+<text x="789" y="596" font-size="18" fill="#122D43" text-anchor="middle" font-weight="normal">0</text>
+<text x="911" y="596" font-size="18" fill="#122D43" text-anchor="middle" font-weight="normal">0</text>
+<rect x="28" y="608" width="944" height="1" fill="#DCE4EB"/>
+<text x="28" y="633" font-size="18" fill="#A64705" text-anchor="start" font-weight="bold">Near (rank 9)</text>
+<text x="271" y="633" font-size="18" fill="#122D43" text-anchor="middle" font-weight="normal">3</text>
+<text x="393" y="633" font-size="18" fill="#122D43" text-anchor="middle" font-weight="normal">11</text>
+<text x="515" y="633" font-size="18" fill="#122D43" text-anchor="middle" font-weight="bold">-8</text>
+<text x="667" y="633" font-size="18" fill="#122D43" text-anchor="middle" font-weight="normal">8</text>
+<text x="789" y="633" font-size="18" fill="#122D43" text-anchor="middle" font-weight="normal">3</text>
+<text x="911" y="633" font-size="18" fill="#122D43" text-anchor="middle" font-weight="normal">2</text>
+<text x="28" y="678" font-size="17" fill="#425469" text-anchor="start" font-weight="normal">A swap saves a prefix if it keeps the start of the original plan when log loss would drop it</text>
+<text x="28" y="705" font-size="17" fill="#425469" text-anchor="start" font-weight="normal">from the same candidates. Each task counts once, even if the plan is saved several times.</text>
+</g>
+</svg>

@@ -1,6 +1,6 @@
-# Causal Spectrum · CPU experiments 106–120
+# Causal Spectrum · CPU experiments 106–121
 
-**Resume here.** Experiments 106–120 are complete on `binary-causal-spectrum`. Check the branch for later work before numbering a new study. The next proposal is 121. All work in this batch ran on CPU. No GPU or external run is pending for these experiments.
+**Resume here.** Experiments 106–121 are complete on `binary-causal-spectrum`. Check the branch for later work before numbering a new study. The next proposal is 122. All work in this batch ran on CPU. No GPU or external run is pending for these experiments.
 
 The model can now use a learned prediction graph to choose between explanations for what it observed. It can also design boards that make the explanations easier to distinguish. The strongest result concerns the number of observations needed on a new layout. It assumes a deterministic synthetic world, a known search window and the ability to place grains and reset the board.
 
@@ -23,6 +23,7 @@ The model can now use a learned prediction graph to choose between explanations 
 | [118 · Two planned boards](../results/118-pair/report.md) | Plan both observations before either answer and use the learned routes to choose commands for a goal | 48/48 shuffled paths against 2/48 for 117. Certified 167/168 maps and reached 669/672 goals. One unsupported world caused three missed checks. |
 | [119 · Counterfactual tests](../results/119-counter/report.md) | Seek hidden alternatives after perfect replay and estimate the effects of unknown future commands | 72/72 maps and 144/144 paths. Reached 46/72 long goals against 9/72 for a wider search. Passed all ten checks. |
 | [120 · Planning horizons](../results/120-horizons/report.md) | Learn how to weight cells and regions, and keep extra plans early under equal budgets | Missed all three primary gains. A separate log-loss rule reached 42/72 at 32 steps against 35/72 for 119. |
+| [121 · Ranking disagreement](../results/121-disagreement/report.md) | Replicate log loss and reserve slots for alternatives on disputed choices | Passed. Log loss reached 165/240 long goals against 133/240. Reserving one or two slots reached 154 and 144. |
 
 Experiments 106–113 and 115 passed their own criteria. Experiment 114 missed its direction recovery threshold. The previous [101–105 handoff](SCOPE.md) explains how the graph first asks for command and current state. A full rerun of 106–110 reproduced all five result digests before the new experiments.
 
@@ -32,7 +33,7 @@ Both misses occurred in world 20600003. In one group all 46 training examples sh
 
 ### What the system learned and what it was given
 
-Experiments 111–120 load exactly the [110 graph](../results/110-probes/summary.json). Its 74 bytes exclude the routing program, interpreter, probe search and per-layout link tables. The router supplies the current and destination states, command and capped proposal counts. The graph predicts the next state. The simulator generates observations and scores forecasts. It is never called by the forecast loop.
+Experiments 111–121 load exactly the [110 graph](../results/110-probes/summary.json). Its 74 bytes exclude the routing program, interpreter, probe search and per-layout link tables. The router supplies the current and destination states, command and capped proposal counts. The graph predicts the next state. The simulator generates observations and scores forecasts. It is never called by the forecast loop.
 
 In 112 and 113 each world has its own directions. The learner intersects the positions of observed arrivals across repeated departures from each origin. A single surviving displacement certifies a direction under fixed links and complete observations inside the window. The planner then colors the board using those directions. It separates potential destinations, so even a failure to move can identify a link. On each target layout, the model compares the observed departures and arrivals with the graph's predictions under each possible direction.
 
@@ -84,15 +85,21 @@ The [training procedure](weights120.py) recovered 119's previous observations. I
 
 The [planner](scope_beam.py) also tested marginal log loss, which penalizes confidently predicting the wrong occupancy. It reached 100/144 at the original width and correctly predicted all its chosen endpoints. The [first-loss replay](../results/120-horizons/choices.json) found 25 of 53 discarded solutions would have survived that particular ranking under log loss. In the reverse direction squared error would have kept seven of 44 dropped by log loss. These are single-decision comparisons.
 
-## Next proposed study · 121
+### What held up in 121
 
-Does penalizing confident mistakes improve search on new worlds? Name fixed-width log loss versus 119's squared error as the primary comparison. Keep the same learned routes, goals and update limits, with 24 and 32 steps as the paired long tasks. Check calibration of extreme probabilities by remaining horizon on development cases.
+In [121](../results/121-disagreement/report.md) log loss preserved every long success of squared error and added 32. On 120 new worlds the paired gain was 13.33 percentage points with a standard error of 2.42. Both methods retained eight options. The learned graph predicted all 2,400 chosen endpoints exactly across five policies. The approximate scores of **unfinished** plans still led the search astray.
 
-As a separate comparison, test whether disagreement helps choose which prefixes to preserve. With eight slots, compare log loss alone to reserving one or two slots for prefixes favored by squared error when rankings diverge. Freeze any choice of slots and probability floor before scoring. Measure how often rescued prefixes actually reach a goal and what other solutions were lost. Preserve the full decision even if an exploratory arm wins.
+[Giving the right prefix back once](../results/121-disagreement/correction.json) after the first loss recovered 14/27 misses at 24 steps and 5/48 at 32. Of the 56 that lost it again, 46 did so immediately. This replay used the answer key. The [calibration study](../results/121-disagreement/calibration.json) also found overconfidence in very small positive probabilities at long horizons.
+
+## Next proposed study · 122
+
+Can a planner recognize an unreliable score **before** dropping a good partial plan? Learn how often a candidate starts the generating sequence from its remaining horizon, relative ranks, score gaps and rare-event penalties. Compare against 121's fixed log ranking and a simple horizon-dependent floor, with a separate check for whether recent scores on the same path add information. Give no generating words to search. Keep the eight slots and update budgets. Freeze fitting and test worlds separately. Measure repeated losses as a diagnostic and exact goals as the primary outcome.
+
+Start with a CPU reference. The [4090 scaling plan](PLANNING-SCALE.md) describes how to separate training set size, learned capacity and search width, plus the evidence that would justify an overnight run. No GPU request has been made.
 
 ## Reproduce and verify
 
-Use Python 3.12.16 and NumPy 2.3.5 from the project root. The eleven test commands cover 212 tests. Each numbered audit checks the saved evidence and decision. Studies 111–120 regenerate the calibrations and forecasts. Verification of 114, 116, 117, 118 and 120 should reproduce missed decisions. The 115, 119 and 120 pilots also missed. On Linux, 120 can compile its optional CPU kernel with GCC. The NumPy reference runs when compilation is unavailable.
+Use Python 3.12.16 and NumPy 2.3.5 from the project root. The twelve test commands cover 231 tests. Each numbered audit checks the saved evidence and decision. Studies 111–121 regenerate the calibrations and forecasts. Verification of 114, 116, 117, 118 and 120 should reproduce missed decisions. The 115, 119, 120 and 121 pilots also missed. On Linux, 120 and 121 can compile the optional CPU kernel with GCC. The NumPy reference runs when compilation is unavailable.
 
 ~~~sh
 python -m unittest discover -s binary -p 'test_scope*.py'
@@ -106,6 +113,7 @@ python -m unittest discover -s binary -p 'test_certify118.py'
 python -m unittest discover -s binary -p 'test_omission118.py'
 python -m unittest discover -s binary -p 'test_timescales119.py'
 python -m unittest discover -s binary -p 'test_*120.py'
+python -m unittest discover -s binary -p 'test_*121.py'
 for folder in results/10[6-9]-* results/11[0-5]-*; do
     python binary/scope_run.py "$folder" --audit
 done
@@ -146,8 +154,14 @@ python binary/scope_run.py results/120-horizons --audit
 python binary/replay120.py
 python binary/choices120.py
 python binary/plot120.py
+python binary/calibration121.py | cmp - results/121-disagreement/calibration.json
+python binary/scope_run.py results/121-disagreement --pilot --audit
+python binary/scope_run.py results/121-disagreement --audit
+python binary/replay121.py | cmp - results/121-disagreement/replay.json
+python binary/correction121.py | cmp - results/121-disagreement/correction.json
+python binary/plot121.py
 ~~~
 
-To rerun a study from its seed, use a new destination such as `python binary/scope_run.py runs/120-horizons`. Add `--pilot` for smaller development runs. The runner refuses to overwrite records. Full starting seeds run from 20600000 to 22000000 in steps of 100000. Timings include overlapping CPU work.
+To rerun a study from its seed, use a new destination such as `python binary/scope_run.py runs/121-disagreement`. Add `--pilot` for smaller development runs. The runner refuses to overwrite records. Full starting seeds run from 20600000 to 22100000 in steps of 100000. Timings include overlapping CPU work.
 
 An exact path requires every cell right at every step. Motion IoU counts correctly predicted changes divided by the union of actual and predicted changes, requiring both endpoints to match. For crossing and collision events, all involved sources and the destination must match before and after the move. The two complementary paths per world are dependent. Paired comparisons use worlds as the units and require mean gains above two paired standard errors where specified.

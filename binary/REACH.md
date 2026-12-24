@@ -1,6 +1,6 @@
 # Causal Spectrum · CPU experiments 096–100
 
-**[Resume with experiments 106–120 and the next proposed test](ROUTES.md).** [120](../results/120-horizons/report.md) tested which details to keep and when to explore more plans. Neither primary change beat 119. A secondary log-loss comparison reached 100/144 long goals against 91/144. The [106 replay](../results/106-bands/audit.md) explains both earlier missed forecasts.
+**[Resume with experiments 106–121 and the next proposed test](ROUTES.md).** [121](../results/121-disagreement/report.md) reached 165/240 long goals against 133/240 by changing how the planner ranked partial command sequences. It reused the predictor from 110. See the [4090 scaling proposal](PLANNING-SCALE.md) and the [106 replay](../results/106-bands/audit.md).
 
 **[Continue with CPU experiments 101–105](SCOPE.md).** The five studies are complete on `binary-causal-spectrum`. Their [code, tests and scored records](https://github.com/trapperl/causal-spectrum/commit/fec9e8b136c938f74b76738688bba5c88fa5688b) are saved together. No GPU requests were created. The follow-up questions have been tested in the next batch.
 
