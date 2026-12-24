@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="540" viewBox="0 0 1000 540"
+ role="img" aria-labelledby="title desc">
+<title id="title">How many missed goals did a second search solve?</title><desc id="desc">Time-based floor added 1. Repeated bonus added 2. Bonus at step 7 added 3. 122 ranker added 7. 123 stopping rule added 3.</desc>
+<rect width="1000" height="540" fill="white"/><g font-family="DejaVu Sans,sans-serif">
+<text x="30" y="43" font-size="27" font-weight="bold" text-anchor="start" fill="#162e42">How many missed goals did a second search solve?</text>
+<text x="30" y="78" font-size="17" font-weight="normal" text-anchor="start" fill="#465d6e">Log solved 159 of 240 long goals. Each method retried the same 81 misses at 24 or 32 steps.</text>
+<text x="30" y="129" font-size="21" font-weight="bold" text-anchor="start" fill="#162e42">Extra goals solved</text>
+<text x="493" y="129" font-size="16" font-weight="normal" text-anchor="end" fill="#465d6e">Total</text>
+<text x="558" y="129" font-size="21" font-weight="bold" text-anchor="start" fill="#162e42">When did 123 intervene?</text>
+<rect x="528" y="111" width="1.00" height="293" fill="#cedce3"/>
+<text x="30" y="177" font-size="17" font-weight="normal" text-anchor="start" fill="#162e42">Time-based floor</text>
+<rect x="225" y="162" width="23.86" height="16" fill="#426991"/>
+<text x="257.85714285714283" y="177" font-size="17" font-weight="bold" text-anchor="start" fill="#426991">1</text>
+<text x="493" y="177" font-size="17" font-weight="bold" text-anchor="end" fill="#162e42">160</text>
+<text x="30" y="228" font-size="17" font-weight="normal" text-anchor="start" fill="#162e42">Repeated bonus</text>
+<rect x="225" y="213" width="47.71" height="16" fill="#426991"/>
+<text x="281.7142857142857" y="228" font-size="17" font-weight="bold" text-anchor="start" fill="#426991">2</text>
+<text x="493" y="228" font-size="17" font-weight="bold" text-anchor="end" fill="#162e42">161</text>
+<text x="30" y="279" font-size="17" font-weight="normal" text-anchor="start" fill="#162e42">Bonus at step 7</text>
+<rect x="225" y="264" width="71.57" height="16" fill="#426991"/>
+<text x="305.57142857142856" y="279" font-size="17" font-weight="bold" text-anchor="start" fill="#426991">3</text>
+<text x="493" y="279" font-size="17" font-weight="bold" text-anchor="end" fill="#162e42">162</text>
+<text x="30" y="330" font-size="17" font-weight="normal" text-anchor="start" fill="#162e42">122 ranker</text>
+<rect x="225" y="315" width="167.00" height="16" fill="#426991"/>
+<text x="401.0" y="330" font-size="17" font-weight="bold" text-anchor="start" fill="#426991">7</text>
+<text x="493" y="330" font-size="17" font-weight="bold" text-anchor="end" fill="#162e42">166</text>
+<text x="30" y="381" font-size="17" font-weight="bold" text-anchor="start" fill="#162e42">123 stopping rule</text>
+<rect x="225" y="366" width="71.57" height="16" fill="#007567"/>
+<text x="305.57142857142856" y="381" font-size="17" font-weight="bold" text-anchor="start" fill="#007567">3</text>
+<text x="493" y="381" font-size="17" font-weight="bold" text-anchor="end" fill="#162e42">162</text>
+<text x="558" y="164" font-size="17" font-weight="normal" text-anchor="start" fill="#465d6e">Relative to the step when log discarded</text>
+<text x="558" y="190" font-size="17" font-weight="normal" text-anchor="start" fill="#465d6e">the prefix that generated the goal</text>
+<text x="558" y="238" font-size="17" font-weight="normal" text-anchor="start" fill="#162e42">Earlier</text>
+<rect x="690" y="223" width="214.00" height="16" fill="#edf2f4"/>
+<rect x="690" y="223" width="150.59" height="16" fill="#426991"/>
+<text x="958" y="238" font-size="17" font-weight="bold" text-anchor="end" fill="#162e42">57</text>
+<text x="558" y="285" font-size="17" font-weight="normal" text-anchor="start" fill="#162e42">Same step</text>
+<rect x="690" y="270" width="214.00" height="16" fill="#edf2f4"/>
+<rect x="690" y="270" width="21.14" height="16" fill="#007567"/>
+<text x="958" y="285" font-size="17" font-weight="bold" text-anchor="end" fill="#162e42">8</text>
+<text x="558" y="332" font-size="17" font-weight="normal" text-anchor="start" fill="#162e42">Later</text>
+<rect x="690" y="317" width="214.00" height="16" fill="#edf2f4"/>
+<rect x="690" y="317" width="42.27" height="16" fill="#426991"/>
+<text x="958" y="332" font-size="17" font-weight="bold" text-anchor="end" fill="#162e42">16</text>
+<text x="558" y="379" font-size="17" font-weight="normal" text-anchor="start" fill="#162e42">No change</text>
+<rect x="690" y="364" width="214.00" height="16" fill="#edf2f4"/>
+<rect x="690" y="364" width="0.00" height="16" fill="#426991"/>
+<text x="958" y="379" font-size="17" font-weight="bold" text-anchor="end" fill="#162e42">0</text>
+<rect x="30" y="421" width="930.00" height="1" fill="#cedce3"/>
+<text x="30" y="463" font-size="17" font-weight="normal" text-anchor="start" fill="#465d6e">The original plan wins ties. Each retry keeps eight options and uses only the predicted endpoint</text>
+<text x="30" y="492" font-size="17" font-weight="normal" text-anchor="start" fill="#465d6e">to choose a plan. The timing comparison uses the answer key after both searches have finished.</text>
+</g></svg>

@@ -46,7 +46,7 @@ Let the model propose its own shortcuts for prediction, inference or planning. C
 
 Compress learned knowledge, update only the parts that need to change and make decisions reproducible. Count the full cost of the graph, link tables, skill modules, memory, interpreter and search workspace. Track time, peak RAM and energy where measurable. Preserve enough evidence to replay a decision and explain why it changed.
 
-## Where the evidence stands after experiment 122
+## Where the evidence stands after experiment 123
 
 The three headline goals remain open. The current results come from controlled tasks. They give us concrete starting points for the next tests.
 
@@ -55,6 +55,8 @@ The three headline goals remain open. The current results come from controlled t
 | [093](results/093-memory-pressure/report.md) recalled the right compact rule on all 72 returns across three unfamiliar materials. | Can memory continue growing without damaging old skills or exceeding a practical RAM budget? |
 | [113](results/113-buckets/report.md) reduced target observations from 16 boards to four per command and kept all 312 paths exact. [119](results/119-counter/report.md) distinguished 23 explanations in each of 48 ambiguous cases using one or two grains. | Can the model discover its own tests when the available interventions and physical rules change? |
 | [122](results/122-retain/report.md) kept all 404 original successes on fresh goals and added three with a separately fitted planner. A simpler retry also added three at the same cost. | Can the model learn when to use each skill and reliably outperform equally costly alternatives? A general advantage from combining skills is still unproven. |
+| [123](results/123-outcomes/report.md) kept all 395 fresh log successes and added four for 34.3% more board updates. The 122 retry added eight at equal cost. All 407 historical successes of 122 reproduced with its retry selected. | Can a planner use the first search to choose a better retry? Goals 4, 5 and 8 still need evidence that skills can be combined reliably within a fixed budget. |
+| [123's integer stopping rule](results/123-outcomes/math.md) agreed with exact rational arithmetic on all 1,344 training decisions. The weights and three distinct threshold tables would take 160 bytes packed. | Projections and loss calculations still use floating point. Test the full search with integer probabilities, check for overflows and measure total memory. |
 | The [CPU studies](binary/ROUTES.md) reused a 74-byte prediction graph. The [122 ranking module](results/122-retain/math.md) uses floating-point coefficients and calculations. | The graph size excludes routing, memory and search. We still need an end-to-end integer implementation and a matched transformer comparison. |
 
 ## A demonstration to aim for
