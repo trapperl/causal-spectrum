@@ -1,6 +1,6 @@
 # Causal Spectrum · CPU experiments 096–100
 
-[Project goals and evidence](../GOALS.md) · [Current research handoff](ROUTES.md)
+[Project goals and evidence](../GOALS.md) · [Current research handoff](ROUTES.md) · [126 training on the RTX 4090](INQUIRY126.md)
 
 **[Resume with experiments 106–125](ROUTES.md).** [125](../results/125-witness/report.md) resolved every link in 24 two-alignment worlds using two extra boards each. It reached 24 goals against one at matched cost after shuffling. The procedure retained uncertainty in 24 harder cases. See the [124 proof](../results/124-guard/alignment.md) and [125 replay](../results/125-witness/replay.json).
 

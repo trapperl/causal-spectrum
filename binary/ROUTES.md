@@ -1,6 +1,6 @@
 # Causal Spectrum · CPU experiments 106–125
 
-[Project goals](../GOALS.md) · [Scaling proposal](PLANNING-SCALE.md)
+[Project goals](../GOALS.md) · [Scaling proposal](PLANNING-SCALE.md) · [126 training protocol](INQUIRY126.md)
 
 **Resume here.** Experiments 106–125 are complete on `binary-causal-spectrum`. Check the branch for later work before numbering a new study. The [125 study](../results/125-witness/report.md) checked the two-board proof on fresh cases. All work through 125 in this batch ran on CPU.
 
@@ -118,6 +118,12 @@ All 28 incorrect endpoint forecasts came from world 22400028. Two alignments sur
 ### What carried over from 124 to 125
 
 In [125](../results/125-witness/report.md) the learner detected both surviving alignments without a source-pairing hint. All three two-board schedules identified the global alignment. Only the planned stripes recovered every local direction. No falsely certified links were found. Twelve previously solvable layouts incurred zero follow-ups. On 24 harder cases the construction abstained. The aggregate score including controls was 36/60 exact maps, 72/120 exact paths and 35/60 goals.
+
+### RTX 4090 training · 126
+
+[126](INQUIRY126.md) trains a 102.9M-parameter spatial model, a 7.1M version and a 99.4M transformer. Each must choose one extra observation and infer the hidden directions for both commands. The regional test changes how commands are paired in half the world. The benchmark is a new 12 × 12 task with dense supervised training labels. It retains the 110 prediction graph. Keep this comparison separate from 125's exact guarantees.
+
+Check `requests/126-inquiry.md` and `results/126-inquiry/` on this branch before any new job. The request is immutable once submitted. A request alone proves neither launch nor completion. See [the mailbox and resource limits](../COMPUTE.md).
 
 The next CPU question is how to handle a missing witness. Try measuring the free origins under one command, then placing a single grain at one of them under the other command. Test whether the third board can be avoided, and account for the two measurements of the same origin. Keep mixed displacement pairs separate.
 

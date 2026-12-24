@@ -1,5 +1,7 @@
 # When to run a large model on the 4090
 
+**Update after 125.** The [126 protocol](INQUIRY126.md) tests a learned observer at two capacities against a transformer. It keeps the graph and short search fixed. This is a separate intervention benchmark. The proposal below concerns a longer-horizon planner.
+
 **Recommendation after 121.** Start with a short test of learning which partial plans are worth keeping. Leave the predictor fixed for that test. A longer training run makes sense once success on fresh worlds is still improving with the number of examples or the capacity of a learned component. This is a proposal. It creates no compute request.
 
 ## What can already change after training?
