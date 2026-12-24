@@ -1,0 +1,1 @@
+{"counts": {"actions": 192, "active_missing": 18, "alarms": 82, "initial_missing": 110, "missed_alarms": 18, "new_answers": 82, "passive_missing": 100, "random_new": 1, "stay_essential": 6}, "expected_random": 0.20040630071849533, "probability_zero_random": 0.8179862626798706, "silent": {"confounded_departure": 2, "never_occupied": 2, "occupied_no_departure": 14}}

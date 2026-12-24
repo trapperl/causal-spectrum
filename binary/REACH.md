@@ -1,6 +1,6 @@
 # Causal Spectrum · CPU experiments 096–100
 
-**[Resume with experiments 106–113 and the next proposed test](ROUTES.md).** The [106 replay](../results/106-bands/audit.md) explains both missed forecasts. The original scored results are unchanged.
+**[Resume with experiments 106–114 and the next proposed test](ROUTES.md).** [114](../results/114-inquiry/report.md) found a new direction on every active query, but missed 18 cases where it never asked. The [106 replay](../results/106-bands/audit.md) explains both earlier missed forecasts.
 
 **[Continue with CPU experiments 101–105](SCOPE.md).** The five studies are complete on `binary-causal-spectrum`. Their [code, tests and scored records](https://github.com/trapperl/causal-spectrum/commit/fec9e8b136c938f74b76738688bba5c88fa5688b) are saved together. No GPU requests were created. The follow-up questions have been tested in the next batch.
 
