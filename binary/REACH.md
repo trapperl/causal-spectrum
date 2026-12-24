@@ -1,6 +1,6 @@
 # Causal Spectrum · CPU experiments 096–100
 
-**Resume here.** The five studies are complete on `binary-causal-spectrum`. Their [code, tests and scored records](https://github.com/trapperl/causal-spectrum/commit/fec9e8b136c938f74b76738688bba5c88fa5688b) are saved together. No GPU requests were created. The next proposed study is 101. Check the branch for later work before assigning a number.
+**[Continue with CPU experiments 101–105](SCOPE.md).** The five studies are complete on `binary-causal-spectrum`. Their [code, tests and scored records](https://github.com/trapperl/causal-spectrum/commit/fec9e8b136c938f74b76738688bba5c88fa5688b) are saved together. No GPU requests were created. The follow-up questions have been tested in the next batch.
 
 The project goal is a world model that learns what will happen under different actions from observations. The current examples are discrete synthetic worlds with wraparound edges. The learner receives board states and commands. A simulator generates observations and evaluates the forecasts. It supplies no motion equations to the learned predictor. The program still supplies translation symmetry, the set of candidate inputs, and, for 100, a menu of plans and a scoring function.
 
@@ -22,7 +22,7 @@ Motion IoU is the number of correctly predicted changes divided by the union of 
 
 On the same starting board the learner can see both commands. Along one uninterrupted trajectory the second command acts on an already changed board. The [local rule audit](reach_audit.py) found that the 099 models learned from paired outcomes matched all 486 local cases in 24 of 24 worlds. The consecutive version did so in 15 of 24. All 24 consecutive graphs still used exactly the six relevant inputs. Discovering the addresses alone did not ensure that the graph learned every outcome.
 
-**Proposed 101, unrun.** Hold the budget at eight transitions and balance the commands. Compare a continuous stream with unrelated starting boards and paired resets. Within each condition compare the 099 graph with a graph that splits by command first. Check exact local cases and long rollouts on fresh seeds. This would separate the effect of observation coverage from the way the learner groups examples. Continue on CPU for routine work and batch follow-ups. No outstanding Claude Code or 4090 task is needed for these results.
+**[101, now complete](../results/101-coverage/report.md).** Hold the budget at eight transitions and balance the commands. Compare a continuous stream with unrelated starting boards and paired resets. Within each condition compare the 099 graph with a graph that splits by command first. Check exact local cases and long rollouts on fresh seeds. This would separate the effect of observation coverage from the way the learner groups examples. Continue on CPU for routine work and batch follow-ups. No outstanding Claude Code or 4090 task is needed for these results.
 
 ## Check the saved work
 

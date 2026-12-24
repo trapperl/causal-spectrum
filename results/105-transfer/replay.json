@@ -1,0 +1,16 @@
+{
+  "2": {
+    "exact_rules": 24,
+    "exact_boards": 1536,
+    "optimal": 192,
+    "unique": 76,
+    "unique_optimal": 76
+  },
+  "3": {
+    "exact_rules": 24,
+    "exact_boards": 1536,
+    "optimal": 192,
+    "unique": 73,
+    "unique_optimal": 73
+  }
+}
