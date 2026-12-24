@@ -1,0 +1,43 @@
+# Causal Spectrum · CPU experiments 096–100
+
+**Resume here.** The five studies are complete on `binary-causal-spectrum`. Their [code, tests and scored records](https://github.com/trapperl/causal-spectrum/commit/fec9e8b136c938f74b76738688bba5c88fa5688b) are saved together. No GPU requests were created. The next proposed study is 101. Check the branch for later work before assigning a number.
+
+The project goal is a world model that learns what will happen under different actions from observations. The current examples are discrete synthetic worlds with wraparound edges. The learner receives board states and commands. A simulator generates observations and evaluates the forecasts. It supplies no motion equations to the learned predictor. The program still supplies translation symmetry, the set of candidate inputs, and, for 100, a menu of plans and a scoring function.
+
+| Study | Decision | Main finding |
+|---|---|---|
+| [096 · Whole board](../results/096-whole-board/report.md) | Passed | Searching all 4,096 relative offsets plus the command found every required input for three long jumps. The learned rules transferred to larger boards. |
+| [097 · Pruning](../results/097-input-pruning/report.md) | Passed | Validation selected 4, 6 and 8 inputs. The exported predictors occupied 59, 493 and 4,383 bytes. |
+| [098 · Hidden jumps](../results/098-hidden-jumps/report.md) | Passed | Eight observed transitions gave 99.87% motion IoU at step 32. Only 17 of 48 paths stayed exactly right. |
+| [099 · Conditional inputs](../results/099-conditional-inputs/report.md) | Missed | A new decision graph got 48/48 paths exactly right after paired observations and 32/48 after consecutive observations. |
+| [100 · Forecasts and planning](../results/100-forecast-planning/report.md) | Missed | The model picked an optimal plan on 188/192 goals, but only 31/48 forecasts stayed exact over 128 steps. |
+
+## What changed
+
+Experiments 096–098 continue the [095 input discovery study](../results/095-input-discovery/report.md). They select byte positions by integer agreement, then combine votes from successively longer prefixes. In 099 the new model chooses the next question separately within each branch. It can pool two cell symbols when doing so improves the same agreement score. Each leaf predicts the most common observed outcome. Identical subtrees share storage. This changes the prediction mechanism. Both versions are trained without backpropagation. The 138-byte median in 099 measures a serialized prediction graph, excluding the interpreter, training data and work arrays.
+
+Motion IoU is the number of correctly predicted changes divided by the union of actual and predicted changes. In self-fed forecasts a correct change requires both endpoints. An exact path requires every cell to match at every step. Each study has 24 held-out worlds or boards. Paired comparisons use worlds as the units, with a supported gain defined as a mean above two paired standard errors. The two paths per world and eight goals per world are dependent observations.
+
+## Open question
+
+On the same starting board the learner can see both commands. Along one uninterrupted trajectory the second command acts on an already changed board. The [local rule audit](reach_audit.py) found that the 099 models learned from paired outcomes matched all 486 local cases in 24 of 24 worlds. The consecutive version did so in 15 of 24. All 24 consecutive graphs still used exactly the six relevant inputs. Discovering the addresses alone did not ensure that the graph learned every outcome.
+
+**Proposed 101, unrun.** Hold the budget at eight transitions and balance the commands. Compare a continuous stream with unrelated starting boards and paired resets. Within each condition compare the 099 graph with a graph that splits by command first. Check exact local cases and long rollouts on fresh seeds. This would separate the effect of observation coverage from the way the learner groups examples. Continue on CPU for routine work and batch follow-ups. No outstanding Claude Code or 4090 task is needed for these results.
+
+## Check the saved work
+
+From the repository root, use Python with NumPy 2.3.5. The recorded runs used Python 3.12.16. These commands inspect the saved records and rebuild the offline demo without refitting the five studies.
+
+~~~sh
+python -m unittest discover -s binary -p 'test_reach_*.py'
+for n in 096 097 098 099 100; do
+    python binary/reach_run.py "$n" results/"$n"-*/summary.json --audit
+done
+python binary/reach_audit.py results/099-conditional-inputs/summary.json
+python binary/reach_audit.py results/100-forecast-planning/summary.json
+python binary/reach_demo.py results/099-conditional-inputs/summary.json Causal-Spectrum-099.html
+~~~
+
+Open the HTML locally. Its JavaScript runs the saved graphs from their starting boards and commands. The reference frames are recorded separately for comparison. Custom steering uses only the graph. All 48 recorded paths were checked against the saved prediction and reference hashes.
+
+Each summary binds a result digest, CPU environment, seed, timing, prior suite fingerprint and hashes of the relevant study code. The runner checks the stored evidence and recomputes decisions. The additional audit checks local tables where possible and independently replays 100's final boards and 128-step forecasts. The audit was performed after scoring and does not change the original decisions. Machine timings include overlapping CPU work and are unsuitable for direct comparisons with earlier GPU runs.
