@@ -45,7 +45,7 @@ All six gains exceed twice the paired standard error. No adjustment for multiple
 | 126 menu choice, canonical large | 1,478 | 373 | 182 | 1,316 | 274 | 128 |
 | 126 menu choice, direct projection | 1,460 | 375 | 190 | 481 | 20 | 3 |
 
-Every constrained completion reproduced all observed boards in every world. The unconstrained 126 models did not: on regional worlds the large model's raw map reproduced them in 902 worlds, small in 2,105 and the transformer in 367. Every method on a designed board reached all 4,096 four-step goals in both streams. The 126 menu-choice completions missed a few (as low as 4,012 regional). The goal test depends on the trajectory, as in 126.
+Every constrained completion reproduced all observed boards in every world. The unconstrained 126 models did not: on regional worlds the large model's raw map reproduced them in 902 worlds, small in 2,105 and the transformer in 367. Hybrid, geometry, the count design and the canonical and neighbor decoders on the designed board reached all 4,096 four-step goals in both streams. Others missed some: on regional worlds the raw large probabilities on hybrid's board reached 3,272, direct projection 4,091 and the 126 menu choice with direct projection 4,012. The goal test depends on the trajectory, as in 126.
 
 ## Same board, different decoder
 
