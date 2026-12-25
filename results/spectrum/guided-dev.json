@@ -1,0 +1,1208 @@
+{
+  "cpu_limit_ns": 2500000000,
+  "development": true,
+  "rows": [
+    {
+      "boards": 8,
+      "plans": {
+        "guided": {
+          "before_repair": 10,
+          "commands": "00011110111111110100011101111011",
+          "cuts": 277,
+          "distance": 0,
+          "endings": 2,
+          "graph_steps": 2410,
+          "packed": 20881,
+          "projected": 12134,
+          "repair": 2112,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "01101101111110000101010110111111",
+          "cuts": 0,
+          "distance": 110,
+          "endings": 0,
+          "graph_steps": 926,
+          "packed": 0,
+          "projected": 12096,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "01101100110111011100111111011011",
+          "cuts": 0,
+          "distance": 98,
+          "endings": 0,
+          "graph_steps": 3548,
+          "packed": 0,
+          "projected": 44930,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640100,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "guided": {
+          "commands": "10100101011010011010100001001000",
+          "cuts": 0,
+          "distance": 0,
+          "endings": 0,
+          "graph_steps": 926,
+          "packed": 0,
+          "projected": 12096,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "10100101011010011010100001001000",
+          "cuts": 0,
+          "distance": 0,
+          "endings": 0,
+          "graph_steps": 926,
+          "packed": 0,
+          "projected": 12096,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "10100101011010011010100001001000",
+          "cuts": 0,
+          "distance": 0,
+          "endings": 0,
+          "graph_steps": 926,
+          "packed": 0,
+          "projected": 12096,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640101,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "guided": {
+          "commands": "01001001001110101111001001010111",
+          "cuts": 231,
+          "distance": 0,
+          "endings": 4,
+          "graph_steps": 2498,
+          "packed": 20950,
+          "projected": 12123,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "01100001001111100100011100110101",
+          "cuts": 0,
+          "distance": 112,
+          "endings": 0,
+          "graph_steps": 926,
+          "packed": 0,
+          "projected": 12073,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "01001001001110101111001001010111",
+          "cuts": 0,
+          "distance": 0,
+          "endings": 0,
+          "graph_steps": 3548,
+          "packed": 0,
+          "projected": 44905,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640102,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "guided": {
+          "commands": "00100110110100000001111011011001",
+          "cuts": 398,
+          "distance": 0,
+          "endings": 14,
+          "graph_steps": 2514,
+          "packed": 16714,
+          "projected": 12206,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "00100110110100000111101101100001",
+          "cuts": 0,
+          "distance": 10,
+          "endings": 0,
+          "graph_steps": 926,
+          "packed": 0,
+          "projected": 12096,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "00100110110100000111101101100001",
+          "cuts": 0,
+          "distance": 10,
+          "endings": 0,
+          "graph_steps": 3548,
+          "packed": 0,
+          "projected": 44935,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640103,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "guided": {
+          "commands": "11010110110010111100011011000001",
+          "cuts": 155,
+          "distance": 0,
+          "endings": 11,
+          "graph_steps": 2666,
+          "packed": 23282,
+          "projected": 12188,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "11010110110010111100000110110001",
+          "cuts": 0,
+          "distance": 4,
+          "endings": 0,
+          "graph_steps": 926,
+          "packed": 0,
+          "projected": 12096,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "11010110110010111100011011000001",
+          "cuts": 0,
+          "distance": 0,
+          "endings": 0,
+          "graph_steps": 3548,
+          "packed": 0,
+          "projected": 44957,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640104,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "guided": {
+          "commands": "01000011111110110000000000101011",
+          "cuts": 212,
+          "distance": 0,
+          "endings": 5,
+          "graph_steps": 1872,
+          "packed": 10727,
+          "projected": 12126,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "01000011111110110000001010111111",
+          "cuts": 0,
+          "distance": 12,
+          "endings": 0,
+          "graph_steps": 926,
+          "packed": 0,
+          "projected": 12070,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "01000011111110110000001010111111",
+          "cuts": 0,
+          "distance": 12,
+          "endings": 0,
+          "graph_steps": 3548,
+          "packed": 0,
+          "projected": 44814,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640105,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "guided": {
+          "before_repair": 82,
+          "commands": "10011100100111000001011001010010",
+          "cuts": 109,
+          "distance": 76,
+          "endings": 7,
+          "graph_steps": 2714,
+          "packed": 32784,
+          "projected": 12164,
+          "repair": 5056,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "10011100101110101000101010000100",
+          "cuts": 0,
+          "distance": 104,
+          "endings": 0,
+          "graph_steps": 926,
+          "packed": 0,
+          "projected": 12096,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "10010110110101000100010100100000",
+          "cuts": 0,
+          "distance": 82,
+          "endings": 0,
+          "graph_steps": 3548,
+          "packed": 0,
+          "projected": 44952,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640106,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "guided": {
+          "commands": "00110100110110110001100001111010",
+          "cuts": 168,
+          "distance": 0,
+          "endings": 5,
+          "graph_steps": 2494,
+          "packed": 23175,
+          "projected": 12152,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "00111111011000110110001011101010",
+          "cuts": 0,
+          "distance": 126,
+          "endings": 0,
+          "graph_steps": 926,
+          "packed": 0,
+          "projected": 12096,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "00111101110110011110000000100000",
+          "cuts": 0,
+          "distance": 100,
+          "endings": 0,
+          "graph_steps": 3548,
+          "packed": 0,
+          "projected": 44960,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640107,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "guided": {
+          "commands": "01110010011010011111010011111110",
+          "cuts": 90,
+          "distance": 0,
+          "endings": 11,
+          "graph_steps": 2614,
+          "packed": 27061,
+          "projected": 12188,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "01110010000001001111000110111000",
+          "cuts": 0,
+          "distance": 112,
+          "endings": 0,
+          "graph_steps": 926,
+          "packed": 0,
+          "projected": 12096,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "01110010010011110001001110011110",
+          "cuts": 0,
+          "distance": 102,
+          "endings": 0,
+          "graph_steps": 3548,
+          "packed": 0,
+          "projected": 44960,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640108,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "guided": {
+          "commands": "11011111011001110110000011010010",
+          "cuts": 29,
+          "distance": 0,
+          "endings": 7,
+          "graph_steps": 2026,
+          "packed": 20463,
+          "projected": 12149,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "11010110110101100110011100101100",
+          "cuts": 0,
+          "distance": 106,
+          "endings": 0,
+          "graph_steps": 926,
+          "packed": 0,
+          "projected": 12081,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "11011101100111000110001101000010",
+          "cuts": 0,
+          "distance": 64,
+          "endings": 0,
+          "graph_steps": 3548,
+          "packed": 0,
+          "projected": 44945,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640109,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "guided": {
+          "before_repair": 44,
+          "commands": "01000000110110001011011101100110",
+          "cuts": 74,
+          "distance": 0,
+          "endings": 7,
+          "graph_steps": 2634,
+          "packed": 28060,
+          "projected": 12130,
+          "repair": 2400,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "01001101100010111111111111010110",
+          "cuts": 0,
+          "distance": 110,
+          "endings": 0,
+          "graph_steps": 926,
+          "packed": 0,
+          "projected": 12062,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "01000011011000101101110001100110",
+          "cuts": 0,
+          "distance": 58,
+          "endings": 0,
+          "graph_steps": 3548,
+          "packed": 0,
+          "projected": 44878,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640110,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "guided": {
+          "before_repair": 64,
+          "commands": "10011101111100100110110100001001",
+          "cuts": 141,
+          "distance": 0,
+          "endings": 12,
+          "graph_steps": 2794,
+          "packed": 30380,
+          "projected": 12153,
+          "repair": 2688,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "10000111000110011010010000001111",
+          "cuts": 0,
+          "distance": 104,
+          "endings": 0,
+          "graph_steps": 926,
+          "packed": 0,
+          "projected": 12055,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "10000100110011010010010000001001",
+          "cuts": 0,
+          "distance": 86,
+          "endings": 0,
+          "graph_steps": 3548,
+          "packed": 0,
+          "projected": 44740,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640111,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "guided": {
+          "commands": "01101100110001101001011110001111",
+          "cuts": 173,
+          "distance": 0,
+          "endings": 6,
+          "graph_steps": 2666,
+          "packed": 24441,
+          "projected": 12154,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "01101100100001011000000000111111",
+          "cuts": 0,
+          "distance": 68,
+          "endings": 0,
+          "graph_steps": 926,
+          "packed": 0,
+          "projected": 12092,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "01101100001000010110000000001111",
+          "cuts": 0,
+          "distance": 64,
+          "endings": 0,
+          "graph_steps": 3548,
+          "packed": 0,
+          "projected": 44792,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640112,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "guided": {
+          "before_repair": 72,
+          "commands": "11100111001001101111111001010001",
+          "cuts": 46,
+          "distance": 40,
+          "endings": 2,
+          "graph_steps": 2524,
+          "packed": 32813,
+          "projected": 12134,
+          "repair": 6048,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "11000100010010011111110100100101",
+          "cuts": 0,
+          "distance": 116,
+          "endings": 0,
+          "graph_steps": 926,
+          "packed": 0,
+          "projected": 12096,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "11100100100110100111110001000001",
+          "cuts": 0,
+          "distance": 74,
+          "endings": 0,
+          "graph_steps": 3548,
+          "packed": 0,
+          "projected": 44960,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640113,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "guided": {
+          "before_repair": 2,
+          "commands": "00110011000111101101011100001110",
+          "cuts": 217,
+          "distance": 0,
+          "endings": 8,
+          "graph_steps": 2536,
+          "packed": 22292,
+          "projected": 12170,
+          "repair": 2784,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "00010011111011000101111111011000",
+          "cuts": 0,
+          "distance": 112,
+          "endings": 0,
+          "graph_steps": 926,
+          "packed": 0,
+          "projected": 12096,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "00000100100101011011110111011110",
+          "cuts": 0,
+          "distance": 96,
+          "endings": 0,
+          "graph_steps": 3548,
+          "packed": 0,
+          "projected": 44960,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640114,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "guided": {
+          "commands": "00101010100111001010100110000001",
+          "cuts": 159,
+          "distance": 0,
+          "endings": 16,
+          "graph_steps": 2506,
+          "packed": 24390,
+          "projected": 12197,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "11110101011010000111100110000111",
+          "cuts": 0,
+          "distance": 112,
+          "endings": 0,
+          "graph_steps": 926,
+          "packed": 0,
+          "projected": 12075,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "00101010100111001010100110000001",
+          "cuts": 0,
+          "distance": 0,
+          "endings": 0,
+          "graph_steps": 3548,
+          "packed": 0,
+          "projected": 44916,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640115,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "guided": {
+          "before_repair": 34,
+          "commands": "11000110001111000111100100011011",
+          "cuts": 30,
+          "distance": 0,
+          "endings": 4,
+          "graph_steps": 2546,
+          "packed": 28341,
+          "projected": 12146,
+          "repair": 2624,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "11000110001101110001001000110011",
+          "cuts": 0,
+          "distance": 84,
+          "endings": 0,
+          "graph_steps": 926,
+          "packed": 0,
+          "projected": 12096,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "11000001100011010001101111111111",
+          "cuts": 0,
+          "distance": 78,
+          "endings": 0,
+          "graph_steps": 3548,
+          "packed": 0,
+          "projected": 44954,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640116,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "guided": {
+          "commands": "00010011000111110010010000010100",
+          "cuts": 170,
+          "distance": 0,
+          "endings": 4,
+          "graph_steps": 2520,
+          "packed": 21931,
+          "projected": 12135,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "00010010010001111111110101111100",
+          "cuts": 0,
+          "distance": 98,
+          "endings": 0,
+          "graph_steps": 926,
+          "packed": 0,
+          "projected": 12085,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "00010010010001111111110101111100",
+          "cuts": 0,
+          "distance": 98,
+          "endings": 0,
+          "graph_steps": 3548,
+          "packed": 0,
+          "projected": 44937,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640117,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "guided": {
+          "commands": "00101110111011100110111010111101",
+          "cuts": 0,
+          "distance": 0,
+          "endings": 0,
+          "graph_steps": 926,
+          "packed": 0,
+          "projected": 12096,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "00101110111011100110111010111101",
+          "cuts": 0,
+          "distance": 0,
+          "endings": 0,
+          "graph_steps": 926,
+          "packed": 0,
+          "projected": 12096,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "00101110111011100110111010111101",
+          "cuts": 0,
+          "distance": 0,
+          "endings": 0,
+          "graph_steps": 926,
+          "packed": 0,
+          "projected": 12096,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640118,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "guided": {
+          "commands": "01100100011110101111100011111101",
+          "cuts": 86,
+          "distance": 0,
+          "endings": 11,
+          "graph_steps": 2228,
+          "packed": 22319,
+          "projected": 12188,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "00100111001111010000111111110111",
+          "cuts": 0,
+          "distance": 110,
+          "endings": 0,
+          "graph_steps": 926,
+          "packed": 0,
+          "projected": 12096,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "01100101101101110011000001110111",
+          "cuts": 0,
+          "distance": 106,
+          "endings": 0,
+          "graph_steps": 3548,
+          "packed": 0,
+          "projected": 44940,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640119,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "guided": {
+          "commands": "10101100111100100111000011100000",
+          "cuts": 284,
+          "distance": 0,
+          "endings": 7,
+          "graph_steps": 2508,
+          "packed": 19503,
+          "projected": 12067,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "10010011111000011001001100100000",
+          "cuts": 0,
+          "distance": 102,
+          "endings": 0,
+          "graph_steps": 926,
+          "packed": 0,
+          "projected": 11999,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "10101100100111100100000010011000",
+          "cuts": 0,
+          "distance": 66,
+          "endings": 0,
+          "graph_steps": 3548,
+          "packed": 0,
+          "projected": 44819,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640120,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "guided": {
+          "commands": "10100011101001010001000111000010",
+          "cuts": 217,
+          "distance": 0,
+          "endings": 4,
+          "graph_steps": 2420,
+          "packed": 22523,
+          "projected": 12143,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "10010101100000001000000011110010",
+          "cuts": 0,
+          "distance": 122,
+          "endings": 0,
+          "graph_steps": 926,
+          "packed": 0,
+          "projected": 12093,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "10100111010001000010011100000010",
+          "cuts": 0,
+          "distance": 106,
+          "endings": 0,
+          "graph_steps": 3548,
+          "packed": 0,
+          "projected": 44944,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640121,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "guided": {
+          "commands": "01010000100111011100101111111001",
+          "cuts": 0,
+          "distance": 0,
+          "endings": 0,
+          "graph_steps": 926,
+          "packed": 0,
+          "projected": 12047,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "01010000100111011100101111111001",
+          "cuts": 0,
+          "distance": 0,
+          "endings": 0,
+          "graph_steps": 926,
+          "packed": 0,
+          "projected": 12047,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "01010000100111011100101111111001",
+          "cuts": 0,
+          "distance": 0,
+          "endings": 0,
+          "graph_steps": 926,
+          "packed": 0,
+          "projected": 12047,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640122,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "guided": {
+          "commands": "01010000110000011001100101100010",
+          "cuts": 238,
+          "distance": 0,
+          "endings": 8,
+          "graph_steps": 2588,
+          "packed": 22545,
+          "projected": 12164,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "01010011000000011001000110000010",
+          "cuts": 0,
+          "distance": 82,
+          "endings": 0,
+          "graph_steps": 926,
+          "packed": 0,
+          "projected": 12090,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "01010000110000011001100101100010",
+          "cuts": 0,
+          "distance": 0,
+          "endings": 0,
+          "graph_steps": 3548,
+          "packed": 0,
+          "projected": 44937,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640123,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "guided": {
+          "before_repair": 90,
+          "commands": "00011100101001001101011000110111",
+          "cuts": 6,
+          "distance": 90,
+          "endings": 11,
+          "graph_steps": 2782,
+          "packed": 31349,
+          "projected": 12188,
+          "repair": 2944,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "01111011101000101100000000000111",
+          "cuts": 0,
+          "distance": 108,
+          "endings": 0,
+          "graph_steps": 926,
+          "packed": 0,
+          "projected": 12096,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "01111011101000101100000000000111",
+          "cuts": 0,
+          "distance": 108,
+          "endings": 0,
+          "graph_steps": 3548,
+          "packed": 0,
+          "projected": 44960,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640124,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "guided": {
+          "commands": "00101011110100011001001110010100",
+          "cuts": 49,
+          "distance": 0,
+          "endings": 4,
+          "graph_steps": 2618,
+          "packed": 27788,
+          "projected": 12126,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "00111010111101011111111100110100",
+          "cuts": 0,
+          "distance": 106,
+          "endings": 0,
+          "graph_steps": 926,
+          "packed": 0,
+          "projected": 12076,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "00111010110011011000010100100100",
+          "cuts": 0,
+          "distance": 102,
+          "endings": 0,
+          "graph_steps": 3548,
+          "packed": 0,
+          "projected": 44885,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640125,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "guided": {
+          "commands": "00110000101001101011101011011001",
+          "cuts": 150,
+          "distance": 0,
+          "endings": 6,
+          "graph_steps": 2334,
+          "packed": 18916,
+          "projected": 12158,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "00101000111010110110001110100001",
+          "cuts": 0,
+          "distance": 104,
+          "endings": 0,
+          "graph_steps": 926,
+          "packed": 0,
+          "projected": 12096,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "00110000101001101011101011011001",
+          "cuts": 0,
+          "distance": 0,
+          "endings": 0,
+          "graph_steps": 3548,
+          "packed": 0,
+          "projected": 44918,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640126,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "guided": {
+          "before_repair": 44,
+          "commands": "00000011011010001110101111110101",
+          "cuts": 161,
+          "distance": 0,
+          "endings": 6,
+          "graph_steps": 2576,
+          "packed": 25046,
+          "projected": 12126,
+          "repair": 2368,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "00001111000001110111110101010101",
+          "cuts": 0,
+          "distance": 128,
+          "endings": 0,
+          "graph_steps": 926,
+          "packed": 0,
+          "projected": 12064,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "00000110001111101100001110101101",
+          "cuts": 0,
+          "distance": 122,
+          "endings": 0,
+          "graph_steps": 3548,
+          "packed": 0,
+          "projected": 44865,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640127,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "guided": {
+          "commands": "11111001100100000111110101010001",
+          "cuts": 0,
+          "distance": 0,
+          "endings": 0,
+          "graph_steps": 926,
+          "packed": 0,
+          "projected": 12096,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "11111001100100000111110101010001",
+          "cuts": 0,
+          "distance": 0,
+          "endings": 0,
+          "graph_steps": 926,
+          "packed": 0,
+          "projected": 12096,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "11111001100100000111110101010001",
+          "cuts": 0,
+          "distance": 0,
+          "endings": 0,
+          "graph_steps": 926,
+          "packed": 0,
+          "projected": 12096,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640128,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "guided": {
+          "commands": "10111000111101111011101100100111",
+          "cuts": 139,
+          "distance": 0,
+          "endings": 3,
+          "graph_steps": 2280,
+          "packed": 17178,
+          "projected": 12140,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "10111110001101111011101100100111",
+          "cuts": 0,
+          "distance": 40,
+          "endings": 0,
+          "graph_steps": 926,
+          "packed": 0,
+          "projected": 12096,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "10111000111101111011101100100111",
+          "cuts": 0,
+          "distance": 0,
+          "endings": 0,
+          "graph_steps": 3548,
+          "packed": 0,
+          "projected": 44951,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640129,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "guided": {
+          "commands": "00011001010000000011111000001000",
+          "cuts": 0,
+          "distance": 0,
+          "endings": 0,
+          "graph_steps": 926,
+          "packed": 0,
+          "projected": 12034,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "00011001010000000011111000001000",
+          "cuts": 0,
+          "distance": 0,
+          "endings": 0,
+          "graph_steps": 926,
+          "packed": 0,
+          "projected": 12034,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "00011001010000000011111000001000",
+          "cuts": 0,
+          "distance": 0,
+          "endings": 0,
+          "graph_steps": 926,
+          "packed": 0,
+          "projected": 12034,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640130,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "guided": {
+          "commands": "11001000101111011111110101111000",
+          "cuts": 128,
+          "distance": 0,
+          "endings": 3,
+          "graph_steps": 2516,
+          "packed": 25075,
+          "projected": 12050,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "01011110001111101011011111111000",
+          "cuts": 0,
+          "distance": 94,
+          "endings": 0,
+          "graph_steps": 926,
+          "packed": 0,
+          "projected": 12006,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "11001000101111011111110101111000",
+          "cuts": 0,
+          "distance": 0,
+          "endings": 0,
+          "graph_steps": 3548,
+          "packed": 0,
+          "projected": 44609,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640131,
+      "shared": false
+    }
+  ]
+}

@@ -10,6 +10,7 @@ import json
 import numpy as np
 
 import read130
+import spectrum_guided
 import spectrum_plan
 import spectrum_refine
 import world126
@@ -77,6 +78,18 @@ class Snapshot:
 
     def plan(self, start, goal, steps, width=16):
         return spectrum_plan.plan(self.links, _board(start), _board(goal), steps, width)
+
+    def guided(self, start, goal, steps):
+        """Yield a quick plan and, on a miss, an optional target-guided retry."""
+        if (isinstance(steps, bool) or not isinstance(steps, (int, np.integer))
+                or not 1 <= steps <= 32):
+            raise ValueError('Expected 1–32 steps')
+        start, goal = _board(start).copy(), _board(goal).copy()
+        first = self.plan(start, goal, steps)
+        yield first
+        if not first.exact:
+            best, _ = spectrum_guided.retry(self.links, start, goal, first)
+            yield best
 
     def widen(self, start, goal, steps):
         """Yield the width-16 answer, then keep the better of it and width 48.
