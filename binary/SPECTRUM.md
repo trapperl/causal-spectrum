@@ -12,7 +12,7 @@ From the repository root with Python 3.12 and NumPy 2.3.5, run the following. No
 python binary/spectrum_demo.py
 ~~~
 
-To see [when the model asks for evidence](#choose-between-a-reading-and-more-search), run `python binary/spectrum_choice_demo.py`.
+To [repair several errors in a borrowed rule](#repair-a-borrowed-rule), run the new repair demo below. To see [when the model asks for evidence](#choose-between-a-reading-and-more-search), run `python binary/spectrum_choice_demo.py`.
 
 To try the exchange in separate processes, use an unused packet path. On two machines, copy only the packet between the two commands. Each machine needs a checkout of this branch and the same Python environment.
 
@@ -99,6 +99,38 @@ else:
 * **Interpret the outcome.** `act` means an exact first prediction, `think` a larger retry and `ask` a proposed reading followed by a smaller retry if needed. `pursue` returns commands. It never executes them on the live system. A missing plan after a reply means the evidence did not support planning. `plan.exact` concerns the predicted endpoint. `certified` means direct measurements suffice for that whole path, which could still miss the goal.
 * **Set the tradeoff.** `risk=500` gives equal weight to zero errors and one uniformly placed error in a checked rule. Values are per thousand. `price=1` charges one cell of expected change per question. `credit=2` adds up to two cells in favor of search on a predicted miss. The model uses sensitivity as a proxy. These defaults are assumptions. The [comparison](../results/spectrum/choice/report.md) found no advantage in exact goals over always asking a targeted question.
 * **Keep evidence separate.** By default a disqualified rule cannot supply missing measurements. The benchmark explicitly set `allow_exception=True` to test a provisional correction when one error is detected. This only changes the current plan. The rule stays rejected in memory. With several hidden errors, a seemingly good correction may still produce a bad forecast.
+
+## Repair a borrowed rule
+
+Use `World.repair` when a borrowed relationship might contain several mistakes. It shares the first decision with `pursue`. Once a measurement disproves the selected packet, the model can spend the rest of its allowance on direct evidence. It retains the packet as rejected. A second observation that finds no additional errors cannot clear the first contradiction.
+
+Run the worked example from the repository root. The first command learns the missing directions, saves the resulting target memory to a new file and checks the forecast after reloading it. The second builds an offline replay of the same commands under the original and repaired maps.
+
+~~~sh
+python binary/spectrum_repair_demo.py --save target.csb > example.json
+python binary/spectrum_repair_view.py example.json Rule-Repair.html
+~~~
+
+Open the HTML file and choose **First forecast error**. The original forecast diverges at move five and briefly agrees again at six. Under **Which directions were wrong?**, step through the three checks. They find one, zero and five errors respectively. The repaired model predicts all 32 boards correctly and reaches the goal. See the [two 60-world evaluations](../results/spectrum/repair/report.md) for the costs and failures.
+
+To use your own stationary layout, pass the same callback used for `pursue`. Set `reachable=True` only with an independent promise of exact-horizon reachability. The model can then use a proof of impossibility as evidence that an inference is wrong. An unsuccessful search is insufficient.
+
+~~~python
+result = world.repair(start, goal, 32, reset_and_step, max_resets=3, reachable=True)
+if result.plan is not None:
+    print(result.plan.commands, result.plan.distance, result.certified)
+if result.pending is not None:
+    command, probe = result.pending
+    print("A further check is available", command, probe.sum())
+print(result.observed, result.conflicts, result.replaced)
+~~~
+
+- `observed` counts resets in this call. `conflicts` counts measured disagreements with the selected rule, including an earlier rejection of the only offered packet. `replaced` means this call finished measuring the map after detecting a bad packet.
+- `pending` is the next suggested experiment. Omitting the callback lets you inspect the question without authorizing a measurement. With a callback and an exhausted allowance the planner can still return a conditional plan if a plausible map remains. If every packet is rejected and readings are incomplete, it abstains.
+- `certified` concerns the whole forecast under all independent assignments of the missing directions. Check `result.plan.exact` separately for whether it predicts the goal. Only a fully measured world can export a new packet.
+- To interrupt and resume, save `memory.dumps()`, use `spectrum.Memory.loads(saved)`, retrieve the same named world and call `repair` with the remaining allowance. The book saves observations and rejected claims. The caller tracks the allowance. A new decision may select a different question.
+
+For several independent layouts, `spectrum_repair.repair_batch(tasks, read, reachable=True)` accepts tuples of `(world, start, goal, steps)`. The callback receives `(task_index, board, command)`. Each task needs its own world. The default shared allowance is the number of initial one-reset requests. Supply `budget` to set a different limit. Missing maps and proven contradictions take priority over sensitivity estimates. Each layout can use up to three resets. Results follow the input order. This mode assumes the whole batch is known up front.
 
 ## Give the model more time
 

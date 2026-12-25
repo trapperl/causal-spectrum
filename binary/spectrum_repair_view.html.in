@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Causal Spectrum · Repairing a borrowed rule</title>
+<style>
+:root{color-scheme:dark;--bg:#0c1520;--paper:#142231;--deep:#0a141f;--line:#344659;--ink:#f2f6fa;--dim:#b2c2d4;--mint:#77e8cd;--gold:#ffb078;--blue:#8ebcff;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;margin:auto;padding:16px 25px 34px}
+header,.row,.legend,.controls,.keys,.toolbar,.steps{display:flex;align-items:center;gap:10px}
+header,.row,.toolbar{justify-content:space-between;flex-wrap:wrap}
+header{font-size:14px;font-weight:700;color:var(--mint);border-bottom:1px solid var(--line);padding-bottom:14px}
+header svg{vertical-align:middle;margin-right:7px}
+h1{font-weight:620;font-size:clamp(27px,3.3vw,39px);line-height:1.12;letter-spacing:-.045em;margin:20px 0 8px}
+h2{font-size:18px;letter-spacing:-.02em;font-weight:620;margin:0}
+h3{font-size:16px;margin:0;font-weight:600}
+p{color:var(--dim);margin:6px 0 14px}
+small,.tag,.legend,.sub,.detail{font:12px/1.45 var(--mono);color:var(--dim)}
+.tag{text-transform:uppercase;letter-spacing:.1em}
+.boardset{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+article,.controls,.audit{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px}
+article .row{align-items:baseline;gap:4px}
+article h2{color:var(--key)}
+article strong{font:600 15px/1.4 system-ui}
+canvas{display:block;width:100%;aspect-ratio:1;border-radius:7px;background:var(--deep)}
+article canvas{margin:10px 0}
+.error{color:var(--gold)}.ok{color:var(--mint)}
+.legend{justify-content:center;gap:8px 20px;flex-wrap:wrap;margin:12px auto 14px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+i{display:inline-block;width:11px;height:11px;background:#b5d9f2;border-radius:2px}
+i.extra{background:var(--gold)}i.missing{border:2px solid var(--gold);background:transparent}
+#trace{display:flex;gap:3px;align-items:flex-end;height:32px;margin:4px 1px 8px}
+#trace span{flex:1;background:#aa6847;border-radius:2px}
+#trace .clean{background:#446d6b}#trace .now{background:#ffb078;outline:1px solid white;outline-offset:1px}
+#trace .clean.now{background:#77e8cd}
+i.prior{background:#536a80}i.new{background:var(--mint)}i.none{background:#26374a}
+.controls{gap:13px;padding:12px 14px}
+button,select{font:600 14px system-ui;border-radius:8px;border:1px solid #425871;background:#203246;color:var(--ink);padding:8px 12px;min-height:38px;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}button:hover:enabled,select:hover{filter:brightness(1.17)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid white;outline-offset:2px}
+.keys,.steps{gap:6px}
+#play,button[aria-pressed=true]{color:#082931;background:var(--mint);border-color:var(--mint)}
+#play{min-width:83px}
+input{flex:1;min-width:70px;accent-color:var(--mint);cursor:pointer;height:31px}
+output{font:600 14px var(--mono);white-space:nowrap}
+.toolbar{margin:10px 0 20px;color:var(--dim);font-size:14px}
+#jump{min-height:33px;font-size:13px;padding:6px 10px;color:var(--gold)}
+.audit{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,30%);gap:24px;padding:20px}
+.audit h2{font-size:21px}
+.audit .legend{justify-content:flex-start;margin-bottom:0}
+.steps{flex-wrap:wrap;margin-bottom:15px}
+#counts{font-size:17px;font-weight:640}
+#story{font-size:14px}
+#sites{display:flex;gap:6px;flex-wrap:wrap}
+#sites button{font:13px/1.35 var(--mono);min-height:34px;padding:6px 10px}
+#site{margin:10px 0;color:var(--gold);font-size:14px}
+figure{margin:0;align-self:center}
+figcaption{font:12px var(--mono);color:var(--dim);margin-top:9px;text-align:center}
+footer{font-size:13px;color:var(--dim);margin:13px 0}
+@media(max-width:870px){
+ main{padding:14px}.boardset{gap:8px}article{padding:10px}
+ article h2{font-size:16px}article strong{font-size:14px}
+ .audit{gap:14px;padding:14px}.controls{padding:10px;gap:8px}
+ .keys button{padding:8px 10px}
+}
+@media(max-width:670px){
+ main{padding:12px}.controls{flex-wrap:wrap}.keys{width:100%;justify-content:center}
+ .boardset{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #reality{grid-column:1/-1;display:grid;grid-template-columns:36% auto;gap:3px 15px;align-items:center}
+ #reality canvas{grid-column:1;grid-row:1/4;margin:0}
+ .legend{font-size:11px;gap:6px 12px}.audit{grid-template-columns:1fr;gap:14px}
+ figure{width:100%;max-width:350px;justify-self:center}
+ header{font-size:13px}.tag{font-size:10px}small,.sub{font-size:11px}
+ article{padding:9px}article h2{font-size:15px}article strong{font-size:13px}
+ .toolbar{font-size:13px;margin-bottom:15px}.steps button{padding:7px 9px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<span><svg width="30" height="26" viewBox="0 0 30 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l10-9" stroke="currentColor" stroke-width="2"/><circle cx="23" cy="4" r="4" fill="currentColor"/></svg>Causal Spectrum</span>
+<span class="tag" id="world"></span>
+</header>
+<h1>When a borrowed rule fails</h1>
+<p>Pale squares mark pieces on a 24 × 24 board. Each command moves them horizontally or vertically. Compare predictions for the same 32 commands chosen after repair.</p>
+<div class="boardset">
+<article style="--key:var(--gold)">
+<div class="row"><h2>Borrowed rule</h2><small>Forecast</small></div>
+<canvas id="before" width="576" height="576" role="img"></canvas>
+<strong id="beforeDiff"></strong>
+<div class="sub" id="beforeGoal"></div>
+</article>
+<article style="--key:var(--mint)">
+<div class="row"><h2>After repair</h2><small>Forecast</small></div>
+<canvas id="after" width="576" height="576" role="img"></canvas>
+<strong id="afterDiff"></strong>
+<div class="sub" id="afterGoal"></div>
+</article>
+<article id="reality" style="--key:var(--blue)">
+<div class="row"><h2>Actual board</h2><small>Simulator</small></div>
+<canvas id="actual" width="576" height="576" role="img"></canvas>
+<strong id="actualGoal"></strong>
+<div class="sub" id="command"></div>
+</article>
+</div>
+<div class="legend">
+<span><i></i>Piece</span><span><i class="extra"></i>Extra in forecast</span><span><i class="missing"></i>Missing in forecast</span>
+</div>
+<div class="detail">Borrowed forecast · wrong cells at each move</div>
+<div id="trace" role="img"></div>
+<div class="controls">
+<div class="keys">
+<button id="first" aria-label="Beginning" title="Beginning">|‹</button>
+<button id="prev" aria-label="Previous command" title="Previous command">‹</button>
+<button id="play">Replay</button>
+<button id="next" aria-label="Next command" title="Next command">›</button>
+<button id="last" aria-label="Final command" title="Final command">›|</button>
+</div>
+<input type="range" id="progress" min="0" max="32" step="1" value="32" aria-label="Command number">
+<output id="time" for="progress"></output>
+<select id="speed" aria-label="Speed"><option value="800">½×</option><option value="400" selected>1×</option><option value="200">2×</option></select>
+</div>
+<div class="toolbar"><span id="summary"></span><button id="jump">First forecast error</button></div>
+<section class="audit">
+<div>
+<h2>Which directions were wrong?</h2>
+<p>Before choosing its final route, the model tested the borrowed vertical directions with reset boards. Each check measures six sites in every column. Choose a check to see what it revealed.</p>
+<div id="steps" class="steps" role="group" aria-label="Review measurements"></div>
+<div id="counts" aria-live="polite"></div>
+<p id="story"></p>
+<div id="sites" role="group" aria-label="Highlight a conflict"></div>
+<div id="site"></div>
+<div class="legend">
+<span><i class="prior"></i>Earlier reading</span><span><i class="new"></i>New reading</span><span><i class="none"></i>Unchecked</span><span><i class="extra"></i>Rule conflict</span>
+</div>
+</div>
+<figure>
+<canvas id="map" width="576" height="576" role="img"></canvas>
+<figcaption>Vertical directions · rows and columns from 1</figcaption>
+</figure>
+</section>
+<footer id="storage"></footer>
+<footer>This offline replay uses one saved example. The borrowed forecast applies the earlier rule to the repaired plan. The planner never saw the actual trajectory before choosing its commands. The checks above took place before the final replay.</footer>
+</main>
+<script>
+'use strict';
+const data=/* RECORD */;
+const $=id=>document.getElementById(id);
+const distance=(a,b)=>{let n=0;for(let i=0;i<576;i++)n+=Number(a[i]!==b[i]);return n};
+const cells=n=>n+(n===1?' cell':' cells');
+const x=i=>i%24*24,y=i=>Math.floor(i/24)*24;
+const horizon=data.commands.length;
+const wrong=data.before.map((frame,i)=>distance(frame,data.actual[i]));
+const fixed=data.after.map((frame,i)=>distance(frame,data.actual[i]));
+const firstError=wrong.findIndex(n=>n>0)+1;
+const sum=items=>items.reduce((a,b)=>a+b,0);
+const bars=wrong.map(n=>{
+  const bar=document.createElement('span');
+  bar.style.height=(3+Math.round(n*28/Math.max(1,...wrong)))+'px';
+  return bar;
+});
+$('trace').replaceChildren(...bars);
+$('trace').setAttribute('aria-label','Errors by move, beginning at move 1. '+wrong.join(', '));
+let frame=horizon,timer=null;
+function board(id,tiles,actual){
+  const canvas=$(id),ctx=canvas.getContext('2d');
+  ctx.clearRect(0,0,576,576);
+  for(let i=0;i<576;i++){
+    const error=tiles[i]!==actual[i];
+    ctx.fillStyle=error?'#ffb078':tiles[i]==='1'?'#b5d9f2':'#1b2a3a';
+    if(error&&tiles[i]==='0'){
+      ctx.strokeStyle='#ffb078';ctx.lineWidth=4;
+      ctx.strokeRect(x(i)+4,y(i)+4,16,16);
+    }else ctx.fillRect(x(i)+2,y(i)+2,20,20);
+  }
+  const label={before:'Borrowed forecast',after:'Repaired forecast',actual:'Actual board'}[id];
+  canvas.setAttribute('aria-label',label+', move '+frame+', '+cells(distance(tiles,actual))+' different from simulation');
+}
+function render(){
+  const actual=frame?data.actual[frame-1]:data.start;
+  board('actual',actual,actual);
+  for(const id of ['before','after']){
+    const state=frame?data[id][frame-1]:data.start;
+    board(id,state,actual);
+    const n=distance(state,actual);
+    $(id+'Diff').textContent=n?cells(n)+' wrong':'Matches simulator';
+    $(id+'Diff').className=n?'error':'ok';
+    const d=distance(state,data.goal);
+    $(id+'Goal').textContent=d?cells(d)+' from goal':'Predicts goal';
+  }
+  const d=distance(actual,data.goal);
+  $('actualGoal').textContent=d?cells(d)+' from goal':'Exact goal';
+  $('actualGoal').className=d?'':'ok';
+  $('command').textContent=frame?(data.commands[frame-1]==='1'?'↕ Vertical':'↔ Horizontal'):'Starting position';
+  bars.forEach((bar,i)=>{
+    bar.className=(wrong[i]?'':'clean ')+(i===frame-1?'now':'');
+    bar.title='Move '+(i+1)+' · '+cells(wrong[i])+' wrong';
+  });
+  $('progress').value=String(frame);
+  $('time').textContent=frame+' / '+horizon;
+  $('first').disabled=$('prev').disabled=frame===0;
+  $('last').disabled=$('next').disabled=frame===horizon;
+  $('play').textContent=timer!==null?'Pause':frame===horizon?'Replay':'Play';
+}
+function pause(){
+  if(timer!==null)clearInterval(timer);
+  timer=null;
+}
+function seek(n){
+  pause();
+  frame=Math.min(horizon,Math.max(0,n));
+  render();
+}
+function play(){
+  if(timer!==null){seek(frame);return}
+  if(frame===horizon)frame=0;
+  timer=setInterval(()=>{
+    frame++;
+    if(frame===horizon)pause();
+    render();
+  },Number($('speed').value));
+  render();
+}
+$('first').onclick=()=>seek(0);
+$('prev').onclick=()=>seek(frame-1);
+$('play').onclick=play;
+$('next').onclick=()=>seek(frame+1);
+$('last').onclick=()=>seek(horizon);
+$('progress').oninput=()=>seek(Number($('progress').value));
+$('speed').onchange=()=>{if(timer!==null){pause();play()}};
+$('jump').disabled=!firstError;
+$('jump').onclick=()=>seek(firstError);
+$('summary').textContent='Forecast errors across 32 moves · borrowed '+cells(sum(wrong))+' · repaired '+cells(sum(fixed));
+$('world').textContent='World '+data.seed;
+$('storage').textContent='Saved memory · '+data.initial_bytes+' bytes before checks · '+data.final_bytes+' bytes after checks and reload';
+document.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||['INPUT','SELECT'].includes(e.target.tagName))return;
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    e.preventDefault();seek(frame+(e.key==='ArrowLeft'?-1:1));
+  }
+});
+
+// The first direct measurement owns a site, even if a later probe overlaps it.
+const read=Array.from(data.known,s=>s==='1'?0:-1);
+const conflict=Array(576).fill(false);
+for(const [j,p] of data.probes.entries()){
+  for(let i=0;i<576;i++){
+    if(p.board[i]==='1'&&read[i]===-1)read[i]=j+1;
+    if(p.conflicts[i]==='1')conflict[i]=true;
+  }
+}
+const stages=Array.from({length:data.probes.length+1},(_,n)=>{
+  const btn=document.createElement('button');
+  btn.textContent=n?'Check '+n:'Initial';
+  btn.onclick=()=>show(n);
+  return btn;
+});
+$('steps').replaceChildren(...stages);
+const locationName=i=>'Row '+(Math.floor(i/24)+1)+', column '+(i%24+1);
+function show(n,focus=null){
+  const hits=read.map((step,i)=>step>=0&&step<=n&&conflict[i]?i:-1).filter(i=>i>=0);
+  const total=read.filter(step=>step>=0&&step<=n).length;
+  const fresh=read.filter(step=>step===n).length;
+  const errors=hits.filter(i=>read[i]===n);
+  const selected=focus??errors[0]??hits[0]??null;
+  stages.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===n)));
+  $('counts').textContent=total+' / 576 measured · '+hits.length+' conflict'+(hits.length===1?'':'s');
+  $('story').textContent=n?'Check '+n+' added '+fresh+' readings and exposed '+errors.length+' wrong direction'+(errors.length===1?'':'s')+'.':
+    'The borrowed rule agreed with every initial reading. '+(576-total)+' vertical directions still relied on the sender.';
+  if(n&&hits.length){
+    const waiting=576-total;
+    $('story').textContent+=waiting?
+      ' The rule has failed at least one check. '+waiting+' sites still need direct readings.':
+      ' All vertical directions now come from measurements. The model can discard the borrowed predictions.';
+  }
+  const canvas=$('map'),ctx=canvas.getContext('2d');
+  ctx.clearRect(0,0,576,576);
+  for(let i=0;i<576;i++){
+    const step=read[i],seen=step>=0&&step<=n;
+    ctx.fillStyle=!seen?'#26374a':conflict[i]?'#ffb078':step===n&&n>0?'#77e8cd':'#536a80';
+    ctx.fillRect(x(i)+2,y(i)+2,20,20);
+  }
+  if(selected!==null){
+    ctx.strokeStyle='#fff';ctx.lineWidth=4;
+    ctx.strokeRect(x(selected)+2,y(selected)+2,20,20);
+  }
+  $('site').textContent=selected===null?'':locationName(selected)+' · first contradicted the rule on check '+read[selected]+'.';
+  canvas.setAttribute('aria-label',$('counts').textContent+'. '+$('site').textContent);
+  $('sites').replaceChildren(...hits.map(i=>{
+    const btn=document.createElement('button');
+    btn.textContent='R'+(Math.floor(i/24)+1)+' C'+(i%24+1);
+    btn.setAttribute('aria-label',locationName(i)+', check '+read[i]);
+    btn.setAttribute('aria-pressed',String(i===selected));
+    btn.onclick=()=>{show(n,i);$('sites').children[hits.indexOf(i)].focus()};
+    return btn;
+  }));
+}
+show(data.probes.length);
+render();
+</script>
+</body>
+</html>

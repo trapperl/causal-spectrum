@@ -8,9 +8,9 @@
 
 **[Milestone 3 result](results/spectrum/duel/report.md)** · On 32 fresh 32-move goals, Causal Spectrum reached 30 and the planner with a trained transformer reached 32. The fixed integer planner used 35.3% less CPU time than the primary neural run. The two-world accuracy gap was inconclusive. The comparison holds the motion model and search machinery fixed.
 
-**Milestone 4 · Steps 1 and 2 tested.** [Switch defenders without telling White](binary/OPPONENTS.md). Run `python binary/opponent_view.py Opponent-Lab.html`. The player recognized all 36 changes between consistent scripts and recovered its earlier wins after reload. [Occasional random replies](results/spectrum/opponents/report.md#when-black-plays-inconsistently) caused duplicate memories and missed returns.
+**Milestone 4 · Step 3 tested.** [Repair a borrowed rule](binary/SPECTRUM.md#repair-a-borrowed-rule) and replay a 32-move goal. The model checks the directions a sender got wrong and saves the direct observations. On [60 fresh worlds](results/spectrum/repair/report.md), pooling the same 43 extra resets raised solved goals from 42 to 45. Four wins were gained and one lost. Giving each world a separate allowance reached 46 with 61 resets and preserved every earlier win.
 
-**Next committed build · Step 3.** Identify faulty borrowed rules in the [60-world task](results/spectrum/choice/report.md). Choose observations that can separate explanations, repair the bad rule and check whether previously solved worlds still work after restart.
+**Next committed build · Step 4.** Run the [two-computer demonstration](binary/SPECTRUM.md#run-it) on new layouts at equal total cost. Check the sender's rule before using it, handle a sender with no useful rule, and find a goal the pair can solve that neither model solves alone. Save both memories and replay earlier work.
 
 ## Build order
 
@@ -29,8 +29,8 @@
 
 1. **Detect change without a supplied identity · [Tested](results/spectrum/opponents/report.md).** Across six runs the player committed to the right memory after a median of five games. It averaged 299.8 mates in 312 starts after changes. One pooled table averaged 216.9, resetting on announced changes 264.4 and knowing the name 299.1.
 2. **Test retention and recovery · [Tested with limits](binary/OPPONENTS.md).** Before any new practice after reload, White averaged 256.7/312 against A. On the first commitment back to A, all 307 original wins and every move returned in each run. B and C retained every earlier win on clean returns. Under noisy practice four changes were missed and four duplicate memories opened. Keep that test for future improvements.
-3. **Apply the same question to borrowed rules · Next.** In the [60-world task](results/spectrum/choice/report.md), try to identify a faulty transfer and buy enough observations to replace it. Compare with the existing 38/60 result and 42 extra resets. Record false replacements, abstentions and regressions. Preserve the saved [CPU comparison](results/spectrum/duel/report.md) as a regression test.
-4. **Demonstrate the two-computer goal.** On new layouts, verify the sender’s claim before using it, handle an unhelpful sender and solve a case neither model solved alone at the same total cost. Reload both memories and replay earlier tasks.
+3. **Repair borrowed rules · [Tested with limits](results/spectrum/repair/report.md).** At the original 42-reset budget the planner reached 42/60, retaining all 38 earlier successes. On the fresh batch the number of goals with every step predicted correctly improved from 31 to 34 at equal observation cost. All six completed replacements were correct, but 17 faulty imports escaped direct rejection. Keep the regression on 67415056, the missed faults and the [CPU comparison](results/spectrum/duel/report.md) as checks.
+4. **Demonstrate the two-computer goal · Next.** Count sender acquisition, target observations and planning work. Compare the pair with either model alone and a control that spends the same resources without exchanging a rule. Include changed laws and cases with no valid sender. Measure false transfers, abstentions, memory growth and old-task losses after restart.
 
 ## Capabilities to train
 

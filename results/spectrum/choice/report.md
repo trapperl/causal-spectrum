@@ -117,4 +117,4 @@ python binary/spectrum_choice_review.py | cmp - results/spectrum/choice/review.j
 
 All 201 tests passed. The full replay reproduced the saved decisions and the two earlier sets of 32 measured planning cases retained their commands, endpoints and work counts.
 
-For [milestone 4](../../../ROADMAP.md#build-order), decide when to stop trusting a transfer and pay for enough direct evidence to replace it. Test that recovery on fresh worlds at equal total observation cost, with a separate score for goals reached **and** predicted correctly.
+The [milestone 4 follow-up](../repair/report.md) tests direct replacement of faulty transfers on these 60 worlds and on 60 fresh worlds at equal total observation cost. It reports goals reached with correct whole-path forecasts separately from executed goals.
