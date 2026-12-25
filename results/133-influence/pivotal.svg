@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="732" viewBox="0 0 960 732" role="img">
+<title>When does one direction matter?</title><desc>Reversing the arrow at site 4 leaves the next board unchanged when both neighbors start occupied. When site 3 starts empty, the reversal breaks a collision. Sites 2 and 3 then differ between outcomes.</desc>
+<rect width="960" height="732" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="36" y="33" fill="#006b68" font-size="15" font-weight="700" text-anchor="start">CAUSAL SPECTRUM     /     133     /     ONE STEP</text>
+<text x="36" y="78" fill="#142e43" font-size="34" font-weight="700" text-anchor="start">When does one direction matter?</text>
+<text x="36" y="112" fill="#496277" font-size="20" font-weight="400" text-anchor="start">On this cyclic row, flip only the arrow at site 4 (the diamond).</text>
+<rect x="22" y="140" width="916" height="244" rx="14" fill="#f1f6f9"/>
+<text x="45" y="175" fill="#142e43" font-size="23" font-weight="700" text-anchor="start">Both neighbors start occupied</text>
+<text x="913" y="175" fill="#006b68" font-size="20" font-weight="700" text-anchor="end">0 cells differ</text>
+<text x="164" y="210" fill="#496277" font-size="16" font-weight="700" text-anchor="start">Before</text>
+<text x="182" y="233" fill="#496277" font-size="15" font-weight="400" text-anchor="middle">1</text>
+<text x="225" y="233" fill="#496277" font-size="15" font-weight="400" text-anchor="middle">2</text>
+<text x="268" y="233" fill="#496277" font-size="15" font-weight="400" text-anchor="middle">3</text>
+<text x="311" y="233" fill="#496277" font-size="15" font-weight="400" text-anchor="middle">4</text>
+<text x="354" y="233" fill="#496277" font-size="15" font-weight="400" text-anchor="middle">5</text>
+<text x="397" y="233" fill="#496277" font-size="15" font-weight="400" text-anchor="middle">6</text>
+<text x="440" y="233" fill="#496277" font-size="15" font-weight="400" text-anchor="middle">7</text>
+<text x="483" y="233" fill="#496277" font-size="15" font-weight="400" text-anchor="middle">8</text>
+<text x="567" y="210" fill="#496277" font-size="16" font-weight="700" text-anchor="start">After</text>
+<text x="585" y="233" fill="#496277" font-size="15" font-weight="400" text-anchor="middle">1</text>
+<text x="628" y="233" fill="#496277" font-size="15" font-weight="400" text-anchor="middle">2</text>
+<text x="671" y="233" fill="#496277" font-size="15" font-weight="400" text-anchor="middle">3</text>
+<text x="714" y="233" fill="#496277" font-size="15" font-weight="400" text-anchor="middle">4</text>
+<text x="757" y="233" fill="#496277" font-size="15" font-weight="400" text-anchor="middle">5</text>
+<text x="800" y="233" fill="#496277" font-size="15" font-weight="400" text-anchor="middle">6</text>
+<text x="843" y="233" fill="#496277" font-size="15" font-weight="400" text-anchor="middle">7</text>
+<text x="886" y="233" fill="#496277" font-size="15" font-weight="400" text-anchor="middle">8</text>
+<text x="46" y="268" fill="#b45108" font-size="18" font-weight="700" text-anchor="start">Aim left</text>
+<path d="M519 262 h30 m-6 -6 l6 6 l-6 6" stroke="#496277" fill="none" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="163" y="242" width="38" height="40" rx="4" fill="#ffffff" stroke="#bdceda" stroke-width="1.3"/>
+<rect x="566" y="242" width="38" height="40" rx="4" fill="#ffffff" stroke="#bdceda" stroke-width="1.3"/>
+<rect x="206" y="242" width="38" height="40" rx="4" fill="#ffffff" stroke="#bdceda" stroke-width="1.3"/>
+<rect x="609" y="242" width="38" height="40" rx="4" fill="#ffffff" stroke="#bdceda" stroke-width="1.3"/>
+<circle cx="628" cy="262" r="14" fill="#142e43"/>
+<rect x="249" y="242" width="38" height="40" rx="4" fill="#ffffff" stroke="#bdceda" stroke-width="1.3"/>
+<circle cx="268" cy="262" r="14" fill="#142e43"/>
+<path d="M275 262 h-14 m6 -6 l-6 6 l6 6" stroke="#ffffff" fill="none" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="652" y="242" width="38" height="40" rx="4" fill="#ffffff" stroke="#bdceda" stroke-width="1.3"/>
+<rect x="292" y="242" width="38" height="40" rx="4" fill="#ffffff" stroke="#bdceda" stroke-width="1.3"/>
+<path d="M311 244 l18 18 -18 18 -18 -18 Z" fill="#b45108"/>
+<path d="M318 262 h-14 m6 -6 l-6 6 l6 6" stroke="#ffffff" fill="none" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="695" y="242" width="38" height="40" rx="4" fill="#ffffff" stroke="#bdceda" stroke-width="1.3"/>
+<circle cx="714" cy="262" r="14" fill="#142e43"/>
+<rect x="335" y="242" width="38" height="40" rx="4" fill="#ffffff" stroke="#bdceda" stroke-width="1.3"/>
+<circle cx="354" cy="262" r="14" fill="#142e43"/>
+<path d="M347 262 h14 m-6 -6 l6 6 l-6 6" stroke="#ffffff" fill="none" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="738" y="242" width="38" height="40" rx="4" fill="#ffffff" stroke="#bdceda" stroke-width="1.3"/>
+<rect x="378" y="242" width="38" height="40" rx="4" fill="#ffffff" stroke="#bdceda" stroke-width="1.3"/>
+<rect x="781" y="242" width="38" height="40" rx="4" fill="#ffffff" stroke="#bdceda" stroke-width="1.3"/>
+<circle cx="800" cy="262" r="14" fill="#142e43"/>
+<rect x="421" y="242" width="38" height="40" rx="4" fill="#ffffff" stroke="#bdceda" stroke-width="1.3"/>
+<rect x="824" y="242" width="38" height="40" rx="4" fill="#ffffff" stroke="#bdceda" stroke-width="1.3"/>
+<rect x="464" y="242" width="38" height="40" rx="4" fill="#ffffff" stroke="#bdceda" stroke-width="1.3"/>
+<rect x="867" y="242" width="38" height="40" rx="4" fill="#ffffff" stroke="#bdceda" stroke-width="1.3"/>
+<text x="46" y="320" fill="#b45108" font-size="18" font-weight="700" text-anchor="start">Aim right</text>
+<path d="M519 314 h30 m-6 -6 l6 6 l-6 6" stroke="#496277" fill="none" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="163" y="294" width="38" height="40" rx="4" fill="#ffffff" stroke="#bdceda" stroke-width="1.3"/>
+<rect x="566" y="294" width="38" height="40" rx="4" fill="#ffffff" stroke="#bdceda" stroke-width="1.3"/>
+<rect x="206" y="294" width="38" height="40" rx="4" fill="#ffffff" stroke="#bdceda" stroke-width="1.3"/>
+<rect x="609" y="294" width="38" height="40" rx="4" fill="#ffffff" stroke="#bdceda" stroke-width="1.3"/>
+<circle cx="628" cy="314" r="14" fill="#142e43"/>
+<rect x="249" y="294" width="38" height="40" rx="4" fill="#ffffff" stroke="#bdceda" stroke-width="1.3"/>
+<circle cx="268" cy="314" r="14" fill="#142e43"/>
+<path d="M275 314 h-14 m6 -6 l-6 6 l6 6" stroke="#ffffff" fill="none" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="652" y="294" width="38" height="40" rx="4" fill="#ffffff" stroke="#bdceda" stroke-width="1.3"/>
+<rect x="292" y="294" width="38" height="40" rx="4" fill="#ffffff" stroke="#bdceda" stroke-width="1.3"/>
+<path d="M311 296 l18 18 -18 18 -18 -18 Z" fill="#b45108"/>
+<path d="M304 314 h14 m-6 -6 l6 6 l-6 6" stroke="#ffffff" fill="none" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="695" y="294" width="38" height="40" rx="4" fill="#ffffff" stroke="#bdceda" stroke-width="1.3"/>
+<circle cx="714" cy="314" r="14" fill="#142e43"/>
+<rect x="335" y="294" width="38" height="40" rx="4" fill="#ffffff" stroke="#bdceda" stroke-width="1.3"/>
+<circle cx="354" cy="314" r="14" fill="#142e43"/>
+<path d="M347 314 h14 m-6 -6 l6 6 l-6 6" stroke="#ffffff" fill="none" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="738" y="294" width="38" height="40" rx="4" fill="#ffffff" stroke="#bdceda" stroke-width="1.3"/>
+<rect x="378" y="294" width="38" height="40" rx="4" fill="#ffffff" stroke="#bdceda" stroke-width="1.3"/>
+<rect x="781" y="294" width="38" height="40" rx="4" fill="#ffffff" stroke="#bdceda" stroke-width="1.3"/>
+<circle cx="800" cy="314" r="14" fill="#142e43"/>
+<rect x="421" y="294" width="38" height="40" rx="4" fill="#ffffff" stroke="#bdceda" stroke-width="1.3"/>
+<rect x="824" y="294" width="38" height="40" rx="4" fill="#ffffff" stroke="#bdceda" stroke-width="1.3"/>
+<rect x="464" y="294" width="38" height="40" rx="4" fill="#ffffff" stroke="#bdceda" stroke-width="1.3"/>
+<rect x="867" y="294" width="38" height="40" rx="4" fill="#ffffff" stroke="#bdceda" stroke-width="1.3"/>
+<text x="45" y="367" fill="#142e43" font-size="18" font-weight="400" text-anchor="start">The grains at 3 and 5 move away. Both sites stay blocked for this step.</text>
+<rect x="22" y="398" width="916" height="244" rx="14" fill="#f1f6f9"/>
+<text x="45" y="433" fill="#142e43" font-size="23" font-weight="700" text-anchor="start">One neighbor starts empty</text>
+<text x="913" y="433" fill="#006b68" font-size="20" font-weight="700" text-anchor="end">2 cells differ</text>
+<text x="164" y="468" fill="#496277" font-size="16" font-weight="700" text-anchor="start">Before</text>
+<text x="182" y="491" fill="#496277" font-size="15" font-weight="400" text-anchor="middle">1</text>
+<text x="225" y="491" fill="#496277" font-size="15" font-weight="400" text-anchor="middle">2</text>
+<text x="268" y="491" fill="#496277" font-size="15" font-weight="400" text-anchor="middle">3</text>
+<text x="311" y="491" fill="#496277" font-size="15" font-weight="400" text-anchor="middle">4</text>
+<text x="354" y="491" fill="#496277" font-size="15" font-weight="400" text-anchor="middle">5</text>
+<text x="397" y="491" fill="#496277" font-size="15" font-weight="400" text-anchor="middle">6</text>
+<text x="440" y="491" fill="#496277" font-size="15" font-weight="400" text-anchor="middle">7</text>
+<text x="483" y="491" fill="#496277" font-size="15" font-weight="400" text-anchor="middle">8</text>
+<text x="567" y="468" fill="#496277" font-size="16" font-weight="700" text-anchor="start">After</text>
+<text x="585" y="491" fill="#496277" font-size="15" font-weight="400" text-anchor="middle">1</text>
+<text x="628" y="491" fill="#496277" font-size="15" font-weight="400" text-anchor="middle">2</text>
+<text x="671" y="491" fill="#496277" font-size="15" font-weight="400" text-anchor="middle">3</text>
+<text x="714" y="491" fill="#496277" font-size="15" font-weight="400" text-anchor="middle">4</text>
+<text x="757" y="491" fill="#496277" font-size="15" font-weight="400" text-anchor="middle">5</text>
+<text x="800" y="491" fill="#496277" font-size="15" font-weight="400" text-anchor="middle">6</text>
+<text x="843" y="491" fill="#496277" font-size="15" font-weight="400" text-anchor="middle">7</text>
+<text x="886" y="491" fill="#496277" font-size="15" font-weight="400" text-anchor="middle">8</text>
+<text x="46" y="526" fill="#b45108" font-size="18" font-weight="700" text-anchor="start">Aim left</text>
+<path d="M519 520 h30 m-6 -6 l6 6 l-6 6" stroke="#496277" fill="none" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="163" y="500" width="38" height="40" rx="4" fill="#ffffff" stroke="#bdceda" stroke-width="1.3"/>
+<rect x="566" y="500" width="38" height="40" rx="4" fill="#ffffff" stroke="#bdceda" stroke-width="1.3"/>
+<rect x="206" y="500" width="38" height="40" rx="4" fill="#ffffff" stroke="#bdceda" stroke-width="1.3"/>
+<circle cx="225" cy="520" r="14" fill="#142e43"/>
+<path d="M218 520 h14 m-6 -6 l6 6 l-6 6" stroke="#ffffff" fill="none" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="609" y="500" width="38" height="40" rx="4" fill="#e0f6f2" stroke="#006b68" stroke-width="3"/>
+<circle cx="628" cy="520" r="14" fill="#142e43"/>
+<rect x="249" y="500" width="38" height="40" rx="4" fill="#ffffff" stroke="#bdceda" stroke-width="1.3"/>
+<rect x="652" y="500" width="38" height="40" rx="4" fill="#e0f6f2" stroke="#006b68" stroke-width="3"/>
+<rect x="292" y="500" width="38" height="40" rx="4" fill="#ffffff" stroke="#bdceda" stroke-width="1.3"/>
+<path d="M311 502 l18 18 -18 18 -18 -18 Z" fill="#b45108"/>
+<path d="M318 520 h-14 m6 -6 l-6 6 l6 6" stroke="#ffffff" fill="none" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="695" y="500" width="38" height="40" rx="4" fill="#ffffff" stroke="#bdceda" stroke-width="1.3"/>
+<circle cx="714" cy="520" r="14" fill="#142e43"/>
+<rect x="335" y="500" width="38" height="40" rx="4" fill="#ffffff" stroke="#bdceda" stroke-width="1.3"/>
+<circle cx="354" cy="520" r="14" fill="#142e43"/>
+<path d="M347 520 h14 m-6 -6 l6 6 l-6 6" stroke="#ffffff" fill="none" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="738" y="500" width="38" height="40" rx="4" fill="#ffffff" stroke="#bdceda" stroke-width="1.3"/>
+<rect x="378" y="500" width="38" height="40" rx="4" fill="#ffffff" stroke="#bdceda" stroke-width="1.3"/>
+<rect x="781" y="500" width="38" height="40" rx="4" fill="#ffffff" stroke="#bdceda" stroke-width="1.3"/>
+<circle cx="800" cy="520" r="14" fill="#142e43"/>
+<rect x="421" y="500" width="38" height="40" rx="4" fill="#ffffff" stroke="#bdceda" stroke-width="1.3"/>
+<rect x="824" y="500" width="38" height="40" rx="4" fill="#ffffff" stroke="#bdceda" stroke-width="1.3"/>
+<rect x="464" y="500" width="38" height="40" rx="4" fill="#ffffff" stroke="#bdceda" stroke-width="1.3"/>
+<rect x="867" y="500" width="38" height="40" rx="4" fill="#ffffff" stroke="#bdceda" stroke-width="1.3"/>
+<text x="46" y="578" fill="#b45108" font-size="18" font-weight="700" text-anchor="start">Aim right</text>
+<path d="M519 572 h30 m-6 -6 l6 6 l-6 6" stroke="#496277" fill="none" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="163" y="552" width="38" height="40" rx="4" fill="#ffffff" stroke="#bdceda" stroke-width="1.3"/>
+<rect x="566" y="552" width="38" height="40" rx="4" fill="#ffffff" stroke="#bdceda" stroke-width="1.3"/>
+<rect x="206" y="552" width="38" height="40" rx="4" fill="#ffffff" stroke="#bdceda" stroke-width="1.3"/>
+<circle cx="225" cy="572" r="14" fill="#142e43"/>
+<path d="M218 572 h14 m-6 -6 l6 6 l-6 6" stroke="#ffffff" fill="none" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="609" y="552" width="38" height="40" rx="4" fill="#e0f6f2" stroke="#006b68" stroke-width="3"/>
+<rect x="249" y="552" width="38" height="40" rx="4" fill="#ffffff" stroke="#bdceda" stroke-width="1.3"/>
+<rect x="652" y="552" width="38" height="40" rx="4" fill="#e0f6f2" stroke="#006b68" stroke-width="3"/>
+<circle cx="671" cy="572" r="14" fill="#142e43"/>
+<rect x="292" y="552" width="38" height="40" rx="4" fill="#ffffff" stroke="#bdceda" stroke-width="1.3"/>
+<path d="M311 554 l18 18 -18 18 -18 -18 Z" fill="#b45108"/>
+<path d="M304 572 h14 m-6 -6 l6 6 l-6 6" stroke="#ffffff" fill="none" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="695" y="552" width="38" height="40" rx="4" fill="#ffffff" stroke="#bdceda" stroke-width="1.3"/>
+<circle cx="714" cy="572" r="14" fill="#142e43"/>
+<rect x="335" y="552" width="38" height="40" rx="4" fill="#ffffff" stroke="#bdceda" stroke-width="1.3"/>
+<circle cx="354" cy="572" r="14" fill="#142e43"/>
+<path d="M347 572 h14 m-6 -6 l6 6 l-6 6" stroke="#ffffff" fill="none" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="738" y="552" width="38" height="40" rx="4" fill="#ffffff" stroke="#bdceda" stroke-width="1.3"/>
+<rect x="378" y="552" width="38" height="40" rx="4" fill="#ffffff" stroke="#bdceda" stroke-width="1.3"/>
+<rect x="781" y="552" width="38" height="40" rx="4" fill="#ffffff" stroke="#bdceda" stroke-width="1.3"/>
+<circle cx="800" cy="572" r="14" fill="#142e43"/>
+<rect x="421" y="552" width="38" height="40" rx="4" fill="#ffffff" stroke="#bdceda" stroke-width="1.3"/>
+<rect x="824" y="552" width="38" height="40" rx="4" fill="#ffffff" stroke="#bdceda" stroke-width="1.3"/>
+<rect x="464" y="552" width="38" height="40" rx="4" fill="#ffffff" stroke="#bdceda" stroke-width="1.3"/>
+<rect x="867" y="552" width="38" height="40" rx="4" fill="#ffffff" stroke="#bdceda" stroke-width="1.3"/>
+<text x="45" y="625" fill="#142e43" font-size="18" font-weight="400" text-anchor="start">Aiming left causes a collision at 3. Aiming right lets the grain at 2 enter site 3.</text>
+<text x="36" y="687" fill="#142e43" font-size="20" font-weight="700" text-anchor="start">An empty cell fills only if exactly one neighbor aims at it.</text>
+<text x="36" y="715" fill="#496277" font-size="18" font-weight="400" text-anchor="start">Reversing one proposal toggles that outcome, even when a second grain competes.</text>
+</g>
+</svg>
