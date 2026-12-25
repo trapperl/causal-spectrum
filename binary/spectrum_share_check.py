@@ -114,15 +114,18 @@ def _without(raw, tasks, rows, received, factory=learn.Station):
         raise RuntimeError('Withdrawal changed measurements')
 
 
-def run(seed, arm, root, joint=False, *, receive_only=False):
+def run(seed, arm, root, joint=False, *, receive_only=False, keep_ties=False):
     """The harness owns the hidden maps. Each Station gets only public inputs."""
+    if keep_ties and (not joint or arm not in ('a', 'b')):
+        raise ValueError('The extra comparison covers XOR solos only')
     if arm not in ARMS or (receive_only and arm != 'pair'):
         raise ValueError('Unknown treatment')
     world126.tables()
     if joint:
         import spectrum_xor
         import spectrum_xor_worlds
-        factory, generator = spectrum_xor.Station, spectrum_xor_worlds.targets
+        factory = spectrum_xor.KeepTies if keep_ties else spectrum_xor.Station
+        generator = spectrum_xor_worlds.targets
     else:
         factory, generator = learn.Station, env.targets
     tasks = list(generator(seed))

@@ -41,7 +41,7 @@ def _complete(history):
     return history
 
 
-def predict(sources, past):
+def predict(sources, past, *, keep_ties=False):
     if len(sources) == 2:
         return product(*sources)
     # Rotations of the very same observation cannot corroborate a factor.
@@ -56,21 +56,23 @@ def predict(sources, past):
         if votes:
             highest = max(votes.values())
             best = [b for b in votes if votes[b] == highest]
-            if highest >= 2 and len(best) == 1:
-                return product(a, best[0])
+            if highest >= 2 and (keep_ties or len(best) == 1):
+                return {v for factor in best for v in product(a, factor)}
     return {x for t in _complete(history) for x in orbit(t)}
 
 
 class Bank(columns.Library):
     """One shared inference policy for zero, one or two measured sources."""
-    def __init__(self, sources, earlier):
+    def __init__(self, sources, earlier, *, keep_ties=False):
         if len(sources) > 2:
             raise ValueError('Expected at most two factors')
         a, b = [[columns._columns(mask).tolist() for mask in group]
                 for group in (sources, earlier)]
-        self.patterns = tuple(np.asarray(sorted(predict([m[c] for m in a],
-                                                       [m[c] for m in b])), dtype=np.uint32)
-                              for c in range(columns.N))
+        def candidates(c):
+            words = predict([m[c] for m in a], [m[c] for m in b], keep_ties=keep_ties)
+            return np.asarray(sorted(words), dtype=np.uint32)
+
+        self.patterns = tuple(candidates(c) for c in range(columns.N))
 
     def _patterns(self):
         yield from self.patterns
@@ -100,6 +102,8 @@ def _probe(patterns):
 
 class Station(spectrum_share.Station):
     """Reuse the observation book, with an XOR interpretation of its sources."""
+    keep_ties = False
+
     def _library(self, index):
         factors, earlier = [], []
         if self.received:
@@ -110,4 +114,9 @@ class Station(spectrum_share.Station):
                 if known.all():
                     dest = earlier if name.startswith('target-') else factors
                     dest.append(values[..., 0] ^ values[..., 1])
-        return Bank(factors, earlier)
+        return Bank(factors, earlier, keep_ties=self.keep_ties)
+
+
+class KeepTies(Station):
+    """Post-score comparison. Test all equally corroborated alternatives."""
+    keep_ties = True
