@@ -1,0 +1,1083 @@
+{
+  "environment": {
+    "device": "cpu",
+    "machine": "x86_64",
+    "max_rss_kib": 66128,
+    "numpy": "2.3.5",
+    "python": "3.12.16",
+    "seconds": {
+      "fit": 5.431491902999994,
+      "pilot": 1.5652090250000015,
+      "stress": 1.2432508780000262
+    },
+    "system": "Linux"
+  },
+  "pilot": true,
+  "result": {
+    "batch": 64,
+    "bytes": 5724,
+    "decision": {
+      "passed": true,
+      "primary": {
+        "pilot": {
+          "parity": true,
+          "separated": true
+        },
+        "stress": {
+          "parity": true,
+          "separated": true
+        }
+      }
+    },
+    "examples": [
+      2486718,
+      2490044,
+      3670726
+    ],
+    "files": {
+      "forest130": "fb23d502d07627cd2e878c33766f4159d3d695a85dbe65dca40a764c8eb7a539",
+      "motion129": "e2f4832518e09519904417a4dcbe62d2b6cae7021dec8ae281a92519f45ee2a3",
+      "read130": "f8470f3936dce3677795407fec431b728307a5a5b7a6a67fce627a2d85c1a2b9",
+      "reference129": "9b67c2b9353e24ff5d6838a9cd3b234d19cf1ff69f3cbf105521e5668841f122",
+      "run130": "0bb426d42439451ccc3627dd4f983145478e4630bccb9b22c7b85a4298ebaa52",
+      "scope_design": "a8025e852e4374fcc383747696a1060fc3a23a40046f0888ee07f062d6771c2d",
+      "scope_flow": "8b10c5473fb409247f52f3cdc11c1dca4ff15d0d671156da01edb0f4571a4d97",
+      "study130": "f246ecfd73bdd4cfe379c82d866b67313f157f326c06ad32c198ca0d55a50ea6",
+      "table130": "d8dc4c5c26b9cd45b8cdaec5c094dc80c4bf7e00144a5935598ae83c07beaece",
+      "world126": "d32a07b61113bbe962cb32948d87fcdef50651671e81c333a0c319cc72975b9b",
+      "world129": "63da47f435d3b7b61f018a65f37a2609bb6af46e81e67b7ef7202e2f80d32556"
+    },
+    "fit_worlds": 8192,
+    "graph": "b41c7972e59eaf073a317e92ae7fec61b3b448f12770f38cd22cd1879b9d000f",
+    "seeds": {
+      "familiar": 23000000,
+      "fit": 18000130,
+      "pilot": 16000130,
+      "stress": 16000131,
+      "transfer": 23000001
+    },
+    "table_sha256": "f8f2d6b9cde007135ecf92f1a681ec8618ab6bc94b85277f4ea2b0ae7bd13daa",
+    "test": {
+      "pilot": {
+        "contrasts": {
+          "count": {
+            "errors": {
+              "adverse": false,
+              "gain": 400.2890625,
+              "losses": 12,
+              "n": 256,
+              "se": 14.716178514481356,
+              "squares": 55156644,
+              "supported": true,
+              "ties": 2,
+              "total": 102474,
+              "wins": 242
+            },
+            "last": {
+              "adverse": false,
+              "gain": 27.6875,
+              "losses": 21,
+              "n": 256,
+              "se": 1.2748450021127136,
+              "squares": 302344,
+              "supported": true,
+              "ties": 4,
+              "total": 7088,
+              "wins": 231
+            },
+            "link_errors": {
+              "adverse": false,
+              "gain": 26.83984375,
+              "losses": 0,
+              "n": 256,
+              "se": 0.6168144562456933,
+              "squares": 209253,
+              "supported": true,
+              "ties": 1,
+              "total": 6871,
+              "wins": 255
+            }
+          },
+          "forest_direct": {
+            "errors": {
+              "adverse": false,
+              "gain": 484.96875,
+              "losses": 8,
+              "n": 256,
+              "se": 23.586768704827904,
+              "squares": 96527432,
+              "supported": true,
+              "ties": 1,
+              "total": 124152,
+              "wins": 247
+            },
+            "last": {
+              "adverse": false,
+              "gain": 36.2109375,
+              "losses": 22,
+              "n": 256,
+              "se": 2.1929610033558697,
+              "squares": 649612,
+              "supported": true,
+              "ties": 6,
+              "total": 9270,
+              "wins": 228
+            },
+            "link_errors": {
+              "adverse": false,
+              "gain": 26.171875,
+              "losses": 0,
+              "n": 256,
+              "se": 0.9147353554591409,
+              "squares": 229974,
+              "supported": true,
+              "ties": 1,
+              "total": 6700,
+              "wins": 255
+            }
+          },
+          "forest_vertical": {
+            "errors": {
+              "adverse": false,
+              "gain": 1.0546875,
+              "losses": 5,
+              "n": 256,
+              "se": 1.3865559099018332,
+              "squares": 125788,
+              "supported": false,
+              "ties": 241,
+              "total": 270,
+              "wins": 10
+            },
+            "last": {
+              "adverse": false,
+              "gain": 0.1875,
+              "losses": 5,
+              "n": 256,
+              "se": 0.1390950267643967,
+              "squares": 1272,
+              "supported": false,
+              "ties": 241,
+              "total": 48,
+              "wins": 10
+            },
+            "link_errors": {
+              "adverse": false,
+              "gain": 0.03125,
+              "losses": 4,
+              "n": 256,
+              "se": 0.03125,
+              "squares": 64,
+              "supported": false,
+              "ties": 243,
+              "total": 8,
+              "wins": 9
+            }
+          },
+          "forest_vote": {
+            "errors": {
+              "adverse": false,
+              "gain": 543.0234375,
+              "losses": 7,
+              "n": 256,
+              "se": 23.87638452617767,
+              "squares": 112702796,
+              "supported": true,
+              "ties": 0,
+              "total": 139014,
+              "wins": 249
+            },
+            "last": {
+              "adverse": false,
+              "gain": 40.1640625,
+              "losses": 16,
+              "n": 256,
+              "se": 2.245082826103107,
+              "squares": 742004,
+              "supported": true,
+              "ties": 1,
+              "total": 10282,
+              "wins": 239
+            },
+            "link_errors": {
+              "adverse": false,
+              "gain": 30.6171875,
+              "losses": 0,
+              "n": 256,
+              "se": 0.9406115388506538,
+              "squares": 297734,
+              "supported": true,
+              "ties": 0,
+              "total": 7838,
+              "wins": 256
+            }
+          },
+          "parity": {
+            "errors": {
+              "adverse": false,
+              "gain": 127.5078125,
+              "losses": 46,
+              "n": 256,
+              "se": 10.224062999680253,
+              "squares": 10985924,
+              "supported": true,
+              "ties": 4,
+              "total": 32642,
+              "wins": 206
+            },
+            "last": {
+              "adverse": false,
+              "gain": 10.6015625,
+              "losses": 62,
+              "n": 256,
+              "se": 1.0329687798911347,
+              "squares": 98428,
+              "supported": true,
+              "ties": 14,
+              "total": 2714,
+              "wins": 180
+            },
+            "link_errors": {
+              "adverse": false,
+              "gain": 6.1796875,
+              "losses": 22,
+              "n": 256,
+              "se": 0.3190666529563988,
+              "squares": 16422,
+              "supported": true,
+              "ties": 6,
+              "total": 1582,
+              "wins": 228
+            }
+          },
+          "parity_vertical": {
+            "errors": {
+              "adverse": false,
+              "gain": 130.046875,
+              "losses": 45,
+              "n": 256,
+              "se": 10.444706944092685,
+              "squares": 11451040,
+              "supported": true,
+              "ties": 5,
+              "total": 33292,
+              "wins": 206
+            },
+            "last": {
+              "adverse": false,
+              "gain": 10.7421875,
+              "losses": 62,
+              "n": 256,
+              "se": 1.0704287810743545,
+              "squares": 104340,
+              "supported": true,
+              "ties": 14,
+              "total": 2750,
+              "wins": 180
+            },
+            "link_errors": {
+              "adverse": false,
+              "gain": 6.3203125,
+              "losses": 21,
+              "n": 256,
+              "se": 0.3219344099702868,
+              "squares": 16992,
+              "supported": true,
+              "ties": 6,
+              "total": 1618,
+              "wins": 229
+            }
+          },
+          "separated": {
+            "errors": {
+              "adverse": false,
+              "gain": 69.0703125,
+              "losses": 70,
+              "n": 256,
+              "se": 8.141095232998708,
+              "squares": 5547892,
+              "supported": true,
+              "ties": 14,
+              "total": 17682,
+              "wins": 172
+            },
+            "last": {
+              "adverse": false,
+              "gain": 5.546875,
+              "losses": 70,
+              "n": 256,
+              "se": 0.8183278688393287,
+              "squares": 51592,
+              "supported": true,
+              "ties": 27,
+              "total": 1420,
+              "wins": 159
+            },
+            "link_errors": {
+              "adverse": false,
+              "gain": 3.09375,
+              "losses": 44,
+              "n": 256,
+              "se": 0.27424556719744986,
+              "squares": 7360,
+              "supported": true,
+              "ties": 25,
+              "total": 792,
+              "wins": 187
+            }
+          },
+          "separated_vs_parity": {
+            "errors": {
+              "adverse": false,
+              "gain": 58.4375,
+              "losses": 90,
+              "n": 256,
+              "se": 9.288267920117418,
+              "squares": 6506056,
+              "supported": true,
+              "ties": 4,
+              "total": 14960,
+              "wins": 162
+            }
+          },
+          "vertical_only": {
+            "errors": {
+              "adverse": false,
+              "gain": 128.9921875,
+              "losses": 45,
+              "n": 256,
+              "se": 10.469007704155445,
+              "squares": 11414276,
+              "supported": true,
+              "ties": 6,
+              "total": 33022,
+              "wins": 205
+            }
+          },
+          "vote": {
+            "errors": {
+              "adverse": false,
+              "gain": 595.671875,
+              "losses": 3,
+              "n": 256,
+              "se": 21.30419143920675,
+              "squares": 120463736,
+              "supported": true,
+              "ties": 0,
+              "total": 152492,
+              "wins": 253
+            },
+            "last": {
+              "adverse": false,
+              "gain": 42.578125,
+              "losses": 12,
+              "n": 256,
+              "se": 2.065718809978626,
+              "squares": 742664,
+              "supported": true,
+              "ties": 3,
+              "total": 10900,
+              "wins": 241
+            },
+            "link_errors": {
+              "adverse": false,
+              "gain": 34.67578125,
+              "losses": 0,
+              "n": 256,
+              "se": 0.8172100456038681,
+              "squares": 351413,
+              "supported": true,
+              "ties": 0,
+              "total": 8877,
+              "wins": 256
+            }
+          },
+          "vote_coupled": {
+            "errors": {
+              "adverse": false,
+              "gain": 177.1328125,
+              "losses": 40,
+              "n": 256,
+              "se": 11.288357460682942,
+              "squares": 16350700,
+              "supported": true,
+              "ties": 3,
+              "total": 45346,
+              "wins": 213
+            },
+            "last": {
+              "adverse": false,
+              "gain": 13.78125,
+              "losses": 51,
+              "n": 256,
+              "se": 1.1333010060628805,
+              "squares": 132464,
+              "supported": true,
+              "ties": 9,
+              "total": 3528,
+              "wins": 196
+            },
+            "link_errors": {
+              "adverse": false,
+              "gain": 9.43359375,
+              "losses": 14,
+              "n": 256,
+              "se": 0.4001545177531777,
+              "squares": 33235,
+              "supported": true,
+              "ties": 7,
+              "total": 2415,
+              "wins": 235
+            }
+          }
+        },
+        "digest": "761fb3ad31a6bac1a297f8261f137faa61400e0b661412bd7a36d5478e98ae1b",
+        "geometry": {
+          "count": {
+            "adjacent_pairs": 0,
+            "mixed_lines": 0,
+            "same_as_forest": 0,
+            "utility": 0,
+            "vertical": 0
+          },
+          "forest": {
+            "adjacent_pairs": 7233,
+            "mixed_lines": 5685,
+            "same_as_forest": 256,
+            "utility": 81022027,
+            "vertical": 223
+          },
+          "forest_vertical": {
+            "adjacent_pairs": 7215,
+            "mixed_lines": 5677,
+            "same_as_forest": 223,
+            "utility": 80935582,
+            "vertical": 256
+          },
+          "parity": {
+            "adjacent_pairs": 0,
+            "mixed_lines": 0,
+            "same_as_forest": 0,
+            "utility": 63362711,
+            "vertical": 220
+          },
+          "parity_vertical": {
+            "adjacent_pairs": 0,
+            "mixed_lines": 0,
+            "same_as_forest": 0,
+            "utility": 63090653,
+            "vertical": 256
+          },
+          "separated": {
+            "adjacent_pairs": 0,
+            "mixed_lines": 4764,
+            "same_as_forest": 0,
+            "utility": 72929729,
+            "vertical": 224
+          },
+          "vote": {
+            "adjacent_pairs": 0,
+            "mixed_lines": 0,
+            "same_as_forest": 0,
+            "utility": 125091596,
+            "vertical": 228
+          }
+        },
+        "totals": {
+          "count": {
+            "errors": 277424,
+            "first_hit": 49334,
+            "first_union": 52620,
+            "last": 23372,
+            "link_errors": 13259,
+            "path": 1
+          },
+          "forest": {
+            "errors": 174950,
+            "first_hit": 50041,
+            "first_union": 51769,
+            "last": 16284,
+            "link_errors": 6388,
+            "path": 35
+          },
+          "forest_direct": {
+            "errors": 299102,
+            "first_hit": 49301,
+            "first_union": 52625,
+            "last": 25554,
+            "link_errors": 13088,
+            "path": 0
+          },
+          "forest_vertical": {
+            "errors": 175220,
+            "first_hit": 50039,
+            "first_union": 51775,
+            "last": 16332,
+            "link_errors": 6396,
+            "path": 32
+          },
+          "forest_vote": {
+            "errors": 313964,
+            "first_hit": 49219,
+            "first_union": 52737,
+            "last": 26566,
+            "link_errors": 14226,
+            "path": 0
+          },
+          "parity": {
+            "errors": 207592,
+            "first_hit": 49871,
+            "first_union": 51957,
+            "last": 18998,
+            "link_errors": 7970,
+            "path": 5
+          },
+          "parity_vertical": {
+            "errors": 208242,
+            "first_hit": 49876,
+            "first_union": 51972,
+            "last": 19034,
+            "link_errors": 8006,
+            "path": 5
+          },
+          "separated": {
+            "errors": 192632,
+            "first_hit": 49959,
+            "first_union": 51847,
+            "last": 17704,
+            "link_errors": 7180,
+            "path": 11
+          },
+          "vote": {
+            "errors": 327442,
+            "first_hit": 48993,
+            "first_union": 52965,
+            "last": 27184,
+            "link_errors": 15265,
+            "path": 0
+          },
+          "vote_coupled": {
+            "errors": 220296,
+            "first_hit": 49734,
+            "first_union": 52046,
+            "last": 19812,
+            "link_errors": 8803,
+            "path": 4
+          }
+        },
+        "worlds": 256
+      },
+      "stress": {
+        "contrasts": {
+          "count": {
+            "errors": {
+              "adverse": false,
+              "gain": 439.2109375,
+              "losses": 10,
+              "n": 256,
+              "se": 15.923355704241748,
+              "squares": 65935956,
+              "supported": true,
+              "ties": 1,
+              "total": 112438,
+              "wins": 245
+            },
+            "last": {
+              "adverse": false,
+              "gain": 31.2109375,
+              "losses": 16,
+              "n": 256,
+              "se": 1.3262792646082422,
+              "squares": 364204,
+              "supported": true,
+              "ties": 2,
+              "total": 7990,
+              "wins": 238
+            },
+            "link_errors": {
+              "adverse": false,
+              "gain": 24.95703125,
+              "losses": 0,
+              "n": 256,
+              "se": 0.47929762719770147,
+              "squares": 174447,
+              "supported": true,
+              "ties": 0,
+              "total": 6389,
+              "wins": 256
+            }
+          },
+          "forest_direct": {
+            "errors": {
+              "adverse": false,
+              "gain": 507.796875,
+              "losses": 2,
+              "n": 256,
+              "se": 12.86161106461355,
+              "squares": 76810248,
+              "supported": true,
+              "ties": 0,
+              "total": 129996,
+              "wins": 254
+            },
+            "last": {
+              "adverse": false,
+              "gain": 37.375,
+              "losses": 4,
+              "n": 256,
+              "se": 1.1281003032167163,
+              "squares": 440680,
+              "supported": true,
+              "ties": 1,
+              "total": 9568,
+              "wins": 251
+            },
+            "link_errors": {
+              "adverse": false,
+              "gain": 27.15625,
+              "losses": 0,
+              "n": 256,
+              "se": 0.5321431361973589,
+              "squares": 207276,
+              "supported": true,
+              "ties": 0,
+              "total": 6952,
+              "wins": 256
+            }
+          },
+          "forest_vertical": {
+            "errors": {
+              "adverse": false,
+              "gain": -0.25,
+              "losses": 1,
+              "n": 256,
+              "se": 0.25,
+              "squares": 4096,
+              "supported": false,
+              "ties": 255,
+              "total": -64,
+              "wins": 0
+            },
+            "last": {
+              "adverse": false,
+              "gain": 0.0078125,
+              "losses": 0,
+              "n": 256,
+              "se": 0.0078125,
+              "squares": 4,
+              "supported": false,
+              "ties": 255,
+              "total": 2,
+              "wins": 1
+            },
+            "link_errors": {
+              "adverse": false,
+              "gain": -0.02734375,
+              "losses": 1,
+              "n": 256,
+              "se": 0.02734375,
+              "squares": 49,
+              "supported": false,
+              "ties": 255,
+              "total": -7,
+              "wins": 0
+            }
+          },
+          "forest_vote": {
+            "errors": {
+              "adverse": false,
+              "gain": 554.140625,
+              "losses": 2,
+              "n": 256,
+              "se": 13.169471191701524,
+              "squares": 89932224,
+              "supported": true,
+              "ties": 0,
+              "total": 141860,
+              "wins": 254
+            },
+            "last": {
+              "adverse": false,
+              "gain": 39.5390625,
+              "losses": 5,
+              "n": 256,
+              "se": 1.188471025690677,
+              "squares": 492420,
+              "supported": true,
+              "ties": 0,
+              "total": 10122,
+              "wins": 251
+            },
+            "link_errors": {
+              "adverse": false,
+              "gain": 30.95703125,
+              "losses": 0,
+              "n": 256,
+              "se": 0.5571027466628643,
+              "squares": 265595,
+              "supported": true,
+              "ties": 0,
+              "total": 7925,
+              "wins": 256
+            }
+          },
+          "parity": {
+            "errors": {
+              "adverse": false,
+              "gain": 141.8828125,
+              "losses": 36,
+              "n": 256,
+              "se": 9.639933414888798,
+              "squares": 11219828,
+              "supported": true,
+              "ties": 0,
+              "total": 36322,
+              "wins": 220
+            },
+            "last": {
+              "adverse": false,
+              "gain": 11.2109375,
+              "losses": 48,
+              "n": 256,
+              "se": 0.9603395138425923,
+              "squares": 92380,
+              "supported": true,
+              "ties": 8,
+              "total": 2870,
+              "wins": 200
+            },
+            "link_errors": {
+              "adverse": false,
+              "gain": 6.61328125,
+              "losses": 21,
+              "n": 256,
+              "se": 0.32252818608185047,
+              "squares": 17987,
+              "supported": true,
+              "ties": 12,
+              "total": 1693,
+              "wins": 223
+            }
+          },
+          "parity_vertical": {
+            "errors": {
+              "adverse": false,
+              "gain": 141.8828125,
+              "losses": 36,
+              "n": 256,
+              "se": 9.639933414888798,
+              "squares": 11219828,
+              "supported": true,
+              "ties": 0,
+              "total": 36322,
+              "wins": 220
+            },
+            "last": {
+              "adverse": false,
+              "gain": 11.2109375,
+              "losses": 48,
+              "n": 256,
+              "se": 0.9603395138425923,
+              "squares": 92380,
+              "supported": true,
+              "ties": 8,
+              "total": 2870,
+              "wins": 200
+            },
+            "link_errors": {
+              "adverse": false,
+              "gain": 6.61328125,
+              "losses": 21,
+              "n": 256,
+              "se": 0.32252818608185047,
+              "squares": 17987,
+              "supported": true,
+              "ties": 12,
+              "total": 1693,
+              "wins": 223
+            }
+          },
+          "separated": {
+            "errors": {
+              "adverse": false,
+              "gain": 84.703125,
+              "losses": 64,
+              "n": 256,
+              "se": 7.569159721083448,
+              "squares": 5576736,
+              "supported": true,
+              "ties": 2,
+              "total": 21684,
+              "wins": 190
+            },
+            "last": {
+              "adverse": false,
+              "gain": 7.1171875,
+              "losses": 69,
+              "n": 256,
+              "se": 0.7483282468664475,
+              "squares": 49524,
+              "supported": true,
+              "ties": 12,
+              "total": 1822,
+              "wins": 175
+            },
+            "link_errors": {
+              "adverse": false,
+              "gain": 3.40234375,
+              "losses": 37,
+              "n": 256,
+              "se": 0.24453457798587333,
+              "squares": 6867,
+              "supported": true,
+              "ties": 12,
+              "total": 871,
+              "wins": 207
+            }
+          },
+          "separated_vs_parity": {
+            "errors": {
+              "adverse": false,
+              "gain": 57.1796875,
+              "losses": 87,
+              "n": 256,
+              "se": 9.508857885357777,
+              "squares": 6739508,
+              "supported": true,
+              "ties": 0,
+              "total": 14638,
+              "wins": 169
+            }
+          },
+          "vertical_only": {
+            "errors": {
+              "adverse": false,
+              "gain": 142.1328125,
+              "losses": 36,
+              "n": 256,
+              "se": 9.62996075080875,
+              "squares": 11225460,
+              "supported": true,
+              "ties": 0,
+              "total": 36386,
+              "wins": 220
+            }
+          },
+          "vote": {
+            "errors": {
+              "adverse": false,
+              "gain": 624.7734375,
+              "losses": 0,
+              "n": 256,
+              "se": 13.02570684837255,
+              "squares": 111003508,
+              "supported": true,
+              "ties": 0,
+              "total": 159942,
+              "wins": 256
+            },
+            "last": {
+              "adverse": false,
+              "gain": 44.28125,
+              "losses": 3,
+              "n": 256,
+              "se": 1.2391919385386656,
+              "squares": 602216,
+              "supported": true,
+              "ties": 0,
+              "total": 11336,
+              "wins": 253
+            },
+            "link_errors": {
+              "adverse": false,
+              "gain": 36.33203125,
+              "losses": 0,
+              "n": 256,
+              "se": 0.6256464468585741,
+              "squares": 363477,
+              "supported": true,
+              "ties": 0,
+              "total": 9301,
+              "wins": 256
+            }
+          },
+          "vote_coupled": {
+            "errors": {
+              "adverse": false,
+              "gain": 197.96875,
+              "losses": 29,
+              "n": 256,
+              "se": 10.372586943276655,
+              "squares": 17056568,
+              "supported": true,
+              "ties": 0,
+              "total": 50680,
+              "wins": 227
+            },
+            "last": {
+              "adverse": false,
+              "gain": 15.796875,
+              "losses": 41,
+              "n": 256,
+              "se": 1.046567667794137,
+              "squares": 135384,
+              "supported": true,
+              "ties": 5,
+              "total": 4044,
+              "wins": 210
+            },
+            "link_errors": {
+              "adverse": false,
+              "gain": 9.609375,
+              "losses": 5,
+              "n": 256,
+              "se": 0.35534559046682385,
+              "squares": 31882,
+              "supported": true,
+              "ties": 4,
+              "total": 2460,
+              "wins": 247
+            }
+          }
+        },
+        "digest": "bf368d138feaee2cc75a04eb64a1fc0469466f3a8385c3854319c3d6dbc71dc5",
+        "geometry": {
+          "count": {
+            "adjacent_pairs": 0,
+            "mixed_lines": 0,
+            "same_as_forest": 0,
+            "utility": 0,
+            "vertical": 0
+          },
+          "forest": {
+            "adjacent_pairs": 8430,
+            "mixed_lines": 5937,
+            "same_as_forest": 256,
+            "utility": 83577514,
+            "vertical": 255
+          },
+          "forest_vertical": {
+            "adjacent_pairs": 8429,
+            "mixed_lines": 5936,
+            "same_as_forest": 255,
+            "utility": 83572647,
+            "vertical": 256
+          },
+          "parity": {
+            "adjacent_pairs": 0,
+            "mixed_lines": 0,
+            "same_as_forest": 0,
+            "utility": 63832093,
+            "vertical": 256
+          },
+          "parity_vertical": {
+            "adjacent_pairs": 0,
+            "mixed_lines": 0,
+            "same_as_forest": 0,
+            "utility": 63832093,
+            "vertical": 256
+          },
+          "separated": {
+            "adjacent_pairs": 0,
+            "mixed_lines": 5046,
+            "same_as_forest": 0,
+            "utility": 73680016,
+            "vertical": 256
+          },
+          "vote": {
+            "adjacent_pairs": 0,
+            "mixed_lines": 0,
+            "same_as_forest": 0,
+            "utility": 122760298,
+            "vertical": 248
+          }
+        },
+        "totals": {
+          "count": {
+            "errors": 257248,
+            "first_hit": 49643,
+            "first_union": 52569,
+            "last": 22724,
+            "link_errors": 11295,
+            "path": 0
+          },
+          "forest": {
+            "errors": 144810,
+            "first_hit": 50322,
+            "first_union": 51648,
+            "last": 14734,
+            "link_errors": 4906,
+            "path": 0
+          },
+          "forest_direct": {
+            "errors": 274806,
+            "first_hit": 49533,
+            "first_union": 52593,
+            "last": 24302,
+            "link_errors": 11858,
+            "path": 0
+          },
+          "forest_vertical": {
+            "errors": 144746,
+            "first_hit": 50330,
+            "first_union": 51640,
+            "last": 14736,
+            "link_errors": 4899,
+            "path": 0
+          },
+          "forest_vote": {
+            "errors": 286670,
+            "first_hit": 49375,
+            "first_union": 52689,
+            "last": 24856,
+            "link_errors": 12831,
+            "path": 0
+          },
+          "parity": {
+            "errors": 181132,
+            "first_hit": 50131,
+            "first_union": 51907,
+            "last": 17604,
+            "link_errors": 6599,
+            "path": 0
+          },
+          "parity_vertical": {
+            "errors": 181132,
+            "first_hit": 50131,
+            "first_union": 51907,
+            "last": 17604,
+            "link_errors": 6599,
+            "path": 0
+          },
+          "separated": {
+            "errors": 166494,
+            "first_hit": 50272,
+            "first_union": 51790,
+            "last": 16556,
+            "link_errors": 5777,
+            "path": 0
+          },
+          "vote": {
+            "errors": 304752,
+            "first_hit": 49327,
+            "first_union": 52789,
+            "last": 26070,
+            "link_errors": 14207,
+            "path": 0
+          },
+          "vote_coupled": {
+            "errors": 195490,
+            "first_hit": 50098,
+            "first_union": 51968,
+            "last": 18778,
+            "link_errors": 7366,
+            "path": 0
+          }
+        },
+        "worlds": 256
+      }
+    }
+  },
+  "sha256": "8f7a6d9b6c4f107715331a4618e3610e6d2faacbde864d6ed3077aba39b56ec5",
+  "study": 130
+}
