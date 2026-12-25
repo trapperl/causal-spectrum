@@ -1,0 +1,31 @@
+{
+  "cpu_limit_ns": 2500000000,
+  "development": true,
+  "rows": [
+    {
+      "boards": 5,
+      "plans": {
+        "connect": {
+          "commands": "00101111010011101001110111010111",
+          "distance": 0,
+          "graph_steps": 921276,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "11011111010011010010011011110111",
+          "distance": 108,
+          "graph_steps": 926,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "11011111010011010010011011110111",
+          "distance": 108,
+          "graph_steps": 3548,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 240001,
+      "shared": true
+    }
+  ]
+}

@@ -11,6 +11,7 @@ import numpy as np
 
 import read130
 import spectrum_plan
+import spectrum_refine
 import world126
 
 N = 24
@@ -76,6 +77,11 @@ class Snapshot:
 
     def plan(self, start, goal, steps, width=16):
         return spectrum_plan.plan(self.links, _board(start), _board(goal), steps, width)
+
+    def search(self, start, goal, steps, width=16, retries=1):
+        """Yield the first plan, then successive incumbents. Stop consuming at any point."""
+        return spectrum_refine.search(self.links, _board(start), _board(goal), steps,
+                                      width=width, retries=retries)
 
 
 class World:

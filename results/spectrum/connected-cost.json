@@ -1,0 +1,39 @@
+{
+  "cpu_ns": [
+    {
+      "connect": 1459584521,
+      "original": 328385836,
+      "wider": 1623187939
+    }
+  ],
+  "numpy": "2.3.5",
+  "peak_kib": 91032,
+  "python": "3.12.16",
+  "summary": {
+    "connect": {
+      "endpoint_errors": 0,
+      "exact": 1,
+      "graph_steps": 921276,
+      "late": 0,
+      "missing": 0,
+      "total_cpu_ns": 1459584521
+    },
+    "original": {
+      "endpoint_errors": 108,
+      "exact": 0,
+      "graph_steps": 926,
+      "late": 0,
+      "missing": 0,
+      "total_cpu_ns": 328385836
+    },
+    "wider": {
+      "endpoint_errors": 108,
+      "exact": 0,
+      "graph_steps": 3548,
+      "late": 0,
+      "missing": 0,
+      "total_cpu_ns": 1623187939
+    }
+  },
+  "system": "Linux"
+}
