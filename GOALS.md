@@ -46,7 +46,7 @@ Let the model propose its own shortcuts for prediction, inference or planning. C
 
 Compress learned knowledge, update only the parts that need to change and make decisions reproducible. Count the full cost of the graph, link tables, skill modules, memory, interpreter and search workspace. Track time, peak RAM and energy where measurable. Preserve enough evidence to replay a decision and explain why it changed.
 
-## Where the evidence stands after experiment 136
+## Where the evidence stands after experiment 137
 
 The three headline goals remain open. The current results come from controlled tasks. They give us concrete starting points for the next tests.
 
@@ -70,6 +70,7 @@ The three headline goals remain open. The current results come from controlled t
 | [134](results/134-adaptive/report.md) used observed agreement to switch between uncertainty and influence. It kept all 1,501 perfect familiar paths from the uncertainty baseline and lowered errors by 2.37% on familiar and 1.74% on transfer worlds. | The rule skipped simulations on 25.3% of familiar worlds. Unanimity missed 81.0% of single exceptions before the extra question. Can the model retain global evidence while allowing a local exception? |
 | [135](results/135-exceptions/report.md) kept a general rule with sparse exceptions, lowering errors by 40.23% on single exceptions and 15.06% on scattered ones. A compact patch of the same 36 exceptions increased errors by 2.90% versus 134, missing the 1% cap. | Evidence for goals 6 and 7 is conditional on supplied geometry. A secondary fallback reused 134 on clustered evidence. Will it preserve accuracy on irregular patches, stripes and multiple small regions? |
 | [136](results/136-selector/report.md) trained a small integer selector on 8,192 worlds. It did not beat the stronger fixed decoder on either primary stream. A separate learned allocation of 24 fifth observations per 32 worlds outperformed a matched random allocation on five streams by more than two paired standard errors. | Goals 5, 6 and 8 remain open. Is the value of another observation predictable beyond simple uncertainty and disagreement? On new shapes even a perfect switch could save only 0.524 errors per world over 134. |
+| [137](results/137-allocation/report.md) allocated the same number of observations on 28,672 fresh CPU worlds. The 136 ranking saved 3.19% versus disagreement in mixed groups and 0.11% within families. Only 8 of 14 checks passed. | Goals 6 and 8 gained evidence in mixed groups. At all three budgets the learner had fewer perfect paths than disagreement. Can the value of learning about a second direction improve the ranking? |
 | [123's integer stopping rule](results/123-outcomes/math.md) agreed with exact rational arithmetic on all 1,344 training decisions. The weights and three distinct threshold tables would take 160 bytes packed. | Projections and loss calculations still use floating point. Test the full search with integer probabilities, check for overflows and measure total memory. |
 | The [CPU studies](binary/ROUTES.md) reused a 74-byte prediction graph. The [122 ranking module](results/122-retain/math.md) uses floating-point coefficients and calculations. | The graph size excludes routing, memory and search. We still need an end-to-end integer implementation and a matched transformer comparison. |
 

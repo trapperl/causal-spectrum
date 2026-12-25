@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="702" viewBox="0 0 1160 702" role="img" aria-labelledby="title desc">
+<title id="title">Learned allocation passed 8 of 14 checks</title>
+<desc id="desc">Within families, uncertainty, 2.98 ± 1.13 errors saved, miss. Within families, disagreement, 0.85 ± 1.04 errors saved, miss. Within families, influence, 1.74 ± 1.16 errors saved, miss. Within families, proposed board uncertainty, 2.31 ± 1.18 errors saved, miss. Within families, proposed board disagreement, 6.94 ± 1.10 errors saved, miss. Within families, proposed board influence, 1.80 ± 1.22 errors saved, miss. Within families, random, 17.90 ± 1.04 errors saved, pass. Mixed families, uncertainty, 33.17 ± 3.52 errors saved, pass. Mixed families, disagreement, 24.96 ± 3.29 errors saved, pass. Mixed families, influence, 33.07 ± 3.47 errors saved, pass. Mixed families, proposed board uncertainty, 33.62 ± 3.36 errors saved, pass. Mixed families, proposed board disagreement, 27.49 ± 3.46 errors saved, pass. Mixed families, proposed board influence, 33.23 ± 3.32 errors saved, pass. Mixed families, random, 37.48 ± 2.35 errors saved, pass.</desc>
+<rect width="1160" height="702" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="32.0" y="35" font-size="15" fill="#006b68" font-weight="700" text-anchor="start">CAUSAL SPECTRUM     /     137     /     FIFTH OBSERVATION</text>
+<text x="32.0" y="82" font-size="36" fill="#142e43" font-weight="700" text-anchor="start">Learned allocation passed 8 of 14 checks</text>
+<text x="32.0" y="118" font-size="18" fill="#496277" font-weight="400" text-anchor="start">Errors saved per world versus each alternative, averaged over budgets of 8, 16 and 24 observations per 32 worlds.</text>
+<line x1="34.0" y1="156" x2="74.0" y2="156" stroke="#142e43" stroke-width="2"/>
+<line x1="34.0" y1="151" x2="34.0" y2="161" stroke="#142e43" stroke-width="2"/>
+<line x1="74.0" y1="151" x2="74.0" y2="161" stroke="#142e43" stroke-width="2"/>
+<circle cx="54.0" cy="156" r="4" fill="#142e43"/>
+<text x="87.0" y="162" font-size="17" fill="#496277" font-weight="400" text-anchor="start">Mean gain ± 2 paired standard errors</text>
+<line x1="442.0" y1="146" x2="442.0" y2="166" stroke="#345ac4" stroke-width="3"/>
+<text x="455.0" y="162" font-size="17" fill="#496277" font-weight="400" text-anchor="start">1% of the alternative’s error</text>
+<text x="1128.0" y="162" font-size="17" fill="#142e43" font-weight="700" text-anchor="end">Positive gains favor the learner</text>
+<line x1="32.0" y1="185" x2="1128.0" y2="185" stroke="#ccdbe2" stroke-width="1"/>
+<text x="32.0" y="222" font-size="21" fill="#142e43" font-weight="700" text-anchor="start">Alternative</text>
+<text x="32.0" y="284" font-size="16" fill="#496277" font-weight="700" text-anchor="start">All unknown signs</text>
+<text x="32.0" y="438" font-size="16" fill="#496277" font-weight="700" text-anchor="start">Proposed board</text>
+<line x1="32.0" y1="559" x2="1128.0" y2="559" stroke="#ccdbe2" stroke-width="1"/>
+<text x="32.0" y="317" font-size="18" fill="#142e43" font-weight="400" text-anchor="start">Uncertainty</text>
+<text x="32.0" y="356" font-size="18" fill="#142e43" font-weight="400" text-anchor="start">Disagreement</text>
+<text x="32.0" y="395" font-size="18" fill="#142e43" font-weight="400" text-anchor="start">Influence</text>
+<text x="32.0" y="471" font-size="18" fill="#142e43" font-weight="400" text-anchor="start">Uncertainty</text>
+<text x="32.0" y="510" font-size="18" fill="#142e43" font-weight="400" text-anchor="start">Disagreement</text>
+<text x="32.0" y="549" font-size="18" fill="#142e43" font-weight="400" text-anchor="start">Influence</text>
+<text x="32.0" y="592" font-size="18" fill="#142e43" font-weight="400" text-anchor="start">Random</text>
+<text x="245.0" y="222" font-size="21" fill="#142e43" font-weight="700" text-anchor="start">Within families</text>
+<text x="598.0" y="256" font-size="16" fill="#496277" font-weight="700" text-anchor="end">Gain</text>
+<text x="663.0" y="256" font-size="16" fill="#496277" font-weight="700" text-anchor="end">Check</text>
+<text x="257.0" y="256" font-size="16" fill="#496277" font-weight="400" text-anchor="middle">0</text>
+<line x1="257.0" y1="270" x2="257.0" y2="603" stroke="#8ea3b1" stroke-width="2"/>
+<text x="317.3" y="256" font-size="16" fill="#496277" font-weight="400" text-anchor="middle">10</text>
+<line x1="317.3" y1="270" x2="317.3" y2="603" stroke="#e2eaf0" stroke-width="1"/>
+<text x="377.5" y="256" font-size="16" fill="#496277" font-weight="400" text-anchor="middle">20</text>
+<line x1="377.5" y1="270" x2="377.5" y2="603" stroke="#e2eaf0" stroke-width="1"/>
+<text x="437.7" y="256" font-size="16" fill="#496277" font-weight="400" text-anchor="middle">30</text>
+<line x1="437.7" y1="270" x2="437.7" y2="603" stroke="#e2eaf0" stroke-width="1"/>
+<text x="498.0" y="256" font-size="16" fill="#496277" font-weight="400" text-anchor="middle">40</text>
+<line x1="498.0" y1="270" x2="498.0" y2="603" stroke="#e2eaf0" stroke-width="1"/>
+<line x1="303.9" y1="299" x2="303.9" y2="323" stroke="#345ac4" stroke-width="3"/>
+<line x1="268.2" y1="311" x2="281.8" y2="311" stroke="#b34006" stroke-width="2"/>
+<line x1="268.2" y1="306" x2="268.2" y2="316" stroke="#b34006" stroke-width="2"/>
+<line x1="281.8" y1="306" x2="281.8" y2="316" stroke="#b34006" stroke-width="2"/>
+<circle cx="275.0" cy="311" r="4" fill="#b34006"/>
+<text x="598.0" y="317" font-size="17" fill="#142e43" font-weight="400" text-anchor="end">+0.38%</text>
+<text x="663.0" y="317" font-size="17" fill="#b34006" font-weight="700" text-anchor="end">Miss</text>
+<line x1="303.7" y1="338" x2="303.7" y2="362" stroke="#345ac4" stroke-width="3"/>
+<line x1="255.9" y1="350" x2="268.4" y2="350" stroke="#b34006" stroke-width="2"/>
+<line x1="255.9" y1="345" x2="255.9" y2="355" stroke="#b34006" stroke-width="2"/>
+<line x1="268.4" y1="345" x2="268.4" y2="355" stroke="#b34006" stroke-width="2"/>
+<circle cx="262.2" cy="350" r="4" fill="#b34006"/>
+<text x="598.0" y="356" font-size="17" fill="#142e43" font-weight="400" text-anchor="end">+0.11%</text>
+<text x="663.0" y="356" font-size="17" fill="#b34006" font-weight="700" text-anchor="end">Miss</text>
+<line x1="303.8" y1="377" x2="303.8" y2="401" stroke="#345ac4" stroke-width="3"/>
+<line x1="260.5" y1="389" x2="274.5" y2="389" stroke="#b34006" stroke-width="2"/>
+<line x1="260.5" y1="384" x2="260.5" y2="394" stroke="#b34006" stroke-width="2"/>
+<line x1="274.5" y1="384" x2="274.5" y2="394" stroke="#b34006" stroke-width="2"/>
+<circle cx="267.5" cy="389" r="4" fill="#b34006"/>
+<text x="598.0" y="395" font-size="17" fill="#142e43" font-weight="400" text-anchor="end">+0.22%</text>
+<text x="663.0" y="395" font-size="17" fill="#b34006" font-weight="700" text-anchor="end">Miss</text>
+<line x1="303.8" y1="453" x2="303.8" y2="477" stroke="#345ac4" stroke-width="3"/>
+<line x1="263.9" y1="465" x2="278.1" y2="465" stroke="#b34006" stroke-width="2"/>
+<line x1="263.9" y1="460" x2="263.9" y2="470" stroke="#b34006" stroke-width="2"/>
+<line x1="278.1" y1="460" x2="278.1" y2="470" stroke="#b34006" stroke-width="2"/>
+<circle cx="271.0" cy="465" r="4" fill="#b34006"/>
+<text x="598.0" y="471" font-size="17" fill="#142e43" font-weight="400" text-anchor="end">+0.30%</text>
+<text x="663.0" y="471" font-size="17" fill="#b34006" font-weight="700" text-anchor="end">Miss</text>
+<line x1="304.1" y1="492" x2="304.1" y2="516" stroke="#345ac4" stroke-width="3"/>
+<line x1="292.3" y1="504" x2="305.5" y2="504" stroke="#b34006" stroke-width="2"/>
+<line x1="292.3" y1="499" x2="292.3" y2="509" stroke="#b34006" stroke-width="2"/>
+<line x1="305.5" y1="499" x2="305.5" y2="509" stroke="#b34006" stroke-width="2"/>
+<circle cx="298.9" cy="504" r="4" fill="#b34006"/>
+<text x="598.0" y="510" font-size="17" fill="#142e43" font-weight="400" text-anchor="end">+0.89%</text>
+<text x="663.0" y="510" font-size="17" fill="#b34006" font-weight="700" text-anchor="end">Miss</text>
+<line x1="303.8" y1="531" x2="303.8" y2="555" stroke="#345ac4" stroke-width="3"/>
+<line x1="260.5" y1="543" x2="275.3" y2="543" stroke="#b34006" stroke-width="2"/>
+<line x1="260.5" y1="538" x2="260.5" y2="548" stroke="#b34006" stroke-width="2"/>
+<line x1="275.3" y1="538" x2="275.3" y2="548" stroke="#b34006" stroke-width="2"/>
+<circle cx="267.9" cy="543" r="4" fill="#b34006"/>
+<text x="598.0" y="549" font-size="17" fill="#142e43" font-weight="400" text-anchor="end">+0.23%</text>
+<text x="663.0" y="549" font-size="17" fill="#b34006" font-weight="700" text-anchor="end">Miss</text>
+<line x1="304.8" y1="574" x2="304.8" y2="598" stroke="#345ac4" stroke-width="3"/>
+<line x1="358.6" y1="586" x2="371.1" y2="586" stroke="#006b68" stroke-width="2"/>
+<line x1="358.6" y1="581" x2="358.6" y2="591" stroke="#006b68" stroke-width="2"/>
+<line x1="371.1" y1="581" x2="371.1" y2="591" stroke="#006b68" stroke-width="2"/>
+<circle cx="364.9" cy="586" r="4" fill="#006b68"/>
+<text x="598.0" y="592" font-size="17" fill="#142e43" font-weight="400" text-anchor="end">+2.26%</text>
+<text x="663.0" y="592" font-size="17" fill="#006b68" font-weight="700" text-anchor="end">Pass</text>
+<text x="710.0" y="222" font-size="21" fill="#142e43" font-weight="700" text-anchor="start">Mixed families</text>
+<text x="1063.0" y="256" font-size="16" fill="#496277" font-weight="700" text-anchor="end">Gain</text>
+<text x="1128.0" y="256" font-size="16" fill="#496277" font-weight="700" text-anchor="end">Check</text>
+<text x="722.0" y="256" font-size="16" fill="#496277" font-weight="400" text-anchor="middle">0</text>
+<line x1="722.0" y1="270" x2="722.0" y2="603" stroke="#8ea3b1" stroke-width="2"/>
+<text x="782.3" y="256" font-size="16" fill="#496277" font-weight="400" text-anchor="middle">10</text>
+<line x1="782.3" y1="270" x2="782.3" y2="603" stroke="#e2eaf0" stroke-width="1"/>
+<text x="842.5" y="256" font-size="16" fill="#496277" font-weight="400" text-anchor="middle">20</text>
+<line x1="842.5" y1="270" x2="842.5" y2="603" stroke="#e2eaf0" stroke-width="1"/>
+<text x="902.7" y="256" font-size="16" fill="#496277" font-weight="400" text-anchor="middle">30</text>
+<line x1="902.7" y1="270" x2="902.7" y2="603" stroke="#e2eaf0" stroke-width="1"/>
+<text x="963.0" y="256" font-size="16" fill="#496277" font-weight="400" text-anchor="middle">40</text>
+<line x1="963.0" y1="270" x2="963.0" y2="603" stroke="#e2eaf0" stroke-width="1"/>
+<line x1="769.7" y1="299" x2="769.7" y2="323" stroke="#345ac4" stroke-width="3"/>
+<line x1="900.7" y1="311" x2="943.0" y2="311" stroke="#006b68" stroke-width="2"/>
+<line x1="900.7" y1="306" x2="900.7" y2="316" stroke="#006b68" stroke-width="2"/>
+<line x1="943.0" y1="306" x2="943.0" y2="316" stroke="#006b68" stroke-width="2"/>
+<circle cx="921.8" cy="311" r="4" fill="#006b68"/>
+<text x="1063.0" y="317" font-size="17" fill="#142e43" font-weight="400" text-anchor="end">+4.19%</text>
+<text x="1128.0" y="317" font-size="17" fill="#006b68" font-weight="700" text-anchor="end">Pass</text>
+<line x1="769.2" y1="338" x2="769.2" y2="362" stroke="#345ac4" stroke-width="3"/>
+<line x1="852.5" y1="350" x2="892.1" y2="350" stroke="#006b68" stroke-width="2"/>
+<line x1="852.5" y1="345" x2="852.5" y2="355" stroke="#006b68" stroke-width="2"/>
+<line x1="892.1" y1="345" x2="892.1" y2="355" stroke="#006b68" stroke-width="2"/>
+<circle cx="872.3" cy="350" r="4" fill="#006b68"/>
+<text x="1063.0" y="356" font-size="17" fill="#142e43" font-weight="400" text-anchor="end">+3.19%</text>
+<text x="1128.0" y="356" font-size="17" fill="#006b68" font-weight="700" text-anchor="end">Pass</text>
+<line x1="769.7" y1="377" x2="769.7" y2="401" stroke="#345ac4" stroke-width="3"/>
+<line x1="900.3" y1="389" x2="942.1" y2="389" stroke="#006b68" stroke-width="2"/>
+<line x1="900.3" y1="384" x2="900.3" y2="394" stroke="#006b68" stroke-width="2"/>
+<line x1="942.1" y1="384" x2="942.1" y2="394" stroke="#006b68" stroke-width="2"/>
+<circle cx="921.2" cy="389" r="4" fill="#006b68"/>
+<text x="1063.0" y="395" font-size="17" fill="#142e43" font-weight="400" text-anchor="end">+4.18%</text>
+<text x="1128.0" y="395" font-size="17" fill="#006b68" font-weight="700" text-anchor="end">Pass</text>
+<line x1="769.7" y1="453" x2="769.7" y2="477" stroke="#345ac4" stroke-width="3"/>
+<line x1="904.3" y1="465" x2="944.7" y2="465" stroke="#006b68" stroke-width="2"/>
+<line x1="904.3" y1="460" x2="904.3" y2="470" stroke="#006b68" stroke-width="2"/>
+<line x1="944.7" y1="460" x2="944.7" y2="470" stroke="#006b68" stroke-width="2"/>
+<circle cx="924.5" cy="465" r="4" fill="#006b68"/>
+<text x="1063.0" y="471" font-size="17" fill="#142e43" font-weight="400" text-anchor="end">+4.25%</text>
+<text x="1128.0" y="471" font-size="17" fill="#006b68" font-weight="700" text-anchor="end">Pass</text>
+<line x1="769.4" y1="492" x2="769.4" y2="516" stroke="#345ac4" stroke-width="3"/>
+<line x1="866.8" y1="504" x2="908.5" y2="504" stroke="#006b68" stroke-width="2"/>
+<line x1="866.8" y1="499" x2="866.8" y2="509" stroke="#006b68" stroke-width="2"/>
+<line x1="908.5" y1="499" x2="908.5" y2="509" stroke="#006b68" stroke-width="2"/>
+<circle cx="887.6" cy="504" r="4" fill="#006b68"/>
+<text x="1063.0" y="510" font-size="17" fill="#142e43" font-weight="400" text-anchor="end">+3.50%</text>
+<text x="1128.0" y="510" font-size="17" fill="#006b68" font-weight="700" text-anchor="end">Pass</text>
+<line x1="769.7" y1="531" x2="769.7" y2="555" stroke="#345ac4" stroke-width="3"/>
+<line x1="902.2" y1="543" x2="942.2" y2="543" stroke="#006b68" stroke-width="2"/>
+<line x1="902.2" y1="538" x2="902.2" y2="548" stroke="#006b68" stroke-width="2"/>
+<line x1="942.2" y1="538" x2="942.2" y2="548" stroke="#006b68" stroke-width="2"/>
+<circle cx="922.2" cy="543" r="4" fill="#006b68"/>
+<text x="1063.0" y="549" font-size="17" fill="#142e43" font-weight="400" text-anchor="end">+4.20%</text>
+<text x="1128.0" y="549" font-size="17" fill="#006b68" font-weight="700" text-anchor="end">Pass</text>
+<line x1="770.0" y1="574" x2="770.0" y2="598" stroke="#345ac4" stroke-width="3"/>
+<line x1="933.6" y1="586" x2="962.0" y2="586" stroke="#006b68" stroke-width="2"/>
+<line x1="933.6" y1="581" x2="933.6" y2="591" stroke="#006b68" stroke-width="2"/>
+<line x1="962.0" y1="581" x2="962.0" y2="591" stroke="#006b68" stroke-width="2"/>
+<circle cx="947.8" cy="586" r="4" fill="#006b68"/>
+<text x="1063.0" y="592" font-size="17" fill="#142e43" font-weight="400" text-anchor="end">+4.71%</text>
+<text x="1128.0" y="592" font-size="17" fill="#006b68" font-weight="700" text-anchor="end">Pass</text>
+<line x1="32.0" y1="617" x2="1128.0" y2="617" stroke="#ccdbe2" stroke-width="1"/>
+<text x="32.0" y="649" font-size="18" fill="#142e43" font-weight="400" text-anchor="start">A check passes when the dot reaches the blue tick and the bar lies entirely to the right of zero.</text>
+<text x="32.0" y="678" font-size="17" fill="#496277" font-weight="400" text-anchor="start">Each setting uses 128 paired blocks. Both settings must pass against all seven alternatives.</text>
+</g>
+</svg>
