@@ -1,0 +1,241 @@
+{
+  "generation": {
+    "data": "duel_tmp/train.npz groups 5408 rows 289364 cpu 305.244985972 wall 306.5335584299992 peak KiB 134192",
+    "valid": "duel_tmp/valid.npz groups 688 rows 37098 cpu 70.828813854 wall 70.90742041399972 peak KiB 49984"
+  },
+  "runs": {
+    "deep-211": {
+      "config": "deep",
+      "cpu_s": 41.33790525,
+      "epochs": [
+        {
+          "first": 3,
+          "groups": 688,
+          "kept_half": 386,
+          "nll": 4.017827987670898
+        },
+        {
+          "first": 298,
+          "groups": 688,
+          "kept_half": 667,
+          "nll": 2.130855083465576,
+          "train_loss": 1.7080355882644653
+        },
+        {
+          "first": 297,
+          "groups": 688,
+          "kept_half": 660,
+          "nll": 2.137531042098999,
+          "train_loss": 1.6004588603973389
+        },
+        {
+          "first": 295,
+          "groups": 688,
+          "kept_half": 663,
+          "nll": 2.1019062995910645,
+          "train_loss": 1.5739034414291382
+        },
+        {
+          "first": 289,
+          "groups": 688,
+          "kept_half": 666,
+          "nll": 2.0868172645568848,
+          "train_loss": 1.5458927154541016
+        },
+        {
+          "first": 288,
+          "groups": 688,
+          "kept_half": 666,
+          "nll": 2.0991029739379883,
+          "train_loss": 1.5206586122512817
+        }
+      ],
+      "parameters": 57937,
+      "peak_kib": 94372,
+      "seed": 211,
+      "selected": 4,
+      "shape": [
+        48,
+        3
+      ],
+      "train_groups": 5408,
+      "train_worlds": 384,
+      "wall_s": 41.51250927399997
+    },
+    "deep-419": {
+      "config": "deep",
+      "cpu_s": 56.032234841000005,
+      "epochs": [
+        {
+          "first": 2,
+          "groups": 688,
+          "kept_half": 159,
+          "nll": 4.406959533691406
+        },
+        {
+          "first": 296,
+          "groups": 688,
+          "kept_half": 666,
+          "nll": 2.1388792991638184,
+          "train_loss": 1.7639546394348145
+        },
+        {
+          "first": 303,
+          "groups": 688,
+          "kept_half": 664,
+          "nll": 2.1159281730651855,
+          "train_loss": 1.5961744785308838
+        },
+        {
+          "first": 293,
+          "groups": 688,
+          "kept_half": 668,
+          "nll": 2.0780951976776123,
+          "train_loss": 1.5697895288467407
+        },
+        {
+          "first": 292,
+          "groups": 688,
+          "kept_half": 669,
+          "nll": 2.086242914199829,
+          "train_loss": 1.546312689781189
+        },
+        {
+          "first": 291,
+          "groups": 688,
+          "kept_half": 670,
+          "nll": 2.08829927444458,
+          "train_loss": 1.5071219205856323
+        }
+      ],
+      "parameters": 57937,
+      "peak_kib": 94112,
+      "seed": 419,
+      "selected": 3,
+      "shape": [
+        48,
+        3
+      ],
+      "train_groups": 5408,
+      "train_worlds": 384,
+      "wall_s": 56.23188259499875
+    },
+    "deep-827": {
+      "config": "deep",
+      "cpu_s": 41.559634658,
+      "epochs": [
+        {
+          "first": 9,
+          "groups": 688,
+          "kept_half": 229,
+          "nll": 4.439975261688232
+        },
+        {
+          "first": 291,
+          "groups": 688,
+          "kept_half": 662,
+          "nll": 2.1451940536499023,
+          "train_loss": 1.7446039915084839
+        },
+        {
+          "first": 296,
+          "groups": 688,
+          "kept_half": 666,
+          "nll": 2.133939027786255,
+          "train_loss": 1.6028410196304321
+        },
+        {
+          "first": 291,
+          "groups": 688,
+          "kept_half": 664,
+          "nll": 2.106755495071411,
+          "train_loss": 1.5827958583831787
+        },
+        {
+          "first": 298,
+          "groups": 688,
+          "kept_half": 668,
+          "nll": 2.0862014293670654,
+          "train_loss": 1.556075096130371
+        },
+        {
+          "first": 297,
+          "groups": 688,
+          "kept_half": 664,
+          "nll": 2.0872812271118164,
+          "train_loss": 1.5225776433944702
+        }
+      ],
+      "parameters": 57937,
+      "peak_kib": 94240,
+      "seed": 827,
+      "selected": 4,
+      "shape": [
+        48,
+        3
+      ],
+      "train_groups": 5408,
+      "train_worlds": 384,
+      "wall_s": 41.696575248000954
+    },
+    "small-211": {
+      "config": "small",
+      "cpu_s": 18.381554232,
+      "epochs": [
+        {
+          "first": 1,
+          "groups": 688,
+          "kept_half": 215,
+          "nll": 4.564725399017334
+        },
+        {
+          "first": 301,
+          "groups": 688,
+          "kept_half": 664,
+          "nll": 2.1268601417541504,
+          "train_loss": 1.7858270406723022
+        },
+        {
+          "first": 293,
+          "groups": 688,
+          "kept_half": 665,
+          "nll": 2.119518995285034,
+          "train_loss": 1.6035019159317017
+        },
+        {
+          "first": 291,
+          "groups": 688,
+          "kept_half": 669,
+          "nll": 2.0896854400634766,
+          "train_loss": 1.5770424604415894
+        },
+        {
+          "first": 291,
+          "groups": 688,
+          "kept_half": 669,
+          "nll": 2.0877199172973633,
+          "train_loss": 1.5569759607315063
+        },
+        {
+          "first": 284,
+          "groups": 688,
+          "kept_half": 665,
+          "nll": 2.0931556224823,
+          "train_loss": 1.53599214553833
+        }
+      ],
+      "parameters": 17921,
+      "peak_kib": 90972,
+      "seed": 211,
+      "selected": 4,
+      "shape": [
+        32,
+        2
+      ],
+      "train_groups": 5408,
+      "train_worlds": 384,
+      "wall_s": 18.537385835999885
+    }
+  },
+  "selected": "deep"
+}

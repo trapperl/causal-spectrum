@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Causal Spectrum · Chess practice</title>
+<style>
+:root{color-scheme:dark;--bg:#0c1520;--panel:#142231;--line:#344659;--ink:#f2f6fa;--dim:#adbdcc;--mint:#77e8cd;--gold:#ffb685;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1170px;margin:auto;padding:20px 30px 32px}
+header,.row,.buttons,.boards,.legend{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{color:var(--mint);font-size:14px;font-weight:700;border-bottom:1px solid var(--line);padding-bottom:15px}
+header svg{vertical-align:middle;margin-right:7px}
+.tag,small,.legend{font:12px/1.45 var(--mono);color:var(--dim)}
+.tag{letter-spacing:.1em;text-transform:uppercase}
+h1{margin:20px 0 0;font-size:clamp(27px,3.8vw,42px);font-weight:610;letter-spacing:-.045em;line-height:1.15}
+p{color:var(--dim);margin:6px 0 18px}
+h2{margin:0;font-size:18px;font-weight:600;letter-spacing:-.025em}
+h3{margin:0;font-weight:600;font-size:16px}
+.grid{display:grid;grid-template-columns:1.9fr 1fr;gap:15px}
+section,aside{background:var(--panel);border-radius:16px;border:1px solid var(--line);padding:18px;min-width:0}
+article{min-width:0;flex:1}
+.boards{align-items:stretch;gap:17px}
+article header{padding:0 0 10px;border:0;color:var(--ink);flex-wrap:wrap;gap:3px 9px}
+article:nth-child(2) header{color:var(--mint)}
+article .score{font:600 14px var(--mono)}
+.board{display:block;width:100%;border-radius:9px}
+.status{font-size:14px;font-weight:600;margin:9px 0 2px}
+.mint{color:var(--mint)}.gold{color:var(--gold)}
+small{display:block}
+input[type=range]{accent-color:var(--mint);width:100%;min-width:0;height:34px;cursor:pointer}
+button{min-height:39px;border:1px solid #40546c;border-radius:8px;background:#223347;color:var(--ink);padding:9px 13px;font:600 14px system-ui;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid white;outline-offset:3px}
+button:disabled{opacity:.4;cursor:default}button:hover:not(:disabled){filter:brightness(1.2)}
+#play,#train{background:var(--mint);color:#0c2930;border-color:var(--mint);min-width:80px}
+.buttons{justify-content:center;gap:6px}
+.controls{border-top:1px solid var(--line);margin-top:15px;padding-top:6px}
+output{font:13px var(--mono);white-space:nowrap}
+aside p,.note{font-size:14px;margin:8px 0}
+.legend{justify-content:flex-start;flex-wrap:wrap;gap:6px 15px;margin:10px 0}
+.legend span{display:flex;align-items:center;gap:6px}
+i{background:currentColor;display:inline-block;height:8px;width:12px;border-radius:2px}
+#checkpoints{display:grid;gap:4px}
+.pick{background:#101d2c;border:1px solid transparent;display:grid;grid-template-columns:42px 1fr 64px;gap:9px;text-align:right;align-items:center;width:100%;padding:5px 8px;font:13px var(--mono)}
+.pick[aria-pressed=true]{border-color:var(--mint);background:#203c41}
+.track{display:grid;gap:4px}.track i{height:7px}
+.counts{display:flex;justify-content:space-between;gap:6px}
+.summary{margin-top:13px;padding-top:12px;border-top:1px solid var(--line);font-size:14px}
+.footer{padding-top:19px;font-size:14px}
+.footer p{margin:6px 0}
+[hidden]{display:none!important}
+.tabs,.options,.pickpos{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tabs{margin:0 0 16px}.tabs button{font-size:14px}
+.tabs button[aria-pressed=true],.options button[aria-pressed=true]{color:var(--mint);border-color:#529e91;background:#173c3e}
+.options button{flex:1}
+.options{margin:10px 0}
+.pickpos{justify-content:space-between;gap:8px;margin:0 0 15px}
+.pickpos button,select{padding:7px 9px;font-size:13px}
+select{min-height:39px;color:var(--ink);background:#203348;border:1px solid #40546c;border-radius:8px}
+#auto,#train{white-space:nowrap}
+#reset{min-height:31px;padding:6px 9px;font-size:13px;background:transparent}
+#progressNote{min-height:20px}
+#liveScores{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+.meter{margin:11px 0 14px;font-size:14px}
+.meter .row{align-items:baseline;gap:7px}
+.meter b{white-space:nowrap}
+.meter .base{display:block;height:8px;background:var(--bg);border-radius:3px;margin-top:5px}
+.meter .base i{display:block;transition:width .18s}
+#liveExplain{margin-top:14px}
+@media(max-width:970px){
+ .grid{grid-template-columns:1fr}main{max-width:780px;padding:18px}
+ .pick{min-height:43px}.boards{gap:20px}
+ .grid.live aside{grid-row:1}
+}
+@media(max-width:550px){
+ main{padding:12px}.boards{gap:11px}section,aside{padding:12px}.tag{font-size:10px}
+ h3{font-size:14px}article .score,.status{font-size:13px}small{font-size:11px}
+ button{font-size:13px;padding:9px 10px}#play{min-width:68px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<g id="king" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M29 7h6v6h6v6h-6v6h-6v-6h-6v-6h6z"/>
+<path d="M16 45C9 34 7 26 14 23c7-3 13 3 18 9 5-6 11-12 18-9 7 3 5 11-2 22z"/>
+<path d="M16 43h32l5 12H11z"/>
+</g>
+<g id="rook" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M13 11h8v9h7v-9h8v9h7v-9h8v16l-7 6v11l7 6v6H13v-6l7-6V33l-7-6z"/>
+<path fill="none" d="M20 33h24M20 44h24M14 50h36"/>
+</g>
+</defs>
+</svg>
+<main>
+<header>
+<span><svg width="30" height="26" viewBox="0 0 30 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l10-9" stroke="currentColor" stroke-width="2"/><circle cx="23" cy="4" r="4" fill="currentColor"/></svg>Causal Spectrum</span>
+<span class="tag">Chess practice</span>
+</header>
+<h1>Can practice teach a checkmate?</h1>
+<p>White has a king, a rook and <span id="limit"></span> moves. Compare the same starting position before and after practice against the same defender.</p>
+<div class="tabs">
+<button id="liveTab" aria-pressed="true">Live practice</button>
+<button id="savedTab" aria-pressed="false">Saved run</button>
+</div>
+<div id="layout" class="grid live">
+<section>
+<div class="pickpos" id="choices">
+<select id="position" aria-label="Test position"></select><button id="find">Find a new win</button>
+</div>
+<div class="boards">
+<article>
+<header><h3 id="aTitle"></h3><span class="score" id="aScore"></span></header>
+<svg id="aBoard" class="board" viewBox="0 0 512 512" role="img"></svg>
+<div class="status" id="aStatus"></div><small id="aMove"></small>
+</article>
+<article>
+<header><h3 id="bTitle"></h3><span class="score" id="bScore"></span></header>
+<svg id="bBoard" class="board" viewBox="0 0 512 512" role="img"></svg>
+<div class="status" id="bStatus"></div><small id="bMove"></small>
+</article>
+</div>
+<div class="controls">
+<div class="row"><input type="range" id="progress" aria-label="Turn, one piece movement at a time" min="0"><output id="turn" for="progress"></output></div>
+<div class="buttons"><button id="first">Start</button><button id="prev" aria-label="Previous turn">←</button><button id="play">Replay</button><button id="next" aria-label="Next turn">→</button><button id="last">End</button></div>
+</div>
+<p class="note" id="example"></p>
+</section>
+<aside id="lab">
+<div class="row"><h2>Train White</h2><button id="reset">Reset</button></div>
+<p>Choose a defender. White keeps a separate memory for each opponent.</p>
+<div class="options">
+<button id="primary" aria-pressed="true">Defender A</button><button id="other" aria-pressed="false">Defender B</button>
+</div>
+<div class="options">
+<button id="train">Practice 32</button><button id="auto">Run 512</button>
+</div>
+<small id="progressNote" role="status"></small>
+<div id="liveScores">
+<h2 id="sampleCount"></h2>
+<div class="meter">
+<div class="row"><span>A memory vs A</span><b class="mint" id="wins"></b></div>
+<div class="base"><i class="mint" id="winsBar"></i></div>
+</div>
+<div class="meter">
+<div class="row"><span>A memory vs B</span><b class="gold" id="other_wins"></b></div>
+<div class="base"><i class="gold" id="other_winsBar"></i></div>
+</div>
+<div class="meter">
+<div class="row"><span>B memory vs B</span><b class="mint" id="practiced_other_wins"></b></div>
+<div class="base"><i class="mint" id="practiced_other_winsBar"></i></div>
+</div>
+</div>
+<p id="liveStats" class="summary"></p>
+<div class="options">
+<button id="save">Save memory</button><button id="load">Load memory</button>
+<input hidden id="file" type="file" accept=".json,application/json">
+</div>
+<small id="notice" role="status">Save before reloading or resetting. Loading replaces both memories in this tab.</small>
+</aside>
+<aside id="saved" hidden>
+<h2>Checkmates in <span id="tests"></span> tests</h2>
+<p>Choose a number of practice episodes. The bars compare scores on the same test positions.</p>
+<div class="legend"><span class="mint"><i></i>Familiar defender</span><span class="gold"><i></i>New defender</span></div>
+<div id="checkpoints"></div>
+<div class="summary" id="changes"></div>
+</aside>
+</div>
+<div class="footer">
+<div id="liveExplain">
+<h2>Try switching opponents</h2>
+<p>Practice against A. Watch the orange bar to see whether those moves work against B. Then practice against B. Check whether White still remembers how to beat A.</p>
+<p>Scores use the same held-out positions after each batch. White learns only from practice games. You supply the opponent identity when you choose a defender. The sample switches to the first new win unless you pick a position. The Saved run tab shows a separate completed training run.</p>
+</div>
+<div id="savedExplain" hidden>
+<h2>What carries over?</h2>
+<p id="transfer"></p>
+<p id="second"></p>
+</div>
+<p>White starts with legal moves and a strategy for closing in on the king. It remembers short winning continuations from practice. Each defender follows a fixed policy. The example illustrates one position. The scores include all test positions.</p>
+</div>
+</main>
+<script>
+'use strict';
+/* ENGINE */
+const record=/* PRACTICE */;
+const stages=record.stages, initial=stages[0], final=stages.at(-1);
+const $=id=>document.getElementById(id);
+const result={mate:'Checkmate',limit:'Move limit',repetition:'Repetition',stalemate:'Stalemate',capture:'Rook captured'};
+const names=['White king','White rook','Black king'];
+const square=s=>'abcdefgh'.indexOf(s[0])+8*(Number(s[1])-1);
+const coord=i=>'abcdefgh'[i%8]+String((i>>3)+1);
+const x=i=>i%8*64, y=i=>(7-(i>>3))*64;
+let timer=null, index=stages.length-1, turn=0, duration=0;
+function positions(stage,start){
+  const board=start.slice(), list=[{board:board.slice(),from:-1,to:-1,label:'White to move'}];
+  for(const move of stage.moves){
+    const from=square(move.slice(0,2)), to=square(move.slice(2));
+    const piece=board.indexOf(from), capture=board.indexOf(to);
+    if(piece<0)throw new Error('No piece on source square');
+    if(capture!==-1)board[capture]=-1;
+    board[piece]=to;
+    list.push({board:board.slice(),from,to,label:names[piece]+' '+coord(from)+' → '+coord(to)});
+  }
+  return list;
+}
+let pair=[], histories=[];
+function compare(a,b,board){
+  pair=[a,b];
+  histories=pair.map(s=>positions(s,board));
+  duration=Math.max(a.moves.length,b.moves.length);
+  seek(duration);
+}
+function draw(id,i){
+  const stage=pair[i], history=histories[i], n=Math.min(turn,stage.moves.length);
+  const state=history[n], done=n===stage.moves.length, mate=done&&stage.outcome==='mate';
+  $(id+'Title').textContent=stage.games===0?(i?'Current player':'Before practice'):stage.games+' episodes';
+  $(id+'Score').textContent=stage.wins+' / '+record.starts;
+  const view=$(id+'Board');
+  let svg='';
+  for(let j=0;j<64;j++){
+    const light=(j%8+(j>>3))%2===1;
+    let color=light?'#cadae4':'#6a849a';
+    if(j===state.from)color='#89bda9';
+    if(j===state.to)color='#63ddbe';
+    if(mate&&j===state.board[2])color='#ffad76';
+    svg+='<rect x="'+x(j)+'" y="'+y(j)+'" width="64" height="64" fill="'+color+'"/>';
+    const label=light?'#34475a':'#e3edf7';
+    if(j%8===0)svg+='<text x="3" y="'+(y(j)+14)+'" fill="'+label+'">'+((j>>3)+1)+'</text>';
+    if(j<8)svg+='<text x="'+(x(j)+51)+'" y="508" fill="'+label+'">'+coord(j)[0]+'</text>';
+  }
+  state.board.forEach((j,piece)=>{
+    if(j<0)return;
+    const symbol=piece===1?'rook':'king';
+    const dark=piece===2;
+    svg+='<use href="#'+symbol+'" x="'+x(j)+'" y="'+y(j)+'" stroke="'+
+        (dark?'#eff5ff':'#101d2b')+'" fill="'+(dark?'#101d2b':'#fffefa')+'"/>';
+  });
+  view.innerHTML=svg;
+  view.setAttribute('aria-label',state.board.map((j,k)=>names[k]+' '+(j<0?'captured':coord(j))).join(', '));
+  const note=$(id+'Status');
+  note.className='status'+(done?(mate?' mint':' gold'):'');
+  note.textContent=done?result[stage.outcome]+(mate?' in '+Math.ceil(n/2):''):n===0?'Starting board':'Move '+Math.ceil(n/2);
+  $(id+'Move').textContent=state.label;
+}
+function render(){
+  draw('a',0);draw('b',1);
+  $('progress').max=duration;$('progress').value=turn;
+  $('turn').textContent=turn+' / '+duration+' turns';
+  $('play').textContent=timer!==null?'Pause':turn===duration?'Replay':'Play';
+  $('prev').disabled=$('first').disabled=turn===0;
+  $('next').disabled=$('last').disabled=turn===duration;
+}
+function stop(){if(timer!==null)clearInterval(timer);timer=null}
+function seek(n){stop();turn=Math.max(0,Math.min(duration,n));render()}
+function play(){
+  if(timer!==null){stop();render();return}
+  if(turn===duration)turn=0;
+  timer=setInterval(()=>{turn++;if(turn>=duration)stop();render()},500);
+  render();
+}
+function select(i){
+  stop();
+  index=i;
+  const s=stages[i];
+  [...$('checkpoints').children].forEach((button,j)=>button.setAttribute('aria-pressed',String(i===j)));
+  $('changes').textContent=s.positions+' positions remembered. '+s.gained+' new wins and '+s.lost+
+    ' previous wins lost against the familiar defender. '+s.discarded+' episodes stopped to protect test positions.';
+  compare(initial,s,record.start);
+  $('example').textContent=exampleNote;
+}
+function track(value,color){
+  const bar=document.createElement('i');
+  bar.className=color;bar.style.width=(100*value/record.starts)+'%';return bar;
+}
+$('limit').textContent=record.limit;$('tests').textContent=record.starts;
+stages.forEach((s,i)=>{
+  const selectStage=document.createElement('button');
+  selectStage.className='pick';selectStage.onclick=()=>select(i);
+  selectStage.setAttribute('aria-label',s.games+' practice episodes, '+s.wins+' familiar and '+s.other_wins+' new defender wins');
+  const span=document.createElement('span');span.className='track';
+  span.append(track(s.wins,'mint'),track(s.other_wins,'gold'));
+  const counts=document.createElement('span');counts.className='counts';
+  for(const [value,color] of [[s.wins,'mint'],[s.other_wins,'gold']]){
+    const number=document.createElement('b');number.className=color;number.textContent=value;counts.append(number);
+  }
+  selectStage.append(String(s.games),span,counts);
+  $('checkpoints').append(selectStage);
+});
+const exampleNote=(initial.outcome!=='mate'&&final.outcome==='mate'?
+  'This is the first newly solved test position. ':'This is a sample test position. ')+
+  'Use the arrow keys to move one turn at a time. When one game ends, that board freezes.';
+$('transfer').textContent='After '+(final.games-initial.games)+' practice episodes against the first defender, White went from '+
+  initial.wins+' to '+final.wins+' checkmates against it. Against a different defender, the same memory went from '+
+  initial.other_wins+' to '+final.other_wins+' checkmates.';
+if(final.practiced_other_wins!==undefined&&final.retained_wins!==undefined){
+  $('second').textContent='With the opponent identified, White then trained a separate memory against the second defender. After '+
+    (final.games-initial.games)+' additional episodes, it scored '+final.practiced_other_wins+' against the second defender and retained '+
+    final.retained_wins+' against the first. Each test used '+record.starts+' positions. The second run included '+final.other_discarded+' episodes stopped to protect test positions.';
+}
+$('first').onclick=()=>seek(0);$('last').onclick=()=>seek(duration);
+$('prev').onclick=()=>seek(turn-1);$('next').onclick=()=>seek(turn+1);
+$('play').onclick=play;$('progress').oninput=e=>seek(Number(e.target.value));
+document.addEventListener('keydown',e=>{
+  if(task!==null||e.altKey||e.ctrlKey||e.metaKey||/^(INPUT|SELECT)$/.test(e.target.tagName))return;
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();seek(turn+(e.key==='ArrowLeft'?-1:1))}
+});
+// Live play starts with empty memories. No displayed scores or moves are training data.
+const tests=record.tests;
+const baseline=createPractice(record);
+const original=baseline.report();
+let player, statusReport, defender=false, test=0, task=null, autoPick=true;
+function defenderKey(){return defender?'B':'A'}
+function reset(saved){
+  player=createPractice(record,saved);
+  statusReport=player.report();
+  $('notice').textContent='Save before reloading or resetting. Loading replaces both memories in this tab.';
+  defender=false;test=0;autoPick=true;
+  refresh();
+}
+function beforeTest(i){return baseline.play(tests[i],defender)}
+function afterTest(i){return player.play(tests[i],defender)}
+function improved(i){
+  return beforeTest(i).outcome!=='mate' && afterTest(i).outcome==='mate';
+}
+function nextWin(origin){
+  for(let step=1;step<=tests.length;step++){
+    const i=(origin+step)%tests.length;
+    if(improved(i))return i;
+  }
+  return -1;
+}
+function displayTest(){
+  const oldGame=beforeTest(test), nowGame=afterTest(test);
+  const key=defender?'practiced_other_wins':'wins';
+  const games=defender?statusReport.other_games:statusReport.games;
+  compare({...oldGame,games:0,wins:original[key]},
+          {...nowGame,games,wins:statusReport[key]},tests[test]);
+  $('position').value=test;
+  const difference=oldGame.outcome==='mate'?
+    (nowGame.outcome==='mate'?'Still solved. ':'Previously solved. '):
+    (nowGame.outcome==='mate'?'New win. ':'No mate yet. ');
+  $('example').textContent='Defender '+defenderKey()+' · '+difference+
+    'Scores above the boards count wins across all tests. Replay compares this position, one turn at a time.';
+}
+function controls(){
+  const busy=task!==null;
+  for(const id of ['reset','save','load','train','primary','other','position','play','first','prev','next','last','progress']){
+    if(busy)$(id).disabled=true;
+    else if(!['first','prev','next','last'].includes(id))$(id).disabled=false;
+  }
+  $('auto').textContent=busy?'Pause training':'Run 512';
+  $('find').disabled=busy||(defender?statusReport.other_games:statusReport.games)===0;
+}
+function refresh(){
+  const s=statusReport;
+  $('primary').setAttribute('aria-pressed',String(!defender));
+  $('other').setAttribute('aria-pressed',String(defender));
+  $('progressNote').textContent='Episodes · A '+s.games+'   B '+s.other_games;
+  for(const k of ['wins','other_wins','practiced_other_wins']){
+    $(k).textContent=s[k]+' / '+tests.length;
+    $(k+'Bar').style.width=(100*s[k]/tests.length)+'%';
+  }
+  const positions=defender?s.other_positions:s.positions;
+  const skipped=defender?s.other_discarded:s.discarded;
+  $('liveStats').textContent='Memory '+defenderKey()+' holds '+positions+
+    ' winning positions. '+skipped+' episodes stopped early to protect test positions.';
+  if(autoPick && positions){
+    const i=nextWin(-1);
+    if(i>=0){test=i;autoPick=false}
+  }
+  displayTest();
+  controls();
+}
+function stopTraining(){
+  if(task!==null)clearTimeout(task);
+  task=null;
+  render();controls();
+}
+function train(total){
+  $('notice').textContent='Save before reloading or resetting. Loading replaces both memories in this tab.';
+  stop();
+  function chunk(){
+    const batch=Math.min(32,total);
+    player.train(batch,defender);
+    statusReport=player.report();
+    total-=batch;
+    task=total>0?setTimeout(chunk,140):null;
+    refresh();
+  }
+  task=setTimeout(chunk,20);
+  controls();
+}
+function switchMode(live){
+  stopTraining();
+  $('liveTab').setAttribute('aria-pressed',String(live));
+  $('savedTab').setAttribute('aria-pressed',String(!live));
+  $('layout').className=live?'grid live':'grid';
+  for(const id of ['lab','choices','liveExplain'])$(id).hidden=!live;
+  for(const id of ['saved','savedExplain'])$(id).hidden=live;
+  if(live)refresh();else select(index);
+}
+$('sampleCount').textContent='Checkmates in '+tests.length+' tests';
+tests.forEach((_,i)=>$('position').add(new Option('Test position '+(i+1),i)));
+$('position').onchange=e=>{test=Number(e.target.value);autoPick=false;displayTest()};
+$('find').onclick=()=>{
+  const i=nextWin(test);
+  if(i<0){$('example').textContent='No new wins at this checkpoint. Try another batch.';return}
+  test=i;autoPick=false;displayTest();play();
+};
+$('liveTab').onclick=()=>switchMode(true);$('savedTab').onclick=()=>switchMode(false);
+function chooseDefender(other){
+  defender=other;autoPick=true;refresh();
+}
+$('primary').onclick=()=>chooseDefender(false);$('other').onclick=()=>chooseDefender(true);
+$('train').onclick=()=>train(32);$('auto').onclick=()=>task===null?train(512):stopTraining();
+$('reset').onclick=()=>reset();
+function checkMemory(saved){
+  const fail=()=>{throw new Error('Expected a valid rook-v1 memory file.')};
+  const uint=(n,max)=>Number.isSafeInteger(n)&&n>=0&&n<=max;
+  if(saved?.format!=='rook-v1')fail();
+  for(const prefix of ['','other_']){
+    const games=saved[prefix+'games'], discarded=saved[prefix+'discarded'];
+    if(!uint(games,1e9)||!uint(discarded,games))fail();
+    const rows=saved[prefix+'costs'];
+    if(!Array.isArray(rows)||rows.length>64**3||rows.length>(games-discarded)*record.limit)fail();
+    const seen=new Set();
+    for(const row of rows){
+      if(!Array.isArray(row)||row.length!==2||!uint(row[0],64**3-1)||
+         !uint(row[1],record.limit-1)||seen.has(row[0]))fail();
+      seen.add(row[0]);
+    }
+  }
+  return saved;
+}
+$('save').onclick=()=>{
+  const file=new Blob([JSON.stringify(player.snapshot())],{type:'application/json'});
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(file);
+  link.download='rook-'+statusReport.games+'-'+statusReport.other_games+'.json';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+$('load').onclick=()=>$('file').click();
+$('file').onchange=async event=>{
+  const file=event.target.files[0];
+  if(!file)return;
+  event.target.value='';
+  try{
+    if(file.size>16*1024*1024)throw new Error('Memory file is too large.');
+    const saved=checkMemory(JSON.parse(await file.text()));
+    if(task!==null||$('lab').hidden)throw new Error('Return to live practice and pause training before loading.');
+    reset(saved);
+    $('notice').textContent='Loaded both memories. Save again after more practice.';
+  }catch(error){
+    $('notice').textContent='Could not load this memory. '+error.message;
+  }
+};
+reset();
+</script>
+</body>
+</html>

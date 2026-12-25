@@ -185,8 +185,12 @@ def _repair(futures, start, goal, suffixes, actions, distance, allowance):
     return actions, distance, work
 
 
-def retry(links, start, goal, first, *, width=WIDTH):
-    """Keep a locked first plan. Return the best plan found and retry work only."""
+def retry(links, start, goal, first, *, width=WIDTH, ranker=None):
+    """Return the best plan and retry work only. Lower ranker costs win.
+
+    Without a ranker this is the original fixed-point planner. An optional
+    competitor sees only the same sampled futures, target and remaining depth.
+    """
     if width not in (24, WIDTH) or type(width) is not int:
         raise ValueError('Expected a width of 24 or 48')
     steps = len(first.commands)
@@ -234,7 +238,8 @@ def retry(links, start, goal, first, *, width=WIDTH):
             distance = errors
         if distance == 0 or complete:
             break
-        score = _score(outcomes, goal)+(5*history)//8
+        costs = _score(outcomes, goal) if ranker is None else ranker(outcomes, goal, remaining)
+        score = costs+(5*history)//8
         keep = np.argsort(score, stable=True)[:width]
         history = score[keep]-score[keep[0]]
         paths = [paths[i] for i in keep]

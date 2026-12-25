@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Causal Spectrum · 32 moves</title>
+<style>
+:root{color-scheme:dark;--bg:#0c1520;--surface:#142231;--well:#0a141f;--ink:#f3f7fa;--dim:#abbbcd;--rule:#344658;--mint:#77e8cd;--amber:#ffab72;--violet:#bca5ff;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1140px;margin:auto;padding:20px 28px 42px}
+header,.top,.row,.legend,.controls,.stepper,.boards,.settings{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{color:var(--mint);font-size:14px;font-weight:700;padding-bottom:14px;border-bottom:1px solid var(--rule)}
+header svg{vertical-align:middle;margin-right:7px}
+.tag,small,.runtime,.legend{font:12px/1.45 var(--mono);color:var(--dim)}
+.tag{letter-spacing:.1em;text-transform:uppercase}
+h1{font-weight:620;letter-spacing:-.045em;line-height:1.15;font-size:clamp(27px,3.4vw,40px);margin:0}
+h2{font-size:17px;letter-spacing:-.02em;margin:0;font-weight:600}
+.top{margin:20px 0 18px;align-items:flex-end;flex-wrap:wrap}
+p{color:var(--dim);margin:5px 0 0}
+button,select{font:600 14px system-ui;color:var(--ink);background:#203143;border:1px solid #41566c;padding:8px 12px;min-height:39px;border-radius:8px;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid white;outline-offset:3px}
+button:hover,select:hover{filter:brightness(1.17)}
+button:disabled{opacity:.4;cursor:default}select{width:100%;margin-top:4px}
+.settings label{display:block;min-width:0;flex:1;color:var(--dim);font:12px var(--mono)}
+.settings{width:410px;max-width:100%;margin-top:2px}
+.boards{align-items:stretch;gap:14px}
+article{flex:1;min-width:0;background:var(--surface);border:1px solid var(--rule);border-radius:15px;padding:16px}
+article h2{color:var(--key)}
+article .row{align-items:baseline;flex-wrap:wrap;gap:2px 12px}
+.score{font-weight:650;white-space:nowrap}
+.stage{position:relative;margin:12px 0}
+canvas{width:100%;display:block}
+.board{border-radius:7px;background:var(--well);aspect-ratio:1}
+.late{position:absolute;inset:0;background:#0d1826d9;display:grid;place-content:center;color:var(--amber);text-align:center;font-size:15px}
+[hidden]{display:none!important}
+.metric{font:600 15px system-ui}
+.correct{color:var(--mint)}
+.warning{color:var(--amber)}
+.strip{margin:12px 0 4px;width:100%;border-radius:5px}
+.legend{margin:15px 0;justify-content:center;gap:10px 23px;flex-wrap:wrap}
+.legend span{display:flex;align-items:center;gap:7px}
+i{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--mint)}
+i.off{background:var(--amber)}i.hole{background:transparent;border:1.5px solid var(--dim)}
+.controls{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:12px 14px}
+#play{background:var(--mint);color:#10242e;border-color:var(--mint);min-width:80px}
+.stepper{gap:6px}
+.stepper button svg{width:16px;height:16px;display:block;stroke:currentColor;fill:none;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.75}
+input[type=range]{accent-color:var(--mint);flex:1;height:32px;min-width:70px;cursor:pointer}
+output{font:600 14px var(--mono);white-space:nowrap}
+#speed{margin:0;width:auto}
+.info{margin:9px 0 26px;font-size:13px}
+.results{border-top:1px solid var(--rule);padding-top:19px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0}
+td,th{text-align:right;padding:9px 6px;border-bottom:1px solid #293c4c;font-weight:400}
+th{color:var(--dim);font-size:13px}td:first-child,th:first-child{text-align:left}
+tr.active{background:#192f39}td:nth-child(2){font-weight:700}
+.detail{font-size:14px;line-height:1.6}
+.summary{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.summary button{min-height:34px;min-width:40px;padding:6px 10px;font:600 13px var(--mono)}
+.summary button[aria-current=true]{outline:2px solid white;outline-offset:1px}
+.summary button.both{background:#173f3b;color:#84f4d6;border-color:#377e6f}
+.summary button.left{background:#193558;color:#9acaff;border-color:#3b679b}
+.summary button.right{background:#34285a;color:#cabaff;border-color:#7254ae}
+.summary button.none{background:#442a21;color:#ffc7a5;border-color:#915636}
+#split span{white-space:nowrap;margin-right:13px}
+@media(max-width:890px){
+ main{padding:16px}.boards{gap:9px}article{padding:10px}article .row{display:block}article h2{font-size:15px}.runtime{display:block;margin-top:4px}.settings{width:100%}
+ .controls{gap:8px;padding:10px}.stepper button{padding:8px}.metric{font-size:14px}
+}
+@media(max-width:640px){
+ main{padding:12px}.top{margin:14px 0}.boards{flex-wrap:wrap}
+ article{flex:1 1 45%;padding:9px}.legend{font-size:11px;margin:12px 0}.settings{gap:6px}
+ #basic{flex:0 1 100%;display:grid;grid-template-columns:32% auto;gap:0 14px;align-items:center}
+ #basic .stage{grid-column:1;grid-row:1/5;margin:0}
+ #basic .strip{margin:4px 0}#basic .row:first-child{display:flex}
+ .controls{flex-wrap:wrap;justify-content:center}.stepper{width:100%;justify-content:center}
+ .stepper button{padding:9px 12px}select,#speed{font-size:13px;padding:8px 4px}
+ .settings label:first-child{flex:1.17}
+ table{font-size:12px}th,td{padding:7px 3px;font-size:12px}small{font-size:11px}header{font-size:13px}
+ .tag{font-size:10px}article .runtime{font-size:11px}.info{margin-bottom:17px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<span><svg width="30" height="26" viewBox="0 0 30 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l10-9" stroke="currentColor" stroke-width="2"/><circle cx="23" cy="4" r="4" fill="currentColor"/></svg>Causal Spectrum</span>
+<span class="tag">CPU comparison</span>
+</header>
+<div class="top">
+<div><h1>One goal, 32 moves</h1>
+<p>Same eight observations, starting board and target.</p></div>
+<div class="settings">
+<label>World<select id="world"></select></label>
+<label>Transformer start<select id="start"></select></label>
+</div>
+</div>
+<div id="boards" class="boards"></div>
+<div class="legend">
+<span><i></i>On target</span><span><i class="off"></i>Extra piece</span><span><i class="hole"></i>Empty target</span>
+</div>
+<div class="controls">
+<div class="stepper">
+<button id="first" title="Starting board" aria-label="Starting board"><svg viewBox="0 0 16 16"><path d="M3 3v10 M13 3L6 8l7 5"/></svg></button>
+<button id="prev" title="Previous move" aria-label="Previous move"><svg viewBox="0 0 16 16"><path d="M11 3L5 8l6 5"/></svg></button>
+<button id="play">Replay</button>
+<button id="next" title="Next move" aria-label="Next move"><svg viewBox="0 0 16 16"><path d="M5 3l6 5-6 5"/></svg></button>
+<button id="last" title="Final board" aria-label="Final board"><svg viewBox="0 0 16 16"><path d="M13 3v10 M3 3l7 5-7 5"/></svg></button>
+</div>
+<input id="progress" type="range" min="0" max="32" step="1" value="32" aria-label="Move">
+<output id="position" for="progress">32 / 32</output>
+<select id="speed" aria-label="Playback speed"><option value="600">½×</option><option value="300" selected>1×</option><option value="150">2×</option></select>
+</div>
+<p class="info">Use ← and → to step through the replay. Each bar shows one command. Upper bars move horizontally, lower bars vertically. The score above each board counts exact goals across all worlds.</p>
+<section class="results">
+<h2>Where the planners agree</h2>
+<p id="split" class="detail"></p>
+<div id="summary" class="summary" aria-label="Choose a world"></div>
+<p class="detail">The numbers select individual worlds. The comparison uses the selected transformer start. The other starts reuse these same worlds.</p>
+<table aria-label="Summary across all worlds">
+<thead><tr><th>Planner</th><th>Exact</th><th>Median CPU</th><th>Fallbacks</th><th>Late</th></tr></thead><tbody id="stats"></tbody>
+</table>
+<p class="detail">This replay shows saved executions. All planners try the same basic plan first. On a miss, Causal Spectrum retries with a fixed ranking rule. The transformer ranks candidates for its own retry using the same motion rules, ending checks and repair tools. A start is one training run. Each score requires a perfect match on move 32 within the time allowance.</p>
+<p class="detail">A fallback uses an earlier answer delivered in time. A late answer has no scored path and counts as a miss. CPU time includes work that finished after the deadline. Playback speed is independent of computation time.</p>
+</section>
+</main>
+<template id="panel">
+<article>
+<div class="row"><h2></h2><span class="score"></span></div>
+<div class="stage"><canvas class="board" width="576" height="576"></canvas><div class="late" hidden>Time expired<br>No scored path</div></div>
+<div class="row"><span class="metric"></span><span class="runtime"></span></div>
+<canvas class="strip" width="640" height="40"></canvas>
+<small></small>
+</article>
+</template>
+<script>
+'use strict';
+const data=/* RESULTS */;
+const {worlds,starts}=data, count=worlds.length;
+const byId=id=>document.getElementById(id);
+const colors=['#91c5ff','#c4acff','#bbc9d8'];
+const labels=['Causal Spectrum','Transformer','Basic'];
+let world=0, start=1, move=32, timer=null;
+function keys(){return ['spectrum','transformer_'+start,'basic']}
+function wins(row,k){
+  const a=row.arms[k];
+  return !a.late && a.frames[31]===row.goal;
+}
+function unpack(text){
+  return Array.from(atob(text),c=>c.charCodeAt(0).toString(2).padStart(8,'0')).join('');
+}
+function runtime(ms){return Math.round(ms).toLocaleString('en-US')+' ms'}
+function stats(k){
+  const arms=worlds.map(w=>w.arms[k]), times=arms.map(a=>a.ms).sort((a,b)=>a-b);
+  const median=(times[(count-1)>>1]+times[count>>1])/2;
+  return [worlds.filter(w=>wins(w,k)).length+' / '+count,runtime(median),
+          arms.filter(a=>a.fallback).length,arms.filter(a=>a.late).length];
+}
+function outcome(row){
+  return wins(row,'spectrum')?(wins(row,keys()[1])?'both':'left'):
+                            (wins(row,keys()[1])?'right':'none');
+}
+function selected(i){return starts?'Seed '+starts[i-1]:'Run '+i}
+function describe(i){return String(i+1).padStart(2,'0')+' · '+worlds[i].seed}
+function matrix(){
+  const outcomes={both:'Both',left:'Spectrum only',right:'Transformer only',none:'Neither'};
+  const tints={both:'#84f4d6',left:'#9acaff',right:'#cabaff',none:'#ffc7a5'};
+  const counts={both:0,left:0,right:0,none:0};
+  byId('summary').replaceChildren(...worlds.map((row,i)=>{
+    const button=document.createElement('button'), result=outcome(row);
+    counts[result]++;
+    button.textContent=String(i+1).padStart(2,'0');
+    button.className=result;
+    button.title=describe(i)+' · '+outcomes[result];
+    button.setAttribute('aria-label','World '+button.title);
+    button.setAttribute('aria-current',String(i===world));
+    button.onclick=()=>select(i,start);
+    return button;
+  }));
+  byId('split').replaceChildren(...Object.keys(counts).map(k=>{
+    const span=document.createElement('span');
+    span.textContent=outcomes[k]+' '+counts[k];span.style.color=tints[k];
+    return span;
+  }));
+  const list=['spectrum','transformer_1','transformer_2','transformer_3','basic'];
+  byId('stats').replaceChildren(...list.map((key,i)=>{
+    const row=document.createElement('tr');
+    if(key===keys()[1])row.className='active';
+    const label=i===0?labels[0]:i===4?labels[2]:'Transformer · '+selected(i);
+    for(const text of [label,...stats(key)]){
+      const td=document.createElement('td');td.textContent=text;row.append(td);
+    }
+    return row;
+  }));
+}
+const panels=labels.map((label,i)=>{
+  const el=byId('panel').content.firstElementChild.cloneNode(true);
+  const q=s=>el.querySelector(s);
+  el.id=['spectrum','transformer','basic'][i];
+  el.style.setProperty('--key',colors[i]);q('h2').textContent=label;
+  byId('boards').append(el);
+  return {q,board:q('.board'),strip:q('.strip')};
+});
+function drawBoard(canvas,bits,goal){
+  const c=canvas.getContext('2d');c.clearRect(0,0,576,576);
+  let errors=0;
+  for(let i=0;i<576;i++){
+    const x=i%24*24, y=Math.floor(i/24)*24, full=bits[i]==='1', target=goal[i]==='1';
+    errors+=Number(full!==target);
+    c.fillStyle='#1c2b3b';c.fillRect(x+1,y+1,22,22);
+    if(full){
+      c.fillStyle=target?'#77e8cd':'#ffab72';c.fillRect(x+3,y+3,18,18);
+    }else if(target){
+      c.lineWidth=2.5;c.strokeStyle='#c4d5e6';c.strokeRect(x+4,y+4,16,16);
+    }
+  }
+  return errors;
+}
+function strip(canvas,commands,tint){
+  const c=canvas.getContext('2d');c.clearRect(0,0,640,40);
+  for(let j=0;j<commands.length;j++){
+    if(j+1===move){c.fillStyle='#edf5ff';c.fillRect(20*j+1,0,18,40)}
+    c.fillStyle=j+1===move?'#0c1a29':j<move?tint:'#54677d';
+    c.fillRect(20*j+3,commands[j]==='0'?4:22,14,14);
+  }
+}
+function render(){
+  byId('progress').value=move;byId('position').textContent=String(move).padStart(2,'0')+' / 32';
+  byId('play').textContent=timer!==null?'Pause':move===32?'Replay':'Play';
+  byId('first').disabled=byId('prev').disabled=move===0;
+  byId('last').disabled=byId('next').disabled=move===32;
+  const row=worlds[world], goal=unpack(row.goal);
+  panels.forEach(({q,board,strip:bars},i)=>{
+    const arm=row.arms[keys()[i]], metric=q('.metric');
+    q('.runtime').textContent=runtime(arm.ms)+' CPU';
+    q('.late').hidden=!arm.late;
+    strip(bars,arm.late?'':arm.commands,colors[i]);
+    if(arm.late){
+      board.getContext('2d').clearRect(0,0,576,576);
+      board.setAttribute('aria-label','No scored path');
+      metric.className='metric warning';metric.textContent='Late';
+      q('small').textContent='No fallback';
+      return;
+    }
+    const bits=unpack(move?arm.frames[move-1]:row.start);
+    const errors=drawBoard(board,bits,goal);
+    board.setAttribute('aria-label',labels[i]+', move '+move+', '+errors+' differing cells');
+    metric.className='metric '+(move===32?(errors?'warning':'correct'):'');
+    metric.textContent=errors?errors+' cells off':move===32?'Exact goal':'Matches now';
+    const cmd=move===0?'Starting board':arm.commands[move-1]==='0'?'↔ Horizontal':'↕ Vertical';
+    q('small').textContent=cmd+(arm.fallback?' · Fallback':'');
+  });
+}
+function stop(){
+  if(timer!==null)clearInterval(timer);
+  timer=null;
+}
+function seek(n){
+  stop();move=Math.max(0,Math.min(32,n));render();
+}
+function play(){
+  if(timer!==null){stop();render();return}
+  if(move===32)move=0;
+  timer=setInterval(()=>{
+    move++;
+    if(move===32)stop();
+    render();
+  },Number(byId('speed').value));
+  render();
+}
+function select(i,s){
+  stop();world=i;start=s;byId('world').value=i;byId('start').value=s;
+  keys().forEach((k,j)=>panels[j].q('.score').textContent=stats(k)[0]);
+  matrix();render();
+}
+worlds.forEach((w,i)=>byId('world').add(new Option(describe(i),i)));
+for(let i=1;i<=3;i++)byId('start').add(new Option(selected(i),i));
+byId('world').onchange=e=>select(Number(e.target.value),start);
+byId('start').onchange=e=>select(world,Number(e.target.value));
+byId('prev').onclick=()=>seek(move-1);byId('next').onclick=()=>seek(move+1);
+byId('first').onclick=()=>seek(0);byId('last').onclick=()=>seek(32);
+byId('play').onclick=play;
+byId('progress').oninput=e=>seek(Number(e.target.value));
+byId('speed').onchange=()=>{if(timer!==null){stop();play()}};
+document.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||/^(SELECT|INPUT)$/.test(e.target.tagName))return;
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+    e.preventDefault();seek(move+(e.key==='ArrowLeft'?-1:1));
+  }
+});
+select(0,1);
+</script>
+</body>
+</html>
