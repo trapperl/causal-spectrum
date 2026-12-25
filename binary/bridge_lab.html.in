@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Causal Spectrum · One controller, two worlds</title>
+<style>
+:root{
+ color-scheme:dark;--ink:#f1f6fb;--dim:#a9bed2;--muted:#8499af;--rule:#304256;
+ --panel:#142230;--well:#0d1927;--mint:#78e7ca;--gold:#ffb870;--ice:#94c8ff;
+ --mono:ui-monospace,'SFMono-Regular',Consolas,monospace
+}
+*{box-sizing:border-box}
+body{margin:0;background:#0a131f;color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+main{width:min(1152px,100%);margin:auto;padding:18px 28px 36px}
+header,.row,.keys,.controls,.readout{display:flex;gap:12px;align-items:center;justify-content:space-between}
+header{color:var(--mint);font-weight:650;padding-bottom:14px;border-bottom:1px solid var(--rule)}
+header svg{vertical-align:middle;margin-right:9px}
+.tag,small,output,.value,.unit{font:12px/1.4 var(--mono);font-variant-numeric:tabular-nums;color:var(--dim)}
+.tag{text-transform:uppercase;letter-spacing:.13em}
+h1,h2,h3,p{margin:0}
+h1{font:610 clamp(30px,4.3vw,46px)/1.1 system-ui;letter-spacing:-.045em;margin:21px 0 8px}
+h2{font-size:19px;letter-spacing:-.028em;font-weight:620}
+h3{font-size:15px;font-weight:620;letter-spacing:-.01em}
+p{color:var(--dim)}
+b{font-weight:600;color:var(--ink)}
+button,input,select{font:inherit;cursor:pointer;accent-color:var(--mint)}
+button,select{color:var(--ink);background:#22364a;padding:9px 14px;border:1px solid #3c536a;font-size:14px;font-weight:560;min-height:40px;border-radius:9px}
+button:enabled:hover,select:hover{filter:brightness(1.16)}
+button:enabled:active{transform:translateY(1px)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid white;outline-offset:3px}
+button.primary{background:var(--mint);border-color:var(--mint);color:#0c292a;font-weight:660}
+.controls{flex-wrap:wrap;margin:18px 0 12px}
+.keys{justify-content:flex-start;gap:7px;flex-wrap:wrap}
+label{display:flex;align-items:center;gap:7px;font-size:14px;color:var(--dim);cursor:pointer}
+input[type=checkbox]{width:17px;height:17px;margin:0}
+#mode{color:var(--mint);background:#162f35;border-color:#386261}
+#modeText{font-size:14px;min-height:1.5em}
+.sample{font-size:13px;color:var(--dim);margin:6px 0 15px;display:flex;align-items:baseline;gap:3px 10px;flex-wrap:wrap}
+#firstRun{background:none;padding:1px 0;min-height:24px;font-size:13px;text-decoration:underline;text-underline-offset:3px;color:var(--mint);border:none}
+.match{margin-top:6px;padding-top:8px;color:var(--mint);font:13px var(--mono);border-top:1px solid var(--rule)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+article,details{border:1px solid var(--rule);background:var(--panel);border-radius:16px;overflow:hidden;min-width:0}
+article{display:flex;flex-direction:column}
+.heading{padding:14px 18px;flex-wrap:wrap;gap:8px}
+.badge{font:12px/1.5 var(--mono);border-radius:6px;padding:3px 8px;color:var(--mint);background:#193c3e}
+.badge.warn{color:var(--gold);background:#463329}
+.stage,.board{height:clamp(312px,38vh,380px);border-block:1px solid var(--rule);background-color:var(--well)}
+.stage{position:relative;background:radial-gradient(ellipse at center,#1b3247,#0c1725 86%)}
+canvas{display:block;width:100%;height:100%}
+.corner{position:absolute;top:13px;left:15px;pointer-events:none;font:12px/1.6 var(--mono);color:var(--dim)}
+.corner.right{left:auto;right:15px;text-align:right}
+.corner span{display:block;color:var(--ink);font-size:14px}
+.panel{padding:13px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.panel .keys{justify-content:center}
+.panel .keys button{flex:auto}
+.readout{font-size:13px;color:var(--dim);flex-wrap:wrap;gap:4px 10px}
+.readout b{font-family:var(--mono);font-weight:500}
+.trace{padding:13px 16px 15px;border-top:1px solid var(--rule)}
+.trace output{color:var(--gold);font-size:15px}
+.trace canvas{height:52px;margin:4px 0}
+.legend{display:flex;align-items:center;gap:8px 18px;margin:15px 0;font-size:13px;color:var(--dim);flex-wrap:wrap}
+.legend span{display:inline-flex;gap:7px;align-items:center}
+.legend i{display:inline-block;background:var(--gold);border-radius:3px;width:12px;height:10px}
+.legend i.line{height:3px;background:var(--ice)}
+.legend i.skip{height:3px;background:var(--muted)}
+details{margin-top:13px;padding:14px 18px;font-size:14px}
+details p{margin-top:10px;max-width:95ch}
+summary{cursor:pointer;font-weight:600}
+.board{display:flex;flex-direction:column;justify-content:space-evenly;padding:8px 18px;gap:5px;background:linear-gradient(120deg,#132638,#0b1724)}
+.panelrow{display:grid;grid-template-columns:80px repeat(4,minmax(0,1fr));gap:9px;align-items:center}
+.panelrow>span{font-size:13px;color:var(--dim)}
+.panelrow>span small{font-size:11px;display:block;letter-spacing:.15em;color:var(--dim)}
+.goal,.bulb,.switch{display:flex;align-items:center;justify-content:center}
+.goal{min-height:46px;padding:6px 0;border:1px dashed #4d687b;border-radius:10px;background:#172839}
+.goal:before{content:'';width:15px;height:15px;background:#132031;border:2px solid #697b8e;border-radius:100%}
+.goal[aria-pressed=true]{border-color:var(--mint);background:#143b39}
+.goal[aria-pressed=true]:before{background:var(--mint);border-color:var(--mint);box-shadow:0 0 13px #79feda42}
+.bulb{padding:4px}
+.bulb i{
+ display:block;width:clamp(30px,4vw,46px);aspect-ratio:1;border:3px solid #33495a;border-radius:50%;
+ box-shadow:0 0 0 4px #0b1622,inset 0 3px 5px #091420;background:radial-gradient(circle at 35% 27%,#43566a,#203442 65%)
+}
+.bulb.on i{border-color:#6bc9b8;box-shadow:0 0 0 4px #193c43,0 0 22px #61f0c74d;background:radial-gradient(circle at 35% 27%,#f1fff8,#71ead2 45%,#2ba487 100%)}
+.switch{position:relative;gap:4px;min-height:43px;background:#162537;border-radius:8px;color:var(--dim);padding:3px}
+.switch[aria-pressed=true]{border-color:var(--ice);background:#1f3c55;color:var(--ice)}
+.switch i{position:relative;background:#0a141e;border:1px solid #445566;border-radius:4px;width:9px;height:20px}
+.switch i:before{content:'';position:absolute;background:#6a829a;border-radius:2px;height:8px;bottom:1px;left:1px;right:1px}
+.switch i.on:before{bottom:9px;background:var(--ice)}
+.switch.auto:after{content:"";position:absolute;left:28%;right:28%;bottom:-4px;height:3px;border-radius:3px;background:var(--mint)}
+button.key{font:600 18px var(--mono);box-shadow:0 4px #304b64;background:#253c53;height:43px;padding:0;color:#e6f3ff;margin-bottom:4px}
+button.key.last{background:var(--ice);border-color:var(--ice);box-shadow:0 4px #427bb4;color:#102234}
+button.key:active{box-shadow:none;transform:translateY(4px)}
+#move{font:12px var(--mono);color:var(--ice);min-height:1.4em;text-align:center}
+.instructions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.instructions p{font-size:14px}
+#run{font:13px var(--mono);color:var(--dim)}
+#speed{padding:6px 10px}
+#practice{display:flex;flex-wrap:wrap;gap:10px}
+.shove{background:#254747;color:var(--mint);border-color:#30605d}
+.trace .readout{margin-top:3px}
+#rResult,#bResult{min-height:20px}
+@media(max-width:1010px){
+ .controls{align-items:flex-start;gap:10px}
+ .stage,.board{height:310px}
+ .panelrow{grid-template-columns:65px repeat(4,minmax(0,1fr));gap:6px}
+ .switch{gap:2px}.switch i{width:7px}
+ .board{padding:8px 12px}
+ .panel,.trace{padding:12px}
+ .panel .keys button{font-size:13px;padding:9px}
+ .corner{left:10px;font-size:11px}.corner.right{right:10px}.corner span{font-size:12px}
+}
+@media(max-width:790px){
+ main{width:min(590px,100%);padding:16px}
+ .grid,.instructions{grid-template-columns:minmax(0,1fr)}
+ .stage,.board{height:324px}
+ #practice{flex:1}
+ #practice label{flex:auto;justify-content:space-between}
+ #practice select{flex:auto}
+ .controls>.keys{flex:1 1 100%;justify-content:space-between}
+ .legend{gap:6px 14px}
+}
+@media(max-width:470px){
+ main{padding:12px}.tag{font-size:10px}header{font-size:13px}header svg{width:22px;margin-right:5px}
+ .stage,.board{height:292px}
+ .heading{padding:12px;gap:5px}h2{font-size:17px}
+ .badge{font-size:11px}
+ .panel .keys{gap:6px}
+ .panel .keys button{padding:9px 8px}
+ .panelrow{grid-template-columns:60px repeat(4,minmax(0,1fr));gap:5px}
+ .switch{padding:2px}.switch i{width:7px}
+ .board{padding:6px 9px}
+ .keys button,#speed{padding:8px}
+ #practice label{width:100%;font-size:13px}
+ #practice select{max-width:64%;min-width:170px}
+ .controls>.keys{gap:5px}
+ .controls>.keys button,.controls>.keys select{font-size:13px}
+ .readout{font-size:12px}
+ h1{font-size:29px}
+ #run{font-size:11px}
+}
+@media(max-width:350px){
+ .panelrow{grid-template-columns:54px repeat(4,minmax(0,1fr));gap:4px}
+ .panelrow>span{font-size:12px}
+ .panel .keys button{flex:1 0 42%}
+ .switch{gap:1px}.switch i{width:6px}
+ header .tag{letter-spacing:.06em}
+}
+[hidden]{display:none!important}
+#compare{color:var(--mint);border-color:#438675;background:#13332e}
+.study{margin:14px 0;display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap}
+.study p{flex:1;min-width:230px}
+#pairs{margin:14px 0;padding:15px;background:#102433;border:1px solid #386261;border-radius:13px}
+#pairs .row{flex-wrap:wrap}
+#pairs p{font-size:13px;margin:8px 0}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sides button{display:grid;gap:4px;text-align:left;padding:10px;line-height:1.4;min-width:0}
+.sides button[aria-pressed=true]{background:#163e3b;border-color:var(--mint);color:var(--mint)}
+.sides span{color:var(--ink);font-size:15px}
+.sides small{font:12px/1.4 system-ui}
+@media(max-width:540px){.sides span{font-size:13px}.sides button{font-size:13px;padding:8px}}
+</style>
+</head>
+<body>
+<main>
+<header><span><svg viewBox="0 0 32 25" width="32" height="25" aria-hidden="true"><path d="M4 18 15 6l12 12" stroke="currentColor" stroke-width="2" fill="none"/><g fill="#0a131f" stroke="currentColor" stroke-width="2"><circle cx="4" cy="18" r="3"/><circle cx="15" cy="6" r="4"/><circle cx="27" cy="18" r="3"/></g></svg>Causal Spectrum</span><span class="tag">Control lab · 05</span></header>
+<h1>One controller, two worlds</h1>
+<div class="study"><p>A fault can reverse a motor command or swap a pair of buttons. Can practice on one machine help the model anticipate faults on the other?</p>
+<button id="compare">Compare transfer</button></div>
+<section id="pairs" hidden>
+  <div class="row"><h2>Practice on one machine or both?</h2>
+  <label>Test session <select id="trial"></select></label></div>
+  <p>Each controller gets 512 practice commands. The shared controller has seen this particular fault only on the other machine. The local controller has more practice on its two familiar patterns. Each button shows the full run without manual edits. Select one to watch.</p>
+  <div class="sides">
+    <button id="withPeer"><strong>Practice on both</strong><span id="peerResult"></span><small>Two motor histories and two lamp histories</small></button>
+    <button id="withoutPeer"><strong>Local practice</strong><span id="localResult"></span><small>Four histories from the same machine</small></button>
+  </div>
+  <p>Session 2 is the first example where sharing helped both machines. All 32 sessions from the first test block are available here. Only the shoulder motor can move the two links.</p>
+</section>
+<div class="controls">
+ <div id="practice">
+  <label>Strategy <select id="mode">
+   <option value="shared">Both tasks</option><option value="other">Other task only</option>
+   <option value="local">Same task only</option><option value="more">Double local practice</option>
+   <option value="none">Assume no faults</option>
+   <option value="persist">Repeat last clear</option>
+   <option value="adapt">Identify the pattern</option>
+  </select></label>
+  <label>Faults <select id="profile">
+   <option value="matched">Familiar pattern</option><option value="shifted">Changed pattern</option>
+   <option value="clean">Off</option>
+  </select></label>
+ </div>
+ <div class="keys">
+  <select id="speed" aria-label="Playback speed"><option value="0.25">¼×</option><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+  <small id="run"></small><button id="replay">Replay</button><button id="next" class="primary">New run</button>
+ </div>
+</div>
+<p id="modeText"></p>
+<div class="sample" id="opening"><span>The lab opens on run 5, the first development run where the shared controller balanced the pendulum with familiar faults.</span><button id="firstRun">Start at run 1</button></div>
+<div class="grid">
+ <article>
+  <div class="row heading"><h2>Double pendulum</h2><span class="badge" id="rStatus"></span></div>
+  <div class="stage">
+   <canvas id="rig" role="img" aria-label="Underactuated double pendulum. The upper joint has a motor. The elbow swings freely."></canvas>
+   <div class="corner">Time<span id="clock"></span></div><div class="corner right">Sent · N·m<span id="requested"></span>Applied<span id="torque"></span></div>
+  </div>
+  <div class="panel">
+   <div class="keys">
+    <button class="shove" id="left" aria-label="Shove counterclockwise">↶ Shove</button>
+    <button class="shove" id="right" aria-label="Shove clockwise">Shove ↷</button>
+    <button class="primary" id="rPause">Pause</button>
+    <button id="rStep" aria-label="Advance the pendulum by 20 milliseconds">Step</button>
+   </div>
+   <div class="readout" id="rResult"><span id="phase"></span><span id="tilt"></span></div>
+  </div>
+  <div class="trace">
+   <div class="row"><h3>Next reversal</h3><output id="rChance"></output></div>
+   <canvas id="rHistory" role="img" aria-label="Pendulum predictions and actual reversals, oldest on the left"></canvas>
+   <div class="readout"><span id="rLast"></span><span id="rSeen"></span></div>
+   <div class="match" id="rMatch" hidden></div>
+  </div>
+ </article>
+ <article>
+  <div class="row heading"><h2>Buttons &amp; lights</h2><span class="badge" id="bStatus"></span></div>
+  <div class="board">
+   <div class="panelrow" id="goals" role="group" aria-label="Edit the target lights"><span>Goal<small id="goalBits"></small></span></div>
+   <div class="panelrow" id="lights" role="group" aria-label="Current lights"><span>Lights<small id="lightBits"></small></span></div>
+   <div class="panelrow" id="switches" role="group" aria-label="Select one of four legal switch configurations"><span>Switches<small id="switchBits"></small></span></div>
+   <div class="panelrow" id="buttons" role="group" aria-label="Manual button press"><span>Press</span></div>
+   <output id="move"></output>
+  </div>
+  <div class="panel">
+   <div class="keys">
+    <button class="primary" id="bPause">Pause</button>
+    <button id="bStep">Model press</button>
+    <button id="bReset">Restart panel</button>
+   </div>
+   <div class="readout" id="bResult"><span id="wins"></span><span id="previous"></span></div>
+  </div>
+  <div class="trace">
+   <div class="row"><h3>Next swap</h3><output id="bChance"></output></div>
+   <canvas id="bHistory" role="img" aria-label="Button predictions and actual swaps, oldest on the left"></canvas>
+   <div class="readout"><span id="bLast"></span><span id="bSeen"></span></div>
+   <div class="match" id="bMatch" hidden></div>
+  </div>
+ </article>
+</div>
+<div class="legend"><span><i class="line"></i>Forecast before each command</span><span><i></i>Actual fault</span><span><i class="skip"></i>Unclear evidence</span></div>
+<div class="instructions">
+ <p><b>Balance both links.</b> Only the shoulder has a motor. Give it a shove, pause or step through the recovery. The aim is to stay upright for the final two seconds.</p>
+ <p><b>Match the goal after exactly two presses.</b> A fault swaps A with B or C with D. Tap a goal light to edit it and reset the two presses. Read the bits from left to right. The green underline marks the model’s fixed switch pattern. Select another pattern for a manual press. An edited goal may be out of reach.</p>
+</div>
+<details>
+ <summary>What transfers between the machines?</summary>
+ <p>Each machine has its own calibration from clean observations. The pendulum model predicts motion. The panel model predicts which lights a button will change. Both use a shared predictor for the risk of a command going the wrong way. It compares the observed response with the expected responses to normal and reversed commands.</p>
+ <p>Choose <b>Other task only</b> to send practice from the panel to the motor and from the motor to the panel. Each device keeps its own local calibration. Choose <b>Same task only</b> to use a short practice history from that device. Choose <b>Double local practice</b> for 256 commands from the same device, matching the total number used by the shared predictor. The fault pattern is a designed connection between these two simulations.</p>
+ <p>In the separate <b>Identify the pattern</b> follow-up, the model considers the same four histories for both machines, two trained on each, plus one explanation with no faults. Each prediction error updates their relative weights. The model never gets the true fault labels. This mode uses more practice than the first comparison.</p>
+ <p>Try the same run with different practice settings. Replay repeats the starting conditions. New run selects a different sequence. A shove or manual edit changes the live trial. Each two-press puzzle starts with a fresh board, goal and four available switch configurations.</p>
+ <p>Both links must stay within 0.35 radians of upright during the hold and within 0.08 radians for its final second. An amber trail follows the tip. The green arc marks the tighter target. Each run includes an automatic shove at 1.6 seconds. The trial ends if an angular speed exceeds 25 radians per second. The model receives angle and speed measurements. Everything runs offline.</p>
+</details>
+</main>
+<script>
+'use strict';
+const DATA=/* DATA */;
+/* ENGINE */
+
+;(() => {
+ const $=id=>document.getElementById(id);
+ const letters='ABCD',tau=2*Math.PI;
+ const modes={
+  shared:'The controller pools 128 practice commands from each machine. Try “Other task only” to repeat this run using just the other machine’s fault history.',
+  other:'The motor draws on button practice. The panel draws on motor practice. Each keeps its own calibration.',
+  local:'Each machine uses its own 128 practice commands. Choose “Both tasks” to combine the two histories.',
+  more:'Each machine has 256 practice commands from its own task. Compare with “Both tasks” for the same amount of practice.',
+  none:'Both machines assume that every command goes through as requested.',
+  adapt:'The model uses prediction errors to weigh four fault histories, two from each machine, and one normal explanation. This follow-up used more practice.',
+  persist:'The controller expects the next command to behave like the last clear response.'
+ };
+ let comparing=false,selected="adapt";
+ let seed=5, rig, lamps, active, manual, traces, trail, timers, prevTime;
+ const mask=x=>Array.from({length:4},(_,k)=>(x>>k)&1);
+ const pattern=x=>mask(x).join('');
+ const signed=x=>(x>0?'+':'')+x.toFixed(2);
+ const pct=x=>Math.round(x*100)+'%';
+ const reading=event=>event.evidence===2?null:event.evidence;
+ const shot=(state,pre)=>({p:pre,actual:state.last.actual,seen:reading(state.last)});
+ function make(id,tag,name){
+  const el=document.createElement(tag);el.className=name;$(id).appendChild(el);return el
+ }
+ const cells=Array.from(letters,(letter,i)=>{
+  const goal=make('goals','button','goal'),light=make('lights','div','bulb');
+  const sw=make('switches','button','switch'),button=make('buttons','button','key');
+  goal.setAttribute('aria-label','Set goal light '+(i+1));light.setAttribute('role','img');
+  light.appendChild(document.createElement('i'));button.textContent=letter;
+  const bits=Array.from({length:4},()=>{const b=document.createElement('i');sw.appendChild(b);return b});
+  goal.onclick=()=>{
+   if(lamps.done)return;
+   active.b=false;Bridge.goal(lamps,lamps.goal^(1<<i));updateLamps()
+  };
+  sw.onclick=()=>{if(!lamps.done){active.b=false;manual=lamps.switches[i];updateLamps()}};
+  button.onclick=()=>{if(!lamps.done){active.b=false;advance('b',i)}};
+  return {goal,light,sw,bits,button}
+ });
+ function resetPart(id){
+  const state=Bridge.start(DATA,id==='r'?'rig':'lamps',comparing?selected:$('mode').value,
+      comparing?Number($('trial').value):seed,comparing?'peer':$('profile').value);
+  active[id]=true;timers[id]=id==='r'?-260:0;traces[id]=[];
+  if(id==='r'){rig=state;trail=[];updateRig()}
+  else {lamps=state;manual=lamps.setting;updateLamps()}
+ }
+ function reset(){
+  active={};timers={};traces={};prevTime=performance.now();
+  resetPart('r');resetPart('b');
+  $('run').textContent=comparing?'Test '+$('trial').value:'Run '+seed;
+  $('pairs').hidden=!comparing;
+  $('practice').hidden=$('opening').hidden=$('modeText').hidden=comparing;
+  $('compare').textContent=comparing?'Back to free play':'Compare transfer';
+  $('withPeer').setAttribute('aria-pressed',String(selected==='adapt'));
+  $('withoutPeer').setAttribute('aria-pressed',String(selected==='restricted'));
+  if(comparing){
+    for(const [mode,label] of [['adapt','peerResult'],['restricted','localResult']]){
+      const play=kind=>{
+        const run=Bridge.start(DATA,kind,mode,Number($('trial').value),'peer');
+        while(!run.done)Bridge.step(run);
+        return run;
+      };
+      $(label).textContent=(play('rig').success?'Balanced':'Missed hold')+' · '+play('lamps').wins+' / 32 goals';
+    }
+  }
+  $('firstRun').textContent=seed===1?'Return to run 5':'Start at run 1';
+  $('modeText').textContent=modes[$('mode').value];
+ }
+ function advance(id,button){
+  const state=id==='r'?rig:lamps;
+  if(state.done)return;
+  const before=state.p,round=state.round;
+  if(button==null)Bridge.step(state);
+  else Bridge.press(state,button,manual);
+  const tr=traces[id];tr.push(shot(state,before));if(tr.length>40)tr.shift();
+  if(state.done)active[id]=false;
+  if(id==='r'){
+   trail.push(rig.z.slice(0,2));if(trail.length>28)trail.shift();
+   updateRig()
+  }else{
+   if(round!==state.round||button==null)manual=state.setting;
+   updateLamps()
+  }
+ }
+ function surface(id){
+  const el=$(id),g=el.getContext('2d'),k=Math.min(3,window.devicePixelRatio||1);
+  const w=el.clientWidth,h=el.clientHeight;
+  if(el.width!==Math.round(w*k)||el.height!==Math.round(h*k)){
+   el.width=Math.round(w*k);el.height=Math.round(h*k)
+  }
+  g.setTransform(k,0,0,k,0,0);g.clearRect(0,0,w,h);return {g,w,h}
+ }
+ function trace(id,state){
+  const {g,w,h}=surface(id+'History'),series=traces[id],pitch=w/40;
+  const y=p=>h-7-(h-13)*p;
+  for(const p of [0,.5,1]){g.fillStyle='#304457';g.fillRect(0,y(p),w,1)}
+  const x=i=>w-(series.length-i-.5)*pitch;
+  series.forEach((s,i)=>{
+   if(s.actual){g.fillStyle='#c88243';g.fillRect(x(i)-pitch*.38,7,pitch*.76,h-14)}
+   if(s.seen==null){g.fillStyle='#93a6b9';g.fillRect(x(i)-pitch*.35,h-4,pitch*.7,2)}
+  });
+  if(series.length){
+   g.beginPath();g.strokeStyle='#94c8ff';g.lineWidth=2;g.lineJoin='round';
+   series.forEach((s,i)=>i?g.lineTo(x(i),y(s.p)):g.moveTo(x(i),y(s.p)));g.stroke();
+   g.beginPath();g.fillStyle='#cae5ff';g.arc(x(series.length-1),y(series[series.length-1].p),3,0,tau);g.fill()
+  }
+  const evt=state.last;
+  const hint=$(id+'Match');
+  hint.hidden=!state.adapting;
+  hint.textContent=hint.hidden?'':'Best match · '+(state.match||'Awaiting observations');
+  $(id+'Chance').textContent=state.done?'Finished':pct(state.p);
+  const altered=id==='r'?'Reversed':'Swapped';
+  $(id+'Last').textContent=evt?'Actual · '+(evt.actual?altered:'Normal'):'Awaiting first command';
+  $(id+'Seen').textContent=evt?'Inferred · '+(reading(evt)==null?'Unclear':reading(evt)?altered:'Normal'):'';
+  $(id+'Pause').textContent=state.done?'Restart':active[id]?'Pause':'Resume';
+  $(id+'Step').disabled=state.done
+ }
+ function drawRig(){
+  const {g,w,h}=surface('rig'),r=Math.min(w*.414,h*.402);
+  g.save();g.translate(w/2,h*.505);
+  function pt(a,len){return [len*Math.sin(a),-len*Math.cos(a)]}
+  function line(a,b,color,width){
+   g.strokeStyle=color;g.lineWidth=width;g.beginPath();g.moveTo(...a);g.lineTo(...b);g.stroke()
+  }
+  function circle(point,rad,color,width){
+   g.beginPath();g.arc(...point,rad,0,tau);
+   if(width){g.lineWidth=width;g.strokeStyle=color;g.stroke()}
+   else {g.fillStyle=color;g.fill()}
+  }
+  function links(z){
+   const a=pt(z[0],r*4/7),b=pt(z[0]+z[1],r*3/7);
+   return [a,[b[0]+a[0],b[1]+a[1]]]
+  }
+  const center=[0,0];
+  g.fillStyle='#345065';
+  for(let i=-Math.ceil(w/48);i<=w/48;i++)for(let j=-Math.ceil(h/48);j<=h/48;j++)g.fillRect(i*24,j*24,1.5,1.5);
+  circle(center,r,'#3b5268',1);circle(center,r*4/7,'#344d62',1);
+  for(let i=0;i<64;i++)line(pt(tau*i/64,r+4),pt(tau*i/64,r+(i%4?7:12)),'#526e83',i%4?1:1.8);
+  line(center,pt(0,r),'#487870',1.6);
+  g.beginPath();g.arc(0,0,r+7,-Math.PI/2-.08,-Math.PI/2+.08);
+  g.strokeStyle='#78e7ca';g.lineWidth=5;g.stroke();
+  g.lineCap='round';
+  for(let i=1;i<trail.length;i++)line(links(trail[i-1])[1],links(trail[i])[1],'rgba(255,194,116,'+(i*.023)+')',1+i*.1);
+  const [elbow,tip]=links(rig.z);
+  line(center,elbow,'#0b1825',14);line(center,elbow,'#6c95b8',10);line(center,elbow,'#c8e4f4',4);
+  line(elbow,tip,'#0b1825',11);line(elbow,tip,'#80a1b6',8);line(elbow,tip,'#e3edf4',4);
+  circle(center,15,'#0a1726');circle(center,12,'#517589');circle(center,8,'#152d40');
+  circle(center,4,'#d3e7ed');
+  if(rig.last&&rig.last.applied){
+   const u=rig.last.applied;
+   g.beginPath();g.arc(0,0,18,-Math.PI/2,-Math.PI/2+u*1.1,u<0);
+   g.lineWidth=3;g.strokeStyle=rig.last.actual?'#ffb870':'#78e7ca';g.stroke()
+  }
+  circle(elbow,11,'#192c40');circle(elbow,8,'#86e4ce');circle(elbow,4,'#2f675e');
+  const grad=g.createRadialGradient(tip[0]-5,tip[1]-5,1,...tip,16);
+  grad.addColorStop(0,'#fff1c6');grad.addColorStop(.62,'#ffb366');grad.addColorStop(1,'#bf622c');
+  circle(tip,16,'#172433');circle(tip,14,grad);g.restore()
+ }
+ function badge(id,text,warn){
+  $(id).textContent=text;$(id).className='badge'+(warn?' warn':'')
+ }
+ function updateRig(){
+  const z=rig.z;
+  const angle=x=>Math.abs(Math.atan2(Math.sin(x),Math.cos(x)));
+  const tilt=Math.max(angle(z[0]),angle(z[0]+z[1])),holding=rig.t>=160;
+  const fast=Math.max(Math.abs(z[2]),Math.abs(z[3]),Math.abs(z[2]+z[3]))>25;
+  const failure=fast?'Speed limit':rig.t===160?'Missed upright':'Missed hold';
+  const label=rig.done?(rig.success?'Balanced':failure):!active.r?'Paused':holding?'Balancing':'Swinging up';
+  badge('rStatus',label,rig.done?!rig.success:holding&&tilt>.35);
+  $('clock').textContent=(rig.t*.02).toFixed(2)+' s';
+  $('requested').textContent=rig.last?signed(rig.last.command):'—';
+  $('torque').textContent=rig.last?signed(rig.last.applied):'—';
+  $('tilt').textContent='Max tilt '+(tilt*180/Math.PI).toFixed(1)+'°';
+  $('phase').textContent=holding?'Hold '+Math.min(100,rig.t-160)+' / 100':'Swing '+rig.t+' / 160';
+  $('left').disabled=$('right').disabled=rig.done;
+  drawRig();trace('r',rig)
+ }
+ function updateLamps(){
+  const state=lamps,last=state.last;
+  const light=mask(state.lights),goal=mask(state.goal);
+  $('goalBits').textContent=pattern(state.goal);
+  $('lightBits').textContent=pattern(state.lights);
+  $('switchBits').textContent=pattern(manual);
+  cells.forEach(({goal:target,light:lamp,sw,bits,button},i)=>{
+   target.setAttribute('aria-pressed',String(!!goal[i]));
+   lamp.className='bulb'+(light[i]?' on':'');
+   lamp.setAttribute('aria-label','Light '+(i+1)+(light[i]?' on':' off'));
+   const setting=state.switches[i];
+   const label='Switches '+pattern(setting)+(setting===state.setting?', model setting':'');
+   sw.title=label;sw.setAttribute('aria-label',label);
+   sw.setAttribute('aria-pressed',String(manual===setting));
+   sw.className='switch'+(setting===state.setting?' auto':'');
+   bits.forEach((b,j)=>b.className=(setting>>j)&1?'on':'');
+   button.className='key'+(last&&last.command===i?' last':'');
+   sw.disabled=button.disabled=target.disabled=state.done;
+  });
+  const status=state.done?'Finished':(active.b?'Goal ':'Paused · ')+(state.round+1)+' / 32';
+  badge('bStatus',status,false);
+  const prev=state.previous;
+  $('wins').textContent=state.wins+' / '+state.round+' solved';
+  $('previous').textContent=prev?(prev.success?'✓ Matched ':'Missed ')+pattern(prev.goal)+' · got '+pattern(prev.lights):'Two presses per goal';
+  $('move').textContent=last?
+   'Sent '+letters[last.command]+' → '+letters[last.applied]+' · '+pattern(last.switches)+(state.done?'':' · '+(2-state.attempt)+' left'):
+   'Model switches '+pattern(state.setting)+' · 2 presses left';
+  trace('b',state)
+ }
+ function toggle(id){
+  const state=id==='r'?rig:lamps;
+  if(state.done){resetPart(id);return}
+  active[id]=!active[id];timers[id]=0;
+  if(id==='r')updateRig();else {manual=lamps.setting;updateLamps()}
+ }
+ function shove(direction){
+  if(!rig.done){Bridge.shove(rig,direction);active.r=true;timers.r=0;updateRig()}
+ }
+ for(const id of ['r','b']){
+  $(id+'Pause').onclick=()=>toggle(id);
+  $(id+'Step').onclick=()=>{active[id]=false;timers[id]=0;advance(id)}
+ }
+ $('left').onclick=()=>shove(-1);$('right').onclick=()=>shove(1);
+ $('bReset').onclick=()=>resetPart('b');
+ $('mode').onchange=$('profile').onchange=$('replay').onclick=reset;
+ $('firstRun').onclick=()=>{seed=seed===1?5:1;reset()};
+ for(let i=1;i<=32;i++){
+   const opt=document.createElement('option');
+   opt.value=String(i);opt.textContent=i+' / 32';$('trial').appendChild(opt)
+ }
+ $('trial').value='2';
+ $('compare').onclick=()=>{comparing=!comparing;selected='adapt';reset()};
+ $('trial').onchange=reset;
+ $('withPeer').onclick=()=>{selected='adapt';reset()};
+ $('withoutPeer').onclick=()=>{selected='restricted';reset()};
+ $('next').onclick=()=>{
+   if(comparing)$('trial').value=String(Number($('trial').value)%32+1);
+   else seed=seed%999999+1;
+   reset()
+ };
+ window.addEventListener('resize',()=>{drawRig();trace('r',rig);trace('b',lamps)});
+ function loop(time){
+  const elapsed=Math.min(90,Math.max(0,time-prevTime))*Number($('speed').value);
+  prevTime=time;
+  for(const id of ['r','b']){
+   if(!active[id])continue;
+   timers[id]+=elapsed;
+   const spacing=id==='r'?20:980;
+   while(active[id]&&timers[id]>=spacing){timers[id]-=spacing;advance(id)}
+  }
+  requestAnimationFrame(loop)
+ }
+ reset();requestAnimationFrame(loop)
+})();
+</script>
+</body>
+</html>
