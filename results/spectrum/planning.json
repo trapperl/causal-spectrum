@@ -1,0 +1,806 @@
+{
+  "cpu_limit_ns": 2500000000,
+  "development": false,
+  "rows": [
+    {
+      "boards": 8,
+      "plans": {
+        "connect": {
+          "commands": "01111101000011101011000101111011",
+          "distance": 80,
+          "graph_steps": 921276,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "01101101111110000101010110111111",
+          "distance": 110,
+          "graph_steps": 926,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "01101100110111011100111111011011",
+          "distance": 98,
+          "graph_steps": 3548,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640100,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "connect": {
+          "commands": "10100101011010011010100001001000",
+          "distance": 0,
+          "graph_steps": 926,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "10100101011010011010100001001000",
+          "distance": 0,
+          "graph_steps": 926,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "10100101011010011010100001001000",
+          "distance": 0,
+          "graph_steps": 926,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640101,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "connect": {
+          "commands": "01111110110011100010010001011111",
+          "distance": 84,
+          "graph_steps": 921276,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "01100001001111100100011100110101",
+          "distance": 112,
+          "graph_steps": 926,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "01001001001110101111001001010111",
+          "distance": 0,
+          "graph_steps": 3548,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640102,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "connect": {
+          "commands": "00100110110100000111101101100001",
+          "distance": 10,
+          "graph_steps": 921244,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "00100110110100000111101101100001",
+          "distance": 10,
+          "graph_steps": 926,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "00100110110100000111101101100001",
+          "distance": 10,
+          "graph_steps": 3548,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640103,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "connect": {
+          "commands": "11010110110010111100000110110001",
+          "distance": 4,
+          "graph_steps": 921244,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "11010110110010111100000110110001",
+          "distance": 4,
+          "graph_steps": 926,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "11010110110010111100011011000001",
+          "distance": 0,
+          "graph_steps": 3548,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640104,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "connect": {
+          "commands": "01000011111110110000001010111111",
+          "distance": 12,
+          "graph_steps": 921244,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "01000011111110110000001010111111",
+          "distance": 12,
+          "graph_steps": 926,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "01000011111110110000001010111111",
+          "distance": 12,
+          "graph_steps": 3548,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640105,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "connect": {
+          "commands": "10010010101001000010101001010010",
+          "distance": 80,
+          "graph_steps": 921276,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "10011100101110101000101010000100",
+          "distance": 104,
+          "graph_steps": 926,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "10010110110101000100010100100000",
+          "distance": 82,
+          "graph_steps": 3548,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640106,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "connect": {
+          "commands": "00110111001101100000110011011010",
+          "distance": 78,
+          "graph_steps": 921276,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "00111111011000110110001011101010",
+          "distance": 126,
+          "graph_steps": 926,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "00111101110110011110000000100000",
+          "distance": 100,
+          "graph_steps": 3548,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640107,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "connect": {
+          "commands": "01111111001001101001111101001110",
+          "distance": 58,
+          "graph_steps": 921276,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "01110010000001001111000110111000",
+          "distance": 112,
+          "graph_steps": 926,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "01110010010011110001001110011110",
+          "distance": 102,
+          "graph_steps": 3548,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640108,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "connect": {
+          "commands": "11010110000011011101101111010010",
+          "distance": 80,
+          "graph_steps": 921276,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "11010110110101100110011100101100",
+          "distance": 106,
+          "graph_steps": 926,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "11011101100111000110001101000010",
+          "distance": 64,
+          "graph_steps": 3548,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640109,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "connect": {
+          "commands": "01111011100011011001110001100110",
+          "distance": 84,
+          "graph_steps": 921276,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "01001101100010111111111111010110",
+          "distance": 110,
+          "graph_steps": 926,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "01000011011000101101110001100110",
+          "distance": 58,
+          "graph_steps": 3548,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640110,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "connect": {
+          "commands": "00001001010010101001011001001001",
+          "distance": 90,
+          "graph_steps": 921276,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "10000111000110011010010000001111",
+          "distance": 104,
+          "graph_steps": 926,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "10000100110011010010010000001001",
+          "distance": 86,
+          "graph_steps": 3548,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640111,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "connect": {
+          "commands": "01101100100001011000000000111111",
+          "distance": 68,
+          "graph_steps": 921244,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "01101100100001011000000000111111",
+          "distance": 68,
+          "graph_steps": 926,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "01101100001000010110000000001111",
+          "distance": 64,
+          "graph_steps": 3548,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640112,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "connect": {
+          "commands": "11001000000111100000001001010001",
+          "distance": 78,
+          "graph_steps": 921276,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "11000100010010011111110100100101",
+          "distance": 116,
+          "graph_steps": 926,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "11100100100110100111110001000001",
+          "distance": 74,
+          "graph_steps": 3548,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640113,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "connect": {
+          "commands": "00110011000111111011010111001110",
+          "distance": 18,
+          "graph_steps": 921276,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "00010011111011000101111111011000",
+          "distance": 112,
+          "graph_steps": 926,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "00000100100101011011110111011110",
+          "distance": 96,
+          "graph_steps": 3548,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640114,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "connect": {
+          "commands": "10010110101110000110111101100001",
+          "distance": 96,
+          "graph_steps": 921276,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "11110101011010000111100110000111",
+          "distance": 112,
+          "graph_steps": 926,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "00101010100111001010100110000001",
+          "distance": 0,
+          "graph_steps": 3548,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640115,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "connect": {
+          "commands": "11000100100011000001111001011011",
+          "distance": 76,
+          "graph_steps": 921276,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "11000110001101110001001000110011",
+          "distance": 84,
+          "graph_steps": 926,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "11000001100011010001101111111111",
+          "distance": 78,
+          "graph_steps": 3548,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640116,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "connect": {
+          "commands": "00010011000111001000000001010100",
+          "distance": 48,
+          "graph_steps": 921276,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "00010010010001111111110101111100",
+          "distance": 98,
+          "graph_steps": 926,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "00010010010001111111110101111100",
+          "distance": 98,
+          "graph_steps": 3548,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640117,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "connect": {
+          "commands": "00101110111011100110111010111101",
+          "distance": 0,
+          "graph_steps": 926,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "00101110111011100110111010111101",
+          "distance": 0,
+          "graph_steps": 926,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "00101110111011100110111010111101",
+          "distance": 0,
+          "graph_steps": 926,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640118,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "connect": {
+          "commands": "00000110010001101011100011111101",
+          "distance": 82,
+          "graph_steps": 921276,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "00100111001111010000111111110111",
+          "distance": 110,
+          "graph_steps": 926,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "01100101101101110011000001110111",
+          "distance": 106,
+          "graph_steps": 3548,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640119,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "connect": {
+          "commands": "10011110001011001110010000111000",
+          "distance": 86,
+          "graph_steps": 921276,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "10010011111000011001001100100000",
+          "distance": 102,
+          "graph_steps": 926,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "10101100100111100100000010011000",
+          "distance": 66,
+          "graph_steps": 3548,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640120,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "connect": {
+          "commands": "10010100000110011011000100000010",
+          "distance": 94,
+          "graph_steps": 921276,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "10010101100000001000000011110010",
+          "distance": 122,
+          "graph_steps": 926,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "10100111010001000010011100000010",
+          "distance": 106,
+          "graph_steps": 3548,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640121,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "connect": {
+          "commands": "01010000100111011100101111111001",
+          "distance": 0,
+          "graph_steps": 926,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "01010000100111011100101111111001",
+          "distance": 0,
+          "graph_steps": 926,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "01010000100111011100101111111001",
+          "distance": 0,
+          "graph_steps": 926,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640122,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "connect": {
+          "commands": "01010011000000011001000110000010",
+          "distance": 82,
+          "graph_steps": 921244,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "01010011000000011001000110000010",
+          "distance": 82,
+          "graph_steps": 926,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "01010000110000011001100101100010",
+          "distance": 0,
+          "graph_steps": 3548,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640123,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "connect": {
+          "commands": "00000011011110000100011100101101",
+          "distance": 94,
+          "graph_steps": 921276,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "01111011101000101100000000000111",
+          "distance": 108,
+          "graph_steps": 926,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "01111011101000101100000000000111",
+          "distance": 108,
+          "graph_steps": 3548,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640124,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "connect": {
+          "commands": "00101101101011100011011001000100",
+          "distance": 82,
+          "graph_steps": 921276,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "00111010111101011111111100110100",
+          "distance": 106,
+          "graph_steps": 926,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "00111010110011011000010100100100",
+          "distance": 102,
+          "graph_steps": 3548,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640125,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "connect": {
+          "commands": "00110001010101101101001011011001",
+          "distance": 80,
+          "graph_steps": 921276,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "00101000111010110110001110100001",
+          "distance": 104,
+          "graph_steps": 926,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "00110000101001101011101011011001",
+          "distance": 0,
+          "graph_steps": 3548,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640126,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "connect": {
+          "commands": "00000000110110100011101011110101",
+          "distance": 44,
+          "graph_steps": 921276,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "00001111000001110111110101010101",
+          "distance": 128,
+          "graph_steps": 926,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "00000110001111101100001110101101",
+          "distance": 122,
+          "graph_steps": 3548,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640127,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "connect": {
+          "commands": "11111001100100000111110101010001",
+          "distance": 0,
+          "graph_steps": 926,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "11111001100100000111110101010001",
+          "distance": 0,
+          "graph_steps": 926,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "11111001100100000111110101010001",
+          "distance": 0,
+          "graph_steps": 926,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640128,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "connect": {
+          "commands": "10111110001101111011101100100111",
+          "distance": 40,
+          "graph_steps": 921244,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "10111110001101111011101100100111",
+          "distance": 40,
+          "graph_steps": 926,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "10111000111101111011101100100111",
+          "distance": 0,
+          "graph_steps": 3548,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640129,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "connect": {
+          "commands": "00011001010000000011111000001000",
+          "distance": 0,
+          "graph_steps": 926,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "00011001010000000011111000001000",
+          "distance": 0,
+          "graph_steps": 926,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "00011001010000000011111000001000",
+          "distance": 0,
+          "graph_steps": 926,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640130,
+      "shared": false
+    },
+    {
+      "boards": 8,
+      "plans": {
+        "connect": {
+          "commands": "11000100011001001101110101111000",
+          "distance": 78,
+          "graph_steps": 921276,
+          "wrong_forecast_cells": 0
+        },
+        "original": {
+          "commands": "01011110001111101011011111111000",
+          "distance": 94,
+          "graph_steps": 926,
+          "wrong_forecast_cells": 0
+        },
+        "wider": {
+          "commands": "11001000101111011111110101111000",
+          "distance": 0,
+          "graph_steps": 3548,
+          "wrong_forecast_cells": 0
+        }
+      },
+      "seed": 32640131,
+      "shared": false
+    }
+  ]
+}

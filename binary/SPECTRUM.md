@@ -43,6 +43,8 @@ Target errors compare the executed plan with the requested endpoint. Forecast er
 
 These are four related goals from **one development trajectory**. The 32-step task ran first. The three shorter checks were added after seeing the miss. Each search restarts with its own final goal and sees no intermediate targets. The comparison uses the [130 table](../results/130-forest/report.md) on identical target readings with the same search budget. The shared model also has a prior rule from the sender. This illustrates the mechanism. It does not establish a general advantage at matched total training cost.
 
+The [follow-up](#give-the-model-more-time) keeps the original results above and tests two ways of improving the plan.
+
 ## Use it with your own observations
 
 The following function accepts a callback that resets the environment to a supplied board, applies a command and returns the next board. Set `PYTHONPATH=binary` when importing from the repository root. Boards have shape (24, 24) and contain binary values. Command 0 selects horizontal motion and 1 selects vertical motion.
@@ -71,13 +73,43 @@ def learn_target(reset_and_step, start, goal, incoming_packet, old_packet):
 * **Persist and undo.** Save the bytes returned by `book.dumps()`. Restore them with `Memory.loads(data)`. Call `book.world("target").withdraw(rule_id)` to remove a claim. Resolve a new snapshot after every observation or withdrawal. Old snapshots are detached and do not update automatically.
 * **Handle a contradiction.** A new direct measurement that contradicts an earlier direct measurement raises an error before changing the layout. Open a new named layout when the world changes. A contradiction with an imported rule disqualifies that rule for this layout.
 
-### What is assumed
+## Give the model more time
+
+For a new 32-step task, start with `snapshot.widen(...)`. It gives the usual width-16 plan first. If it missed the predicted goal, requesting the next result tries width 48. The iterator keeps the earlier plan unless the new one is strictly closer to the goal. It stops after an exact first answer. You can skip the extra work by using only the first result.
+
+~~~python
+answers = snapshot.widen(start, goal, steps=32)
+first = next(answers)
+best = next(answers, first)
+forecast = snapshot.forecast(start, best.commands)
+~~~
+
+On [32 fresh goals](../results/spectrum/planning.md) this raised the exact count from 5 to 12 at about 3.8 times the total CPU cost. It still missed the original worked example. The alternative below solved that example but reached just 5 of 32 on new worlds. The two retries were tested separately. The original `snapshot.plan(...)` and demo remain unchanged.
+
+### Try a different beginning and ending
+
+With the same snapshot, start and target as above, `snapshot.search(...)` gives you the original answer first. Ask for another result only if you have time for a retry.
+
+~~~python
+plans = snapshot.search(start, goal, steps=32, retries=1)
+first = next(plans)
+best = next(plans, first)  # An exact first answer ends the search.
+print(first.distance, best.distance, best.commands)
+~~~
+
+The iterator accepts 4–32 moves and up to 64 retries. It stops at an exact prediction or when it runs out of pairs to try. A retry replaces the plan only for a strict improvement in predicted errors. Every replacement is checked by replaying its actions through the original graph. If the snapshot is wrong, the better forecast may still produce a worse real outcome.
+
+For 32 moves, the [retry](spectrum_refine.py) separately scores all 256 beginnings of length eight and all 256 endings of length eight. It imagines 32 histories or continuations per candidate. An integer log score rewards candidates that often put each cell in its requested state. It tries pairs in order of their combined score. For each pair it checks **all 65,536 ways to fill the middle 16 moves**, using one 32-bit word per 24-cell row. This can recover routes the first search discarded. There is no guarantee that the best beginning and ending work together.
+
+`expanded` counts cumulative graph transitions, including sampling and verification. It excludes the first planner’s approximate projections. The time for one retry varies by machine and horizon. The caller can stop between results. The [comparison](../results/spectrum/planning.md) reports actual CPU costs and the alternatives tested.
+
+## What is assumed
 
 The model uses [130's readout](read130.py), [graph 110](../results/110-probes/report.md) and a supplied hypothesis that the two commands can share a per-site XOR relation across layouts. It learns the contents of the mask. It cannot establish that a different world follows it everywhere from a partial check. The example deliberately plants this relationship. The checksum can detect corrupted bytes. It cannot verify the truth or origin of a claim.
 
 The model partitions each axis into four readable stripes. On the second axis it maximizes the number of ordered candidate pairs whose predicted replies differ. If n candidates fall into reply groups of sizes nᵢ, the number separated is n² − Σ nᵢ². Using a surviving candidate requires an entire measured axis, at least 144 paired sites and a unique consistent rule. A wrong rule can still pass if its exceptions lie elsewhere. A [test](test_spectrum.py) demonstrates this failure and recovery.
 
-### Arithmetic and limits
+## Arithmetic and limits
 
 The planner uses the learned transition graph for the actual moves. It merges equal boards at the same depth and ranks unfinished paths by projecting occupancy in units of 1/4,096. A move transfers mass only if its source is occupied, its destination is vacant and a competing origin is absent. The projection treats these events as independent and the two commands as equally likely. It subtracts and adds the same rounded mass. Products are bounded by 2³⁶. An integer log-loss table ranks the projected boards. Its maximum summed cost is 576 × 64 × 12. Search keeps 16 states by default. It can discard all successful prefixes.
 

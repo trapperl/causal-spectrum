@@ -78,6 +78,22 @@ class Snapshot:
     def plan(self, start, goal, steps, width=16):
         return spectrum_plan.plan(self.links, _board(start), _board(goal), steps, width)
 
+    def widen(self, start, goal, steps):
+        """Yield the width-16 answer, then keep the better of it and width 48.
+
+        Stop consuming after the first answer to skip the extra work. Expanded
+        counts both attempts even if the wider beam discards a better plan.
+        """
+        start, goal = _board(start).copy(), _board(goal).copy()
+        first = self.plan(start, goal, steps, width=16)
+        yield first
+        if first.exact:
+            return
+        second = self.plan(start, goal, steps, width=48)
+        best = second if second.distance < first.distance else first
+        yield spectrum_plan.Plan(best.commands, best.end, best.exact,
+                                 first.expanded+second.expanded, best.distance)
+
     def search(self, start, goal, steps, width=16, retries=1):
         """Yield the first plan, then successive incumbents. Stop consuming at any point."""
         return spectrum_refine.search(self.links, _board(start), _board(goal), steps,
