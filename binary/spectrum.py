@@ -125,6 +125,16 @@ class World:
         """Return independent copies of (known, positive). Unknown is not negative."""
         return self._known.copy(), self._positive.copy()
 
+    def decide(self, start, goal, steps, **options):
+        """Inspect whether to act, search or request one observation."""
+        from spectrum_choice import decide
+        return decide(self, start, goal, steps, **options)
+
+    def pursue(self, start, goal, steps, reset_and_step=None, **options):
+        """Make one budgeted decision and return an assessed plan or abstention."""
+        from spectrum_choice import pursue
+        return pursue(self, start, goal, steps, reset_and_step, **options)
+
     def observe(self, command, board, reply):
         """Record a legal reset probe atomically. Return the number of new signs."""
         cmd, x = _bit(command), _board(board)

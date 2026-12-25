@@ -185,8 +185,10 @@ def _repair(futures, start, goal, suffixes, actions, distance, allowance):
     return actions, distance, work
 
 
-def retry(links, start, goal, first):
+def retry(links, start, goal, first, *, width=WIDTH):
     """Keep a locked first plan. Return the best plan found and retry work only."""
+    if width not in (24, WIDTH) or type(width) is not int:
+        raise ValueError('Expected a width of 24 or 48')
     steps = len(first.commands)
     if not 1 <= steps <= 32:
         raise ValueError('Expected 1–32 commands')
@@ -220,7 +222,7 @@ def retry(links, start, goal, first):
         paths = [paths[i] for i in np.flatnonzero(live)]
         if not paths:
             break
-        if len(paths) <= WIDTH and len(suffixes) << (remaining-depth) > LANES:
+        if len(paths) <= width and len(suffixes) << (remaining-depth) > LANES:
             continue
 
         sampled, complete = _words(remaining, suffixes)
@@ -233,13 +235,16 @@ def retry(links, start, goal, first):
         if distance == 0 or complete:
             break
         score = _score(outcomes, goal)+(5*history)//8
-        keep = np.argsort(score, stable=True)[:WIDTH]
+        keep = np.argsort(score, stable=True)[:width]
         history = score[keep]-score[keep[0]]
         paths = [paths[i] for i in keep]
         boards = boards[keep]
 
     if steps > TAIL and paths and distance:
-        spare = 32864-stats['packed']-stats['projected']
+        # A reset in the decision policy trades away half the search width.
+        # At width 24 the first ranking is one level earlier (32 candidates).
+        allowance = 32864 if width == WIDTH else 17920
+        spare = allowance-stats['packed']-stats['projected']
         stats['before_repair'] = distance
         commands, distance, extra = _repair(futures, start, goal, suffixes,
                                             commands, distance, spare)
