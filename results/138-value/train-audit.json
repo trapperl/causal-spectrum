@@ -1,0 +1,1 @@
+{"audited":true,"decision":null,"environment":{"device":"cpu","machine":"x86_64","max_rss_kib":40840,"numpy":"2.3.5","python":"3.12.16","reference":true,"seconds":{"examples":189.32142279499976,"fit":2.40992145600012},"system":"Linux"},"sha256":"2feb7a3c50c86b87971965b4d930a17853904faa63930ce3d4921062cb3c088f"}
