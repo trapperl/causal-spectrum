@@ -4,6 +4,8 @@
 
 **Can one motor keep two links upright when the picture disappears?** In simulation, yes for a short gap. The controller swung up from rest, took a shove in darkness and stayed balanced in all 256 fresh runs with a 0.4-second blackout. Muting the same runs cost every hold. At 0.6 seconds, 168 held with hearing. At 1 second, only 10 did.
 
+[Gravity Lab](GRAVITY.md) reuses this checkpoint with a visible camera to estimate an unannounced gravity change and recover the original rule when gravity returns.
+
 ## Try it locally
 
 From the repository root, use Python 3.12 to build a single file. Open it in a browser. The page works offline, with no GPU, camera or microphone access.

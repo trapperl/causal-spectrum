@@ -6,6 +6,8 @@
 
 **[Start with the roadmap](ROADMAP.md)** · [Run the local model](binary/SPECTRUM.md) · [Eleven project goals](GOALS.md) · [Research handoff](binary/ROUTES.md)
 
+**[Reverse gravity without warning](binary/GRAVITY.md)** · Run `python binary/gravity_build.py Gravity-Lab.html` and open the file. Compare a controller that updates its estimate to one that keeps the original setting. The adaptive controller noticed the reversal in a median 140 ms and [handled 128/128 returns and shoves](results/spectrum/gravity/report.md).
+
 **[Balance with the camera off](binary/AV.md)** · Run `python binary/av_build.py Blackout-Lab.html`. Inspect the shove, mute the microphones and replay it. With 0.4 seconds of missing images the double pendulum held in [256/256 trials with stereo and 0/256 muted](results/spectrum/av/report.md). The knock comes from simulated directional strikers.
 
 **[Control a double pendulum and four lights](binary/BRIDGE.md)** · Run `python binary/bridge_build.py Two-Worlds.html` and open the file. Choose **Compare transfer** to watch the shared controller and local practice on the same held-out sessions. [What transferred and what failed](results/spectrum/bridge/report.md).
