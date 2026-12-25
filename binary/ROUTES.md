@@ -1,8 +1,8 @@
-# Causal Spectrum · CPU experiments 106–125, 127, 130 and 133
+# Causal Spectrum · CPU experiments 106–125, 127, 130 and 133–134
 
-[Project goals](../GOALS.md) · [Scaling proposal](PLANNING-SCALE.md) · [126 GPU results](../results/126-inquiry/report.md) · [128 results](../results/128-hybrid/report.md) · [129 results](../results/129-rank/report.md) · [130 CPU results](../results/130-forest/report.md) · [131 results](../results/131-bridge/report.md) · [132 results](../results/132-cross/report.md) · [133 CPU results](../results/133-influence/report.md)
+[Project goals](../GOALS.md) · [Scaling proposal](PLANNING-SCALE.md) · [126 GPU results](../results/126-inquiry/report.md) · [128 results](../results/128-hybrid/report.md) · [129 results](../results/129-rank/report.md) · [130 CPU results](../results/130-forest/report.md) · [131 results](../results/131-bridge/report.md) · [132 results](../results/132-cross/report.md) · [133 CPU results](../results/133-influence/report.md) · [134 CPU results](../results/134-adaptive/report.md)
 
-**Resume here.** [133](../results/133-influence/report.md) passed all four CPU comparisons. Weighting uncertainty by when a direction can affect a forecast reduced 16-step errors by 1.87% on familiar worlds and 1.71% on transfer. It produced 100 fewer perfect familiar paths, all on globally paired worlds. [132](../results/132-cross/report.md) also finished. All five neural starts beat parity and the table on both streams, but the main matching test missed. Neither study needs another training job.
+**Resume here.** [134](../results/134-adaptive/report.md) passed all six checks. With unanimous observations it kept 130's uncertainty rule. Otherwise it used [133's influence score](../results/133-influence/report.md). On new familiar worlds it retained every one of 130's 1,501 perfect paths and cut error by 2.37%. On transfer it always used influence, with a 1.74% gain over uncertainty and no perfect paths. A single hidden exception often fooled the switch. No training job is pending for this study.
 
 The model can now use a learned prediction graph to choose between explanations for what it observed. It can also design boards that make the explanations easier to distinguish. The strongest result concerns the number of observations needed on a new layout. It assumes a deterministic synthetic world, a known search window and the ability to place grains and reset the board.
 
@@ -33,6 +33,7 @@ The model can now use a learned prediction graph to choose between explanations 
 | [127 · Shared site](../results/127-anchor/report.md) | Create a witness under both commands, prove when a third board is necessary | Two boards sufficed on 31/32 primary layouts. With the third-board fallback, exact on 96 maps and 192 paths. Log reached 93 goals and 122 reached 95. |
 | [130 · Readable forests](../results/130-forest/report.md) | Find the best six-grain placement per line under the full 127 theorem | Passed. Reduced 16-step cell errors by 16.0% and 19.1% against single-parity placement using the same integer model. |
 | [133 · Forecast influence](../results/133-influence/report.md) | Weight uncertainty by the time remaining when a direction first changes a simulated board | Passed. Measuring directions with high combined scores saved 12.19 and 9.87 errors per world despite leaving more directions wrong. |
+| [134 · Adaptive observation](../results/134-adaptive/report.md) | Switch priorities when the observed directions share one relationship | Passed. Matched uncertainty's perfect familiar paths and gained 68 net over always using influence. Only 389 of 2,048 single exceptions were visible initially. |
 
 Experiments 106–113 and 115 passed their own criteria. Experiment 114 missed its direction recovery threshold. The previous [101–105 handoff](SCOPE.md) explains how the graph first asks for command and current state. A full rerun of 106–110 reproduced all five result digests before the new experiments.
 
@@ -162,7 +163,13 @@ On transfer, neural placement saved 131.4 errors per world with neural completio
 
 A [single reversal](../results/133-influence/pivotal.svg) changes the next board exactly when the command uses an occupied site with a free neighboring landing. [The CPU implementation](influence133.py) evaluates 32 imagined futures in parallel using integer bits. Among directions matched on estimated uncertainty, forcing a mistake at the high time score cost 2.38× and 2.55× as many forecast errors as at the low score. See the [damage curves](../results/133-influence/damage.svg) and [133 replay commands](../results/133-influence/protocol.md#reproduce).
 
-Using these scores to design one extra observation hurt the first two steps on average. Cumulative errors improved from step 4 on familiar worlds and step 5 on transfer. A possible next test is to use the existing [table rule](table130.py) before choosing the question. When at least 16 observed pairings all agree, keep pure uncertainty. Otherwise weight by influence. Check both exact paths and total errors on fresh worlds. The true global or regional label must remain hidden during selection.
+Using these scores to design one extra observation hurt the first two steps on average. Cumulative errors improved from step 4 on familiar worlds and step 5 on transfer. The follow-up tested a switch based on observed evidence.
+
+### Switching priorities in 134
+
+The [switch](adapt134.py) uses only sites observed under both commands. If at least 16 sites agree unanimously on whether the signs match, use uncertainty alone. Otherwise weight by influence. In the two main streams this separated all 2,075 globally paired worlds from all 14,309 worlds with regional variation. The minimum number of paired sites was 80. The study therefore gives little information about the threshold of 16.
+
+In [the single-exception diagnostic](../results/134-adaptive/report.md#stress-test--one-exceptional-site), 1,659 of 2,048 uniformly placed exceptions went unseen before the extra observation. A new contradiction turned off the table's global inference in 272 cases. A useful next question is whether the model can learn that an exception may be local and retain evidence from the other sites. Test any such change on broad regions as well as sparse exceptions. See the [illustration](../results/134-adaptive/coverage.svg) and [replay instructions](../results/134-adaptive/protocol.md#reproduce).
 
 ## Reproduce and verify
 

@@ -46,7 +46,7 @@ Let the model propose its own shortcuts for prediction, inference or planning. C
 
 Compress learned knowledge, update only the parts that need to change and make decisions reproducible. Count the full cost of the graph, link tables, skill modules, memory, interpreter and search workspace. Track time, peak RAM and energy where measurable. Preserve enough evidence to replay a decision and explain why it changed.
 
-## Where the evidence stands after experiment 133
+## Where the evidence stands after experiment 134
 
 The three headline goals remain open. The current results come from controlled tasks. They give us concrete starting points for the next tests.
 
@@ -67,6 +67,7 @@ The three headline goals remain open. The current results come from controlled t
 | [131](results/131-bridge/report.md) passed 8/8. Combining 129's frozen decoder and 130's optimizer cut errors by 38.0% and 24.3% over the ranker. On transfer, switching to neural placement helped the neural decoder but hurt the integer table. | Evidence for goals 5 and 6 with one neural fit. The integer table missed fewer directions on transfer yet made more forecast errors. [132](binary/CROSS132.md) tests whether five starts of the same architecture prefer their own observations and whether they cooperate. |
 | [132](results/132-cross/report.md) replicated all 20 comparisons with parity and the table across five starts on one shared corpus. Having each decoder choose its own board saved 0.013% on familiar worlds and 0.13% on transfer. Only transfer passed the matching test. | Neural questions shared about 138 of 144 readings. Pooling the completion probabilities helped on both streams. Can we tell which wrong directions matter most to a forecast? |
 | [133](results/133-influence/report.md) weighted uncertainty by predicted influence. Using 32 imagined futures on CPU cut 16-step error by 1.87% and 1.71% even though the table missed more directions. A single forced mistake at high influence cost over twice as much as one at low influence. | Goals 2 and 6 advanced with supplied mathematics. The method produced 100 fewer perfect paths on globally paired worlds. Can observed evidence tell us when to keep the simpler choice? |
+| [134](results/134-adaptive/report.md) used observed agreement to switch between uncertainty and influence. It kept all 1,501 perfect familiar paths from the uncertainty baseline and lowered errors by 2.37% on familiar and 1.74% on transfer worlds. | The rule skipped simulations on 25.3% of familiar worlds. Unanimity missed 81.0% of single exceptions before the extra question. Can the model retain global evidence while allowing a local exception? |
 | [123's integer stopping rule](results/123-outcomes/math.md) agreed with exact rational arithmetic on all 1,344 training decisions. The weights and three distinct threshold tables would take 160 bytes packed. | Projections and loss calculations still use floating point. Test the full search with integer probabilities, check for overflows and measure total memory. |
 | The [CPU studies](binary/ROUTES.md) reused a 74-byte prediction graph. The [122 ranking module](results/122-retain/math.md) uses floating-point coefficients and calculations. | The graph size excludes routing, memory and search. We still need an end-to-end integer implementation and a matched transformer comparison. |
 
