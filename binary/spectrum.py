@@ -135,6 +135,12 @@ class World:
         from spectrum_choice import pursue
         return pursue(self, start, goal, steps, reset_and_step, **options)
 
+    def repair(self, start, goal, steps, reset_and_step=None, *, max_resets=3, reachable=False):
+        """Verify an offered rule and replace bad inferences with direct readings."""
+        from spectrum_repair import repair
+        return repair(self, start, goal, steps, reset_and_step,
+                      max_resets=max_resets, reachable=reachable)
+
     def observe(self, command, board, reply):
         """Record a legal reset probe atomically. Return the number of new signs."""
         cmd, x = _bit(command), _board(board)
