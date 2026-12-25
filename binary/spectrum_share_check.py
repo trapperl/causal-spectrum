@@ -22,6 +22,7 @@ import world126
 
 ARMS = ('pair', 'a', 'b', 'silent', 'direct', 'central')
 FRESH = tuple(range(78534000, 78534005))
+JOINT = tuple(range(78535000, 78535005))
 COUNT = 12
 BUDGET = 84
 CPU_NS = 90_000_000_000
@@ -62,8 +63,8 @@ def _source_replay(station, name, actual, seed, role):
         raise RuntimeError('Old skill changed')
 
 
-def _restore(raw):
-    restored = learn.Station.loads(raw)
+def _restore(raw, factory=learn.Station):
+    restored = factory.loads(raw)
     if restored.dumps() != raw:
         raise RuntimeError('Changed on restart')
     return restored
@@ -95,9 +96,9 @@ def _replay(stations, tasks, reads, rows, owners):
             raise RuntimeError('Restart changed the forecast')
 
 
-def _without(raw, tasks, rows, received):
+def _without(raw, tasks, rows, received, factory=learn.Station):
     """Withdraw the original B packet. Prior direct evidence must survive."""
-    station = _restore(raw)
+    station = _restore(raw, factory)
     before = station.book.dumps()
     previous = [station.recall(i)[1] for i in range(len(tasks))]
     station.withdraw()
@@ -113,17 +114,23 @@ def _without(raw, tasks, rows, received):
         raise RuntimeError('Withdrawal changed measurements')
 
 
-def run(seed, arm, root, *, receive_only=False):
+def run(seed, arm, root, joint=False, *, receive_only=False):
     """The harness owns the hidden maps. Each Station gets only public inputs."""
     if arm not in ARMS or (receive_only and arm != 'pair'):
         raise ValueError('Unknown treatment')
     world126.tables()
-    tasks = list(env.targets(seed))
+    if joint:
+        import spectrum_xor
+        import spectrum_xor_worlds
+        factory, generator = spectrum_xor.Station, spectrum_xor_worlds.targets
+    else:
+        factory, generator = learn.Station, env.targets
+    tasks = list(generator(seed))
     if len(tasks) != COUNT:
         raise RuntimeError('Wrong batch size')
     prior_a = env.source(seed, 'a') if arm in ('pair', 'a', 'silent', 'central') else None
     prior_b = env.source(seed, 'b') if arm in ('b', 'silent', 'central') else None
-    stations = [learn.Station() for _ in range(2 if arm == 'silent' else 1)]
+    stations = [factory() for _ in range(2 if arm == 'silent' else 1)]
     first = stations[0]
     elapsed = _pair_teacher(seed, root) if arm == 'pair' and not receive_only else 0
     tick = process_time_ns()
@@ -190,7 +197,7 @@ def run(seed, arm, root, *, receive_only=False):
                          forecast=sha256(forecast.tobytes()).hexdigest(), wrong_cells=errors,
                          distance=int((path[-1] != task.goal).sum()), work=work,
                          probe=spectrum._pack(answer.probe).hex()))
-    restored = [_restore(record) for record in raw]
+    restored = [_restore(record, factory) for record in raw]
     _replay(restored, tasks, answers, rows, owners)
     if prior_a is not None:
         _source_replay(restored[0], 'source', prior_a, seed, 412)
@@ -199,7 +206,7 @@ def run(seed, arm, root, *, receive_only=False):
                        prior_b, seed, 414)
     teacher_bytes = 0
     if arm == 'pair':
-        _without(raw[0], tasks, rows, packet)
+        _without(raw[0], tasks, rows, packet, factory)
         if not receive_only:
             # Only this independent audit may open B's private book.
             book = (root/'B.csb').read_bytes()
@@ -230,8 +237,9 @@ def summary(record):
 
 
 def _trial(job):
+    seed, arm, joint = job
     with TemporaryDirectory() as folder:
-        result = run(*job, Path(folder))
+        result = run(seed, arm, Path(folder), joint)
     print(*job, summary(result[0]), flush=True)
     return result
 
@@ -242,8 +250,8 @@ def write(path, data):
         out.write('\n')
 
 
-def score(root, seeds, workers):
-    jobs = [(s, a) for j, s in enumerate(seeds) for a in ARMS[j:]+ARMS[:j]]
+def score(root, seeds, workers, joint=False):
+    jobs = [(s, a, joint) for j, s in enumerate(seeds) for a in ARMS[j:]+ARMS[:j]]
     with ProcessPoolExecutor(max_workers=workers) as pool:
         values = list(pool.map(_trial, jobs))
     records = {(r['seed'], r['arm']): r for r, _ in values}
@@ -259,13 +267,15 @@ if __name__ == '__main__':
     cli.add_argument('directory', type=Path)
     cli.add_argument('--seed', type=int, default=120971)
     cli.add_argument('--workers', type=int, default=3, choices=(1, 2, 3, 4))
+    cli.add_argument('--xor', action='store_true', help='Use independently shifted XOR factors')
     args = cli.parse_args()
     args.directory.mkdir(exist_ok=True, parents=True)
     if args.action == 'teach':
         teach(args.seed, args.directory)
     elif args.action == 'receive':
-        data, _ = run(args.seed, 'pair', args.directory, receive_only=True)
+        data, _ = run(args.seed, 'pair', args.directory, args.xor, receive_only=True)
         write(args.directory/'received.json', data)
         print(summary(data))
     else:
-        score(args.directory, FRESH if args.action == 'score' else (args.seed,), args.workers)
+        seeds = JOINT if args.xor else FRESH
+        score(args.directory, seeds if args.action == 'score' else (args.seed,), args.workers, args.xor)
