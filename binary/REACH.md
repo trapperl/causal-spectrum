@@ -1,8 +1,8 @@
 # Causal Spectrum · CPU experiments 096–100
 
-[Project goals and evidence](../GOALS.md) · [Current research handoff](ROUTES.md) · [126 results](../results/126-inquiry/report.md) · [128 results](../results/128-hybrid/report.md) · [129 training protocol](RANK129.md)
+[Project goals and evidence](../GOALS.md) · [Current research handoff](ROUTES.md) · [126 results](../results/126-inquiry/report.md) · [128 results](../results/128-hybrid/report.md) · [129 training protocol](RANK129.md) · [130 CPU results](../results/130-forest/report.md)
 
-**[Resume with CPU experiments 106–125 and 127](ROUTES.md).** [127](../results/127-anchor/report.md) created a witness when 125 could find none. Two boards sufficed on 31 of 32 primary layouts. With the three-board fallback the model recovered all 96 maps and all 192 paths, including stress controls. See the [illustrated case](../results/127-anchor/boards.svg), [proof](../results/127-anchor/math.md) and [independent replay](../results/127-anchor/replay.json).
+**[Resume with the current research handoff](ROUTES.md).** [130](../results/130-forest/report.md) extended the forest test to optimize six-grain lines on larger boards and cut forecast errors in both test streams. See the [worked example](../results/130-forest/line.svg). [127](../results/127-anchor/report.md) created a witness when 125 could find none. Two boards sufficed on 31 of 32 primary layouts. With the three-board fallback the model recovered all 96 maps and all 192 paths, including stress controls. See the [illustrated case](../results/127-anchor/boards.svg), [proof](../results/127-anchor/math.md) and [independent replay](../results/127-anchor/replay.json).
 
 **[Continue with CPU experiments 101–105](SCOPE.md).** The five studies are complete on `binary-causal-spectrum`. Their [code, tests and scored records](https://github.com/trapperl/causal-spectrum/commit/fec9e8b136c938f74b76738688bba5c88fa5688b) are saved together. No GPU requests were created. The follow-up questions have been tested in the next batch.
 

@@ -1,8 +1,8 @@
-# Causal Spectrum · CPU experiments 106–125 and 127
+# Causal Spectrum · CPU experiments 106–125, 127 and 130
 
-[Project goals](../GOALS.md) · [Scaling proposal](PLANNING-SCALE.md) · [126 GPU results](../results/126-inquiry/report.md) · [128 results](../results/128-hybrid/report.md) · [129 training protocol](RANK129.md)
+[Project goals](../GOALS.md) · [Scaling proposal](PLANNING-SCALE.md) · [126 GPU results](../results/126-inquiry/report.md) · [128 results](../results/128-hybrid/report.md) · [129 training protocol](RANK129.md) · [130 CPU results](../results/130-forest/report.md)
 
-**Resume here.** CPU experiments 106–125 and [127](../results/127-anchor/report.md) are complete on `binary-causal-spectrum`. The model can now place one grain under both commands to create a missing witness. The [126 GPU run](../results/126-inquiry/report.md) and [128 hybrid evaluation](../results/128-hybrid/report.md) are complete. [129](RANK129.md) trains a model to rank questions by their effect on a 16-step forecast. Check the branch for the numbered request and results before starting any new job.
+**Resume here.** [130](../results/130-forest/report.md) ran on CPU alongside [129](RANK129.md). A 5,724-byte learned table and an exact optimizer over readable placements passed all four primary comparisons. Check the branch for the separate 129 GPU result before scheduling another job. The 130 score uses no 129 trained weights.
 
 The model can now use a learned prediction graph to choose between explanations for what it observed. It can also design boards that make the explanations easier to distinguish. The strongest result concerns the number of observations needed on a new layout. It assumes a deterministic synthetic world, a known search window and the ability to place grains and reset the board.
 
@@ -31,6 +31,7 @@ The model can now use a learned prediction graph to choose between explanations 
 | [124 · Extra protection](../results/124-guard/report.md) | Time a retry from the first search and keep a child of each new candidate | Solved 389/480 against 384 for log and 392 for the 122 retry. All 28 incorrect forecasts came from one unresolved map. |
 | [125 · Witness](../results/125-witness/report.md) | Choose a separating site and both probes before observing either reply | On 24 targeted worlds, recovered all links and 48 paths and reached 24 goals, against one goal after shuffling. Abstained on all 24 stress cases. |
 | [127 · Shared site](../results/127-anchor/report.md) | Create a witness under both commands, prove when a third board is necessary | Two boards sufficed on 31/32 primary layouts. With the third-board fallback, exact on 96 maps and 192 paths. Log reached 93 goals and 122 reached 95. |
+| [130 · Readable forests](../results/130-forest/report.md) | Find the best six-grain placement per line under the full 127 theorem | Passed. Reduced 16-step cell errors by 16.0% and 19.1% against single-parity placement using the same integer model. |
 
 Experiments 106–113 and 115 passed their own criteria. Experiment 114 missed its direction recovery threshold. The previous [101–105 handoff](SCOPE.md) explains how the graph first asks for command and current state. A full rerun of 106–110 reproduced all five result digests before the new experiments.
 
@@ -139,6 +140,12 @@ The [post-score diagnostic](../results/127-anchor/misses.json) traced the three 
 [129](RANK129.md) moves to 24 × 24 worlds, irregular boundaries and 16-step self-fed forecasts. It uses the forest theorem from 127 and the variance baseline from 128. All 32 candidates measure exactly 144 new directions. A second network learns to rank these alternatives by downstream errors under a common frozen decoder. No list of possible regions is provided. Check `requests/129-rank.md` and `results/129-rank/` on the [compute branch](../COMPUTE.md). Only the returned record establishes the outcome.
 
 The twelve mixed cases from 125 still pose a separate question. Candidate pairs there can vary by site. The 128 proof assumes two fixed shifts per command.
+
+### Expanding the placements in 130
+
+The [four-state optimizer](forest130.py) maximizes summed uncertainty among all universally readable placements on a 24-cell cyclic line. [The proof](../results/130-forest/math.md) permits some adjacent grains. The [fitted direction tables](../results/130-forest/model.u16) combine two local direction estimates with their XOR. Every policy received 144 new directions. All four primary gains held on 16,384 fresh worlds. This is a CPU comparison against selection rules with a common decoder. Use the [130 reproduction commands](../results/130-forest/protocol.md) separately from the older suites below.
+
+The [post-score check](../results/130-forest/diagnostic.json) found 1,472 perfect paths on 2,054 globally paired worlds, zero on 6,138 smooth regional worlds and two on 8,192 Voronoi worlds. In the smooth group 5,880 forecasts failed at the first step. A useful next test is to infer the spatial pairing field from sparse witnesses, keeping the single extra board and the 16-step endpoint checks. Check the 129 report for complementary results before fixing the next study.
 
 ## Reproduce and verify
 

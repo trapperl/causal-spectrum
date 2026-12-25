@@ -1,0 +1,31 @@
+{
+  "measurements": [
+    {
+      "batch": 1,
+      "batches": 128,
+      "median_batch_ms": 8.2472005,
+      "mean_per_world_ms": {
+        "ask": 3.6757484609375,
+        "complete": 1.884724078125,
+        "forecast": 5.191324875
+      },
+      "worlds_per_s": 93.0077048040432
+    },
+    {
+      "batch": 64,
+      "batches": 16,
+      "median_batch_ms": 62.8269525,
+      "mean_per_world_ms": {
+        "ask": 0.6769078759765625,
+        "complete": 0.1438633896484375,
+        "forecast": 0.2001639423828125
+      },
+      "worlds_per_s": 979.4940875350316
+    }
+  ],
+  "max_rss_kib": 37840,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "machine": "x86_64",
+  "scope": "CPU, three timed sections, stress practice only"
+}
