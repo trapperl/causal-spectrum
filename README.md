@@ -10,6 +10,8 @@
 
 **[CPU comparison](results/spectrum/duel/report.md)** · On 32 new goals, Causal Spectrum solved 30 and the same planner with a trained transformer solved 32. Causal Spectrum used 35.3% less CPU time than the primary transformer run. Only two worlds separated them. Run `python binary/duel.py fresh --html CPU-Comparison.html` to see how their choices differ.
 
+**[Two models, one goal](binary/SPECTRUM.md#share-two-learned-rules)** · Run `python binary/spectrum_share_demo.py Shared-Rules.html` and open the file. Remove B’s 113-byte rule, replay the forecast and switch to batch 78535002, goal 11. The pair solved it with the same 84 credits spent by either improved solo. [See both wins and the limits](results/spectrum/share/report.md).
+
 **[Milestone 4 · Repair a borrowed rule](binary/SPECTRUM.md#repair-a-borrowed-rule)** · Run `python binary/spectrum_repair_view.py results/spectrum/repair/example.json Rule-Repair.html` and open the file. Watch three checks uncover six errors and compare both forecasts with the actual board. On [60 fresh worlds](results/spectrum/repair/report.md) sharing the same 43 extra readings raised successes from 42 to 45, with one regression.
 
 **[Milestone 4 · Can White spot the switch?](binary/OPPONENTS.md)** · Run `python binary/opponent_view.py Opponent-Lab.html` and open the file. Choose B, C and A for 32 games each. White infers a change from Black's moves and recalls its original strategy. [See the comparison and noisy failures](results/spectrum/opponents/report.md).
