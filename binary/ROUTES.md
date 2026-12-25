@@ -1,8 +1,8 @@
 # Causal Spectrum · CPU experiments 106–125, 127 and 130
 
-[Project goals](../GOALS.md) · [Scaling proposal](PLANNING-SCALE.md) · [126 GPU results](../results/126-inquiry/report.md) · [128 results](../results/128-hybrid/report.md) · [129 training protocol](RANK129.md) · [130 CPU results](../results/130-forest/report.md)
+[Project goals](../GOALS.md) · [Scaling proposal](PLANNING-SCALE.md) · [126 GPU results](../results/126-inquiry/report.md) · [128 results](../results/128-hybrid/report.md) · [129 results](../results/129-rank/report.md) · [130 CPU results](../results/130-forest/report.md) · [131 protocol](BRIDGE131.md)
 
-**Resume here.** [130](../results/130-forest/report.md) ran on CPU alongside [129](RANK129.md). A 5,724-byte learned table and an exact optimizer over readable placements passed all four primary comparisons. Check the branch for the separate 129 GPU result before scheduling another job. The 130 score uses no 129 trained weights.
+**Resume here.** [129](../results/129-rank/report.md) passed five of six primary comparisons. The ranker lost to variance on unfamiliar regions. [130](../results/130-forest/report.md) passed all four comparisons with a compact integer model. [131](BRIDGE131.md) puts the frozen models and placement rules on identical fresh worlds. Check `results/131-bridge/` on the compute branch before scheduling another job.
 
 The model can now use a learned prediction graph to choose between explanations for what it observed. It can also design boards that make the explanations easier to distinguish. The strongest result concerns the number of observations needed on a new layout. It assumes a deterministic synthetic world, a known search window and the ability to place grains and reset the board.
 
@@ -137,7 +137,7 @@ The [post-score diagnostic](../results/127-anchor/misses.json) traced the three 
 
 ### Learning to choose an experiment in 129
 
-[129](RANK129.md) moves to 24 × 24 worlds, irregular boundaries and 16-step self-fed forecasts. It uses the forest theorem from 127 and the variance baseline from 128. All 32 candidates measure exactly 144 new directions. A second network learns to rank these alternatives by downstream errors under a common frozen decoder. No list of possible regions is provided. Check `requests/129-rank.md` and `results/129-rank/` on the [compute branch](../COMPUTE.md). Only the returned record establishes the outcome.
+[129](RANK129.md) moves to 24 × 24 worlds, irregular boundaries and 16-step self-fed forecasts. It uses the forest theorem from 127 and the variance baseline from 128. All 32 candidates measure exactly 144 new directions. A second network learns to rank these alternatives by downstream errors under a common frozen decoder. No list of possible regions is provided. In the [final test](../results/129-rank/report.md) the learned ranker avoided 4.02 ± 0.54 errors per familiar world versus variance but added 2.12 ± 0.52 on transfer. Both were better than count and random on average. The 1% check was secondary.
 
 The twelve mixed cases from 125 still pose a separate question. Candidate pairs there can vary by site. The 128 proof assumes two fixed shifts per command.
 
@@ -145,7 +145,11 @@ The twelve mixed cases from 125 still pose a separate question. Candidate pairs 
 
 The [four-state optimizer](forest130.py) maximizes summed uncertainty among all universally readable placements on a 24-cell cyclic line. [The proof](../results/130-forest/math.md) permits some adjacent grains. The [fitted direction tables](../results/130-forest/model.u16) combine two local direction estimates with their XOR. Every policy received 144 new directions. All four primary gains held on 16,384 fresh worlds. This is a CPU comparison against selection rules with a common decoder. Use the [130 reproduction commands](../results/130-forest/protocol.md) separately from the older suites below.
 
-The [post-score check](../results/130-forest/diagnostic.json) found 1,472 perfect paths on 2,054 globally paired worlds, zero on 6,138 smooth regional worlds and two on 8,192 Voronoi worlds. In the smooth group 5,880 forecasts failed at the first step. A useful next test is to infer the spatial pairing field from sparse witnesses, keeping the single extra board and the 16-step endpoint checks. Check the 129 report for complementary results before fixing the next study.
+The [post-score check](../results/130-forest/diagnostic.json) found 1,472 perfect paths on 2,054 globally paired worlds, zero on 6,138 smooth regional worlds and two on 8,192 Voronoi worlds. In the smooth group 5,880 forecasts failed at the first step. A useful next test is to infer the spatial pairing field from sparse witnesses, keeping the single extra board and the 16-step endpoint checks.
+
+### Frozen model comparison in 131
+
+The [131 protocol](BRIDGE131.md) pairs the 129 decoder with the 130 optimizer. On a common set of 32,768 new worlds the hybrid has to beat the learned ranker, the original variance menu, the matching parity solver and the integer model on both streams. Two more policies swap the decoder on the same replies to distinguish placement from completion. The vertical-only comparison isolates placement with the axis fixed.
 
 ## Reproduce and verify
 

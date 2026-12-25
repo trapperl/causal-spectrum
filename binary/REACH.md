@@ -1,6 +1,6 @@
 # Causal Spectrum · CPU experiments 096–100
 
-[Project goals and evidence](../GOALS.md) · [Current research handoff](ROUTES.md) · [126 results](../results/126-inquiry/report.md) · [128 results](../results/128-hybrid/report.md) · [129 training protocol](RANK129.md) · [130 CPU results](../results/130-forest/report.md)
+[Project goals and evidence](../GOALS.md) · [Current research handoff](ROUTES.md) · [126 results](../results/126-inquiry/report.md) · [128 results](../results/128-hybrid/report.md) · [129 results](../results/129-rank/report.md) · [130 CPU results](../results/130-forest/report.md) · [131 protocol](BRIDGE131.md)
 
 **[Resume with the current research handoff](ROUTES.md).** [130](../results/130-forest/report.md) extended the forest test to optimize six-grain lines on larger boards and cut forecast errors in both test streams. See the [worked example](../results/130-forest/line.svg). [127](../results/127-anchor/report.md) created a witness when 125 could find none. Two boards sufficed on 31 of 32 primary layouts. With the three-board fallback the model recovered all 96 maps and all 192 paths, including stress controls. See the [illustrated case](../results/127-anchor/boards.svg), [proof](../results/127-anchor/math.md) and [independent replay](../results/127-anchor/replay.json).
 
