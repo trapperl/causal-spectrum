@@ -1,0 +1,60 @@
+{
+  "exception": {
+    "action": "ask",
+    "actual_errors": 0,
+    "affected": 352,
+    "certified": false,
+    "column": 14,
+    "commands": "00011110111111110100011101111011",
+    "error": 10,
+    "first_errors": 112,
+    "known": [
+      1,
+      5,
+      9,
+      13,
+      17,
+      21
+    ],
+    "new": [
+      3,
+      7,
+      10,
+      11,
+      14,
+      15
+    ],
+    "observations": 6,
+    "price": 3,
+    "questioned": 144,
+    "reason": "map contradicts reachable goal",
+    "risk": [
+      1255000,
+      432000
+    ],
+    "suspects": [
+      10,
+      11,
+      12,
+      14,
+      15
+    ],
+    "total_unknown": 432
+  },
+  "valid": {
+    "action": "think",
+    "actual_errors": 0,
+    "affected": 350,
+    "certified": false,
+    "commands": "00011110111111110100011101111011",
+    "first_errors": 110,
+    "observations": 5,
+    "price": 3,
+    "reason": "limited benefit of measuring this plan",
+    "risk": [
+      1241000,
+      432000
+    ],
+    "total_unknown": 432
+  }
+}

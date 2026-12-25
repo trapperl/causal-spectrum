@@ -6,7 +6,7 @@
 
 **[Start with the roadmap](ROADMAP.md)** · [Run the local model](binary/SPECTRUM.md) · [Eleven project goals](GOALS.md) · [Research handoff](binary/ROUTES.md)
 
-The integrated CPU prototype learns from reset observations, keeps separate memories, tests a rule from another model and plans toward a goal. Run `python binary/spectrum_demo.py` from the repository root. [Guided search](results/spectrum/guided.md) reached 29 of the previous 32 goals and 30 of 32 new ones on measured maps. Next we will test when uncertainty about the map warrants another observation.
+The integrated CPU prototype learns from reset observations, keeps separate memories, tests a rule from another model and plans toward a goal. Run `python binary/spectrum_demo.py` from the repository root. [Guided search](results/spectrum/guided.md) reached 29 of the previous 32 goals and 30 of 32 new ones on measured maps. The [new decision policy](results/spectrum/choice/report.md) chooses between asking and searching. It reached 38 of 60 goals, matching the always-targeted policy’s total with 18 fewer readings, but made more forecast errors. Run `python binary/spectrum_choice_demo.py` to see the decision change when a rule is wrong.
 
 The [experiment 003 handoff](binary/NIGHT.md) explains how the model learns when to trust memory, gather more evidence or search for a new rule. It lists the GitHub mailbox paths and how to read the overnight results.
 

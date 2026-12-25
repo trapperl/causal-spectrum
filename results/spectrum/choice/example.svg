@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="514" viewBox="0 0 1140 514" role="img">
+<title>One hidden error changed the decision</title>
+<desc>Five possible faults in one column led to a test that read four of the five and found the error. Both plans reached the goal.</desc>
+<rect width="1140" height="514" fill="#f7f9fc"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="38" y="46" font-size="29" fill="#142f45" font-weight="700" text-anchor="start">One hidden error changed the decision</text>
+<text x="38" y="77" font-size="17" fill="#425d74" font-weight="400" text-anchor="start">Same start, reachable goal and five reset boards. Only the shared rule changed.</text>
+<text x="38" y="119" font-size="19" fill="#006c62" font-weight="700" text-anchor="start">Search longer</text>
+<text x="222" y="119" font-size="17" fill="#142f45" font-weight="400" text-anchor="start">The initial plan missed 110 cells. The map still allowed a solution.</text>
+<text x="38" y="152" font-size="19" fill="#b4491e" font-weight="700" text-anchor="start">Ask first</text>
+<text x="222" y="152" font-size="17" fill="#142f45" font-weight="400" text-anchor="start">With one sign reversed, the map ruled out every six-move ending.</text>
+<text x="38" y="204" font-size="17" fill="#142f45" font-weight="700" text-anchor="start">Column 14</text>
+<text x="223" y="204" font-size="14" fill="#425d74" font-weight="400" text-anchor="middle">1</text>
+<text x="260" y="204" font-size="14" fill="#425d74" font-weight="400" text-anchor="middle">2</text>
+<text x="297" y="204" font-size="14" fill="#425d74" font-weight="400" text-anchor="middle">3</text>
+<text x="334" y="204" font-size="14" fill="#425d74" font-weight="400" text-anchor="middle">4</text>
+<text x="371" y="204" font-size="14" fill="#425d74" font-weight="400" text-anchor="middle">5</text>
+<text x="408" y="204" font-size="14" fill="#425d74" font-weight="400" text-anchor="middle">6</text>
+<text x="445" y="204" font-size="14" fill="#425d74" font-weight="400" text-anchor="middle">7</text>
+<text x="482" y="204" font-size="14" fill="#425d74" font-weight="400" text-anchor="middle">8</text>
+<text x="519" y="204" font-size="14" fill="#425d74" font-weight="400" text-anchor="middle">9</text>
+<text x="556" y="204" font-size="14" fill="#425d74" font-weight="400" text-anchor="middle">10</text>
+<text x="593" y="204" font-size="14" fill="#425d74" font-weight="400" text-anchor="middle">11</text>
+<text x="630" y="204" font-size="14" fill="#425d74" font-weight="400" text-anchor="middle">12</text>
+<text x="667" y="204" font-size="14" fill="#425d74" font-weight="400" text-anchor="middle">13</text>
+<text x="704" y="204" font-size="14" fill="#425d74" font-weight="400" text-anchor="middle">14</text>
+<text x="741" y="204" font-size="14" fill="#425d74" font-weight="400" text-anchor="middle">15</text>
+<text x="778" y="204" font-size="14" fill="#425d74" font-weight="400" text-anchor="middle">16</text>
+<text x="815" y="204" font-size="14" fill="#425d74" font-weight="400" text-anchor="middle">17</text>
+<text x="852" y="204" font-size="14" fill="#425d74" font-weight="400" text-anchor="middle">18</text>
+<text x="889" y="204" font-size="14" fill="#425d74" font-weight="400" text-anchor="middle">19</text>
+<text x="926" y="204" font-size="14" fill="#425d74" font-weight="400" text-anchor="middle">20</text>
+<text x="963" y="204" font-size="14" fill="#425d74" font-weight="400" text-anchor="middle">21</text>
+<text x="1000" y="204" font-size="14" fill="#425d74" font-weight="400" text-anchor="middle">22</text>
+<text x="1037" y="204" font-size="14" fill="#425d74" font-weight="400" text-anchor="middle">23</text>
+<text x="1074" y="204" font-size="14" fill="#425d74" font-weight="400" text-anchor="middle">24</text>
+<text x="38" y="241" font-size="16" fill="#425d74" font-weight="600" text-anchor="start">Known rows</text>
+<rect x="208" y="220" width="30" height="30" rx="5" fill="#425d74"/>
+<circle cx="223" cy="235" r="4" fill="white"/>
+<rect x="245" y="220" width="30" height="30" rx="5" fill="#e2e9f0"/>
+<rect x="282" y="220" width="30" height="30" rx="5" fill="#e2e9f0"/>
+<rect x="319" y="220" width="30" height="30" rx="5" fill="#e2e9f0"/>
+<rect x="356" y="220" width="30" height="30" rx="5" fill="#425d74"/>
+<circle cx="371" cy="235" r="4" fill="white"/>
+<rect x="393" y="220" width="30" height="30" rx="5" fill="#e2e9f0"/>
+<rect x="430" y="220" width="30" height="30" rx="5" fill="#e2e9f0"/>
+<rect x="467" y="220" width="30" height="30" rx="5" fill="#e2e9f0"/>
+<rect x="504" y="220" width="30" height="30" rx="5" fill="#425d74"/>
+<circle cx="519" cy="235" r="4" fill="white"/>
+<rect x="541" y="220" width="30" height="30" rx="5" fill="#e2e9f0"/>
+<rect x="578" y="220" width="30" height="30" rx="5" fill="#e2e9f0"/>
+<rect x="615" y="220" width="30" height="30" rx="5" fill="#e2e9f0"/>
+<rect x="652" y="220" width="30" height="30" rx="5" fill="#425d74"/>
+<circle cx="667" cy="235" r="4" fill="white"/>
+<rect x="689" y="220" width="30" height="30" rx="5" fill="#e2e9f0"/>
+<rect x="726" y="220" width="30" height="30" rx="5" fill="#e2e9f0"/>
+<rect x="763" y="220" width="30" height="30" rx="5" fill="#e2e9f0"/>
+<rect x="800" y="220" width="30" height="30" rx="5" fill="#425d74"/>
+<circle cx="815" cy="235" r="4" fill="white"/>
+<rect x="837" y="220" width="30" height="30" rx="5" fill="#e2e9f0"/>
+<rect x="874" y="220" width="30" height="30" rx="5" fill="#e2e9f0"/>
+<rect x="911" y="220" width="30" height="30" rx="5" fill="#e2e9f0"/>
+<rect x="948" y="220" width="30" height="30" rx="5" fill="#425d74"/>
+<circle cx="963" cy="235" r="4" fill="white"/>
+<rect x="985" y="220" width="30" height="30" rx="5" fill="#e2e9f0"/>
+<rect x="1022" y="220" width="30" height="30" rx="5" fill="#e2e9f0"/>
+<rect x="1059" y="220" width="30" height="30" rx="5" fill="#e2e9f0"/>
+<text x="38" y="284" font-size="16" fill="#b4491e" font-weight="600" text-anchor="start">Possible faults</text>
+<rect x="208" y="263" width="30" height="30" rx="5" fill="#e2e9f0"/>
+<rect x="245" y="263" width="30" height="30" rx="5" fill="#e2e9f0"/>
+<rect x="282" y="263" width="30" height="30" rx="5" fill="#e2e9f0"/>
+<rect x="319" y="263" width="30" height="30" rx="5" fill="#e2e9f0"/>
+<rect x="356" y="263" width="30" height="30" rx="5" fill="#e2e9f0"/>
+<rect x="393" y="263" width="30" height="30" rx="5" fill="#e2e9f0"/>
+<rect x="430" y="263" width="30" height="30" rx="5" fill="#e2e9f0"/>
+<rect x="467" y="263" width="30" height="30" rx="5" fill="#e2e9f0"/>
+<rect x="504" y="263" width="30" height="30" rx="5" fill="#e2e9f0"/>
+<rect x="541" y="263" width="30" height="30" rx="5" fill="#b4491e"/>
+<circle cx="556" cy="278" r="4" fill="white"/>
+<rect x="578" y="263" width="30" height="30" rx="5" fill="#b4491e"/>
+<circle cx="593" cy="278" r="4" fill="white"/>
+<rect x="615" y="263" width="30" height="30" rx="5" fill="#b4491e"/>
+<circle cx="630" cy="278" r="4" fill="white"/>
+<rect x="652" y="263" width="30" height="30" rx="5" fill="#e2e9f0"/>
+<rect x="689" y="263" width="30" height="30" rx="5" fill="#b4491e"/>
+<circle cx="704" cy="278" r="4" fill="white"/>
+<rect x="726" y="263" width="30" height="30" rx="5" fill="#b4491e"/>
+<circle cx="741" cy="278" r="4" fill="white"/>
+<rect x="763" y="263" width="30" height="30" rx="5" fill="#e2e9f0"/>
+<rect x="800" y="263" width="30" height="30" rx="5" fill="#e2e9f0"/>
+<rect x="837" y="263" width="30" height="30" rx="5" fill="#e2e9f0"/>
+<rect x="874" y="263" width="30" height="30" rx="5" fill="#e2e9f0"/>
+<rect x="911" y="263" width="30" height="30" rx="5" fill="#e2e9f0"/>
+<rect x="948" y="263" width="30" height="30" rx="5" fill="#e2e9f0"/>
+<rect x="985" y="263" width="30" height="30" rx="5" fill="#e2e9f0"/>
+<rect x="1022" y="263" width="30" height="30" rx="5" fill="#e2e9f0"/>
+<rect x="1059" y="263" width="30" height="30" rx="5" fill="#e2e9f0"/>
+<text x="38" y="327" font-size="16" fill="#006c62" font-weight="600" text-anchor="start">New readings</text>
+<rect x="208" y="306" width="30" height="30" rx="5" fill="#e2e9f0"/>
+<rect x="245" y="306" width="30" height="30" rx="5" fill="#e2e9f0"/>
+<rect x="282" y="306" width="30" height="30" rx="5" fill="#006c62"/>
+<circle cx="297" cy="321" r="4" fill="white"/>
+<rect x="319" y="306" width="30" height="30" rx="5" fill="#e2e9f0"/>
+<rect x="356" y="306" width="30" height="30" rx="5" fill="#e2e9f0"/>
+<rect x="393" y="306" width="30" height="30" rx="5" fill="#e2e9f0"/>
+<rect x="430" y="306" width="30" height="30" rx="5" fill="#006c62"/>
+<circle cx="445" cy="321" r="4" fill="white"/>
+<rect x="467" y="306" width="30" height="30" rx="5" fill="#e2e9f0"/>
+<rect x="504" y="306" width="30" height="30" rx="5" fill="#e2e9f0"/>
+<rect x="541" y="306" width="30" height="30" rx="5" fill="#006c62"/>
+<circle cx="556" cy="321" r="4" fill="white"/>
+<rect x="578" y="306" width="30" height="30" rx="5" fill="#006c62"/>
+<circle cx="593" cy="321" r="4" fill="white"/>
+<rect x="615" y="306" width="30" height="30" rx="5" fill="#e2e9f0"/>
+<rect x="652" y="306" width="30" height="30" rx="5" fill="#e2e9f0"/>
+<rect x="689" y="306" width="30" height="30" rx="5" fill="#006c62"/>
+<circle cx="704" cy="321" r="4" fill="white"/>
+<rect x="726" y="306" width="30" height="30" rx="5" fill="#006c62"/>
+<circle cx="741" cy="321" r="4" fill="white"/>
+<rect x="763" y="306" width="30" height="30" rx="5" fill="#e2e9f0"/>
+<rect x="800" y="306" width="30" height="30" rx="5" fill="#e2e9f0"/>
+<rect x="837" y="306" width="30" height="30" rx="5" fill="#e2e9f0"/>
+<rect x="874" y="306" width="30" height="30" rx="5" fill="#e2e9f0"/>
+<rect x="911" y="306" width="30" height="30" rx="5" fill="#e2e9f0"/>
+<rect x="948" y="306" width="30" height="30" rx="5" fill="#e2e9f0"/>
+<rect x="985" y="306" width="30" height="30" rx="5" fill="#e2e9f0"/>
+<rect x="1022" y="306" width="30" height="30" rx="5" fill="#e2e9f0"/>
+<rect x="1059" y="306" width="30" height="30" rx="5" fill="#e2e9f0"/>
+<path d="M556 340v13" stroke="#142f45" stroke-width="2"/>
+<text x="556" y="373" font-size="16" fill="#142f45" font-weight="700" text-anchor="middle">Error found at row 10</text>
+<text x="38" y="422" font-size="17" fill="#142f45" font-weight="400" text-anchor="start">Five possible faults remained among 432 unmeasured directions. The test covered four of the five.</text>
+<text x="38" y="455" font-size="17" fill="#006c62" font-weight="700" text-anchor="start">Both plans reached the goal in 32 moves. The simulator verified both paths afterward.</text>
+<text x="38" y="490" font-size="14" fill="#425d74" font-weight="400" text-anchor="start">Development world 32640100   /   Row and column numbers start at one.</text>
+</g></svg>

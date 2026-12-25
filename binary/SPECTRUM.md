@@ -12,6 +12,8 @@ From the repository root with Python 3.12 and NumPy 2.3.5, run the following. No
 python binary/spectrum_demo.py
 ~~~
 
+To see [when the model asks for evidence](#choose-between-a-reading-and-more-search), run `python binary/spectrum_choice_demo.py`.
+
 To try the exchange in separate processes, use an unused packet path. On two machines, copy only the packet between the two commands. Each machine needs a checkout of this branch and the same Python environment.
 
 ~~~sh
@@ -72,6 +74,31 @@ def learn_target(reset_and_step, start, goal, incoming_packet, old_packet):
 * **Inspect a decision.** `status()` reports measured, conditional and unknown signs, the selected rule ID and observed contradictions per candidate. `plan.exact` means the forecast reaches the target under the snapshot. Check actual execution separately. A miss cannot prove the goal unreachable.
 * **Persist and undo.** Save the bytes returned by `book.dumps()`. Restore them with `Memory.loads(data)`. Call `book.world("target").withdraw(rule_id)` to remove a claim. Resolve a new snapshot after every observation or withdrawal. Old snapshots are detached and do not update automatically.
 * **Handle a contradiction.** A new direct measurement that contradicts an earlier direct measurement raises an error before changing the layout. Open a new named layout when the world changes. A contradiction with an imported rule disqualifies that rule for this layout.
+
+## Choose between a reading and more search
+
+Use a live `World` when some directions are unknown. A new decision uses any unique rule that passed the existing transfer checks. It tries one quick plan and can request at most one reset. The [worked example](../results/spectrum/choice/report.md#one-decision-with-and-without-a-faulty-rule) uses the same goal with two different packets.
+
+~~~sh
+python binary/spectrum_choice_demo.py
+~~~
+
+With the world and callback from the earlier example, use the following call. Supply `reachable=True` only if you know the goal can be reached in exactly that many moves.
+
+~~~python
+result = world.pursue(start, goal, 32, reset_and_step, reachable=True)
+print(result.decision.action, result.decision.reason)
+if result.plan is None:
+    print("Need more evidence", result.unresolved)
+else:
+    print(result.plan.commands, result.plan.distance)
+    print("Path certified", result.certified, "Unmeasured dependencies", result.unresolved)
+~~~
+
+* **Inspect before asking.** `world.decide(start, goal, 32)` returns an action and reason without a measurement. For `ask`, the query is `(command, board)`. Without a callback, `pursue` returns a pending question and no plan. The callback takes `(board, command)`. It supplies one direct reply, which is saved in this world.
+* **Interpret the outcome.** `act` means an exact first prediction, `think` a larger retry and `ask` a proposed reading followed by a smaller retry if needed. `pursue` returns commands. It never executes them on the live system. A missing plan after a reply means the evidence did not support planning. `plan.exact` concerns the predicted endpoint. `certified` means direct measurements suffice for that whole path, which could still miss the goal.
+* **Set the tradeoff.** `risk=500` gives equal weight to zero errors and one uniformly placed error in a checked rule. Values are per thousand. `price=1` charges one cell of expected change per question. `credit=2` adds up to two cells in favor of search on a predicted miss. The model uses sensitivity as a proxy. These defaults are assumptions. The [comparison](../results/spectrum/choice/report.md) found no advantage in exact goals over always asking a targeted question.
+* **Keep evidence separate.** By default a disqualified rule cannot supply missing measurements. The benchmark explicitly set `allow_exception=True` to test a provisional correction when one error is detected. This only changes the current plan. The rule stays rejected in memory. With several hidden errors, a seemingly good correction may still produce a bad forecast.
 
 ## Give the model more time
 
