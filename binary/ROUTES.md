@@ -1,8 +1,8 @@
-# Causal Spectrum · CPU experiments 106–125, 127, 130 and 133–137
+# Causal Spectrum · CPU experiments 106–125, 127, 130 and 133–138
 
-[Project goals](../GOALS.md) · [Scaling proposal](PLANNING-SCALE.md) · [126 GPU results](../results/126-inquiry/report.md) · [128 results](../results/128-hybrid/report.md) · [129 results](../results/129-rank/report.md) · [130 CPU results](../results/130-forest/report.md) · [131 results](../results/131-bridge/report.md) · [132 results](../results/132-cross/report.md) · [133 CPU results](../results/133-influence/report.md) · [134 CPU results](../results/134-adaptive/report.md) · [135 CPU results](../results/135-exceptions/report.md) · [136 CPU results](../results/136-selector/report.md) · [137 CPU results](../results/137-allocation/report.md)
+[Project goals](../GOALS.md) · [Scaling proposal](PLANNING-SCALE.md) · [126 GPU results](../results/126-inquiry/report.md) · [128 results](../results/128-hybrid/report.md) · [129 results](../results/129-rank/report.md) · [130 CPU results](../results/130-forest/report.md) · [131 results](../results/131-bridge/report.md) · [132 results](../results/132-cross/report.md) · [133 CPU results](../results/133-influence/report.md) · [134 CPU results](../results/134-adaptive/report.md) · [135 CPU results](../results/135-exceptions/report.md) · [136 CPU results](../results/136-selector/report.md) · [137 CPU results](../results/137-allocation/report.md) · [138 CPU results](../results/138-value/report.md)
 
-**Resume here.** [137](../results/137-allocation/report.md) tested which worlds should receive a fifth observation. The learned ranking beat all six mathematical rules in mixed groups by at least 3.19%. Within families its advantage over disagreement was 0.11%. It passed 8 of 14 checks. Test whether a ranking can improve by estimating what one measured sign reveals about its partner.
+**Resume here.** [138](../results/138-value/report.md) added an integer estimate of how much a reading reveals about a second direction. Errors fell by 0.496% within families and 0.253% in mixed groups against the 136 ranking. Six of ten checks passed. See [one practice decision](../results/138-value/example.svg). The next test should compare a group-level choice between the joint score and the new fit against both fixed rankings.
 
 The model can now use a learned prediction graph to choose between explanations for what it observed. It can also design boards that make the explanations easier to distinguish. The strongest result concerns the number of observations needed on a new layout. It assumes a deterministic synthetic world, a known search window and the ability to place grains and reset the board.
 
@@ -37,6 +37,7 @@ The model can now use a learned prediction graph to choose between explanations 
 | [135 · Local exceptions](../results/135-exceptions/report.md) | Use pair counts and a spatial test after the same observation as 134 | Missed the patch cap. Single-exception perfect paths rose from 687 to 1,232, with identical readings. |
 | [136 · Learned choice](../results/136-selector/report.md) | Train on paired forecast costs and choose between 134 and 135 before the private future | Caught 4 of 522 fallback losses on scattered worlds and 30 of 126 on new shapes. The main test missed. |
 | [137 · Allocating observations](../results/137-allocation/report.md) | Compare the frozen 136 ranking with six rules and expected random spending | Passed all seven mixed checks and only the random comparison within families. |
+| [138 · Value of a second sign](../results/138-value/report.md) | Fit the 136 ranking again with direct and partner gains on the proposed board | Small improvements over 136 missed the 1% target in both settings. The joint score on its own led the new fit in five of six single-family streams. |
 
 Experiments 106–113 and 115 passed their own criteria. Experiment 114 missed its direction recovery threshold. The previous [101–105 handoff](SCOPE.md) explains how the graph first asks for command and current state. A full rerun of 106–110 reproduced all five result digests before the new experiments.
 
@@ -191,6 +192,12 @@ The [observation allocation check](../results/136-selector/report.md#which-world
 [137](../results/137-allocation/report.md) fixed a budget of 8, 16 or 24 boards per 32 worlds. The learned ranking reduced errors compared with disagreement by 0.85 ± 0.52 within families and 24.96 ± 1.64 in mixed groups. At 16 in mixed groups it selected only 6 of 678 scattered worlds. Disagreement selected 330. The learner produced 98 perfect paths against 281 despite lowering total error.
 
 See [all 14 comparisons](../results/137-allocation/comparison.svg), [replay commands](../results/137-allocation/protocol.md#reproduction) and [checks from the saved totals](check137.py).
+
+### What a reading reveals about its partner in 138
+
+The [new features](value138.py) estimate expected sign corrections using four integer masses per measured site. Adding partner gain and the joint score to a direct-only extension saved 2.031 ± 0.247 errors per world within families and 0.470 ± 0.521 in mixed groups. Only the first gain exceeded two paired standard errors. Against the joint score alone, the full fit saved 18.40 errors on familiar worlds and lost 2.52 averaged over the other five families. It saved 10.33 in groups that mixed families. See the [reweighting calculation](balance138.py) and [verification commands](../results/138-value/protocol.md#data-and-verification).
+
+For a follow-up, compare choosing once per group between the joint score and the augmented fit with each fixed ranking. Use public evidence such as how often the two commands show a unanimous relationship. Vary the mix on fresh seeds, without providing family labels. Check perfect paths as well as mean error. The [12.07% crossing](../results/138-value/report.md#how-much-depends-on-the-family-mix) describes reweighted whole groups and cannot select a policy for individual mixed groups.
 
 ## Reproduce and verify
 
