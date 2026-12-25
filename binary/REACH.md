@@ -2,7 +2,9 @@
 
 [Project goals and evidence](../GOALS.md) · [Current research handoff](ROUTES.md) · [126 results](../results/126-inquiry/report.md) · [128 results](../results/128-hybrid/report.md) · [129 results](../results/129-rank/report.md) · [130 CPU results](../results/130-forest/report.md) · [131 results](../results/131-bridge/report.md) · [132 results](../results/132-cross/report.md) · [133 CPU results](../results/133-influence/report.md) · [134 CPU results](../results/134-adaptive/report.md) · [135 CPU results](../results/135-exceptions/report.md) · [136 CPU results](../results/136-selector/report.md) · [137 CPU results](../results/137-allocation/report.md) · [138 CPU results](../results/138-value/report.md)
 
-**[Resume with the current research handoff](ROUTES.md).** [138](../results/138-value/report.md) added an integer estimate of how much a reading reveals about a second direction. Errors fell by 0.496% within families and 0.253% in mixed groups against the 136 ranking. Six of ten checks passed. See [one practice decision](../results/138-value/example.svg).
+**[Resume with the roadmap](../ROADMAP.md).** [Run the integrated CPU model](SPECTRUM.md) with `python binary/spectrum_demo.py`. The next milestone is reliable 32-step planning. In the [saved example](../results/spectrum/demo.json) the model predicted its chosen path exactly but missed the goal by 108 cells. Diagnose the search before changing the predictor. Preserve the 8-, 16- and 24-step successes and the two earlier tasks. The proposed follow-up on allocation rankings is parked.
+
+[Technical research handoff](ROUTES.md) · [138](../results/138-value/report.md) added an integer estimate of how much a reading reveals about a second direction. Errors fell by 0.496% within families and 0.253% in mixed groups against the 136 ranking. Six of ten checks passed. See [one practice decision](../results/138-value/example.svg).
 
 [137](../results/137-allocation/report.md) tested which worlds should receive a fifth observation. The learned ranking beat all six mathematical rules in mixed groups by at least 3.19%. Within families its advantage over disagreement was 0.11%. It passed 8 of 14 checks.
 

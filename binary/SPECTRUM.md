@@ -1,0 +1,94 @@
+# Run the local Causal Spectrum model
+
+[Roadmap](../ROADMAP.md) · [Model](spectrum.py) · [Integer planner](spectrum_plan.py) · [Environment and demo](spectrum_demo.py) · [Saved run](../results/spectrum/demo.json)
+
+You can now keep more than one world in memory, ask for observations, transfer a relationship between worlds, reject a conflicting rule, plan actions and replay the outcome through one Python interface. This prototype works on the project's 24×24 binary boards. It assumes two commands, wraparound edges, stationary direction fields and access to reset experiments.
+
+## Run it
+
+From the repository root with Python 3.12 and NumPy 2.3.5, run the following. No GPU or network is needed.
+
+~~~sh
+python binary/spectrum_demo.py
+~~~
+
+To try the exchange in separate processes, use an unused packet path. On two machines, copy only the packet between the two commands. Each machine needs a checkout of this branch and the same Python environment.
+
+~~~sh
+python binary/spectrum_demo.py teach peer.csr
+python binary/spectrum_demo.py receive peer.csr
+~~~
+
+The first command refuses to overwrite a packet. The second can be repeated. The example uses the same default scenario on both machines. Pass the same `--seed` to both commands to try another. The simulator knows the scenario. The model sees probe boards, commands and replies.
+
+## What happened in the saved example
+
+The sender measured two directions at each site of one world. The recipient had its own different world and a new target. The sender's horizontal directions would be wrong for the target. What carries over is the **relationship** between the two directions at each site.
+
+1. The sender learned a 576-bit mask recording where the signs differ. The 113-byte file contains 72 bytes of mask, a nine-byte format identifier and a 32-byte corruption check. It contains no board histories or action sequences. The recipient's earlier mask differs in twelve places.
+2. The recipient measured all horizontal directions on the new layout with four reset boards. It considered four vertical boards. Only one distinguished the two proposed rules. The recipient picked it and observed twelve contradictions for its old rule and none for the imported rule.
+3. After five boards, 720 signs were measured. The remaining 432 were conditional on the surviving rule. After saving and reloading memory the recipient used it to plan. Both earlier worlds still gave exact 32-step replay on separate starts.
+4. Removing the rule made those 432 signs unknown again. Three more observations measured them directly. All matched the earlier inferences. Those extra replies were collected after planning.
+
+Each peer spent eight reset observations on its own earlier world. The recipient spent five on the target before planning, compared with eight for direct coverage. The transfer reuses earlier work. It has an acquisition cost.
+
+| Horizon | Target cells wrong with local table | Target cells wrong with shared rule | Wrong forecast cells with shared rule |
+|---|---:|---:|---:|
+| 8 | 122 | 0 | 0 |
+| 16 | 152 | 0 | 0 |
+| 24 | 164 | 0 | 0 |
+| 32 | 152 | 108 | 0 |
+
+Target errors compare the executed plan with the requested endpoint. Forecast errors compare predictions with actual execution across the whole path. The 32-step miss is a search failure even though the forecast was exact. The [record](../results/spectrum/demo.json) includes both sets of commands and the work counts.
+
+These are four related goals from **one development trajectory**. The 32-step task ran first. The three shorter checks were added after seeing the miss. Each search restarts with its own final goal and sees no intermediate targets. The comparison uses the [130 table](../results/130-forest/report.md) on identical target readings with the same search budget. The shared model also has a prior rule from the sender. This illustrates the mechanism. It does not establish a general advantage at matched total training cost.
+
+## Use it with your own observations
+
+The following function accepts a callback that resets the environment to a supplied board, applies a command and returns the next board. Set `PYTHONPATH=binary` when importing from the repository root. Boards have shape (24, 24) and contain binary values. Command 0 selects horizontal motion and 1 selects vertical motion.
+
+~~~python
+from spectrum import Memory
+
+def learn_target(reset_and_step, start, goal, incoming_packet, old_packet):
+    book = Memory()
+    world = book.world("target")
+    world.offer(old_packet)
+    rule_id = world.offer(incoming_packet)
+    while (question := world.next_probe(allow_transfer=True)) is not None:
+        command, board = question
+        reply = reset_and_step(board.copy(), command)
+        world.observe(command, board, reply)
+
+    snapshot = world.resolve(allow_transfer=True)
+    plan = snapshot.plan(start, goal, steps=32, width=16)
+    forecast = snapshot.forecast(start, plan.commands)
+    return book.dumps(), rule_id, world.status(), plan, forecast
+~~~
+
+* **Measure everything.** Omit `allow_transfer=True` on both calls for direct coverage. Only a fully measured world can call `export_rule()`. Imported predictions cannot be re-exported as evidence.
+* **Inspect a decision.** `status()` reports measured, conditional and unknown signs, the selected rule ID and observed contradictions per candidate. `plan.exact` means the forecast reaches the target under the snapshot. Check actual execution separately. A miss cannot prove the goal unreachable.
+* **Persist and undo.** Save the bytes returned by `book.dumps()`. Restore them with `Memory.loads(data)`. Call `book.world("target").withdraw(rule_id)` to remove a claim. Resolve a new snapshot after every observation or withdrawal. Old snapshots are detached and do not update automatically.
+* **Handle a contradiction.** A new direct measurement that contradicts an earlier direct measurement raises an error before changing the layout. Open a new named layout when the world changes. A contradiction with an imported rule disqualifies that rule for this layout.
+
+### What is assumed
+
+The model uses [130's readout](read130.py), [graph 110](../results/110-probes/report.md) and a supplied hypothesis that the two commands can share a per-site XOR relation across layouts. It learns the contents of the mask. It cannot establish that a different world follows it everywhere from a partial check. The example deliberately plants this relationship. The checksum can detect corrupted bytes. It cannot verify the truth or origin of a claim.
+
+The model partitions each axis into four readable stripes. On the second axis it maximizes the number of ordered candidate pairs whose predicted replies differ. If n candidates fall into reply groups of sizes nᵢ, the number separated is n² − Σ nᵢ². Using a surviving candidate requires an entire measured axis, at least 144 paired sites and a unique consistent rule. A wrong rule can still pass if its exceptions lie elsewhere. A [test](test_spectrum.py) demonstrates this failure and recovery.
+
+### Arithmetic and limits
+
+The planner uses the learned transition graph for the actual moves. It merges equal boards at the same depth and ranks unfinished paths by projecting occupancy in units of 1/4,096. A move transfers mass only if its source is occupied, its destination is vacant and a competing origin is absent. The projection treats these events as independent and the two commands as equally likely. It subtracts and adds the same rounded mass. Products are bounded by 2³⁶. An integer log-loss table ranks the projected boards. Its maximum summed cost is 576 × 64 × 12. Search keeps 16 states by default. It can discard all successful prefixes.
+
+The active learner, rule updates, forecasts, ranking and planning use integer or Boolean operations. Historical training and the rest of the repository still need separate arithmetic audits. The saved sender and receiver memories use 664 and 1,579 bytes respectively. They exclude the interpreter, graph, comparison table and search workspace. One fresh Linux x86-64 process took 2.18 seconds and peaked at 33.8 MiB resident memory for the complete demo, including imports, simulation, both planners and checks. This is a single run on an AMD EPYC 9V74 host with Python 3.12.16, NumPy 2.3.5 and one thread for numerical libraries.
+
+## Verify
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python -m unittest discover -s binary -p 'test_spectrum*.py'
+python binary/spectrum_demo.py | cmp - results/spectrum/demo.json
+~~~
+
+The tests include separate sender and recipient processes, a late counterexample to a proposed rule, independent simulator replay, a small exhaustive search, memory corruption checks, conservation and refusal to treat inferred signs as observations.

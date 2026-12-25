@@ -4,7 +4,9 @@
 
 ## Binary Causal Spectrum
 
-See the [eleven project goals and how to test them](GOALS.md). The [research handoff](binary/ROUTES.md) tracks the latest experiments.
+**[Start with the roadmap](ROADMAP.md)** · [Run the local model](binary/SPECTRUM.md) · [Eleven project goals](GOALS.md) · [Research handoff](binary/ROUTES.md)
+
+The integrated CPU prototype learns from reset observations, keeps separate memories, tests a rule from another model and plans toward a goal. Run `python binary/spectrum_demo.py` from the repository root. The next milestone is reliable 32-step planning on unfamiliar worlds.
 
 The [experiment 003 handoff](binary/NIGHT.md) explains how the model learns when to trust memory, gather more evidence or search for a new rule. It lists the GitHub mailbox paths and how to read the overnight results.
 

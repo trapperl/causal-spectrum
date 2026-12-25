@@ -1,0 +1,134 @@
+{
+  "receiver": {
+    "direct_map_replay": true,
+    "extra_boards_for_direct_map": 3,
+    "goals": {
+      "16": {
+        "combined": {
+          "actual_distance": 0,
+          "commands": "0010111101001110",
+          "expanded": 414,
+          "predicted_distance": 0,
+          "reached": true,
+          "wrong_forecast_cells": 0
+        },
+        "local_table": {
+          "actual_distance": 152,
+          "commands": "1100000010000110",
+          "expanded": 414,
+          "predicted_distance": 156,
+          "reached": false,
+          "wrong_forecast_cells": 2384
+        }
+      },
+      "24": {
+        "combined": {
+          "actual_distance": 0,
+          "commands": "001011110100111010011101",
+          "expanded": 670,
+          "predicted_distance": 0,
+          "reached": true,
+          "wrong_forecast_cells": 0
+        },
+        "local_table": {
+          "actual_distance": 164,
+          "commands": "000000000100101110000000",
+          "expanded": 670,
+          "predicted_distance": 164,
+          "reached": false,
+          "wrong_forecast_cells": 2326
+        }
+      },
+      "32": {
+        "combined": {
+          "actual_distance": 108,
+          "commands": "11011111010011010010011011110111",
+          "expanded": 926,
+          "predicted_distance": 108,
+          "reached": false,
+          "wrong_forecast_cells": 0
+        },
+        "local_table": {
+          "actual_distance": 152,
+          "commands": "00000000000000000001110011011111",
+          "expanded": 926,
+          "predicted_distance": 162,
+          "reached": false,
+          "wrong_forecast_cells": 2166
+        }
+      },
+      "8": {
+        "combined": {
+          "actual_distance": 0,
+          "commands": "00101111",
+          "expanded": 158,
+          "predicted_distance": 0,
+          "reached": true,
+          "wrong_forecast_cells": 0
+        },
+        "local_table": {
+          "actual_distance": 122,
+          "commands": "00000010",
+          "expanded": 158,
+          "predicted_distance": 158,
+          "reached": false,
+          "wrong_forecast_cells": 198
+        }
+      }
+    },
+    "memory_digest": "875aad9a27dd4f15a7d04cbb348d008c4856053329fb1a9632078f60b9403189",
+    "offered_id": "ef46044887dcb2814b9e4495c56cf1a76bfb2aebd3c00d127ff66326e6f4e121",
+    "prior_boards": 8,
+    "prior_id": "a4dbe58f0daf0003da624c57c954241931b61bd5dfaf0e5eee1619b7fd8dcbb0",
+    "prior_replay": true,
+    "receiver_bytes": 1579,
+    "status": {
+      "conditional": 432,
+      "conflicts": {
+        "a4dbe58f0daf0003da624c57c954241931b61bd5dfaf0e5eee1619b7fd8dcbb0": 12,
+        "ef46044887dcb2814b9e4495c56cf1a76bfb2aebd3c00d127ff66326e6f4e121": 0
+      },
+      "measured": 720,
+      "paired": 144,
+      "rule_id": "ef46044887dcb2814b9e4495c56cf1a76bfb2aebd3c00d127ff66326e6f4e121",
+      "unknown": 0
+    },
+    "target_probes": [
+      {
+        "command": 0,
+        "new": 144,
+        "phase": 0
+      },
+      {
+        "command": 0,
+        "new": 144,
+        "phase": 1
+      },
+      {
+        "command": 0,
+        "new": 144,
+        "phase": 2
+      },
+      {
+        "command": 0,
+        "new": 144,
+        "phase": 3
+      },
+      {
+        "command": 1,
+        "new": 144,
+        "phase": 2
+      }
+    ],
+    "unconfirmed_sign_errors": 0,
+    "withdrawal_requires_evidence": true
+  },
+  "seed": 240001,
+  "sender": {
+    "memory_bytes": 664,
+    "packet_bytes": 113,
+    "rule_id": "ef46044887dcb2814b9e4495c56cf1a76bfb2aebd3c00d127ff66326e6f4e121",
+    "source_boards": 8,
+    "source_replay": true
+  }
+}

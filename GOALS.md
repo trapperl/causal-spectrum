@@ -2,6 +2,8 @@
 
 Build a world model that can run on an ordinary computer, learn from experience, and share what it discovers. We want it to notice when several explanations fit the same evidence, choose an observation that separates them, and use the answer to make better decisions.
 
+[Build order and acceptance tests](ROADMAP.md) · [Run the local prototype](binary/SPECTRUM.md)
+
 ## Our three priorities
 
 | Goal | What would count as progress |
@@ -46,12 +48,13 @@ Let the model propose its own shortcuts for prediction, inference or planning. C
 
 Compress learned knowledge, update only the parts that need to change and make decisions reproducible. Count the full cost of the graph, link tables, skill modules, memory, interpreter and search workspace. Track time, peak RAM and energy where measurable. Preserve enough evidence to replay a decision and explain why it changed.
 
-## Where the evidence stands after experiment 138
+## Where the evidence stands
 
 The three headline goals remain open. The current results come from controlled tasks. They give us concrete starting points for the next tests.
 
 | What we have seen | What remains open |
 |---|---|
+| [Integrated local model](binary/SPECTRUM.md) exchanged a 113-byte rule, rejected the prior rule on the target and preserved both earlier tasks across reload. In [one worked example](results/spectrum/demo.json) it reached the 8-, 16- and 24-step goals. | Progress toward goals 2, 4–9 and 11 under a supplied relationship family. The model predicted its 32-step plan exactly but missed the goal by 108 cells. The next [planning milestone](ROADMAP.md#the-next-build-in-order) tests generality. |
 | [093](results/093-memory-pressure/report.md) recalled the right compact rule on all 72 returns across three unfamiliar materials. | Can memory continue growing without damaging old skills or exceeding a practical RAM budget? |
 | [113](results/113-buckets/report.md) reduced target observations from 16 boards to four per command and kept all 312 paths exact. [119](results/119-counter/report.md) distinguished 23 explanations in each of 48 ambiguous cases using one or two grains. | Can the model discover its own tests when the available interventions and physical rules change? |
 | [122](results/122-retain/report.md) kept all 404 original successes on fresh goals and added three with a separately fitted planner. A simpler retry also added three at the same cost. | Can the model learn when to use each skill and reliably outperform equally costly alternatives? A general advantage from combining skills is still unproven. |
@@ -81,4 +84,4 @@ Two ordinary computers start with different experiences. One discovers a rule in
 
 ## How to revisit these goals
 
-When an experiment changes the evidence, link its report here and say which goal moved, what it cost, which earlier abilities were checked and what is still uncertain. Keep the next experiment in the [research handoff](binary/ROUTES.md). The [scaling proposal](binary/PLANNING-SCALE.md) covers when a larger training run would be informative.
+When an experiment changes the evidence, link its report here and say which goal moved, what it cost, which earlier abilities were checked and what is still uncertain. Track the active milestone in the [roadmap](ROADMAP.md) and keep technical details in the [research handoff](binary/ROUTES.md). The [scaling proposal](binary/PLANNING-SCALE.md) covers when a larger training run would be informative.
