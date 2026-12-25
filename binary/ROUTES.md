@@ -1,8 +1,8 @@
-# Causal Spectrum · CPU experiments 106–125, 127 and 130
+# Causal Spectrum · CPU experiments 106–125, 127, 130 and 133
 
-[Project goals](../GOALS.md) · [Scaling proposal](PLANNING-SCALE.md) · [126 GPU results](../results/126-inquiry/report.md) · [128 results](../results/128-hybrid/report.md) · [129 results](../results/129-rank/report.md) · [130 CPU results](../results/130-forest/report.md) · [131 results](../results/131-bridge/report.md) · [132 protocol](CROSS132.md)
+[Project goals](../GOALS.md) · [Scaling proposal](PLANNING-SCALE.md) · [126 GPU results](../results/126-inquiry/report.md) · [128 results](../results/128-hybrid/report.md) · [129 results](../results/129-rank/report.md) · [130 CPU results](../results/130-forest/report.md) · [131 results](../results/131-bridge/report.md) · [132 results](../results/132-cross/report.md) · [133 CPU results](../results/133-influence/report.md)
 
-**Resume here.** [131](../results/131-bridge/report.md) passed all eight comparisons. The frozen neural decoder benefited most from its own forest placement, particularly on unfamiliar regions. [132](CROSS132.md) checks whether this matching effect persists among five independent starts of the same decoder. Look for `results/132-cross/` on the compute branch before scheduling another job.
+**Resume here.** [133](../results/133-influence/report.md) passed all four CPU comparisons. Weighting uncertainty by when a direction can affect a forecast reduced 16-step errors by 1.87% on familiar worlds and 1.71% on transfer. It produced 100 fewer perfect familiar paths, all on globally paired worlds. [132](../results/132-cross/report.md) also finished. All five neural starts beat parity and the table on both streams, but the main matching test missed. Neither study needs another training job.
 
 The model can now use a learned prediction graph to choose between explanations for what it observed. It can also design boards that make the explanations easier to distinguish. The strongest result concerns the number of observations needed on a new layout. It assumes a deterministic synthetic world, a known search window and the ability to place grains and reset the board.
 
@@ -32,6 +32,7 @@ The model can now use a learned prediction graph to choose between explanations 
 | [125 · Witness](../results/125-witness/report.md) | Choose a separating site and both probes before observing either reply | On 24 targeted worlds, recovered all links and 48 paths and reached 24 goals, against one goal after shuffling. Abstained on all 24 stress cases. |
 | [127 · Shared site](../results/127-anchor/report.md) | Create a witness under both commands, prove when a third board is necessary | Two boards sufficed on 31/32 primary layouts. With the third-board fallback, exact on 96 maps and 192 paths. Log reached 93 goals and 122 reached 95. |
 | [130 · Readable forests](../results/130-forest/report.md) | Find the best six-grain placement per line under the full 127 theorem | Passed. Reduced 16-step cell errors by 16.0% and 19.1% against single-parity placement using the same integer model. |
+| [133 · Forecast influence](../results/133-influence/report.md) | Weight uncertainty by the time remaining when a direction first changes a simulated board | Passed. Measuring directions with high combined scores saved 12.19 and 9.87 errors per world despite leaving more directions wrong. |
 
 Experiments 106–113 and 115 passed their own criteria. Experiment 114 missed its direction recovery threshold. The previous [101–105 handoff](SCOPE.md) explains how the graph first asks for command and current state. A full rerun of 106–110 reproduced all five result digests before the new experiments.
 
@@ -155,7 +156,13 @@ On transfer, neural placement saved 131.4 errors per world with neural completio
 
 ### Five initializations in 132
 
-The [132 protocol](CROSS132.md) isolates random initialization using identical training examples, five neural designers and five neural decoders. The matched diagonal competes with the other twenty pairings, with all 120 reassignments checked. Separate tests measure replication against parity and the integer table and whether pooling the five probabilities helps.
+[132](../results/132-cross/report.md) used the same training examples for five independent initializations. All five decoders beat their parity controls and the integer table on both streams. The main test missed. Having each decoder choose its own board saved 0.034 ± 0.067 errors on familiar worlds and 0.661 ± 0.106 on transfer. The five designers typically shared 138 of 144 readings. On transfer, which decoder completed the map mattered much more than which neural model chose the board. See the [crossed comparisons](../results/132-cross/report.md#pooling-and-neuraltable-crossings) and [protocol](CROSS132.md).
+
+### Forecast influence in 133
+
+A [single reversal](../results/133-influence/pivotal.svg) changes the next board exactly when the command uses an occupied site with a free neighboring landing. [The CPU implementation](influence133.py) evaluates 32 imagined futures in parallel using integer bits. Among directions matched on estimated uncertainty, forcing a mistake at the high time score cost 2.38× and 2.55× as many forecast errors as at the low score. See the [damage curves](../results/133-influence/damage.svg) and [133 replay commands](../results/133-influence/protocol.md#reproduce).
+
+Using these scores to design one extra observation hurt the first two steps on average. Cumulative errors improved from step 4 on familiar worlds and step 5 on transfer. A possible next test is to use the existing [table rule](table130.py) before choosing the question. When at least 16 observed pairings all agree, keep pure uncertainty. Otherwise weight by influence. Check both exact paths and total errors on fresh worlds. The true global or regional label must remain hidden during selection.
 
 ## Reproduce and verify
 

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="490" viewBox="0 0 1000 490" role="img">
+<title>Mean wrong cells at each step after one forced error</title>
+<desc>Two directions have equal estimated uncertainty. In an otherwise true map, reverse either the high or low time score direction. Each curve uses all worlds, including paths with no damage.</desc>
+<rect width="1000" height="490" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="36" y="34" font-size="15" fill="#006b68" font-weight="700" text-anchor="start">CAUSAL SPECTRUM     /     133     /     MATCHED FLIPS</text>
+<text x="36" y="78" font-size="33" fill="#142e43" font-weight="700" text-anchor="start">How far does one wrong direction spread?</text>
+<text x="36" y="112" font-size="20" fill="#496277" font-weight="400" text-anchor="start">Mean wrong cells at each step, starting from an otherwise correct map.</text>
+<text x="62" y="151" font-size="21" fill="#142e43" font-weight="700" text-anchor="start">Familiar</text>
+<path d="M62 382.0 L372 382.0" stroke="#496277" fill="none"/>
+<text x="49" y="387.0" font-size="16" fill="#496277" font-weight="400" text-anchor="end">0</text>
+<path d="M62 330.0 L372 330.0" stroke="#d6e1e8" fill="none"/>
+<text x="49" y="335.0" font-size="16" fill="#496277" font-weight="400" text-anchor="end">2</text>
+<path d="M62 278.0 L372 278.0" stroke="#d6e1e8" fill="none"/>
+<text x="49" y="283.0" font-size="16" fill="#496277" font-weight="400" text-anchor="end">4</text>
+<path d="M62 226.0 L372 226.0" stroke="#d6e1e8" fill="none"/>
+<text x="49" y="231.0" font-size="16" fill="#496277" font-weight="400" text-anchor="end">6</text>
+<path d="M62 174.0 L372 174.0" stroke="#d6e1e8" fill="none"/>
+<text x="49" y="179.0" font-size="16" fill="#496277" font-weight="400" text-anchor="end">8</text>
+<text x="62.0" y="406" font-size="16" fill="#496277" font-weight="400" text-anchor="middle">0</text>
+<text x="139.5" y="406" font-size="16" fill="#496277" font-weight="400" text-anchor="middle">4</text>
+<text x="217.0" y="406" font-size="16" fill="#496277" font-weight="400" text-anchor="middle">8</text>
+<text x="294.5" y="406" font-size="16" fill="#496277" font-weight="400" text-anchor="middle">12</text>
+<text x="372.0" y="406" font-size="16" fill="#496277" font-weight="400" text-anchor="middle">16</text>
+<text x="217.0" y="432" font-size="16" fill="#142e43" font-weight="400" text-anchor="middle">Forecast step</text>
+<polyline points="62.00,382.00 81.38,374.53 100.75,365.54 120.12,354.13 139.50,341.88 158.88,328.51 178.25,316.33 197.62,303.61 217.00,290.54 236.38,278.91 255.75,265.81 275.12,254.39 294.50,243.25 313.88,232.23 333.25,221.21 352.62,210.75 372.00,200.27" stroke="#ac4108" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+<circle cx="139.5" cy="341.87646484375" r="4" fill="#ac4108"/>
+<circle cx="217.0" cy="290.54296875" r="4" fill="#ac4108"/>
+<circle cx="294.5" cy="243.2529296875" r="4" fill="#ac4108"/>
+<circle cx="372.0" cy="200.2666015625" r="4" fill="#ac4108"/>
+<text x="385.0" y="197.2666015625" font-size="16" fill="#ac4108" font-weight="700" text-anchor="start">High T</text>
+<text x="385.0" y="218.2666015625" font-size="16" fill="#ac4108" font-weight="400" text-anchor="start">6.99</text>
+<polyline points="62.00,382.00 81.38,375.33 100.75,370.00 120.12,365.08 139.50,360.62 158.88,356.33 178.25,352.12 197.62,347.67 217.00,343.76 236.38,339.38 255.75,334.78 275.12,330.79 294.50,326.16 313.88,322.17 333.25,318.64 352.62,314.54 372.00,310.85" stroke="#006b68" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+<circle cx="139.5" cy="360.62109375" r="4" fill="#006b68"/>
+<circle cx="217.0" cy="343.76171875" r="4" fill="#006b68"/>
+<circle cx="294.5" cy="326.15966796875" r="4" fill="#006b68"/>
+<circle cx="372.0" cy="310.84912109375" r="4" fill="#006b68"/>
+<text x="385.0" y="307.84912109375" font-size="16" fill="#006b68" font-weight="700" text-anchor="start">Low T</text>
+<text x="385.0" y="328.84912109375" font-size="16" fill="#006b68" font-weight="400" text-anchor="start">2.74</text>
+<text x="550" y="151" font-size="21" fill="#142e43" font-weight="700" text-anchor="start">Transfer</text>
+<path d="M550 382.0 L860 382.0" stroke="#496277" fill="none"/>
+<text x="537" y="387.0" font-size="16" fill="#496277" font-weight="400" text-anchor="end">0</text>
+<path d="M550 330.0 L860 330.0" stroke="#d6e1e8" fill="none"/>
+<text x="537" y="335.0" font-size="16" fill="#496277" font-weight="400" text-anchor="end">2</text>
+<path d="M550 278.0 L860 278.0" stroke="#d6e1e8" fill="none"/>
+<text x="537" y="283.0" font-size="16" fill="#496277" font-weight="400" text-anchor="end">4</text>
+<path d="M550 226.0 L860 226.0" stroke="#d6e1e8" fill="none"/>
+<text x="537" y="231.0" font-size="16" fill="#496277" font-weight="400" text-anchor="end">6</text>
+<path d="M550 174.0 L860 174.0" stroke="#d6e1e8" fill="none"/>
+<text x="537" y="179.0" font-size="16" fill="#496277" font-weight="400" text-anchor="end">8</text>
+<text x="550.0" y="406" font-size="16" fill="#496277" font-weight="400" text-anchor="middle">0</text>
+<text x="627.5" y="406" font-size="16" fill="#496277" font-weight="400" text-anchor="middle">4</text>
+<text x="705.0" y="406" font-size="16" fill="#496277" font-weight="400" text-anchor="middle">8</text>
+<text x="782.5" y="406" font-size="16" fill="#496277" font-weight="400" text-anchor="middle">12</text>
+<text x="860.0" y="406" font-size="16" fill="#496277" font-weight="400" text-anchor="middle">16</text>
+<text x="705.0" y="432" font-size="16" fill="#142e43" font-weight="400" text-anchor="middle">Forecast step</text>
+<polyline points="550.00,382.00 569.38,374.54 588.75,364.48 608.12,353.05 627.50,340.64 646.88,327.69 666.25,314.98 685.62,301.67 705.00,288.93 724.38,277.01 743.75,264.24 763.12,253.09 782.50,241.49 801.88,231.12 821.25,220.22 840.62,210.52 860.00,199.50" stroke="#ac4108" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+<circle cx="627.5" cy="340.638671875" r="4" fill="#ac4108"/>
+<circle cx="705.0" cy="288.9306640625" r="4" fill="#ac4108"/>
+<circle cx="782.5" cy="241.48828125" r="4" fill="#ac4108"/>
+<circle cx="860.0" cy="199.5048828125" r="4" fill="#ac4108"/>
+<text x="873.0" y="196.5048828125" font-size="16" fill="#ac4108" font-weight="700" text-anchor="start">High T</text>
+<text x="873.0" y="217.5048828125" font-size="16" fill="#ac4108" font-weight="400" text-anchor="start">7.02</text>
+<polyline points="550.00,382.00 569.38,375.19 588.75,370.46 608.12,366.36 627.50,361.80 646.88,358.02 666.25,353.78 685.62,349.73 705.00,345.29 724.38,341.55 743.75,337.90 763.12,333.64 782.50,330.43 801.88,326.09 821.25,322.33 840.62,318.82 860.00,314.04" stroke="#006b68" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+<circle cx="627.5" cy="361.79541015625" r="4" fill="#006b68"/>
+<circle cx="705.0" cy="345.29150390625" r="4" fill="#006b68"/>
+<circle cx="782.5" cy="330.431640625" r="4" fill="#006b68"/>
+<circle cx="860.0" cy="314.03564453125" r="4" fill="#006b68"/>
+<text x="873.0" y="311.03564453125" font-size="16" fill="#006b68" font-weight="700" text-anchor="start">Low T</text>
+<text x="873.0" y="332.03564453125" font-size="16" fill="#006b68" font-weight="400" text-anchor="start">2.61</text>
+<text x="36" y="472" font-size="16" fill="#496277" font-weight="400" text-anchor="start">8,192 worlds per panel. Both directions have equal estimated uncertainty. Higher T predicts earlier effects.</text>
+</g>
+</svg>

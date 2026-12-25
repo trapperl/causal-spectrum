@@ -1,0 +1,32 @@
+{
+  "audited": true,
+  "decision": {
+    "one_percent": true,
+    "passed": true,
+    "primary": {
+      "familiar": {
+        "shuffled": true,
+        "uncertainty": true
+      },
+      "transfer": {
+        "shuffled": true,
+        "uncertainty": true
+      }
+    },
+    "single_flip": true
+  },
+  "environment": {
+    "device": "cpu",
+    "machine": "x86_64",
+    "max_rss_kib": 98520,
+    "numpy": "2.3.5",
+    "python": "3.12.16",
+    "reference": true,
+    "seconds": {
+      "familiar": 94.177578186,
+      "transfer": 104.68013493599994
+    },
+    "system": "Linux"
+  },
+  "sha256": "ea3761667db054bee97aa1e442b620319165fc9235421082837fbe33b267dbb1"
+}
