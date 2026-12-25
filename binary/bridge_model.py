@@ -156,6 +156,17 @@ class Controller:
         """Pass a trajectory index for swing tracking or a (lamp mask, presses) goal."""
         if self.pending is not None:
             raise ValueError('Observe the previous outcome first')
+        p = self._probability(oracle)
+        if self.kind == 'rig':
+            loss = cost_rig(self.model['rig'], observation, goal)
+            action = TORQUE[choose(loss, slice(None, None, -1), p)]/4.
+        else:
+            loss = cost_lamps(self.lamps, observation, setting, *goal)
+            action = choose(loss, BUTTONS ^ 1, p)
+        self.pending = forecast(self.model, self.kind, observation, action, setting)
+        return action, p
+
+    def _probability(self, oracle):
         p = np.take_along_axis(self.values, self.context.reshape(len(self.modes), -1), 1)
         p = p.reshape(self.context.shape)
         if 'persist' in self.modes:
@@ -168,14 +179,7 @@ class Controller:
             p[self.modes.index('oracle')] = np.asarray(oracle, np.int64)*Q
         elif oracle is not None:
             raise ValueError('Ordinary policies cannot receive hidden labels')
-        if self.kind == 'rig':
-            loss = cost_rig(self.model['rig'], observation, goal)
-            action = TORQUE[choose(loss, slice(None, None, -1), p)]/4.
-        else:
-            loss = cost_lamps(self.lamps, observation, setting, *goal)
-            action = choose(loss, BUTTONS ^ 1, p)
-        self.pending = forecast(self.model, self.kind, observation, action, setting)
-        return action, p
+        return p
 
     def observe(self, outcome):
         if self.pending is None:
