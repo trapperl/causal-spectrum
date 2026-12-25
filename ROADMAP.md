@@ -1,8 +1,56 @@
 # Causal Spectrum roadmap
 
-**Build one local model that learns from experience, decides what to ask, plans toward a goal and can pass a useful discovery to another model.** It should improve while running and keep its old abilities. The [eleven goals](GOALS.md) define the ambition. This page sets the order of work.
+**The goal is a trained local model that learns from seeing, hearing, reading and acting.** Show it a situation. Ask what it sees, what could happen next and what it would do to change the outcome. Let it try, remember what worked and teach a second model. The [eleven goals](GOALS.md) still define success.
 
 [Run the first integrated model](binary/SPECTRUM.md) · [See the saved demonstration](results/spectrum/demo.json) · [Review prior evidence](binary/ROUTES.md)
+
+**Try a trained model now.** [Pendulum lab](binary/BODY.md) connects vision, sound, next-byte captions, image prediction and control in one simulation. Knock it off balance and turn hearing off. This previews milestone 5. The pendulum and board planners still have separate implementations. Sharing one trained representation across environments remains open.
+
+**Next committed build · Milestone 3.** Compare Causal Spectrum with a strong trained transformer on the same unseen 32-move goals, using a CPU and ordinary system RAM. The [comparison contract](#comparison-contract) defines what to measure. Publish both runnable models and a replay where a person can see their decisions. The head-to-head result is still open.
+
+## Build order
+
+| Milestone | What someone can do | Evidence needed to move on |
+|---|---|---|
+| **1 · A working local model** · Prototype working | Learn a layout, save it, reload it, ask a question, exchange a rule, plan and replay. | The [single-command demo](binary/SPECTRUM.md#run-it) and the two-process exchange agree. Conflicting observations leave memory intact. A withdrawn claim leaves no invented measurements. |
+| **2 · Reliable planning** · Measured maps tested | Give a start, target, horizon and compute budget. Get actions and a forecast. Inspect where a miss came from. | Solve the recorded 32-step miss without seeing its generating actions. On fresh worlds improve exact 32-step goals at matched work against the frozen planner. Preserve previously solved cases and report the cost of retries. |
+| **3 · A fair CPU comparison** · **Current priority** | Run Causal Spectrum and a strong transformer on exactly the same tasks. | Publish a reproducible win, tie or loss under the [comparison contract](#comparison-contract). Include the whole running system, training cost and an integer arithmetic audit. |
+| **4 · Knowledge that survives change** | Learn a new rule during operation, use it on another layout, recover from a bad import and return to earlier work after restart. | Test the two-computer demonstration on fresh layouts, including changed laws and no valid sender. Show a combined success neither model achieved alone at equal total cost. Report false transfers, abstentions, memory growth and old-task regressions. |
+| **5 · A second useful environment** | Feed in a different stream of states, actions and outcomes through the same interface. Set a goal without editing the planner. | Connect the [pendulum](binary/BODY.md) and [button-and-lamp system](binary/WORLD.md) through a common interface. Test a recorded workflow and the [capabilities below](#capabilities-to-train). Keep earlier tasks passing and measure decisions improved on unseen sessions. |
+| **6 · Independent discovery** | See the model propose a simpler rule or computation, look for a counterexample and share it if it survives. | Compare the candidate with a trusted calculation. Save assumptions, failures, exact work saved and a recipient's independent replay. Distinguish learned discoveries from algorithms supplied in code. |
+
+## The next build, in order
+
+1. **Build one evaluation harness.** Give each model the same eight reset observations, starting board, target and 32-move horizon. Each returns commands and a forecast. Only the independent simulator sees the hidden map and scores execution.
+2. **Prepare the competitors.** Keep the [guided planner](results/spectrum/guided.md) fixed. Include a simple baseline and train a competitive transformer. Compare configurations on development worlds and account for training and tuning.
+3. **Freeze the comparison.** Record the models, training starts, unseen worlds, CPU limits, RAM cap, scoring rules and arithmetic checks before scoring. Keep the two measured sets of 32 worlds and the 60 uncertainty cases for regression checks.
+4. **Publish a win, tie or loss.** Report exact goals, prediction errors, latency, memory and integer arithmetic findings together. Include instructions to reproduce the result.
+
+## Capabilities to train
+
+A world model predicts the consequences of actions. Recognizing a dog, generating an image and completing text need training signals too. The test of integration is whether a skill trained in one setting measurably helps another. Keep a single release someone can run and retain the separate-task baselines. These deliverables span milestones 3–5. The comparison above keeps its original scope.
+
+| Capability | What we have | What to put in the user's hands |
+|---|---|---|
+| **See, hear and act** | [Two-link control](binary/LIVING.md) and [sound memory](binary/SENSES.md). The new single-link lab shares a pose and velocity estimate between its outputs. | Transfer from the simple rig to the two-link one. Hide the camera, vary the load and microphone position and test recovery with missing or misleading evidence. |
+| **Read and write** | [Next-byte prediction](results/074-byte-text/report.md) on project text and a [mixture of context lengths](results/087-adaptive-confidence/report.md). The lab has ten possible captions. | Type a prompt and see completions. Hold out whole documents from several sources, score bits per byte and compare against a trained transformer at equal information and CPU limits. Test whether text instructions change actions correctly. |
+| **Recognize and generate images** | [Digit recognition](results/073-byte-digits/report.md) and a learned 48×48 future-frame decoder. | Recognize a dog in a new photo among other classes, including an unknown option. Generate an image from a request and change one attribute while preserving the rest. Measure label accuracy and whether held-out requests are followed. |
+| **Learn chess by watching** | Planned. Start with human move records, then try video with no move labels. | Replay a held-out game. Ask for the next move and resulting board. Measure illegal predictions **before** a rules check. Let it play complete games against fixed opponents. Compare imitation alone with added search and self-play. Split by games and players, report repeated openings. |
+| **Play a video game** | Planned. Use a Doom research environment with authorized assets, frames, audio, inputs and objectives. | First predict what a player does and what changes on screen. Then hand over the controls in unseen levels. Compare recordings alone, recordings with buttons and additional practice at a fixed interaction budget. Score task completion and survival. |
+
+### Bits, bytes and the shared model
+
+Keep bytes as a baseline across text, image and sound. [074](results/074-byte-text/report.md) found six useful bytes out of 256 on its text task and got 62.29% of next bytes right at 1.971 bits per byte. [085](results/085-language-scale/report.md) found that forcing a longer match hurt. [087](results/087-adaptive-confidence/report.md) beat either length alone on all 24 new reports by weighting longer matches by training support. A fixed mixture did better on other documents.
+
+A **bit** prediction chooses between two outcomes. A **byte** prediction can choose among 256. Bits per byte measures surprise and does not identify the output format. The [bit pilot](binary/README.md) learned how binary masks move. The board planner packs binary states together for speed. The [byte studies](binary/LAGS.md) predicted a digit label, a text byte or a future cell with separate fits. The lab predicts English bytes from a small alphabet, estimates motion with integer tables and decodes pixels. Neither result settles the best unit for all tasks.
+
+For the next shared predictor, compare bit by bit, one byte at a time and learned groups of bytes on identical streams with the same available history in bytes. Sum coding loss over the original bytes, include encoder cost and measure real decisions, response time and memory. The [earlier shared learner](binary/SHARED.md) trained separate tables. Evaluate a joint checkpoint against separate fits, then remove a modality and check what breaks. Require transfer and retest old abilities before claiming generality.
+
+## Why we can start the comparison
+
+The [guided planner](results/spectrum/guided.md) solved the original miss, kept the shorter successes and reached 29 of 32 development goals. On fresh measured maps it reached 30 of 32 goals versus 13 for widening under the same CPU and update ceilings. The guided planner simulated 64 paths per packed update. The limits were shared, but the number of individual simulations differed.
+
+**Milestone 4 follow-up.** When a borrowed rule contained six hidden errors, the [decision policy](results/spectrum/choice/report.md) reached only one of 12 goals. Test when to abandon a faulty rule, remeasure the relevant directions and retain earlier skills after restart. Compare policies under the same total observation budget. This work belongs with recovery from bad imports.
 
 ## What kind of model are we building?
 
@@ -10,35 +58,11 @@ A **causal world model with memory and a planner**. Give it an observation, the 
 
 Imagine a machine with unfamiliar buttons and lights. Ask the model to turn on two lights and leave a third off. It should test buttons, work out which effects depend on order, predict the sequence and try it. On another machine it should test which rules still apply. When it returns to the first machine it should remember how that one worked.
 
-We want the same learning and planning machinery to serve different environments, with replaceable skills and compact, inspectable memory. A language interface could translate a request into a goal. The core test is what the model can learn, predict and accomplish. The current implementation handles one family of binary boards. The button example is a future test.
+We want the same learning and planning machinery to serve different environments, with replaceable skills and compact, inspectable memory. A language interface could translate a request into a goal. The core test is what the model can learn, predict and accomplish. The integrated memory and planner currently handle one family of binary boards. The button example is a future test.
 
 ## What we should be able to show someone
 
 Give two ordinary computers different experiences. One sends a compact rule. The other finds a conflict with its memory, chooses a test and uses the answer to reach a goal it previously missed. Restart both. They still handle their old tasks. Withdraw the rule and the recipient can explain which conclusions now lack evidence. A third person can replay the decisions, cost and outcome.
-
-**Where we are.** Two local processes exchanged a 113-byte rule and retained earlier tasks. The [guided planner](results/spectrum/guided.md) solved 29 of 32 previous goals and 30 of 32 new ones with measured maps. In the [60-world test under uncertainty](results/spectrum/choice/report.md), deciding when to ask reached 38 goals with 42 extra readings. Always asking a targeted question reached 38 with 60 readings and better forecasts. The fixed question reached 28. Fully measuring these maps reached 53.
-
-**Next decision.** When should the model abandon a borrowed rule and pay for enough direct evidence to replace it? Both one targeted reading and more search failed on 20 of the 60 worlds. With six hidden errors, the adaptive system reached just one of 12 goals.
-
-## Build order
-
-| Milestone | What someone can do | Evidence needed to move on |
-|---|---|---|
-| **1 · A working local model** · Prototype available | Learn a layout, save it, reload it, ask a question, exchange a rule, plan and replay. | The [single-command demo](binary/SPECTRUM.md#run-it) and the two-process exchange agree. Conflicting observations leave memory intact. A withdrawn claim leaves no invented measurements. |
-| **2 · Reliable planning** · Recovery in progress | Give a start, target, horizon and compute budget. Get actions and a forecast. Inspect where a miss came from. | The [frozen test](results/spectrum/guided-protocol.md) showed a gain under shared CPU and update limits. Packed updates simulate more individual paths. The [first uncertainty test](results/spectrum/choice/report.md) exposed errors in transferred rules. Show that the model can detect and recover from several exceptions at a practical cost. |
-| **3 · A fair CPU comparison** | Run Causal Spectrum and a strong transformer on exactly the same tasks. | Publish a reproducible win, tie or loss under the [comparison contract](#comparison-contract). Include the whole running system, training cost and an integer arithmetic audit. |
-| **4 · Knowledge that survives change** | Learn a new rule during operation, use it on another layout, recover from a bad import and return to earlier work after restart. | Test the two-computer demonstration on fresh layouts, including changed laws and no valid sender. Show a combined success neither model achieved alone at equal total cost. Report false transfers, abstentions, memory growth and old-task regressions. |
-| **5 · A second useful environment** | Feed in a different stream of states, actions and outcomes through the same interface. Set a goal without editing the planner. | Start with the [button-and-lamp system](binary/WORLD.md) as a second adapter. Then use a recorded workflow with a replayable outcome, selected with the user. Keep both earlier tasks passing. Measure decisions improved on unseen sessions. |
-| **6 · Independent discovery** | See the model propose a simpler rule or computation, look for a counterexample and share it if it survives. | Compare the candidate with a trusted calculation. Save assumptions, failures, exact work saved and a recipient's independent replay. Distinguish learned discoveries from algorithms supplied in code. |
-
-These are proposed engineering milestones. A failed comparison tells us what to build next. It does not justify changing the score after seeing the outcome.
-
-## The next build, in order
-
-1. **Keep the existing controls.** Preserve the two sets of 32 measured goals, both earlier memories and the [60 decisions under uncertainty](results/spectrum/choice/summary.json). They are development cases now. Compare the [new policy](binary/SPECTRUM.md#choose-between-a-reading-and-more-search) with always asking a targeted question, a simple rule that asks only if no map is available, and full direct measurement.
-2. **Know when to stop trusting a rule.** Use contradictions and measured path dependencies to decide whether a single correction still makes sense. If several errors remain plausible, ask about them or switch to direct coverage. Keep the old packet separate from new evidence.
-3. **Spend observations where they matter.** Give the system a shared budget across worlds. Let it save readings on well-supported routes and spend several on a damaged map. Compare against a fixed distribution of the same total observations. Measure whether predicting the benefit of another question works better than measuring sensitivity alone.
-4. **Score a plan the model can recognize as successful.** Freeze settings and new worlds before scoring. Count goals predicted and reached, all executed goals, false confidence, wrong paths, abstentions, readings, CPU time and memory. Include the ability to recover after restart. Carry this interface into the transformer comparison.
 
 ## Comparison contract
 
@@ -54,6 +78,8 @@ Specify numerical limits and the transformer configuration **before** scoring. T
 The headline goals are to beat transformers on useful tasks, eliminate floating point from the model and compete using ordinary RAM. **All three remain open.** Milestones 1–3 address goals 1–3, 6, 8 and 11. Milestone 4 focuses on goals 4, 5, 7 and 9. Milestones 5–6 test generality and goal 10.
 
 ## How we choose work
+
+Keep the active milestone and its next runnable deliverable at the top. Record new ideas here with a test. Discuss changes to the order before replacing an agreed milestone. A failed check belongs with the capability it affects.
 
 Before starting a study, name the user-visible failure it could fix, the capability that would change and the baseline that must survive. Prefer changes that solve a previously missed goal, need fewer observations, preserve an old skill, reduce a real resource cost or expose an unsafe assumption. A small diagnostic is useful when it selects between concrete fixes to such a failure.
 

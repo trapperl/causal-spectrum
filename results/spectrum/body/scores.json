@@ -1,0 +1,52 @@
+{
+  "training_seed": 217,
+  "test_seed": 67139,
+  "transitions": 131072,
+  "perception": {
+    "samples": 2048,
+    "pose_mae": 0.05322265625,
+    "next_pose_mae": 0.54638671875,
+    "pixel_mse": {
+      "predicted": 11.12329822116428,
+      "repeat": 713.2119647132026,
+      "coast": 55.32265302870009
+    },
+    "exact_captions": 2047,
+    "correct_next_bytes": 63792,
+    "bytes": 63793
+  },
+  "control": {
+    "stereo": {
+      "starts": 64,
+      "upright_before_push": 64,
+      "blind_end_mae": 15.8125,
+      "held_by_4s": 64,
+      "median_settle_start_steps": 18.0,
+      "upright_after_push": 64
+    },
+    "silent": {
+      "starts": 64,
+      "upright_before_push": 64,
+      "blind_end_mae": 944.765625,
+      "held_by_4s": 25,
+      "median_settle_start_steps": 33.0,
+      "upright_after_push": 64
+    },
+    "swapped": {
+      "starts": 64,
+      "upright_before_push": 64,
+      "blind_end_mae": 1923.65625,
+      "held_by_4s": 0,
+      "median_settle_start_steps": 33.0,
+      "upright_after_push": 64
+    },
+    "passive": {
+      "starts": 64,
+      "upright_before_push": 0,
+      "blind_end_mae": 832.5,
+      "held_by_4s": 0,
+      "median_settle_start_steps": null,
+      "upright_after_push": 0
+    }
+  }
+}

@@ -117,4 +117,4 @@ python binary/spectrum_choice_review.py | cmp - results/spectrum/choice/review.j
 
 All 201 tests passed. The full replay reproduced the saved decisions and the two earlier sets of 32 measured planning cases retained their commands, endpoints and work counts.
 
-The next step is to decide when to stop trusting a transfer and pay for enough direct evidence to replace it. Test that recovery on fresh worlds at equal total observation cost, with a separate score for goals reached **and** predicted correctly.
+For [milestone 4](../../../ROADMAP.md#build-order), decide when to stop trusting a transfer and pay for enough direct evidence to replace it. Test that recovery on fresh worlds at equal total observation cost, with a separate score for goals reached **and** predicted correctly.
