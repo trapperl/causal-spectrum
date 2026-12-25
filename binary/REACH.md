@@ -1,8 +1,10 @@
 # Causal Spectrum · CPU experiments 096–100
 
-[Project goals and evidence](../GOALS.md) · [Current research handoff](ROUTES.md) · [126 results](../results/126-inquiry/report.md) · [128 results](../results/128-hybrid/report.md) · [129 results](../results/129-rank/report.md) · [130 CPU results](../results/130-forest/report.md) · [131 results](../results/131-bridge/report.md) · [132 results](../results/132-cross/report.md) · [133 CPU results](../results/133-influence/report.md) · [134 CPU results](../results/134-adaptive/report.md)
+[Project goals and evidence](../GOALS.md) · [Current research handoff](ROUTES.md) · [126 results](../results/126-inquiry/report.md) · [128 results](../results/128-hybrid/report.md) · [129 results](../results/129-rank/report.md) · [130 CPU results](../results/130-forest/report.md) · [131 results](../results/131-bridge/report.md) · [132 results](../results/132-cross/report.md) · [133 CPU results](../results/133-influence/report.md) · [134 CPU results](../results/134-adaptive/report.md) · [135 CPU results](../results/135-exceptions/report.md)
 
-**[Resume with the current research handoff](ROUTES.md).** [134](../results/134-adaptive/report.md) used evidence from both commands to decide when to simulate possible futures. It kept all 1,501 perfect familiar paths from the uncertainty baseline and reduced errors on both streams. See [how one exception can stay hidden](../results/134-adaptive/coverage.svg).
+**[Resume with the current research handoff](ROUTES.md).** [135](../results/135-exceptions/report.md) kept a general rule when exceptions were scattered. Errors fell by 40.23% on single exceptions and 15.06% on scattered ones. A 2.90% increase on compact patches missed the 1% cap. [See the paired example](../results/135-exceptions/clusters.svg).
+
+[134](../results/134-adaptive/report.md) used evidence from both commands to decide when to simulate possible futures. It kept all 1,501 perfect familiar paths from the uncertainty baseline and reduced errors on both streams. See [how one exception can stay hidden](../results/134-adaptive/coverage.svg).
 
 [133](../results/133-influence/report.md) used the 130 model to design a measurement based on when a mistake could change the forecast. It reduced total 16-step errors on both streams, with fewer perfect familiar paths. See [what happens when one direction is reversed](../results/133-influence/pivotal.svg).
 

@@ -1,8 +1,8 @@
-# Causal Spectrum · CPU experiments 106–125, 127, 130 and 133–134
+# Causal Spectrum · CPU experiments 106–125, 127, 130 and 133–135
 
-[Project goals](../GOALS.md) · [Scaling proposal](PLANNING-SCALE.md) · [126 GPU results](../results/126-inquiry/report.md) · [128 results](../results/128-hybrid/report.md) · [129 results](../results/129-rank/report.md) · [130 CPU results](../results/130-forest/report.md) · [131 results](../results/131-bridge/report.md) · [132 results](../results/132-cross/report.md) · [133 CPU results](../results/133-influence/report.md) · [134 CPU results](../results/134-adaptive/report.md)
+[Project goals](../GOALS.md) · [Scaling proposal](PLANNING-SCALE.md) · [126 GPU results](../results/126-inquiry/report.md) · [128 results](../results/128-hybrid/report.md) · [129 results](../results/129-rank/report.md) · [130 CPU results](../results/130-forest/report.md) · [131 results](../results/131-bridge/report.md) · [132 results](../results/132-cross/report.md) · [133 CPU results](../results/133-influence/report.md) · [134 CPU results](../results/134-adaptive/report.md) · [135 CPU results](../results/135-exceptions/report.md)
 
-**Resume here.** [134](../results/134-adaptive/report.md) passed all six checks. With unanimous observations it kept 130's uncertainty rule. Otherwise it used [133's influence score](../results/133-influence/report.md). On new familiar worlds it retained every one of 130's 1,501 perfect paths and cut error by 2.37%. On transfer it always used influence, with a 1.74% gain over uncertainty and no perfect paths. A single hidden exception often fooled the switch. No training job is pending for this study.
+**Resume here.** [135](../results/135-exceptions/report.md) passed six of seven checks. It reduced 16-step forecast errors by 40.23% on single exceptions and 15.06% on scattered ones. On compact patches errors rose 2.90%, missing the 1% cap. The detector flagged 4,095 of 4,096 patches. A secondary strategy that kept 134 across the entire board on a cluster avoided the loss. Replicate that strategy on fresh shapes and seeds before adopting it.
 
 The model can now use a learned prediction graph to choose between explanations for what it observed. It can also design boards that make the explanations easier to distinguish. The strongest result concerns the number of observations needed on a new layout. It assumes a deterministic synthetic world, a known search window and the ability to place grains and reset the board.
 
@@ -34,6 +34,7 @@ The model can now use a learned prediction graph to choose between explanations 
 | [130 · Readable forests](../results/130-forest/report.md) | Find the best six-grain placement per line under the full 127 theorem | Passed. Reduced 16-step cell errors by 16.0% and 19.1% against single-parity placement using the same integer model. |
 | [133 · Forecast influence](../results/133-influence/report.md) | Weight uncertainty by the time remaining when a direction first changes a simulated board | Passed. Measuring directions with high combined scores saved 12.19 and 9.87 errors per world despite leaving more directions wrong. |
 | [134 · Adaptive observation](../results/134-adaptive/report.md) | Switch priorities when the observed directions share one relationship | Passed. Matched uncertainty's perfect familiar paths and gained 68 net over always using influence. Only 389 of 2,048 single exceptions were visible initially. |
+| [135 · Local exceptions](../results/135-exceptions/report.md) | Use pair counts and a spatial test after the same observation as 134 | Missed the patch cap. Single-exception perfect paths rose from 687 to 1,232, with identical readings. |
 
 Experiments 106–113 and 115 passed their own criteria. Experiment 114 missed its direction recovery threshold. The previous [101–105 handoff](SCOPE.md) explains how the graph first asks for command and current state. A full rerun of 106–110 reproduced all five result digests before the new experiments.
 
@@ -169,7 +170,13 @@ Using these scores to design one extra observation hurt the first two steps on a
 
 The [switch](adapt134.py) uses only sites observed under both commands. If at least 16 sites agree unanimously on whether the signs match, use uncertainty alone. Otherwise weight by influence. In the two main streams this separated all 2,075 globally paired worlds from all 14,309 worlds with regional variation. The minimum number of paired sites was 80. The study therefore gives little information about the threshold of 16.
 
-In [the single-exception diagnostic](../results/134-adaptive/report.md#stress-test--one-exceptional-site), 1,659 of 2,048 uniformly placed exceptions went unseen before the extra observation. A new contradiction turned off the table's global inference in 272 cases. A useful next question is whether the model can learn that an exception may be local and retain evidence from the other sites. Test any such change on broad regions as well as sparse exceptions. See the [illustration](../results/134-adaptive/coverage.svg) and [replay instructions](../results/134-adaptive/protocol.md#reproduce).
+In [the single-exception diagnostic](../results/134-adaptive/report.md#stress-test--one-exceptional-site), 1,659 of 2,048 uniformly placed exceptions went unseen before the extra observation. A new contradiction turned off the table's global inference in 272 cases. The next study kept this question fixed and changed how the model combined the evidence. See the [illustration](../results/134-adaptive/coverage.svg) and [replay instructions](../results/134-adaptive/protocol.md#reproduce).
+
+### General rules and exceptions in 135
+
+[135](../results/135-exceptions/protocol.md) compared six completions of the same five observations. When the extra board first exposed a lone exception, errors fell from 286.57 to 30.55 per world and perfect paths increased from 16 to 397 on those 578 worlds. There was no change when the exception stayed hidden.
+
+The [graph test](geometry135.py) counted nearby pairs of minority witnesses. [Matched practice boards](../results/135-exceptions/clusters.svg) illustrate how the same exception count can give different amounts of spatial evidence. Applying a global default outside a detected cluster hurt forecasts. The [secondary fallback](../results/135-exceptions/report.md#why-the-patch-test-failed) kept 134 on the whole board whenever a cluster was detected. Its performance on new geometries is open. See the [replay instructions](../results/135-exceptions/protocol.md#practice-and-replay).
 
 ## Reproduce and verify
 
