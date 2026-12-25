@@ -1,0 +1,216 @@
+{
+  "cpu_ns": [
+    {
+      "guided": 543421806,
+      "original": 220074669,
+      "wider": 1024336193
+    },
+    {
+      "guided": 516073643,
+      "original": 222202336,
+      "wider": 1522180665
+    },
+    {
+      "guided": 1019434685,
+      "original": 410740897,
+      "wider": 1022702777
+    },
+    {
+      "guided": 1294141013,
+      "original": 523079547,
+      "wider": 2202366425
+    },
+    {
+      "guided": 1313261142,
+      "original": 570995312,
+      "wider": 1371636803
+    },
+    {
+      "guided": 667148406,
+      "original": 437801360,
+      "wider": 1222140650
+    },
+    {
+      "guided": 364567515,
+      "original": 187852065,
+      "wider": 1387154897
+    },
+    {
+      "guided": 424432154,
+      "original": 424432154,
+      "wider": 424432154
+    },
+    {
+      "guided": 530177589,
+      "original": 530177589,
+      "wider": 530177589
+    },
+    {
+      "guided": 1162074566,
+      "original": 515453263,
+      "wider": 1965425181
+    },
+    {
+      "guided": 941982638,
+      "original": 475092818,
+      "wider": 2123036773
+    },
+    {
+      "guided": 1449928711,
+      "original": 700273127,
+      "wider": 2430398671
+    },
+    {
+      "guided": 1377714965,
+      "original": 623027148,
+      "wider": 1944841456
+    },
+    {
+      "guided": 757423623,
+      "original": 439247032,
+      "wider": 1701726105
+    },
+    {
+      "guided": 716564288,
+      "original": 716564288,
+      "wider": 716564288
+    },
+    {
+      "guided": 1311226053,
+      "original": 590993760,
+      "wider": 2243055822
+    },
+    {
+      "guided": 1471375292,
+      "original": 514575824,
+      "wider": 2132292304
+    },
+    {
+      "guided": 738060425,
+      "original": 484243375,
+      "wider": 1509776001
+    },
+    {
+      "guided": 491050761,
+      "original": 261883750,
+      "wider": 1092714979
+    },
+    {
+      "guided": 592208960,
+      "original": 223250013,
+      "wider": 1002289040
+    },
+    {
+      "guided": 473314183,
+      "original": 242991391,
+      "wider": 866105990
+    },
+    {
+      "guided": 772243478,
+      "original": 245464745,
+      "wider": 934004634
+    },
+    {
+      "guided": 742833746,
+      "original": 379582285,
+      "wider": 1739119572
+    },
+    {
+      "guided": 1519110120,
+      "original": 518586146,
+      "wider": 2784578922
+    },
+    {
+      "guided": 1692125059,
+      "original": 588750967,
+      "wider": 3296341657
+    },
+    {
+      "guided": 1008147580,
+      "original": 1008147580,
+      "wider": 1008147580
+    },
+    {
+      "guided": 1703030826,
+      "original": 919940307,
+      "wider": 3431492395
+    },
+    {
+      "guided": 1830656794,
+      "original": 645664517,
+      "wider": 2435879634
+    },
+    {
+      "guided": 2670481722,
+      "original": 1112492301,
+      "wider": 3468171751
+    },
+    {
+      "guided": 677109994,
+      "original": 677109994,
+      "wider": 677109994
+    },
+    {
+      "guided": 1610763638,
+      "original": 856716208,
+      "wider": 2849541820
+    },
+    {
+      "guided": 526862698,
+      "original": 526862698,
+      "wider": 526862698
+    }
+  ],
+  "numpy": "2.3.5",
+  "paired": {
+    "both": 13,
+    "guided_only": 16,
+    "neither": 3,
+    "p_two_sided": 3.0517578125e-05,
+    "wider_only": 0
+  },
+  "peak_kib": 48780,
+  "python": "3.12.16",
+  "summary": {
+    "guided": {
+      "cuts": 2543,
+      "endings": 168,
+      "endpoint_errors": 196,
+      "exact": 29,
+      "graph_steps": 69750,
+      "late": 1,
+      "missing": 0,
+      "packed": 646181,
+      "projected": 388282,
+      "total_cpu_ns": 32908948073,
+      "wrong_forecast_cells": 0
+    },
+    "original": {
+      "cuts": 0,
+      "endings": 0,
+      "endpoint_errors": 2182,
+      "exact": 6,
+      "graph_steps": 29632,
+      "late": 0,
+      "missing": 0,
+      "packed": 0,
+      "projected": 386598,
+      "total_cpu_ns": 16794269466,
+      "wrong_forecast_cells": 0
+    },
+    "wider": {
+      "cuts": 0,
+      "endings": 0,
+      "endpoint_errors": 1470,
+      "exact": 13,
+      "graph_steps": 97804,
+      "late": 5,
+      "missing": 0,
+      "packed": 0,
+      "projected": 1240056,
+      "total_cpu_ns": 53586605420,
+      "wrong_forecast_cells": 0
+    }
+  },
+  "system": "Linux"
+}

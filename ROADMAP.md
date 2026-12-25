@@ -16,16 +16,16 @@ We want the same learning and planning machinery to serve different environments
 
 Give two ordinary computers different experiences. One sends a compact rule. The other finds a conflict with its memory, chooses a test and uses the answer to reach a goal it previously missed. Restart both. They still handle their old tasks. Withdraw the rule and the recipient can explain which conclusions now lack evidence. A third person can replay the decisions, cost and outcome.
 
-**Where we are.** Two local processes exchanged a 113-byte rule and retained their earlier tasks. One example now has an exact solution at 8, 16, 24 and 32 moves. The method that rescued 32 moves [failed to improve the exact score on new worlds](results/spectrum/planning.md). A simpler retry, keeping 48 candidates instead of 16, raised the score from 5 to 12 of 32 within the same CPU allowance. It used 3.8 times as much total CPU time as the first attempt. Forecasts were correct throughout.
+**Where we are.** Two local processes exchanged a 113-byte rule and retained their earlier tasks. The [guided planner](results/spectrum/guided.md) solved 29 of the previous 32 goals, including all 12 earlier successes. On 32 new worlds the score was 30 for guided and 13 for widening under the same CPU allowance. Both forecasts were exact. Counting a late answer gives widening 14. The new planner used 43% less total CPU time than widening on the first fresh run.
 
-**Next decision.** Can we reach more than the wider search while spending comparable work? Twenty reachable goals still defeated both retries. Focus on recognizing which partial plans are worth keeping. Repeat under uncertainty once the planner improves on fully measured worlds.
+**Next decision.** When the map is incomplete, should the model ask another question or spend that time searching? A more powerful planner can exploit a mistaken assumption just as efficiently as a correct one. Test the effects of a wrong rule on actual outcomes.
 
 ## Build order
 
 | Milestone | What someone can do | Evidence needed to move on |
 |---|---|---|
 | **1 · A working local model** · Prototype available | Learn a layout, save it, reload it, ask a question, exchange a rule, plan and replay. | The [single-command demo](binary/SPECTRUM.md#run-it) and the two-process exchange agree. Conflicting observations leave memory intact. A withdrawn claim leaves no invented measurements. |
-| **2 · Reliable planning** · In progress | Give a start, target, horizon and compute budget. Get actions and a forecast. Inspect where a miss came from. | Solve the recorded 32-step miss without seeing its generating actions. On fresh worlds improve exact 32-step goals at matched work against the frozen planner. Preserve previously solved cases and report the cost of retries. |
+| **2 · Reliable planning** · Measured maps tested | Give a start, target, horizon and compute budget. Get actions and a forecast. Inspect where a miss came from. | The [frozen test](results/spectrum/guided-protocol.md) showed a gain under shared CPU and update limits. Packed updates simulate more individual paths. Keep those successes and test planning with incomplete evidence before moving on. |
 | **3 · A fair CPU comparison** | Run Causal Spectrum and a strong transformer on exactly the same tasks. | Publish a reproducible win, tie or loss under the [comparison contract](#comparison-contract). Include the whole running system, training cost and an integer arithmetic audit. |
 | **4 · Knowledge that survives change** | Learn a new rule during operation, use it on another layout, recover from a bad import and return to earlier work after restart. | Test the two-computer demonstration on fresh layouts, including changed laws and no valid sender. Show a combined success neither model achieved alone at equal total cost. Report false transfers, abstentions, memory growth and old-task regressions. |
 | **5 · A second useful environment** | Feed in a different stream of states, actions and outcomes through the same interface. Set a goal without editing the planner. | Start with the [button-and-lamp system](binary/WORLD.md) as a second adapter. Then use a recorded workflow with a replayable outcome, selected with the user. Keep both earlier tasks passing. Measure decisions improved on unseen sessions. |
@@ -35,10 +35,10 @@ These are proposed engineering milestones. A failed comparison tells us what to 
 
 ## The next build, in order
 
-1. **Keep a useful baseline.** [Try the two-stage search](binary/SPECTRUM.md#give-the-model-more-time). Preserve its solved cases, the shorter goals and both older memories. Use the [trace](results/spectrum/trace.json) and [32 new decisions](results/spectrum/planning.json) for development only.
-2. **Make better decisions before discarding a plan.** Test what can be proved about which target cells are still reachable with the remaining moves. Check the proof against exhaustive short tasks. Use uncertain estimates to rank the surviving choices. A poor score alone cannot prove a route impossible.
-3. **Make the budget explicit.** Track graph transitions and approximate updates separately, cap work and record CPU time and peak memory. Return the best verified plan so far. Distinguish an accurate forecast of a miss from a wrong prediction or a missing rule.
-4. **Evaluate the whole decision.** Freeze the method, limits and new worlds before scoring. Beat the wider retry on exact 32-step goals at comparable work. Then test how often a model with incomplete evidence should ask another question instead of spending more time planning.
+1. **Keep the measured-map result.** Use [the guided planner](binary/SPECTRUM.md#give-the-model-more-time) for the next integration. Retain the [original demonstration](results/spectrum/demo.json), both sets of 32 decisions and the wider control. These are now development and regression cases.
+2. **Find assumptions that could change a decision.** Trace which unmeasured directions influence a proposed route, including competing moves. Try different explanations consistent with the observations. Distinguish uncertainty about the rules from uncertainty about which path to try.
+3. **Choose between asking and searching.** Compare one extra observation chosen for the plan with a fixed observation and with spending more time searching. Include valid imports, misleading imports and no valid sender. Execute the resulting actions in the hidden environment.
+4. **Test on new layouts.** Freeze data, costs, controls and metrics before scoring. Report exact executed goals, wrong forecasts, false confidence, abstentions, observations, memory and CPU. Keep the fully measured planner as a reference. Use the same interface for the transformer comparison.
 
 ## Comparison contract
 

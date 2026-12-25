@@ -75,7 +75,22 @@ def learn_target(reset_and_step, start, goal, incoming_packet, old_packet):
 
 ## Give the model more time
 
-For a new 32-step task, start with `snapshot.widen(...)`. It gives the usual width-16 plan first. If it missed the predicted goal, requesting the next result tries width 48. The iterator keeps the earlier plan unless the new one is strictly closer to the goal. It stops after an exact first answer. You can skip the extra work by using only the first result.
+For a new 32-step task, use `snapshot.guided(...)` with the snapshot and boards from the example above. It accepts 1–32 moves. The first result is the usual width-16 plan. A second request spends the retry allowance only if the first prediction missed. Use the first result alone for a quick decision.
+
+~~~python
+answers = snapshot.guided(start, goal, steps=32)
+first = next(answers)
+best = next(answers, first)
+forecast = snapshot.forecast(start, best.commands)
+~~~
+
+The [guided search](spectrum_guided.py) rejects paths that overfill closed regions and works backward from the goal to rule out impossible endings. It ranks the remaining paths by simulating 64 balanced futures in parallel and comparing cells and nearby regions with the target. Spare work goes toward editing a promising sequence. Each replacement must improve the predicted endpoint and pass replay through the original graph.
+
+On [32 new worlds](../results/spectrum/guided.md) it reached **30 goals**. The wider retry reached 13 within the same CPU allowance and 14 including a late answer. Both used complete measurements. On a conditional map, an exact prediction still depends on the imported rule. The iterator caps work and lets you stop between results. Its `expanded` count includes all 64 simulated lanes per packed update.
+
+### Reproduce the wider control
+
+Use `snapshot.widen(...)` for the earlier strategy. It gives the usual width-16 plan first. If it missed the predicted goal, requesting the next result tries width 48. The iterator keeps the earlier plan unless the new one is strictly closer to the goal. It stops after an exact first answer. You can skip the extra work by using only the first result.
 
 ~~~python
 answers = snapshot.widen(start, goal, steps=32)
@@ -84,7 +99,7 @@ best = next(answers, first)
 forecast = snapshot.forecast(start, best.commands)
 ~~~
 
-On [32 fresh goals](../results/spectrum/planning.md) this raised the exact count from 5 to 12 at about 3.8 times the total CPU cost. It still missed the original worked example. The alternative below solved that example but reached just 5 of 32 on new worlds. The two retries were tested separately. The original `snapshot.plan(...)` and demo remain unchanged.
+On [the previous 32 goals](../results/spectrum/planning.md) this raised the exact count from 5 to 12 at about 3.8 times the total CPU cost. It still missed the original worked example. The alternative below solved that example but reached just 5 of 32 on new worlds. The two retries were tested separately. The original `snapshot.plan(...)` and demo remain unchanged.
 
 ### Try a different beginning and ending
 
