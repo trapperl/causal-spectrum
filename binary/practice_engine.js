@@ -6,12 +6,9 @@ function createPractice(record, saved) {
 function createSelfPlay(record, saved) {
     return rookEngine(record,saved,true);
 }
-function rookEngine(record, saved, selfPlay) {
+// The practice and hidden-opponent demos share rules and sampling, not memories.
+function rookRules(learnedRepeat) {
     "use strict";
-    const {tests, start, limit} = record;
-    if (!Array.isArray(tests) || tests.length !== record.starts || limit !== 14)
-        throw new Error("Expected rook practice starts and a 14-move limit");
-
     // Match random.Random(int) for 32-bit integer episode seeds. Use the same
     // MT19937 integer draws, rejection sampling, and 53-bit exploration draw.
     function stream(seed) {
@@ -126,7 +123,7 @@ function rookEngine(record, saved, selfPlay) {
             const learned=costs.get(key(a,c,b)), repeats=visits.get(id)||0;
             const cost=learned===undefined ?
                 50+5*dist(a,b)+8*escape+Number(checked(a,c,b))+30*repeats :
-                learned+(selfPlay?120:0)*repeats;
+                learned+learnedRepeat*repeats;
             if (cost<bestCost || (cost===bestCost && id<best)) {best=id; bestCost=cost;}
             if (rng) candidates.push(id);
             return false;
@@ -147,6 +144,27 @@ function rookEngine(record, saved, selfPlay) {
         map.set(id,count);
         return count===3;
     }
+    function trainingStart(rng) {
+        while (true) {
+            const w=rng.below(64);
+            let r,b;
+            do {r=rng.below(64);} while(r===w);
+            do {b=rng.below(64);} while(b===w || b===r);
+            if (dist(w,b)>1 && !checked(w,r,b) && key(w,r,b)%71!==0) return [w,r,b];
+        }
+    }
+    const rows=m=>Array.from(m).sort((a,b)=>a[0]-b[0]);
+    return {stream,pack,coord,dist,near,edge,key,checked,examine,reply,
+            choose,third,trainingStart,rows};
+}
+function rookEngine(record, saved, selfPlay) {
+    "use strict";
+    const {tests, start, limit} = record;
+    if (!Array.isArray(tests) || tests.length !== record.starts || limit !== 14)
+        throw new Error("Expected rook practice starts and a 14-move limit");
+
+    const {stream,pack,coord,key,examine,reply,choose,third,trainingStart,rows} =
+        rookRules(selfPlay ? 120 : 0);
     function episode(board,costs,other,rng=null,moves=null,defense=null,blackHistory=null) {
         let [w,r,b]=board;
         const wVisits=new Map(), bVisits=new Map(), history=[];
@@ -181,16 +199,6 @@ function rookEngine(record, saved, selfPlay) {
         }
         return "limit";
     }
-    function trainingStart(rng) {
-        while (true) {
-            const w=rng.below(64);
-            let r,b;
-            do {r=rng.below(64);} while(r===w);
-            do {b=rng.below(64);} while(b===w || b===r);
-            if (dist(w,b)>1 && !checked(w,r,b) && key(w,r,b)%71!==0) return [w,r,b];
-        }
-    }
-    const rows=m=>Array.from(m).sort((a,b)=>a[0]-b[0]);
     if (selfPlay) {
         if (saved && saved.format!=="rook-self-v1") throw new Error("Unknown self-play memory");
         const white=new Map(saved?.white), black=new Map(), initial=new Map();

@@ -2,6 +2,8 @@
 
 [Roadmap](../ROADMAP.md) · [Both players](rook_selfplay.py) · [Saved self-play memory](../results/spectrum/practice/self-player.json) · [Evaluation](../results/spectrum/practice/self-scores.json) · [Browser code](practice_view.html.in)
 
+**[Try the hidden-defender lab](OPPONENTS.md)** to switch among three scripts without telling White. [See what it remembered](../results/spectrum/opponents/report.md) when the original opponent came back.
+
 White has a king and rook. Black has a lone king. White tries to mate in 14 White moves and Black tries to survive. In the default lab **both sides learn from playing one another**. The fixed-defender mode below studies what happens when the opponent changes. These players are specialized for one endgame and learn from outcomes. They share no weights with the separate [transformer comparison](../results/spectrum/duel/report.md).
 
 ## Try self-play
@@ -61,7 +63,7 @@ The [parity checks](test_selfplay_engine.py) compare the browser and Python at e
 
 On 160 held-out starts, White went from **88 to 158 mates** after 512 practice episodes against the same defender. It learned some bad habits for a different opponent. Blindly using that memory against the new defender dropped the score from 54 to 25. After another 512 episodes with a separate memory for the new opponent, it reached 159. Every earlier evaluated game against the first opponent replayed exactly as it did before the switch.
 
-This is a separate small continual-learning demo. The chess policy uses no weights from the board planner or its transformer comparison. It assumes a known opponent identity and a specific endgame. Full chess, learning from videos and automatically recognizing a new opponent remain open.
+This is a separate small continual-learning demo. The chess policy uses no weights from the board planner or its transformer comparison. The fixed-defender mode here assumes a known opponent identity. The [next lab](OPPONENTS.md) removes that assumption. Full chess and learning from videos remain open.
 
 ### Try a switch
 

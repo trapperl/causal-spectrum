@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Causal Spectrum · Hidden defenders</title>
+<style>
+:root{color-scheme:dark;--bg:#0c1520;--panel:#142231;--line:#344659;--ink:#f2f6fa;--dim:#adbdcc;--mint:#77e8cd;--gold:#ffb685;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1088px;margin:auto;padding:16px 26px 32px}
+header,.row,.group{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:12px;font-size:14px;font-weight:700;color:var(--mint)}
+header svg{vertical-align:middle;margin-right:7px}
+.group{gap:6px;justify-content:flex-start}
+h1{margin:18px 0 0;font-size:clamp(27px,3.8vw,40px);font-weight:610;letter-spacing:-.045em;line-height:1.15}
+h2{margin:0;font-size:18px;letter-spacing:-.025em;font-weight:600}
+p{margin:6px 0 15px;color:var(--dim)}
+small,.note{font-size:13px;color:var(--dim)}
+.tag,output{font:12px/1.45 var(--mono);color:var(--dim)}
+.tag{text-transform:uppercase;letter-spacing:.08em}
+button,select{min-height:39px;border:1px solid #40546c;border-radius:8px;background:#223347;color:var(--ink);padding:8px 13px;font:600 14px system-ui;cursor:pointer}
+header button{font-size:13px;background:none;padding:6px 10px;min-height:34px}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid white;outline-offset:3px}
+button:hover:enabled,select:hover:enabled{filter:brightness(1.18)}
+#one,#auto[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:#0c2930}
+#opponents button{min-width:41px}
+#opponents button[aria-pressed=true]{background:#492e1f;color:var(--gold);border-color:var(--gold)}
+#opponents b{margin-right:5px;font-size:14px}
+#policy{font-size:14px;color:var(--dim);margin-left:6px}
+#session{margin:11px 0 13px;color:var(--dim);font:13px/1.45 var(--mono)}
+.grid{display:grid;grid-template-columns:minmax(300px, .8fr) 1.2fr;gap:14px;align-items:start}
+section{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px;min-width:0}
+aside{display:grid;gap:14px;min-width:0}
+#history{max-width:100%;padding:4px 7px;min-height:32px;font-size:13px}
+#board{display:block;width:100%;border-radius:9px;margin:11px 0}
+#move{font-size:14px}
+#turn{white-space:nowrap}
+input[type=range]{accent-color:var(--mint);width:100%;min-width:0;cursor:pointer;margin:0;height:28px}
+#timeline{justify-content:center;flex-wrap:nowrap}
+#timeline button{padding:6px 11px}
+#replay{min-width:78px}
+#decision{color:var(--mint);font-weight:600;font-size:17px}
+#explain{margin:3px 0 9px}
+#example{margin:6px 0 8px;border-left:2px solid var(--gold);padding-left:10px;color:var(--ink)}
+#summary{border-top:1px solid var(--line);margin-top:10px;padding-top:10px;font-size:14px}
+#switch{min-height:32px;font-size:13px;padding:5px 9px}
+#change strong{color:var(--gold)}
+table{width:100%;border-collapse:collapse;text-align:right;font:14px/1.4 var(--mono);margin:10px 0}
+th{font:500 13px system-ui;color:var(--dim)}
+th:first-child,td:first-child{text-align:left}
+th,td{padding:5px 6px;white-space:nowrap}
+td{border-top:1px solid var(--line)}
+#evidence td{padding:7px 6px}
+#evidence th:nth-child(2),#evidence td:nth-child(2){text-align:center}
+#evidence td:nth-child(3){font-weight:600}
+i{display:inline-block;width:11px;height:11px;border-radius:2px;vertical-align:middle;background:#35495d;margin-right:4px}
+i.hit{background:var(--gold)}
+.mint{color:var(--mint)}.gold{color:var(--gold)}
+#retention tbody td:nth-child(3){color:var(--mint);font-weight:700}
+#retention .note,.footer p{margin:6px 0 0}
+.footer{margin-top:16px;font-size:14px}
+summary{cursor:pointer;font-weight:600}
+[hidden]{display:none!important}
+@media(max-width:880px){
+  #policy{width:100%;margin:0}
+  main{padding:12px}
+  section{padding:13px}
+  .grid,aside{gap:10px}
+}
+@media(max-width:720px){
+  main{max-width:525px}
+  .grid{grid-template-columns:1fr}
+  #policy{width:auto}
+  #controls>.group{flex:1 0 100%}
+  #controls>.group:last-child button{flex:1}
+  th,td,#evidence td{padding:6px 3px}
+}
+@media(max-width:420px){
+  #policy{width:100%}
+  button{padding:7px 10px}
+  header button{padding:6px 8px}
+  #timeline button{padding:6px 8px}
+  th{white-space:normal;font-size:12px}
+  td{font-size:12px}
+  #evidence th,#evidence td{padding:6px 2px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<g id="king" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M29 7h6v6h6v6h-6v6h-6v-6h-6v-6h6z"/>
+<path d="M16 45C9 34 7 26 14 23c7-3 13 3 18 9 5-6 11-12 18-9 7 3 5 11-2 22z"/>
+<path d="M16 43h32l5 12H11z"/>
+</g>
+<g id="rook" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M13 11h8v9h7v-9h8v9h7v-9h8v16l-7 6v11l7 6v6H13v-6l7-6V33l-7-6z"/>
+<path fill="none" d="M20 33h24M20 44h24M14 50h36"/>
+</g>
+</defs>
+</svg>
+<main>
+<header>
+<span><svg width="30" height="26" viewBox="0 0 30 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l10-9" stroke="currentColor" stroke-width="2"/><circle cx="23" cy="4" r="4" fill="currentColor"/></svg>Causal Spectrum</span>
+<div class="group">
+<button id="save">Save memory</button><button id="load">Load memory</button>
+<input type="file" accept=".json,application/json" id="file" hidden>
+<button id="restart">Restart</button>
+</div>
+</header>
+<div class="note" id="notice" role="status"></div>
+<h1>Can White spot the switch?</h1>
+<p>White trained against A for <span id="warm"></span> games and has <span id="limit"></span> moves to mate. Switch to B or C, then bring A back. White sees only the board and moves.</p>
+<div class="row" id="controls">
+<div id="opponents" class="group" role="group" aria-label="Black defender for the next game">
+<b>Next defender</b>
+<button id="A" aria-label="Defender A">A</button>
+<button id="B" aria-label="Defender B">B</button>
+<button id="C" aria-label="Defender C">C</button>
+<span id="policy"></span>
+</div>
+<div class="group">
+<button id="one">Play one</button>
+<button id="batch">Play 32</button>
+<button id="auto" aria-pressed="false">Auto</button>
+</div>
+</div>
+<div id="session"></div>
+<div class="grid">
+<section>
+<div class="row">
+<h2>Replay</h2>
+<select id="history" aria-label="Recent games"></select>
+</div>
+<svg id="board" viewBox="0 0 512 512" role="img"></svg>
+<div class="row"><span id="move"></span><output id="turn" for="progress"></output></div>
+<input type="range" id="progress" min="0" value="0" aria-label="Replay move">
+<div id="timeline" class="group">
+<button id="first" aria-label="Starting position">|‹</button>
+<button id="prev" aria-label="Previous move">‹</button>
+<button id="replay">Replay</button>
+<button id="next" aria-label="Next move">›</button>
+<button id="last" aria-label="End position">›|</button>
+</div>
+</section>
+<aside>
+<section>
+<div class="row"><h2>White’s decision</h2><small class="tag" id="reply"></small></div>
+<div id="decision"></div>
+<p class="note" id="explain"></p>
+<p class="note" id="example" hidden></p>
+<table id="evidence">
+<thead><tr><th>Memory</th><th>Conflicts</th><th>Doubt</th><th>Games</th><th>Positions</th></tr></thead>
+<tbody id="profiles"></tbody>
+</table>
+<div class="note" id="scope"></div>
+<div id="summary" class="row"><div id="change"></div><button id="switch" hidden>Replay first switch</button></div>
+</section>
+<section id="retention">
+<div class="row"><h2>Does the old skill hold up?</h2><button id="test">Retest</button></div>
+<p class="note" id="testInfo"></p>
+<table>
+<thead><tr><th>Defender</th><th>Start</th><th>Test</th><th>Gained</th><th>Lost</th></tr></thead>
+<tbody id="scores"></tbody>
+</table>
+<p class="note">“Lost” counts positions White won at the start and failed to win this time. New wins can hide these losses in the total.</p>
+</section>
+</aside>
+</div>
+<details class="footer">
+<summary>How to read the experiment</summary>
+<p>Play 32 games against B, then 32 against C and 32 against A. Watch A’s lost wins as White changes its strategy. Auto repeats batches of 32. You can change the defender any time for the next game. Replay the last 32 games or the first switch against this defender without training again.</p>
+<p>All three defenders capture an exposed rook and otherwise head for the center. They break ties differently. A avoids White’s king, B approaches the rook and C avoids the rook. Those labels are hidden from White.</p>
+<p>White compares Black’s move with the alternatives it passed up. A conflict means a memory favored the opposite preference by at least four to one after adding one count to both sides. Each distinct reply can contribute at most one conflict per memory per game.</p>
+<p>During a game, one conflict with the current memory makes White fall back on general rules. If one memory has no conflicts and all others have at least two, White can try it immediately. Its choice is provisional.</p>
+<p>After a game with informative replies, doubt falls by 2 for no conflicts, rises by 1 for one or rises by 3 for two or more. Without a comparison, pending doubt stays unchanged. Scores stay between 0 and 9. Reaching a reserved test position cancels the update.</p>
+<p>When doubt about the current memory reaches zero, White keeps that memory. It switches if only one other memory scores zero and all the rest reach 9. If all reach 9, White creates a memory when a slot is free. Otherwise it waits. Confirmation resets the scores. White keeps up to eight memories. Memory 1 is frozen after <span id="freeze"></span> attempts, including 36 discarded games. Later memories freeze after 512 accepted games. Positions count stored winning continuations.</p>
+<p>The first switch counts games and Black replies through the first game ending with a different active memory. It can be a false alarm. The dashboard shows the latest session and test while White’s decision follows the selected replay.</p>
+<p>Retest plays the same positions with learning and exploration off. Each game starts from the current memory and can infer another during play. Saving exports the learned memories and game counter. Loading starts a fresh session with that knowledge. All play happens on this device.</p>
+</details>
+</main>
+<script>
+'use strict';
+/* practice_engine */
+/* opponent_engine */
+const {initial,starts,limit,freeze,confirmAt,maxGames}=/* DATA */;
+const $=id=>document.getElementById(id);
+const result={mate:'Checkmate',limit:'Move limit',repetition:'Repetition',stalemate:'Stalemate',capture:'Rook captured',reserved:'Reserved position'};
+const policies={A:'Avoids White’s king',B:'Approaches the rook',C:'Avoids the rook'};
+const names=['White king','White rook','Black king'];
+const square=s=>'abcdefgh'.indexOf(s[0])+8*(Number(s[1])-1);
+const coord=i=>'abcdefgh'[i%8]+String((i>>3)+1);
+const x=i=>i%8*64, y=i=>(7-(i>>3))*64;
+function positions(stage,start){
+  const board=start.slice(), list=[{board:board.slice(),from:-1,to:-1,label:'White to move'}];
+  for(const move of stage.moves){
+    const from=square(move.slice(0,2)), to=square(move.slice(2));
+    const piece=board.indexOf(from), capture=board.indexOf(to);
+    if(piece<0)throw new Error('No piece on source square');
+    if(capture!==-1)board[capture]=-1;
+    board[piece]=to;
+    list.push({board:board.slice(),from,to,label:names[piece]+' '+coord(from)+' → '+coord(to)});
+  }
+  return list;
+}
+function draw(state,mate){
+  const view=$('board');
+  let svg='';
+  for(let j=0;j<64;j++){
+    const light=(j%8+(j>>3))%2===1;
+    let color=light?'#cadae4':'#6a849a';
+    if(j===state.from)color='#89bda9';
+    if(j===state.to)color='#63ddbe';
+    if(mate&&j===state.board[2])color='#ffad76';
+    svg+='<rect x="'+x(j)+'" y="'+y(j)+'" width="64" height="64" fill="'+color+'"/>';
+    const label=light?'#34475a':'#e3edf7';
+    if(j%8===0)svg+='<text x="3" y="'+(y(j)+14)+'" fill="'+label+'">'+((j>>3)+1)+'</text>';
+    if(j<8)svg+='<text x="'+(x(j)+51)+'" y="508" fill="'+label+'">'+coord(j)[0]+'</text>';
+  }
+  state.board.forEach((j,piece)=>{
+    if(j<0)return;
+    const symbol=piece===1?'rook':'king';
+    const dark=piece===2;
+    svg+='<use href="#'+symbol+'" x="'+x(j)+'" y="'+y(j)+'" stroke="'+
+        (dark?'#eff5ff':'#101d2b')+'" fill="'+(dark?'#101d2b':'#fffefa')+'"/>';
+  });
+  view.innerHTML=svg;
+  view.setAttribute('aria-label',state.board.map((j,k)=>names[k]+' '+(j<0?'captured':coord(j))).join(', '));
+}
+// The defender and switch counter belong to the experiment, never the player.
+let lab, report, defender, session, run, recent, selected, boardStates, ply;
+let timer=null, auto=null;
+const memory=id=>'Memory '+(id+1);
+const plural=(n,one,many)=>n+' '+(n===1?one:many);
+const baseline=createOpponentLab(initial).test(starts);
+function evaluate(scores=lab.test(starts)){
+  $('testInfo').textContent='Mates on '+starts.length+' fixed starts per defender · '+
+    (report.games?'After game '+report.games:'Before practice');
+  $('scores').innerHTML=Object.keys(policies).map(name=>{
+    const old=new Set(baseline.wins[name]);
+    const kept=scores.wins[name].filter(i=>old.has(i)).length;
+    const lost=old.size-kept;
+    return '<tr><td>'+name+'</td><td>'+old.size+'</td><td>'+scores[name]+'</td><td>'+
+      (scores[name]-kept)+'</td><td class="'+(lost?'gold':'')+'">'+lost+'</td></tr>';
+  }).join('');
+}
+
+function evidence(game,done){
+  const seen=game.trace.filter(row=>row.ply<=ply);
+  const last=seen.at(-1);
+  const choice=last?last.choice:game.before;
+  const conflicts=last?last.conflicts:game.prior.map(()=>0);
+  const profiles=done?game.final:game.prior;
+  const doubts=done?game.doubts:game.priorDoubts;
+  $('reply').textContent=plural(seen.length,'Black reply','Black replies');
+  let title, detail;
+  if(done&&game.outcome==='reserved'){
+    title='No update';
+    detail='Play reached a reserved test position. White saves nothing from this game.';
+  }else if(done&&!game.confirmed){
+    title='Waiting for more evidence';
+    detail='White carries doubt into the next game and starts it with '+memory(game.before)+'.';
+  }else if(done){
+    title=(game.created?'Created ':game.before===game.after?'Kept ':'Recalled ')+memory(game.after);
+    detail=game.created?'Every stored memory reached the doubt limit. White starts a fresh one.':
+      game.before!==game.after?'This memory is the only clear match across games. White reuses its strategy.':
+      game.prior[game.after].games===freeze?'This memory has finished training. Its tables stay fixed.':
+      game.outcome==='mate'?'White records Black’s preferences and the winning line.':
+      'White learns from Black’s replies. Only checkmates add winning lines.';
+  }else if(choice===null){
+    title='Unsure · using general rules';
+    detail='The current memory conflicts with a reply. White waits for more evidence.';
+  }else if(choice===game.prior.length){
+    title='Unfamiliar style · using general rules';
+    detail='Every memory conflicts twice or more. White needs evidence across games to create one.';
+  }else{
+    title=(choice===game.before?'Using ':'Trying ')+memory(choice);
+    detail=choice!==game.before?'White tries the only clear match. A lasting switch needs more evidence.':
+      'Two conflicting replies rule out a memory for this game.';
+  }
+  $('decision').textContent=title;
+  $('explain').textContent=detail;
+  const example=game.examples?.filter(e=>e.ply<=ply).at(-1);
+  $('example').hidden=!example;
+  if(example){
+    $('example').textContent='On reply '+(example.ply/2)+', Black chose '+example.played+
+      ' over '+example.other+'. In similar choices, '+memory(game.before)+' saw this preference '+
+      example.support+' times and the reverse '+example.opposite+' times.';
+  }
+  $('scope').textContent=done&&game.confirmed?'Doubt scores at confirmation. They reset for the next game.':
+    'Conflicts count within a game. Doubt accumulates across games.';
+  $('profiles').innerHTML=profiles.map((profile,i)=>{
+    const n=conflicts[i], doubt=doubts[i]??0;
+    const dots=[0,1].map(j=>'<i class="'+(n>j?'hit':'')+'"></i>').join('');
+    return '<tr><td class="'+(i===(done?game.after:choice)?'mint':'')+'">'+memory(i)+'</td><td>'+
+      (n===undefined?'New':dots+' '+n)+'</td><td class="'+(doubt?'gold':'')+'">'+doubt+'/'+confirmAt+
+      '</td><td>'+profile.games+'</td><td>'+profile.positions+'</td></tr>';
+  }).join('');
+}
+function render(){
+  const game=selected, state=boardStates[ply], length=boardStates.length-1;
+  const done=!!game.outcome&&ply===length;
+  draw(state,done&&game.outcome==='mate');
+  $('move').textContent=state.label;
+  $('turn').textContent=done?result[game.outcome]:length?'Step '+ply+' / '+length:'Starting position';
+  $('progress').max=length;
+  $('progress').value=ply;
+  $('first').disabled=$('prev').disabled=!ply;
+  $('last').disabled=$('next').disabled=ply===length;
+  $('replay').disabled=$('progress').disabled=!length;
+  $('replay').textContent=timer!==null?'Pause':ply===length?'Replay':'Play';
+  evidence(game,done);
+}
+function pause(){
+  if(timer!==null)clearInterval(timer);
+  timer=null;
+}
+function seek(index){
+  pause();
+  ply=Math.max(0,Math.min(boardStates.length-1,index));
+  render();
+}
+function replay(){
+  if(timer!==null){seek(ply);return}
+  if(ply===boardStates.length-1)ply=0;
+  timer=setInterval(()=>{
+    ply++;
+    if(ply===boardStates.length-1)pause();
+    render();
+  },450);
+  render();
+}
+function select(index,animate=false){
+  selected=recent[index];
+  $('history').value=String(index);
+  boardStates=positions(selected,selected.start);
+  seek(animate?0:boardStates.length-1);
+  if(animate&&boardStates.length>1)replay();
+}
+function choose(name){
+  defender=name;
+  $('policy').textContent=policies[name];
+  for(const id of Object.keys(policies))$(id).setAttribute('aria-pressed',String(id===name));
+}
+
+function summarize(){
+  $('session').textContent='This session · '+session.mates+' mates in '+
+    plural(session.games,'game','games')+' · '+session.reserved+' reserved · '+
+    memory(report.active)+' active · '+(report.bytes/1024).toFixed(1)+' KiB saved state';
+  let note='Try B for 32 games. Replay the first switch, then bring A back.';
+  if(run){
+    const count=run.first||run;
+    const delay=plural(count.games,'game','games')+' and '+plural(count.replies,'reply','replies');
+    note='<strong>Against '+run.name+'</strong> · '+(run.first?
+      'First change from '+memory(run.start)+' to '+memory(count.end)+' after '+delay+'.':
+      'No memory change after '+delay+'.');
+  }else if(report.games){
+    note='Memory loaded. Play a game to start counting replies.';
+  }
+  $('change').innerHTML=note;
+  $('switch').hidden=!run?.first;
+}
+function practice(count,animate=false){
+  if(report.games+count>maxGames){
+    stopAuto();
+    $('notice').textContent='This batch exceeds the game limit. Restart or load an earlier memory.';
+    return;
+  }
+  pause();
+  $('notice').textContent='';
+  for(let i=0;i<count;i++){
+    if(!run||run.name!==defender){
+      run={name:defender,start:report.active,games:0,replies:0,first:null};
+    }
+    const prior=report.profiles, priorDoubts=report.doubts;
+    const game=lab.play(defender);
+    report=lab.report();
+    session.games++;
+    session.mates+=Number(game.outcome==='mate');
+    session.reserved+=Number(game.outcome==='reserved');
+    run.games++;
+    run.replies+=game.trace.length;
+    if(!run.first&&game.after!==run.start){
+      run.first={game,games:run.games,replies:run.replies,end:game.after};
+    }
+    Object.assign(game,{prior,priorDoubts,final:report.profiles,name:defender,number:report.games});
+    recent.unshift(game);
+    recent.length=Math.min(32,recent.length);
+  }
+  if(run.first&&!recent.includes(run.first.game))recent.push(run.first.game);
+  $('history').innerHTML=recent.map((game,i)=>'<option value="'+i+'">Game '+game.number+
+    ' · '+game.name+' · '+result[game.outcome]+'</option>').join('');
+  $('history').disabled=false;
+  select(0,animate);
+  summarize();
+  evaluate();
+}
+function stopAuto(){
+  if(auto!==null)clearInterval(auto);
+  auto=null;
+  $('auto').textContent='Auto';
+  $('auto').setAttribute('aria-pressed','false');
+}
+function reset(snapshot){
+  const fresh=createOpponentLab(snapshot);
+  const state=fresh.report();
+  // The preview uses a separate instance so opening the page never trains White.
+  const start=state.games<maxGames?createOpponentLab(snapshot).play('A').start:starts[0];
+  stopAuto();
+  pause();
+  lab=fresh;
+  report=state;
+  session={games:0,mates:0,reserved:0};
+  run=null;
+  choose('A');
+  recent=[];
+  selected={start,moves:[],trace:[],prior:state.profiles,priorDoubts:state.doubts,before:state.active};
+  boardStates=positions(selected,start);
+  $('history').innerHTML='<option>Ready to play</option>';
+  $('history').disabled=true;
+  seek(0);
+  summarize();
+  evaluate(snapshot===initial?baseline:undefined);
+}
+
+$('warm').textContent=initial.profiles[0].games;
+$('limit').textContent=limit;
+$('freeze').textContent=freeze;
+for(const name of Object.keys(policies))$(name).onclick=()=>choose(name);
+$('one').onclick=()=>{stopAuto();practice(1,true)};
+$('batch').onclick=()=>{stopAuto();practice(32)};
+$('auto').onclick=()=>{
+  if(auto!==null){stopAuto();return}
+  $('auto').textContent='Stop';
+  $('auto').setAttribute('aria-pressed','true');
+  auto=setInterval(()=>practice(32),1200);
+  practice(32);
+};
+$('test').onclick=()=>{stopAuto();evaluate()};
+$('switch').onclick=()=>{stopAuto();select(recent.indexOf(run.first.game),true)};
+$('history').onchange=()=>{stopAuto();select(Number($('history').value))};
+$('first').onclick=()=>{stopAuto();seek(0)};
+$('prev').onclick=()=>{stopAuto();seek(ply-1)};
+$('replay').onclick=()=>{stopAuto();replay()};
+$('next').onclick=()=>{stopAuto();seek(ply+1)};
+$('last').onclick=()=>{stopAuto();seek(boardStates.length-1)};
+$('progress').oninput=()=>{stopAuto();seek(Number($('progress').value))};
+$('restart').onclick=()=>{
+  reset(initial);
+  $('notice').textContent='Restored the starting memory.';
+};
+$('save').onclick=()=>{
+  stopAuto();
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(lab.snapshot())],{type:'application/json'}));
+  link.download='rook-switch-'+report.games+'.json';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+$('load').onclick=()=>{stopAuto();$('file').click()};
+$('file').onchange=async()=>{
+  const file=$('file').files[0];
+  if(!file)return;
+  $('file').value='';
+  try{
+    if(file.size>2000000)throw new Error('File too large');
+    reset(JSON.parse(await file.text()));
+    $('notice').textContent='Loaded memory through game '+report.games+'.';
+  }catch(error){
+    $('notice').textContent='Could not load this file. Choose a saved hidden-defender memory.';
+  }
+};
+reset(initial);
+</script>
+</body>
+</html>

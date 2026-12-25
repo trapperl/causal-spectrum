@@ -10,7 +10,9 @@
 
 **[CPU comparison](results/spectrum/duel/report.md)** · On 32 new goals, Causal Spectrum solved 30 and the same planner with a trained transformer solved 32. Causal Spectrum used 35.3% less CPU time than the primary transformer run. Only two worlds separated them. Run `python binary/duel.py fresh --html CPU-Comparison.html` to see how their choices differ.
 
-**[Milestone 4 · Live chess practice](binary/PRACTICE-CHESS.md)** · Run `python binary/practice_view.py Rook-Practice.html` and open the file locally. Practice checkmating with a king and rook against a lone king. Train both sides or switch between two fixed defenders. Save the learned moves and continue later. This is a separate chess skill.
+**[Milestone 4 · Can White spot the switch?](binary/OPPONENTS.md)** · Run `python binary/opponent_view.py Opponent-Lab.html` and open the file. Choose B, C and A for 32 games each. White infers a change from Black's moves and recalls its original strategy. [See the comparison and noisy failures](results/spectrum/opponents/report.md).
+
+**[Live chess practice](binary/PRACTICE-CHESS.md)** · Run `python binary/practice_view.py Rook-Practice.html` for two-sided self-play or fixed defenders with known names. Both labs use the king and rook endgame.
 
 The integrated CPU prototype learns from reset observations, keeps separate memories, tests a rule from another model and plans toward a goal. Run `python binary/spectrum_demo.py` from the repository root. [Guided search](results/spectrum/guided.md) reached 29 of the previous 32 goals and 30 of 32 new ones on measured maps. The [new decision policy](results/spectrum/choice/report.md) chooses between asking and searching. It reached 38 of 60 goals, matching the always-targeted policy’s total with 18 fewer readings, but made more forecast errors. Run `python binary/spectrum_choice_demo.py` to see the decision change when a rule is wrong.
 
