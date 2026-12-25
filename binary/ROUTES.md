@@ -1,8 +1,8 @@
 # Causal Spectrum · CPU experiments 106–125, 127 and 130
 
-[Project goals](../GOALS.md) · [Scaling proposal](PLANNING-SCALE.md) · [126 GPU results](../results/126-inquiry/report.md) · [128 results](../results/128-hybrid/report.md) · [129 results](../results/129-rank/report.md) · [130 CPU results](../results/130-forest/report.md) · [131 protocol](BRIDGE131.md)
+[Project goals](../GOALS.md) · [Scaling proposal](PLANNING-SCALE.md) · [126 GPU results](../results/126-inquiry/report.md) · [128 results](../results/128-hybrid/report.md) · [129 results](../results/129-rank/report.md) · [130 CPU results](../results/130-forest/report.md) · [131 results](../results/131-bridge/report.md) · [132 protocol](CROSS132.md)
 
-**Resume here.** [129](../results/129-rank/report.md) passed five of six primary comparisons. The ranker lost to variance on unfamiliar regions. [130](../results/130-forest/report.md) passed all four comparisons with a compact integer model. [131](BRIDGE131.md) puts the frozen models and placement rules on identical fresh worlds. Check `results/131-bridge/` on the compute branch before scheduling another job.
+**Resume here.** [131](../results/131-bridge/report.md) passed all eight comparisons. The frozen neural decoder benefited most from its own forest placement, particularly on unfamiliar regions. [132](CROSS132.md) checks whether this matching effect persists among five independent starts of the same decoder. Look for `results/132-cross/` on the compute branch before scheduling another job.
 
 The model can now use a learned prediction graph to choose between explanations for what it observed. It can also design boards that make the explanations easier to distinguish. The strongest result concerns the number of observations needed on a new layout. It assumes a deterministic synthetic world, a known search window and the ability to place grains and reset the board.
 
@@ -149,7 +149,13 @@ The [post-score check](../results/130-forest/diagnostic.json) found 1,472 perfec
 
 ### Frozen model comparison in 131
 
-The [131 protocol](BRIDGE131.md) pairs the 129 decoder with the 130 optimizer. On a common set of 32,768 new worlds the hybrid has to beat the learned ranker, the original variance menu, the matching parity solver and the integer model on both streams. Two more policies swap the decoder on the same replies to distinguish placement from completion. The vertical-only comparison isolates placement with the axis fixed.
+The [131 run](../results/131-bridge/report.md) kept the 129 weights frozen and paired the decoder with the 130 optimizer. Compared with the ranker, the hybrid reduced mean 16-step error by 38.0% on familiar and 24.3% on transfer worlds. All eight primary comparisons passed. The variance menu and parity controls had identical error totals. The 4090 job took 358 seconds.
+
+On transfer, neural placement saved 131.4 errors per world with neural completion and added 54.7 with integer completion. Their interaction was 186.1 ± 1.7 errors. Only 631 of 16,384 transfer forecasts were perfect. This experiment compared two very different models, one fit each.
+
+### Five initializations in 132
+
+The [132 protocol](CROSS132.md) isolates random initialization using identical training examples, five neural designers and five neural decoders. The matched diagonal competes with the other twenty pairings, with all 120 reassignments checked. Separate tests measure replication against parity and the integer table and whether pooling the five probabilities helps.
 
 ## Reproduce and verify
 
