@@ -4,6 +4,8 @@
 
 A motor sometimes reverses. A control panel sometimes swaps A with B and C with D. Can watching one machine teach a controller when to expect trouble on the other? This lab combines the [single-motor double pendulum](LIVING.md) and [four-button system](WORLD.md) through one learned predictor and decision rule. It runs on CPU.
 
+For a different test of the same motor, [turn off the camera and listen for a shove](AV.md). The new lab uses reliable wiring and learns its two-link motion predictions from video and applied commands.
+
 ## Try the trained model
 
 From the repository root with Python 3.12 and NumPy 2.3.5, build the standalone page and open it in a browser.

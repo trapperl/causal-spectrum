@@ -1,5 +1,7 @@
 # Pendulum lab · Watch, hear, predict and act
 
+[Try the two-link version with variable camera blackouts and stereo impacts](AV.md) · [See how long it balances](../results/spectrum/av/report.md)
+
 [Milestone 5 · Try the shared double-pendulum and lamp controller](BRIDGE.md) · [Cross-environment transfer results](../results/spectrum/bridge/report.md)
 
 [Roadmap](../ROADMAP.md#capabilities-to-train) · [Trained checkpoint](../results/spectrum/body/model.json) · [Scores](../results/spectrum/body/scores.json) · [Training and evaluation](body_train.py)

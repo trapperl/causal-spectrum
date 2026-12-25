@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Causal Spectrum · Balance by ear</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1420;--panel:#132231;--well:#0b1723;--rule:#304459;--text:#f1f6fb;--sub:#a6bbce;--mint:#78e7ca;--amber:#ffb66a;--blue:#94cbff;--mono:ui-monospace,'SFMono-Regular',Consolas,monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,sans-serif}
+main{width:min(1160px,100%);padding:16px 28px 34px;margin:auto}
+header,.row,.group,.keys,.legend,.settings,.modes{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.row,.keys,.settings{justify-content:space-between}
+header{border-bottom:1px solid var(--rule);padding-bottom:14px;color:var(--mint);font-weight:680}
+header svg{vertical-align:middle;margin-right:10px}
+small,.small,.tag,.clock,.value,output{color:var(--sub);font:12px/1.45 var(--mono);font-variant-numeric:tabular-nums}
+.tag{letter-spacing:.11em;text-transform:uppercase}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(29px,4vw,44px);letter-spacing:-.045em;line-height:1.1;font-weight:620;margin:20px 0 9px}
+h2{font-size:18px;line-height:1.2;letter-spacing:-.025em;font-weight:620}
+h3{font:600 15px/1.35 system-ui;letter-spacing:-.015em}
+p{color:var(--sub)}
+b{font-weight:610;color:var(--text)}
+button,input,select,label,summary{cursor:pointer}
+input{accent-color:var(--mint)}
+button,select{font:570 14px system-ui;padding:9px 13px;border:1px solid #3b536b;background:#20364a;color:var(--text);min-height:39px;border-radius:9px}
+button:enabled:hover,select:hover{filter:brightness(1.18)}
+button:enabled:active{transform:translateY(1px)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid white;outline-offset:3px}
+button.primary{color:#102a2e;background:var(--mint);border-color:var(--mint);font-weight:670}
+label{display:flex;align-items:center;gap:7px;font-size:14px;color:var(--sub)}
+.settings{margin:18px 0 14px}
+.settings .group{gap:8px}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(355px,1fr);gap:16px}
+.card,details{background:var(--panel);border:1px solid var(--rule);border-radius:16px;min-width:0;overflow:hidden}
+.live{display:flex;flex-direction:column}
+.stage{flex:1;position:relative;min-height:350px;background:radial-gradient(ellipse at 50% 50%,#1d354b,#0c1725 87%);border-bottom:1px solid var(--rule)}
+canvas{display:block;width:100%;height:auto}
+#rig{position:absolute;inset:0;height:100%}
+.corner{position:absolute;top:14px;left:16px;text-align:left;pointer-events:none}
+.corner.right{left:auto;right:16px;text-align:right}
+.corner .value{display:block;font-size:15px;color:var(--text)}
+.badge{font:12px/1.5 var(--mono);color:var(--mint);background:#173e3f;padding:4px 8px;border-radius:6px}
+.badge.warn{color:var(--amber);background:#49332a}
+.clock{display:block;padding-top:6px}
+.legend{font-size:13px;color:var(--sub);gap:8px 16px}
+.legend span{display:inline-flex;gap:8px;align-items:center}
+.legend i{display:inline-block;width:18px;border-top:3px solid var(--amber)}
+.legend i.estimate{border-top:2px dashed var(--mint)}
+.legend i.blind{border:1px solid #6a85a0;background:#31465f;height:10px;border-radius:2px}
+.controls{padding:11px 15px 14px}
+#seek{width:100%;margin:5px 0;display:block;accent-color:var(--mint);height:24px}
+.keys,.keys .group{gap:7px}
+.keys{margin-top:10px}
+#play{min-width:86px}
+#shutter[aria-pressed=true]{color:var(--amber);background:#462f22;border-color:#985f36}
+aside{padding:0 18px}
+article{padding:15px 0}
+article+article{border-top:1px solid var(--rule)}
+.camera{display:grid;grid-template-columns:minmax(104px,33%) 1fr;gap:16px;margin-top:13px;align-items:center}
+.feed{position:relative;border-radius:8px;overflow:hidden;border:1px solid #3b5268;background:var(--well);aspect-ratio:1}
+#pixels{image-rendering:pixelated;image-rendering:crisp-edges;width:100%;height:100%}
+#blackout{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--sub);background:repeating-linear-gradient(0deg,#0e1b28 0 2px,#142130 2px 3px);font:12px var(--mono)}
+.stats{display:grid;gap:10px}
+.stat span{color:var(--sub);font-size:13px;display:block}
+.stat output{font:500 clamp(19px,2.6vw,25px)/1.2 var(--mono);letter-spacing:-.04em;color:var(--text)}
+#angleError{color:var(--mint)}
+#soundOn{width:16px;height:16px;margin:0}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:11px;background:var(--well);padding:4px;border:1px solid var(--rule);border-radius:10px}
+.modes button{border-color:transparent;color:var(--sub);background:transparent;min-height:34px;border-radius:6px;font-size:13px;padding:5px}
+.modes [aria-pressed=true]{color:var(--mint);background:#193e40;border-color:#35655f}
+#wave{height:70px;margin:7px 0}
+.note{font-size:13px;color:var(--sub)}
+#hearClip{font-size:13px;padding:6px 10px;min-height:32px}
+#trace{height:70px;margin:9px 0 0}
+.paired{padding:16px 18px;margin-top:16px}
+.comparisons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0 10px}
+.compare{text-align:left;display:grid;grid-template-columns:1fr;gap:5px 8px;align-items:center;min-width:0;background:var(--well);border-color:var(--rule);padding:12px 14px}
+.compare[aria-pressed=true]{border-color:#53baa7;background:#123235}
+.compare small{grid-column:1/-1}
+.outcome{color:var(--mint);font-size:14px}
+.outcome.miss{color:var(--amber)}
+details{margin-top:14px;padding:14px 18px;font-size:14px}
+details p{margin-top:10px;max-width:98ch}
+summary{font-weight:620}
+.scores table{border-spacing:4px;width:100%;margin:12px -4px 0;font-size:13px}
+.scores th,.scores td{padding:5px 6px;text-align:right;font-variant-numeric:tabular-nums}
+.scores th{color:var(--sub);font-weight:550}
+.scores th:first-child{text-align:left;padding-left:0}
+.scores td{width:27%;background:linear-gradient(to right,#20514e var(--rate),var(--well) var(--rate));border-radius:3px}
+.scores td:nth-child(3){background:linear-gradient(to right,#67442f var(--rate),var(--well) var(--rate))}
+.scores td:last-child{background:linear-gradient(to right,#314962 var(--rate),var(--well) var(--rate))}
+@media(max-width:980px){
+ .grid{gap:12px;grid-template-columns:minmax(0,1.15fr) minmax(340px,1fr)}
+ .stage{min-height:320px}
+ .settings{justify-content:flex-start;gap:10px 14px}
+ button,select{padding:8px 10px}
+ #play{min-width:72px}
+ .controls{padding:11px}
+ .legend{font-size:12px;gap:6px 12px}
+ .compare{grid-template-columns:1fr}
+ .camera{gap:11px}
+}
+@media(max-width:790px){
+ main{max-width:610px;padding:15px}
+ .grid{grid-template-columns:1fr}
+ .stage{min-height:clamp(290px,73vw,420px)}
+ .settings{gap:10px 12px;justify-content:space-between}
+ .camera{grid-template-columns:minmax(100px,31%) 1fr;gap:16px}
+ .comparisons{gap:7px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .compare{padding:10px}
+}
+@media(max-width:500px){
+ main{padding:12px}
+ header{font-size:13px;gap:5px}
+ header svg{width:24px;margin-right:6px}
+ .tag{font-size:10px}
+ .settings{gap:9px}
+ .settings label{font-size:13px}
+ .settings select,.settings button{font-size:13px}
+ .corner{top:11px;left:11px}
+ .corner.right{right:11px}
+ .corner .value{font-size:13px}
+ .keys button,.keys select{font-size:13px;padding:8px}
+ .legend{gap:6px 10px}
+ .legend i{width:13px}
+ #play{min-width:65px}
+ .badge,.clock{font-size:11px}
+ aside{padding:0 14px}
+ .paired{padding:14px}
+ .comparisons{grid-template-columns:1fr}
+ .compare{grid-template-columns:1fr auto}
+ .stat output{font-size:21px}
+}
+#strength{width:90px;margin:0}
+#strengthOut{min-width:4ch}
+#hitTime{padding:2px 0;color:var(--amber);background:none;border:0;border-bottom:1px dotted currentColor;border-radius:0;font:12px var(--mono);min-height:25px}
+#setup{margin:0 0 10px}
+#setup small{line-height:1.5}
+#track{position:relative}
+#marker{position:absolute;pointer-events:none;bottom:0;top:0;width:2px;border-radius:2px;background:var(--amber)}
+#shade{position:absolute;pointer-events:none;top:5px;height:14px;background:#799cce42;border-radius:3px}
+#track input{display:block}
+#track span{z-index:1}
+#position{color:var(--text)}
+#receipt{display:inline-block;min-height:1.5em}
+#stereoStatus{flex:1}
+.audioNote{font-size:12px;color:var(--sub);margin-top:5px}
+.compare em{color:var(--sub);font:12px/1.35 var(--mono);font-style:normal;grid-column:1/-1}
+.compare .outcome{font-size:15px}
+#gap{min-width:94px}
+#kickControls{justify-content:space-between}
+#kickControls,.group,.keys{row-gap:7px}
+#surfaceNote{font-size:13px;line-height:1.45;margin-top:7px;min-height:1.45em}
+#cameraStatus{max-width:65%}
+@media(max-width:1080px){
+ #kickControls{justify-content:flex-start;gap:8px 16px}
+ #strength{width:80px}
+ .keys{justify-content:center}
+ .keys .group{flex:1 1 auto;justify-content:center}
+ .keys .group button{flex:1}
+}
+@media(max-width:500px){
+ #kickControls{gap:8px}
+ #kickControls label{justify-content:space-between;flex:auto}
+ #strength{flex:auto;min-width:52px}
+ #speed{max-width:80px}
+ .controls .legend{justify-content:center}
+ .controls .row{justify-content:space-around}
+ #receipt{font-size:12px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <span><svg viewBox="0 0 38 26" width="38" height="26" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="13" cy="13" r="11"/><path d="M6 13h3l2-5 4 11 2-6h3M28 8q4 5 0 10M32 4q7 9 0 18"/></g></svg>Causal Spectrum</span>
+ <span class="tag">Sensor lab · 05</span>
+</header>
+<h1>Can it balance by ear?</h1>
+<p>Watch a double pendulum swing upright. A shove lands as the camera goes dark. Replay the same hit with the model’s hearing muted and see what changes.</p>
+<div class="settings" id="kickControls">
+ <label>Hit the <select id="site"><option value="tip">Tip</option><option value="elbow">Elbow</option></select></label>
+ <label>Direction <select id="side"><option value="1">Right →</option><option value="-1">← Left</option></select></label>
+ <label>Strength <input type="range" min="0" max="100" value="65" id="strength"><output id="strengthOut" for="strength">65%</output></label>
+ <label>Outage <select id="gap">
+  <option value="0">Always on</option><option value="5">0.1 s</option><option value="10">0.2 s</option>
+  <option value="20" selected>0.4 s</option><option value="30">0.6 s</option><option value="40">0.8 s</option>
+  <option value="50">1.0 s</option><option value="75">1.5 s</option><option value="160">3.2 s</option>
+ </select></label>
+ <div class="group"><small id="run"></small><button id="next">New run</button></div>
+</div>
+<div class="row" id="setup">
+ <small id="sample"></small>
+ <small id="manual"></small>
+</div>
+<div class="grid">
+ <section class="card live" aria-label="Live simulation">
+  <div class="stage">
+   <canvas id="rig" role="img" aria-label="Solid amber double pendulum and the controller’s mint estimate of both links"></canvas>
+   <div class="corner"><span id="status" class="badge" role="status"></span><span class="clock" id="position"></span></div>
+   <div class="corner right"><small>Shoulder motor</small><span class="value" id="torque"></span></div>
+  </div>
+  <div class="controls">
+   <div class="row">
+    <div class="legend"><span><i></i>Actual</span><span><i class="estimate"></i>Model estimate</span></div>
+    <button id="hitTime" title="Pause on the frame with the shove"></button>
+   </div>
+   <div id="track">
+    <input id="seek" type="range" min="0" max="360" step="1" value="0" aria-label="Seek to time in this trial">
+    <span id="shade"></span><span id="marker"></span>
+   </div>
+   <div class="keys">
+    <div class="group">
+     <button id="play" class="primary">Pause</button>
+     <button id="step" title="Advance 20 milliseconds">Step</button>
+     <button id="restart">Replay</button>
+     <select id="speed" aria-label="Playback speed"><option value=".1">0.1×</option><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+    </div>
+    <button id="shutter" aria-pressed="false">Cover camera</button>
+   </div>
+   <p class="note" id="surfaceNote"></p>
+  </div>
+ </section>
+ <aside class="card">
+  <article>
+   <div class="row"><h2>Camera</h2><span id="cameraStatus" class="badge"></span></div>
+   <div class="camera">
+    <div class="feed">
+     <canvas id="pixels" width="64" height="64" role="img" aria-label="Actual 64 by 64 RGB image supplied to the model"></canvas>
+     <span id="blackout" hidden>No frame</span>
+    </div>
+    <div class="stats">
+     <div class="stat"><span>Angle estimate error</span><output id="angleError"></output></div>
+     <div class="stat"><span>Actual tilt from upright</span><output id="tilt"></output></div>
+    </div>
+   </div>
+  </article>
+  <article>
+   <div class="row"><h2>Model hearing</h2><label><input type="checkbox" id="soundOn">Speaker</label></div>
+   <div class="modes" role="group" aria-label="Audio supplied to the controller. Changing this restarts the trial.">
+    <button id="stereo" aria-pressed="true">Stereo</button>
+    <button id="muted" aria-pressed="false">Muted</button>
+    <button id="swapped" aria-pressed="false">L ↔ R</button>
+   </div>
+   <canvas id="wave" role="img" aria-label="Left and right sound samples available to the model"></canvas>
+   <div class="row"><span class="note" id="stereoStatus"></span><button id="hearClip">Play hit</button></div>
+   <div class="audioNote" id="audioNote">Speaker is off. You can still test the model’s hearing.</div>
+  </article>
+  <article>
+   <div class="row"><h3>Angle error over time</h3><small id="scale"></small></div>
+   <canvas id="trace" role="img" aria-label="Maximum angle error across the two links with camera outages shaded"></canvas>
+   <div class="row"><div class="legend"><span><i class="blind"></i>Camera off</span></div><small id="receipt"></small></div>
+  </article>
+ </aside>
+</div>
+<section class="card paired">
+ <div class="row"><h2>Same shove, different senses</h2><small id="caseLabel"></small></div>
+ <p class="note" style="margin-top:6px">Select a result to replay it. All four simulations use the same starting state and hit. These comparisons leave out manual camera changes.</p>
+ <div class="comparisons" id="cards"></div>
+ <p class="note">Peak tilt measures the larger tilt of either link during the hold. Blind error measures the larger angle estimation error on the last hidden frame.</p>
+</section>
+<!-- RESULTS -->
+<details><summary>What can the model sense?</summary>
+ <p>The large view shows the simulated mechanism so you can judge the result. The model gets the small 64 × 64 color images, two simulated microphone channels and its own motor commands. The mint outline shows where it thinks both links are. Only the shoulder is powered.</p>
+ <p>In this simulation the louder microphone gives a clue about which side the hit came from. The frequency depends on whether it struck the tip or elbow. Sound level also carries noisy information about strength. Strength is relative to the selected joint. At 0% the striker still gives a light tap. The controller uses its motion model between visible frames. Hearing an impact can help correct its estimate.</p>
+ <p>Changing <b>Model hearing</b> restarts the trial. <b>L ↔ R</b> exchanges the two channels. <b>Speaker</b> lets you hear the brief impact the model receives. The waveform holds the 20 ms block from the hit. Everything runs locally without using your camera or microphone.</p>
+ <p>After the 3.2-second swing, the controller has four seconds to balance. Both links must stay within 0.35 radians of upright, about 20°, throughout the hold and within 0.08 radians, about 4.6°, for its final second. The run can also end if a joint moves too fast. Settings near the end of the hold can leave the camera covered through the finish.</p>
+</details>
+</main>
+<script>
+'use strict';
+const DATA=/* DATA */;
+/* ENGINE */
+/* END OF ENGINE */
+;(() => {
+ const $=id=>document.getElementById(id);
+ const initialSeed=1, tau=2*Math.PI, ticks=360, frameMS=20;
+ const names={stereo:'Stereo',muted:'Muted',swapped:'Channels swapped',visible:'Camera always on'};
+ const cases=Object.keys(names);
+ const deg=a=>a*360/tau;
+ const degrees=a=>a==null?'—':deg(a).toFixed(2)+'°';
+ const time=t=>(t/50).toFixed(2)+' s';
+ const tilt=z=>Math.max(...[z[0],z[0]+z[1]].map(a=>Math.abs(Math.atan2(Math.sin(a),Math.cos(a)))));
+ let seed=initialSeed, selected='stereo', scheduledGap=Number($('gap').value), trial, history, impulse, heard, running, prevTime, lag;
+ let speaker=null, edits=new Map(), clips=null, scores=null, comparisonKey='';
+ const cards={};
+ for(const mode of cases){
+  const button=document.createElement('button');
+  button.className='compare';
+  const title=document.createElement('strong'),outcome=document.createElement('span');
+  title.textContent=names[mode];button.appendChild(title);button.appendChild(outcome);
+  const peak=document.createElement('small'),error=document.createElement('em');
+  button.appendChild(peak);button.appendChild(error);
+  $('cards').appendChild(button);
+  cards[mode]={button,outcome,peak,error};
+  button.onclick=()=>choose(mode);
+  if(mode!=='visible')$(mode).onclick=()=>choose(mode)
+ }
+ function settings(){
+  return {seed,site:$('site').value,side:Number($('side').value),strength:Number($('strength').value)/100,
+          hearing:'stereo',gap:scheduledGap}
+ }
+ function options(){
+  return selected==='visible'?{...settings(),gap:0}:{...settings(),hearing:selected}
+ }
+ function choose(mode){
+  selected=mode;
+  $('gap').value=mode==='visible'?'0':String(scheduledGap);
+  reset()
+ }
+ function compare(){
+  const config=settings(),key=JSON.stringify(config);
+  if(key!==comparisonKey){scores=AV.compare(DATA,config);comparisonKey=key}
+  $('caseLabel').textContent='Run '+seed+' · '+config.site+' · '+(config.side===1?'right':'left')+' · '+(config.gap?time(config.gap)+' off':'camera on');
+  for(const mode of cases){
+   const row=cards[mode],value=scores[mode];
+   row.button.setAttribute('aria-pressed',String(selected===mode&&!edits.size));
+   row.outcome.className='outcome'+(value.success?'':' miss');
+   row.outcome.textContent=value.success?'Balanced':'Missed hold';
+   row.peak.textContent=value.t<160?'Stopped during swing':'Peak tilt '+degrees(value.peak);
+   row.error.textContent=!config.gap||mode==='visible'?'Full vision · '+(mode==='visible'?'stereo':names[mode].toLowerCase()):
+      value.atReturn==null?'No return before end':'Blind error '+degrees(value.atReturn);
+  }
+ }
+ function surface(id){
+  const el=$(id),g=el.getContext('2d'),k=Math.min(3,window.devicePixelRatio||1);
+  const w=el.clientWidth,h=el.clientHeight;
+  if(el.width!==Math.round(w*k)||el.height!==Math.round(h*k)){
+   el.width=Math.round(w*k);el.height=Math.round(h*k)
+  }
+  g.setTransform(k,0,0,k,0,0);g.clearRect(0,0,w,h);return {g,w,h}
+ }
+ function drawRig(){
+  const {g,w,h}=surface('rig'),r=Math.min(w*.41,h*(w<420 ? .356 : .397));
+  const origin=[0,0];
+  g.save();g.translate(w/2,h*(w<420 ? .533 : .51));
+  function point(a,len){return [Math.sin(a)*len,-Math.cos(a)*len]}
+  function line(a,b,color,width){
+   g.strokeStyle=color;g.lineWidth=width;g.beginPath();g.moveTo(...a);g.lineTo(...b);g.stroke()
+  }
+  function circle(point,rad,color,width){
+   g.beginPath();g.arc(...point,rad,0,tau);
+   if(width){g.lineWidth=width;g.strokeStyle=color;g.stroke()}
+   else {g.fillStyle=color;g.fill()}
+  }
+  function links(z){
+   const a=point(z[0],r*4/7),b=point(z[0]+z[1],r*3/7);
+   return [a,[b[0]+a[0],b[1]+a[1]]]
+  }
+  g.fillStyle='#334e65';
+  for(let i=-Math.ceil(w/48);i<=w/48;i++)for(let j=-Math.ceil(h/48);j<=h/48;j++)g.fillRect(i*24,j*24,1.5,1.5);
+  circle(origin,r,'#435c72',1);circle(origin,r*4/7,'#334e63',1);
+  for(let i=0;i<72;i++)line(point(tau*i/72,r+4),point(tau*i/72,r+(i%6?8:14)),'#576f86',i%6?1:2);
+  line(origin,point(0,r),'#427265',1.6);
+  for(const [q,color,width] of [[.35,'#425e76',4],[.08,'#78e7ca',5]]){
+   g.beginPath();g.arc(0,0,r+7,-Math.PI/2-q,-Math.PI/2+q);g.strokeStyle=color;g.lineWidth=width;g.stroke()
+  }
+  g.lineCap='round';
+  const recent=history.slice(-30);
+  for(let j=1;j<recent.length;j++){
+   const k=j/recent.length;
+   line(links(recent[j-1].z)[1],links(recent[j].z)[1],'rgba(255,179,101,'+(k*.72)+')',1+3*k)
+  }
+  const [joint,tip]=links(trial.z),[upper,lower]=links(trial.estimate);
+  for(const [a,b] of [[origin,joint],[joint,tip]]){
+   line(a,b,'#091320',14);line(a,b,'#b2642f',10);line(a,b,'#ffbb71',7);line(a,b,'#ffe1a9',2)
+  }
+  circle(origin,16,'#081422');circle(origin,13,'#637e96');circle(origin,9,'#183042');circle(origin,4,'#e4eff8');
+  for(const [p,rad] of [[joint,10],[tip,14]]){
+   const grad=g.createRadialGradient(p[0]-.3*rad,p[1]-.3*rad,1,...p,rad);
+   grad.addColorStop(0,'#fff1c6');grad.addColorStop(.62,'#ffb366');grad.addColorStop(1,'#bf622c');
+   circle(p,rad+2,'#0b1825');circle(p,rad,grad)
+  }
+  g.setLineDash([5,5]);
+  line(origin,upper,'#0e2f36',3);line(upper,lower,'#0e2f36',3);
+  line(origin,upper,'#7bf9d9',2);line(upper,lower,'#7bf9d9',2);
+  g.setLineDash([]);
+  circle(upper,15,'#78e7ca',2);circle(lower,20,'#78e7ca',2);
+  const elapsed=trial.t-trial.impact;
+  if(elapsed>=0&&elapsed<=19){
+   const [x,y]=trial.site==='tip'?tip:joint,sign=trial.side,dx=sign*27;
+   g.globalAlpha=Math.min(1,(20-elapsed)/9);
+   const base=[x-dx,y];
+   line([x-dx-sign*45,y],base,'#e9f4ff',3);
+   for(const k of [-1,1])line([x-dx-sign*9,y+k*7],base,'#e9f4ff',3);
+   circle([x,y],18+elapsed*1.5,'#f5dcac',1.5)
+  }
+  g.restore()
+ }
+ function camera(){
+  const visible=!!trial.frame,ctx=$('pixels').getContext('2d');
+  $('blackout').hidden=visible;
+  if(visible){
+   const rgba=ctx.createImageData(64,64),a=rgba.data,rgb=trial.frame;
+   for(let i=0,j=0;i<a.length;i+=4){a[i]=rgb[j++];a[i+1]=rgb[j++];a[i+2]=rgb[j++];a[i+3]=255}
+   ctx.putImageData(rgba,0,0)
+  }else ctx.clearRect(0,0,64,64);
+  $('cameraStatus').textContent=visible?'64 × 64 RGB':trial.cover?'Manually covered':'No image';
+  $('cameraStatus').className='badge'+(visible?'':' warn');
+  $('angleError').textContent=degrees(trial.error);
+  $('tilt').textContent=degrees(tilt(trial.z))
+ }
+ function waveform(){
+  const {g,w,h}=surface('wave'),channels=impulse||trial.audio;
+  g.font='12px monospace';g.textBaseline='middle';g.lineWidth=1.5;
+  for(let c=0;c<2;c++){
+   const y=h*(c ? .75 : .25),samples=channels?.[c];
+   g.fillStyle='#34475a';g.fillRect(17,y,w-17,1);
+   g.fillStyle=g.strokeStyle=c?'#94cbff':'#78e7ca';
+   g.fillText(c?'R':'L',0,y);
+   if(samples){
+    g.beginPath();
+    for(let i=0;i<samples.length;i++){
+     const x=18+(w-19)*i/(samples.length-1),dy=y-samples[i]*h/540;
+     if(i)g.lineTo(x,dy);else g.moveTo(x,dy)
+    }
+    g.stroke()
+   }
+  }
+  $('stereoStatus').textContent=trial.hearing==='muted'?'Model receives silence':!impulse?'Live · 8 kHz stereo':
+     (heard?'Hit detected':'No hit detected')+' · 20 ms';
+  $('hearClip').disabled=!impulse||!$('soundOn').checked||trial.hearing==='muted'
+ }
+ function trace(){
+  const {g,w,h}=surface('trace'),x=t=>w*t/ticks;
+  const max=Math.max(...history.map(e=>deg(e.error)));
+  const scale=[.1,.25,.5,1,2,5,10,20,45,90,180].find(a=>a>=max)||180;
+  const y=a=>h-4-deg(a)*(h-9)/scale;
+  g.fillStyle='#0c1927';g.fillRect(0,0,w,h);
+  g.fillStyle='#304660';
+  history.forEach((e,i)=>{if(e.blind)g.fillRect(x(i),0,w/ticks+.5,h)});
+  g.fillStyle='#40556a';for(const i of [0,.5,1])g.fillRect(0,4+i*(h-8),w,1);
+  g.fillStyle='#ffb66a';g.fillRect(x(trial.impact),0,1.5,h);
+  g.strokeStyle='#78e7ca';g.lineWidth=2;g.beginPath();
+  history.forEach((e,i)=>i?g.lineTo(x(i),y(e.error)):g.moveTo(x(i),y(e.error)));g.stroke();
+  g.beginPath();g.arc(x(trial.t),y(trial.error),3,0,tau);g.fillStyle='#90fce1';g.fill();
+  $('scale').textContent='0 – '+scale+'°';
+  $('receipt').textContent='Peak error '+max.toFixed(2)+'°'
+ }
+ function draw(){
+  const t=trial.t,finished=trial.done,holding=t>=160;
+  const status=finished?(trial.success?'Balanced':holding?'Missed hold':'Stopped early'):
+      !running?'Paused':!holding?'Swinging up':!trial.frame?'Balancing blind':'Balancing';
+  $('status').textContent=status;
+  $('status').className='badge'+((finished&&!trial.success)||(!finished&&!trial.frame)?' warn':'');
+  $('position').textContent=time(t)+' / 7.20 s';
+  $('torque').textContent=(trial.lastCommand||0).toFixed(2)+' N·m';
+  $('hitTime').textContent='Inspect hit · '+time(trial.impact);
+  $('play').textContent=finished?'Replay':running?'Pause':'Resume';
+  $('step').disabled=finished;
+  $('seek').value=String(t);$('seek').setAttribute('aria-valuetext',time(t));
+  $('shutter').textContent=trial.cover?'Uncover camera':'Cover camera';
+  $('shutter').setAttribute('aria-pressed',String(!!trial.cover));$('shutter').disabled=finished;
+  $('manual').textContent=edits.size?'Manual changes · Replay repeats them':'';
+  $('surfaceNote').textContent=finished?(trial.success?'Both links met the hold criteria.':'The controller missed the balance criteria.')+' Peak tilt '+degrees(trial.peak)+'.':
+     trial.cover?'Manual cover is active. Uncover to return to the scheduled camera setting.':
+     !trial.frame?'The camera is off. The controller is relying on its motion estimate and the selected audio.':
+     holding?'Holding upright. The mint arc marks the final 4.6° limit.':'The amber mechanism is the simulation. The model sees the small color image.';
+  drawRig();camera();waveform();trace()
+ }
+ async function enableSound(){
+  const input=$('soundOn');
+  if(input.checked){
+   try{
+    speaker??=new window.AudioContext();
+    if(speaker.state!=='running')await speaker.resume();
+    $('audioNote').textContent='Speaker on. Replay the captured stereo hit with Play hit.'
+   }catch{
+    input.checked=false;$('audioNote').textContent='Audio playback is unavailable here. The model can still use sound.'
+   }
+  }else{
+   if(clips){clips.stop();clips=null}
+   $('audioNote').textContent='Speaker is off. You can still test the model’s hearing.'
+  }
+  waveform()
+ }
+ function playSound(){
+  if(!speaker||speaker.state!=='running'||!$('soundOn').checked||!impulse||trial.hearing==='muted')return;
+  const buffer=speaker.createBuffer(2,160,8000);
+  for(let c=0;c<2;c++){
+   const samples=buffer.getChannelData(c);
+   for(let i=0;i<160;i++)samples[i]=impulse[c][i]*Math.min(1,i/6,(159-i)/12)/230
+  }
+  const source=speaker.createBufferSource();
+  source.buffer=buffer;source.connect(speaker.destination);
+  source.onended=()=>{source.disconnect();if(clips===source)clips=null};
+  source.start();clips=source
+ }
+ function snapshot(){
+  history.push({z:trial.z.slice(0,2),error:trial.error,blind:!trial.frame})
+ }
+ function begin(){
+  trial=AV.start(DATA,options());history=[];impulse=null;heard=false;snapshot()
+ }
+ function advance(sound=true){
+  if(trial.done)return;
+  if(edits.has(trial.t+1))trial.cover=edits.get(trial.t+1);
+  AV.step(trial);snapshot();
+  if(trial.t===trial.impact){
+   impulse=[trial.audio[0].slice(),trial.audio[1].slice()];heard=trial.heard;
+   if(sound)playSound()
+  }
+  if(trial.done)running=false
+ }
+ function reset(keep=false){
+  if(!keep)edits=new Map();
+  begin();lag=-200;prevTime=performance.now();running=true;
+  $('run').textContent='Run '+seed;
+  $('strengthOut').textContent=$('strength').value+'%';
+  $('sample').textContent=selected==='visible'?'Full-vision comparison. Choose another hearing mode to restore the scheduled outage.':
+    'Choose Inspect hit to pause at impact, or drag the timeline to inspect any frame.';
+  for(const mode of cases.slice(0,3))$(mode).setAttribute('aria-pressed',String(trial.hearing===mode));
+  $('marker').style.left='calc(8px + (100% - 16px) * '+trial.impact/ticks+')';
+  $('shade').style.left='calc(8px + (100% - 16px) * '+trial.blankStart/ticks+')';
+  $('shade').style.width='calc((100% - 16px) * '+Math.min(ticks-trial.blankStart,trial.gap)/ticks+')';
+  draw();compare()
+ }
+ $('restart').onclick=()=>reset(true);
+ $('next').onclick=()=>{seed=seed%999999+1;reset()};
+ $('play').onclick=()=>{
+  if(trial.done){reset(true);return}
+  running=!running;lag=0;prevTime=performance.now();draw()
+ };
+ $('step').onclick=()=>{running=false;advance();draw()};
+ $('shutter').onclick=()=>{
+  if(trial.done)return;
+  for(const k of edits.keys())if(k>trial.t)edits.delete(k);
+  edits.set(trial.t+1,!trial.cover);advance();draw();compare()
+ };
+ function seek(to){
+  running=false;
+  if(to<trial.t)begin();
+  while(trial.t<to&&!trial.done)advance(false);
+  draw()
+ }
+ $('hitTime').onclick=()=>seek(trial.impact);
+ $('seek').oninput=()=>seek(Number($('seek').value));
+ $('strength').oninput=()=>{$('strengthOut').textContent=$('strength').value+'%'};
+ for(const id of ['strength','site','side'])$(id).onchange=()=>reset();
+ $('gap').onchange=()=>{
+  scheduledGap=Number($('gap').value);
+  if(selected==='visible')selected='stereo';
+  reset()
+ };
+ $('soundOn').onchange=enableSound;
+ $('hearClip').onclick=playSound;
+ window.addEventListener('resize',draw);
+ function loop(now){
+  const elapsed=Math.min(100,Math.max(0,now-prevTime));prevTime=now;
+  if(running){
+   lag+=Number($('speed').value)*elapsed;
+   if(lag>=frameMS){
+    while(running&&lag>=frameMS){advance();lag-=frameMS}
+    draw()
+   }
+  }
+  requestAnimationFrame(loop)
+ }
+ reset();requestAnimationFrame(loop)
+})();
+</script>
+</body>
+</html>

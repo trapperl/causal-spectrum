@@ -6,6 +6,8 @@
 
 **[Start with the roadmap](ROADMAP.md)** · [Run the local model](binary/SPECTRUM.md) · [Eleven project goals](GOALS.md) · [Research handoff](binary/ROUTES.md)
 
+**[Balance with the camera off](binary/AV.md)** · Run `python binary/av_build.py Blackout-Lab.html`. Inspect the shove, mute the microphones and replay it. With 0.4 seconds of missing images the double pendulum held in [256/256 trials with stereo and 0/256 muted](results/spectrum/av/report.md). The knock comes from simulated directional strikers.
+
 **[Control a double pendulum and four lights](binary/BRIDGE.md)** · Run `python binary/bridge_build.py Two-Worlds.html` and open the file. Choose **Compare transfer** to watch the shared controller and local practice on the same held-out sessions. [What transferred and what failed](results/spectrum/bridge/report.md).
 
 **[Try the trained pendulum](binary/BODY.md)** · Watch it swing up, shove it while its camera goes dark and compare hearing on and off. See its predicted images and its caption generated one byte at a time. The [capability plan](ROADMAP.md#capabilities-to-train) covers language, vision, sound, chess and video games.
