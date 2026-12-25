@@ -8,7 +8,9 @@
 
 **[Try the trained pendulum](binary/BODY.md)** · Watch it swing up, shove it while its camera goes dark and compare hearing on and off. See its predicted images and its caption generated one byte at a time. The [capability plan](ROADMAP.md#capabilities-to-train) covers language, vision, sound, chess and video games.
 
-**[Milestone 3 · Current priority](ROADMAP.md#the-next-build-in-order)** compares the guided planner with a strong trained transformer on identical 32-move tasks under shared CPU and RAM limits.
+**[CPU comparison](results/spectrum/duel/report.md)** · On 32 new goals, Causal Spectrum solved 30 and the same planner with a trained transformer solved 32. Causal Spectrum used 35.3% less CPU time than the primary transformer run. Only two worlds separated them. Run `python binary/duel.py fresh --html CPU-Comparison.html` to see how their choices differ.
+
+**[Milestone 4 · Live chess practice](binary/PRACTICE-CHESS.md)** · Run `python binary/practice_view.py Rook-Practice.html` and open the file locally. Practice checkmating with a king and rook against a lone king. Train both sides or switch between two fixed defenders. Save the learned moves and continue later. This is a separate chess skill.
 
 The integrated CPU prototype learns from reset observations, keeps separate memories, tests a rule from another model and plans toward a goal. Run `python binary/spectrum_demo.py` from the repository root. [Guided search](results/spectrum/guided.md) reached 29 of the previous 32 goals and 30 of 32 new ones on measured maps. The [new decision policy](results/spectrum/choice/report.md) chooses between asking and searching. It reached 38 of 60 goals, matching the always-targeted policy’s total with 18 fewer readings, but made more forecast errors. Run `python binary/spectrum_choice_demo.py` to see the decision change when a rule is wrong.
 

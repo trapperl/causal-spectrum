@@ -1,6 +1,12 @@
-// Live CPU counterpart of practice_chess.py. No checkpoint or recorded moves
-// are required. The only inputs are the test boards and an example start.
+// Browser counterparts of practice_chess.py and rook_selfplay.py. Both modes
+// use the same chess rules and random stream, with separate training memories.
 function createPractice(record, saved) {
+    return rookEngine(record,saved,false);
+}
+function createSelfPlay(record, saved) {
+    return rookEngine(record,saved,true);
+}
+function rookEngine(record, saved, selfPlay) {
     "use strict";
     const {tests, start, limit} = record;
     if (!Array.isArray(tests) || tests.length !== record.starts || limit !== 14)
@@ -90,14 +96,20 @@ function createPractice(record, saved) {
         if (best<0 && !checked(w,r,b)) best=-2;
         return escapes[id]=best;
     }
-    function reply(w,r,b,other) {
+    function reply(w,r,b,other,defense) {
         let choice=-1, score=-Infinity;
         for (const j of near[b]) {
             if (dist(w,j)<=1) continue;
             if (j===r) return r;
             if (checked(w,r,j)) continue;
-            // Lexicographic order by centrality, opponent preference, key.
-            const val=(16*edge[j]+(other?-dist(j,r):dist(j,w)))*262144-key(w,r,j);
+            const id=key(w,r,j);
+            let value=16*edge[j]+(other?-dist(j,r):dist(j,w));
+            if (defense) {
+                const [safe,mates]=defense.get(id)??[0,0];
+                value+=Math.floor(28*(safe-mates)/(safe+mates+1));
+            }
+            // Break ties by the smallest symmetry key, then legal move order.
+            const val=value*262144-id;
             if (val>score) {score=val; choice=j;}
         }
         return choice;
@@ -111,8 +123,10 @@ function createPractice(record, saved) {
             if (fallback<0) fallback=id;
             if (escape===-1) {best=id; return true;}
             if (escape<0) return false;
-            const cost=costs.get(key(a,c,b)) ??
-                (50+5*dist(a,b)+8*escape+Number(checked(a,c,b))+30*(visits.get(id)||0));
+            const learned=costs.get(key(a,c,b)), repeats=visits.get(id)||0;
+            const cost=learned===undefined ?
+                50+5*dist(a,b)+8*escape+Number(checked(a,c,b))+30*repeats :
+                learned+(selfPlay?120:0)*repeats;
             if (cost<bestCost || (cost===bestCost && id<best)) {best=id; bestCost=cost;}
             if (rng) candidates.push(id);
             return false;
@@ -133,7 +147,7 @@ function createPractice(record, saved) {
         map.set(id,count);
         return count===3;
     }
-    function episode(board,costs,other,rng=null,moves=null) {
+    function episode(board,costs,other,rng=null,moves=null,defense=null,blackHistory=null) {
         let [w,r,b]=board;
         const wVisits=new Map(), bVisits=new Map(), history=[];
         for(let n=0; n<limit; n++) {
@@ -156,10 +170,14 @@ function createPractice(record, saved) {
                 return "mate";
             }
             if (result===-2) return "stalemate";
-            const dest=reply(w,r,b,other);
+            const dest=reply(w,r,b,other,defense);
             if (moves) moves.push(coord(b)+coord(dest));
             b=dest;
             if (b===r) return "capture";
+            if (blackHistory) {
+                const k=key(w,r,b);
+                if (k%71!==0) blackHistory.push(k);
+            }
         }
         return "limit";
     }
@@ -171,6 +189,50 @@ function createPractice(record, saved) {
             do {b=rng.below(64);} while(b===w || b===r);
             if (dist(w,b)>1 && !checked(w,r,b) && key(w,r,b)%71!==0) return [w,r,b];
         }
+    }
+    const rows=m=>Array.from(m).sort((a,b)=>a[0]-b[0]);
+    if (selfPlay) {
+        if (saved && saved.format!=="rook-self-v1") throw new Error("Unknown self-play memory");
+        const white=new Map(saved?.white), black=new Map(), initial=new Map();
+        for (const [k,pair] of saved?.black??[]) black.set(k,pair.slice());
+        let games=saved?.games??0, discarded=saved?.discarded??0;
+        function train(count) {
+            if (!Number.isSafeInteger(count) || count<0) throw new Error("Invalid episode count");
+            for (let n=0; n<count; n++) {
+                const rng=stream(9739100+games++), history=[];
+                const result=episode(trainingStart(rng),white,false,rng,null,black,history);
+                if (result==="reserved") {discarded++;continue;}
+                // White consolidates mates in episode(). Update Black only
+                // after the outcome is known, once per recorded appearance.
+                const lost=result==="mate";
+                for (const k of history) {
+                    const [safe,mates]=black.get(k)??[0,0];
+                    black.set(k,[safe+Number(!lost),mates+Number(lost)]);
+                }
+            }
+            return games;
+        }
+        function play(board=start,whiteLearning=true,blackLearning=true) {
+            const moves=[];
+            const outcome=episode(board,whiteLearning?white:initial,false,null,moves,
+                                  blackLearning?black:null);
+            return {moves,outcome};
+        }
+        function report() {
+            let white_wins=0, black_defenses=0, joint_wins=0;
+            for (const board of tests) {
+                if (episode(board,white,false)==="mate") white_wins++;
+                if (episode(board,initial,false,null,null,black)!=="mate") black_defenses++;
+                if (episode(board,white,false,null,null,black)==="mate") joint_wins++;
+            }
+            return {games,discarded,white_positions:white.size,black_positions:black.size,
+                    white_wins,black_defenses,joint_wins};
+        }
+        function snapshot() {
+            return {format:"rook-self-v1",games,discarded,white:rows(white),
+                    black:rows(black).map(([k,pair])=>[k,pair.slice()])};
+        }
+        return {train,play,report,snapshot};
     }
     if (saved && saved.format!=="rook-v1") throw new Error("Unknown rook memory");
     const first=new Map(saved?.costs), second=new Map(saved?.other_costs);
@@ -206,7 +268,6 @@ function createPractice(record, saved) {
             practiced_other_wins:practiced, retained_wins:wins, ...play()};
     }
     function snapshot() {
-        const rows=m=>Array.from(m).sort((a,b)=>a[0]-b[0]);
         return {format:"rook-v1",games,discarded,costs:rows(first),other_games:otherGames,
             other_discarded:otherDiscarded,other_costs:rows(second)};
     }

@@ -38,6 +38,33 @@ class PracticeView(unittest.TestCase):
         function proceed(){const fn=work;work=null;fn()}
         """
         test = """
+        assert.equal(mode,'self');
+        assert.equal(selfReport.games,0);
+        assert.equal(selfReport.white_wins,88);
+        assert.equal(selfReport.black_defenses,72);
+        $('savedTab').onclick();$('selfTab').onclick();
+        $('train').onclick();proceed();
+        assert.equal(selfReport.games,32);
+        assert.ok(selfReport.white_positions>0);
+        assert.ok(selfReport.black_positions>0);
+        const learned=selfPlayer.snapshot();
+        for(const k of ['white_wins','black_defenses','joint_wins']){
+          $('matchup').onchange({target:{value:k}});
+          assert.equal($('bScore').textContent,selfReport[k]+' / 160');
+          const n=tests.filter((_,i)=>success(afterTest(i))).length;
+          assert.equal(n,selfReport[k]);
+          $('position').onchange({target:{value:42}});
+          assert.deepEqual(pair[1].moves,afterTest(42).moves);
+          play();while(tick)tick();
+        }
+        assert.deepEqual(selfPlayer.snapshot(),learned);
+        assert.throws(()=>checkSelfMemory({...learned,games:0}));
+        assert.throws(()=>checkSelfMemory({...learned,black:[[1,[0,-1]]]}));
+        assert.throws(()=>checkMemory(learned));
+        $('reset').onclick();assert.equal(selfReport.games,0);
+        resetSelf(checkSelfMemory(JSON.parse(JSON.stringify(learned))));
+        assert.deepEqual(selfPlayer.snapshot(),learned);
+        $('liveTab').onclick();
         assert.equal($('wins').textContent,'88 / 160');
         assert.equal($('position').children.length,160);
         $('auto').onclick();proceed();$('auto').onclick();
@@ -71,6 +98,11 @@ class PracticeView(unittest.TestCase):
         $('train').onclick();proceed();
         assert.equal(statusReport.other_games,32);assert.equal(statusReport.wins,158);
         assert.equal(statusReport.practiced_other_wins,stages.find(s=>s.games===32).practiced_other_wins);
+        $('selfTab').onclick();assert.deepEqual(selfPlayer.snapshot(),learned);
+        $('auto').onclick();proceed();$('auto').onclick();
+        assert.equal(selfReport.games,64);assert.equal(work,null);
+        $('liveTab').onclick();assert.equal(statusReport.games,512);
+        assert.equal(statusReport.other_games,32);
         """
         script = content.split('<script>')[1].split('</script>')[0]
         subprocess.run(['node'], input=mock + script + test, text=True, check=True)

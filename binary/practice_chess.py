@@ -93,7 +93,7 @@ def reply(w, r, b, alternative=False):
     return max(options, key=lambda j: (EDGE[j], distance(j, w), -key(w, r, j)))
 
 
-def choose(state, costs, visits, rng=None):
+def choose(state, costs, visits, rng=None, *, learned_repeat=0):
     candidates = []
     for nxt in white(*state):
         escape = examine(*nxt)
@@ -105,7 +105,9 @@ def choose(state, costs, visits, rng=None):
         # Prioritize known short continuations. Otherwise bring the king close
         # and restrict central escape. Avoid repeating an unsuccessful check.
         heuristic = 5*distance(w, b)+8*escape+int(checked(*nxt))
-        score = costs.get(key(*nxt), 50+heuristic+30*visits[nxt])
+        learned = costs.get(key(*nxt))
+        score = (learned+learned_repeat*visits[nxt] if learned is not None
+                 else 50+heuristic+30*visits[nxt])
         candidates.append((score, nxt))
     if not candidates:
         return next(white(*state))

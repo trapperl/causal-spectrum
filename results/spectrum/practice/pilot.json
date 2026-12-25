@@ -1,0 +1,79 @@
+{
+  "seed": 9739100,
+  "limit": 14,
+  "starts": 160,
+  "stages": [
+    {
+      "games": 0,
+      "discarded": 0,
+      "white_positions": 0,
+      "black_positions": 0,
+      "white_wins": 88,
+      "black_defenses": 72,
+      "joint_wins": 88
+    },
+    {
+      "games": 8,
+      "discarded": 0,
+      "white_positions": 48,
+      "black_positions": 71,
+      "white_wins": 93,
+      "black_defenses": 82,
+      "joint_wins": 86
+    },
+    {
+      "games": 16,
+      "discarded": 1,
+      "white_positions": 74,
+      "black_positions": 144,
+      "white_wins": 90,
+      "black_defenses": 91,
+      "joint_wins": 70
+    },
+    {
+      "games": 32,
+      "discarded": 5,
+      "white_positions": 116,
+      "black_positions": 247,
+      "white_wins": 69,
+      "black_defenses": 89,
+      "joint_wins": 59
+    },
+    {
+      "games": 64,
+      "discarded": 10,
+      "white_positions": 165,
+      "black_positions": 452,
+      "white_wins": 69,
+      "black_defenses": 90,
+      "joint_wins": 37
+    },
+    {
+      "games": 128,
+      "discarded": 19,
+      "white_positions": 213,
+      "black_positions": 777,
+      "white_wins": 64,
+      "black_defenses": 81,
+      "joint_wins": 38
+    },
+    {
+      "games": 256,
+      "discarded": 33,
+      "white_positions": 342,
+      "black_positions": 1270,
+      "white_wins": 66,
+      "black_defenses": 108,
+      "joint_wins": 19
+    },
+    {
+      "games": 512,
+      "discarded": 56,
+      "white_positions": 476,
+      "black_positions": 2033,
+      "white_wins": 61,
+      "black_defenses": 104,
+      "joint_wins": 26
+    }
+  ]
+}

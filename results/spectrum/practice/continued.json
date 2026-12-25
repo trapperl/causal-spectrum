@@ -1,0 +1,45 @@
+{
+  "seed": 9739100,
+  "limit": 14,
+  "starts": 160,
+  "stages": [
+    {
+      "games": 512,
+      "discarded": 49,
+      "white_positions": 519,
+      "black_positions": 1769,
+      "white_wins": 151,
+      "black_defenses": 104,
+      "joint_wins": 64
+    },
+    {
+      "games": 4096,
+      "discarded": 466,
+      "white_positions": 1689,
+      "black_positions": 4544,
+      "white_wins": 140,
+      "black_defenses": 109,
+      "joint_wins": 108
+    }
+  ],
+  "check_seed": 36189259,
+  "check_count": 152,
+  "check_baseline": {
+    "games": 0,
+    "discarded": 0,
+    "white_positions": 0,
+    "black_positions": 0,
+    "white_wins": 90,
+    "black_defenses": 62,
+    "joint_wins": 90
+  },
+  "check_final": {
+    "games": 4096,
+    "discarded": 466,
+    "white_positions": 1689,
+    "black_positions": 4544,
+    "white_wins": 136,
+    "black_defenses": 102,
+    "joint_wins": 100
+  }
+}

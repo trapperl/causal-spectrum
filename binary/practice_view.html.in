@@ -65,6 +65,14 @@ select{min-height:39px;color:var(--ink);background:#203348;border:1px solid #405
 .meter{margin:11px 0 14px;font-size:14px}
 .meter .row{align-items:baseline;gap:7px}
 .meter b{white-space:nowrap}
+#selfScores .meter{margin-top:15px}
+#selfScores .meter .row{flex-wrap:wrap;gap:4px}
+#selfScores .meter .base{height:10px;position:relative}
+#selfScores .meter .base i{height:10px}
+#selfScores .marker{position:absolute;top:-2px;height:14px;width:2px;border-radius:1px;background:#fff}
+#matchup{width:100%;margin-bottom:12px}
+#selfScores{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+#selfScores .small{font-size:13px}
 .meter .base{display:block;height:8px;background:var(--bg);border-radius:3px;margin-top:5px}
 .meter .base i{display:block;transition:width .18s}
 #liveExplain{margin-top:14px}
@@ -100,13 +108,19 @@ select{min-height:39px;color:var(--ink);background:#203348;border:1px solid #405
 <span class="tag">Chess practice</span>
 </header>
 <h1>Can practice teach a checkmate?</h1>
-<p>White has a king, a rook and <span id="limit"></span> moves. Compare the same starting position before and after practice against the same defender.</p>
+<p>White has a king, a rook and <span id="limit"></span> moves. Start with a strategy for each side. Train on new games, then replay the same test position before and after practice.</p>
 <div class="tabs">
-<button id="liveTab" aria-pressed="true">Live practice</button>
+<button id="selfTab" aria-pressed="true">Self-play</button>
+<button id="liveTab" aria-pressed="false">Fixed defenders</button>
 <button id="savedTab" aria-pressed="false">Saved run</button>
 </div>
 <div id="layout" class="grid live">
 <section>
+<select id="matchup" aria-label="Replay matchup">
+<option value="joint_wins">Both learning · White against Black</option>
+<option value="white_wins">Test White · Against original Black</option>
+<option value="black_defenses">Test Black · Against original White</option>
+</select>
 <div class="pickpos" id="choices">
 <select id="position" aria-label="Test position"></select><button id="find">Find a new win</button>
 </div>
@@ -129,16 +143,35 @@ select{min-height:39px;color:var(--ink);background:#203348;border:1px solid #405
 <p class="note" id="example"></p>
 </section>
 <aside id="lab">
-<div class="row"><h2>Train White</h2><button id="reset">Reset</button></div>
+<div class="row"><h2 id="trainTitle">Train both sides</h2><button id="reset">Reset</button></div>
+<p id="selfIntro">White learns to force mate. Black learns which replies helped it escape. Both sides learn from the same games.</p>
+<div id="fixed" hidden>
 <p>Choose a defender. White keeps a separate memory for each opponent.</p>
 <div class="options">
 <button id="primary" aria-pressed="true">Defender A</button><button id="other" aria-pressed="false">Defender B</button>
-</div>
+</div></div>
 <div class="options">
 <button id="train">Practice 32</button><button id="auto">Run 512</button>
 </div>
 <small id="progressNote" role="status"></small>
-<div id="liveScores">
+<div id="selfScores">
+<h2>Tests against original opponents</h2>
+<div class="meter">
+<div class="row"><span>White mates vs original Black</span><b class="mint" id="white_wins"></b></div>
+<div class="base"><i class="mint" id="white_winsBar"></i><span class="marker" id="white_winsStart"></span></div>
+</div>
+<div class="meter">
+<div class="row"><span>Black escapes vs original White</span><b class="gold" id="black_defenses"></b></div>
+<div class="base"><i class="gold" id="black_defensesBar"></i><span class="marker" id="black_defensesStart"></span></div>
+</div>
+<h2>When both sides learn</h2>
+<div class="meter">
+<div class="row"><span>White mates vs learning Black</span><b class="mint" id="joint_wins"></b></div>
+<div class="base"><i class="mint" id="joint_winsBar"></i><span class="marker" id="joint_winsStart"></span></div>
+</div>
+<small>White marks show the starting scores. Each test uses the same 160 positions.</small>
+</div>
+<div id="liveScores" hidden>
 <h2 id="sampleCount"></h2>
 <div class="meter">
 <div class="row"><span>A memory vs A</span><b class="mint" id="wins"></b></div>
@@ -169,17 +202,22 @@ select{min-height:39px;color:var(--ink);background:#203348;border:1px solid #405
 </aside>
 </div>
 <div class="footer">
-<div id="liveExplain">
+<div id="selfExplain">
+<h2>Did each side improve?</h2>
+<p>Choose Test White to play the learning attacker against the original defender. Choose Test Black to measure escapes against the original attacker. Black escapes whenever White fails to mate within the limit. In Both learning, a lower mate score could mean the defender improved.</p>
+<p>Each training batch draws random endgames. Tests never update memory. If you leave the position selector alone, the viewer finds a newly solved example when available. Scores always include all test positions. Save your self-play memory to continue after closing the page.</p>
+</div>
+<div id="liveExplain" hidden>
 <h2>Try switching opponents</h2>
 <p>Practice against A. Watch the orange bar to see whether those moves work against B. Then practice against B. Check whether White still remembers how to beat A.</p>
-<p>Scores use the same held-out positions after each batch. White learns only from practice games. You supply the opponent identity when you choose a defender. The sample switches to the first new win unless you pick a position. The Saved run tab shows a separate completed training run.</p>
+<p>Scores use the same held-out positions after each batch. White learns only from practice games. You supply the opponent identity when you choose a defender. The sample switches to the first new win unless you pick a position. The Saved run tab shows a separate completed training run against the fixed defenders.</p>
 </div>
 <div id="savedExplain" hidden>
 <h2>What carries over?</h2>
 <p id="transfer"></p>
 <p id="second"></p>
 </div>
-<p>White starts with legal moves and a strategy for closing in on the king. It remembers short winning continuations from practice. Each defender follows a fixed policy. The example illustrates one position. The scores include all test positions.</p>
+<p>White starts with legal moves and a strategy for closing in on the king. It remembers short winning continuations from practice. In Fixed defenders and Saved run, only White learns. Those tabs use separate memories from Self-play. The example illustrates one position. The scores include all test positions.</p>
 </div>
 </main>
 <script>
@@ -309,21 +347,40 @@ document.addEventListener('keydown',e=>{
 });
 // Live play starts with empty memories. No displayed scores or moves are training data.
 const tests=record.tests;
-const baseline=createPractice(record);
-const original=baseline.report();
+let baseline, original;
 let player, statusReport, defender=false, test=0, task=null, autoPick=true;
+let mode='live', selfPlayer, selfReport, selfInitial, metric='joint_wins';
+let selfTest=0, selfPick=true;
+const selfMode=()=>mode==='self';
+const blackTest=()=>selfMode()&&metric==='black_defenses';
+const reminder='Save before reloading or resetting. Loading replaces both memories in this tab.';
 function defenderKey(){return defender?'B':'A'}
 function reset(saved){
+  baseline??=createPractice(record);
+  original??=baseline.report();
   player=createPractice(record,saved);
   statusReport=player.report();
-  $('notice').textContent='Save before reloading or resetting. Loading replaces both memories in this tab.';
+  $('notice').textContent=reminder;
   defender=false;test=0;autoPick=true;
   refresh();
 }
-function beforeTest(i){return baseline.play(tests[i],defender)}
-function afterTest(i){return player.play(tests[i],defender)}
+function resetSelf(saved){
+  selfPlayer=createSelfPlay(record,saved);
+  selfReport=selfPlayer.report();
+  selfInitial??=selfReport;
+  selfTest=0;selfPick=true;
+  $('notice').textContent=reminder;
+  refresh();
+}
+function beforeTest(i){
+  return selfMode()?selfPlayer.play(tests[i],false,false):baseline.play(tests[i],defender);
+}
+function afterTest(i){
+  return selfMode()?selfPlayer.play(tests[i],metric!=='black_defenses',metric!=='white_wins'):player.play(tests[i],defender);
+}
+function success(game){return (game.outcome==='mate')!==blackTest()}
 function improved(i){
-  return beforeTest(i).outcome!=='mate' && afterTest(i).outcome==='mate';
+  return !success(beforeTest(i)) && success(afterTest(i));
 }
 function nextWin(origin){
   for(let step=1;step<=tests.length;step++){
@@ -333,28 +390,48 @@ function nextWin(origin){
   return -1;
 }
 function displayTest(){
-  const oldGame=beforeTest(test), nowGame=afterTest(test);
-  const key=defender?'practiced_other_wins':'wins';
-  const games=defender?statusReport.other_games:statusReport.games;
-  compare({...oldGame,games:0,wins:original[key]},
-          {...nowGame,games,wins:statusReport[key]},tests[test]);
-  $('position').value=test;
-  const difference=oldGame.outcome==='mate'?
-    (nowGame.outcome==='mate'?'Still solved. ':'Previously solved. '):
-    (nowGame.outcome==='mate'?'New win. ':'No mate yet. ');
-  $('example').textContent='Defender '+defenderKey()+' · '+difference+
-    'Scores above the boards count wins across all tests. Replay compares this position, one turn at a time.';
+  const i=selfMode()?selfTest:test;
+  const oldGame=beforeTest(i), nowGame=afterTest(i);
+  const key=selfMode()?metric:(defender?'practiced_other_wins':'wins');
+  const games=selfMode()?selfReport.games:(defender?statusReport.other_games:statusReport.games);
+  compare({...oldGame,games:0,wins:(selfMode()?selfInitial:original)[key]},
+          {...nowGame,games,wins:(selfMode()?selfReport:statusReport)[key]},tests[i]);
+  $('position').value=i;
+  const change=Number(success(nowGame))-Number(success(oldGame));
+  const difference=blackTest()?['Lost escape','Same outcome','New escape']:['Lost win','Same outcome','New win'];
+  const label=selfMode()?{joint_wins:'Both learning',white_wins:'Test White',black_defenses:'Test Black'}[key]:'Defender '+defenderKey();
+  $('example').textContent=label+' · '+difference[change+1]+'. Scores count '+(blackTest()?'Black escapes':'White checkmates')+
+    ' across all test positions. Replay compares this position, one turn at a time.';
 }
 function controls(){
   const busy=task!==null;
-  for(const id of ['reset','save','load','train','primary','other','position','play','first','prev','next','last','progress']){
+  for(const id of ['matchup','reset','save','load','train','primary','other','position','play','first','prev','next','last','progress']){
     if(busy)$(id).disabled=true;
     else if(!['first','prev','next','last'].includes(id))$(id).disabled=false;
   }
   $('auto').textContent=busy?'Pause training':'Run 512';
-  $('find').disabled=busy||(defender?statusReport.other_games:statusReport.games)===0;
+  $('find').textContent=blackTest()?'Find an escape':'Find a new win';
+  $('find').disabled=busy||(selfMode()?selfReport.games:(defender?statusReport.other_games:statusReport.games))===0;
+}
+function refreshSelf(){
+  const s=selfReport;
+  $('progressNote').textContent=s.games+' self-play episodes · '+s.discarded+' stopped early';
+  for(const k of ['white_wins','black_defenses','joint_wins']){
+    const diff=s[k]-selfInitial[k];
+    $(k).textContent=s[k]+' / '+tests.length+' ('+(diff>0?'+':'')+diff+')';
+    $(k+'Bar').style.width=(100*s[k]/tests.length)+'%';
+    $(k+'Start').style.left=(100*selfInitial[k]/tests.length)+'%';
+  }
+  $('liveStats').textContent='White remembers '+s.white_positions+' positions. Black has tracked '+s.black_positions+' replies.';
+  if(selfPick && s.games>0){
+    const i=nextWin(-1);
+    if(i>=0){selfTest=i;selfPick=false}
+  }
+  displayTest();
+  controls();
 }
 function refresh(){
+  if(selfMode()){refreshSelf();return}
   const s=statusReport;
   $('primary').setAttribute('aria-pressed',String(!defender));
   $('other').setAttribute('aria-pressed',String(defender));
@@ -377,15 +454,20 @@ function refresh(){
 function stopTraining(){
   if(task!==null)clearTimeout(task);
   task=null;
-  render();controls();
+  if(pair.length&&mode!=='saved'){render();controls()}
 }
 function train(total){
-  $('notice').textContent='Save before reloading or resetting. Loading replaces both memories in this tab.';
+  $('notice').textContent=reminder;
   stop();
   function chunk(){
     const batch=Math.min(32,total);
-    player.train(batch,defender);
-    statusReport=player.report();
+    if(selfMode()){
+      selfPlayer.train(batch);
+      selfReport=selfPlayer.report();
+    }else{
+      player.train(batch,defender);
+      statusReport=player.report();
+    }
     total-=batch;
     task=total>0?setTimeout(chunk,140):null;
     refresh();
@@ -393,30 +475,68 @@ function train(total){
   task=setTimeout(chunk,20);
   controls();
 }
-function switchMode(live){
+function switchMode(next){
   stopTraining();
-  $('liveTab').setAttribute('aria-pressed',String(live));
-  $('savedTab').setAttribute('aria-pressed',String(!live));
-  $('layout').className=live?'grid live':'grid';
-  for(const id of ['lab','choices','liveExplain'])$(id).hidden=!live;
-  for(const id of ['saved','savedExplain'])$(id).hidden=live;
-  if(live)refresh();else select(index);
+  mode=next;
+  for(const name of ['live','saved','self'])$(name+'Tab').setAttribute('aria-pressed',String(mode===name));
+  $('layout').className=mode==='saved'?'grid':'grid live';
+  $('trainTitle').textContent=selfMode()?'Train both sides':'Train White';
+  $('notice').textContent=reminder;
+  for(const id of ['lab','choices'])$(id).hidden=mode==='saved';
+  for(const id of ['liveExplain','fixed','liveScores'])$(id).hidden=mode!=='live';
+  for(const id of ['selfExplain','selfIntro','selfScores','matchup'])$(id).hidden=!selfMode();
+  for(const id of ['saved','savedExplain'])$(id).hidden=mode!=='saved';
+  if(mode==='saved')select(index);
+  else if(selfMode()&&!selfPlayer)resetSelf();
+  else if(mode==='live'&&!player)reset();
+  else refresh();
 }
 $('sampleCount').textContent='Checkmates in '+tests.length+' tests';
 tests.forEach((_,i)=>$('position').add(new Option('Test position '+(i+1),i)));
-$('position').onchange=e=>{test=Number(e.target.value);autoPick=false;displayTest()};
+function chooseTest(i){
+  if(selfMode()){selfTest=i;selfPick=false}
+  else{test=i;autoPick=false}
+  displayTest();
+}
+$('position').onchange=e=>chooseTest(Number(e.target.value));
+$('matchup').onchange=e=>{metric=e.target.value;selfPick=true;refresh()};
 $('find').onclick=()=>{
-  const i=nextWin(test);
-  if(i<0){$('example').textContent='No new wins at this checkpoint. Try another batch.';return}
-  test=i;autoPick=false;displayTest();play();
+  const i=nextWin(selfMode()?selfTest:test);
+  if(i<0){$('example').textContent='No new '+(blackTest()?'escapes':'wins')+' at this checkpoint. Try another batch.';return}
+  chooseTest(i);play();
 };
-$('liveTab').onclick=()=>switchMode(true);$('savedTab').onclick=()=>switchMode(false);
+$('liveTab').onclick=()=>switchMode('live');$('savedTab').onclick=()=>switchMode('saved');
+$('selfTab').onclick=()=>switchMode('self');
 function chooseDefender(other){
   defender=other;autoPick=true;refresh();
 }
 $('primary').onclick=()=>chooseDefender(false);$('other').onclick=()=>chooseDefender(true);
 $('train').onclick=()=>train(32);$('auto').onclick=()=>task===null?train(512):stopTraining();
-$('reset').onclick=()=>reset();
+$('reset').onclick=()=>selfMode()?resetSelf():reset();
+function checkSelfMemory(saved){
+  const fail=()=>{throw new Error('Expected a valid rook-self-v1 file.')};
+  const uint=(n,max)=>Number.isSafeInteger(n)&&n>=0&&n<=max;
+  if(saved?.format!=='rook-self-v1'||!uint(saved.games,1e9)||!uint(saved.discarded,saved.games))fail();
+  const maxVisits=(saved.games-saved.discarded)*record.limit;
+  for(const k of ['white','black']){
+    const rows=saved[k];
+    if(!Array.isArray(rows)||rows.length>64**3||rows.length>maxVisits)fail();
+    const seen=new Set();
+    let visits=0;
+    for(const row of rows){
+      if(!Array.isArray(row)||row.length!==2||!uint(row[0],64**3-1)||seen.has(row[0]))fail();
+      seen.add(row[0]);
+      const value=row[1];
+      if(k==='white'){if(!uint(value,record.limit-1))fail()}
+      else{
+        if(!Array.isArray(value)||value.length!==2||!value.every(n=>uint(n,maxVisits)))fail();
+        visits+=value[0]+value[1];
+        if(visits>maxVisits)fail();
+      }
+    }
+  }
+  return saved;
+}
 function checkMemory(saved){
   const fail=()=>{throw new Error('Expected a valid rook-v1 memory file.')};
   const uint=(n,max)=>Number.isSafeInteger(n)&&n>=0&&n<=max;
@@ -436,10 +556,10 @@ function checkMemory(saved){
   return saved;
 }
 $('save').onclick=()=>{
-  const file=new Blob([JSON.stringify(player.snapshot())],{type:'application/json'});
+  const file=new Blob([JSON.stringify((selfMode()?selfPlayer:player).snapshot())],{type:'application/json'});
   const link=document.createElement('a');
   link.href=URL.createObjectURL(file);
-  link.download='rook-'+statusReport.games+'-'+statusReport.other_games+'.json';
+  link.download=selfMode()?'rook-self-'+selfReport.games+'.json':'rook-'+statusReport.games+'-'+statusReport.other_games+'.json';
   link.click();
   setTimeout(()=>URL.revokeObjectURL(link.href),1000);
 };
@@ -450,15 +570,17 @@ $('file').onchange=async event=>{
   event.target.value='';
   try{
     if(file.size>16*1024*1024)throw new Error('Memory file is too large.');
-    const saved=checkMemory(JSON.parse(await file.text()));
+    const target=mode;
+    const saved=JSON.parse(await file.text());
+    if(target!==mode)throw new Error('Return to the original tab before loading.');
     if(task!==null||$('lab').hidden)throw new Error('Return to live practice and pause training before loading.');
-    reset(saved);
+    if(selfMode())resetSelf(checkSelfMemory(saved));else reset(checkMemory(saved));
     $('notice').textContent='Loaded both memories. Save again after more practice.';
   }catch(error){
     $('notice').textContent='Could not load this memory. '+error.message;
   }
 };
-reset();
+switchMode('self');
 </script>
 </body>
 </html>

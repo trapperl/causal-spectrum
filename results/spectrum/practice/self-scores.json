@@ -1,0 +1,99 @@
+{
+  "seed": 9739100,
+  "limit": 14,
+  "starts": 160,
+  "stages": [
+    {
+      "games": 0,
+      "discarded": 0,
+      "white_positions": 0,
+      "black_positions": 0,
+      "white_wins": 88,
+      "black_defenses": 72,
+      "joint_wins": 88
+    },
+    {
+      "games": 8,
+      "discarded": 1,
+      "white_positions": 21,
+      "black_positions": 66,
+      "white_wins": 116,
+      "black_defenses": 70,
+      "joint_wins": 107
+    },
+    {
+      "games": 16,
+      "discarded": 2,
+      "white_positions": 44,
+      "black_positions": 137,
+      "white_wins": 114,
+      "black_defenses": 88,
+      "joint_wins": 81
+    },
+    {
+      "games": 32,
+      "discarded": 3,
+      "white_positions": 85,
+      "black_positions": 260,
+      "white_wins": 126,
+      "black_defenses": 82,
+      "joint_wins": 90
+    },
+    {
+      "games": 64,
+      "discarded": 7,
+      "white_positions": 155,
+      "black_positions": 421,
+      "white_wins": 142,
+      "black_defenses": 56,
+      "joint_wins": 78
+    },
+    {
+      "games": 128,
+      "discarded": 12,
+      "white_positions": 231,
+      "black_positions": 693,
+      "white_wins": 145,
+      "black_defenses": 52,
+      "joint_wins": 98
+    },
+    {
+      "games": 256,
+      "discarded": 27,
+      "white_positions": 348,
+      "black_positions": 1122,
+      "white_wins": 148,
+      "black_defenses": 69,
+      "joint_wins": 69
+    },
+    {
+      "games": 512,
+      "discarded": 49,
+      "white_positions": 519,
+      "black_positions": 1769,
+      "white_wins": 151,
+      "black_defenses": 104,
+      "joint_wins": 64
+    }
+  ],
+  "check_seed": 36189259,
+  "check_count": 152,
+  "check_baseline": {
+    "games": 0,
+    "discarded": 0,
+    "white_positions": 0,
+    "black_positions": 0,
+    "white_wins": 90,
+    "black_defenses": 62,
+    "joint_wins": 90
+  },
+  "check_final": {
+    "games": 512,
+    "discarded": 49,
+    "white_positions": 519,
+    "black_positions": 1769,
+    "white_wins": 143,
+    "black_defenses": 97,
+    "joint_wins": 59
+  }
+}

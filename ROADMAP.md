@@ -6,7 +6,9 @@
 
 **Try a trained model now.** [Pendulum lab](binary/BODY.md) connects vision, sound, next-byte captions, image prediction and control in one simulation. Knock it off balance and turn hearing off. This previews milestone 5. The pendulum and board planners still have separate implementations. Sharing one trained representation across environments remains open.
 
-**Next committed build · Milestone 3.** Compare Causal Spectrum with a strong trained transformer on the same unseen 32-move goals, using a CPU and ordinary system RAM. The [comparison contract](#comparison-contract) defines what to measure. Publish both runnable models and a replay where a person can see their decisions. The head-to-head result is still open.
+**[Milestone 3 result](results/spectrum/duel/report.md)** · On 32 fresh 32-move goals, Causal Spectrum reached 30 and the planner with a trained transformer reached 32. The fixed integer planner used 35.3% less CPU time than the primary neural run. The two-world accuracy gap was inconclusive. The comparison holds the motion model and search machinery fixed.
+
+**Next committed build · Milestone 4.** Let the model recognize when an old skill stops working, adapt to the change and still handle the original task after restart. [Try live chess practice](binary/PRACTICE-CHESS.md). Both sides learn in self-play. In the fixed-defender version you supply the opponent identity.
 
 ## Build order
 
@@ -14,28 +16,30 @@
 |---|---|---|
 | **1 · A working local model** · Prototype working | Learn a layout, save it, reload it, ask a question, exchange a rule, plan and replay. | The [single-command demo](binary/SPECTRUM.md#run-it) and the two-process exchange agree. Conflicting observations leave memory intact. A withdrawn claim leaves no invented measurements. |
 | **2 · Reliable planning** · Measured maps tested | Give a start, target, horizon and compute budget. Get actions and a forecast. Inspect where a miss came from. | Solve the recorded 32-step miss without seeing its generating actions. On fresh worlds improve exact 32-step goals at matched work against the frozen planner. Preserve previously solved cases and report the cost of retries. |
-| **3 · A fair CPU comparison** · **Current priority** | Run Causal Spectrum and a strong transformer on exactly the same tasks. | Publish a reproducible win, tie or loss under the [comparison contract](#comparison-contract). Include the whole running system, training cost and an integer arithmetic audit. |
-| **4 · Knowledge that survives change** | Learn a new rule during operation, use it on another layout, recover from a bad import and return to earlier work after restart. | Test the two-computer demonstration on fresh layouts, including changed laws and no valid sender. Show a combined success neither model achieved alone at equal total cost. Report false transfers, abstentions, memory growth and old-task regressions. |
+| **3 · A fair CPU comparison** · [Scored](results/spectrum/duel/report.md) | Run Causal Spectrum and a strong transformer on exactly the same tasks. | Publish a reproducible win, tie or loss under the [comparison contract](#comparison-contract). Include the whole running system, training cost and an integer arithmetic audit. |
+| **4 · Knowledge that survives change** · **Current priority** | Learn a new rule during operation, use it on another layout, recover from a bad import and return to earlier work after restart. | Test the two-computer demonstration on fresh layouts, including changed laws and no valid sender. Show a combined success neither model achieved alone at equal total cost. Report false transfers, abstentions, memory growth and old-task regressions. |
 | **5 · A second useful environment** | Feed in a different stream of states, actions and outcomes through the same interface. Set a goal without editing the planner. | Connect the [pendulum](binary/BODY.md) and [button-and-lamp system](binary/WORLD.md) through a common interface. Test a recorded workflow and the [capabilities below](#capabilities-to-train). Keep earlier tasks passing and measure decisions improved on unseen sessions. |
 | **6 · Independent discovery** | See the model propose a simpler rule or computation, look for a counterexample and share it if it survives. | Compare the candidate with a trusted calculation. Save assumptions, failures, exact work saved and a recipient's independent replay. Distinguish learned discoveries from algorithms supplied in code. |
 
+**What self-play showed.** On 152 additional starts after 512 practice episodes, White improved from 90 to 143 mates and Black improved from 62 to 97 successful defenses, each tested against the original opponent. After 4,096 episodes White fell to 136 against its original opponent. Retaining an earlier skill while adapting remains open.
+
 ## The next build, in order
 
-1. **Build one evaluation harness.** Give each model the same eight reset observations, starting board, target and 32-move horizon. Each returns commands and a forecast. Only the independent simulator sees the hidden map and scores execution.
-2. **Prepare the competitors.** Keep the [guided planner](results/spectrum/guided.md) fixed. Include a simple baseline and train a competitive transformer. Compare configurations on development worlds and account for training and tuning.
-3. **Freeze the comparison.** Record the models, training starts, unseen worlds, CPU limits, RAM cap, scoring rules and arithmetic checks before scoring. Keep the two measured sets of 32 worlds and the 60 uncertainty cases for regression checks.
-4. **Publish a win, tie or loss.** Report exact goals, prediction errors, latency, memory and integer arithmetic findings together. Include instructions to reproduce the result.
+1. **Detect change without a supplied identity.** In [rook practice](binary/PRACTICE-CHESS.md) switch defenders silently. Ask the player to infer from moves when to keep its current strategy, test another or start a new memory. Compare with always reusing one memory, always starting over and being told the opponent.
+2. **Test retention and recovery.** Alternate opponents, include a previously unseen defender, save and reload, and test earlier positions with learning disabled. Report how many games it takes to adapt, false switches, memory growth and any lost wins. The live lab already provides controls for two known defenders.
+3. **Apply the same question to borrowed rules.** In the [60-world task](results/spectrum/choice/report.md), try to identify a faulty transfer and buy enough observations to replace it. Preserve the saved [CPU comparison](results/spectrum/duel/report.md) as a regression test.
+4. **Demonstrate the two-computer goal.** On new layouts, verify the sender’s claim before using it, handle an unhelpful sender and solve a case neither model solved alone at the same total cost. Reload both memories and replay earlier tasks.
 
 ## Capabilities to train
 
-A world model predicts the consequences of actions. Recognizing a dog, generating an image and completing text need training signals too. The test of integration is whether a skill trained in one setting measurably helps another. Keep a single release someone can run and retain the separate-task baselines. These deliverables span milestones 3–5. The comparison above keeps its original scope.
+A world model predicts the consequences of actions. Recognizing a dog, generating an image and completing text need training signals too. The test of integration is whether a skill trained in one setting measurably helps another. Keep a single release someone can run and retain the separate-task baselines. These deliverables span milestones 3–5. All 32-step comparison results stay separate from practice.
 
 | Capability | What we have | What to put in the user's hands |
 |---|---|---|
 | **See, hear and act** | [Two-link control](binary/LIVING.md) and [sound memory](binary/SENSES.md). The new single-link lab shares a pose and velocity estimate between its outputs. | Transfer from the simple rig to the two-link one. Hide the camera, vary the load and microphone position and test recovery with missing or misleading evidence. |
 | **Read and write** | [Next-byte prediction](results/074-byte-text/report.md) on project text and a [mixture of context lengths](results/087-adaptive-confidence/report.md). The lab has ten possible captions. | Type a prompt and see completions. Hold out whole documents from several sources, score bits per byte and compare against a trained transformer at equal information and CPU limits. Test whether text instructions change actions correctly. |
 | **Recognize and generate images** | [Digit recognition](results/073-byte-digits/report.md) and a learned 48×48 future-frame decoder. | Recognize a dog in a new photo among other classes, including an unknown option. Generate an image from a request and change one attribute while preserving the rest. Measure label accuracy and whether held-out requests are followed. |
-| **Learn chess by watching** | Planned. Start with human move records, then try video with no move labels. | Replay a held-out game. Ask for the next move and resulting board. Measure illegal predictions **before** a rules check. Let it play complete games against fixed opponents. Compare imitation alone with added search and self-play. Split by games and players, report repeated openings. |
+| **Learn chess by watching** | [Live rook practice](binary/PRACTICE-CHESS.md) learns by playing a restricted endgame. Learning from human move records and video remains open. | Replay a held-out game. Ask for the next move and resulting board. Measure illegal predictions **before** a rules check. Let it play complete games against fixed opponents. Compare imitation alone with added search and self-play. Split by games and players, report repeated openings. |
 | **Play a video game** | Planned. Use a Doom research environment with authorized assets, frames, audio, inputs and objectives. | First predict what a player does and what changes on screen. Then hand over the controls in unseen levels. Compare recordings alone, recordings with buttons and additional practice at a fixed interaction budget. Score task completion and survival. |
 
 ### Bits, bytes and the shared model
@@ -46,7 +50,7 @@ A **bit** prediction chooses between two outcomes. A **byte** prediction can cho
 
 For the next shared predictor, compare bit by bit, one byte at a time and learned groups of bytes on identical streams with the same available history in bytes. Sum coding loss over the original bytes, include encoder cost and measure real decisions, response time and memory. The [earlier shared learner](binary/SHARED.md) trained separate tables. Evaluate a joint checkpoint against separate fits, then remove a modality and check what breaks. Require transfer and retest old abilities before claiming generality.
 
-## Why we can start the comparison
+## Benchmarks to preserve
 
 The [guided planner](results/spectrum/guided.md) solved the original miss, kept the shorter successes and reached 29 of 32 development goals. On fresh measured maps it reached 30 of 32 goals versus 13 for widening under the same CPU and update ceilings. The guided planner simulated 64 paths per packed update. The limits were shared, but the number of individual simulations differed.
 
@@ -66,7 +70,7 @@ Give two ordinary computers different experiences. One sends a compact rule. The
 
 ## Comparison contract
 
-Specify numerical limits and the transformer configuration **before** scoring. The [earlier transformer comparison](results/126-inquiry/report.md) concerned a different task. It cannot answer this one.
+Specify numerical limits and the transformer configuration **before** scoring. The [earlier transformer comparison](results/126-inquiry/report.md) concerned a different task. The [32-step protocol](results/spectrum/duel/protocol.md) and [three trained checkpoints](results/spectrum/duel/training.json) cover the planner comparison.
 
 | Keep fixed | Report side by side |
 |---|---|
@@ -75,7 +79,7 @@ Specify numerical limits and the transformer configuration **before** scoring. T
 | Same information and tuning access for both sides. Include a simple local baseline, the frozen integer planner and a competitive trained transformer. | Paired results by independent world and across training starts. State which method won at which cost. An advantage on a single task is local evidence. |
 | Same recorded inputs for integer and high-precision references. | Audit update, prediction, scoring, search and table construction. Show overflow bounds and any changed decisions. Account for generation, reporting and historical training separately. |
 
-The headline goals are to beat transformers on useful tasks, eliminate floating point from the model and compete using ordinary RAM. **All three remain open.** Milestones 1–3 address goals 1–3, 6, 8 and 11. Milestone 4 focuses on goals 4, 5, 7 and 9. Milestones 5–6 test generality and goal 10.
+The headline goals are to beat transformers on useful tasks, eliminate floating point from the model and compete using ordinary RAM. We have a CPU result on one shared planner. Broader model comparisons and a complete integer audit remain open. Milestones 1–3 address goals 1–3, 6, 8 and 11. Milestone 4 focuses on goals 4, 5, 7 and 9. Milestones 5–6 test generality and goal 10.
 
 ## How we choose work
 
