@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Causal Spectrum · Two models, one goal</title>
+<style>
+:root{color-scheme:dark;--bg:#09131e;--paper:#122231;--panel:#192c3e;--rule:#2f4356;--dim:#b0c3d3;--ink:#f1f7fc;--mint:#6be5c6;--a:#86bfff;--b:#d4afff;--err:#ffb676;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+#examples{background:#132a38;padding:12px 16px;border-radius:12px;margin:12px 0 16px;border:1px solid #2f5060}
+#example{font-size:15px;max-width:100%;border-color:#4f8e88}
+#examples label{color:var(--mint);font-weight:650}
+#context{margin:8px 0 0;color:var(--ink);font-size:14px}
+#spareNote{font-size:14px}
+td.low{background:#432f24;color:var(--err);font-weight:700}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1100px;margin:auto;padding:16px 26px 36px}
+header,.row,.keys,.controls,.legend{display:flex;align-items:center;gap:10px}
+header,.row{justify-content:space-between;flex-wrap:wrap}
+header{padding-bottom:13px;color:var(--mint);font-weight:700;border-bottom:1px solid var(--rule)}
+header svg{vertical-align:middle;margin-right:8px}
+small,output,footer,.legend,.mono{font:12px/1.5 var(--mono);color:var(--dim)}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(28px,4vw,42px);letter-spacing:-.05em;font-weight:620;line-height:1.12;margin:20px 0 9px}
+h2{font-size:22px;line-height:1.2;font-weight:620;letter-spacing:-.03em}
+h3{font-weight:610;font-size:17px}
+p{color:var(--dim);margin:7px 0 14px;max-width:89ch}
+em{color:var(--ink);font-style:normal;font-weight:600}
+button,select{border-radius:8px;border:1px solid #425c73;background:#21374b;color:var(--ink);padding:7px 11px;cursor:pointer;font:600 14px system-ui;min-height:37px}
+button:hover:enabled,select:hover{filter:brightness(1.15)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid white;outline-offset:2px}
+.boards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+article,section,.controls{border-radius:14px;background:var(--paper);border:1px solid var(--rule)}
+article{padding:13px 14px}
+article h3{font-size:18px;color:var(--peer)}
+article .row{min-height:34px;gap:3px;margin-bottom:9px}
+article strong{font-size:16px;display:block;margin:9px 0 1px}
+article select{color:var(--b);font-size:15px;max-width:100%;min-height:32px;padding:4px 6px;background:var(--panel)}
+canvas{display:block;width:100%;aspect-ratio:1;border-radius:6px;background:#09141e}
+.mint{color:var(--mint)}
+.amber{color:var(--err)}
+.legend{flex-wrap:wrap;justify-content:center;gap:5px 17px;margin:10px auto 13px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+i{display:inline-block;width:11px;height:11px;border-radius:2px;background:#c9e4f7}
+.extra{background:var(--err)}
+.missing{background:transparent;border:2px solid var(--err)}
+.controls{gap:12px;padding:10px 13px;margin-bottom:10px}
+.keys{gap:6px}
+#play{background:var(--mint);border-color:var(--mint);color:#0a2c2b;min-width:80px}
+input[type=range]{flex:1;min-width:65px;accent-color:var(--mint);cursor:pointer;height:30px}
+output{color:var(--ink);font-weight:650;font-size:14px;white-space:nowrap}
+#result{font-size:14px;margin:0 0 19px}
+section{padding:20px;margin-top:15px}
+.audit{display:grid;grid-template-columns:minmax(220px,.8fr) minmax(310px,1.2fr);gap:28px}
+#map{cursor:crosshair;touch-action:manipulation}
+.sourceA{background:var(--a)}.sourceB{background:var(--b)}.checked{background:transparent;border:2px solid white;border-radius:50%}
+#column{font-size:14px}
+#explain{font-size:14px;min-height:2.8em}
+#patterns{display:grid;gap:3px}
+.pattern{display:grid;grid-template-columns:1.85fr repeat(6,1fr) 1.3fr;align-items:center;gap:4px;padding:4px 7px;border-radius:6px;background:#0d1a26;font:13px var(--mono)}
+.pattern span{text-align:center;padding:3px 0;border-radius:4px}
+.pattern span:first-child{text-align:left;white-space:nowrap}
+.pattern span:last-child{text-align:right;white-space:nowrap}
+.pattern .yes{color:var(--mint)}
+.pattern .no{background:#4a3228;color:#ffd1ab}
+.pattern.chosen{box-shadow:inset 0 0 0 1px var(--mint);background:#153b38}
+.pattern.head{font-size:12px;color:var(--dim);background:transparent}
+.pattern.obs{margin-bottom:3px;background:var(--panel);font-weight:700}
+#explainKey,#without,#budgetNote,#tiesNote{font-size:13px;margin-bottom:0}
+.scroll{overflow-x:auto}
+.intervention{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:16px}
+.intervention h3{margin-bottom:7px;font-size:16px}
+#toggle{border-color:var(--b);background:var(--b);color:#1c1535}
+#toggle[aria-pressed=true]{background:var(--mint);border-color:var(--mint)}
+#difference{font-size:18px;font-weight:620}
+#evidence{color:var(--ink);font-size:15px;margin-bottom:7px}
+#mechanism{font-size:13px;margin-bottom:12px}
+#testControls{padding:0;border:0;margin:12px 0 0}
+#testPlay{min-width:80px}
+#testCounts{margin-top:6px}
+@media(max-width:760px){
+ .intervention{grid-template-columns:1fr 1fr;gap:12px}
+ .intervention>div{grid-column:1/-1}
+ .intervention h3{font-size:14px}
+}
+table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}
+td,th{text-align:right;padding:9px 12px;border-bottom:1px solid var(--rule)}
+tr:last-child td{border-bottom:0}
+th{font:12px var(--mono);color:var(--dim)}
+td:first-child,th:first-child{text-align:left}
+tbody tr:first-child{background:#123737;color:var(--mint);font-weight:650}
+#limits{font-size:13px;margin:10px 0 0}
+footer{font:13px/1.5 system-ui;margin:14px 0}
+@media(max-width:860px){
+ main{padding:13px}.boards{gap:9px}article{padding:10px}
+ article .row{display:block}article h3{line-height:32px}
+ article .row small{display:block;line-height:22px}
+ .audit{gap:14px}section{padding:14px}
+ .pattern{font-size:12px}.keys button{padding:6px 9px}
+}
+@media(max-width:685px){
+ .boards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ article:first-child{grid-column:1/-1;display:grid;grid-template-columns:49% 1fr;align-items:center;column-gap:14px;align-content:center}
+ article:first-child canvas{grid-row:1/4;grid-column:1}
+ article:first-child .row{align-self:end;margin:0}
+ article:first-child .mono{align-self:start}
+ article strong{font-size:14px}
+ article select{font-size:13px}article h3{font-size:16px}
+ .controls{flex-wrap:wrap;gap:7px}.keys{width:100%;justify-content:center}
+ .legend{font-size:11px;gap:4px 12px}
+ .audit{grid-template-columns:1fr}.audit figure{max-width:340px;margin:auto;width:100%}
+ section{padding:12px}.pattern{gap:2px;padding:4px 5px}.pattern.head{font-size:11px}
+ td,th{padding:8px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<span><svg width="31" height="26" viewBox="0 0 31 26" aria-hidden="true"><circle cx="11" cy="13" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="13" r="9" fill="none" stroke="currentColor" stroke-width="2"/></svg>Causal Spectrum</span>
+<small id="case"></small>
+</header>
+<h1>Two models, one goal</h1>
+<p>Each model learned a different movement rule. Watch them tackle the same 32-move goal together and alone. Each board shows the <em>actual result</em> of that approach’s commands.</p>
+<div id="examples" hidden>
+<div class="row"><label for="example">Explore the recorded goals</label><select id="example"></select></div>
+<p id="context" aria-live="polite"></p>
+</div>
+<div class="boards">
+<article style="--peer:var(--mint)">
+<div class="row"><h3>A + B</h3><small id="action0"></small></div>
+<canvas id="board0" width="576" height="576" role="img"></canvas>
+<strong id="delta0"></strong><div id="end0" class="mono"></div>
+</article>
+<article style="--peer:var(--a)">
+<div class="row"><h3 id="second">A alone</h3><small id="action1"></small></div>
+<canvas id="board1" width="576" height="576" role="img"></canvas>
+<strong id="delta1"></strong><div id="end1" class="mono"></div>
+</article>
+<article>
+<div class="row"><select id="compare" aria-label="Third board"></select><small id="action2"></small></div>
+<canvas id="board2" width="576" height="576" role="img"></canvas>
+<strong id="delta2"></strong><div id="end2" class="mono"></div>
+</article>
+</div>
+<div class="legend"><span><i></i>Piece on goal</span><span><i class="extra"></i>Extra piece</span><span><i class="missing"></i>Missing piece</span></div>
+<div class="controls">
+<div class="keys">
+<button id="first" aria-label="Starting position">|‹</button><button id="prev" aria-label="Previous move">‹</button>
+<button id="play">Replay</button>
+<button id="next" aria-label="Next move">›</button><button id="last" aria-label="Final position">›|</button>
+</div>
+<input id="move" type="range" min="0" max="32" step="1" value="32" aria-label="Move">
+<output id="time" for="move"></output>
+<select id="speed" aria-label="Playback speed"><option value="800">½×</option><option value="400" selected>1×</option><option value="200">2×</option></select>
+</div>
+<p id="result"></p>
+
+<section id="intervention" hidden>
+<div class="row"><h2>What happens if A loses B’s rule?</h2><button id="toggle" aria-pressed="false">Remove B’s rule</button></div>
+<p>Keep the pair’s 32 commands, four horizontal readings and one vertical check fixed. Your device rebuilds the map and predicts the route again. The A-alone experiment above chose its own checks and commands.</p>
+<div class="intervention">
+<figure><h3 id="mode" class="mint">Forecast with B</h3>
+<canvas id="prediction" width="576" height="576" role="img"></canvas></figure>
+<figure><h3>Recorded execution</h3>
+<canvas id="actual" width="576" height="576" role="img"></canvas></figure>
+<div>
+<div id="difference"></div>
+<div class="mono" id="testCounts"></div>
+<p id="evidence"></p>
+<p id="mechanism">Orange marks disagreements with actual play. If the check leaves no unique match, A picks the pattern with the fewest conflicts. Ties go to the lowest binary value, first row at the low bit. With no candidates, it predicts equal directions. Direct observations always take priority.</p>
+<button id="jump">First forecast error</button>
+</div>
+</div>
+<div id="testControls" class="controls"><button id="testPlay">Replay</button><input id="testMove" type="range" min="0" max="32" step="1" value="32" aria-label="Synchronized forecast move"><output id="testTime" for="testMove"></output></div>
+</section>
+
+<section id="inspector">
+<h2>Which rule fits each column?</h2>
+<p id="instructions">The pair measured every horizontal direction. Then it checked six vertical directions in each column. A rule says where the two directions agree. Each column can shift down by 0, 6, 12 or 18 rows, wrapping at the bottom. <em>Select a column to compare the eight possibilities from the two original rules.</em></p>
+<div class="audit">
+<figure>
+<canvas id="map" width="576" height="576" role="img"></canvas>
+<figcaption class="legend"><span><i class="sourceA"></i><span id="keyA">Rule A</span></span><span><i class="sourceB"></i><span id="keyB">Rule B</span></span><span><i class="checked"></i>Measured</span></figcaption>
+<div id="counts" class="mono"></div>
+<p id="without"></p>
+</figure>
+<div>
+<div class="row">
+<h3 id="selection"></h3>
+<div class="keys">
+<button id="back" aria-label="Previous column">‹</button><select id="column" aria-label="Column"></select><button id="forward" aria-label="Next column">›</button>
+</div>
+</div>
+<p id="explain"></p>
+<div id="patterns" role="table" aria-label="Comparison of rule predictions with measured values"></div>
+<p id="explainKey">0 means both directions have the same sign (left/up or right/down). 1 means their signs differ. Orange cells contradict the check. The numbered columns identify the rows chosen to distinguish these predictions. A match on six rows leaves the other 18 conditional on that rule.</p>
+</div>
+</div>
+</section>
+
+<section>
+<div class="row"><h2>What did each approach spend?</h2><small id="cap"></small></div>
+<p id="price"></p>
+<p id="spareNote" hidden><em>Spare resets</em> show the extra readings available before this goal. Each approach reserved five readings for every remaining goal, including this one. Completing an unfamiliar map takes three extra readings.</p>
+<div class="scroll">
+<table>
+<thead><tr><th>Approach</th><th>This goal</th><th id="spareHeader" hidden>Spare resets</th><th>Resets here</th><th>All resets</th><th>Bytes sent</th><th>Credits</th><th id="cpuHeader" hidden>CPU seconds</th><th>Goals solved</th></tr></thead>
+<tbody id="ledger"></tbody>
+</table>
+</div>
+<p id="tiesNote" hidden><em>A with ties and B with ties are follow-up tests.</em> After the original scoring, each solo learner could test several equally supported candidates for the missing rule. The original solo learners relied on previously seen patterns when candidates tied.</p>
+<p id="limits"><em>All approaches can reuse fully measured earlier targets.</em> When evidence leaves no unique match, the planner can still try a best guess. A successful attempt alone cannot confirm its inferred map. <span id="scope">The column inspector compares only the two original sources on the pair’s check.</span></p>
+<p id="budgetNote">No exchange keeps the two learners separate. Target only spends observations directly on the new layouts. Centralized gives one learner both histories. The budget covers the full batch. A single goal can receive different numbers of resets in different approaches.</p>
+</section>
+<footer>The simulator recorded each trajectory after the approach chose its commands. All playback and forecasts run on your device.</footer>
+</main>
+<script>
+'use strict';
+const data=/* RECORD */;
+const $=id=>document.getElementById(id);
+const names={pair:'A + B',a:'A alone',b:'B alone',silent:'No exchange',direct:'Target only',central:'Centralized'};
+if(data.rows.ties_a&&data.rows.ties_b){
+  names.ties_a='A with ties';
+  names.ties_b='B with ties';
+  $('tiesNote').hidden=false;
+}
+const cases=[data,...(data.repairs||[])];
+let active=data,second='a';
+if(cases.length>1){
+  $('examples').hidden=false;
+  cases.forEach((item,i)=>{
+    const opt=document.createElement('option');
+    opt.value=String(i);
+    opt.textContent=(i?'Saved readings '+i:'Shared prediction')+' · target '+item.target;
+    $('example').appendChild(opt);
+  });
+  $('example').onchange=()=>selectCase(Number($('example').value));
+}
+const colors={A:'#86bfff',B:'#d4afff'};
+const n=24,steps=32;
+const joint=data.composition==='xor',shifts=[0,6,12,18];
+const xy=i=>[24*(i%n),24*Math.floor(i/n)];
+const errors=(board,reference=active.goal)=>{let count=0;for(let i=0;i<board.length;i++)count+=board[i]!==reference[i];return count};
+const cells=k=>k+' cell'+(k===1?'':'s');
+function selectCase(index){
+  pause();
+  active=cases[index];
+  frame=steps;
+  const repair=index>0;
+  second=repair?'ties_a':'a';
+  $('second').textContent=names[second];
+  $('compare').replaceChildren();
+  for(const [key,name] of Object.entries(names)){
+    if(key==='pair'||key===second)continue;
+    const option=document.createElement('option');
+    option.value=key;option.textContent=name;
+    $('compare').appendChild(option);
+  }
+  $('compare').value=repair?'ties_b':'b';
+  $('inspector').hidden=$('scope').hidden=repair;
+  $('intervention').hidden=repair||!interactive;
+  if(!repair&&interactive){keepB=true;retest()}
+  $('case').textContent='Batch '+active.batch+' · target '+active.target+' of '+active.layouts;
+  if(cases.length>1){
+    $('example').value=String(index);
+    if(repair){
+      const {pair,ties_a,ties_b}=active.rows;
+      const saved=pair.spare_before,spent=pair.here-5;
+      const solos=ties_a.spare_before===1&&ties_b.spare_before===1?'Each stronger solo had only one spare reset.':
+        'A with ties had '+ties_a.spare_before+' spare resets and B with ties had '+ties_b.spare_before+'.';
+      $('context').textContent='The check ruled out combining the two source rules on this unrelated layout. Earlier savings in this batch left the pair '+saved+' spare resets. It spent '+spent+' extra readings to finish the map. '+solos;
+    }else{
+      $('context').textContent='The pair used both rules to predict all 32 moves. Both stronger solos, A with ties and B with ties, also solved this goal. Switch to the other batches to see where saved readings made the difference.';
+    }
+  }
+  showLedger(repair);
+  render();
+}
+function showLedger(repair){
+  const showCpu=Object.keys(names).every(key=>active.rows[key].cpu_ms!==undefined);
+  $('cpuHeader').hidden=!showCpu;
+  $('spareHeader').hidden=$('spareNote').hidden=!repair;
+  $('cap').textContent=active.budget+' credits per approach'+(showCpu?' · Batch CPU cap 90 seconds':'');
+  $('price').textContent='One reset returns 72 bytes and costs one credit. The '+active.packet_bytes+'-byte rule packet costs '+Math.ceil(active.packet_bytes/72)+' credits. The totals include any resets spent learning source rules and checking new layouts.';
+  const ledger=Object.entries(names).map(([key,name])=>{
+    const row=active.rows[key],tr=document.createElement('tr');
+    function cell(value,highlight=false){
+      const td=document.createElement('td');td.textContent=String(value);
+      if(highlight)td.className='low';
+      tr.appendChild(td);
+    }
+    cell(name);
+    cell(row.errors===null?'No plan':row.errors===0?'Solved':cells(row.errors)+' off');
+    if(repair)cell(row.spare_before,key==='ties_a'||key==='ties_b');
+    cell(row.here);cell(row.resets);cell(row.wire);cell(row.resets+Math.ceil(row.wire/72));
+    if(showCpu)cell((row.cpu_ms/1000).toFixed(2));
+    cell(row.hits+' / '+active.layouts);
+    return tr;
+  });
+  $('ledger').replaceChildren(...ledger);
+}
+
+let frame=steps, timer=null;
+function draw(slot,key){
+  const row=active.rows[key],canvas=$('board'+slot),ctx=canvas.getContext('2d');
+  const noPlan=row.commands===null;
+  const tiles=frame&&!noPlan?row.path[frame-1]:active.start;
+  const d=errors(tiles);
+  paint(ctx,tiles,active.goal);
+  const msg=noPlan?'No plan':d?cells(d)+' from goal':'Goal reached';
+  canvas.setAttribute('aria-label',names[key]+', '+(noPlan?'starting board':'move '+frame)+', '+msg);
+  $('action'+slot).textContent=noPlan||!frame?'Start':row.commands[frame-1]==='1'?'↕ Vertical':'↔ Horizontal';
+  $('delta'+slot).textContent=msg;
+  $('delta'+slot).className=noPlan||d?'amber':'mint';
+  $('end'+slot).textContent=noPlan?'Starting board shown':row.errors?'Finish · '+cells(row.errors)+' off':'Finish · exact goal';
+}
+function paint(ctx,tiles,reference){
+  ctx.clearRect(0,0,576,576);
+  for(let i=0;i<tiles.length;i++){
+    const [x,y]=xy(i);
+    const piece=tiles[i]==='1',goal=reference[i]==='1';
+    ctx.fillStyle=piece?(goal?'#c9e4f7':'#ffb676'):'#1a2a38';
+    ctx.fillRect(x+2,y+2,20,20);
+    if(!piece&&goal){
+      ctx.strokeStyle='#ffb676';ctx.lineWidth=4;
+      ctx.strokeRect(x+4,y+4,16,16);
+    }
+  }
+}
+
+// Only four horizontal boards and the first vertical check are observed here.
+// Rotate every learned pattern as a 24-bit column, row zero at the low bit.
+function rotate(mask,c,shift){
+  let word=0;
+  for(let r=0;r<n;r++)word|=Number(mask[r*n+c])<<((r+shift)%n);
+  return word;
+}
+function patterns(c){
+  const candidates=[];
+  if(joint){
+    for(const a of shifts)for(const b of shifts){
+      const word=rotate(data.source_a,c,a)^rotate(data.source_b,c,b);
+      candidates.push({a,b,label:a+' ⊕ '+b,word});
+    }
+  }else{
+    for(const who of ['A','B']){
+      const src=who==='A'?data.source_a:data.source_b;
+      for(const shift of shifts)candidates.push({who,shift,label:who+' +'+shift,word:rotate(src,c,shift)});
+    }
+  }
+  return candidates;
+}
+function infer(keepB){
+  const vertical=new Uint8Array(n*n),matches=[];
+  for(let c=0;c<n;c++){
+    // With both sources available the joint hypothesis is exactly A XOR B.
+    // Withdrawal uses the candidate bank learned without access to B.
+    const bank=new Set(joint&&!keepB?data.fallback[c]:
+      patterns(c).filter(t=>keepB||t.who==='A').map(t=>t.word));
+    if(!joint)for(const mask of data.earlier){
+      for(const shift of shifts)bank.add(rotate(mask,c,shift));
+    }
+    let observed=0,known=0;
+    for(let r=0;r<n;r++){
+      const i=r*n+c;
+      if(data.check[i]==='1'){
+        known|=1<<r;
+        observed|=Number(data.relation[i])<<r;
+      }
+    }
+    let best=0,score=n+1,agree=0;
+    for(const word of bank){
+      let difference=(word^observed)&known,misses=0;
+      while(difference){difference&=difference-1;misses++}
+      if(!misses)agree++;
+      if(misses<score||(misses===score&&word<best)){best=word;score=misses}
+    }
+    const relation=(best&~known)|observed;
+    for(let r=0;r<n;r++){
+      const i=r*n+c;
+      vertical[i]=Number(data.horizontal[i])^((relation>>r)&1);
+    }
+    matches.push(agree);
+  }
+  return {vertical,matches};
+}
+
+// Propose all moves before committing any. Proposals into occupied sites
+// and collisions leave their sources in place. Both axes wrap around.
+function advance(board,command,field){
+  const next=board.slice(),to=new Uint16Array(n*n),hits=new Uint8Array(n*n);
+  for(let i=0;i<board.length;i++)if(board[i]){
+    const d=field[i]?1:-1;
+    const j=command?((Math.floor(i/n)+d+n)%n)*n+i%n:i-i%n+((i%n+d+n)%n);
+    to[i]=j;hits[j]++;
+  }
+  for(let i=0;i<board.length;i++)if(board[i]&&!board[to[i]]&&hits[to[i]]===1){
+    next[i]=0;next[to[i]]=1;
+  }
+  return next;
+}
+function forecast(keepB){
+  const {vertical,matches}=infer(keepB);
+  const fields=[Uint8Array.from(data.horizontal,Number),vertical];
+  let board=Uint8Array.from(data.start,Number);
+  const path=[];
+  for(const bit of data.rows.pair.commands){
+    const cmd=Number(bit);
+    board=advance(board,cmd,fields[cmd]);
+    path.push(board.join(''));
+  }
+  return {matches,path};
+}
+
+const interactive=!!(data.horizontal&&(joint?data.fallback:data.earlier)&&data.rows.pair.commands);
+let keepB=true,trial=null;
+function retest(){
+  // The recorded path enters the comparison only after predicting all moves.
+  trial=forecast(keepB);
+  const withB=keepB?trial.matches:infer(true).matches;
+  const unsupported=trial.matches.filter(k=>k!==1).length;
+  const lost=trial.matches.filter((k,c)=>k!==1&&withB[c]===1).length;
+  trial.errors=trial.path.map((board,i)=>errors(board,data.rows.pair.path[i]));
+  trial.first=trial.errors.findIndex(k=>k>0)+1;
+  $('intervention').hidden=false;
+  $('mode').textContent=keepB?'Forecast with B':'Forecast without B';
+  $('mode').className=keepB?'mint':'amber';
+  $('toggle').textContent=keepB?'Remove B’s rule':'Restore B’s rule';
+  $('toggle').setAttribute('aria-pressed',String(!keepB));
+  $('testCounts').textContent='Over 32 moves · '+trial.errors.reduce((x,y)=>x+y,0).toLocaleString('en-US')+' cell errors';
+  const available=joint?'A combines its own rule with B’s in 16 ways per column.':
+    'A can use B’s rule and '+data.earlier.length+' earlier target map'+(data.earlier.length===1?'':'s')+'.';
+  const remaining=joint?'A can draw on its own rule and any earlier direct measurements.':
+    'Earlier measurements stay in memory.';
+  $('evidence').textContent=(n-unsupported)+' of 24 columns have one matching pattern. '+
+    (keepB?available:lost+' column'+(lost===1?'':'s')+' lost unique support. '+remaining);
+  $('jump').disabled=!trial.first;
+  $('jump').textContent=trial.first?'Jump to first error · move '+trial.first:'No forecast errors';
+}
+function drawTest(){
+  const recorded=frame?data.rows.pair.path[frame-1]:data.start;
+  const simulated=frame?trial.path[frame-1]:data.start;
+  const difference=frame?trial.errors[frame-1]:0;
+  paint($('prediction').getContext('2d'),simulated,recorded);
+  paint($('actual').getContext('2d'),recorded,recorded);
+  $('difference').textContent=difference?cells(difference)+' wrong at move '+frame:'Exact match at move '+frame;
+  $('difference').className=difference?'amber':'mint';
+  $('prediction').setAttribute('aria-label',$('mode').textContent+', '+$('difference').textContent);
+  $('actual').setAttribute('aria-label','Recorded execution, move '+frame);
+  $('testTime').textContent=$('time').textContent;
+  $('testMove').value=String(frame);
+  $('testPlay').textContent=$('play').textContent;
+}
+function render(){
+  ['pair',second,$('compare').value].forEach((key,i)=>draw(i,key));
+  $('move').value=String(frame);
+  $('time').textContent=frame+' / '+steps;
+  $('first').disabled=$('prev').disabled=frame===0;
+  $('last').disabled=$('next').disabled=frame===steps;
+  $('play').textContent=timer!==null?'Pause':frame===steps?'Replay':'Play';
+  if(active===data&&interactive)drawTest();
+  const other=$('compare').value;
+  const report=key=>active.rows[key].errors===null?'no plan':active.rows[key].errors===0?'solved':cells(active.rows[key].errors)+' off';
+  $('result').textContent='At move 32 · together '+report('pair')+' · '+names[second]+' '+report(second)+' · '+names[other]+' '+report(other)+'.';
+}
+function pause(){
+  if(timer!==null)clearInterval(timer);
+  timer=null;
+}
+function seek(value){pause();frame=Math.max(0,Math.min(steps,value));render()}
+function play(){
+  if(timer!==null){seek(frame);return}
+  if(frame===steps)frame=0;
+  timer=setInterval(()=>{frame++;if(frame===steps)pause();render()},Number($('speed').value));
+  render();
+}
+$('first').onclick=()=>seek(0);
+$('prev').onclick=()=>seek(frame-1);
+$('play').onclick=play;
+$('next').onclick=()=>seek(frame+1);
+$('last').onclick=()=>seek(steps);
+$('compare').onchange=render;
+$('move').oninput=()=>seek(Number($('move').value));
+$('speed').onchange=()=>{if(timer!==null){pause();play()}};
+document.addEventListener('keydown',event=>{
+  if(event.altKey||event.metaKey||event.ctrlKey||['INPUT','SELECT'].includes(event.target.tagName))return;
+  if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
+    event.preventDefault();seek(frame+(event.key==='ArrowLeft'?-1:1));
+  }
+});
+
+function inspect(c){
+  const checks=[];
+  for(let row=0;row<n;row++)if(data.check[row*n+c]==='1')checks.push(row);
+  const observed=checks.map(r=>data.relation[r*n+c]);
+  const candidates=patterns(c).map(item=>{
+    const pred=checks.map(r=>String((item.word>>r)&1));
+    const bad=pred.filter((v,k)=>v!==observed[k]).length;
+    return {...item,pred,bad};
+  });
+  const matches=candidates.filter(t=>!t.bad);
+  return {checks,observed,candidates,matches,winner:matches.length===1?matches[0]:null};
+}
+const columns=Array.from({length:n},(_,c)=>inspect(c));
+const count=peer=>columns.filter(col=>col.winner?.who===peer).length;
+const noMatch=peer=>columns.filter(col=>!col.matches.some(t=>t.who===peer)).length;
+if(joint){
+  $('instructions').textContent='Each column combines both rules. Shift A and B down independently by 0, 6, 12 or 18 rows, wrapping at the bottom. XOR (⊕) gives 1 wherever the shifted bits differ. That result predicts whether the horizontal and vertical directions differ. Select a column to see which of the 16 shift pairs fit the observed bits.';
+  $('keyA').textContent='Same sign';
+  $('keyB').textContent='Opposite signs';
+  const resolved=columns.filter(col=>col.winner).length;
+  $('counts').textContent=resolved+' of 24 columns have one matching shift pair';
+  $('without').textContent='After measuring all horizontal directions, the pair made one vertical check across the board. Rings mark the six bits it revealed in each column. Colors elsewhere show the prediction from the matching shift pair. Orange marks unresolved columns.';
+}else{
+  $('without').textContent='With these same checks, '+noMatch('A')+' columns have no match in A’s original rule alone and '+noMatch('B')+' have no match in B’s.';
+  const left=n-count('A')-count('B');
+  $('counts').textContent=count('A')+' columns from A · '+count('B')+' from B'+(left?' · '+left+' unresolved':'');
+}
+$('column').replaceChildren(...columns.map((_,c)=>{
+  const opt=document.createElement('option');opt.value=String(c);opt.textContent='Column '+(c+1);return opt;
+}));
+function line(values,kind){
+  const group=document.createElement('div');
+  group.className='pattern '+kind;
+  group.setAttribute('role','row');
+  for(const [text,style] of values){
+    const el=document.createElement('span');
+    el.textContent=text;el.className=style;
+    el.setAttribute('role',kind==='head'?'columnheader':'cell');
+    group.appendChild(el);
+  }
+  return group;
+}
+function choose(c){
+  c=Math.max(0,Math.min(n-1,c));
+  const {checks,observed,candidates,matches,winner}=columns[c];
+  $('column').value=String(c);
+  $('back').disabled=c===0;$('forward').disabled=c===n-1;
+  if(winner&&joint){
+    $('selection').textContent='Shifts '+winner.label;
+    $('selection').style.color='var(--mint)';
+    const probe=word=>checks.map(r=>(word>>r)&1).join('');
+    $('explain').textContent='Shift A down '+winner.a+' rows and B down '+winner.b+'. For the six measured sites, A predicts '+probe(rotate(data.source_a,c,winner.a))+' and B predicts '+probe(rotate(data.source_b,c,winner.b))+'. Their XOR is '+observed.join('')+', exactly the measurement.';
+  }else{
+    $('selection').textContent=winner?'Rule '+winner.who+' · shift '+winner.shift:'No unique fit';
+    $('selection').style.color=winner?colors[winner.who]:'#ffb676';
+    $('explain').textContent=winner?
+      'Only rule '+winner.who+(winner.shift?', shifted down '+winner.shift+' rows,':' without a shift')+' agrees on all six measured rows.':
+      matches.length?matches.length+' candidates match these six rows. Another check may distinguish them.':
+        'Every candidate contradicts at least one observed direction. This column needs more evidence.';
+  }
+  const header=line([[joint?'A ⊕ B':'Row',''],...checks.map(r=>[String(r+1),'']),['Errors','']],'head');
+  const obs=line([['Check',''],...observed.map(v=>[v,'']),['—','']],'obs');
+  const options=candidates.map(item=>line([[item.label,''],
+    ...item.pred.map((v,k)=>[v,v===observed[k]?'yes':'no']),[String(item.bad),'']],item===winner?'chosen':''));
+  $('patterns').replaceChildren(header,obs,...options);
+  const canvas=$('map'),ctx=canvas.getContext('2d');
+  ctx.clearRect(0,0,576,576);
+  for(let i=0;i<data.check.length;i++){
+    const [x,y]=xy(i),col=i%n,fit=columns[col].winner;
+    ctx.fillStyle=!fit?'#ffb676':joint?((fit.word>>Math.floor(i/n))&1?colors.B:colors.A):colors[fit.who];
+    ctx.globalAlpha=col===c ? .95 : .42;
+    ctx.fillRect(x+2,y+2,20,20);
+    ctx.globalAlpha=1;
+    if(data.check[i]==='1'){
+      ctx.beginPath();ctx.arc(x+12,y+12,6,0,Math.PI*2);
+      ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.stroke();
+    }
+  }
+  ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.strokeRect(24*c+1.5,1.5,21,573);
+  canvas.setAttribute('aria-label','Sites measured in one vertical check. Column '+(c+1)+' selected. '+$('explain').textContent);
+}
+$('map').onclick=e=>{
+  const rect=$('map').getBoundingClientRect();
+  choose(Math.floor(n*(e.clientX-rect.left)/rect.width));
+};
+$('column').onchange=()=>choose(Number($('column').value));
+$('back').onclick=()=>choose(Number($('column').value)-1);
+$('forward').onclick=()=>choose(Number($('column').value)+1);
+if(interactive){
+  $('toggle').onclick=()=>{pause();keepB=!keepB;retest();render()};
+  $('jump').onclick=()=>seek(trial.first);
+  $('testPlay').onclick=play;
+  $('testMove').oninput=()=>seek(Number($('testMove').value));
+}
+choose(Math.max(0,columns.findIndex(col=>col.winner&&(joint?col.winner.a&&col.winner.b:col.winner.shift))));
+selectCase(0);
+</script>
+</body>
+</html>

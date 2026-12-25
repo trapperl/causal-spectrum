@@ -132,6 +132,64 @@ print(result.observed, result.conflicts, result.replaced)
 
 For several independent layouts, `spectrum_repair.repair_batch(tasks, read, reachable=True)` accepts tuples of `(world, start, goal, steps)`. The callback receives `(task_index, board, command)`. Each task needs its own world. The default shared allowance is the number of initial one-reset requests. Supply `budget` to set a different limit. Missing maps and proven contradictions take priority over sensitivity estimates. Each layout can use up to three resets. Results follow the input order. This mode assumes the whole batch is known up front.
 
+## Share two learned rules
+
+Two copies of the same model each measure a different world. A learns a local rule. B sends one 113-byte packet with its rule. On a new layout the two rules can be shifted independently in each column. Apply them in sequence with XOR. Two changes cancel. A chooses one board to distinguish up to 16 combinations per column, then plans 32 moves.
+
+**Try the [recorded example](../results/spectrum/share/xor/example.json)** from the repository root.
+
+~~~sh
+python binary/spectrum_share_demo.py Shared-Rules.html
+~~~
+
+Open the HTML file. Select **78535002, target 11** in the case selector to see the pair solve a goal both stronger solos missed. All three spent 84 credits over the batch. The pair could afford three additional readings when it detected an unrelated rule. Each solo had one left. The other later win is 78535001, target 10.
+
+Return to the first example, 78535000, target 6. Compare the actual finish side by side, then select **Target only** or **Centralized** on the third board. Press **Remove B’s rule** and **First forecast error**. The page recomputes the forecast locally, keeping the pair's checks and commands fixed. Restore B and replay. The A-alone trial above chose its own checks and commands, with the saved credits available for more measurements. Both stronger solos recovered this goal by keeping tied explanations. The column inspector shows the predictions and the six observed bits used to choose between them.
+
+**Run the two learners separately.** Use empty output folders. Both machines need this checkout, Python 3.12 and NumPy 2.3.5. The benchmark seed selects the same series for the two environment drivers. Neither model receives the seed.
+
+~~~sh
+# Sender B
+python binary/spectrum_share_check.py teach sender --seed 78535000
+# Transfer only sender/rule.csr into an empty receiver/ folder on A.
+# Receiver A
+python binary/spectrum_share_check.py receive receiver --seed 78535000 --xor
+~~~
+
+For one computer, run `mkdir receiver` and `cp sender/rule.csr receiver/` between the two commands. The sender saves its own source in `B.csb`. The receiver saves its source, the received rule and all twelve target memories in `A.csb`. Compare `received.json` with the `pair` entry in the [batch](../results/spectrum/share/xor/batch-78535000.json). The separate receiver cannot count the sender's private storage. The published experiment runs B in another process, charges its CPU time and includes both books.
+
+**Use the [trained memories](../results/spectrum/share/xor/checkpoints.json)** without retraining or opening the hidden world. Run from the repository root with `PYTHONPATH=binary`.
+
+~~~python
+import json
+from pathlib import Path
+import numpy as np
+from spectrum_xor import Station
+
+root = Path("results/spectrum/share/xor")
+saved = json.loads((root / "checkpoints.json").read_text())
+case = json.loads((root / "example.json").read_text())
+a, b = [Station.loads(bytes.fromhex(saved[k])) for k in ("A.csb", "B.csb")]
+packet = b.book.world("source").export_rule()
+assert packet == a.received == bytes.fromhex(saved["rule.csr"])
+start = np.array(list(case["start"]), dtype="u1").reshape(24, 24).astype(bool)
+commands = tuple(map(int, case["rows"]["pair"]["commands"]))
+
+def replay():
+    snapshot, counts = a.recall(case["target"] - 1)
+    forecast = snapshot.forecast(start, commands)
+    return int((counts == 1).sum()), forecast
+
+before, path = replay()
+a.withdraw()
+after, changed = replay()
+print(before, after, int((path != changed).sum()))
+a.offer(packet)
+assert np.array_equal(replay()[1], path)
+~~~
+
+`Station` saves observations, so choose the matching interpreter when reopening a book. Use `spectrum_share.Station` for columns taken from one source, and `spectrum_xor.Station` for columns that compose two. Only directly measured sources can be exported. An unambiguous fit is conditional on the proposed rule family. The [report](../results/spectrum/share/report.md) includes the first test that missed its mark, both cost ledgers, the stronger controls and reproduction instructions.
+
 ## Give the model more time
 
 For a new 32-step task, use `snapshot.guided(...)` with the snapshot and boards from the example above. It accepts 1–32 moves. The first result is the usual width-16 plan. A second request spends the retry allowance only if the first prediction missed. Use the first result alone for a quick decision.
