@@ -1,5 +1,7 @@
 # Pendulum lab · Watch, hear, predict and act
 
+[Milestone 5 · Try the shared double-pendulum and lamp controller](BRIDGE.md) · [Cross-environment transfer results](../results/spectrum/bridge/report.md)
+
 [Roadmap](../ROADMAP.md#capabilities-to-train) · [Trained checkpoint](../results/spectrum/body/model.json) · [Scores](../results/spectrum/body/scores.json) · [Training and evaluation](body_train.py)
 
 **Can a sound help when vision disappears?** A simulated pendulum starts hanging down. A model sees a small image, picks a motor command and tries to balance the weight above the pivot. After a shove, its camera goes dark for ten frames. You can still see the real position in amber and the estimated one in mint.

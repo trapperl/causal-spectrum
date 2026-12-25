@@ -6,6 +6,8 @@
 
 **[Start with the roadmap](ROADMAP.md)** · [Run the local model](binary/SPECTRUM.md) · [Eleven project goals](GOALS.md) · [Research handoff](binary/ROUTES.md)
 
+**[Control a double pendulum and four lights](binary/BRIDGE.md)** · Run `python binary/bridge_build.py Two-Worlds.html` and open the file. Choose **Compare transfer** to watch the shared controller and local practice on the same held-out sessions. [What transferred and what failed](results/spectrum/bridge/report.md).
+
 **[Try the trained pendulum](binary/BODY.md)** · Watch it swing up, shove it while its camera goes dark and compare hearing on and off. See its predicted images and its caption generated one byte at a time. The [capability plan](ROADMAP.md#capabilities-to-train) covers language, vision, sound, chess and video games.
 
 **[CPU comparison](results/spectrum/duel/report.md)** · On 32 new goals, Causal Spectrum solved 30 and the same planner with a trained transformer solved 32. Causal Spectrum used 35.3% less CPU time than the primary transformer run. Only two worlds separated them. Run `python binary/duel.py fresh --html CPU-Comparison.html` to see how their choices differ.

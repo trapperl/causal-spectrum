@@ -1,5 +1,7 @@
 # 059 · One pendulum, one start, four attempts
 
+[Milestone 5 · Try the shared double-pendulum and lamp controller](BRIDGE.md) · [Cross-environment transfer results](../results/spectrum/bridge/report.md)
+
 [Previous results](FREE-RESULTS.md) · [Estimator](LIVING-FIT.md) · [Braking](LIVING-BRAKE.md) · [Planner](FREE-PLAN.md) · [Experiment](living_control.py) · [Movie decoder](living_record.py)
 
 Can the learner acquire the observations it needs from its own motor and sensors, revise its equation after an attempt and recover when the mechanism changes? In 057 and 058 the simulator reset the pendulum to arbitrary poses for identification. Here the only assigned state is hanging at rest at time zero. Every subsequent sample follows a motor command, even after a fall.

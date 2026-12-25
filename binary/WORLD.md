@@ -1,5 +1,7 @@
 # 010 · A world model you can use on its own or with another model
 
+[Milestone 5 · Try the shared double-pendulum and lamp controller](BRIDGE.md) · [Cross-environment transfer results](../results/spectrum/bridge/report.md)
+
 The model answers a concrete question. Given the current lamps, the switch settings and a button, what will the lamps do next? You can feed the answer back into it, search possible actions, or use its forecasts as features for another model.
 
 In [009](MACHINE.md) each button's effect depended only on the switches. Here it may also depend on the current lamps. The order of actions can matter. Each new world gets a new model trained from scratch. No rule identifiers, layout parameters, future observations, pretrained weights or previous study checkpoints enter the fit.

@@ -4,13 +4,15 @@
 
 [Run the first integrated model](binary/SPECTRUM.md) · [See the saved demonstration](results/spectrum/demo.json) · [Review prior evidence](binary/ROUTES.md)
 
-**Try a trained model now.** [Pendulum lab](binary/BODY.md) connects vision, sound, next-byte captions, image prediction and control in one simulation. Knock it off balance and turn hearing off. This previews milestone 5. The pendulum and board planners still have separate implementations. Sharing one trained representation across environments remains open.
+**Try [One controller, two worlds](binary/BRIDGE.md).** Swing up a double pendulum, shove it, change a four-light goal and replay the same session with and without experience from the other machine. The [single-link lab](binary/BODY.md) still covers vision, sound, next-byte captions and image prediction.
 
 **[Milestone 3 result](results/spectrum/duel/report.md)** · On 32 fresh 32-move goals, Causal Spectrum reached 30 and the planner with a trained transformer reached 32. The fixed integer planner used 35.3% less CPU time than the primary neural run. The two-world accuracy gap was inconclusive. The comparison holds the motion model and search machinery fixed.
 
 **Milestone 4 · Step 4 tested with limits.** [Replay two models sharing a rule](binary/SPECTRUM.md#share-two-learned-rules). On [60 new 32-move goals](results/spectrum/share/report.md), the pair reached 46. Improved solos reached 45 and 43. Learning only on new layouts reached 44. One learner with both histories tied at 46. The pair won twice against every solo by saving enough readings to measure a later layout when its borrowed rule failed.
 
-**Next committed build · Milestone 5.** Connect the [pendulum](binary/BODY.md) and [button-and-lamp system](binary/WORLD.md) to the same model interface. Replay a recorded session, change the goal without editing the planner and measure decisions on unseen sessions. Keep the earlier tasks as regression tests.
+**Milestone 5 · Shared control tested.** When a fault had been seen only on the other machine, the [adaptive controller](results/spectrum/bridge/report.md) settled 148/512 swings versus 6 with repeated local practice. It reached 14,468/16,384 lamp goals versus 13,229. A model given all four fault patterns locally reached 174 and 14,474. The shared skill is estimating whether commands will reverse. Each machine still has its own learned dynamics.
+
+**Next in milestone 5.** Bring the camera and sound from the single-link lab to the two-link controller. Test recovery after a shove with missing or misleading sensor readings against direct angle and rate feedback. Keep the two-machine comparison and familiar-task losses visible.
 
 ## Build order
 
@@ -31,7 +33,7 @@
 2. **Test retention and recovery · [Tested with limits](binary/OPPONENTS.md).** Before any new practice after reload, White averaged 256.7/312 against A. On the first commitment back to A, all 307 original wins and every move returned in each run. B and C retained every earlier win on clean returns. Under noisy practice four changes were missed and four duplicate memories opened. Keep that test for future improvements.
 3. **Repair borrowed rules · [Tested with limits](results/spectrum/repair/report.md).** At the original 42-reset budget the planner reached 42/60, retaining all 38 earlier successes. On the fresh batch the number of goals with every step predicted correctly improved from 31 to 34 at equal observation cost. All six completed replacements were correct, but 17 faulty imports escaped direct rejection. Keep the regression on 67415056, the missed faults and the [CPU comparison](results/spectrum/duel/report.md) as checks.
 4. **Demonstrate the two-computer goal · [Tested with limits](results/spectrum/share/report.md).** B sent A 113 bytes between processes. The first study produced zero qualifying combinations. The second produced 20, all recovered by stronger solos that retained tied explanations. In batch 78535002, goal 11, the pair and both improved solos spent 84 credits each. Only the pair among those three had enough readings left to learn the unrelated law in full and reach the goal. Keep the two false transfers and the centralized tie visible. Exclusive success from composition alone remains open.
-5. **Connect a second environment · Next.** Use one observation, action, goal and replay interface for the pendulum and buttons. Keep separate trained baselines. Show how a new observation changes an action, measure transfer on held-out sessions and check retention after switching back.
+5. **Connect a second environment · [Tested with limits](binary/BRIDGE.md).** One trained predictor and action selector can control the two-link rig and lamps. Replaying 260 motor commands and 64 presses after switching and restarting reproduced every decision. Pooled practice failed on changed timing. Separate memories helped on unfamiliar timing, with seven fewer swings and 157 fewer lamp goals on familiar patterns versus repeated local practice. Preserve [both scorecards](results/spectrum/bridge/report.md). Next, test the two-link perception and recovery capability below.
 
 ## Capabilities to train
 
@@ -39,7 +41,7 @@ A world model predicts the consequences of actions. Recognizing a dog, generatin
 
 | Capability | What we have | What to put in the user's hands |
 |---|---|---|
-| **See, hear and act** | [Two-link control](binary/LIVING.md) and [sound memory](binary/SENSES.md). The new single-link lab shares a pose and velocity estimate between its outputs. | Transfer from the simple rig to the two-link one. Hide the camera, vary the load and microphone position and test recovery with missing or misleading evidence. |
+| **See, hear and act** | [Two-link control](binary/LIVING.md) and [sound memory](binary/SENSES.md). The single-link lab shares a motion estimate. [The two-machine lab](binary/BRIDGE.md) shares a predictor of command reliability. | Transfer from the simple rig to the two-link one. Hide the camera, vary the load and microphone position and test recovery with missing or misleading evidence. |
 | **Read and write** | [Next-byte prediction](results/074-byte-text/report.md) on project text and a [mixture of context lengths](results/087-adaptive-confidence/report.md). The lab has ten possible captions. | Type a prompt and see completions. Hold out whole documents from several sources, score bits per byte and compare against a trained transformer at equal information and CPU limits. Test whether text instructions change actions correctly. |
 | **Recognize and generate images** | [Digit recognition](results/073-byte-digits/report.md) and a learned 48×48 future-frame decoder. | Recognize a dog in a new photo among other classes, including an unknown option. Generate an image from a request and change one attribute while preserving the rest. Measure label accuracy and whether held-out requests are followed. |
 | **Learn chess by watching** | [Rook practice](binary/PRACTICE-CHESS.md) trains both sides in a restricted endgame. White can [infer a scripted defender's style](binary/OPPONENTS.md) from moves while playing. Learning from human records and video remains open. | Replay a held-out game. Ask for the next move and resulting board. Measure illegal predictions **before** a rules check. Let it play complete games against fixed opponents. Compare imitation alone with added search and self-play. Split by games and players, report repeated openings. |
@@ -65,7 +67,7 @@ A **causal world model with memory and a planner**. Give it an observation, the 
 
 Imagine a machine with unfamiliar buttons and lights. Ask the model to turn on two lights and leave a third off. It should test buttons, work out which effects depend on order, predict the sequence and try it. On another machine it should test which rules still apply. When it returns to the first machine it should remember how that one worked.
 
-We want the same learning and planning machinery to serve different environments, with replaceable skills and compact, inspectable memory. A language interface could translate a request into a goal. The core test is what the model can learn, predict and accomplish. The integrated memory and planner currently handle one family of binary boards. The button example is a future test.
+We want the same learning and planning machinery to serve different environments, with replaceable skills and compact, inspectable memory. A language interface could translate a request into a goal. The core test is what the model can learn, predict and accomplish. The board planner remains separate. The [two-machine controller](binary/BRIDGE.md) handles a fixed swing trajectory and editable two-press goals. It still needs the clean calibration interface, the command pairing and separate sensor adapters.
 
 ## What we should be able to show someone
 
