@@ -1,6 +1,52 @@
 # Can thousands of practice games teach a better way through Hangar?
 
-**Yes. After 42,480 practice games, the self-play champion finished 379 of 500 new games (76%). The human's original buttons finished 93 (19%).** The project owner proposed this experiment. It is separate from the numbered requests.
+**Yes. After 158,400 practice games, the self-play champion finished 490 of 500 new games (98%). The human's original buttons finished 95 (19%).** The project owner proposed this experiment. It is separate from the numbered requests.
+
+Practice ran in two legs. Each champion had its own final test on 500 starts never used before.
+
+| Final test | Original buttons | First champion | Second champion |
+|---|---:|---:|---:|
+| After 42,480 games | 93 of 500 | 379 of 500 | not made yet |
+| **After 158,400 games** | 95 of 500 | 361 of 500 | **490 of 500** |
+
+## Second leg
+
+The second leg continued from the first champion for 115,920 more games in 40 minutes, using the same method with 400 finalist starts per round and up to 28 games at a time.
+
+- The second champion won 138 starts that the first lost and lost 9 that the first won. A 95% interval for its exit rate is 96.4% to 98.9%.
+- In all ten misses the player was alive but had not exited when the buttons ran out. The plan is 538 decisions long.
+- The first champion scored 76% in its own test and 72% here. That is ordinary variation between sets of starts.
+- **It is still a fixed list of buttons and does not see or hear.** It was trained and tested only on E1M1 at skill 1.
+- With ten misses in 500, this setting leaves little room to show the value of looking. A higher skill or an unseen level would be a more useful test of a player that reacts.
+- Practice starts ran from 15120000 and the final test used 15310001 to 15310500. Details are in [second-leg.json](second-leg.json).
+
+| Round | Games in this leg | Champion, of 400 | Best challenger, of 400 | Replaced |
+|---:|---:|---:|---:|---|
+| 1 | 5,520 | 294 | 333 | Yes |
+| 2 | 11,040 | 333 | 336 | Yes |
+| 3 | 16,560 | 353 | 364 | Yes |
+| 4 | 22,080 | 354 | 356 | Yes |
+| 5 | 27,600 | 345 | 360 | Yes |
+| 6 | 33,120 | 357 | 368 | Yes |
+| 7 | 38,640 | 353 | 376 | Yes |
+| 8 | 44,160 | 365 | 373 | Yes |
+| 9 | 49,680 | 364 | 372 | Yes |
+| 10 | 55,200 | 369 | 372 | Yes |
+| 11 | 60,720 | 369 | 371 | Yes |
+| 12 | 66,240 | 368 | 373 | Yes |
+| 13 | 71,760 | 368 | 367 | No |
+| 14 | 77,280 | 368 | 376 | Yes |
+| 15 | 82,800 | 374 | 378 | Yes |
+| 16 | 88,320 | 368 | 383 | Yes |
+| 17 | 93,840 | 383 | 384 | Yes |
+| 18 | 99,360 | 386 | 386 | No |
+| 19 | 104,880 | 381 | 386 | Yes |
+| 20 | 110,400 | 383 | 389 | Yes |
+| 21 | 115,920 | 385 | 390 | Yes |
+
+# First leg
+
+Everything below describes the first champion, which experiment 144 builds on.
 
 [Summary](summary.json) · [Self-play](../../binary/doom/selfplay.py) · [Parallel games](../../binary/doom/pool.py) · [Scoring](../../binary/doom/selfplay_final.py) · [Tests](../../binary/doom/test_selfplay.py)
 
@@ -62,4 +108,4 @@ The challenger column is the best of three, so it runs a little high. The final 
 
 ## Limits
 
-One map, one difficulty and one starting demonstration. The set of possible edits was chosen by hand. One practice run was made, so how much results vary between runs is unknown.
+One map, one difficulty and one starting demonstration. The set of possible edits was chosen by hand. Both legs form a single line of practice, so how much results vary between separate runs is unknown.
