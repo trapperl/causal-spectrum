@@ -284,7 +284,7 @@ tbody tr:first-child *{color:var(--mint)}
     <thead><tr><th scope="col">Controller</th><th scope="col">Real<br>shove</th><th scope="col">Fake<br>knock</th><th scope="col">Exact<br>copy</th><th scope="col">Missed<br>shoves</th><th scope="col">False<br>alarms</th></tr></thead>
     <tbody id="rows"></tbody>
   </table>
-  <p>The first two controllers use the same estimate of the new tip mass. A miss means no sound correction on a real shove. A false alarm means a correction on a fake knock from the other source. Direct feedback keeps its sensors on. Muted and direct controls do not use sound.</p>
+  <p>The first two controllers use the same estimate of how the new weight affects motion. A miss means no sound correction on a real shove. A false alarm means a correction on a fake knock from the other source. Direct feedback keeps its sensors on. Muted and direct controls do not use sound.</p>
   <p id="copies"></p>
   <p id="recall"></p>
   <p>All three replays use the first tested start. The diagram shows nominal horizontal positions in meters and the two microphone channels. Drag the timeline back to see the start of the upright hold. A stopped controller stays at its last recorded pose. Link tilt and pose error each show the larger of the two absolute link readings.</p>

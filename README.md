@@ -6,6 +6,8 @@
 
 **[Start with the roadmap](ROADMAP.md)** · [Run the local model](binary/SPECTRUM.md) · [Eleven project goals](GOALS.md) · [Research handoff](binary/ROUTES.md)
 
+**[Would you trust this knock?](binary/LISTEN.md)** · Run `python binary/listen_build.py Listening-Lab.html`. Listen to a real shove, a decoy speaker and an exact copy. With the camera off, the controller [held 183/192 shoves and 191/192 speaker decoys](results/spectrum/listen/report.md). An identical recording still fooled it.
+
 **[What changed in the double pendulum?](binary/IDENTIFY.md)** · Run `python binary/identify_build.py Diagnostic-Lab.html` and open the file. Watch a friction change fool the original controller. The new one recovered all seven lost holds and [handled 192/192 new changes](results/spectrum/identify/report.md) to the motor, friction or weight at the tip.
 
 **[Reverse gravity without warning](binary/GRAVITY.md)** · Run `python binary/gravity_build.py Gravity-Lab.html` and open the file. Compare a controller that updates its estimate to one that keeps the original setting. The adaptive controller noticed the reversal in a median 140 ms and [handled 128/128 returns and shoves](results/spectrum/gravity/report.md).

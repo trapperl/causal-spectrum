@@ -4,6 +4,8 @@
 
 When joint friction changed in [Gravity Lab](GRAVITY.md), the controller could name the cause but only knew how to compensate gravity. It adjusted the wrong setting on 34 of 128 starts and lost seven holds. This version can change its prediction and control for gravity, motor strength, joint drag or the load at the tip. It keeps the original ordinary-gravity checkpoint intact.
 
+[Listening Lab](LISTEN.md) uses these same learned payload corrections with moved microphones, a camera blackout and three types of knocks.
+
 ## Try the recorded comparisons
 
 From the project root, package the five saved pairs using Python 3.12. Open the HTML file in a browser. It runs offline and does not use your camera or microphone.
