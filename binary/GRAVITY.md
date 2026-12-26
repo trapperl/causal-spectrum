@@ -1,6 +1,6 @@
 # Gravity Lab · Notice a change and remember the old rule
 
-[Roadmap](../ROADMAP.md#the-next-build-in-order) · [Scored results](../results/spectrum/gravity/report.md) · [Frozen test](GRAVITY-PROTOCOL.md) · [Original checkpoint](../results/spectrum/av/model.json)
+[Roadmap](../ROADMAP.md#the-next-build-in-order) · [Scored results](../results/spectrum/gravity/report.md) · [Frozen test](GRAVITY-PROTOCOL.md) · [Original checkpoint](../results/spectrum/av/model.json) · [Follow-up on the seven friction failures](IDENTIFY.md)
 
 The camera stays on. After the double pendulum swings up, gravity silently reverses, returns to normal and a shove hits the rig. No one tells the controller when. The goal stays fixed above the shoulder. Can the model distinguish a change in the world from a mistake in its own prediction?
 

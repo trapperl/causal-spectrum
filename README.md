@@ -6,6 +6,8 @@
 
 **[Start with the roadmap](ROADMAP.md)** · [Run the local model](binary/SPECTRUM.md) · [Eleven project goals](GOALS.md) · [Research handoff](binary/ROUTES.md)
 
+**[What changed in the double pendulum?](binary/IDENTIFY.md)** · Run `python binary/identify_build.py Diagnostic-Lab.html` and open the file. Watch a friction change fool the original controller. The new one recovered all seven lost holds and [handled 192/192 new changes](results/spectrum/identify/report.md) to the motor, friction or weight at the tip.
+
 **[Reverse gravity without warning](binary/GRAVITY.md)** · Run `python binary/gravity_build.py Gravity-Lab.html` and open the file. Compare a controller that updates its estimate to one that keeps the original setting. The adaptive controller noticed the reversal in a median 140 ms and [handled 128/128 returns and shoves](results/spectrum/gravity/report.md).
 
 **[Balance with the camera off](binary/AV.md)** · Run `python binary/av_build.py Blackout-Lab.html`. Inspect the shove, mute the microphones and replay it. With 0.4 seconds of missing images the double pendulum held in [256/256 trials with stereo and 0/256 muted](results/spectrum/av/report.md). The knock comes from simulated directional strikers.
