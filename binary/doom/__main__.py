@@ -29,6 +29,8 @@ def arguments(argv):
                       or os.environ.get("DOOM_IWAD") or "runs/doom/doom.wad")
     live.add_argument("--skill", type=int, choices=range(1, 6), default=1)
     live.add_argument("--seed", type=int, default=13901000)
+    live.add_argument("--legacy-skip", action="store_true",
+                      help="batch four tics per engine call as in 139")
     commands.add_parser("smoke", parents=[live], help="verify IWAD, controls, frames and PCM")
     convert = commands.add_parser("import-stream", help="convert an existing record.py training session")
     convert.add_argument("source", type=Path)
@@ -99,7 +101,8 @@ def main(argv=None):
     human = args.command == "record"
     visible = human or getattr(args, "visible", False)
     start = time.monotonic()
-    with Engine(args.iwad, skill=args.skill, visible=visible, human=human) as engine:
+    with Engine(args.iwad, skill=args.skill, visible=visible, human=human,
+                legacy_skip=args.legacy_skip) as engine:
         if args.command == "smoke":
             print(encode(smoke(engine, args.seed)))
             return

@@ -79,6 +79,8 @@ class HangarTests(unittest.TestCase):
             g.set_mode.assert_called_once_with(self.vzd.Mode.PLAYER)
             g.set_episode_timeout.assert_called_once_with(21000)
             g.set_automap_buffer_enabled.assert_called_once_with(False)
+            g.set_labels_buffer_enabled.assert_called_once_with(False)
+            g.set_depth_buffer_enabled.assert_called_once_with(False)
             g.set_available_game_variables.assert_called_once_with([])
             g.set_audio_buffer_size.assert_called_once_with(4)
             g.set_audio_sampling_rate.assert_called_once_with(self.vzd.SamplingRate.SR_22050)
@@ -92,7 +94,11 @@ class HangarTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 engine.step(("UNAVAILABLE",))
             obs, actual, status = engine.step(("TURN_LEFT", "ATTACK"))
-            g.make_action.assert_called_once_with([True, False, True], 4)
+            self.assertEqual(g.make_action.call_args_list, [call([True, False, True], 1)] * 4)
+            self.assertEqual(g.get_state.call_count, 2)  # reset and the decision boundary
+            g.get_game_variable.assert_not_called()
+            g.is_player_dead.assert_not_called()
+            g.is_episode_timeout_reached.assert_not_called()
             self.assertEqual(actual, ("ATTACK", "TURN_LEFT"))
             self.assertEqual(status, "playing")
             self.assertEqual((rgb.max(), pcm.min()), (0, 0))
@@ -100,16 +106,53 @@ class HangarTests(unittest.TestCase):
         g.close.assert_called_once()
         self.assertFalse(ini.exists())
 
+    def test_terminal_interrupts_held_action_and_reports_actual_buttons(self):
+        g = self.game
+        with Engine(self.path) as engine:
+            for tic, status, reward in ((1, "death", 0), (2, "timeout", 0),
+                                        (3, "exit", 1), (4, "ambiguous", 0)):
+                with self.subTest(tic=tic):
+                    g.reset_mock()
+                    engine.reset(73)
+                    g.is_episode_finished.side_effect = [False] * (tic - 1) + [True]
+                    g.get_last_reward.side_effect = [0] * (tic - 1) + [reward]
+                    g.is_player_dead.return_value = status == "death"
+                    g.is_episode_timeout_reached.return_value = status == "timeout"
+                    # The engine reports different controls from those requested.
+                    self.assertEqual(engine.step(("USE",)), (None, ("ATTACK", "TURN_LEFT"), status))
+                    self.assertEqual(g.make_action.call_args_list, [call([False, True, False], 1)] * tic)
+                    g.get_last_action.assert_called_once()
+                    g.get_state.assert_called_once()
+                    with self.assertRaises(RuntimeError):
+                        engine.step(())
+
+    def test_mid_decision_reward_cannot_be_hidden_by_later_tics(self):
+        g = self.game
+        with Engine(self.path) as engine:
+            engine.reset(73)
+            g.get_last_reward.side_effect = [0, 1, -1, 0]
+            with self.assertRaisesRegex(RuntimeError, "Unexpected reward"):
+                engine.step(())
+            self.assertEqual(g.make_action.call_count, 2)
+            with self.assertRaisesRegex(RuntimeError, "reset"):
+                engine.step(())
+
+    def test_legacy_timing_for_139(self):
+        with Engine(self.path, legacy_skip=True) as engine:
+            engine.reset(73)
+            engine.step(("ATTACK",))
+            self.game.make_action.assert_called_once_with([True, False, False], 4)
+
     def test_human_reads_actual_action_and_terminal_has_no_frame(self):
         g = self.game
         with Engine(self.path, human=True) as engine:
             g.set_mode.assert_called_once_with(self.vzd.Mode.SPECTATOR)
             g.set_window_visible.assert_called_once_with(True)
             engine.reset(73)
-            g.is_episode_finished.return_value = True
-            g.get_last_reward.return_value = 1
+            g.is_episode_finished.side_effect = [False, True]
+            g.get_last_reward.side_effect = [0, 1]
             self.assertEqual(engine.step(("USE",)), (None, ("ATTACK", "TURN_LEFT"), "exit"))
-            g.advance_action.assert_called_once_with(4)
+            self.assertEqual(g.advance_action.call_args_list, [call(1)] * 2)
             g.make_action.assert_not_called()
             g.get_state.assert_called_once()
             with self.assertRaises(RuntimeError):

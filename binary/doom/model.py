@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from random import Random
 
 from .features import Encoder
+from .navigation import Navigator, Route
 from .stream import packets
 from .tree import Tree
 
@@ -120,12 +121,13 @@ def slow_forecasts(episodes, ids):
 
 
 class Model:
-    def __init__(self, tree, actions, edges, options, stats, slow):
+    def __init__(self, tree, actions, edges, options, stats, slow, route=None):
         self.tree, self.actions, self.edges = tree, actions, edges
         self.options, self.stats = options, stats
         self.ids = {a: i for i, a in enumerate(actions)}
         self.distance = distances(edges)
         self.slow = slow
+        self.route = route
 
     @classmethod
     def fit(cls, episodes, options, merge=False):
@@ -166,19 +168,23 @@ class Model:
         return cls(tree, actions, dict(edges), dict(options), stats, slow)
 
     def to_dict(self):
-        return dict(format="hangar-1", tree=self.tree.to_dict(), actions=self.actions,
+        data = dict(format="hangar-1", tree=self.tree.to_dict(), actions=self.actions,
                     slow=[[s, a, v] for (s, a), v in sorted(self.slow.items())],
                     edges=[[s, a, dict(c)] for (s, a), c in sorted(self.edges.items())],
                     options=self.options, stats=self.stats)
+        if self.route is not None:
+            data.update(format="hangar-2", route=self.route.to_dict())
+        return data
 
     @classmethod
     def from_dict(cls, data):
-        if data["format"] != "hangar-1":
+        if data["format"] not in ("hangar-1", "hangar-2"):
             raise ValueError("Unsupported checkpoint")
         return cls(Tree.from_dict(data["tree"]), [tuple(a) for a in data["actions"]],
                    {(s, a): Counter(c) for s, a, c in data["edges"]},
                    data["options"], data["stats"],
-                   {(s, a): v for s, a, v in data["slow"]})
+                   {(s, a): v for s, a, v in data["slow"]},
+                   Route(**data["route"]) if data["format"] == "hangar-2" else None)
 
 
 def bit_count(hist, bit):
@@ -225,6 +231,10 @@ class Controller:
     def __init__(self, model, options, seed, mode="model"):
         self.model, self.mode = model, mode
         self.encoder = Encoder(**options)
+        self.navigator = None
+        if (mode == "model" and model is not None and model.route is not None
+                and self.encoder.slow and self.encoder.vision == "grid"):
+            self.navigator = Navigator(model.route)
         self.rng = Random(seed)
         self.visits, self.attempts = Counter(), Counter()
         self.stuck = self.index = 0
@@ -234,6 +244,8 @@ class Controller:
         self.previous = ()
 
     def observe(self, obs, previous):
+        if self.navigator is not None:
+            self.navigator.observe(obs[0], previous)
         row = self.encoder.push(*obs, previous)
         view = view_key(self.encoder)
         self.previous = previous
@@ -277,7 +289,9 @@ class Controller:
             return model.actions[a], dict(policy="imitate", node=node)
         # Each action has its own conditional histogram. The landmark graph
         # supplies supported one-step alternatives even when the leaf is sparse.
-        distance = model.distance.get(view)
+        # With sequence memory, the old coarse graph can suggest exploration
+        # but cannot grant a second exit bonus to a rejected route link.
+        distance = model.distance.get(view) if self.navigator is None else None
         candidates = set(counts)
         if self.encoder.slow:
             candidates.update(i for i in range(len(model.actions)) if (view, i) in model.edges)
@@ -321,6 +335,13 @@ class Controller:
         policy = "forecast"
         if self.encoder.slow and (self.index % 8 == 1 or self.stuck >= 2):
             self.goal = action
+        if self.navigator is not None:
+            repeated = self.visits[view] > 12 and self.attempts[view, action] >= 5
+            action, trace = self.navigator.choose(action, repeated, self.rng)
+            trace.update(view=view, cue=self.encoder.cue)
+            if trace["policy"] == "forecast":
+                trace.update(node=node, backed_off=fallback, top=ranked[:2])
+            return action, trace
         if self.stuck >= 3 or (self.encoder.slow and self.visits[view] > 12 and
                                self.attempts[view, action] >= 5 and not best["toward_exit"]):
             action, policy = self.probe(), "recovery"
@@ -330,6 +351,12 @@ class Controller:
 
 def caption(action, trace):
     name = " + ".join(action) or "WAIT"
+    if trace["policy"] == "route":
+        evidence = ("Expected view confirmed" if trace["prediction"] == "hit"
+                    else "Matched a recorded view")
+        return f"{evidence} at step {trace['route_step'] + 1}. {name}."
+    if trace["policy"] == "recovery" and "remaining" in trace:
+        return f"Recovering after {trace['reason']}. {name}. {trace['remaining']} more moves."
     if trace["policy"] != "forecast":
         return f"{trace['policy']}: {name}"
     best = trace["top"][0]

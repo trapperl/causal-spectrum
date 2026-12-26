@@ -1,5 +1,7 @@
 # 139 · Learn from the original Doom E1M1 map
 
+**Next study** · [140 · Can the player follow one human exit and recover from a wrong turn?](HANGAR140.md) The adapter now steps each tic individually to match the human recorder. Add `--legacy-skip` to reproduce the original four-tic batch behavior.
+
 [Roadmap](../../ROADMAP.md) · [Training loop](experiment.py) · [Integer policy](model.py) · [Sensor encoder](features.py) · [Tree](tree.py) · [Game adapter](engine.py)
 
 **First experiment.** Can one CPU model learn how the view and stereo sound change after a button press, choose buttons from those forecasts and reproduce its decisions from a recording? The game is Hangar, the first map of the original Doom campaign, running in ViZDoom's ZDoom-based engine. Skill 1 is the starting point. Keep E1M2 unseen for a later transfer study.

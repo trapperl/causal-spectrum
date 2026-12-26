@@ -6,6 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 
@@ -86,6 +87,7 @@ class ExperimentTests(unittest.TestCase):
                 self.assertEqual(s["status"], "exit" if seed % 2 else "death")
                 path = folder / "test" / s["arm"] / f"{s['mode']}-{seed}.av.gz"
                 self.assertEqual(stream.header(path)["options"]["audio"], s["arm"] != "muted")
+                self.assertNotIn("prefix", stream.header(path))
                 self.assertEqual(stream.digest(path), s["recording_sha256"])
         model = experiment.load_checkpoint(checkpoint, FakeEngine.wad_sha256)
         with self.assertRaises(ValueError):
@@ -95,6 +97,71 @@ class ExperimentTests(unittest.TestCase):
         trace.write_text("{}\n", encoding="utf-8")
         with self.assertRaises(ValueError):
             experiment.audit(path, model)
+
+    def test_forced_start_observes_actual_controls_without_choosing(self):
+        events = []
+
+        class Tracked(experiment.Controller):
+            def observe(self, obs, previous):
+                events.append(("observe", int(obs[0][0, 0, 0]), previous))
+                return super().observe(obs, previous)
+
+            def choose(self, obs, previous):
+                events.append(("choose", int(obs[0][0, 0, 0]), previous))
+                return super().choose(obs, previous)
+
+        path = self.folder / "probe.av.gz"
+        prefix = (experiment.LEFT, ("USE", "ATTACK"))
+        expected = [("observe", 1, ()), ("observe", 71, experiment.LEFT),
+                    ("choose", 141, ("ATTACK", "USE")), ("observe", 141, ("ATTACK", "USE"))]
+        with patch.object(experiment, "Controller", Tracked):
+            result = experiment.capture(FakeEngine(), path, 1, 3, "probe", None, {}, prefix=prefix)
+            self.assertEqual(events, expected)
+            self.assertEqual(result["policy"], {"prefix": 2, "probe": 1})
+            self.assertEqual((result["steps"], result["status"]), (3, "cut"))
+            events.clear()
+            self.assertEqual(experiment.audit(path, None), 3)
+            self.assertEqual(events, expected)
+        info = stream.header(path)
+        self.assertEqual(info["prefix"], [list(experiment.LEFT), ["ATTACK", "USE"]])
+        info["prefix"][0] = []
+        with patch.object(experiment, "header", return_value=info):
+            with self.assertRaisesRegex(ValueError, "mismatch at tic 7"):
+                experiment.audit(path, None)
+
+    def test_repeat_starts_after_shared_prefix_and_audits_against_demo(self):
+        path = self.folder / "repeat.av.gz"
+        prefix = (experiment.LEFT, ())
+        demo = (experiment.GO, experiment.USE)
+        result = experiment.capture(FakeEngine(), path, 1, 5, "repeat", None, {},
+                                    repeat=demo, prefix=prefix)
+        self.assertEqual(result["policy"], {"prefix": 2, "repeat": 3})
+        self.assertEqual(tuple(row[2] for row in stream.packets(path)), prefix + demo + ((),))
+        self.assertEqual(experiment.audit(path, None, repeat=demo), 5)
+        with self.assertRaisesRegex(ValueError, "original button sequence"):
+            experiment.audit(path, None)
+        with self.assertRaisesRegex(ValueError, "mismatch at tic 15"):
+            experiment.audit(path, None, repeat=demo[::-1])
+
+    def test_prefix_respects_cap_and_terminal_even_before_first_choice(self):
+        for cap, steps, status in ((2, 2, "cut"), (15, 12, "death")):
+            path = self.folder / f"short-{cap}.av.gz"
+            result = experiment.capture(FakeEngine(), path, 2, cap, "probe", None, {},
+                                        prefix=(experiment.GO,) * 13)
+            self.assertEqual(result["policy"], {"prefix": steps})
+            self.assertEqual(result["status"], status)
+            self.assertEqual(experiment.audit(path, None), steps)
+
+    def test_invalid_forced_runs_fail_before_reset(self):
+        engine = FakeEngine()
+        path = self.folder / "invalid.av.gz"
+        for mode, length, reason in (("human", 1, "spectator"), ("repeat", 1, "original"),
+                                     ("probe", 500, "header limit")):
+            with self.subTest(mode=mode), self.assertRaisesRegex(ValueError, reason):
+                experiment.capture(engine, path, 1, 500, mode, None, {},
+                                   prefix=(experiment.GO,) * length)
+        self.assertEqual(engine.resets, [])
+        self.assertFalse(path.exists())
 
     def test_interrupt_training_then_evaluation_and_resume(self):
         uninterrupted = self.pilot(FakeEngine(), "baseline", episodes=1)

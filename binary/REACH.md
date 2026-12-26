@@ -1,6 +1,6 @@
 # Causal Spectrum · CPU experiments 096–100
 
-**[139 · Original Doom, E1M1](doom/README.md)** · The CPU pilot records pixels, stereo and controls, learns integer forecasts and tests frozen play on Hangar. [Connect Four results](../results/spectrum/equiv/report.md) followed the chess handoff. A run request or a passing software test does not establish a level win.
+**[140 · Following a demonstrated exit on Hangar](doom/HANGAR140.md)** · Test visual sequences, feedback on predicted moves and recovery against the [139 player](doom/README.md) and fixed playback. [Connect Four results](../results/spectrum/equiv/report.md) followed the chess handoff. A run request or a passing software test does not establish a level win.
 
 [Project goals and evidence](../GOALS.md) · [Current research handoff](ROUTES.md) · [126 results](../results/126-inquiry/report.md) · [128 results](../results/128-hybrid/report.md) · [129 results](../results/129-rank/report.md) · [130 CPU results](../results/130-forest/report.md) · [131 results](../results/131-bridge/report.md) · [132 results](../results/132-cross/report.md) · [133 CPU results](../results/133-influence/report.md) · [134 CPU results](../results/134-adaptive/report.md) · [135 CPU results](../results/135-exceptions/report.md) · [136 CPU results](../results/136-selector/report.md) · [137 CPU results](../results/137-allocation/report.md) · [138 CPU results](../results/138-value/report.md)
 

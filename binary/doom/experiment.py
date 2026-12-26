@@ -58,16 +58,41 @@ def smoke(engine, seed):
                 channels=trials[0]["peak"], changed_frames=len(frames) - 1)
 
 
+def _decision(controller, obs, previous, index, prefix, repeat):
+    """Apply the same starting perturbation in live trials and offline audits."""
+    if index < len(prefix):
+        # Warm the observation history without advancing the policy or its RNG.
+        controller.observe(obs, previous)
+        return prefix[index], dict(policy="prefix")
+    if controller.mode == "repeat":
+        offset = index - len(prefix)
+        move = repeat[offset] if offset < len(repeat) else ()
+        return move, dict(policy="repeat")
+    if controller.mode == "human":
+        return (), dict(policy="human")
+    return controller.choose(obs, previous)
+
+
 def capture(engine, path, seed, limit, mode, model, options, *, show=False, speak=False,
-            deadline=None, repeat=None):
-    """Store the pre-action observation. Only the actual action is fed back."""
+            deadline=None, repeat=None, prefix=()):
+    """Record pre-action observations. Forced prefix decisions count toward limit."""
+    if prefix and mode == "human":
+        raise ValueError("Cannot force actions in spectator mode")
+    if mode == "repeat" and repeat is None:
+        raise ValueError("Repeat requires the original button sequence")
     controller = Controller(model, options, seed, mode)
-    obs = engine.reset(seed)
     previous, prior_text = (), ""
     policies, latency = Counter(), []
     actions = sha256()
     meta = dict(map="E1M1", seed=seed, mode=mode, version=engine.version,
                 wad_sha256=engine.wad_sha256, options=options)
+    if prefix:
+        prefix = tuple(tuple(sorted(buttons)) for buttons in prefix)
+        meta["prefix"] = prefix
+        # stream._header reads a single bounded JSON line.
+        if len(encode(dict(meta, format="CS-E1M1-1"))) + 1 > 4096:
+            raise ValueError("Prefix exceeds the recording header limit")
+    obs = engine.reset(seed)
     trace_path = path.with_suffix(".jsonl")
     tmp = trace_path.with_suffix(".partial")
     with recording(path, meta) as append, tmp.open("w", encoding="utf-8") as log:
@@ -76,13 +101,7 @@ def capture(engine, path, seed, limit, mode, model, options, *, show=False, spea
                 raise TimeoutError("Time limit reached. Resume from the last completed episode")
             tic = engine.tic
             start = time.perf_counter_ns()
-            if mode == "human":
-                move, trace = (), dict(policy="human")
-            elif mode == "repeat":
-                move = repeat[i] if i < len(repeat) else ()
-                trace = dict(policy="repeat")
-            else:
-                move, trace = controller.choose(obs, previous)
+            move, trace = _decision(controller, obs, previous, i, prefix, repeat)
             latency.append(time.perf_counter_ns() - start)
             message = caption(move, trace) if mode != "human" else ""
             if speak and message != prior_text and (not i or i % 4 == 0):
@@ -112,16 +131,20 @@ def capture(engine, path, seed, limit, mode, model, options, *, show=False, spea
                 action_digest=actions.hexdigest(), recording_sha256=digest(path))
 
 
-def audit(path, model, *, speak=False):
+def audit(path, model, *, speak=False, repeat=None):
     """Recreate decisions without a simulator. Future labels enter only after choice."""
     info = header(path)
-    if info["mode"] not in ("model", "imitate", "probe", "practice"):
-        raise ValueError("Only controller sessions can be audited")
+    if info["mode"] == "repeat":
+        if repeat is None:
+            raise ValueError("Repeat audit requires the original button sequence")
+    elif info["mode"] not in ("model", "imitate", "probe", "practice"):
+        raise ValueError("Only controller or repeat sessions can be audited")
+    prefix = tuple(tuple(buttons) for buttons in info.get("prefix", ()))
     controller = Controller(model, info["options"], info["seed"], info["mode"])
     previous, count = (), 0
     with path.with_suffix(".jsonl").open(encoding="utf-8") as f:
         for tic, obs, actual, status in packets(path):
-            move, trace = controller.choose(obs, previous)
+            move, trace = _decision(controller, obs, previous, count, prefix, repeat)
             message = caption(move, trace)
             expected = encode(dict(tic=tic, chosen=move, actual=actual, before=trace,
                                    caption=message, after=status))

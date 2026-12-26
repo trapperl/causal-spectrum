@@ -54,9 +54,10 @@ def _check_iwad(path):
         return hashlib.file_digest(file, "sha256").hexdigest()
 
 
-def _status(game):
+def _status(game, reward=None):
     """For stock Doom, only an unshaped +1 on a clean finish is a win."""
-    reward = game.get_last_reward()
+    if reward is None:
+        reward = game.get_last_reward()
     if not game.is_episode_finished():
         if reward != 0:
             raise RuntimeError("Unexpected reward during unshaped E1M1 play")
@@ -82,9 +83,10 @@ def _observe(game):
 
 
 class Engine:
-    """Use as a context manager. Call reset before each episode."""
+    """Call reset before each episode. legacy_skip reproduces experiment 139's timing."""
 
-    def __init__(self, iwad, *, visible=False, human=False, skill=1, timeout=21000):
+    def __init__(self, iwad, *, visible=False, human=False, skill=1, timeout=21000,
+                 legacy_skip=False):
         if type(skill) is not int or not 1 <= skill <= 5:
             raise ValueError("Doom skill must be 1 through 5")
         if type(timeout) is not int or timeout <= 0:
@@ -92,6 +94,7 @@ class Engine:
         self._iwad = Path(iwad).expanduser().resolve(strict=True)
         self._visible = visible or human
         self._human = human
+        self._stride = TICS if legacy_skip else 1
         self._skill = skill
         self._timeout = timeout
         self._game = None
@@ -133,6 +136,8 @@ class Engine:
             game.set_screen_format(vzd.ScreenFormat.RGB24)
             game.set_render_hud(True)
             game.set_automap_buffer_enabled(False)
+            game.set_labels_buffer_enabled(False)
+            game.set_depth_buffer_enabled(False)
             game.set_available_game_variables([])
             game.set_audio_buffer_enabled(True)
             game.set_audio_sampling_rate(vzd.SamplingRate.SR_22050)
@@ -177,20 +182,31 @@ class Engine:
         return obs
 
     def step(self, buttons):
-        """Advance up to four tics. Spectator controls sample the last button state."""
+        """Hold one decision for up to four tics and report the last actual buttons."""
         if not self._active:
             raise RuntimeError("Call reset before stepping")
         game = self._game
-        if self._human:
-            game.advance_action(TICS)
-        else:
+        if not self._human:
             requested = set(buttons)
             unknown = requested.difference(self._names)
             if unknown:
                 raise ValueError(f"Unavailable Doom buttons {sorted(unknown)}")
-            game.make_action([name in requested for name in self._names], TICS)
+            press = [name in requested for name in self._names]
+
+        # Match record.play: batched tics can redraw parts of the frame differently.
+        # Validate the running reward each tic so later rewards can't mask shaping.
+        self._active = False
+        reward = 0
+        for _ in range(0, TICS, self._stride):
+            if self._human:
+                game.advance_action(self._stride)
+            else:
+                game.make_action(press, self._stride)
+            reward += game.get_last_reward()
+            status = _status(game, reward)
+            if status != "playing":
+                break
         actual = tuple(name for name, down in
                        zip(self._names, game.get_last_action(), strict=True) if down)
-        status = _status(game)
         self._active = status == "playing"
         return _observe(game) if self._active else None, actual, status
