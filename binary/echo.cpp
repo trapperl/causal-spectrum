@@ -579,6 +579,7 @@ void serve(bool self) {
     }
     throw runtime_error("missing end command");
 }
+#ifndef ECHO_LIBRARY
 int main(int argc,char **argv) {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
@@ -594,3 +595,4 @@ int main(int argc,char **argv) {
         else throw runtime_error("check arguments");
     }
 }
+#endif
