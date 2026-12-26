@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Causal Spectrum · Diagnostic Lab</title>
+<style>
+:root{
+ color-scheme:dark;--bg:#0a1420;--panel:#132435;--ink:#f0f6fe;--muted:#afc3d5;
+ --line:#30485e;--mint:#76eaca;--blue:#90c9ff;--gold:#ffbf7b;--well:#0b1928;
+ --mono:ui-monospace,'SFMono-Regular',Consolas,monospace
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.46 system-ui,sans-serif}
+main{max-width:1140px;margin:auto;padding:16px 24px 36px}
+header,.row,.group,.bar,.jump,.legend,.top,.title{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.row,.bar,.title{justify-content:space-between}
+header{padding-bottom:12px;border-bottom:1px solid var(--line);font-weight:680;color:var(--mint)}
+header svg{vertical-align:middle;margin-right:8px}
+.tag,small,output,.badge{font:12px/1.45 var(--mono);color:var(--muted)}
+.tag{text-transform:uppercase;letter-spacing:.12em}
+h1,h2,p{margin:0}
+h1{font-size:clamp(32px,4vw,42px);line-height:1.2;font-weight:640;letter-spacing:-.045em}
+h2{font-size:17px;font-weight:620;line-height:1.3;letter-spacing:-.02em}
+p{color:var(--muted)}
+b{color:var(--ink);font-weight:570}
+button,select,input,summary{cursor:pointer}
+button,select{font:560 14px system-ui,sans-serif;padding:8px 12px;min-height:38px;border-radius:9px;border:1px solid #3a5369;color:var(--ink);background:#1d3347;max-width:100%}
+button:enabled:hover,select:hover{background:#2a455d}
+button:disabled{cursor:default;opacity:.45}
+:focus-visible{outline:2px solid white;outline-offset:3px}
+#play{min-width:82px;background:var(--mint);border-color:var(--mint);color:#0a2427;font-weight:650}
+#play:hover{background:#a1f7df}
+.title{margin:14px 0 7px}
+.title label{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:10px;min-width:0}
+#case{min-width:0;max-width:min(405px,70vw);text-overflow:ellipsis}
+#notes{line-height:1.4;font-size:14px}
+#notes:empty{display:none}
+.bar{padding:11px 0}
+.group,.jump{gap:7px}
+#time{min-width:122px;text-align:right;font-size:13px;color:var(--ink)}
+#speed{padding-left:8px;padding-right:5px}
+#change,#back{min-width:116px;color:#d2e4f8}
+#change:disabled,#back:disabled{display:none}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.panel,details{min-width:0;overflow:hidden;border:1px solid var(--line);background:var(--panel);border-radius:15px}
+.panel{--accent:var(--mint)}
+.panel.previous{--accent:var(--blue)}
+.top{justify-content:space-between;gap:5px 8px;padding:12px 16px}
+.top h2{display:flex;align-items:center;gap:9px}
+.top h2:before{content:"";display:inline-block;height:10px;width:10px;border-radius:50%;background:var(--accent)}
+.badge{padding:3px 7px;background:var(--well);border-radius:6px;white-space:nowrap;color:var(--accent);min-height:22px}
+.badge.stop{background:#4b3127;color:var(--gold)}
+.rig{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(166px,1fr);align-items:center;background:radial-gradient(ellipse at 28% 50%,#1d354b,#0c1928 80%);border-block:1px solid var(--line)}
+canvas{display:block;width:100%}
+.rig canvas{height:clamp(235px,22vw,254px)}
+.stats{padding:12px 16px 12px 8px;min-width:0}
+.reading,.motor{font-size:13px;color:var(--muted);display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap}
+
+.big{display:block;font-weight:600;font-family:inherit;font-size:clamp(24px,2.5vw,31px);line-height:1.35;letter-spacing:-.035em}
+.factor{font:12px/1.4 var(--mono);min-height:17px;color:var(--muted);display:block}
+.trim{margin:9px 0 9px;padding:8px 0 10px;border-block:1px solid var(--line)}
+.trim .reading:not(:first-child){margin-top:7px}
+.trim output,.motor output{color:var(--ink);font-size:14px}
+.meter{height:6px;margin-top:5px;background:#263e55;border-radius:5px;position:relative}
+.meter:before{content:"";position:absolute;left:50%;width:1px;height:12px;top:-3px;background:#a1b4c5}
+.meter i{position:absolute;display:block;left:50%;height:100%;background:var(--gold);border-radius:4px}
+.meter i.clipped{background:repeating-linear-gradient(120deg,#c68549 0 3px,var(--gold) 3px 7px)}
+.caption{display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:9px 16px 2px;font-size:13px;color:var(--muted)}
+.caption output{color:var(--ink);border-radius:5px;padding:3px 6px;background:var(--well);font-size:13px}
+.graph{padding:12px 17px 10px;margin-top:14px}
+
+.legend{gap:8px 13px;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.legend .pulse{height:10px;border-radius:0;background:repeating-linear-gradient(90deg,#c9e2ff 0 2px,transparent 2px 5px)}
+#plot{height:158px;margin-top:4px;cursor:crosshair;touch-action:pan-y}
+#track{margin:0 10px 0 78px}
+#seek{display:block;appearance:none;-webkit-appearance:none;width:100%;height:22px;background:transparent;margin:0;accent-color:var(--mint)}
+#seek::-webkit-slider-runnable-track{height:5px;border-radius:4px;background:#38516a}
+#seek::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-5.5px;border-radius:50%;background:white;border:3px solid #538896}
+#seek::-moz-range-track{height:5px;border-radius:4px;background:#38516a}
+#seek::-moz-range-thumb{width:11px;height:11px;border-radius:50%;background:white;border:3px solid #538896}
+details{padding:13px 17px;margin-top:13px;font-size:14px}
+summary{font-weight:600}
+details p{max-width:105ch;margin-top:9px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:clamp(12px,2.7vw,14px);font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:7px 4px;text-align:right}
+th{color:var(--muted);font-weight:540}th:first-child{text-align:left}
+tbody tr:first-child td{color:var(--mint)}
+
+.pulse-chart{height:32px;padding:0 14px 0 14px;margin-bottom:8px}
+.pulse-chart canvas{height:100%}
+.caption output.active{color:var(--well);background:var(--accent);font-weight:bold}
+#hit:disabled{display:none}
+.fact{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:8px;padding:7px 12px;background:var(--well);border:1px solid var(--line);border-radius:8px}
+.fact small{font-size:13px}
+#truth{font:600 15px/1.35 system-ui,sans-serif}
+#status{margin:0 0 0 auto;font-size:13px}
+#status.flash{color:var(--gold)}
+@media(max-width:960px){.caption{padding:7px 10px}.caption output{font-size:12px}.graph{padding-inline:12px}}
+@media(max-width:730px){#status{flex-basis:100%;margin:0}.fact{gap:2px 8px}}
+@media(max-width:930px){
+ main{padding:12px 16px 26px}
+ .grid{gap:10px}
+ .rig{grid-template-columns:minmax(0,1.1fr) minmax(142px,1fr)}
+ .stats{padding-right:12px}
+ .rig canvas{height:217px}
+ .big{font-size:23px}
+ .caption{padding:8px 12px}
+ .top{padding:10px 12px}
+ button,select{padding:8px 10px}
+}
+@media(max-width:730px){
+ .rig{grid-template-columns:1fr;background:radial-gradient(ellipse at center 25%,#1d354b,#0c1928 80%)}
+ .rig canvas{height:clamp(148px,42vw,210px)}
+ .stats{padding:5px 12px 12px}
+ .trim{margin:6px 0 8px}
+ .big{font-size:25px}
+ .top h2{font-size:16px}
+ .top{flex-direction:column;align-items:flex-start}
+ .caption{align-items:baseline;flex-direction:column;gap:3px}
+ .bar{gap:8px}
+ .jump{order:3;width:100%}
+ #change,#back{flex:1;min-width:0}
+ .graph{padding:10px 12px}
+ .graph .row{gap:6px}
+ .legend{font-size:12px}
+ #hit{flex:1}
+ #status{font-size:13px}
+}
+@media(max-width:510px){
+ main{padding:10px 10px 24px}
+ .tag{font-size:10px}
+ header{font-size:13px;gap:5px}
+ header svg{width:26px;margin-right:6px}
+ .title{margin:10px 0 6px;gap:8px}
+ .title label{width:100%}
+ #case{max-width:none;flex:1}
+ .grid{gap:7px}
+ .panel,details{border-radius:11px}
+ .top{padding:8px}
+ .top h2{font-size:14px;gap:5px}
+ .top h2:before{width:7px;height:7px}
+ .badge{font-size:11px}
+ .stats{padding:5px 9px 9px}
+ .big{font-size:21px}
+ .reading,.motor{font-size:12px}
+ .reading output,.motor output{font-size:13px}
+ .caption{font-size:12px;padding:7px 9px}
+ .caption output{font-size:12px}
+ .group{width:100%;gap:5px}
+ .group button{flex:1}
+ #time{order:-1;width:100%;text-align:left}
+ .bar{gap:6px}
+ .jump{gap:6px}
+ button,select{font-size:13px;padding:7px}
+ #play{min-width:65px}
+ #step{min-width:61px}
+ .legend{gap:6px 9px}
+
+ .factor{font-size:11px}
+ .caption output{font-size:11px;white-space:normal}
+ .legend i{width:10px;height:10px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <span><svg width="38" height="26" viewBox="0 0 38 26" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><circle cx="13" cy="13" r="11"/><path d="M6 13h3l2-5 4 11 2-6h3M28 8q4 5 0 10M32 4q7 9 0 18"/></g></svg>Causal Spectrum</span>
+ <span class="tag">Recorded runs · 50 Hz</span>
+</header>
+<div class="title">
+ <h1>Diagnostic Lab</h1>
+ <label>Replay <select id="case" aria-label="Choose a recorded run"></select></label>
+</div>
+<p>A double pendulum starts to move differently. Can the controller use small test movements to work out what changed and stay upright?</p>
+<p id="notes"></p>
+<div class="bar">
+ <div class="group">
+  <button id="play" class="primary">Pause</button>
+  <button id="step" title="Advance one 20 millisecond interval">Step</button>
+  <button id="restart">Restart</button>
+  <select id="speed" aria-label="Playback speed"><option value="0.1">0.1×</option><option value="0.25">¼×</option><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+ </div>
+ <div class="jump">
+  <button id="change" title="Pause on the first frame affected by the change">At change</button>
+  <button id="back" title="Pause when the original settings return">Return</button>
+  <button id="hit" title="Pause on the shove">Shove</button>
+ </div>
+ <output id="time" aria-label="Replay time"></output>
+</div>
+<div class="fact">
+ <small>Actual change</small><output id="truth"></output><p id="status"></p>
+</div>
+<div class="grid" style="margin-top:12px">
+ <section class="panel adaptive">
+  <div class="top">
+   <h2>Adaptive</h2>
+   <span class="badge" id="aBadge"></span>
+  </div>
+  <div class="rig">
+   <canvas id="aRig" role="img" aria-label="Double pendulum controlled by Adaptive"></canvas>
+   <div class="stats">
+    <div class="reading">Active setting</div>
+    <output class="big" id="aCause"></output>
+    <output class="factor" id="aScale"></output>
+    <div class="trim">
+     <div class="reading">Base link <output id="aUpper"></output></div>
+     <div class="meter"><i id="aBar0"></i></div>
+     <div class="reading">Tip link <output id="aLower"></output></div>
+     <div class="meter"><i id="aBar1"></i></div>
+    </div>
+    <div class="motor">Motor <output id="aTorque"></output></div>
+   </div>
+  </div>
+  <div class="caption">Last test input <output id="aTap"></output></div>
+  <div class="pulse-chart"><canvas id="aTest" role="img" aria-label="Adaptive test requests over the past 240 milliseconds"></canvas></div>
+ </section>
+ <section class="panel previous">
+  <div class="top">
+   <h2>Gravity Lab</h2>
+   <span class="badge" id="pBadge"></span>
+  </div>
+  <div class="rig">
+   <canvas id="pRig" role="img" aria-label="Double pendulum controlled by Gravity Lab"></canvas>
+   <div class="stats">
+    <div class="reading">Active setting</div>
+    <output class="big" id="pCause"></output>
+    <output class="factor" id="pScale"></output>
+    <div class="trim">
+     <div class="reading">Base link <output id="pUpper"></output></div>
+     <div class="meter"><i id="pBar0"></i></div>
+     <div class="reading">Tip link <output id="pLower"></output></div>
+     <div class="meter"><i id="pBar1"></i></div>
+    </div>
+    <div class="motor">Motor <output id="pTorque"></output></div>
+   </div>
+  </div>
+  <div class="caption">Last test input <output id="pTap"></output></div>
+  <div class="pulse-chart"><canvas id="pTest" role="img" aria-label="Gravity Lab test requests over the past 240 milliseconds"></canvas></div>
+ </section>
+ </div>
+<section class="panel graph">
+ <div class="row">
+  <h2>Which setting did each controller use?</h2>
+  <div class="legend">
+   <span><i style="background:#a2b7ce"></i>Normal</span>
+   <span><i style="background:#f7b568"></i>Gravity</span>
+   <span><i style="background:#84caff"></i>Motor</span>
+   <span><i style="background:#dc9ffa"></i>Drag</span>
+   <span><i style="background:#7ae8c0"></i>Payload</span>
+
+   <span><i class="pulse"></i>Test inputs</span>
+  </div>
+ </div>
+ <canvas id="plot" role="img" aria-label="Recorded physical change and each controller’s active adjustment over time"></canvas>
+ <div id="track"><input type="range" id="seek" min="0" value="0" step="1" aria-label="Scrub through recording"></div>
+ <p style="font-size:13px">Select a point in the timeline to inspect it. A stopped recording stays at its last frame.</p>
+</section>
+<!-- SCORES -->
+<details>
+ <summary>How to read the replay</summary>
+ <p>Both controllers start with the same two-link body and one motor at the shoulder. Amber arms show the real simulated links. Dashed outlines show their estimated positions. Both links must stay nearly upright during the hold. The readouts show their angles from vertical. Bars fill at ±5° and show stripes for larger angles.</p>
+ <p><b>Actual change</b> is visible to the viewer. The controllers only observe the effects. Each colored band records the correction the controller is applying to its motion model. <b>Normal</b> means it is using its original calibration. A controller can consider a possible cause without acting on it. The previous Gravity Lab controller could only adjust gravity.</p>
+ <p>The factors show estimates relative to the original setting. A negative gravity factor means the pull has reversed. Drag measures resistance to rotation at the joints. Payload is the mass carried at the tip. The payload model adjusts its response to motion without giving a mass reading.</p>
+ <p>Each small bar chart shows the last 12 test requests, spanning 240 ms. The most recent is on the right. Bars above and below the line push in opposite directions. Ticks below each controller’s band mark test inputs. These are extra requests sent to the shoulder motor to make the rig’s response easier to measure. The motor readout shows the total command for that interval. After the original settings return, a shove tests whether the controller can still balance.</p>
+ <p>The recordings advance in 20 ms steps. Jump to a change and use <b>Step</b> to inspect the response one frame at a time. You can also use the timeline slider and the arrow keys.</p>
+</details>
+</main>
+<script>
+'use strict';
+const DATA=/* DATA */;
+;(() => {
+ const $=id=>document.getElementById(id);
+ const gold='#ffbf7b',mint='#76eaca',blue='#90c9ff',tau=2*Math.PI;
+ const time=t=>(t/50).toFixed(2)+' s';
+ const wrap=q=>Math.atan2(Math.sin(q),Math.cos(q));
+ const fmt=v=>(v<-.005?'−':v>.005?'+':'')+Math.abs(v).toFixed(2);
+ const clamp=(v,lo,hi)=>Math.min(hi,Math.max(lo,v));
+ const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+ const names=['Normal', 'Gravity', 'Motor', 'Drag', 'Payload'], colors=['#a2b7ce', '#f7b568', '#84caff', '#dc9ffa', '#7ae8c0'];
+ const headings={change:'Change',back:'Return',hit:'Shove'};
+ let run,end,t,playing,previous,lag,events;
+ for(const [i,item] of DATA.runs.entries()){
+  const opt=document.createElement('option');
+  opt.value=String(i);opt.textContent=item.label;
+  $('case').appendChild(opt)
+ }
+ function load(){
+  run=DATA.runs[Number($('case').value)];
+  end=Math.max(run.adaptive.length,run.previous.length)-1;
+  $('notes').textContent=run.notes||'';
+  $('seek').max=String(end);
+  events=Object.keys(headings).filter(k=>Number.isInteger(run[k])&&run[k]>0&&run[k]<=end);
+  for(const k of Object.keys(headings)){
+   $(k).disabled=!events.includes(k);
+   $(k).textContent=headings[k]+($(k).disabled?'':' · '+time(run[k]))
+  }
+  seek(0,!reduced)
+ }
+ function surface(id){
+  const canvas=$(id),ctx=canvas.getContext('2d'),s=Math.min(3,window.devicePixelRatio||1);
+  const w=canvas.clientWidth,h=canvas.clientHeight;
+  if(canvas.width!==Math.round(w*s)||canvas.height!==Math.round(h*s)){
+   canvas.width=Math.round(w*s);canvas.height=Math.round(h*s)
+  }
+  ctx.setTransform(s,0,0,s,0,0);ctx.clearRect(0,0,w,h);
+  return {ctx,w,h}
+ }
+ function line(g,x1,y1,x2,y2,color,thick=1){
+  g.beginPath();g.strokeStyle=color;g.lineWidth=thick;g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()
+ }
+ function dot(g,x,y,r,fill,stroke,width=1.5){
+  g.beginPath();g.arc(x,y,r,0,tau);
+  if(fill){g.fillStyle=fill;g.fill()}
+  if(stroke){g.strokeStyle=stroke;g.lineWidth=width;g.stroke()}
+ }
+ function mechanism(id,trace,i,color){
+  const {ctx:g,w,h}=surface(id+'Rig'),r=Math.max(1,Math.min(w,h)*.40);
+  const size=clamp(r/100,.62,1.15),x=w/2,y=h/2;
+  function links(row,j){
+   const a=row[j],b=a+row[j+1];
+   const px=x+4*r/7*Math.sin(a),py=y-4*r/7*Math.cos(a);
+   return [[x,y],[px,py],[px+3*r/7*Math.sin(b),py-3*r/7*Math.cos(b)]]
+  }
+  g.save();g.lineCap='round';
+  for(let k=0;k<2;k++)dot(g,x,y,k?r:r*4/7,null,k?'#405972':'#2b4760',1);
+  for(let j=0;j<48;j++){
+   const a=tau*j/48,b=r+(j%4?4:8)*size;
+   line(g,x+r*Math.sin(a),y-r*Math.cos(a),x+b*Math.sin(a),y-b*Math.cos(a),'#47627c',j%4?1:2)
+  }
+  line(g,x,y,x,y-r-8*size,'#97b5c8',1.25);
+  g.beginPath();g.strokeStyle='#719996';g.lineWidth=3*size;
+  g.arc(x,y,r+4*size,-Math.PI/2-.08727,-Math.PI/2+.08727);g.stroke();
+  for(let j=Math.max(1,i-19);j<=i;j++){
+   const k=(j-i+20)/20;
+   line(g,...links(trace[j-1],0)[2],...links(trace[j],0)[2],'rgba(255,183,106,'+(k*.6)+')',1+2*k)
+  }
+  const actual=links(trace[i],0),estimate=links(trace[i],4);
+  for(let j=0;j<2;j++){
+   line(g,...actual[j],...actual[j+1],'#0a1520',12*size);
+   line(g,...actual[j],...actual[j+1],'#af6229',9*size);
+   line(g,...actual[j],...actual[j+1],gold,6*size);
+   line(g,...actual[j],...actual[j+1],'#ffe3be',1.5*size)
+  }
+  dot(g,x,y,11*size,'#1d364a','#8ba5b9',2);
+  dot(g,x,y,4*size,'#d8e8f5');
+  for(let j=1;j<=2;j++){
+   const [px,py]=actual[j],rad=(j===1?7:10)*size;
+   const grad=g.createRadialGradient(px-rad*.25,py-rad*.32,0,px,py,rad);
+   grad.addColorStop(0,'#fff1c5');grad.addColorStop(.62,gold);grad.addColorStop(1,'#bb6c2a');
+   dot(g,px,py,rad,grad,'#0c1929')
+  }
+  g.setLineDash([3*size,4*size]);
+  for(let j=0;j<2;j++){
+   line(g,...estimate[j],...estimate[j+1],'#0e2b37',3*size);
+   line(g,...estimate[j],...estimate[j+1],color,1.5*size)
+  }
+  g.setLineDash([]);
+  dot(g,...estimate[1],10*size,null,color);
+  dot(g,...estimate[2],13*size,null,color);
+  g.restore()
+ }
+
+ function actual(i){
+  return run.change!=null&&run.change<=i&&(run.back==null||i<run.back)?run.truth:0
+ }
+ function plot(){
+  const {ctx:g,w,h}=surface('plot'),left=86,right=w-18;
+  const x=i=>left+i/Math.max(1,end)*(right-left);
+  g.save();g.font='12px system-ui';g.textBaseline='middle';
+  function band(title,y,trace){
+   const bottom=y+20;
+   g.fillStyle='#b9cedf';g.textAlign='left';
+   g.fillText(title,0,y+10);
+   g.fillStyle='#0b1928';g.fillRect(left,y,right-left,20);
+   const value=i=>trace?trace[i][6]:actual(i);
+   const stop=trace?Math.min(t+1,trace.length):t+1;
+   for(let start=0;start<stop;){
+    const code=value(start);
+    let j=start+1;
+    while(j<stop&&value(j)===code)j++;
+    const x0=x(start),dx=Math.min(right,x(j))-x0;
+    g.fillStyle=colors[code];g.fillRect(x0,y,Math.max(.8,dx),20);
+    if(dx>65){
+     g.fillStyle='#0b1928';g.textAlign='center';
+     g.fillText(names[code],x0+dx/2,y+10)
+    }
+    start=j
+   }
+   if(!trace)return;
+   for(let j=0;j<stop;j++){
+    const tap=trace[j][9];
+    if(tap)line(g,x(j),bottom+2,x(j),bottom+9,'#c9e2ff',1.5)
+   }
+   if(stop===trace.length&&stop<=t&&x(t)-x(stop)>65){
+    g.textAlign='left';g.fillStyle='#b6c9d9';g.fillText('Stopped',x(stop)+5,y+10)
+   }
+  }
+  band('Actual',23,null);
+  band('Adaptive',54,run.adaptive);
+  band('Gravity Lab',94,run.previous);
+  g.font='11px monospace';g.textAlign='center';g.fillStyle='#a9bfd3';
+  const bins=w>555?7:w>340?4:2;
+  for(let i=0;i<=bins;i++){
+   const px=x(i*end/bins);
+   g.fillText((i*end/50/bins).toFixed(1)+'s',px,h-10)
+  }
+  for(const key of events){
+   const px=x(run[key]);
+   g.setLineDash([3,4]);line(g,px,16,px,h-23,'#f4b470',1);g.setLineDash([]);
+   g.fillStyle=gold;
+   if(w>510||key!=='back')g.fillText(headings[key],px,8)
+  }
+  line(g,x(t),17,x(t),h-23,'#f7fbff',1.6);
+  dot(g,x(t),h-23,3,'#fff');
+  g.restore()
+ }
+ function testPlot(id,trace,i,color){
+  const {ctx:g,w,h}=surface(id+'Test');
+  const mid=h/2, col=w/12;
+  for(let j=0;j<12;j++){
+   const tick=i+j-11,x=j*col;
+   if(tick<0)continue;
+   const height=trace[tick][9]*(mid-2)/1.5;
+   g.fillStyle=j===11?'#31485e':'#0f1f30';
+   g.fillRect(x+1,0,col-2,h);
+   g.fillStyle=color;
+   g.fillRect(x+1,mid,col-2,-height)
+  }
+  line(g,0,mid,w,mid,'#54748b')
+ }
+ function panel(id,trace,color){
+  const i=Math.min(t,trace.length-1),row=trace[i];
+  const stopped=i===trace.length-1&&i<(run.end??end);
+  const badge=$(id+'Badge');
+  badge.textContent=stopped?'Stopped · '+time(i):i===end?'Complete':'Tick '+i;
+  badge.className='badge'+(stopped?' stop':'');
+  const cause=row[6];
+  $(id+'Cause').textContent=names[cause];
+  $(id+'Cause').style.color=colors[cause];
+  $(id+'Scale').textContent=cause===4?(row[8]<1?'Lighter tip':'Heavier tip'):cause===0?'Original setting':
+    (row[8]<0?'−':'')+Math.abs(row[8]).toFixed(2)+'× normal';
+  $(id+'Torque').textContent=fmt(row[7])+' N·m';
+  let last=i;
+  while(last>=0&&!trace[last][9])last--;
+  const output=$(id+'Tap');
+  output.className=last>=0&&i-last<4?'active':'';
+  output.textContent=last<0?'None yet':fmt(trace[last][9])+' N·m · '+time(last);
+  for(const j of [0,1]){
+   const angle=wrap(row[0]+j*row[1])*360/tau;
+   $(id+(j?'Lower':'Upper')).textContent=fmt(angle)+'°';
+   const span=($(id+'Bar'+j));
+   span.style.left=(50+clamp(angle*10,-50,0))+'%';
+   span.style.width=Math.min(50,Math.abs(angle)*10)+'%';
+   span.className=Math.abs(angle)>5?'clipped':''
+  }
+  testPlot(id,trace,i,color);
+  mechanism(id,trace,i,color)
+ }
+
+ function draw(){
+  $('time').textContent=time(t)+' / '+time(end);
+  $('seek').value=String(t);$('seek').setAttribute('aria-valuetext',time(t));
+  $('play').textContent=t===end?'Replay':playing?'Pause':'Resume';
+  $('step').disabled=t===end;
+  $('truth').textContent=names[actual(t)];$('truth').style.color=colors[actual(t)];
+  const event=events.filter(k=>t>=run[k]).pop();
+  const msg=event==='hit'?'Shove · Testing balance after the return':
+    event==='change'?'First affected frame at '+time(run.change):
+    event==='back'?'Original settings restored at '+time(run.back):
+    t<160?'Swinging both links upright':'Holding upright';
+  $('status').textContent=msg+(event?' · '+(t-run[event]+1)*20+' ms observed':'');
+  $('status').className=event==='hit'&&t-run.hit<20?'flash':'';
+  panel('a',run.adaptive,mint);panel('p',run.previous,blue);plot()
+ }
+ function seek(k,resume=false){
+  t=clamp(Math.round(k),0,end);
+  playing=resume&&t<end;previous=performance.now();lag=0;draw()
+ }
+ $('case').onchange=load;
+ $('change').onclick=()=>seek(run.change);
+ $('back').onclick=()=>seek(run.back);
+ $('hit').onclick=()=>seek(run.hit);
+ $('play').onclick=()=>seek(t===end?0:t,!playing);
+ $('step').onclick=()=>seek(t+1);
+ $('restart').onclick=()=>seek(0,true);
+ $('seek').oninput=()=>seek(Number($('seek').value));
+ $('plot').onclick=e=>seek((e.offsetX-86)*end/Math.max(1,$('plot').clientWidth-104));
+ window.addEventListener('resize',draw);
+ function animate(now){
+  if(playing){
+   lag+=clamp(now-previous,0,100)*Number($('speed').value);
+   const steps=Math.floor(lag/20);lag-=steps*20;
+   if(steps){
+    t=Math.min(end,t+steps);
+    if(t===end)playing=false;
+    draw()
+   }
+  }
+  previous=now;requestAnimationFrame(animate)
+ }
+ load();requestAnimationFrame(animate)
+})();
+</script>
+</body>
+</html>
