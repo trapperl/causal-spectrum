@@ -4,6 +4,7 @@ import ast
 from collections import Counter
 import json
 from math import gcd
+import os
 import platform
 import re
 import shutil
@@ -229,11 +230,13 @@ def run():
     source_check(SOURCE.read_text())
     clock_check()
     with tempfile.TemporaryDirectory() as directory:
+        # Reuse the writable path Python identified even when /tmp is absent.
+        env = dict(os.environ, TMPDIR=directory)
         exe = Path(directory) / "echo"
         if args.binary:
             exe = args.binary.resolve()
         else:
-            subprocess.run(["g++", "-std=c++17", "-O3", "-mgeneral-regs-only", SOURCE, "-o", exe], check=True)
+            subprocess.run(["g++", "-std=c++17", "-O3", "-mgeneral-regs-only", SOURCE, "-o", exe], check=True, env=env)
         count = code_check(exe)
         print(f"Inspected {count} instructions and the native source. No x87 or vector registers.", flush=True)
         if not args.code_only:
@@ -245,7 +248,7 @@ def run():
             if args.clock_inputs:
                 clock_redaction(exe, args.results / "model.json", *args.clock_inputs)
             cmd = ["node", HERE / "echo_check.js", exe, args.results.resolve()]
-            subprocess.run(cmd + (["--model-only"] if args.model_only else []), check=True)
+            subprocess.run(cmd + (["--model-only"] if args.model_only else []), check=True, env=env)
 
 
 if __name__ == "__main__":

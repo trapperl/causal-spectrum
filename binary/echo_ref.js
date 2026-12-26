@@ -172,7 +172,7 @@ function donors(games){
   }));
 }
 
-function predict(io,games){
+function predict(io,games,expectedPlies=17127){
   const stages=['watch','practice','missing','shuffled','boardOnly','textOnly'];
   const byStage={}, perGame=[], shuffled=donors(games);
   const forecast={actual:blank(),alternate:blank(),byMove:{},alternateByMove:{},
@@ -239,7 +239,7 @@ function predict(io,games){
     }
     perGame.push(one);
   }
-  assert.equal(byStage.watch.all.n,17127);
+  assert.equal(byStage.watch.all.n,expectedPlies);
   return {byStage,perGame,forecast};
 }
 
@@ -327,3 +327,4 @@ if(require.main===module){
   else throw Error('Use export DATA TRAIN.txt | self EXE OUT | score EXE DATA OUT');
 }
 
+module.exports={connect, input, options, game, parseRank, predict, data};

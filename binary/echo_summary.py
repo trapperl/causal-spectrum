@@ -7,6 +7,9 @@ import json
 from pathlib import Path
 
 
+BASELINE = Path(__file__).resolve().parents[1] / "results/spectrum/board"
+
+
 def read(path, stem):
     return json.loads((path / (stem + '.json')).read_bytes())
 
@@ -40,7 +43,7 @@ def games(root, scores, original):
         return counts
     both = ['watch', 'greedy']
     rows = {k: totals(root, k, both) for k in ['watch', 'practice']}
-    rows['original'] = totals(root.parent / 'board', 'practice', both)
+    rows['original'] = totals(BASELINE, 'practice', both)
     rows['direct'] = totals(root, 'practice', ['practice'])
     comparisons = {k: signs(rows['practice'][i]-rows[k][i] for i in clean)
                    for k in ['watch', 'original']}
@@ -83,7 +86,7 @@ if __name__ == '__main__':
     parser = ArgumentParser()
     parser.add_argument('results', type=Path)
     root = parser.parse_args().results
-    out = games(root, read(root, 'scores'), read(root.parent/'board', 'scores'))
+    out = games(root, read(root, 'scores'), read(BASELINE, 'scores'))
     out['timing'] = timing(root)
     (root/'analysis.json').write_text(json.dumps(out, separators=(',', ':'))+'\n')
     del out['timing']['squaredErrorUnitsByGame']
