@@ -33,7 +33,7 @@ class Attempt:
     status: str
 
 
-def follow(engine, seed, route, deadline, at=0, plan=()):
+def follow(engine, seed, route, deadline, at=0, plan=(), *, log=None):
     """Change only a short block. Compare to the SAME human images and times."""
     enc = Encoder()
     obs = engine.reset(seed)
@@ -48,11 +48,15 @@ def follow(engine, seed, route, deadline, at=0, plan=()):
             history.update(pcm.tobytes())
             prefix.append(history.digest())
         image = descriptor(rgb)
-        if not plan:
-            samples.append(context(image, enc.push(rgb, pcm, previous)))
+        if not plan or log is not None:
+            row = enc.push(rgb, pcm, previous)
+            if not plan:
+                samples.append(context(image, row))
         delta = np.minimum(np.abs(route.views[i] - image), 48)
         errors.append(int(2*delta[0].sum() + delta[1].sum()) // (3*128))
         move = plan[i-at] if at <= i < at+len(plan) else button
+        if log is not None:
+            log.append(rgb, image, row[40:45], move)
         obs, status = advance(engine, move, deadline)
         if status != "playing":
             break
@@ -108,16 +112,20 @@ def gain(control, variant, at):
     return terminal[variant.status] - terminal[control.status] + value
 
 
-def compare(engine, model, seed, deadline):
+def compare(engine, model, seed, deadline, *, archive=None):
     route = model.route
-    base = follow(engine, seed, route, deadline)
+    log = archive.start() if archive is not None else None
+    base = follow(engine, seed, route, deadline, log=log)
+    if archive is not None:
+        archive.keep("control", seed, log, base.status)
     at = fork_point(base.errors, route.moves)
     info = dict(seed=seed, control=base.status, at=at, pairs=0, positive=0, negative=0,
                 variant_exits=0, mismatched_prefixes=0, decisions=len(base.errors))
     if at is None or base.status in ("exit", "timeout", "ambiguous"):
         return info
     for plan in alternatives(route.moves, at):
-        variant = follow(engine, seed, route, deadline, at, plan)
+        log = archive.start() if archive is not None else None
+        variant = follow(engine, seed, route, deadline, at, plan, log=log)
         info["decisions"] += len(variant.errors)
         try:
             effect = gain(base, variant, at)
@@ -132,16 +140,20 @@ def compare(engine, model, seed, deadline):
         info["negative"] += int(effect < 0)
         info["variant_exits"] += int(variant.status == "exit")
         model.lessons.contrast(at, base.samples[at], plan, effect)
+        if archive is not None:
+            win = archive.keep("variant", seed, log, variant.status)
+            archive.compare(seed, at, plan, effect, win)
     return info
 
 
-def play_and_learn(engine, model, seed, deadline, cap=1800):
+def play_and_learn(engine, model, seed, deadline, cap=1800, *, archive=None):
     """Freeze a policy within the episode. Credit completed histories afterward."""
     agent = Controller(model, model.options, seed)
     nav = agent.navigator
     obs, previous = engine.reset(seed), ()
     steps = []
     counts = {}
+    log = archive.start() if archive is not None else None
     for _ in range(cap):
         move, trace = agent.choose(obs, previous)
         policy = trace["policy"]
@@ -149,6 +161,8 @@ def play_and_learn(engine, model, seed, deadline, cap=1800):
         # Successful exits can teach off-route moves without overwriting
         # the human reference or copying a failed trajectory.
         steps.append((nav.key, move, nav.sample if nav.position is None else None))
+        if log is not None:
+            log.append(obs[0], nav.last_image, agent.last_row[40:45], move)
         obs, status = advance(engine, move, deadline)
         if status != "playing":
             break
@@ -156,4 +170,6 @@ def play_and_learn(engine, model, seed, deadline, cap=1800):
     if status == "playing":
         status = "cut"
     model.lessons.finish(steps, status)
+    if archive is not None:
+        archive.keep("autonomous", seed, log, status)
     return dict(seed=seed, steps=len(steps), status=status, policy=counts)

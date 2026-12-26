@@ -28,7 +28,7 @@ def save_model(path, model, baseline):
     return loaded
 
 
-def learn(engine, root, demo, summary, save, deadline):
+def learn(engine, root, demo, summary, save, deadline, *, archive=None):
     # Train a matched 140 checkpoint on the one demo and its practice data.
     folder = root / "control"
     _, control, training = study140.train(engine, folder, demo, deadline)
@@ -39,8 +39,8 @@ def learn(engine, root, demo, summary, save, deadline):
     player.lessons = Experience()
     path = root / "model.json"
     for pair_seed, play_seed in PRACTICE:
-        pairs = practice141.compare(engine, player, pair_seed, deadline)
-        game = practice141.play_and_learn(engine, player, play_seed, deadline)
+        pairs = practice141.compare(engine, player, pair_seed, deadline, archive=archive)
+        game = practice141.play_and_learn(engine, player, play_seed, deadline, archive=archive)
         player = save_model(path, player, baseline)
         summary["practice"].append(dict(comparison=pairs, game=game))
         save()
@@ -84,9 +84,9 @@ def evaluate(engine, root, player, control, summary, save, deadline):
         for group in sorted({g for g, _, _ in TRIALS})}
 
 
-def calibrate(iwad, root, demo, seed, player, deadline):
+def calibrate(iwad, root, demo, seed, player, deadline, *, name="141"):
     """Use new engines with recorder initialization for in-sample checks only."""
-    arm = "playback" if player is None else "141"
+    arm = "playback" if player is None else name
     tape = tuple(action for _, _, action, _ in stream.packets(demo))
     with Engine(iwad, skill=1, initial_seed=seed) as engine:
         path, row = study140.trial(engine, root, arm, player, tape, "calibration",

@@ -5,6 +5,8 @@ from dataclasses import dataclass
 from random import Random
 
 from .features import Encoder
+from .atlas import Atlas
+from .mapped import MappedNavigator
 from .experience import AdaptiveNavigator, Experience
 from .navigation import Navigator, Route
 from .stream import packets
@@ -122,7 +124,8 @@ def slow_forecasts(episodes, ids):
 
 
 class Model:
-    def __init__(self, tree, actions, edges, options, stats, slow, route=None, lessons=None):
+    def __init__(self, tree, actions, edges, options, stats, slow, route=None, lessons=None,
+                 atlas=None):
         self.tree, self.actions, self.edges = tree, actions, edges
         self.options, self.stats = options, stats
         self.ids = {a: i for i, a in enumerate(actions)}
@@ -130,6 +133,7 @@ class Model:
         self.slow = slow
         self.route = route
         self.lessons = lessons
+        self.atlas = atlas
 
     @classmethod
     def fit(cls, episodes, options, merge=False):
@@ -180,18 +184,23 @@ class Model:
             if self.route is None:
                 raise ValueError("Experience needs a reference route")
             data.update(format="hangar-3", lessons=self.lessons.to_dict())
+        if self.atlas is not None:
+            if self.lessons is None:
+                raise ValueError("Spatial memory requires a trained player")
+            data.update(format="hangar-4", atlas=self.atlas.to_dict())
         return data
 
     @classmethod
     def from_dict(cls, data):
-        if data["format"] not in ("hangar-1", "hangar-2", "hangar-3"):
+        if data["format"] not in ("hangar-1", "hangar-2", "hangar-3", "hangar-4"):
             raise ValueError("Unsupported checkpoint")
         return cls(Tree.from_dict(data["tree"]), [tuple(a) for a in data["actions"]],
                    {(s, a): Counter(c) for s, a, c in data["edges"]},
                    data["options"], data["stats"],
                    {(s, a): v for s, a, v in data["slow"]},
                    Route(**data["route"]) if data["format"] != "hangar-1" else None,
-                   Experience(**data["lessons"]) if data["format"] == "hangar-3" else None)
+                   Experience(**data["lessons"]) if data["format"] in ("hangar-3", "hangar-4") else None,
+                   Atlas(**data["atlas"]) if data["format"] == "hangar-4" else None)
 
 
 def bit_count(hist, bit):
@@ -241,8 +250,11 @@ class Controller:
         self.navigator = None
         if (mode == "model" and model is not None and model.route is not None
                 and self.encoder.slow and self.encoder.vision == "grid"):
-            self.navigator = (Navigator(model.route) if model.lessons is None
-                              else AdaptiveNavigator(model.route, model.lessons))
+            if model.atlas is not None:
+                self.navigator = MappedNavigator(model.route, model.lessons, model.atlas)
+            else:
+                self.navigator = (Navigator(model.route) if model.lessons is None
+                                  else AdaptiveNavigator(model.route, model.lessons))
         self.rng = Random(seed)
         self.visits, self.attempts = Counter(), Counter()
         self.stuck = self.index = 0
@@ -255,6 +267,7 @@ class Controller:
         if self.navigator is not None:
             self.navigator.observe(obs[0], previous)
         row = self.encoder.push(*obs, previous)
+        self.last_row = row
         if isinstance(self.navigator, AdaptiveNavigator):
             self.navigator.sense(obs[0], row)
         view = view_key(self.encoder)
@@ -361,6 +374,10 @@ class Controller:
 
 def caption(action, trace):
     name = " + ".join(action) or "WAIT"
+    if trace["policy"] == "winning_path":
+        return f"Following a successful practice route. {name}."
+    if trace["policy"] == "waypoint":
+        return f"Heading back toward landmark {trace['spatial']['goal']}. {name}."
     if trace["policy"] == "intervention":
         return f"Trying {name}. This change helped in paired practice (score {trace['gain']})."
     if trace["policy"] == "survival":

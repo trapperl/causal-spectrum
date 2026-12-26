@@ -130,6 +130,12 @@ def main(argv=None):
         target = args.out / f"{mode}-{args.seed}.av.gz"
         result = capture(engine, target, args.seed, 5250, mode, model, options,
                          show=visible, speak=not human and args.commentary, repeat=repeat)
+        if mode == "model" and model.atlas is not None:
+            from .study142 import read_map
+            from .map_viewer import render
+            events, result["map"] = read_map(target)
+            target.with_suffix(".html").write_text(
+                render(events, title="Hangar", outcome=result["status"]), encoding="utf-8")
         save(target.with_suffix(".summary.json"), result)
         print(encode(result))
 

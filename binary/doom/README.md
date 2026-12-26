@@ -1,6 +1,6 @@
 # 139 · Learn from the original Doom E1M1 map
 
-**Next studies** · [140 · Follow a demonstrated exit](HANGAR140.md) · [141 · Learn from alternative actions, deaths and successful recoveries](HANGAR141.md). The adapter now steps each tic individually to match the human recorder. Add `--legacy-skip` to reproduce the original four-tic batch behavior.
+**Next studies** · [140 · Follow a demonstrated exit](HANGAR140.md) · [141 · Learn from practice](HANGAR141.md) · [142 · Build and replay a mental map](HANGAR142.md). The adapter now steps each tic individually to match the human recorder. Add `--legacy-skip` to reproduce the original four-tic batch behavior.
 
 [Roadmap](../../ROADMAP.md) · [Training loop](experiment.py) · [Integer policy](model.py) · [Sensor encoder](features.py) · [Tree](tree.py) · [Game adapter](engine.py)
 

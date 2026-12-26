@@ -101,8 +101,8 @@ def fidelity(path, demo):
 def trial(engine, root, arm, model, tape, group, seed, prefix, cap, deadline):
     if shutil.disk_usage(root).free < 2 * 1024**3:
         raise RuntimeError("Insufficient space for the next trial")
-    mode = "repeat" if arm == "playback" else "model"
-    repeat = tape if arm == "playback" else None
+    mode = "repeat" if arm in ("playback", "fixed") else "model"
+    repeat = tape if mode == "repeat" else None
     path = root / "tests" / f"{group}-{seed}-{arm}.av.gz"
     entry = experiment.capture(engine, path, seed, cap, mode, model,
                                dict(vision="grid", audio=True, slow=True),

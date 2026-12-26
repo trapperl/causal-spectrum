@@ -63,7 +63,10 @@ def _decision(controller, obs, previous, index, prefix, repeat):
     if index < len(prefix):
         # Warm the observation history without advancing the policy or its RNG.
         controller.observe(obs, previous)
-        return prefix[index], dict(policy="prefix")
+        trace = dict(policy="prefix")
+        if hasattr(controller.navigator, "spatial"):
+            trace["spatial"] = controller.navigator.spatial.event("prefix")
+        return prefix[index], trace
     if controller.mode == "repeat":
         offset = index - len(prefix)
         move = repeat[offset] if offset < len(repeat) else ()
