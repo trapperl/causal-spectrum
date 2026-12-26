@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Causal Spectrum · Chess in the dark</title>
+<style>
+:root{
+ color-scheme:dark;
+ --bg:#0b161b;--panel:#14252b;--line:#31464d;--muted:#abc0c2;
+ --ink:#f7f5ee;--ice:#8de8cf;--sun:#ffd18e;--black:#0b1b1f;
+ --mono:ui-monospace,SFMono-Regular,Consolas,monospace
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.48 system-ui,sans-serif}
+main{max-width:1016px;margin:auto;padding:0 24px 44px}
+h1,h2,p{margin:0}
+h1{font:650 clamp(24px,3vw,36px)/1.18 system-ui,sans-serif;letter-spacing:-.047em}
+h2{font:620 18px/1.25 system-ui,sans-serif;letter-spacing:-.023em}
+p{color:var(--muted);font-size:14px}
+small{font-size:12px;color:var(--muted)}
+button,select{font:575 14px system-ui,sans-serif;background:#1e343b;color:var(--ink);
+ border:1px solid #3b5459;border-radius:9px;min-height:40px;padding:8px 13px;
+ cursor:pointer;touch-action:manipulation}
+button:enabled:hover,select:hover{background:#28484d}
+button:disabled{opacity:.48;cursor:default}
+button[aria-pressed=true]{color:var(--ice);background:#173d3b;border-color:#5bb69e}
+button svg,.logo svg{display:inline-block;vertical-align:middle;width:18px;height:18px;flex-shrink:0}
+button svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.row,.logo,header,.filters,.hero,.head,.status,.bottombar,.toolbar,.cluster,button,.stage,.stat,.labels{
+ display:flex;align-items:center;min-width:0;gap:8px}
+header,.hero,.toolbar,.head,.bottombar,.row,.labels{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding:13px 0}
+.logo,.eyebrow,.state,.tag{font:620 11px/1.3 var(--mono);letter-spacing:.085em;text-transform:uppercase}
+.logo{color:var(--ice);letter-spacing:.14em}
+.logo svg{width:28px;height:22px}
+.tag{color:var(--muted);letter-spacing:.045em}
+.hero{padding:19px 0 15px;gap:20px}
+.hero p{margin-top:5px}
+.filters{gap:12px}
+.filters label{display:grid;gap:5px;min-width:0}
+.eyebrow{color:var(--muted)}
+select{padding:6px 9px;max-width:185px;width:100%;min-width:135px;text-overflow:ellipsis}
+.panel,.console{border-radius:16px;border:1px solid var(--line);background:var(--panel);overflow:hidden}
+.boards,.secondary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.head,.bottombar{min-height:47px;padding:8px 16px}
+.head{padding-top:12px}
+.status{padding:5px 9px;border-radius:6px;background:#173c39;color:var(--ice)}
+.status:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.status.off{background:#403325;color:var(--sun)}
+.stage{position:relative;justify-content:center;margin:auto;overflow:hidden;
+ width:min(calc(100% - 26px),max(286px,46vh));aspect-ratio:1;border-radius:8px;background:#071115}
+#camera{width:100%;height:100%;object-fit:cover}
+#cover{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+ flex-direction:column;text-align:center;color:var(--sun);
+ background:radial-gradient(ellipse at 50% 52%,#302b24bb,transparent 63%),
+ repeating-linear-gradient(0deg,#ffffff04 0 1px,transparent 1px 4px)}
+#cover svg{width:12%;height:auto;stroke:currentColor;fill:none;stroke-linecap:round;
+ stroke-linejoin:round;stroke-width:1.4;margin-bottom:4%}
+#cover strong{font-size:clamp(15px,2.2vw,23px);letter-spacing:-.03em}
+#cover small{color:#ddc8a7;font:500 12px var(--mono);margin-top:3%}
+#wave{display:flex;align-items:center;height:17%;width:77%;gap:2px;margin-top:8%}
+#wave i{background:currentColor;flex:1;min-width:0;border-radius:3px}
+#viewfinder{position:absolute;inset:4%;pointer-events:none;
+ background:linear-gradient(white,white) left top,linear-gradient(white,white) right top,
+ linear-gradient(white,white) left bottom,linear-gradient(white,white) right bottom;
+ background-size:5% 2px;background-repeat:no-repeat;opacity:.7}
+#viewfinder:before{content:"";position:absolute;inset:0;background:inherit;background-size:2px 5%}
+#grid{display:grid;grid-template-columns:repeat(8,1fr);width:100%;height:100%;grid-template-rows:repeat(8,1fr)}
+.square{position:relative;background:#548582;color:#f8f6ee}
+.square.light{background:#d1e2d9;color:#315f60}
+.square svg{display:block;width:100%;height:100%;position:relative}
+.square.touched:before,.square.miss:after{content:"";position:absolute;inset:0}
+.square.touched:before{background:#bfff78a1}
+.square.miss:after{border:3px solid #f08748;background:#ff9f4e36}
+.coord{font:650 clamp(7px,.9vw,11px) var(--mono);position:absolute;bottom:1%;right:4%}
+.coord.rank{top:0;left:4%}
+.bottombar{font:550 14px var(--mono);min-height:51px}
+.bottombar strong{font-weight:600}
+#heard{font-family:system-ui,sans-serif;font-size:13px;min-height:32px;padding:4px 9px;gap:5px}
+#heard svg{width:16px}
+#estimate{color:var(--ice)}
+#verdict{font:550 13px system-ui,sans-serif;color:var(--muted);text-align:right}
+#verdict.wrong{color:var(--sun)}
+.console{margin-top:14px;padding:13px 16px}
+.toolbar,.cluster{gap:8px}
+button{justify-content:center}
+.primary{background:var(--ice);border-color:transparent;color:var(--black);min-width:106px}
+.primary:enabled:hover{background:#b1fbe8}
+#back,#next{padding:6px 11px}
+#step{font:540 13px var(--mono);color:var(--muted);padding-left:6px}
+#reveal{min-width:154px}
+#timeline{display:grid;gap:5px;margin-top:10px}
+#timeline button{min-height:29px;font:550 12px var(--mono);padding:4px 0;
+ border-radius:6px;border:1px solid transparent;color:var(--ice);background:#20433f}
+#timeline button.blind{color:var(--sun);background:#3b3228}
+#timeline button[aria-current=step]{color:var(--black);background:var(--ice)}
+#timeline button.blind[aria-current=step]{background:var(--sun)}
+#timeline button:enabled:hover{border-color:currentColor}
+.labels{margin-top:7px;gap:12px}
+.labels small{font-size:12px}
+#progress{color:var(--sun);text-align:right}
+#message{margin-top:7px;color:var(--sun)}
+.secondary{margin-top:14px}
+.secondary .panel,details{padding:18px}
+.secondary p{margin-top:6px}
+#ledger{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:13px 0}
+#ledger button{display:grid;grid-template-columns:34px 1fr 1fr;padding:5px 7px;
+ font:500 13px var(--mono);min-height:34px;gap:1px;background:#0f2026;border:1px solid transparent}
+#ledger button:enabled:hover,#ledger button[aria-current=step]{border-color:#719c95}
+#ledger button:disabled{opacity:.58}
+#ledger span:first-child{color:var(--muted);text-align:left;font-size:11px}
+#ledger span:nth-child(2){color:var(--ice)}
+#ledger span.wrong{color:var(--sun)}
+#ledger span.changed{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+#summary{color:var(--ink);font-weight:540}
+#scores{display:grid;gap:4px;margin-top:10px}
+.stat{background:transparent;border-color:transparent;display:grid;grid-template-columns:minmax(112px,1fr) 1fr 69px;
+ padding:4px 8px;min-height:32px;font-size:13px;text-align:left}
+.stat b{text-align:right;font:600 13px var(--mono)}
+.track{display:block;height:7px;background:#0a181e;border-radius:5px;overflow:hidden}
+.track i{display:block;background:#729896;border-radius:5px;height:100%}
+.stat[aria-pressed=true] i{background:var(--ice)}
+details{margin-top:14px}
+summary{color:var(--ice);font-weight:570;cursor:pointer}
+details p{margin-top:10px;max-width:87ch}
+@media(max-width:830px){
+ main{padding-inline:16px}
+ .hero{display:grid;gap:11px}
+ .filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ select{max-width:100%;min-width:0}
+ .secondary{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+ main{padding-inline:10px}
+ .tag{font-size:9px;letter-spacing:0}
+ .logo{font-size:10px}
+ .hero{padding:13px 0 11px}
+ .hero p,.labels small{font-size:12px}
+ .filters,.boards{gap:7px}
+ .filters label{gap:4px}
+ select{font-size:13px;padding:4px;min-height:36px}
+ .head{display:grid;gap:3px;padding:9px;min-height:56px}
+ h2{font-size:16px}
+ .head .status{display:inline-flex;justify-content:flex-start;font-size:10px;
+  padding:0;background:none;letter-spacing:.01em;gap:5px}
+ .stage{width:calc(100% - 12px);border-radius:5px}
+ #wave{gap:1px}
+ #cover small{font-size:10px}
+ #cover strong{font-size:14px}
+ .bottombar{display:grid;min-height:68px;padding:8px;gap:4px;font-size:13px}
+ #heard{font-size:12px;padding:3px 6px;min-height:30px}
+ #verdict{font-size:12px;text-align:left;min-height:30px;display:flex;align-items:center}
+ .console{padding:10px;margin-top:8px}
+ .toolbar,.cluster{gap:5px}
+ .primary{min-width:80px}
+ #play,#back,#next,#reveal{font-size:13px;min-height:39px;padding:5px}
+ #back,#next{min-width:33px}
+ #reveal{min-width:110px}
+ #step{display:none}
+ #timeline{gap:3px}
+ #timeline button{font-size:11px}
+ .labels{align-items:flex-start}
+ .secondary{margin-top:8px;gap:8px}
+ .secondary .panel,details{padding:14px}
+ #ledger{gap:4px}
+ #ledger button{font-size:11px;padding:4px;grid-template-columns:30px 1fr 1fr}
+ .stat{grid-template-columns:minmax(104px,1fr) 1fr 60px;font-size:12px}
+ .stat b{font-size:12px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="logo"><svg viewBox="0 0 30 22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M2 10v2M7 6v10M12 2v18M17 7v8M22 4v14M27 9v4"/></svg>CAUSAL SPECTRUM</div>
+ <div class="tag">Recorded inference · Offline</div>
+</header>
+<div class="hero">
+ <div>
+  <h1>Chess in the dark</h1>
+  <p id="note"></p>
+ </div>
+ <div class="filters">
+  <label><span class="eyebrow">Game excerpt</span><select id="trial"></select></label>
+  <label><span class="eyebrow">Listening setup</span><select id="mode"></select></label>
+ </div>
+</div>
+<div class="boards">
+ <section class="panel">
+  <div class="head"><h2>Camera</h2><span id="cameraState" class="status state"></span></div>
+  <div class="stage">
+   <img alt="Simulated overhead view of the board" id="camera">
+   <div id="cover" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M9 5h7v7m0 0 6-4v9l-3-1.6M3 7v11h13"/></svg>
+    <strong id="offText"></strong>
+    <div id="wave" aria-hidden="true"></div>
+    <small id="soundState"></small>
+   </div>
+   <div id="viewfinder"></div>
+  </div>
+  <div class="bottombar"><strong id="actual"></strong>
+   <button id="heard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4 5 9H2v6h3l6 5ZM15 8q4 4 0 8M18 5q7 7 0 14"/></svg>Hear move</button>
+  </div>
+ </section>
+ <section class="panel">
+  <div class="head"><h2>Model’s board</h2><span id="modelState" class="status state"></span></div>
+  <div class="stage"><div id="grid" role="img"></div></div>
+  <div class="bottombar"><strong id="estimate"></strong><span id="verdict" aria-live="polite"></span></div>
+ </section>
+</div>
+<section class="console" aria-label="Playback">
+ <div class="toolbar">
+  <div class="cluster">
+   <button id="play" class="primary"></button>
+   <button id="back" aria-label="Previous move" title="Previous move"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+   <button id="next" aria-label="Next move" title="Next move"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+   <span id="step"></span>
+  </div>
+  <button id="reveal" aria-pressed="false">Reveal moves</button>
+ </div>
+ <div id="timeline" role="group" aria-label="Choose a half-move"></div>
+ <div class="labels"><small id="position"></small><small id="progress"></small></div>
+ <p id="message" hidden></p>
+</section>
+<div class="secondary">
+ <section class="panel">
+  <h2>Inside the blackout</h2>
+  <p>Model guess on the left, recorded move on the right. An underline marks a guess the model revised.</p>
+  <div id="ledger"></div>
+  <p id="summary"></p>
+ </section>
+ <section class="panel">
+  <h2>Which setup worked best?</h2>
+  <p id="scope"></p>
+  <div id="scores"></div>
+ </section>
+</div>
+<details class="panel">
+ <summary>How this replay works</summary>
+ <p>These are real human moves replayed through a simulated camera and microphones. The model gets a synchronized observation for each turn. It has no move list during the blackout. The left panel can reveal an image saved for comparison. Revealing it here never changes the recorded inference on the right.</p>
+ <p>The clip contains a lighter lift and a stronger landing, even for castling or a capture. The microphones pick up different arrival times and levels. The three-mic option uses the frozen tree. The grouped option also uses three mics. Press Hear move to listen again. Setup changes apply only during the eight hidden turns. The three microphone feeds play back as a stereo mix. The grouped option changes the model’s move preferences using the same sounds. The wave shows the amplitude of the selected recording.</p>
+ <p>The model keeps competing explanations. Later evidence can change its reconstruction of earlier moves. The score counts an entire hidden sequence only when every move was correct before the next image arrived. The displayed boards show estimates as they were made, including any mistakes. Orange outlines mark misplaced pieces after a reveal.</p>
+ <p>One turn is a move by one player. Eight turns here cover four moves by each side. Use the arrow keys to step through the excerpt. The page runs offline with stored predictions. The trained model itself ran on CPU using integers.</p>
+</details>
+</main>
+<script>
+'use strict';
+(() => {
+  const data=/* DATA */;
+  // Own two-tone silhouettes, all in the same 100-unit coordinate space.
+  function piece(id){
+    const face=id>0?'#fff8e8':'#172734', ink=id>0?'#152e38':'#f4eedc';
+    const path=(d,width=4,fill=face)=>'<path d="'+d+'" stroke-width="'+width+'" fill="'+fill+'"/>';
+    const line=(d,w=3.5)=>path(d,w,'none');
+    const dot=(x,y,r,fill=face,w=3.4)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" stroke-width="'+w+'" fill="'+fill+'"/>';
+    const base=path('M24 77H76L83 86Q85 90 81 90H19Q15 90 17 86Z');
+    let drawing;
+    switch(Math.abs(id)){
+      case 1:
+        drawing=path('M38 46A16.5 16.5 0 1 1 62 46Q71 55 68 60H62Q62 68 74 78H26Q38 68 38 60H32Q29 55 38 46Z')+
+          line('M38 60H62')+base;
+        break;
+      case 2:
+        drawing=path('M27 78Q26 66 44 54L47 46L29 55Q20 57 15 48L32 25L44 20L42 9L56 16Q79 21 82 50L77 78Z')+
+          line('M56 26Q72 36 70 62M47 46L54 38')+dot(38,32,3.4,ink,0)+dot(23,47,2,ink,0)+base;
+        break;
+      case 3:
+        drawing=dot(50,14,6)+path('M50 20Q20 42 38 56L34 63H41Q40 71 23 78H77Q60 71 59 63H66L62 56Q80 42 50 20Z')+
+          line('M38 56H62M40 63H60M42 31L54 43',4)+base;
+        break;
+      case 4:
+        drawing=path('M22 17H34V28H44V17H56V28H66V17H78V36L68 44V66L75 76H25L32 66V44L22 36Z')+
+          line('M23 36H77M32 44H68M32 66H68')+base;
+        break;
+      case 5:
+        drawing=path('M14 33L31 48L32 23L44 45L50 16L56 45L68 23L69 48L86 33L71 60Q63 68 76 78H24Q37 68 29 60Z')+
+          line('M29 60Q50 52 71 60M32 67Q50 60 68 67')+
+          dot(14,30,5)+dot(32,21,5)+dot(50,13,5)+dot(68,21,5)+dot(86,30,5)+base;
+        break;
+      case 6:
+        drawing=(id<0?'<path d="M50 8V30M41 16H59" stroke="#172734" stroke-width="8"/>':'')+
+          line('M50 8V30M41 16H59',id>0?5:3)+
+          path('M50 27Q42 27 38 37C16 20 8 45 28 59Q36 66 25 78H75Q64 66 72 59C92 45 84 20 62 37Q58 27 50 27Z')+
+          line('M38 37L45 51M62 37L55 51M28 59Q50 48 72 59M31 67Q50 58 69 67')+base;
+        break;
+      default: return '';
+    }
+    return '<svg viewBox="0 0 100 100" aria-hidden="true" stroke="'+ink+
+      '" stroke-linecap="round" stroke-linejoin="round">'+drawing+'</svg>';
+  }
+
+  const art={};
+  for(let n=-6;n<=6;n++) art[n]=piece(n);
+  const $ = id=>document.getElementById(id);
+  function button(parent,label,action){
+    const b=document.createElement('button');
+    b.textContent=label;
+    b.onclick=action;
+    $(parent).appendChild(b);
+    return b;
+  }
+  function select(id,choices,field){
+    for(const [i,c] of choices.entries()){
+      const option=document.createElement('option');
+      option.textContent=c[field];
+      option.value=String(i);
+      $(id).appendChild(option);
+    }
+    $(id).value='0';
+  }
+  function mark(element,attr,value){element.setAttribute(attr,String(value))}
+  const square=n=>'abcdefgh'[n&7]+'12345678'[n>>3];
+  const side=f=>f.ply%2?'White':'Black';
+  const moveCode=s=>/^[a-h][1-8][a-h][1-8][nbrq]?$/.test(s)?s:'?';
+  const moveLabel=s=>moveCode(s)==='?'?'Unresolved':s.slice(0,2)+' → '+s.slice(2,4)+
+    (s.length>4?' = '+s[4].toUpperCase():'');
+  const plyLabel=f=>Math.ceil(f.ply/2)+(f.ply%2?'.':'…');
+  const setup=()=>data.modes[Number($('mode').value)];
+  const trial=()=>data.trials[Number($('trial').value)];
+  const frames=()=>trial().frames;
+  const trace=f=>f.traces[setup().key];
+  const cells=[],steps=[],history=[],bars=[],peaks=[];
+  let cursor=0,revealed=false,running=false,timer=null;
+  let ctx=null,source=null,lastAudio=null,decoded=null;
+  function ensureAudio(){
+    if(!trace(frames()[cursor]).audio && !frames().some(f=>trace(f).audio)) return;
+    try{
+      if(!ctx) ctx=new (window.AudioContext || window.webkitAudioContext)();
+      if(ctx.state==='suspended') ctx.resume().catch(audioError);
+    }catch{audioError()}
+  }
+  function audioError(){
+    $('message').hidden=false;
+    $('message').textContent='Audio playback is unavailable. Try opening the saved file in another browser.';
+  }
+  function readWav(url){
+    if(url===lastAudio) return decoded;
+    // Only the playback layer converts signed PCM to Web Audio amplitudes.
+    const str=atob(url.slice(url.indexOf(',')+1));
+    const bytes=Uint8Array.from(str,c=>c.charCodeAt(0));
+    const view=new DataView(bytes.buffer);
+    if(str.slice(0,4)!=='RIFF'||str.slice(8,12)!=='WAVE'||
+       view.getUint16(20,true)!==1||view.getUint16(34,true)!==16) throw Error('Expected PCM WAV');
+    const channels=view.getUint16(22,true),rate=view.getUint32(24,true);
+    let head=12;
+    while(str.slice(head,head+4)!=='data'){
+      const size=view.getUint32(head+4,true);
+      head+=8+size+(size&1);
+    }
+    const length=view.getUint32(head+4,true)/(channels*2);
+    const samples=Array.from({length:channels},()=>new Float32Array(length));
+    const bins=Array(peaks.length).fill(0);
+    for(let i=0;i<length;i++) for(let c=0;c<channels;c++){
+      const v=view.getInt16(head+8+2*(channels*i+c),true);
+      samples[c][i]=v/32768;
+      const j=Math.floor(i*bins.length/length);
+      bins[j]=Math.max(bins[j],Math.abs(v));
+    }
+    lastAudio=url;
+    decoded={channels,rate,length,samples,bins};
+    return decoded;
+  }
+  function silence(){
+    if(source){source.stop();source.disconnect();source=null;}
+  }
+  function playSound(){
+    silence();
+    const url=trace(frames()[cursor]).audio;
+    if(!url||!ctx) return;
+    try{
+      const wav=readWav(url);
+      const buffer=ctx.createBuffer(wav.channels,wav.length,wav.rate);
+      wav.samples.forEach((s,i)=>buffer.getChannelData(i).set(s));
+      source=ctx.createBufferSource();
+      source.buffer=buffer;
+      source.connect(ctx.destination);
+      source.start();
+    }catch{audioError()}
+  }
+  function showCamera(f,t,show){
+    const hidden=f.hidden&&!show;
+    $('camera').hidden=hidden;
+    $('cover').hidden=!hidden;
+    if(show) $('camera').src=f.image;
+    else $('camera').removeAttribute('src');
+    $('cameraState').textContent=f.hidden?show?'Revealed':'Off':'Visible';
+    $('cameraState').className='status state'+(f.hidden?' off':'');
+    $('heard').disabled=!t.audio;
+    $('actual').textContent=hidden?'Move hidden':moveLabel(f.move);
+    if(hidden){
+      $('offText').textContent='Camera off';
+      $('soundState').textContent=t.audio?'Recorded sound':'Microphones muted';
+      const bins=t.audio?readWav(t.audio).bins:[];
+      const scale=Math.max(1,...bins);
+      peaks.forEach((p,i)=>p.style.height=Math.max(4,100*(bins[i]||0)/scale)+'%');
+    }
+  }
+  function showBoard(f,t,show){
+    let wrong=0;
+    for(let n=0;n<64;n++){
+      const name=square(n),cell=cells[n],value=t.board[n];
+      const diff=show&&value!==f.truth[n];
+      if(diff) wrong++;
+      const active=moveCode(t.move).slice(0,2)===name||moveCode(t.move).slice(2,4)===name;
+      cell.className='square'+(((n>>3)^n)&1?' light':'')+(active?' touched':'')+(diff?' miss':'');
+      cell.innerHTML=art[value]+((n&7)===0?'<span class="coord rank">'+name[1]+'</span>':'')+
+        ((n>>3)===0?'<span class="coord">'+name[0]+'</span>':'');
+    }
+    mark($('grid'),'aria-label','Model board after '+moveLabel(t.move));
+    mark($('grid'),'data-grid',t.board.join(','));
+    $('modelState').textContent=f.hidden?t.audio?'Sound only':'Memory only':t.audio?'Sight + sound':'Sight only';
+    $('estimate').textContent=moveLabel(t.move);
+    $('verdict').textContent=show?wrong?wrong+' squares differ':'Exact position':'Estimate';
+    $('verdict').className=wrong?'wrong':'';
+  }
+  function showHistory(f,t,seen){
+    const blind=frames().filter(x=>x.hidden);
+    const path=t.path;
+    let correct=0,revisions=0;
+    for(const [i,b] of history.entries()){
+      const answer=blind[i],known=i<seen,guess=known?moveCode(path[i]):'–';
+      const revised=known&&guess!==moveCode(trace(answer).move);
+      const show=known&&revealed;
+      if(revised) revisions++;
+      if(show&&guess===answer.move) correct++;
+      b.disabled=!known;
+      mark(b,'aria-current',answer===f?'step':'false');
+      const truth=show?moveCode(answer.move):known?'••••':'–';
+      b.innerHTML='<span>'+plyLabel(answer)+'</span><span class="'+(revised?'changed':'')+'">'+guess+
+        '</span><span class="'+(show&&truth!==guess?'wrong':'')+'">'+truth+'</span>';
+    }
+    const phase=f.hidden?'So far':seen?'After camera return':'Before blackout';
+    $('summary').textContent=!seen?'Press Play to follow the hidden moves.':
+      phase+' · '+(revealed?correct+' of '+seen+' moves correct':seen+' moves inferred')+
+      (revisions?' · '+revisions+' revised':'');
+  }
+  function showPlayback(){
+    const last=cursor===frames().length-1;
+    const icon=running?'<path d="M8 5v14M16 5v14" stroke-width="3.5"/>':'<path d="M6 4 19 12 6 20Z" fill="currentColor"/>';
+    $('play').innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+icon+'</svg>'+
+      (running?'Pause':last?'Replay':cursor?'Play on':'Play');
+    $('back').disabled=cursor===0;
+    $('next').disabled=last;
+    $('step').textContent='Step '+(cursor+1)+' of '+frames().length;
+    for(const [i,b] of steps.entries()) mark(b,'aria-current',cursor===i?'step':'false');
+    $('reveal').textContent=revealed?'Hide answers':'Reveal moves';
+    mark($('reveal'),'aria-pressed',revealed);
+  }
+  function render(){
+    const f=frames()[cursor],t=trace(f),show=!f.hidden||revealed;
+    const seen=frames().slice(0,cursor+1).filter(x=>x.hidden).length;
+    let note=trial().note;
+    if(revealed && seen>=6 && $('trial').value==='0' && setup().key==='sound')
+      note='A knight lands on b7. Black’s own pawn had to leave first. The model revises its fourth guess from c7–c6 to b7–b6.';
+    if(revealed && seen>=4 && $('trial').value==='4')
+      note='The human chose a queen and the tree guessed rook. The piece was captured immediately. Both choices produce identical sounds and the same position after the capture.';
+    $('note').textContent=note;
+    $('position').textContent='Move '+Math.ceil(f.ply/2)+' · '+side(f)+' played';
+    $('progress').textContent=f.hidden?'Blackout '+seen+' of '+data.gap:
+      seen?'Camera restored':data.gap+' hidden half-moves ahead';
+    showCamera(f,t,show);
+    showBoard(f,t,show);
+    showHistory(f,t,seen);
+    bars.forEach((b,i)=>mark(b,'aria-pressed',i===Number($('mode').value)));
+    showPlayback();
+  }
+  function stop(){
+    clearTimeout(timer);timer=null;
+    running=false;
+    silence();
+  }
+  function advance(){
+    if(!running) return;
+    if(++cursor===frames().length-1) running=false;
+    render();
+    playSound();
+    timer=running?setTimeout(advance,1280):null;
+  }
+  function toggle(){
+    if(running){stop();showPlayback();return}
+    if(cursor===frames().length-1) cursor=0;
+    ensureAudio();
+    running=true;
+    render();
+    playSound();
+    timer=setTimeout(advance,1280);
+  }
+  function go(i){
+    stop();
+    cursor=Math.min(frames().length-1,Math.max(0,i));
+    ensureAudio();
+    render();
+    playSound();
+  }
+  function load(){
+    stop();cursor=0;revealed=false;
+    $('timeline').replaceChildren();
+    $('ledger').replaceChildren();
+    steps.length=history.length=0;
+    $('timeline').style.gridTemplateColumns='repeat('+frames().length+',minmax(0,1fr))';
+    for(const [i,f] of frames().entries()){
+      const b=button('timeline',String(i+1),()=>go(i));
+      mark(b,'aria-label','Step '+(i+1)+' · '+side(f)+' · '+(f.hidden?'Camera off':'Camera on'));
+      if(f.hidden){
+        b.className='blind';
+        history.push(button('ledger','',()=>go(i)));
+      }
+      steps.push(b);
+    }
+    render();
+  }
+  select('trial',data.trials,'title');
+  select('mode',data.modes,'label');
+  for(let i=0;i<64;i++){
+    const cell=document.createElement('div');
+    cells[i^56]=cell;
+    $('grid').appendChild(cell);
+  }
+  for(let i=0;i<56;i++){
+    const peak=document.createElement('i');
+    peaks.push(peak);
+    $('wave').appendChild(peak);
+  }
+  $('trial').onchange=load;
+  $('mode').onchange=()=>{stop();render()};
+  $('scope').textContent='Games with all '+data.gap+' hidden turns correct before the camera returned. Select a setup to compare this instant.';
+  for(const [i,m] of data.modes.entries()){
+    const b=button('scores','',()=>{
+      $('mode').value=String(i);
+      $('mode').onchange();
+    });
+    b.className='stat';
+    const name=document.createElement('span');
+    name.textContent=m.label;
+    b.appendChild(name);
+    const track=document.createElement('span');
+    track.className='track';
+    const fill=document.createElement('i');
+    fill.style.width=(100*m.correct/m.total)+'%';
+    track.appendChild(fill);
+    b.appendChild(track);
+    const result=document.createElement('b');
+    result.textContent=m.correct+'/'+m.total;
+    b.appendChild(result);
+    bars.push(b);
+  }
+  $('play').onclick=toggle;
+  $('next').onclick=()=>go(cursor+1);
+  $('back').onclick=()=>go(cursor-1);
+  $('reveal').onclick=()=>{revealed=!revealed;render()};
+  $('heard').onclick=()=>{stop();ensureAudio();showPlayback();playSound()};
+  document.addEventListener('keydown',e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey||e.target.tagName==='SELECT') return;
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+      e.preventDefault();go(cursor+(e.key==='ArrowLeft'?-1:1));
+    }
+  });
+  load();
+})();
+</script>
+</body>
+</html>
