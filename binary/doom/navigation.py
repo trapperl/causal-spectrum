@@ -54,6 +54,7 @@ class Navigator:
         self.route = route
         self.history = deque(maxlen=3)
         self.pending = None
+        self.pending_move = None
         self.failures = Counter()
         self.blocked = {}
         self.recent = deque(maxlen=8)
@@ -76,6 +77,12 @@ class Navigator:
             weight += w
             previous = earlier
         return total // weight
+
+    def successor(self, src, error):
+        nxt = src + 1
+        if error[nxt] <= 14 and error[nxt] <= int(error.min()) + 6:
+            return nxt
+        return None
 
     def observe(self, rgb, previous):
         self.clock += 1
@@ -102,14 +109,13 @@ class Navigator:
         # exit was predicted is a miss, even if that image is an exact match.
         src, self.pending = self.pending, None
         event, matched = "none", None
-        if src is not None and previous == self.route.moves[src]:
-            nxt = src + 1
-            if nxt == len(error):
+        expected_move, self.pending_move = self.pending_move, None
+        if src is not None and previous == expected_move:
+            if src + 1 == len(error):
                 event = "miss_exit"
-            elif error[nxt] <= 14 and error[nxt] <= int(error.min()) + 6:
-                matched, event = nxt, "hit"
             else:
-                event = "miss_view"
+                matched = self.successor(src, error)
+                event = "hit" if matched is not None else "miss_view"
             if matched is None:
                 self.failures[src] += 1
                 self.blocked[src] = self.clock + (12 << min(4, self.failures[src] - 1))
@@ -195,5 +201,6 @@ class Navigator:
         if self.position is None:
             return fallback, dict(self.trace, policy="forecast")
         i = self.pending = self.position
+        self.pending_move = self.route.moves[i]
         return self.route.moves[i], dict(self.trace, policy="route", route_step=i,
                                          expected="exit" if i+1 == len(self.route.moves) else i+1)

@@ -83,20 +83,27 @@ def _observe(game):
 
 
 class Engine:
-    """Call reset before each episode. legacy_skip reproduces experiment 139's timing."""
+    """Call reset before each episode. legacy_skip reproduces experiment 139's timing.
+
+    For recorder calibration, initial_seed sets the seed before init. The first
+    reset must supply the same seed. All subsequent resets seed normally.
+    """
 
     def __init__(self, iwad, *, visible=False, human=False, skill=1, timeout=21000,
-                 legacy_skip=False):
+                 legacy_skip=False, initial_seed=None):
         if type(skill) is not int or not 1 <= skill <= 5:
             raise ValueError("Doom skill must be 1 through 5")
         if type(timeout) is not int or timeout <= 0:
             raise ValueError("Supply a positive timeout in tics")
+        if initial_seed is not None and (type(initial_seed) is not int or initial_seed < 0):
+            raise ValueError("initial_seed must be a nonnegative integer")
         self._iwad = Path(iwad).expanduser().resolve(strict=True)
         self._visible = visible or human
         self._human = human
         self._stride = TICS if legacy_skip else 1
         self._skill = skill
         self._timeout = timeout
+        self._initial_seed = initial_seed
         self._game = None
         self._active = False
 
@@ -130,6 +137,9 @@ class Engine:
             game.set_game_args("-nomusic -noautoload")
             game.set_doom_map("E1M1")
             game.set_doom_skill(self._skill)
+            self._pending_seed = self._initial_seed
+            if self._pending_seed is not None:
+                game.set_seed(self._pending_seed)
             game.set_mode(vzd.Mode.SPECTATOR if self._human else vzd.Mode.PLAYER)
             game.set_window_visible(self._visible)
             game.set_screen_resolution(vzd.ScreenResolution.RES_320X240)
@@ -175,8 +185,13 @@ class Engine:
 
     def reset(self, seed):
         self._active = False
-        self._game.set_seed(seed)
+        if self._pending_seed is None:
+            self._game.set_seed(seed)
+        elif type(seed) is not int or seed != self._pending_seed:
+            raise ValueError("First reset must match initial_seed")
+        # record.open_game seeds before init and record.play just starts the episode.
         self._game.new_episode()
+        self._pending_seed = None
         obs = _observe(self._game)
         self._active = True
         return obs

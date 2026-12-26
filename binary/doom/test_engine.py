@@ -183,11 +183,49 @@ class HangarTests(unittest.TestCase):
 
     def test_seed_before_each_restart(self):
         with Engine(self.path) as engine:
+            self.game.set_seed.assert_not_called()
             for seed in (73, 73, 101):
                 self.game.reset_mock()
                 engine.reset(seed)
                 self.game.assert_has_calls([call.set_seed(seed), call.new_episode(),
                                             call.get_state()])
+
+    def test_recorder_seed_before_init_only_for_first_reset_per_open(self):
+        g = self.game
+        adapter = Engine(self.path, initial_seed=73)
+        for _ in range(2):
+            g.reset_mock()
+            with adapter as engine:
+                self.assertLess(g.method_calls.index(call.set_seed(73)),
+                                g.method_calls.index(call.init()))
+                engine.reset(73)
+                g.set_seed.assert_called_once_with(73)
+                g.new_episode.assert_called_once_with()
+                g.assert_has_calls([call.new_episode(), call.get_state()])
+                for seed in (73, 101):
+                    g.reset_mock()
+                    engine.reset(seed)
+                    self.assertEqual(g.method_calls, [call.set_seed(seed), call.new_episode(),
+                                                      call.get_state()])
+
+    def test_initial_seed_mismatch_does_not_consume_calibration(self):
+        g = self.game
+        with Engine(self.path, initial_seed=0) as engine:
+            for wrong in (1, False):
+                with self.assertRaisesRegex(ValueError, "initial_seed"):
+                    engine.reset(wrong)
+            g.new_episode.assert_not_called()
+            g.get_state.assert_not_called()
+            with self.assertRaisesRegex(RuntimeError, "reset"):
+                engine.step(())
+            engine.reset(0)
+            g.set_seed.assert_called_once_with(0)
+            g.new_episode.assert_called_once_with()
+
+    def test_invalid_initial_seed(self):
+        for wrong in (-1, 1.0, True):
+            with self.subTest(seed=wrong), self.assertRaisesRegex(ValueError, "initial_seed"):
+                Engine(self.path, initial_seed=wrong)
 
     def test_reject_wrong_version(self):
         self.vzd.__version__ = "1.2.4"

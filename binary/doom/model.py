@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from random import Random
 
 from .features import Encoder
+from .experience import AdaptiveNavigator, Experience
 from .navigation import Navigator, Route
 from .stream import packets
 from .tree import Tree
@@ -121,13 +122,14 @@ def slow_forecasts(episodes, ids):
 
 
 class Model:
-    def __init__(self, tree, actions, edges, options, stats, slow, route=None):
+    def __init__(self, tree, actions, edges, options, stats, slow, route=None, lessons=None):
         self.tree, self.actions, self.edges = tree, actions, edges
         self.options, self.stats = options, stats
         self.ids = {a: i for i, a in enumerate(actions)}
         self.distance = distances(edges)
         self.slow = slow
         self.route = route
+        self.lessons = lessons
 
     @classmethod
     def fit(cls, episodes, options, merge=False):
@@ -174,17 +176,22 @@ class Model:
                     options=self.options, stats=self.stats)
         if self.route is not None:
             data.update(format="hangar-2", route=self.route.to_dict())
+        if self.lessons is not None:
+            if self.route is None:
+                raise ValueError("Experience needs a reference route")
+            data.update(format="hangar-3", lessons=self.lessons.to_dict())
         return data
 
     @classmethod
     def from_dict(cls, data):
-        if data["format"] not in ("hangar-1", "hangar-2"):
+        if data["format"] not in ("hangar-1", "hangar-2", "hangar-3"):
             raise ValueError("Unsupported checkpoint")
         return cls(Tree.from_dict(data["tree"]), [tuple(a) for a in data["actions"]],
                    {(s, a): Counter(c) for s, a, c in data["edges"]},
                    data["options"], data["stats"],
                    {(s, a): v for s, a, v in data["slow"]},
-                   Route(**data["route"]) if data["format"] == "hangar-2" else None)
+                   Route(**data["route"]) if data["format"] != "hangar-1" else None,
+                   Experience(**data["lessons"]) if data["format"] == "hangar-3" else None)
 
 
 def bit_count(hist, bit):
@@ -234,7 +241,8 @@ class Controller:
         self.navigator = None
         if (mode == "model" and model is not None and model.route is not None
                 and self.encoder.slow and self.encoder.vision == "grid"):
-            self.navigator = Navigator(model.route)
+            self.navigator = (Navigator(model.route) if model.lessons is None
+                              else AdaptiveNavigator(model.route, model.lessons))
         self.rng = Random(seed)
         self.visits, self.attempts = Counter(), Counter()
         self.stuck = self.index = 0
@@ -247,6 +255,8 @@ class Controller:
         if self.navigator is not None:
             self.navigator.observe(obs[0], previous)
         row = self.encoder.push(*obs, previous)
+        if isinstance(self.navigator, AdaptiveNavigator):
+            self.navigator.sense(obs[0], row)
         view = view_key(self.encoder)
         self.previous = previous
         self.visits[view] += 1
@@ -351,6 +361,12 @@ class Controller:
 
 def caption(action, trace):
     name = " + ".join(action) or "WAIT"
+    if trace["policy"] == "intervention":
+        return f"Trying {name}. This change helped in paired practice (score {trace['gain']})."
+    if trace["policy"] == "survival":
+        return f"Switching to {name}. Lower near-death rate in similar situations."
+    if trace["policy"] == "experience":
+        return f"This view resembles a successful practice game. {name}."
     if trace["policy"] == "route":
         evidence = ("Expected view confirmed" if trace["prediction"] == "hit"
                     else "Matched a recorded view")
