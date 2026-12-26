@@ -97,6 +97,36 @@ class Live(unittest.TestCase):
                   f"{Path(a + '.stream').stat().st_size / 1e6 / len(sight) * 35 / R.TICS:.2f} MB per game second, ended {end}")
 
 
+    def test_human_window(self):
+        """Keys become buttons, and replaying those buttons without a window gives the same bytes."""
+        os.environ.update(SDL_VIDEODRIVER="dummy", SDL_AUDIODRIVER="dummy")
+        if __package__:
+            from . import human as H
+        else:
+            import human as H
+        with tempfile.TemporaryDirectory() as d:
+            game, info = R.open_game(self.iwad, seed=5)
+            player = H.Player(game, info["buttons"], pace=False)
+            pg, script = H.pygame, {}
+            script[2] = [(pg.KEYDOWN, pg.K_w), (pg.KEYDOWN, pg.K_SPACE), (pg.KEYUP, pg.K_SPACE)]
+            script[20] = [(pg.KEYUP, pg.K_w), (pg.KEYDOWN, pg.K_LEFT)]
+            script[40] = [(pg.KEYDOWN, pg.K_ESCAPE)]
+
+            def choose(step, *seen):
+                for kind, key in script.get(step, []):
+                    pg.event.post(pg.event.Event(kind, key=key))
+                return player.choose(step, *seen)
+            R.play(game, info, str(Path(d, "a")), choose, 100, player.watch)
+            game.close()
+            rows = [p[4] for p in list(R.packets(str(Path(d, "a.stream"))))[1:] if p[0] == R.CONTROL]
+            on = lambda k: {b for b, v in zip(info["buttons"], rows[k]) if v}
+            self.assertEqual([len(rows), on(1), on(2), on(3), on(25)], [40, set(), {"MOVE_FORWARD", "ATTACK"}, {"MOVE_FORWARD"}, {"TURN_LEFT"}])
+            game, _ = R.open_game(self.iwad, seed=5)
+            R.play(game, info, str(Path(d, "b")), lambda step, *_: rows[step][:-1] if step < len(rows) else None, 100)
+            game.close()
+            self.assertEqual(Path(d, "a.stream").read_bytes(), Path(d, "b.stream").read_bytes())
+
+
 @unittest.skipUnless(os.environ.get("DOOM_IWAD"), "no original Doom game file supplied")
 class Hangar(Live):
     iwad = os.environ.get("DOOM_IWAD")

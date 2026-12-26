@@ -147,8 +147,12 @@ def observe(game, out, start, now):
     return sight, sound
 
 
-def play(game, info, name, choose, limit):
-    """Record one episode. choose(step, sight, sound) returns a tuple of pressed buttons."""
+def play(game, info, name, choose, limit, watch=None):
+    """Record one episode. choose(step, sight, sound) returns pressed buttons, or None to stop.
+
+    watch() runs after every tic, so a window can draw. Everyone steps one tic at a time because
+    the engine redraws parts of the picture at different moments when it skips tics.
+    """
     game.new_episode()
     out, rows = Writer(f"{name}.stream", info), []
     now, seen = 0, None
@@ -157,8 +161,16 @@ def play(game, info, name, choose, limit):
         for step in range(limit):
             if game.is_episode_finished():
                 break
-            press = tuple(int(b) for b in choose(step, *seen))
-            reward = game.make_action(list(press), TICS)
+            press = choose(step, *seen)
+            if press is None:
+                break
+            press = tuple(int(b) for b in press)
+            reward = 0
+            for _ in range(TICS):
+                if not game.is_episode_finished():
+                    reward += game.make_action(list(press), 1)
+                    if watch:
+                        watch()
             start, now = now, now + TICS
             out.put(CONTROL, start, now, now, bytes(press) + bytes([TICS]))
             seen = observe(game, out, start, now)
