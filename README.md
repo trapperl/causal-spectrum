@@ -6,6 +6,8 @@
 
 **[Start with the roadmap](ROADMAP.md)** · [Run the local model](binary/SPECTRUM.md) · [Eleven project goals](GOALS.md) · [Research handoff](binary/ROUTES.md)
 
+**[Play full chess against the trained model](binary/BOARD.md)** · Run `python binary/board_build.py Chess-Lab.html` and open the file. Try to predict the next human move, take over a game or choose **Model match** to watch the practiced model deliver 24…Qf1#. After 2,048 self-play games, its [score rose from 304 to 337.5 points in 512 matched games](results/spectrum/board/report.md).
+
 **[Would you trust this knock?](binary/LISTEN.md)** · Run `python binary/listen_build.py Listening-Lab.html`. Listen to a real shove, a decoy speaker and an exact copy. With the camera off, the controller [held 183/192 shoves and 191/192 speaker decoys](results/spectrum/listen/report.md). An identical recording still fooled it.
 
 **[What changed in the double pendulum?](binary/IDENTIFY.md)** · Run `python binary/identify_build.py Diagnostic-Lab.html` and open the file. Watch a friction change fool the original controller. The new one recovered all seven lost holds and [handled 192/192 new changes](results/spectrum/identify/report.md) to the motor, friction or weight at the tip.

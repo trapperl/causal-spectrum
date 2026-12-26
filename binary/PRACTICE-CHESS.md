@@ -2,6 +2,8 @@
 
 [Roadmap](../ROADMAP.md) · [Both players](rook_selfplay.py) · [Saved self-play memory](../results/spectrum/practice/self-player.json) · [Evaluation](../results/spectrum/practice/self-scores.json) · [Browser code](practice_view.html.in)
 
+**[Play a full game in Chess Lab](BOARD.md).** The full player learns from recorded human games and self-play. This page documents the original restricted endgame, whose earlier policies and tests are unchanged.
+
 **[Try the hidden-defender lab](OPPONENTS.md)** to switch among three scripts without telling White. [See what it remembered](../results/spectrum/opponents/report.md) when the original opponent came back.
 
 White has a king and rook. Black has a lone king. White tries to mate in 14 White moves and Black tries to survive. In the default lab **both sides learn from playing one another**. The fixed-defender mode below studies what happens when the opponent changes. These players are specialized for one endgame and learn from outcomes. They share no weights with the separate [transformer comparison](../results/spectrum/duel/report.md).
