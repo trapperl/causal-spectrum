@@ -1,0 +1,245 @@
+{
+ "code": "e5b597a2073820bef0fb4e80420f3797e29911a5",
+ "game": "Doom shareware 1.9",
+ "level": "E1M1",
+ "engine": "ViZDoom 1.3.3",
+ "numpy": "2.3.5",
+ "tests_passed": 48,
+ "elapsed_seconds": 21,
+ "complete": true,
+ "forecast": {
+  "always_no_event_correct": [
+   13,
+   74,
+   28
+  ],
+  "correct": [
+   81,
+   84,
+   59
+  ],
+  "correct_actions": 395,
+  "matched_different_action": 88,
+  "repeat_previous": 409,
+  "rows": 504,
+  "shuffled_correct": [
+   74,
+   79,
+   57
+  ],
+  "supported": 440
+ },
+ "model_sha256": "ae06bd22913e335318248f74effb381068372c989906c058afd1759924523e16",
+ "smoke": {
+  "changed_frames": 29,
+  "channels": [
+   20709,
+   20709
+  ],
+  "identical": true,
+  "probe_decisions": 64
+ },
+ "tests": [
+  {
+   "action_digest": "387342e1985f294fb0eb6a68ac166f6c9cdf8b289f580e70fdcd12111b8e19d8",
+   "arm": "model",
+   "mode": "model",
+   "p95_policy_us": 225,
+   "policy": {
+    "forecast": 479,
+    "recovery": 33
+   },
+   "recording_sha256": "d9479baf333e12201c665e95fd36880f7c132817bc8cc18bd8d3d2afe3214e21",
+   "replayed": 512,
+   "seed": 14101000,
+   "status": "cut",
+   "steps": 512,
+   "distinct_views": 189
+  },
+  {
+   "action_digest": "be427faab614da57f5f83052a59b9bf3920914e6835bd7c7db995b66c3f33218",
+   "arm": "probe",
+   "mode": "probe",
+   "p95_policy_us": 169,
+   "policy": {
+    "probe": 512
+   },
+   "recording_sha256": "1dca1f392c4a1c06fafda2dd323c80f01c7342167b893d8dcd6d49b72abf8e72",
+   "replayed": 512,
+   "seed": 14101000,
+   "status": "cut",
+   "steps": 512,
+   "distinct_views": 111
+  },
+  {
+   "action_digest": "f45d0fc3377c338ae2bb16a8d3ade7d48483540be9efa0bb57a6860f5fead80a",
+   "arm": "imitate",
+   "mode": "imitate",
+   "p95_policy_us": 180,
+   "policy": {
+    "imitate": 512
+   },
+   "recording_sha256": "93e30875f53a6e1b613a4f93ac64150ba0143e0e84ef6b1f654ee7ea4dd782ed",
+   "replayed": 512,
+   "seed": 14101000,
+   "status": "cut",
+   "steps": 512,
+   "distinct_views": 38
+  },
+  {
+   "action_digest": "fcaf6d76da21dce6b833b0da1b7493366052535fcbd687ae5aad62c72441484f",
+   "arm": "muted",
+   "mode": "model",
+   "p95_policy_us": 156,
+   "policy": {
+    "forecast": 465,
+    "recovery": 47
+   },
+   "recording_sha256": "41982e9d499f37e2f177cd0ffdcee2197c1cffa5c48cc4193e69b546dd31505b",
+   "replayed": 512,
+   "seed": 14101000,
+   "status": "cut",
+   "steps": 512,
+   "distinct_views": 185
+  },
+  {
+   "action_digest": "dea7cd64965fe70eecf61b269d2a5f30d0023c11282cbcf02d06ba8bd18c05ee",
+   "arm": "model",
+   "mode": "model",
+   "p95_policy_us": 201,
+   "policy": {
+    "forecast": 502,
+    "recovery": 10
+   },
+   "recording_sha256": "752703e174eb5f28361a8edca6036d2ab8c74c90c7d5742d8557ed969b53ee85",
+   "replayed": 512,
+   "seed": 14101001,
+   "status": "cut",
+   "steps": 512,
+   "distinct_views": 230
+  },
+  {
+   "action_digest": "1eb761c9cba4a328264e976d7e86c73c4f1cba3e68316bf7962821085dd8069e",
+   "arm": "probe",
+   "mode": "probe",
+   "p95_policy_us": 151,
+   "policy": {
+    "probe": 512
+   },
+   "recording_sha256": "7506a43ac82729b5a3dcd45e770f073c3ffc4164d40e988fdd85e4ec452d69e3",
+   "replayed": 512,
+   "seed": 14101001,
+   "status": "cut",
+   "steps": 512,
+   "distinct_views": 150
+  },
+  {
+   "action_digest": "f45d0fc3377c338ae2bb16a8d3ade7d48483540be9efa0bb57a6860f5fead80a",
+   "arm": "imitate",
+   "mode": "imitate",
+   "p95_policy_us": 170,
+   "policy": {
+    "imitate": 512
+   },
+   "recording_sha256": "9d1afbb2d0fabb2570a766a8c22609e51076873601309466ebd527e6e29aa891",
+   "replayed": 512,
+   "seed": 14101001,
+   "status": "cut",
+   "steps": 512,
+   "distinct_views": 38
+  },
+  {
+   "action_digest": "9f4cae81a3ff2b2d72d3b47c73aa529d14d33b0164d5e184092c82159b9b5c53",
+   "arm": "muted",
+   "mode": "model",
+   "p95_policy_us": 155,
+   "policy": {
+    "forecast": 486,
+    "recovery": 26
+   },
+   "recording_sha256": "f43ee5e12dbd4281cd1dbd60ea342ce5095ee757f025994fc7d9c874429fa014",
+   "replayed": 512,
+   "seed": 14101001,
+   "status": "cut",
+   "steps": 512,
+   "distinct_views": 200
+  }
+ ],
+ "train": [
+  {
+   "action_digest": "d4012bd13f7610a4bfe9bac36c96bcd488f26d678feaea15a5c21a8d53b35c49",
+   "mode": "probe",
+   "p95_policy_us": 150,
+   "policy": {
+    "probe": 1024
+   },
+   "recording_sha256": "39fb94bcf07e6f51ac20b4659a25f368b33afac4d6bccb6b4e490844ce137d2b",
+   "seed": 13901001,
+   "status": "cut",
+   "steps": 1024
+  },
+  {
+   "action_digest": "ad11cdbfe259760272c2cad2bf585593b5678f7813d73a6f469e3569c425dfc2",
+   "mode": "practice",
+   "p95_policy_us": 183,
+   "policy": {
+    "forecast": 302,
+    "probe": 686,
+    "recovery": 36
+   },
+   "recording_sha256": "1ccc3ffb5ad472fa5331a18afca935541380d40f50ceeef6167edc12943fd5b5",
+   "seed": 13901002,
+   "status": "cut",
+   "steps": 1024
+  },
+  {
+   "action_digest": "d5f3beb498d2f25010b52d8fd5f37cb07a3a81d7827fe579f933b37654151864",
+   "mode": "practice",
+   "p95_policy_us": 189,
+   "policy": {
+    "forecast": 361,
+    "probe": 635,
+    "recovery": 28
+   },
+   "recording_sha256": "db644efeef3fd51925656619e083b2a5abec06d3625d03673e07f7f20af60cb8",
+   "seed": 13901003,
+   "status": "cut",
+   "steps": 1024
+  },
+  {
+   "action_digest": "376d286f4a86c9dc323bd2b6b190da7f64928c8997174222739646713916ed9a",
+   "mode": "practice",
+   "p95_policy_us": 234,
+   "policy": {
+    "forecast": 305,
+    "probe": 673,
+    "recovery": 46
+   },
+   "recording_sha256": "c0b77e20b09c7ca67c6bfc77c21b18733d32cc80cf37f23d0abb6869c9f02698",
+   "seed": 13901004,
+   "status": "cut",
+   "steps": 1024
+  }
+ ],
+ "training": {
+  "decisions": 4096,
+  "dropped_actions": 0,
+  "episodes": 4,
+  "examples": 4071,
+  "exits": 0,
+  "merges": 0,
+  "nodes": 1510
+ },
+ "validation": {
+  "action_digest": "4ccb29a48941c06e7f80c2d41fda00a2b6663cb4c0ab4f36d8908a07c15fb6db",
+  "mode": "probe",
+  "p95_policy_us": 141,
+  "policy": {
+   "probe": 512
+  },
+  "recording_sha256": "9e910c0678856361c636feaea649292d95795990b7c98c85408ae1172042ba59",
+  "seed": 14001000,
+  "status": "cut",
+  "steps": 512
+ }
+}
