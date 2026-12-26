@@ -1,7 +1,11 @@
 // Connect Four: 7 columns of 6. Squares are column*6+row. Rules and an exact
 // solver, both outside the learner.
 #pragma once
+#ifdef ROUND2
+#include "learner2.h"
+#else
 #include "learner.h"
+#endif
 struct Connect4 {
     static constexpr int CELLS = 42, MOVES = 7;
     static u64 wide(u64 b) { u64 r = 0; for (int c = 0; c < 7; c++) r |= (b >> (6 * c) & 63) << (7 * c); return r; }
