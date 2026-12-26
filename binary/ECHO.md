@@ -25,7 +25,7 @@ This applies [contextual equivalence](../docs/context.md) directly. For a contex
 
 **Practice.** Both sides sample from that player using an integer generator. Terminal wins, draws and losses teach a second set of counts. For example, how often did the side with extra rooks win, and how did that change when an opponent threatened an exposed rook? The practiced player adds signed outcome contrasts on the predicted board. These observational associations can reflect other pieces or circumstances. They are not independent estimates of each piece's causal value.
 
-**Time.** The same trained choice tree summarizes the current options before seeing the human move. A second prediction uses those summaries, board cues and past clock readings. Clock prediction never provides rewards or labels to the move selector. The two views of the grid and notation are closely related. Time is a recorded behavioral signal beyond those two descriptions. This is a structured chess model. Images, audio and transfer to another physical system remain open.
+**Time.** The same trained choice tree summarizes the current options before seeing the human move. A second prediction uses those summaries, board cues and past clock readings. Clock prediction never provides rewards or labels to the move selector. The two views of the grid and notation are closely related. Time is a recorded behavioral signal beyond those two descriptions. This is a structured chess model. The [next study](RAIL.md) adds simulated camera frames and audio. Transfer to real physical recordings remains open.
 
 ## Reproduce on CPU
 
