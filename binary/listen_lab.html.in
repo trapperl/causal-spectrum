@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Causal Spectrum · Listening Lab</title>
+<style>
+:root{
+  color-scheme:dark;
+  --paper:#0a1420;--panel:#122435;--well:#0b1928;--line:#30485e;
+  --ink:#f0f6fe;--muted:#b2c7d8;--mint:#76eaca;--blue:#94c9ff;--gold:#ffc485;
+  --mono:ui-monospace,'SFMono-Regular',Consolas,monospace
+}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+main{max-width:1130px;padding:16px 24px 40px;margin:auto}
+h1,h2,p{margin:0}
+h1{font-size:clamp(30px,4vw,42px);font-weight:630;line-height:1.16;letter-spacing:-.045em;margin:14px 0 6px}
+h2{font-size:17px;font-weight:620;letter-spacing:-.015em}
+p{color:var(--muted)}
+b{font-weight:590;color:var(--ink)}
+.row,.group,header,.bar,.tabs,.metadata,.head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.row,header,.bar,.head,.metadata{justify-content:space-between}
+header{padding-bottom:12px;border-bottom:1px solid var(--line);font-weight:690;color:var(--mint)}
+header svg{width:30px;height:23px}
+small,.tag,output{font:12px/1.4 var(--mono)}
+.tag{text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}
+button,input,select,summary{cursor:pointer}
+button,select{border:1px solid #405973;border-radius:9px;color:var(--ink);background:#1b3247;
+  min-height:38px;font:560 14px system-ui,sans-serif;padding:8px 12px;max-width:100%}
+button:enabled:hover,select:hover{background:#2a455d}
+button:disabled{cursor:default;opacity:.5}
+:focus-visible{outline:2px solid white;outline-offset:3px}
+#play{background:var(--mint);border-color:var(--mint);color:var(--well);font-weight:690;min-width:94px}
+#play:enabled:hover{background:#a9f5e2}
+.event{display:grid;grid-template-columns:1fr 322px;align-items:center;gap:15px;margin:13px 0 10px}
+#setup{width:100%;display:block;max-width:360px;background:var(--well);border:1px solid var(--line);border-radius:13px}
+.bar{margin:0 0 8px}
+.tabs{background:var(--well);border-radius:12px;border:1px solid var(--line);padding:4px;gap:3px;flex-wrap:nowrap}
+.tabs button{background:transparent;border-color:transparent;color:var(--muted);min-height:34px}
+.tabs [aria-pressed=true],.tabs [aria-pressed=true]:hover{color:var(--mint);border-color:#398572;background:#153e40}
+#hear{display:flex;align-items:center;gap:7px}
+#hear svg{width:18px;height:18px}
+#wave{width:128px;height:40px;display:block}
+#caseNote{min-height:1.45em;color:var(--ink)}
+.metadata{margin:10px 0 0;gap:5px 14px;color:var(--muted);font-size:13px}
+#camera{font:600 13px/1.4 var(--mono);color:var(--mint)}
+#camera.dark{color:var(--gold)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.panel,details{border-radius:15px;min-width:0;border:1px solid var(--line);background:var(--panel)}
+.trial{--accent:var(--mint);overflow:hidden}
+#frozen{--accent:var(--blue)}
+.head{padding:10px 14px}
+.head h2:before{content:'';display:inline-block;background:var(--accent);width:10px;height:10px;border-radius:50%;margin-right:8px}
+.outcome{font:12px/1.45 var(--mono);color:var(--accent);padding:3px 7px;border-radius:6px;background:var(--well)}
+.outcome.stopped{color:var(--gold);background:#492f22}
+.rig{display:grid;align-items:center;grid-template-columns:1.2fr 1fr;background:
+ radial-gradient(ellipse at 26% 50%,#1b3549,var(--well) 78%);border-top:1px solid var(--line)}
+.rig svg{display:block;width:100%;height:clamp(198px,19vw,222px)}
+.stats{padding:10px 18px 10px 4px;min-width:0}
+.stats p{font-size:13px}
+.decision{font:620 clamp(18px,2vw,24px)/1.3 system-ui,sans-serif;letter-spacing:-.03em;color:var(--accent);
+ display:block;border-bottom:1px solid var(--line);padding:2px 0 10px;margin-bottom:10px}
+.stats .row{gap:2px 5px;margin-top:5px}
+.stats .row output{font-size:14px;color:var(--ink)}
+.gauge{position:relative;height:5px;border-radius:4px;margin:6px 0 12px;background:#283f55}
+.gauge i{display:block;background:var(--accent);height:100%;border-radius:4px}
+.legend{font-size:13px;gap:4px 15px;color:var(--muted);padding:9px 0}
+.key{display:inline-block;width:19px;border-top:3px solid var(--mint);vertical-align:middle;margin-right:5px}
+.key.ghost{border-top:2px dashed white}
+.player{padding:12px 16px}
+.player .row{gap:8px 12px}
+#time{font-size:13px}
+.graph{position:relative;margin:11px 0 0 40px}
+.axis{position:absolute;left:-41px;top:0;bottom:0;width:29px;text-align:right;color:var(--muted);font:11px var(--mono)}
+.axis span{display:block;margin-top:14px}
+.axis span:first-child{margin-top:6px}
+.plot{margin:0 9px 0 0;position:relative;background:#0c1b2b;border-radius:6px}
+#chart{display:block;height:73px;width:100%}
+#seek{display:block;position:absolute;inset:0 auto 0 -9px;margin:0;height:100%;width:calc(100% + 18px);
+ appearance:none;-webkit-appearance:none;background:transparent;accent-color:var(--mint)}
+#seek::-webkit-slider-runnable-track{background:transparent;height:18px}
+#seek::-webkit-slider-thumb{appearance:none;width:18px;height:18px;border:4px solid #476376;border-radius:50%;background:white}
+#seek::-moz-range-track{background:transparent}
+#seek::-moz-range-thumb{width:10px;height:10px;border:4px solid #476376;border-radius:50%;background:white}
+.plabel{display:flex;justify-content:space-between;align-items:center;gap:6px 16px;flex-wrap:wrap;font-size:13px;
+ color:var(--muted);margin-top:12px}
+#subtitle{margin:7px 0 0;font-size:14px}
+#soundNote{margin-left:4px;color:var(--gold)}
+#soundNote:empty{display:none}
+details{margin-top:14px;padding:13px 17px;font-size:14px}
+details p{margin-top:9px;max-width:108ch}
+summary{font-weight:630;font-size:16px}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%;margin:10px 0}
+th,td{border-bottom:1px solid var(--line);padding:7px 5px;text-align:right}
+th{font-weight:545;color:var(--muted)}
+tr th:first-child{text-align:left}
+tbody tr:first-child *{color:var(--mint)}
+@media(min-width:931px) and (max-width:1060px){
+ .event{grid-template-columns:1fr 285px;gap:10px}
+ #wave{width:76px}
+ .tabs button{padding-inline:9px}
+}
+@media(min-width:721px) and (max-width:930px){
+ .event{grid-template-columns:1fr 281px;gap:9px}
+ #setup{align-self:start}
+ .tabs{width:100%}
+ .tabs button{flex:1}
+ .bar{gap:6px}
+ #listen{width:100%;justify-content:space-between}
+}
+@media(max-width:930px){
+ main{padding:12px 15px 28px}
+ button,select{padding:7px 10px}
+ .rig{grid-template-columns:1.1fr 1fr}
+ .stats{padding-right:10px}
+ .stats .row output,.stats p{font-size:12px}
+ .head{padding:8px 12px}
+ .pair{gap:9px}
+ #wave{width:90px}
+ .player{padding:10px 12px}
+ .player .group{gap:6px}
+ #time{flex:1;min-width:108px;text-align:right}
+}
+@media(max-width:720px){
+ .event{grid-template-columns:1fr;gap:8px}
+ #setup{justify-self:center;width:min(100%,300px)}
+ .rig{grid-template-columns:1fr;background:radial-gradient(ellipse at 50% 25%,#1b3549,var(--well) 78%)}
+ .rig svg{height:clamp(135px,40vw,202px)}
+ .head{align-items:start;flex-direction:column;gap:3px}
+ .stats{padding:6px 12px 12px}
+ .decision{font-size:21px;padding:0 0 6px;margin-bottom:6px}
+ .metadata{gap:5px 10px}
+ .metadata{margin:7px 0 0}
+ .player .group{flex-grow:1}
+ .player button{flex:1}
+ #time{text-align:left}
+ .legend,.plabel{font-size:12px}
+ #wave{width:130px}
+ .bar{gap:10px}
+ #listen{width:100%;justify-content:space-between}
+ .tabs{width:100%}
+ .tabs button{flex:1;padding-inline:3px}
+}
+@media(max-width:510px){
+ main{padding:10px 10px 24px}
+ header{font-size:12px;gap:4px}
+ header svg{width:23px}
+ .tag{font-size:10px}
+ body{font-size:14px}
+ h1{font-size:28px}
+ h2{font-size:15px}
+ .panel,details{border-radius:11px}
+ .head,.stats{padding:7px 8px}
+ .head h2:before{width:7px;height:7px;margin-right:5px}
+ .outcome{font-size:11px;padding:2px 4px}
+ .decision{font-size:clamp(16px,4.6vw,21px)}
+ .pair{gap:7px}
+ .legend{gap:3px 10px}
+ .gauge{margin-bottom:7px}
+ .player{padding:9px}
+ .player .group{width:100%;gap:5px}
+ #play{min-width:67px}
+ button,select{font-size:13px;padding:7px}
+ .bar{gap:6px}
+ #time{text-align:center}
+ #subtitle{font-size:13px}
+ details{padding:11px 9px}
+ table{font-size:clamp(10px,2.95vw,13px)}
+ th,td{padding:7px 2px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <span class="group">
+    <svg viewBox="0 0 30 22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+      <path d="M2 10v2M7 6v10M12 2v18M17 7v8M22 4v14M27 9v4"/>
+    </svg>CAUSAL SPECTRUM
+  </span>
+  <span class="tag">Listening Lab · Replay</span>
+</header>
+<h1>Would you trust this knock?</h1>
+<p>The camera goes dark for 400 ms. One controller learned from <b id="practice"></b> visible examples on the new rig. The other kept its old hearing.</p>
+<div class="event">
+<div>
+<div class="bar">
+  <div class="tabs" role="group" aria-label="Recorded event">
+    <button id="real">Real shove</button>
+    <button id="decoy">Fake knock</button>
+    <button id="copy">Exact copy</button>
+  </div>
+  <div class="group" id="listen">
+    <svg id="wave" viewBox="0 0 160 44" role="img" aria-label="Stereo waveform over 20 milliseconds"></svg>
+    <button id="hear" title="Play the recorded 20 ms stereo packet three times">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M2 7h3l5-4v14l-5-4H2zM13 7a4 4 0 0 1 0 6M16 4a8 8 0 0 1 0 12"/>
+      </svg>Hear knock ×3
+    </button>
+  </div>
+</div>
+<p id="caseNote"></p><span id="soundNote" role="status"></span>
+<div class="metadata">
+  <span id="rigInfo"></span>
+  <span id="camera"></span>
+</div>
+</div>
+<svg id="setup" viewBox="0 0 328 110" role="img"></svg>
+</div>
+<div class="pair">
+<!-- PANEL -->
+  <section id="@id" class="panel trial" aria-label="@name">
+    <div class="head">
+      <h2>@name</h2><span class="outcome" id="@idState"></span>
+    </div>
+    <div class="rig">
+      <svg viewBox="0 0 216 220" role="img" aria-label="@name double pendulum and estimated pose">
+        <defs>
+          <pattern id="@idGrid" width="16" height="16" x="12" y="15" patternUnits="userSpaceOnUse">
+            <circle cx="0.8" cy="0.8" r="0.8" fill="#537992"/>
+          </pattern>
+        </defs>
+        <rect x="4" y="5" width="208" height="210" rx="5" fill="url(#@idGrid)" opacity=".46"/>
+        <path d="M108 8V191" stroke="#587189" stroke-dasharray="3 5"/>
+        <path d="M66 191H150M80 197H136" stroke="#54718b" stroke-width="2" stroke-linecap="round"/>
+        <g id="@idPose"></g>
+      </svg>
+      <div class="stats">
+        <p>Sound correction</p>
+        <output id="@idEar" class="decision"></output>
+        <p class="row">Link tilt <output id="@idTilt"></output></p>
+        <div class="gauge"><i id="@idGauge"></i></div>
+        <p class="row">Pose error <output id="@idError"></output></p>
+        <p class="row">Motor <output id="@idMotor"></output></p>
+      </div>
+    </div>
+  </section>
+<!-- END PANEL -->
+</div>
+<div class="row legend">
+  <span class="group"><span><i class="key"></i>Simulated rig</span><span><i class="key ghost"></i>Estimated pose</span></span>
+  <span>Only the viewer can see the rig in the dark.</span>
+</div>
+<section class="panel player" aria-label="Playback">
+  <div class="row">
+    <div class="group">
+      <button id="play">Play</button>
+      <button id="reset">Restart</button>
+      <button id="step" title="Advance 20 ms">Step</button>
+      <select id="speed" aria-label="Playback speed">
+        <option value="0.1">0.1×</option>
+        <option value="0.25" selected>0.25×</option>
+        <option value="0.5">0.5×</option>
+        <option value="1">1×</option>
+      </select>
+    </div>
+    <div class="group">
+      <button id="knock">Knock</button>
+      <button id="back">Camera back</button>
+      <button id="finish">Finish</button>
+    </div>
+    <output id="time"></output>
+  </div>
+  <div class="plabel">
+    <span>Larger link tilt · <span style="color:var(--mint)">Adaptive</span> / <span style="color:var(--blue)">Frozen ear</span></span>
+    <span style="color:var(--gold)">Shading marks camera outage</span>
+  </div>
+  <div class="graph">
+    <div class="axis" aria-hidden="true"><span>20°</span><span>10°</span><span>0°</span></div>
+    <div class="plot">
+    <svg id="chart" viewBox="0 0 1000 90" preserveAspectRatio="none" aria-hidden="true">
+      <g id="curves"></g><line id="cursor" x1="0" y1="0" x2="0" y2="90" stroke="white" stroke-width="2"/>
+    </svg>
+    <input type="range" min="160" max="360" value="180" id="seek" aria-label="Replay time, in steps of 20 milliseconds">
+  </div>
+  </div>
+  <p id="subtitle"></p>
+</section>
+<details open>
+  <summary id="summary"></summary>
+  <p>Each start gets a shove, a sound from another source and a copy of the shove sound without contact. The first three numbers in each row count completed holds.</p>
+  <table>
+    <thead><tr><th scope="col">Controller</th><th scope="col">Real<br>shove</th><th scope="col">Fake<br>knock</th><th scope="col">Exact<br>copy</th><th scope="col">Missed<br>shoves</th><th scope="col">False<br>alarms</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p>The first two controllers use the same estimate of the new tip mass. A miss means no sound correction on a real shove. A false alarm means a correction on a fake knock from the other source. Direct feedback keeps its sensors on. Muted and direct controls do not use sound.</p>
+  <p id="copies"></p>
+  <p id="recall"></p>
+  <p>All three replays use the first tested start. The diagram shows nominal horizontal positions in meters and the two microphone channels. Drag the timeline back to see the start of the upright hold. A stopped controller stays at its last recorded pose. Link tilt and pose error each show the larger of the two absolute link readings.</p>
+</details>
+</main>
+<script>
+'use strict';
+const book=/* DATA */;
+const el=id=>document.getElementById(id);
+const arms=['adaptive','frozen'];
+const colors=['#76eaca','#94c9ff'];
+const notes={
+  real:'The pendulum takes a real hit. Both controllers hear the same two microphones.',
+  decoy:'A separate source makes a similar sound. Nothing touches the pendulum.',
+  copy:'The microphones receive the exact bytes of the real shove. This time there is no contact.'
+};
+const stops=['Held','Speed limit','Tilt limit','Final tilt limit'];
+const first=160, end=360, gap=20;
+let run, tick, lastLive, playing=false, request, lastTime, fraction, audio;
+
+function tilt(q,r){
+  const angle=x=>Math.abs(Math.atan2(Math.sin(x),Math.cos(x)));
+  return Math.max(angle(q),angle(q+r))*180/Math.PI;
+}
+
+function points(q,r){
+  const x=108+96*Math.sin(q), y=191-96*Math.cos(q);
+  return [[108,191],[x,y],[x+72*Math.sin(q+r),y-72*Math.cos(q+r)]];
+}
+
+function rig(arm, color){
+  const state=run[arm], last=state.trace.length-1;
+  const t=Math.min(last,tick), [q,r,u,h,k]=state.trace[t];
+  const pose=points(q,r), ghost=points(h,k);
+  const angle=tilt(q,r), limit=(t>310 ? .08 : .35)*180/Math.PI;
+  const stopped=tick>=last&&!state.held;
+  const badge=el(arm+'State');
+  badge.textContent=stopped?stops[state.reason]+' · '+(last/50).toFixed(2)+' s':tick===end?'Held':'Balancing';
+  badge.className=stopped?'outcome stopped':'outcome';
+  el(arm+'Ear').textContent=tick<run.hit?'Waiting':state.react?'Applied':'Ignored';
+  el(arm+'Tilt').textContent=angle.toFixed(2)+'°';
+  el(arm+'Gauge').style.width=Math.min(100,100*angle/limit)+'%';
+  el(arm+'Error').textContent=tilt(q-h,r-k).toFixed(2)+'°';
+  el(arm+'Motor').textContent=t===last?'—':u.toFixed(2)+' N·m';
+  const dot=([x,y],r,fill,stroke)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="2"/>';
+  const line=(p,width,stroke,extra='')=>'<polyline points="'+p.join(' ')+'" stroke-width="'+width+'" fill="none" stroke="'+stroke+'" stroke-linecap="round" stroke-linejoin="round" '+extra+'/>';
+  const tip=8+4*run.mass;
+  el(arm+'Pose').innerHTML=
+    line(pose,10,color)+line(pose,5,'#275064')+
+    dot(pose[1],8,'#142539',color)+dot(pose[1],2,color,color)+
+    dot(pose[2],tip,'#142539',color)+dot(pose[2],tip-4,color,color)+
+    line(ghost,1.8,'#ffffff','stroke-dasharray="3 6"')+
+    dot(ghost[2],tip+3,'none','#edf5ff')+
+    dot(pose[0],10,'#29495e','#a8c5da')+dot(pose[0],3,'#c9e2f3','#c9e2f3');
+}
+
+function chart(){
+  const x=t=>(t-first)*1000/(end-first);
+  const path=trace=>trace.slice(first).map(([q,r],i)=>[x(first+i),84-tilt(q,r)*3.4]).join(' ');
+  const curves=arms.map((arm,i)=>'<polyline points="'+path(run[arm].trace)+'" fill="none" stroke="'+colors[i]+'" stroke-width="2.2" vector-effect="non-scaling-stroke"/>');
+  el('curves').innerHTML=
+    '<rect x="'+x(run.start)+'" width="'+(x(run.start+gap)-x(run.start))+'" height="90" fill="#63462c" opacity=".6"/>'+
+    '<path d="M'+x(run.hit)+' 0V90" stroke="#ffc485" stroke-width="2" stroke-dasharray="3 4"/>'+
+    '<path d="M0 16H1000 M0 50H1000 M0 84H1000" stroke="#486074" stroke-width="1"/>'+
+    curves.reverse().join('');
+}
+
+function draw(){
+  arms.forEach((arm,i)=>rig(arm,colors[i]));
+  const dark=tick>=run.start&&tick<run.start+gap;
+  el('camera').textContent=dark?'Camera off · '+(run.start+gap-tick)*20+' ms left':'Camera on';
+  el('camera').className=dark?'dark':'';
+  el('time').textContent=(tick/50).toFixed(2)+' / 7.20 s';
+  el('seek').value=tick;
+  el('seek').setAttribute('aria-valuetext',(tick/50).toFixed(2)+' seconds');
+  el('cursor').setAttribute('transform','translate('+((tick-first)*1000/(end-first))+' 0)');
+  el('step').disabled=tick===end;
+  el('play').textContent=playing?'Pause':tick>=lastLive?'Replay':'Play';
+  let message='The camera is on. Press Knock to jump to the sound during the blackout.';
+  if(dark&&tick<run.hit) message='The camera is off. The controllers predict motion from earlier observations and commands.';
+  if(tick>=run.hit){
+    message=run.kind==='copy'?'Compare the dashed estimates with the colored links. The controllers have the same evidence as in the real shove.':
+      run.kind==='decoy'?'Any correction for this knock predicts motion that the sound alone did not cause.':
+      'A sound correction can help after a shove, but its size and direction matter.';
+    if(!dark) message='Vision is available again. A stopped trial stays frozen at its first violation.';
+  }
+  if(tick>=lastLive){
+    const outcome=k=>run[k].held?'held':'stopped';
+    message='The adaptive controller '+outcome('adaptive')+'. The controller with the frozen ear '+outcome('frozen')+'.';
+    if(run.kind==='copy') message+=' No sound-only rule can distinguish these identical packets.';
+  }
+  el('subtitle').textContent=message;
+}
+
+function pause(){
+  playing=false;
+  cancelAnimationFrame(request);
+}
+
+function jump(t){
+  pause();
+  tick=Math.max(first,Math.min(end,t));
+  draw();
+}
+
+function animate(now){
+  if(!playing) return;
+  fraction+=(now-lastTime)*Number(el('speed').value)/20;
+  lastTime=now;
+  const step=Math.floor(fraction);
+  if(step){
+    fraction-=step;
+    tick=Math.min(lastLive,tick+step);
+    if(tick===lastLive) playing=false;
+    draw();
+  }
+  if(playing) request=requestAnimationFrame(animate);
+}
+
+// Both microphones share a line 38 cm from the line of sound sources.
+function diagram(r){
+  const svg=el('setup');
+  const center=164, scale=145;
+  const point=x=>center+x*scale;
+  const distance=x=>(x<0?'−':'+')+Math.abs(x).toFixed(2)+' m';
+  const positions=r.mics.map((x,i)=>'M'+(i+1)+' '+distance(x));
+  const mics=r.mics.map(point);
+  const label=(x,y,text,color)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="'+color+'" font-size="12" font-family="system-ui,sans-serif">'+text+'</text>';
+  const copy=r.kind==='copy';
+  const source=r.kind==='real'?r.striker:r.speaker;
+  const title=copy?'Digital copy · no source':(r.kind==='real'?'Striker ':'Speaker ')+distance(source);
+  const x=copy?center:point(source);
+  const y=28+.38*scale;
+  const gold='#ffc485', white='#daeafb';
+  svg.setAttribute('aria-label',title+'. Horizontal microphone positions in channel order, '+positions.join(', '));
+  svg.innerHTML=
+    '<path d="M12 28H316M12 '+y+'H316" stroke="#2d4d66" stroke-dasharray="3 4"/>'+
+    (copy?'':'<path d="M'+mics[0]+' '+y+' L'+x+' 28 L'+mics[1]+' '+y+'" fill="none" stroke="'+gold+'" stroke-width="1.5"/>'+
+      '<circle cx="'+x+'" cy="28" r="5" fill="'+gold+'"/>')+
+    label(x,16,title,gold)+
+    mics.map((m,i)=>'<circle cx="'+m+'" cy="'+y+'" r="5" fill="#142539" stroke="'+white+'" stroke-width="2"/>'+label(m,102,positions[i],white)).join('');
+}
+
+function choose(r){
+  run=r;
+  lastLive=Math.max(...arms.map(arm=>r[arm].trace.length-1));
+  for(const option of book.runs) el(option.kind).setAttribute('aria-pressed',String(option===r));
+  el('caseNote').textContent=notes[r.kind];
+  el('rigInfo').textContent='Tip mass 0.45 → '+r.mass.toFixed(2)+' kg';
+  diagram(r);
+  el('wave').innerHTML=r.pcm.map((samples,i)=>{
+    const pts=samples.map((v,j)=>[j,11+22*i-v*10/128]).join(' ');
+    return '<polyline stroke="'+colors[i]+'" fill="none" stroke-width="1.2" points="'+pts+'"/>';
+  }).join('');
+  chart();
+  jump(r.start-10);
+}
+
+function scoreboard(){
+  el('practice').textContent=book.practice;
+  el('summary').textContent='Results · '+book.n+' trials per event across '+book.setups+' rigs';
+  const labels={adaptive:'Adaptive',frozen:'Frozen ear',muted:'Muted',direct:'Direct'};
+  el('rows').innerHTML=Object.keys(labels).map(k=>{
+    const s=book.scores[k];
+    const cells=[s.real,s.decoy,s.copy,...(arms.includes(k)?[s.miss,s.false_alarm]:['—','—'])];
+    return '<tr><th scope="row">'+labels[k]+'</th>'+cells.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
+  }).join('');
+  const a=book.scores.adaptive;
+  el('copies').textContent='The adaptive controller responded to '+a.copy_alarm+' of the '+book.n+' exact copies. The stereo packets matched real shoves byte for byte, so the controller had to make the same decision until vision returned.';
+  el('recall').textContent='Back on the original setup, keeping the latest calibration gave '+book.carry+' holds in '+book.original_n+' blackout trials. After 12 visible examples per session the controller recognized the original setup and held '+book.retained+' of those same trials.';
+}
+
+el('play').onclick=()=>{
+  if(playing){pause();draw();return}
+  if(tick>=lastLive) tick=run.start-10;
+  fraction=0;
+  lastTime=performance.now();
+  playing=true;
+  draw();
+  request=requestAnimationFrame(animate);
+};
+el('reset').onclick=()=>jump(run.start-10);
+el('step').onclick=()=>jump(tick+1);
+el('knock').onclick=()=>jump(run.hit);
+el('back').onclick=()=>jump(run.start+gap);
+el('finish').onclick=()=>jump(end);
+el('seek').oninput=()=>jump(Number(el('seek').value));
+
+el('hear').onclick=async()=>{
+  const pcm=run.pcm;
+  try{
+    if(!audio) audio=new (window.AudioContext||window.webkitAudioContext)();
+    await audio.resume();
+    const clip=audio.createBuffer(2,160,8000);
+    for(let i=0;i<2;i++) clip.getChannelData(i).set(pcm[i].map(v=>v/128));
+    const start=audio.currentTime;
+    for(let i=0;i<3;i++){
+      const source=audio.createBufferSource();
+      source.buffer=clip;
+      source.connect(audio.destination);
+      source.start(start+i*.22);
+    }
+    el('soundNote').textContent='';
+  }catch{
+    el('soundNote').textContent='Audio playback is unavailable here. Open this file in a browser with audio enabled.';
+  }
+};
+for(const r of book.runs) el(r.kind).onclick=()=>choose(r);
+scoreboard();
+choose(book.runs[0]);
+</script>
+</body>
+</html>
