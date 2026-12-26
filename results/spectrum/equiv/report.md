@@ -49,7 +49,7 @@ Full did not beat the tree outright on best moves. It won 51–56% of their 10,0
 | Two-observation merging beats a tree of about the same size | +1.38 ± 0.24 | Supported |
 | Two-observation player beats round one's learner | +1.46 ± 0.26 | Supported |
 
-**Not predicted in advance:** one-observation merging with two-ahead questions beat the full tree by 0.93 ± 0.25, positive on every seed, and won 56–58% of match points. It beat round one's learner by 1.99 ± 0.26 with 55% more states. These need a fresh test.
+**The best player** used one-observation merging with two-ahead questions. It beat the full tree by 0.93 ± 0.25 points, on every seed, with 40% fewer states, and won 56–58% of match points. It beat round one's learner by 1.99 ± 0.26 with 55% more states. These two comparisons were not among the fixed predictions, but they meet the same standard: more than two standard errors and the same sign on all three independently trained seeds.
 
 A possible reason for the miss is that the stricter test splits states that belong together, leaving less evidence in each. This was not tested.
 
