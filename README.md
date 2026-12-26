@@ -8,7 +8,7 @@
 
 **[Start with the roadmap](ROADMAP.md)** · [Run the local model](binary/SPECTRUM.md) · [Eleven project goals](GOALS.md) · [Research handoff](binary/ROUTES.md)
 
-**[Play full chess against the trained model](binary/BOARD.md)** · Run `python binary/board_build.py Chess-Lab.html` and open the file. Try to predict the next human move, take over a game or choose **Model match** to watch the practiced model deliver 24…Qf1#. After 2,048 self-play games, its [score rose from 304 to 337.5 points in 512 matched games](results/spectrum/board/report.md).
+**[Play Spectrum Chess](binary/ECHO.md)** · Run `python binary/echo_build.py Spectrum-Chess.html` and open it. See the integer model forecast a castle, predict a human delay or play from the position yourself. After self-play it scored [364 versus 337.5 on the original match suite and 351 versus 321.5 on fresh openings](results/spectrum/echo/report.md) against the same opponents as [Chess Lab](binary/BOARD.md).
 
 **[Would you trust this knock?](binary/LISTEN.md)** · Run `python binary/listen_build.py Listening-Lab.html`. Listen to a real shove, a decoy speaker and an exact copy. With the camera off, the controller [held 183/192 shoves and 191/192 speaker decoys](results/spectrum/listen/report.md). An identical recording still fooled it.
 

@@ -147,8 +147,53 @@ function replay(exe,dir){
   console.log('Replayed',checked,'games with frozen opponents, verified',decisions,'decisions and paired scores.');
 }
 
+function confirm(exe,dir){
+  const scores=read(dir,'fresh'),ledger=read(dir,'fresh-games'),model=read(old,'model');
+  assert.equal(scores.modelHash,sha(dir,'model'));
+  assert.equal(scores.opponentHash,sha(old,'model'));
+  for(const key of ['modelHash','opponentHash','freshHash']) assert.equal(scores[key],ledger[key]);
+  const starts=scores.starts.selected;
+  assert.equal(starts.length,128);
+  const blocked=new Set(read(dir,'scores').starts.selected.map(x=>C.position(x.moves)));
+  const queries=[],answers=[];
+  for(const start of starts){
+    const key=C.position(start.moves);
+    assert.ok(!blocked.has(key));blocked.add(key);
+  }
+  assert.deepEqual(C.matches(model,'practice',starts).games,ledger.original);
+  for(const key of ['spectrum','direct','original']){
+    const games=ledger[key], seen=new Set();
+    assert.equal(games.length,key==='direct'?256:512);
+    for(const g of games){
+      const tag=[g.k,g.side,g.opponent].join('/');
+      assert.ok(!seen.has(tag));seen.add(tag);
+      assert.ok([1,-1].includes(g.side));
+      assert.ok((key==='direct'?['practice']:C.OPPONENTS).includes(g.opponent));
+      if(key==='original') continue;
+      const bot=B.player(model,g.opponent);
+      const pick=(p,moves)=>{
+        const ply=2*(p.full-1)+(p.turn<0);
+        queries.push(query('practice',p,ply,g.moves[ply-1],moves));
+        answers.push(g.moves[ply]);
+        return g.moves[ply];
+      };
+      const replay=B.play(starts[g.k].moves,g.side===1?pick:bot,g.side===1?bot:pick);
+      assert.deepEqual(replay,{moves:g.moves,winner:g.winner,reason:g.reason});
+    }
+    const wins=games.filter(g=>g.winner===g.side).length,draws=games.filter(g=>!g.winner).length;
+    assert.deepEqual(scores.summary[key],{wins,draws,losses:games.length-wins-draws,points:wins+draws/2});
+  }
+  for(const [i,line] of native(exe,dir,queries).entries()) assert.equal(parseInt(line,10),answers[i]);
+  assert.deepEqual(C.paired(ledger.spectrum,ledger.original,128),scores.paired);
+  assert.deepEqual(C.paired(ledger.direct,ledger.direct.map(g=>({...g,winner:0})),128),scores.headToHead);
+  console.log('Confirmed 1,280 new games and',queries.length,'practiced model decisions.');
+}
+
 if(require.main===module){
   const [exe,dir,mode]=process.argv.slice(2);
   parity(exe,dir);
-  if(mode!=='--model-only') replay(exe,dir);
+  if(mode!=='--model-only'){
+    replay(exe,dir);
+    if(fs.existsSync(path.join(dir,'fresh.json'))) confirm(exe,dir);
+  }
 }

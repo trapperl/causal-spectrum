@@ -68,3 +68,15 @@ The [checkpoint](../results/spectrum/echo/model.json) consists of eleven tables 
 | 8–10 | Joint timing tree, clock control, position control |
 
 Every tree row holds a feature index, cut, right-child index, smoothed rate in units of 1/65,536, positive count and sample count. A feature index of −1 marks a leaf. The left child immediately follows the parent. A game action packs six source bits, six destination bits and a promotion ID. See the [arithmetic bounds](ECHO-PROTOCOL.md#integer-contract-before-scoring) and [independent checks](echo_check.py).
+
+## Repeat the fresh player check
+
+The [confirmation](ECHO-FRESH.md) uses the original sample through line 123,000, beyond the training and first evaluation cutoff. Keep the same two checkpoints. Run the following after the original reproduction. The last command automatically verifies the added ledgers when they are present.
+
+~~~sh
+python binary/echo_fresh.py lichess_sample.pgn echo-repeat/fresh-games.json
+node binary/echo_fresh.js echo-repeat/echo echo-repeat/data echo-repeat/fresh-games.json echo-repeat/out
+python binary/echo_check.py echo-repeat/out --binary echo-repeat/echo
+~~~
+
+See [fresh scores](../results/spectrum/echo/fresh.json) and [all 1,280 new games](../results/spectrum/echo/fresh-games.json).

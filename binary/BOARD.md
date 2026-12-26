@@ -4,6 +4,8 @@
 
 **Comparison model.** Both the [imitation fit](board_fit.js) and the [outcome fit](board_practice.js) update floating-point weights with gradients. The referee supplies board transitions. This demo measures chess performance outside the [integer-only multimodal model requirements](../ROADMAP.md#where-we-are).
 
+**[Try the new integer player](ECHO.md)** and see [both matched comparisons](../results/spectrum/echo/report.md).
+
 ## Play it
 
 Run this from the repository root with Python 3.12 and open the HTML file in a browser. It contains both trained players, a chess referee and 12 recorded games. The file works offline without a server, account, engine installation or GPU.
