@@ -2,6 +2,8 @@
 
 **Which differences can a predictive model safely ignore?** Two observations can look different and behave identically. Others look identical until an action reveals what changed. This project studies how training pairs, eigenvectors and predictive memory affect that distinction.
 
+**The target is one multimodal predictive world model.** It learns from [contextual equivalence](docs/context.md) with integer arithmetic throughout, without gradients, backpropagation or a transformer. The [roadmap](ROADMAP.md#where-we-are) distinguishes that target from the floating-point chess and pendulum demonstrations.
+
 ## Binary Causal Spectrum
 
 **[Start with the roadmap](ROADMAP.md)** · [Run the local model](binary/SPECTRUM.md) · [Eleven project goals](GOALS.md) · [Research handoff](binary/ROUTES.md)
