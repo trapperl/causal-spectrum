@@ -1,0 +1,223 @@
+[Event "Causal Spectrum Chess Lab"]
+[Site "Local CPU"]
+[Date "????.??.??"]
+[Round "1"]
+[White "Imitation"]
+[Black "Imitation"]
+[Result "1/2-1/2"]
+
+1. e4 e5 2. Nf3 Nf6 3. Nxe5 Nxe4 4. d4 d5 5. Bb5+ Nc6 6. Bxc6+ bxc6 7. Nxc6 Qf6
+8. O-O Qxc6 9. Bf4 Bb7 10. Nc3 Nxc3 11. bxc3 Qxc3 12. Re1+ Be7 13. Rxe7+ Kxe7
+14. Qe2+ Kf6 15. Rf1 Qxd4 16. Bxc7 Rad8 17. Bxd8+ Rxd8 18. Qf3+ Kg5 19. Qxf7
+Bc6 20. Qe7+ Kg4 21. Qxd8 Qd2 22. Qc8+ Kf4 23. Qxc6 d4 24. Qc7+ Kg4 25. Qxg7+
+Kf4 26. Qxh7 d3 27. cxd3 Qxa2 28. Qh6+ Kg4 29. Qg6+ Kf4 30. Qf6+ Kg4 31. Qf3+
+Kh4 32. Qg3+ Kh5 33. Qf3+ Kg5 34. Qg3+ Kf5 35. Qf3+ Ke5 36. Re1+ Kd4 37. Qf6+
+Kxd3 38. Qf3+ Kd2 39. Rd1+ Kc2 40. Qe2+ Kc3 41. Qxa2 Kb4 42. Qxa7 Kb3 43. Qe3+
+Kc4 44. Qd4+ Kb3 45. Qd5+ Kc3 46. Qf3+ Kc4 47. Qe2+ Kc3 48. Qf3+ Kc4 49. Qe2+
+Kc3 50. Qf3+ 1/2-1/2
+
+[Event "Causal Spectrum Chess Lab"]
+[Site "Local CPU"]
+[Date "????.??.??"]
+[Round "2"]
+[White "Imitation"]
+[Black "Imitation"]
+[Result "1/2-1/2"]
+
+1. e4 e5 2. Nf3 Nf6 3. Nxe5 Nxe4 4. d4 d5 5. Bb5+ Nc6 6. Bxc6+ bxc6 7. Nxc6 Qf6
+8. O-O Qxc6 9. Bf4 Bb7 10. Nc3 Nxc3 11. bxc3 Qxc3 12. Re1+ Be7 13. Rxe7+ Kxe7
+14. Qe2+ Kf6 15. Rf1 Qxd4 16. Bxc7 Rad8 17. Bxd8+ Rxd8 18. Qf3+ Kg5 19. Qxf7
+Bc6 20. Qe7+ Kg4 21. Qxd8 Qd2 22. Qc8+ Kf4 23. Qxc6 d4 24. Qc7+ Kg4 25. Qxg7+
+Kf4 26. Qxh7 d3 27. cxd3 Qxa2 28. Qh6+ Kg4 29. Qg6+ Kf4 30. Qf6+ Kg4 31. Qf3+
+Kh4 32. Qg3+ Kh5 33. Qf3+ Kg5 34. Qg3+ Kf5 35. Qf3+ Ke5 36. Re1+ Kd4 37. Qf6+
+Kxd3 38. Qf3+ Kd2 39. Rd1+ Kc2 40. Qe2+ Kc3 41. Qxa2 Kb4 42. Qxa7 Kb3 43. Qe3+
+Kc4 44. Qd4+ Kb3 45. Qd5+ Kc3 46. Qf3+ Kc4 47. Qe2+ Kc3 48. Qf3+ Kc4 49. Qe2+
+Kc3 50. Qf3+ 1/2-1/2
+
+[Event "Causal Spectrum Chess Lab"]
+[Site "Local CPU"]
+[Date "????.??.??"]
+[Round "3"]
+[White "Imitation"]
+[Black "Capture opponent"]
+[Result "1-0"]
+
+1. e4 e5 2. Nf3 c5 3. Nxe5 d6 4. Nc4 Be6 5. d4 cxd4 6. Qxd4 Bxc4 7. Bxc4 Qa5+
+8. Nc3 Qb4 9. O-O Nc6 10. Qd5 f6 11. Qh5+ Kd7 12. Bd3 Qd4 13. Qf7+ Kd8 14.
+Qxf8+ Kd7 15. Qxa8 Qe5 16. Qxb7+ Ke6 17. Qxc6 Qd4 18. Qc8+ Ke5 19. Qf5# 1-0
+
+[Event "Causal Spectrum Chess Lab"]
+[Site "Local CPU"]
+[Date "????.??.??"]
+[Round "4"]
+[White "Capture opponent"]
+[Black "Imitation"]
+[Result "1/2-1/2"]
+
+1. d4 Nf6 2. Qd3 d5 3. Qb5+ Nc6 4. Qd3 e5 5. dxe5 Nxe5 6. Qb5+ c6 7. Be3 cxb5
+8. Bd4 Nc4 9. f4 Bb4+ 10. Kd1 O-O 11. Nf3 Ne4 12. b3 Bf5 13. bxc4 bxc4 14. Ne5
+c3 15. Nd3 Ba5 16. Ne5 Bb6 17. Nd3 Bxd4 18. Nb4 Nf2+ 19. Ke1 Nxh1 20. Kd1 Nf2+
+21. Ke1 Ng4 22. Kd1 Nf2+ 23. Ke1 Ng4 24. Kd1 Nf2+ 1/2-1/2
+
+[Event "Causal Spectrum Chess Lab"]
+[Site "Local CPU"]
+[Date "????.??.??"]
+[Round "5"]
+[White "After self-play"]
+[Black "Imitation"]
+[Result "1/2-1/2"]
+
+1. e4 e5 2. Nf3 Nf6 3. Nxe5 Nxe4 4. d4 d5 5. Bb5+ Nc6 6. Nxc6 bxc6 7. Bxc6+ Bd7
+8. Bxa8 Qxa8 9. O-O Bd6 10. Nc3 Nxc3 11. bxc3 O-O 12. Bb2 c5 13. dxc5 Bxc5 14.
+Qf3 d4 15. cxd4 Qxf3 16. gxf3 Bb6 17. d5 Bh3 18. Rfe1 Bc7 19. Re7 Bb6 20. d6 f5
+21. Rxg7+ Kh8 22. Re7+ Kg8 23. d7 f4 24. Rg7+ Kh8 25. Re7+ Kg8 26. Rg7+ Kh8 27.
+Re7+ Kg8 1/2-1/2
+
+[Event "Causal Spectrum Chess Lab"]
+[Site "Local CPU"]
+[Date "????.??.??"]
+[Round "6"]
+[White "Imitation"]
+[Black "After self-play"]
+[Result "0-1"]
+
+1. e4 e5 2. Nf3 Nf6 3. Nxe5 Nxe4 4. d4 d5 5. Bb5+ c6 6. Bxc6+ Nxc6 7. Nxc6 bxc6
+8. O-O Bb7 9. Bf4 Bd6 10. Bxd6 Qxd6 11. Nc3 Nxc3 12. bxc3 O-O 13. Qf3 Qg6 14.
+Rad1 Qxc2 15. Rde1 Qxa2 16. Re7 Ba6 17. Rfe1 Qb3 18. Qxf7+ Rxf7 19. Rxf7 Kxf7
+20. f4 Qxc3 21. Re5 Qxd4+ 22. Kh1 Qxf4 23. Re1 Qf2 24. Re5 Qf1# 0-1
+
+[Event "Causal Spectrum Chess Lab"]
+[Site "Local CPU"]
+[Date "????.??.??"]
+[Round "7"]
+[White "After self-play"]
+[Black "Capture opponent"]
+[Result "1-0"]
+
+1. e4 e5 2. Nf3 c5 3. Nxe5 d6 4. Nc4 Be6 5. d4 cxd4 6. Qxd4 Bxc4 7. Bxc4 Qa5+
+8. Nc3 Qb4 9. O-O Nc6 10. Qd5 f6 11. Bd3 Kd7 12. Qf7+ Kd8 13. Qxf8+ Kd7 14.
+Qxa8 Qd4 15. Qxb7+ Ke6 16. Qxc6 Qe5 17. Qc8+ Ke7 18. Nd5+ Kf7 19. Nc7 Qd4 20.
+Qe8# 1-0
+
+[Event "Causal Spectrum Chess Lab"]
+[Site "Local CPU"]
+[Date "????.??.??"]
+[Round "8"]
+[White "Capture opponent"]
+[Black "After self-play"]
+[Result "0-1"]
+
+1. d4 Nf6 2. Qd3 d5 3. Qb5+ c6 4. Qd3 e6 5. Be3 Bb4+ 6. Kd1 O-O 7. f4 Nbd7 8.
+Nf3 h6 9. Bf2 e5 10. dxe5 Ng4 11. Bd4 Ndxe5 12. fxe5 Be6 13. b3 c5 14. Qb5 cxd4
+15. Qxb4 Nf2+ 16. Kd2 Nxh1 17. Nxd4 Qg5+ 18. Kd3 Qxe5 19. Qxb7 Nf2+ 20. Kd2
+Qxd4+ 21. Ke1 Qxa1 22. Kxf2 Qxb1 23. e3 Qxc2+ 24. Kf3 Qxa2 25. Bd3 Rad8 26. Kf4
+Qxg2 27. Qxa7 Qxh2+ 28. Kf3 Qh1+ 29. Kf4 Qh4+ 30. Ke5 Qf6# 0-1
+
+[Event "Causal Spectrum Chess Lab"]
+[Site "Local CPU"]
+[Date "????.??.??"]
+[Round "9"]
+[White "Imitation with search"]
+[Black "Imitation"]
+[Result "1-0"]
+
+1. e4 e5 2. Nf3 Nf6 3. Nxe5 Nxe4 4. d4 d5 5. Bb5+ Nc6 6. O-O Bd6 7. Bxc6+ bxc6
+8. Nxc6 Qf6 9. Be3 O-O 10. c3 Bb7 11. Nb4 Nxf2 12. Qc2 Ng4 13. Rxf6 Nxf6 14.
+Nd3 Ne4 15. h3 Ng3 16. Nd2 Ne2+ 17. Kf2 Nf4 18. Nxf4 Bxf4 19. Bxf4 c6 20. Nf3
+Rad8 21. Ne5 Rfe8 22. Ng4 h6 23. Ne5 g6 24. Bxh6 f5 25. Nxg6 Kf7 26. Qxf5+ Kg8
+27. Nf4 Ba6 28. Qg6+ Kh8 29. Qg7# 1-0
+
+[Event "Causal Spectrum Chess Lab"]
+[Site "Local CPU"]
+[Date "????.??.??"]
+[Round "10"]
+[White "Imitation"]
+[Black "Imitation with search"]
+[Result "1/2-1/2"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4 Bb4+ 5. Nc3 dxc3 6. bxc3 Bxc3+ 7. Bd2
+Bxa1 8. Qxa1 Nf6 9. O-O O-O 10. e5 Ne4 11. Be3 d5 12. Bb3 Bf5 13. c3 Re8 14.
+Qd1 Nxc3 15. Qd2 Nb5 16. Bxd5 Nxe5 17. Nxe5 Rxe5 18. Bxb7 Qxd2 19. Bxd2 Rf8 20.
+Re1 Rxe1+ 21. Bxe1 Nd4 22. Bd5 Ne2+ 23. Kf1 Nd4 24. Bc3 Nc2 25. Ke2 Re8+ 26.
+Kf3 Na3 27. h3 Nc2 28. Kf4 Bg6 29. Kg5 c5 30. g3 Na3 31. g4 Nc2 32. Kf4 Na3 33.
+g5 Nc2 34. Kg4 Na3 35. Kf4 Nc2 36. Kg4 Na3 37. Kf4 1/2-1/2
+
+[Event "Causal Spectrum Chess Lab"]
+[Site "Local CPU"]
+[Date "????.??.??"]
+[Round "11"]
+[White "Imitation with search"]
+[Black "Capture opponent"]
+[Result "1/2-1/2"]
+
+1. e4 e5 2. Nf3 c5 3. Nxe5 d6 4. Bb5+ Ke7 5. Nc4 Ke6 6. Qg4+ Kf6 7. Qh4+ Ke6 8.
+Qg4+ Kf6 9. Qh4+ Ke6 10. Qg4+ 1/2-1/2
+
+[Event "Causal Spectrum Chess Lab"]
+[Site "Local CPU"]
+[Date "????.??.??"]
+[Round "12"]
+[White "Capture opponent"]
+[Black "Imitation with search"]
+[Result "0-1"]
+
+1. d4 Nf6 2. Qd3 d5 3. Qb5+ Nc6 4. Qd3 e5 5. dxe5 Bb4+ 6. Kd1 Nxe5 7. Qb5+ Nc6
+8. Qd3 O-O 9. Be3 Bg4 10. f4 Bh5 11. Qf5 Bg6 12. Nf3 Bxf5 13. Ng5 Ba5 14. Bc5
+Re8 15. Nf3 d4 16. c4 dxc3+ 17. Ke1 cxb2+ 18. Kf2 bxa1=Q 19. Ng5 Qxb1 20. Kf3
+Qd5+ 21. Kf2 Qxc5+ 22. Kf3 Qe3# 0-1
+
+[Event "Causal Spectrum Chess Lab"]
+[Site "Local CPU"]
+[Date "????.??.??"]
+[Round "13"]
+[White "After self-play with search"]
+[Black "Imitation"]
+[Result "1/2-1/2"]
+
+1. e4 e5 2. Nf3 Nf6 3. Nxe5 Nxe4 4. d4 d5 5. Bb5+ Nc6 6. O-O Bd6 7. Nxc6 bxc6
+8. Bxc6+ Bd7 9. Bxa8 Qxa8 10. Be3 O-O 11. Qf3 c5 12. dxc5 Bxc5 13. Bxc5 Nxc5
+14. Nc3 Ne6 15. Nxd5 Nd4 16. Qe4 Nc6 17. c3 Re8 18. Qf4 Re2 19. b4 Qf8 20. Nc7
+Qe7 21. Nb5 h6 22. Nc7 Ne5 23. Nd5 Qe6 24. Nc7 Qg6 25. Nd5 Nd3 26. Qb8+ Kh7 27.
+b5 Nxf2 28. Rxf2 Rxf2 29. Kxf2 Qc2+ 30. Kg3 Qg6+ 31. Kf3 Qh5+ 32. Ke4 Qg6+ 33.
+Kf3 Qh5+ 34. Ke4 Qg6+ 35. Kf3 1/2-1/2
+
+[Event "Causal Spectrum Chess Lab"]
+[Site "Local CPU"]
+[Date "????.??.??"]
+[Round "14"]
+[White "Imitation"]
+[Black "After self-play with search"]
+[Result "1/2-1/2"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4 Bb4+ 5. Nc3 dxc3 6. bxc3 Bxc3+ 7. Bd2
+Bxa1 8. Qxa1 Nf6 9. O-O O-O 10. e5 Ne4 11. Be3 d5 12. Bb3 Bf5 13. c3 Re8 14.
+Qd1 Nxc3 15. Qd2 Nb5 16. Bxd5 Nxe5 17. Nxe5 Rxe5 18. Bxb7 Qxd2 19. Bxd2 Rf8 20.
+Re1 Rxe1+ 21. Bxe1 Nd4 22. Bd5 Ne2+ 23. Kf1 Nd4 24. Bc3 Nc2 25. Ke2 Re8+ 26.
+Kf3 c5 27. h3 Na3 28. Kf4 Bg6 29. Kg5 Nc2 30. g3 h6+ 31. Kf4 Na3 32. Kg4 Nc2
+33. Kf4 Na3 34. Kg4 Nc2 35. Kf4 1/2-1/2
+
+[Event "Causal Spectrum Chess Lab"]
+[Site "Local CPU"]
+[Date "????.??.??"]
+[Round "15"]
+[White "After self-play with search"]
+[Black "Capture opponent"]
+[Result "0-1"]
+
+1. e4 e5 2. Nf3 c5 3. Nxe5 d6 4. Nc4 Be6 5. d4 cxd4 6. Qxd4 Bxc4 7. Bxc4 Qa5+
+8. Nc3 Qb4 9. O-O Nc6 10. Qd5 f6 11. Qe6+ Kd8 12. Bd3 Qd4 13. Bf4 Qc5 14. Ne2
+Qb4 15. Ng3 Qxb2 16. Rad1 Qd4 17. Nf5 Qc5 18. c4 Qb4 19. e5 dxe5 20. Bg3 Qc5
+21. Be4+ Kc7 22. Rd7+ Kb6 23. Rb1+ Ka5 24. Rbxb7 g5 25. Bxc6 g4 26. Be4 Ka4 27.
+Qa6+ Qa5 28. Qc6+ Ka3 29. Rb3+ Kxa2 30. Qxa8 Qe1# 0-1
+
+[Event "Causal Spectrum Chess Lab"]
+[Site "Local CPU"]
+[Date "????.??.??"]
+[Round "16"]
+[White "Capture opponent"]
+[Black "After self-play with search"]
+[Result "0-1"]
+
+1. d4 Nf6 2. Qd3 d5 3. Qb5+ Nc6 4. Qd3 e5 5. dxe5 Nxe5 6. Qb5+ c6 7. Be3 cxb5
+8. Bd4 Nc4 9. f4 Bb4+ 10. Kd1 O-O 11. Nf3 Ne4 12. b3 Ncd6 13. Ne5 Bf5 14. Nd3
+Ba5 15. Ne5 Qf6 16. Nd3 Qxd4 17. h4 Qxa1 18. e3 Qxb1+ 19. Ke2 Bg4# 0-1

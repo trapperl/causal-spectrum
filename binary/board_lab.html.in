@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Causal Spectrum · Chess Lab</title>
+<style>
+:root{
+  color-scheme:dark;
+  --paper:#0b1420;--panel:#132536;--well:#0e1c2a;--line:#30495e;
+  --ink:#f2f7fb;--faint:#adc3d5;--mint:#80e7c5;--gold:#ffd08b;--blue:#acd4ff;
+  --mono:ui-monospace,'SFMono-Regular',Consolas,monospace;
+  --serif:Georgia,'Times New Roman',serif
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(25px,3.4vw,36px);font-weight:630;letter-spacing:-.05em;line-height:1.15}
+h2{font:620 20px/1.18 system-ui,sans-serif;letter-spacing:-.035em}
+p,small{color:var(--faint)}
+small{font-size:13px}
+b,strong{font-weight:630}
+button,select{background:#1b3246;color:var(--ink);border:1px solid #405b72;
+ font:580 14px system-ui,sans-serif;min-height:40px;border-radius:9px;padding:8px 12px;
+ cursor:pointer;touch-action:manipulation;max-width:100%;min-width:0}
+button:enabled:hover,select:hover{background:#294660}
+button:disabled{opacity:.43;cursor:default}
+button.primary{color:#0a261f;background:var(--mint);border-color:var(--mint)}
+button.primary:enabled:hover{background:#a8f7d9}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input{accent-color:var(--mint);cursor:pointer}
+summary{cursor:pointer;color:var(--mint);font-weight:580}
+main{max-width:1080px;padding:14px 24px 42px;margin:auto}
+header,.row,.bar,.name,.band,.buttons,.tabs,.seat,.actions,.pair{
+ display:flex;align-items:center;gap:8px;min-width:0}
+header,.row,.bar,.seat{justify-content:space-between}
+header{padding-bottom:12px;border-bottom:1px solid var(--line);gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;letter-spacing:.06em;
+ font-size:13px;font-weight:680;color:var(--mint)}
+.brand svg{width:31px;height:23px}
+.tag,label,.label{font:12px/1.4 var(--mono);color:var(--faint)}
+.tag{letter-spacing:.09em;text-transform:uppercase}
+.bar{padding:17px 0;flex-wrap:wrap}
+.tabs{gap:3px;border-radius:13px;background:var(--well);border:1px solid var(--line);padding:4px}
+.tabs button{color:var(--faint);background:transparent;border:1px solid transparent;min-height:34px;padding:7px 13px}
+.tabs [aria-pressed=true],.tabs [aria-pressed=true]:hover{color:var(--mint);background:#163d3c;border-color:#32685d}
+.layout{display:grid;grid-template-columns:minmax(0,1.23fr) minmax(348px,1fr);
+ gap:clamp(18px,3vw,38px);align-items:start}
+aside,.playfield{min-width:0}
+.playfield{width:min(100%,max(445px,calc(100vh - 249px)));margin:auto}
+.seat{min-height:32px;gap:10px;font-size:14px;color:var(--faint)}
+.name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seat b{color:var(--ink);font-weight:600}
+.seat .disc{width:13px;height:13px;border-radius:50%;border:1px solid #97adbb;
+ box-shadow:0 0 0 2px #1e3040;flex-shrink:0}
+.seat .disc.light{background:#fff8e6}
+.seat .disc.dark{background:#14222b}
+.seat .badge{padding:2px 8px;border-radius:8px;font:11px/1.4 var(--mono);
+ text-transform:uppercase;letter-spacing:.05em;background:#18403e;color:var(--mint)}
+.seat .badge.check{color:#ffd3ab;background:#573931}
+#table{position:relative;margin:4px 0;box-shadow:0 10px 35px #0003;isolation:isolate}
+#squares{border-radius:10px;overflow:hidden;display:grid;grid-template-columns:repeat(8,1fr);
+ grid-template-rows:repeat(8,1fr);aspect-ratio:1;background:#203c46;user-select:none}
+button.tile{min-height:0;position:relative;display:grid;place-items:center;overflow:hidden;
+ padding:0;border:0;border-radius:0;cursor:default;box-shadow:none;
+ background:var(--ground);color:var(--coord);width:100%;height:100%}
+button.tile:enabled:hover{background:var(--ground)}
+.tile.light{--ground:#dae5d8;--coord:#386458}
+.tile.dark{--ground:#648f89;--coord:#f5f6e9}
+button.tile.last{box-shadow:inset 0 0 0 100px #deef685a}
+button.tile.danger{box-shadow:inset 0 0 0 100px #df604399}
+.tile:focus-visible{z-index:3;outline-offset:-4px;outline:3px solid #1947b4}
+button.tile.selected{box-shadow:inset 0 0 0 100px #f9d565bc}
+button.tile.selectable,button.tile.step,button.tile.capture{cursor:pointer}
+button.tile.selectable:hover{box-shadow:inset 0 0 0 3px #204c4b}
+.tile.step:after,.tile.capture:after{content:'';display:block;position:absolute;aspect-ratio:1;
+ width:27%;border-radius:50%;background:#123c42a3}
+.tile.capture:after{width:84%;border:4px solid #974424d4;background:transparent}
+.tile.step:hover:after{background:#0a312d;width:35%}
+.tile svg{width:87%;height:87%;display:block;filter:drop-shadow(0 1.6px 1px #09151a38);
+ pointer-events:none;position:absolute;left:6.5%;top:6.5%}
+.tile span{position:absolute;font:650 clamp(9px,1.05vw,12px)/1 var(--mono)}
+.rank{top:5%;left:5%}
+.file{bottom:4%;right:5%}
+#arrows{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.toolbar{padding-top:9px}
+#turn{font-size:14px;color:var(--mint);font-weight:580}
+#flip{font-size:13px;padding:5px 10px;min-height:34px}
+#flip svg{vertical-align:-3px;width:16px;height:16px;margin-right:5px}
+#promote{position:absolute;inset:0;background:#0b192d9c;z-index:4;display:grid;place-items:center}
+#promote .panel{padding:16px;max-width:96%;background:#162c3e}
+#promote h2{font-size:18px}
+#choices{margin-top:12px}
+#choices button{padding:4px;width:clamp(48px,9vw,68px);aspect-ratio:1}
+#choices svg{display:block;width:100%;height:100%}
+#cancel{min-height:32px;padding:4px 8px;font-size:12px}
+.panel{border:1px solid var(--line);background:var(--panel);border-radius:16px;
+ padding:clamp(16px,1.9vw,22px)}
+aside .panel+.panel{margin-top:12px}
+section>p,aside p{font-size:14px;line-height:1.5}
+h2+p,.row+p{margin-top:7px}
+.field{display:grid;gap:5px;margin:14px 0}
+.field select{width:100%}
+.band{justify-content:space-between;gap:14px;margin:11px 0}
+.band select{max-width:68%}
+.panel .tabs{margin:8px 0 13px}
+.tabs button,.actions button,.pair>*{flex:1}
+.panel .tabs button{font-size:13px;padding-inline:6px}
+.pair{align-items:stretch;gap:9px}
+.pick{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;
+ text-align:left;gap:5px;border:1px solid #3b6479;background:var(--well);
+ min-height:99px;padding:11px 12px;border-radius:12px;min-width:0}
+.pick:enabled:hover{background:#1b3549}
+.pick .label{display:flex;align-items:center;gap:6px}
+.pick .label:before{content:'';background:currentColor;border-radius:50%;display:inline-block;width:8px;height:8px}
+#forecast .label,#forecast b{color:var(--mint)}
+#actual .label,#actual b{color:var(--gold)}
+#forecast[aria-pressed=true]{border-color:var(--mint);background:#143b3a}
+#actual[aria-pressed=true]{border-color:var(--gold);background:#3a3228}
+.pick b{font:600 clamp(21px,2.4vw,27px)/1.1 var(--mono);letter-spacing:-.04em}
+.pick small{font-size:12px}
+#comparison{font-size:13px;min-height:38px;margin-top:9px}
+.controls{padding-top:12px;border-top:1px solid var(--line);margin-top:12px}
+.controls output{font:13px var(--mono);color:var(--ink)}
+#seek{width:100%;height:20px;display:block;margin:7px 0 8px}
+.buttons button{padding-inline:11px;flex:1}
+.buttons button.minor{flex:0 1 43px;padding:0 4px;font-size:19px}
+.wide{width:100%;margin-top:9px}
+.replay-actions{margin-top:8px}
+.replay-actions button{font-size:13px;padding:7px}
+#take{flex:1}
+#auto{flex:0 0 26%;min-width:68px}
+#explain{margin-top:12px}
+input[type=checkbox]{width:18px;height:18px;margin:0}
+.checkrow{display:flex;align-items:center;gap:9px;cursor:pointer;font:14px system-ui;
+ color:var(--ink);padding:6px 0 11px}
+#notice{color:var(--mint);font:580 15px/1.45 system-ui,sans-serif;
+ padding:10px 12px;margin:12px 0;border-radius:10px;background:#0b1a28}
+#notice:empty{display:none}
+#moves{max-height:102px;overflow:auto;margin-top:10px;
+ font:14px/1.5 var(--mono);word-spacing:3px;overflow-wrap:anywhere;color:var(--ink)}
+#moves .num{color:#89a1b6}
+#moves b{color:var(--mint)}
+.record{padding:14px 18px}
+.record h2{font-size:16px}
+#reset{padding:4px 9px;font-size:13px;min-height:34px}
+#hint{margin:13px 0 0;font-size:13px}
+#resign{color:#ffc5ab}
+details{margin-top:18px}
+details p{margin-top:10px;max-width:85ch}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+.stats div{background:var(--well);border-radius:12px;padding:14px}
+.stats b{display:block;color:var(--mint);margin-top:6px;font:620 18px var(--mono)}
+#intro{max-width:58ch}
+@media(max-width:840px){
+ main{padding:12px 16px 30px}
+ .layout{gap:16px;grid-template-columns:minmax(0,1fr) minmax(302px,.85fr)}
+ .panel{padding:14px}
+ .tabs button,.buttons button{font-size:13px;padding-inline:8px}
+ .pick{padding:10px 8px;gap:4px}
+ .pick .label{font-size:11px}
+ .seat{font-size:13px}
+ .actions button{padding:8px}
+}
+@media(max-width:690px){
+ main{max-width:550px;padding:12px 13px 25px}
+ .layout{grid-template-columns:1fr;gap:11px}
+ .bar{gap:12px;padding:13px 0 6px}
+ .tabs{width:100%}
+ .tabs button{flex:1;padding-inline:3px}
+ header{gap:3px}
+ header .tag{font-size:10px;letter-spacing:.02em}
+ .brand{font-size:12px;letter-spacing:.02em}
+ .brand svg{width:23px}
+ .seat{min-height:27px}
+ .toolbar{padding-top:4px}
+ .playfield{width:100%}
+ #turn{font-size:13px}
+ .pick{min-height:80px}
+ .panel{padding:14px}
+ .stats{grid-template-columns:1fr;gap:8px}
+ .tag{font-size:11px}
+ #comparison{min-height:20px}
+ .actions button{font-size:13px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <span class="brand"><svg viewBox="0 0 30 22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M2 10v2M7 6v10M12 2v18M17 7v8M22 4v14M27 9v4"/></svg>CAUSAL SPECTRUM</span>
+ <span class="tag">Offline · Chess Lab</span>
+</header>
+<div class="bar">
+ <h1>What's the next move?</h1>
+ <nav class="tabs" aria-label="Chess Lab modes">
+  <button id="study">Predict</button><button id="play">Play a game</button><button id="duel">Model match</button>
+ </nav>
+</div>
+<div class="layout">
+ <div class="playfield">
+  <div id="upper" class="seat"></div>
+  <div id="table">
+   <div id="squares" role="group" aria-label="Chessboard"></div>
+   <svg id="arrows" viewBox="0 0 800 800" aria-hidden="true"></svg>
+   <div id="promote" role="dialog" aria-modal="true" aria-labelledby="promotetitle" hidden>
+    <div class="panel">
+     <div class="row"><h2 id="promotetitle">Promote your pawn</h2><button id="cancel">Cancel</button></div>
+     <div class="buttons" id="choices"></div>
+    </div>
+   </div>
+  </div>
+  <div id="lower" class="seat"></div>
+  <div class="row toolbar">
+   <span id="turn" role="status" aria-live="polite"></span>
+   <button id="flip" aria-label="Flip the board"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M3 9a10 10 0 0 1 17-3l1 3m0-6v6h-6M21 15a10 10 0 0 1-17 3l-1-3m0 6v-6h6"/></svg>Flip</button>
+  </div>
+ </div>
+ <aside>
+  <section class="panel" id="lesson">
+   <h2>Predict a human move</h2>
+   <div class="field">
+    <label for="game">Unseen game · White vs Black</label>
+    <select id="game"></select>
+   </div>
+   <span class="label">Which model makes the prediction?</span>
+   <div class="tabs" role="group" aria-label="Trained checkpoint">
+    <button id="watch">Imitation</button><button id="practice">After self-play</button>
+   </div>
+   <div id="picks">
+    <div class="pair">
+     <button id="forecast" class="pick">
+      <span class="label">Model</span><b id="guess"></b><small id="guessAction">Preview board</small>
+     </button>
+     <button id="actual" class="pick">
+      <span class="label">Human</span><b id="played"></b><small id="actualAction">Reveal move</small>
+     </button>
+    </div>
+   </div>
+   <p id="comparison" aria-live="polite"></p>
+   <div class="controls">
+    <div class="row"><label for="seek">Game position</label><output id="progress"></output></div>
+    <input id="seek" type="range" min="0" max="1" value="0" aria-label="Replay a position">
+    <div class="buttons">
+     <button id="start" class="minor" aria-label="First position" title="First position">⇤</button>
+     <button id="prev">Back</button>
+     <button id="next" class="primary">Next move</button>
+     <button id="finish" class="minor" aria-label="Final position" title="Final position">⇥</button>
+    </div>
+    <div class="row replay-actions">
+     <button id="auto">Replay</button>
+     <button id="take">Play from here</button>
+    </div>
+   </div>
+   <p id="hint">Imitation learned from human games. The second model also played against itself. Both predict without search.</p>
+  </section>
+  <section class="panel" id="setup" hidden>
+   <h2 id="setupTitle"></h2>
+   <p id="setupNote"></p>
+   <div id="humanSettings">
+    <div class="field"><label for="side">Your pieces</label>
+     <select id="side"><option value="1">White</option><option value="-1">Black</option></select>
+    </div>
+    <div class="field"><label for="opponent">Opponent</label>
+     <select id="opponent"><option value="watch">Imitation</option><option value="practice" selected>After self-play</option></select>
+    </div>
+   </div>
+   <div id="matchSettings" hidden>
+    <div class="field"><label for="white">White</label>
+     <select id="white"><option value="watch" selected>Imitation</option><option value="practice">After self-play</option></select>
+    </div>
+    <div class="field"><label for="black">Black</label>
+     <select id="black"><option value="watch">Imitation</option><option value="practice" selected>After self-play</option></select>
+    </div>
+   </div>
+   <label class="checkrow"><input id="search" type="checkbox">Add two-ply lookahead</label>
+   <button class="primary wide" id="begin">Start game</button>
+   <button class="wide" id="fresh">Use starting position</button>
+   <p id="explain">Both players use the same chess rules. The models stay fixed while you play.</p>
+  </section>
+  <section class="panel" id="live" hidden>
+   <div class="row"><h2 id="matchTitle">Your game</h2><button id="reset">New game</button></div>
+   <p id="matchNote"></p>
+   <div id="notice" role="status"></div>
+   <div class="actions" id="userControls">
+    <button id="undo">Undo turn</button>
+    <button id="resign">Resign</button>
+   </div>
+   <div class="actions" id="watchControls">
+    <button id="pause" class="primary">Pause</button>
+    <button id="step">One move</button>
+   </div>
+   <button id="again" class="wide">Restart this position</button>
+  </section>
+  <section class="panel record">
+   <div class="row"><h2>Moves</h2><span id="moveCount" class="label"></span></div>
+   <div id="moves" aria-label="Moves already played"></div>
+  </section>
+ </aside>
+</div>
+<details class="panel" open>
+ <summary>How the two players compare</summary>
+ <p id="intro"></p>
+ <div class="stats">
+  <div>Human moves predicted <small>· imitation → self-play</small><b id="accuracy"></b></div>
+  <div>Match points <small>· imitation → self-play</small><b id="points"></b></div>
+ </div>
+ <p id="conditions"></p>
+ <p>Each turn is one move by White or Black. The chess rules supply legal moves and resulting boards. The model ranks the moves. In Predict, click the model or the human card to see a possible next board. Play from here uses the last recorded position on the slider.</p>
+ <p>In a live game, click a piece and a highlighted square, or use arrow keys and Enter. Repetition and the fifty-move rule trigger automatic draws here. Leaving a live game starts a fresh setup.</p>
+</details>
+</main>
+<script>/* RULES */</script>
+<script>/* PLAYER */</script>
+<script>
+'use strict';
+const ChessLab = (() => {
+  const R=BoardRules, M=BoardModel, data=/* BOOK */;
+  const el=id=>document.getElementById(id);
+  const names=['','pawn','knight','bishop','rook','queen','king'];
+  const titles={watch:'Imitation',practice:'After self-play',human:'You'};
+  const color=side=>side===1?'White':'Black';
+  const from=m=>m&63, to=m=>(m>>6)&63;
+  const pressed=(id,yes)=>el(id).setAttribute('aria-pressed',String(yes));
+  const visible=(id,yes)=>{el(id).hidden=!yes};
+
+  // Own two-tone silhouettes, all in the same 100-unit coordinate space.
+  function piece(id){
+    const face=id>0?'#fff8e8':'#172734', ink=id>0?'#152e38':'#f4eedc';
+    const path=(d,width=4,fill=face)=>'<path d="'+d+'" stroke-width="'+width+'" fill="'+fill+'"/>';
+    const line=(d,w=3.5)=>path(d,w,'none');
+    const dot=(x,y,r,fill=face,w=3.4)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" stroke-width="'+w+'" fill="'+fill+'"/>';
+    const base=path('M24 77H76L83 86Q85 90 81 90H19Q15 90 17 86Z');
+    let drawing;
+    switch(Math.abs(id)){
+      case 1:
+        drawing=path('M38 46A16.5 16.5 0 1 1 62 46Q71 55 68 60H62Q62 68 74 78H26Q38 68 38 60H32Q29 55 38 46Z')+
+          line('M38 60H62')+base;
+        break;
+      case 2:
+        drawing=path('M27 78Q26 66 44 54L47 46L29 55Q20 57 15 48L32 25L44 20L42 9L56 16Q79 21 82 50L77 78Z')+
+          line('M56 26Q72 36 70 62M47 46L54 38')+dot(38,32,3.4,ink,0)+dot(23,47,2,ink,0)+base;
+        break;
+      case 3:
+        drawing=dot(50,14,6)+path('M50 20Q20 42 38 56L34 63H41Q40 71 23 78H77Q60 71 59 63H66L62 56Q80 42 50 20Z')+
+          line('M38 56H62M40 63H60M42 31L54 43',4)+base;
+        break;
+      case 4:
+        drawing=path('M22 17H34V28H44V17H56V28H66V17H78V36L68 44V66L75 76H25L32 66V44L22 36Z')+
+          line('M23 36H77M32 44H68M32 66H68')+base;
+        break;
+      case 5:
+        drawing=path('M14 33L31 48L32 23L44 45L50 16L56 45L68 23L69 48L86 33L71 60Q63 68 76 78H24Q37 68 29 60Z')+
+          line('M29 60Q50 52 71 60M32 67Q50 60 68 67')+
+          dot(14,30,5)+dot(32,21,5)+dot(50,13,5)+dot(68,21,5)+dot(86,30,5)+base;
+        break;
+      case 6:
+        drawing=(id<0?'<path d="M50 8V30M41 16H59" stroke="#172734" stroke-width="8"/>':'')+
+          line('M50 8V30M41 16H59',id>0?5:3)+
+          path('M50 27Q42 27 38 37C16 20 8 45 28 59Q36 66 25 78H75Q64 66 72 59C92 45 84 20 62 37Q58 27 50 27Z')+
+          line('M38 37L45 51M62 37L55 51M28 59Q50 48 72 59M31 67Q50 58 69 67')+base;
+        break;
+      default: return '';
+    }
+    return '<svg viewBox="0 0 100 100" aria-hidden="true" stroke="'+ink+
+      '" stroke-linecap="round" stroke-linejoin="round">'+drawing+'</svg>';
+  }
+
+  const art={};
+  for(let n=-6;n<=6;n++) art[n]=piece(n);
+  const tiles=[];
+  let mode='study', stage='watch', flipped=false, selected=-1, promotion=[];
+  let replay, cursor, preview='', revealed=false, predicted, humanRank;
+  let game, base=0, active=false, humans=1, players={}, ended=null, paused=false;
+  let timer=null, autoplay=false, legal=[], focus=12;
+  const pos=()=>game.positions.at(-1);
+  const person=side=>players[side]||'human';
+  const isTurn=()=>mode==='play'&&active&&!ended&&pos().turn===humans;
+  const indexAt=i=>flipped?(i^7):(i^56);
+  const resultText=r=>(r.winner?color(r.winner)+' wins':'Draw')+' · '+r.reason;
+  const result=()=>{
+    const key=R.key(pos());
+    return R.status(pos(),game.keys.filter(k=>k===key).length,legal);
+  };
+  function line(){
+    const p=R.start();
+    return {positions:[p],keys:[R.key(p)],moves:[],sans:[]};
+  }
+  function extend(history,m){
+    const p=history.positions.at(-1);
+    history.sans.push(R.san(p,m));
+    history.moves.push(m);
+    const next=R.play(p,m);
+    history.positions.push(next);
+    history.keys.push(R.key(next));
+  }
+  function until(source,count){
+    return {positions:source.positions.slice(0,count+1),keys:source.keys.slice(0,count+1),
+      moves:source.moves.slice(0,count),sans:source.sans.slice(0,count)};
+  }
+  function stop(){
+    clearTimeout(timer);
+    timer=null;
+    autoplay=false;
+  }
+  function unselect(){
+    selected=-1;
+    promotion=[];
+    visible('promote',false);
+  }
+  function load(i){
+    stop();
+    const record=data.games[i];
+    replay=line();
+    replay.result=record.result;
+    replay.record=record;
+    for(const uci of record.moves) extend(replay,R.parse(replay.positions.at(-1),uci));
+    cursor=Math.min(8,replay.moves.length-1);
+    go(cursor);
+  }
+  function advance(){
+    go(cursor+1,true);
+    if(autoplay) timer=setTimeout(advance,1150);
+  }
+  function go(ply,fromTimer=false){
+    if(!fromTimer||ply>=replay.moves.length) stop();
+    cursor=Math.min(replay.moves.length,Math.max(0,ply));
+    game=until(replay,cursor);
+    preview='';
+    revealed=false;
+    refresh();
+  }
+  function chooseScreen(next,take=false){
+    stop();
+    if(mode!==next) el('search').checked=false;
+    mode=next;
+    active=false;
+    ended=null;
+    paused=false;
+    flipped=false;
+    for(const key of ['study','play','duel']) pressed(key,mode===key);
+    if(mode==='study'){
+      go(cursor);
+      return;
+    }
+    game=take?until(replay,cursor):line();
+    base=game.moves.length;
+    if(take){
+      el('side').value=String(pos().turn);
+      el('opponent').value=stage;
+    }
+    flipped=mode==='play'&&el('side').value==='-1';
+    refresh();
+  }
+  function begin(){
+    stop();
+    game=until(game,base);
+    active=true;
+    paused=false;
+    humans=mode==='play'?Number(el('side').value):0;
+    players=mode==='play'?{[humans]:'human',[-humans]:el('opponent').value}:
+      {1:el('white').value,'-1':el('black').value};
+    flipped=humans===-1;
+    ended=null;
+    refresh();
+    schedule();
+  }
+  function schedule(){
+    stop();
+    if(active&&!ended&&!isTurn()&&!paused){
+      timer=setTimeout(automove,mode==='duel'?760:310);
+    }
+  }
+  function automove(){
+    stop();
+    if(!active||ended||isTurn()) return;
+    const move=M.choose(data.model,pos(),person(pos().turn),el('search').checked);
+    commit(move);
+  }
+  function commit(move){
+    if(!legal.includes(move)) throw Error('Illegal move rejected');
+    extend(game,move);
+    refresh();
+    schedule();
+  }
+  function undoIndex(){
+    for(let i=game.moves.length-1;i>=base;i--){
+      if(game.positions[i].turn===humans) return i;
+    }
+    return -1;
+  }
+  function refresh(){
+    unselect();
+    legal=R.legal(pos());
+    if(mode==='study'&&cursor<replay.moves.length){
+      const ranking=M.rank(data.model,pos(),stage);
+      predicted=ranking[0].move;
+      humanRank=1+ranking.findIndex(x=>x.move===replay.moves[cursor]);
+      if(!legal.includes(predicted)) throw Error('Invalid prediction');
+    }
+    if(active) ended=result();
+    draw();
+  }
+
+  function squareClick(i){
+    if(!isTurn()||promotion.length) return;
+    const moves=legal.filter(m=>from(m)===selected&&to(m)===i);
+    if(moves.length>1){
+      promotion=moves;
+      for(const p of [5,4,3,2]) el('promo'+p).innerHTML=art[p*humans];
+      visible('promote',true);
+      el('promo5').focus();
+    }else if(moves.length){
+      commit(moves[0]);
+    }else{
+      selected=selected!==i&&pos().b[i]*humans>0?i:-1;
+      drawBoard();
+    }
+  }
+  function tileKey(ev,i){
+    if(ev.key==='Escape'){
+      unselect();
+      drawBoard();
+      return;
+    }
+    const dr={ArrowUp:-1,ArrowDown:1}[ev.key]||0;
+    const df={ArrowLeft:-1,ArrowRight:1}[ev.key]||0;
+    if(!dr&&!df) return;
+    ev.preventDefault();
+    const x=(i%8)+df, y=(i>>3)+dr;
+    if(Math.min(x,y)<0||Math.max(x,y)>=8) return;
+    const target=x+8*y;
+    focus=indexAt(target);
+    tiles[i].tabIndex=-1;
+    tiles[target].tabIndex=0;
+    tiles[target].focus();
+  }
+  function initBoard(){
+    for(let i=0;i<64;i++){
+      const tile=document.createElement('button');
+      tile.onclick=()=>{focus=indexAt(i);squareClick(focus)};
+      tile.onkeydown=ev=>tileKey(ev,i);
+      el('squares').appendChild(tile);
+      tiles.push(tile);
+    }
+    for(const piece of [5,4,3,2]){
+      const button=document.createElement('button');
+      button.id='promo'+piece;
+      button.setAttribute('aria-label','Promote to '+names[piece]);
+      button.onclick=()=>{
+        const move=promotion.find(m=>(m>>12)===piece);
+        if(move!==undefined){
+          commit(move);
+          tiles[indexAt(focus)].focus();
+        }
+      };
+      el('choices').appendChild(button);
+    }
+    el('cancel').onclick=()=>{
+      promotion=[];
+      visible('promote',false);
+      tiles[indexAt(focus)].focus();
+    };
+    el('promote').onkeydown=e=>{
+      if(e.key==='Escape') el('cancel').onclick();
+      if(e.key==='Tab'){
+        e.preventDefault();
+        const order=['cancel','promo5','promo4','promo3','promo2'];
+        const k=order.indexOf(document.activeElement.id);
+        el(order[(k+(e.shiftKey?4:1))%5]).focus();
+      }
+    };
+  }
+  function arrow(m){
+    const a=indexAt(from(m)), b=indexAt(to(m));
+    const x=(a%8)*100+50, y=(a>>3)*100+50;
+    const dx=(b%8)*100+50-x, dy=(b>>3)*100+50-y;
+    const length=Math.hypot(dx,dy)-26, angle=Math.atan2(dy,dx)*180/Math.PI;
+    const shape='M22 -7H'+(length-24)+'V-19L'+length+' 0L'+(length-24)+' 19V7H22Z';
+    return '<path d="'+shape+'" fill="#25f2b5" stroke="#0d524b" stroke-width="3" stroke-linejoin="round" transform="translate('+x+' '+y+') rotate('+angle+')" opacity=".9"/>';
+  }
+  function seat(id,side,p,check){
+    let name='';
+    if(mode==='study'){
+      const rating=side===1?replay.record.whiteElo:replay.record.blackElo;
+      name=rating?String(Number(rating)):'Human';
+    }else if(active) name=titles[person(side)];
+    const endedView=mode==='study'&&(preview?R.legal(p).length===0:cursor===replay.moves.length);
+    const badge=p.turn===side&&!ended&&!endedView?
+      '<span class="badge'+(check?' check':'')+'">'+(check?'Check':'To move')+'</span>':'';
+    el(id).innerHTML='<div class="name"><i class="disc '+(side===1?'light':'dark')+'"></i><b>'+
+      color(side)+'</b> '+name+'</div>'+badge;
+  }
+  function drawBoard(){
+    const studying=mode==='study', show=studying&&preview;
+    const last=show?(preview==='forecast'?predicted:replay.moves[cursor]):game.moves.at(-1);
+    const p=show?R.play(pos(),last):pos();
+    const check=R.inCheck(p), turn=isTurn();
+    const targets=new Set(legal.filter(m=>from(m)===selected).map(to));
+    const flag=studying&&cursor<replay.moves.length&&!preview;
+    el('arrows').innerHTML=flag?arrow(predicted):'';
+    el('squares').setAttribute('data-fen',R.fen(p));
+    for(let d=0;d<64;d++){
+      const tile=tiles[d], i=indexAt(d), id=p.b[i], tag=R.square(i);
+      const text=id?color(Math.sign(id))+' '+names[Math.abs(id)]:'empty';
+      const kinds=['tile',(d+(d>>3))%2?'dark':'light'];
+      if(last!==undefined&&(from(last)===i||to(last)===i)) kinds.push('last');
+      if(check&&id===p.turn*6) kinds.push('danger');
+      if(turn&&p.turn*id>0) kinds.push('selectable');
+      if(selected===i) kinds.push('selected');
+      if(targets.has(i)) kinds.push(id?'capture':'step');
+      tile.className=kinds.join(' ');
+      tile.tabIndex=i===focus?0:-1;
+      tile.setAttribute('data-square',tag);
+      tile.setAttribute('aria-label',tag+', '+text+(selected===i?', selected':'')+(targets.has(i)?', legal target':''));
+      tile.innerHTML=art[id]+(d%8===0?'<span class="rank">'+tag[1]+'</span>':'')+
+            (d>=56?'<span class="file">'+tag[0]+'</span>':'');
+    }
+    seat('upper',flipped?1:-1,p,check);
+    seat('lower',flipped?-1:1,p,check);
+    let note=color(p.turn)+' to move'+(check?' · Check':'');
+    if(studying){
+      if(show) note=(preview==='forecast'?'Model preview':'Human preview')+' · '+R.san(pos(),last);
+      else if(flag) note='Arrow · Model prediction';
+      else note='Record complete · '+replay.result;
+    }else if(ended) note=resultText(ended);
+    else if(turn) note=selected<0?'Your move · '+color(humans):R.square(selected)+' selected · Choose a target';
+    el('turn').textContent=note;
+  }
+
+  function showLesson(){
+    const done=cursor===replay.moves.length;
+    visible('picks',!done);
+    pressed('watch',stage==='watch');
+    pressed('practice',stage==='practice');
+    el('auto').textContent=autoplay?'Pause':'Replay';
+    el('seek').max=replay.moves.length;
+    el('seek').value=cursor;
+    el('progress').textContent=cursor+' / '+replay.moves.length+' turns';
+    el('start').disabled=el('prev').disabled=!cursor;
+    el('finish').disabled=el('next').disabled=done;
+    el('take').disabled=Boolean(result());
+    el('take').textContent=preview?'Play original position':'Play from here';
+    if(done){
+      el('comparison').textContent='Final recorded position · '+replay.result+
+        '. Some games ended by agreement or resignation.';
+      return;
+    }
+    const actual=replay.moves[cursor];
+    el('guess').textContent=R.san(pos(),predicted);
+    el('played').textContent=revealed?replay.sans[cursor]:'?';
+    pressed('forecast',preview==='forecast');
+    pressed('actual',preview==='actual');
+    el('guessAction').textContent=preview==='forecast'?'Back to position':'Preview board';
+    el('actualAction').textContent=preview==='actual'?'Back to position':revealed?'Preview board':'Reveal move';
+    let context=preview==='forecast'?'Model preview. ':preview==='actual'?'Human preview. ':'';
+    if(revealed){
+      context+=actual===predicted?'Exact match. ':'';
+      context+='Human move ranked '+humanRank+' of '+legal.length+'.';
+    }else context+='Select Human to reveal the recorded move.';
+    el('comparison').textContent=context;
+  }
+  function showSetup(){
+    visible('humanSettings',mode==='play');
+    visible('matchSettings',mode==='duel');
+    visible('fresh',base!==0);
+    el('setupTitle').textContent=mode==='duel'?'Watch two models play':'Play against a model';
+    el('setupNote').textContent=base?'Continue from the selected human game after '+base+' turns.':
+      'Begin a full game from the starting position.';
+    el('begin').textContent=mode==='duel'?'Start match':base?'Continue game':'Start game';
+  }
+  function showLive(){
+    const player=mode==='play';
+    visible('userControls',player);
+    visible('watchControls',!player);
+    el('matchTitle').textContent=player?'Your game':'Model match';
+    el('matchNote').textContent=titles[players[1]]+' vs '+titles[players[-1]]+
+      (el('search').checked?' · Two-ply lookahead':' · No lookahead');
+    el('undo').disabled=undoIndex()<0;
+    el('resign').disabled=!!ended;
+    el('pause').disabled=el('step').disabled=!!ended;
+    el('pause').textContent=paused?'Resume':'Pause';
+    let note;
+    if(ended) note=resultText(ended);
+    else if(isTurn()) note=(R.inCheck(pos())?'Check. ':'')+'Choose a piece, then a highlighted square.';
+    else note=color(pos().turn)+(paused?' to move · Paused':' is thinking…');
+    el('notice').textContent=note;
+  }
+  function draw(){
+    visible('lesson',mode==='study');
+    visible('setup',mode!=='study'&&!active);
+    visible('live',active);
+    if(mode==='study') showLesson();
+    else if(active) showLive();
+    else showSetup();
+    drawBoard();
+    const sheet=el('moves');
+    sheet.innerHTML=game.sans.length?game.sans.map((san,i)=>{
+      const number=i%2?'':'<span class="num">'+(i/2+1)+'.</span> ';
+      return number+(i===game.sans.length-1?'<b>'+san+'</b>':san);
+    }).join(' '):'<small>Starting position</small>';
+    sheet.scrollTop=sheet.scrollHeight;
+    el('moveCount').textContent=game.moves.length+(game.moves.length===1?' turn':' turns');
+  }
+
+  function scorecard(){
+    const s=data.summary;
+    const number=n=>Number(n).toLocaleString('en-US');
+    const rate=n=>(100*n/s.observations).toFixed(1)+'%';
+    el('intro').textContent='The model learned from '+number(s.trained)+' human games, then played '+
+      number(s.practice)+' practice games against itself. The replay menu contains a sample of held-out games.';
+    el('accuracy').textContent=rate(s.watchCorrect)+' → '+rate(s.practiceCorrect);
+    el('points').textContent=number(s.watchPoints)+' → '+number(s.practicePoints);
+    el('conditions').textContent='Move accuracy uses the highest-ranked legal move across '+number(s.observations)+
+      ' held-out positions. Each checkpoint played '+number(s.scoredGames)+
+      ' games against the same opponents without lookahead. A win earns one point and a draw earns half.';
+  }
+  for(const id of ['study','play','duel']){
+    el(id).onclick=()=>{if(mode!==id) chooseScreen(id)};
+  }
+  for(const id of ['forecast','actual']){
+    el(id).onclick=()=>{
+      stop();
+      if(id==='actual') revealed=true;
+      preview=preview===id?'':id;
+      draw();
+    };
+  }
+  for(const id of ['watch','practice']){
+    el(id).onclick=()=>{
+      stop();
+      stage=id;
+      preview='';
+      refresh();
+    };
+  }
+  el('game').onchange=()=>load(Number(el('game').value));
+  el('seek').oninput=()=>go(Number(el('seek').value));
+  el('start').onclick=()=>go(0);
+  el('prev').onclick=()=>go(cursor-1);
+  el('next').onclick=()=>go(cursor+1);
+  el('finish').onclick=()=>go(replay.moves.length);
+  el('auto').onclick=()=>{
+    if(autoplay){
+      stop();
+    }else{
+      if(cursor===replay.moves.length) go(0);
+      preview='';
+      autoplay=true;
+      timer=setTimeout(advance,1150);
+    }
+    draw();
+  };
+  el('take').onclick=()=>chooseScreen('play',true);
+  el('side').onchange=()=>{
+    flipped=el('side').value==='-1';
+    drawBoard();
+  };
+  el('flip').onclick=()=>{flipped=!flipped;drawBoard()};
+  el('begin').onclick=el('again').onclick=begin;
+  el('reset').onclick=el('fresh').onclick=()=>chooseScreen(mode);
+  el('undo').onclick=()=>{
+    const k=undoIndex();
+    if(k<0) return;
+    stop();
+    game=until(game,k);
+    refresh();
+  };
+  el('resign').onclick=()=>{
+    stop();
+    unselect();
+    ended={winner:-humans,reason:'resignation'};
+    draw();
+  };
+  el('pause').onclick=()=>{
+    paused=!paused;
+    draw();
+    schedule();
+  };
+  el('step').onclick=()=>{
+    paused=true;
+    automove();
+  };
+  data.games.forEach((record,i)=>{
+    const option=document.createElement('option');
+    option.value=String(i);
+    option.textContent='Game '+(i+1)+' · '+record.whiteElo+' vs '+record.blackElo;
+    el('game').appendChild(option);
+  });
+  initBoard();
+  scorecard();
+  load(0);
+  chooseScreen('study');
+})();
+</script>
+</body>
+</html>
