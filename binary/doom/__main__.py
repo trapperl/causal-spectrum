@@ -131,7 +131,10 @@ def main(argv=None):
         result = capture(engine, target, args.seed, 5250, mode, model, options,
                          show=visible, speak=not human and args.commentary, repeat=repeat)
         if mode == "model" and model.atlas is not None:
-            from .study142 import read_map
+            if model.guide is not None:
+                from .study143 import read_map
+            else:
+                from .study142 import read_map
             from .map_viewer import render
             events, result["map"] = read_map(target)
             target.with_suffix(".html").write_text(

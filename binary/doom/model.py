@@ -7,6 +7,7 @@ from random import Random
 from .features import Encoder
 from .atlas import Atlas
 from .mapped import MappedNavigator
+from .wayfinder import Wayfinder
 from .experience import AdaptiveNavigator, Experience
 from .navigation import Navigator, Route
 from .stream import packets
@@ -125,7 +126,7 @@ def slow_forecasts(episodes, ids):
 
 class Model:
     def __init__(self, tree, actions, edges, options, stats, slow, route=None, lessons=None,
-                 atlas=None):
+                 atlas=None, guide=None):
         self.tree, self.actions, self.edges = tree, actions, edges
         self.options, self.stats = options, stats
         self.ids = {a: i for i, a in enumerate(actions)}
@@ -134,6 +135,7 @@ class Model:
         self.route = route
         self.lessons = lessons
         self.atlas = atlas
+        self.guide = guide
 
     @classmethod
     def fit(cls, episodes, options, merge=False):
@@ -188,19 +190,28 @@ class Model:
             if self.lessons is None:
                 raise ValueError("Spatial memory requires a trained player")
             data.update(format="hangar-4", atlas=self.atlas.to_dict())
+        if self.guide is not None:
+            if self.atlas is None:
+                raise ValueError("Guide needs spatial training")
+            data.update(format="hangar-5", guide=self.guide.to_dict())
         return data
 
     @classmethod
     def from_dict(cls, data):
-        if data["format"] not in ("hangar-1", "hangar-2", "hangar-3", "hangar-4"):
+        if data["format"] not in ("hangar-1", "hangar-2", "hangar-3", "hangar-4", "hangar-5"):
             raise ValueError("Unsupported checkpoint")
+        guide = None
+        if data["format"] == "hangar-5":
+            from .guide143 import Guide
+            guide = Guide(**data["guide"])
         return cls(Tree.from_dict(data["tree"]), [tuple(a) for a in data["actions"]],
                    {(s, a): Counter(c) for s, a, c in data["edges"]},
                    data["options"], data["stats"],
                    {(s, a): v for s, a, v in data["slow"]},
                    Route(**data["route"]) if data["format"] != "hangar-1" else None,
-                   Experience(**data["lessons"]) if data["format"] in ("hangar-3", "hangar-4") else None,
-                   Atlas(**data["atlas"]) if data["format"] == "hangar-4" else None)
+                   Experience(**data["lessons"]) if data["format"] in ("hangar-3", "hangar-4", "hangar-5") else None,
+                   Atlas(**data["atlas"]) if data["format"] in ("hangar-4", "hangar-5") else None,
+                   guide)
 
 
 def bit_count(hist, bit):
@@ -250,7 +261,9 @@ class Controller:
         self.navigator = None
         if (mode == "model" and model is not None and model.route is not None
                 and self.encoder.slow and self.encoder.vision == "grid"):
-            if model.atlas is not None:
+            if model.guide is not None:
+                self.navigator = Wayfinder(model.route, model.lessons, model.guide)
+            elif model.atlas is not None:
                 self.navigator = MappedNavigator(model.route, model.lessons, model.atlas)
             else:
                 self.navigator = (Navigator(model.route) if model.lessons is None
@@ -268,7 +281,7 @@ class Controller:
             self.navigator.observe(obs[0], previous)
         row = self.encoder.push(*obs, previous)
         self.last_row = row
-        if isinstance(self.navigator, AdaptiveNavigator):
+        if isinstance(self.navigator, (AdaptiveNavigator, Wayfinder)):
             self.navigator.sense(obs[0], row)
         view = view_key(self.encoder)
         self.previous = previous
@@ -374,6 +387,22 @@ class Controller:
 
 def caption(action, trace):
     name = " + ".join(action) or "WAIT"
+    if trace["policy"] == "reference":
+        if trace.get("gate"):
+            return f"Keeping the demonstrated controls at the branch. {name}."
+        return f"Following the demonstration. {name}."
+    if trace["policy"] == "rejoin":
+        return f"Recovered the route near decision {trace['route_step']+1}. {name}."
+    if trace.get("gate") and trace["policy"] == "intervention":
+        return f"Changing course after paired practice. {name}."
+    if trace.get("navigation") == "orient":
+        return f"Correcting my starting direction. {name}."
+    if trace.get("navigation") == "projection":
+        return f"Steering toward the next estimated crossing. {name}."
+    if trace.get("navigation") == "escape":
+        return f"Breaking out of a repeated area. {name}."
+    if trace["policy"] == "intervention" and "gain" not in trace:
+        return f"Completing the tested change. {name}."
     if trace["policy"] == "winning_path":
         return f"Following a successful practice route. {name}."
     if trace["policy"] == "waypoint":

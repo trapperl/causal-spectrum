@@ -17,13 +17,30 @@ def render(events, *, title="Hangar", outcome="") -> str:
                 or type(loop) is not bool or type(escape) is not bool or not isinstance(policy, str)):
             raise ValueError(f"Invalid map event at decision {step}")
         index = policies.setdefault(policy, len(policies))
-        rows.append((x, y, heading, node, loop + 2 * escape, goal, known, index))
+        row = (x, y, heading, node, loop + 2 * escape, goal, known, index)
+        if "kind" in event:
+            kind, possible = event["kind"], event["possible"]
+            confident, changed = event["confident"], event["changed"]
+            if (kind not in ("unknown", "room", "doorway", "corridor") or
+                    type(possible) is not int or not 0 <= possible <= 4 or
+                    type(confident) is not bool or type(changed) is not bool):
+                raise ValueError(f"Invalid region estimate at decision {step}")
+            row += (kind, possible, confident, changed)
+        if rows and len(row) != len(rows[0]):
+            raise ValueError("Inconsistent map format")
+        rows.append(row)
     if not rows:
         raise ValueError("Expected at least one decision")
     data = json.dumps([title, outcome, list(policies), rows], separators=(",", ":"))
     # Keep even a literal closing script tag in the data inert. The viewer uses
     # textContent for all labels, including the caller-supplied title and policy.
-    return _HTML.replace("/*DATA*/", data.replace("<", r"\u003c"))
+    html = _HTML
+    if len(rows[0]) > 8:
+        html = (html.replace(">Node<", ">Region<").replace(">Matches<", ">Revisits<")
+                .replace(">Correction<", ">Revisit<")
+                .replace("Dashed lines show corrections when it recognizes a place.",
+                         "Gold marks a return to a region. Region types are estimates."))
+    return html.replace("/*DATA*/", data.replace("<", r"\u003c"))
 
 
 _HTML = r"""<!doctype html>
@@ -137,6 +154,7 @@ Causal Spectrum · Learned map
   </select>
  </div>
 </div>
+<p id="location" hidden></p>
 <p>The model estimates its route as it plays. Its position can drift, and similar views can lead to false matches.
 Dashed lines show corrections when it recognizes a place. The map fits the places seen so far.</p>
 </main>
@@ -163,6 +181,13 @@ function resize() {
 
 function draw() {
   const here = rows[step - 1], [x, y, angle, node, flags, goal, known, policy] = here;
+  if (here.length > 8) {
+    const [, , , , , , , , kind, possible, confident, changed] = here;
+    el("location").hidden = false;
+    el("location").textContent = "Region estimate · " + kind + "   /   " +
+      possible + (possible === 1 ? " possible route position" : " possible route positions") +
+      (confident ? " · confident" : " · uncertain") + (changed ? " · map changed the move" : "");
+  }
   let left = x, right = x, top = y, bottom = y, loops = 0, escapes = 0;
   const nodes = new Map();
   // Rebuild from just this prefix, including bounds. Seeking back forgets later places.

@@ -31,6 +31,16 @@ class MapViewerTests(unittest.TestCase):
             [-17, 0, 255, 0, 1, -1, 2, 1],
             [-17, 0, 255, 0, 3, -1, 2, 0]]])
 
+    def test_region_timeline_carries_uncertainty_and_distinguishes_revisits(self):
+        sample = event(kind="doorway", possible=2, confident=False, changed=True)
+        html = render([sample])
+        self.assertEqual(data(html)[-1][0][8:], ["doorway", 2, False, True])
+        self.assertIn(">Revisits<", html)
+        self.assertNotIn(">Correction<", html)
+        for rows in ([sample, event(2)], [dict(sample, possible=5)], [dict(sample, changed=1)]):
+            with self.assertRaises(ValueError):
+                render(rows)
+
     def test_labels_are_text(self):
         attack = '</script><script>alert("injected")</script>\u2028<&'
         html = render([event(policy=attack)], title=attack, outcome=attack)
