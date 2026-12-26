@@ -1,11 +1,15 @@
 """Equipment checks for the recorder. Set DOOM_IWAD to also check the original Hangar level."""
 import os
+from importlib.util import find_spec
 from pathlib import Path
 import tempfile
 import time
 import unittest
 
-import record as R
+if __package__:
+    from . import record as R
+else:
+    import record as R
 
 
 class Files(unittest.TestCase):
@@ -56,6 +60,7 @@ class Files(unittest.TestCase):
             self.assertEqual(R.ending(Fake(*given)), want)
 
 
+@unittest.skipUnless(find_spec("vizdoom"), "ViZDoom is required for a live recording")
 class Live(unittest.TestCase):
     iwad = None
 

@@ -2,3 +2,14 @@ __pycache__/
 *.py[cod]
 /runs/
 /.venv/
+
+# Never commit local game assets or lossless experience recordings.
+*.[wW][aA][dD]
+*.av.gz
+*.av.part
+/.venv-hangar/
+/doom-env/
+*.stream
+*.outcome
+*.av.jsonl
+*.av.partial

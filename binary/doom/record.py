@@ -12,8 +12,6 @@ import random
 import struct
 import zlib
 
-import vizdoom as vzd
-
 TICS = 4                                     # one decision, about 114 ms at 35 tics per second
 WIDTH, HEIGHT, RATE = 320, 240, 22050
 SAMPLES = RATE * TICS // 35                  # stereo pairs per decision
@@ -37,14 +35,17 @@ def identify(path):
 
 def open_game(iwad=None, level="E1M1", skill=1, seed=1, minutes=10):
     """Open an original campaign level. Without a game file, open an arena for equipment checks only."""
+    if iwad:
+        name, digest = identify(iwad)
+        if not name:
+            raise SystemExit("This is not a recognized original Doom game file. Nothing was started.")
+    import vizdoom as vzd
+
     game = vzd.DoomGame()
     scenarios = Path(vzd.scenarios_path)
     game.load_config(str(scenarios / "doom.cfg"))
     info = {"engine": vzd.__version__, "skill": skill, "seed": seed, "tics": TICS}
     if iwad:
-        name, digest = identify(iwad)
-        if not name:
-            raise SystemExit("This is not a recognized original Doom game file. Nothing was started.")
         game.set_doom_game_path(str(Path(iwad).resolve()))
         game.set_doom_map(level)
         info.update(campaign=True, game=name, sha256=digest, level=level)
