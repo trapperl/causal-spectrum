@@ -1,6 +1,6 @@
 # Causal Spectrum · CPU experiments 096–100
 
-**[148 · How much does one training sketch influence a drawing?](INFLUENCE148.md)** · Replace one of eight examples at a time, holding the random numbers fixed. Compare 25,600 redraws with predictions that hold earlier dots fixed. The main test counts changes only where the ink count stays the same. [Design review](../desk/148.md).
+**[148 results · Which sketches influenced a drawing?](../results/148-influence/report.md)** · Across 25,600 redraws, the locally closer example had more influence in 61.5% of decisive comparisons. There were 2,374 ties among 6,259 comparisons. The effect held for all ten animals even with earlier dots fixed. This traces local influence but leaves copied parts and transfer to new locations open. [See the changes](../results/148-influence/changes.png) · [Method](INFLUENCE148.md) · [Review](../desk/astra.md).
 
 **[147 results · How closely did the model follow its examples?](../results/147-copies/report.md)** · All 9,600 drawings replayed exactly. With eight examples the local model was closer to its training sketches by 6.6 overlap points after human calibration. None of the 800 reached 50% overlap, even after a one-dot shift. All 404 recognized drawings retained credit. Reuse of fragments remains open. [Method](COPIES147.md) · [Review](../desk/astra.md).
 
