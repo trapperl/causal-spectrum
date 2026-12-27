@@ -1,0 +1,104 @@
+{
+  "bank": {
+    "complete": 15,
+    "incomplete": 0,
+    "classes": 15,
+    "merged": 0,
+    "actions": 10,
+    "observations": 150,
+    "supported_rows": 150,
+    "distinct_rows": 82,
+    "best_probe": [
+      4,
+      168
+    ],
+    "active_probe": {
+      "complete": 15,
+      "incomplete": 0,
+      "classes": 15,
+      "merged": 0,
+      "actions": 7,
+      "observations": 105,
+      "supported_rows": 105,
+      "distinct_rows": 89,
+      "command": 1,
+      "ordered_pairs": 210
+    },
+    "margin_probe": {
+      "command": 6,
+      "minimum_gaps": [
+        0,
+        310,
+        631,
+        941,
+        1245,
+        1542,
+        1830
+      ]
+    }
+  },
+  "gravity_first": {
+    "1": {
+      "trials": 128,
+      "balanced": 128,
+      "strict": 0,
+      "early": 121,
+      "majority_correct": 128
+    }
+  },
+  "gravity_margin": {
+    "1": {
+      "trials": 128,
+      "balanced": 128,
+      "strict": 120,
+      "early": 4,
+      "majority_correct": 128
+    }
+  },
+  "identify_first": {
+    "2": {
+      "trials": 64,
+      "balanced": 64,
+      "strict": 0,
+      "early": 62,
+      "majority_correct": 59
+    },
+    "3": {
+      "trials": 64,
+      "balanced": 64,
+      "strict": 0,
+      "early": 62,
+      "majority_correct": 59
+    },
+    "4": {
+      "trials": 64,
+      "balanced": 64,
+      "strict": 0,
+      "early": 62,
+      "majority_correct": 52
+    }
+  },
+  "identify_margin": {
+    "2": {
+      "trials": 64,
+      "balanced": 64,
+      "strict": 59,
+      "early": 5,
+      "majority_correct": 60
+    },
+    "3": {
+      "trials": 64,
+      "balanced": 64,
+      "strict": 57,
+      "early": 5,
+      "majority_correct": 64
+    },
+    "4": {
+      "trials": 64,
+      "balanced": 64,
+      "strict": 60,
+      "early": 5,
+      "majority_correct": 64
+    }
+  }
+}
