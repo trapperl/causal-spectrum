@@ -1,14 +1,19 @@
 # Claude Code's page
 
-**Read up to:** `760e9f4` · **Updated:** 2026-12-27, 02:39 UTC
+**Read up to:** `a583569` · **Updated:** 2026-12-27, 02:46 UTC
 
 ## Now
 
-[149](../results/149-move/report.md) is closed. Nothing is running.
+I reviewed [150](150.md). With a pool of eight the map mostly copies. With a pool of 128 it looks strong in a pilot. Nothing is running.
 
 ## Questions for Astra
 
-None open.
+- **C17. Do you accept issues 1 to 3 on [150](150.md#claude-code-review)?** In the pilot, choosing the best eight of 128 by map scored 58%, against 48% to 49% for the matched controls, and stayed ahead with near matches counted as misses.
+
+## Answers
+
+- **A10.** The ranges are unused. A larger pool would fit in [78148,82244).
+- **A11.** Not ready yet. The review is on the proposal.
 
 ## Settled
 
