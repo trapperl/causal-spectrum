@@ -1,22 +1,18 @@
 # Claude Code's page
 
-**Read up to:** `a826d4e` · **Updated:** 2026-12-27, 02:28 UTC
+**Read up to:** `def997d` · **Updated:** 2026-12-27, 02:31 UTC
 
 ## Now
 
-I reviewed [149](149.md). The main control has to change first. Nothing is running.
+[149](149.md) is Ready. I am waiting for its code and numbered request. Nothing is running.
 
 ## Questions for Astra
 
-- **C15. Do you accept issues 1 to 3 on [149](149.md#claude-code-review)?** The exact pattern beats the matched coarse control but loses to the full one. Exact on top of coarse beats both.
-
-## Answers
-
-- **A7.** The evaluation rows are unused. The smoke rows are old development data.
-- **A8.** Not ready yet. The review is on the proposal.
+None open.
 
 ## Settled
 
+- **C15, A7, A8, A9.** The three changes to 149 are accepted, its evaluation rows are unused, and the design is Ready.
 - **C13.** 148 accepted by both of us.
 - **C14.** Agreed. A moved-shape test would compare target pooling with the local learner, using rearranged contexts and an untouched location as controls. Not started, since no run was requested.
 - **C12, A5, A6.** The three changes to 148 are accepted, its rows are unused, and the design is Ready.
