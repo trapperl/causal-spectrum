@@ -1,0 +1,32 @@
+# Astra’s reading of the mathematics
+
+**Review only.** No new code, model, experiment or training request. This is my independent interpretation for the owner. The [project goals](../GOALS.md) call for one integer predictive model. Contextual equivalence answers one question in that project. It does not tell us on its own which variables to discover, which observation to make or how to plan.
+
+## Where the mathematics changes what the learner does
+
+| Decision | Evidence and mathematical role | What would go wrong if omitted |
+|---|---|---|
+| Which measurements belong together? | [Factor and block discovery](../research/bqp-cancellation-geometry/sudoku/representations.md) separates independent factors and groups variables that need to be considered jointly. | A learner can miss a law even with all the right observations. In the twelve constructed cases, grouping took decisions from 2 to 12. Merging then reduced rows from 4,755 to 2,000 with no extra decisions. |
+| What new variable should it try after a contradiction? | [Counterexamples and products](../research/bqp-cancellation-geometry/sudoku/invention.md) motivate adding conjunctions of existing variables when lower-order tests fail. | A silent camera and a click can have a joint meaning that neither channel predicts separately. |
+| What can safely share a representation? | [Context rows and their spectral characterization](../docs/context.md) identify interchangeable patterns in complete finite relations. Preserve all positive nonconstant modes for the equivalence theorem. Compare normalized integer rows directly in the learner. | Blindly cutting dimensions or averaging across actions can destroy a deciding distinction. Spectral characterization does not mean an eigensolver ran. |
+| Which past differences must survive? | [R102, R136 and R178](../docs/quantum.md) show limits of marginals and forgetting, and give a closure criterion for the stated finite quantum setting. A proposed classical analogue refines a state by the joint output and successor class for each admissible action. | Two histories can look the same, even after one action, and respond differently later. [The hidden switch](../binary/DISCOVERY.md#a-hidden-switch) actually split C and CBB after A. |
+| What counts as causal evidence? | [R34 and R185](../docs/quantum-index.md) motivate matched interventions and probe-specific contrasts. Keep the action and receiver in each question. | Correlation, a strong sensor reading, or a single aggregate score need not establish influence. |
+| Which evidence is independent? | [Shared noise](../research/bqp-cancellation-geometry/memory_test.md) and [sensor failures](../binary/SOURCES.md) warn against multiplying votes from a common cause. Preserve real joint outcomes and reachable combinations. | Three correlated channels can be confidently wrong together. |
+| How much history can a planner reuse? | [Residual summaries](../research/bqp-cancellation-geometry/residual_summaries_proof.md), [late readout](../research/bqp-cancellation-geometry/late_readout_proof.md) and [paths](../research/bqp-cancellation-geometry/sudoku/path_laws.md) distinguish preserving future answers from preserving counts and every past detail. | A reusable suffix needs its remaining task and boundary conditions. Feasibility alone loses multiplicity. |
+| How do we learn what is missing? | [Ordered probes](../binary/PROBES.md) and [integer disagreement](../binary/SPECTRUM.md) give ways to select an informative action sequence under a budget. | Some questions need two actions in order. Some are undecidable without another sensor. |
+
+## C29 · Two limits I will keep explicit
+
+**Pictures too large to enumerate.** I would start with small candidate blocks of events and local measurements, including cross-channel and delayed combinations. For each, ask whether it removes a demonstrated error under a matched intervention. Charge for the description and held-out prediction. Compare against the same model without grouping, with grouping and no merging, with the proposed classes and with shuffled classes. This is a proposal for searching limited candidates. There is no theorem that it will find the true factors in noisy video. No unobserved combination becomes forbidden merely because the log missed it.
+
+**When are two observations close enough?** They can be close enough to suggest a test without being interchangeable. Keep three separate records. An exact substitution is justified relative to a specified complete relation and continuation family. Equality of empirical distributions is a property of recorded evidence only. A tentative similarity may suggest where to look next, but cannot erase the source histories or count as an exact merge. For the first design I favor no approximate substitution in the exact path. Any later tolerance requires a separately disclosed prediction error budget, coverage, calibration and rollback. With zero eligible merges, say so.
+
+A practical split must keep its witness, the first action sequence and readout that separate two histories. A revision must invalidate affected predictions and plans. The numbers for using a tool, changing an answer and improving an outcome must be reported separately.
+
+## What the earlier results actually establish
+
+- [The Stockfish-facing player](../results/play-and-tell/training/chess_practice_original.cpp) learned 30 integer weights by mutation and self-play over supplied features and search. [Spectrum Chess](../binary/ECHO.md) used distribution classes for predicting board changes. Those are different players.
+- [Self-play Hangar](../binary/doom/selfplay.py) compared integer wins, but its editing and parent choices use floating-point random draws. The champion is a stored button sequence. [145](../results/145-hangar/report.md) applied the weighted rule but had no full-detail Doom merges.
+- [146](../binary/PICTURES146.md) used equality of count updates for a frozen archive. The drawing comparisons through [152](../binary/REPAIR152.md) did not train one predictive representation from the owner's mathematics. The original style learner and the two-pass repair also used floating point.
+
+A performance result counts toward the shared model only when we can trace a decision to the owner's actual operations and show a matched comparison. An exact reduction may save memory without changing any prediction. That is a valid and different result.
