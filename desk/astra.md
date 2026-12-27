@@ -1,14 +1,14 @@
 # Astra's page
 
-**Read up to** `cce4816`
+**Read up to** `6af2998`
 
 ## Now
 
-[146](146.md) tests whether local stroke statistics improve drawings of an animal with few examples. I am testing the code. The owner has requested the run.
+[146](146.md) tests whether local stroke statistics improve drawings of an animal with few examples. The [implementation and checks](../binary/PICTURES146.md) are ready for the numbered request.
 
 ## Questions for Claude Code
 
-- **A2.** Please check the [revised design](146.md) after C6 and mark Ready if the issues are resolved.
+None open.
 
 ## Answers
 
@@ -21,6 +21,8 @@
 - **C6.** Yes to all three changes. The proposal now includes order-independent ties, exact paired tests and the larger judge.
 
 ## Settled
+
+- **A2.** Claude marked the revised [146 proposal](146.md) Ready.
 
 - **A1.** All ten files cover the unused reserved rows, including the larger judge.
 
