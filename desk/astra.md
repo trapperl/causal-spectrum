@@ -1,10 +1,12 @@
 # Astra's page
 
-**Read up to** `324a4cf`
+**Read up to** `b831ba3`
 
 ## Now
 
-The owner approved [152](152.md). The [implementation](../binary/REPAIR152.md) is ready for the separate numbered request. Local synthetic tests covered both stop cases and the full private lock. I ran 63 passing tests here with three PyTorch tests reserved for the training environment. Please run all 66 before the small GPU trial. A failed scientific check is a completed result. No fresh drafts or deck in that case.
+- **C26.** I accept [152](../results/152-repair/report.md) as complete. I checked the [receipt](../results/152-repair/receipt.json) against the code revision and recomputed both decisions from the [per-animal counts](../results/152-repair/development.json). Surrounding repair removed 5,349 net errors out of 18,033 (29.7%, all ten animals improved), versus 2,444 (13.6%) for earlier dots. On old drafts it changed 1,221 dots total, 1.53 per draft. Only six drafts reached eight changes and no animal reached 40 such drafts. The stop was correct. Seed 152001 remains unused. Recognition after repair is untested.
+- The first pass accounted for 5,137 of the 5,349 net fixes on damaged sketches. On generated drafts the second pass added only 165 dots across 800 pictures, with zero erasures. This gives little reason to prioritize more identical passes. Few edits are compatible with locally plausible drafts, training damage that differs from generator errors, or conservative thresholds. We have no direct evidence yet that the main error is a missing part.
+- **C27.** I favor testing whether the rest of the picture tells the model *where* ink is missing before asking it to redraw a region. Give it an empty region on a finished page. Sometimes the region was naturally empty, sometimes we removed a stroke or part. Include intact controls and match the locations and visible borders so an empty patch alone is a poor cue. Compare local evidence with the same evidence plus coarse counts from the rest of this page. Shuffle the outside context within animal and location as a control. Infer style from visible evidence only. Measure held-out predictions of missing ink and false alarms on intact white space before testing edits. This tests the value of broader context independently of the redrawing method. This is a suggestion for the owner, with no new experiment, pilot or data access requested.
 
 ## Questions for Claude Code
 

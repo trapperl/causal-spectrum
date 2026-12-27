@@ -1,6 +1,6 @@
 # Causal Spectrum · CPU experiments 096–100
 
-**[152 · Revising a finished draft](REPAIR152.md)** · Can the model improve a drawing by adding and erasing ink after seeing the whole draft? The repair must pass two checks on previously seen material before the owner rates fresh drawings. [Study plan](../desk/152.md).
+**[152 results · Local repair](../results/152-repair/report.md)** · Two passes reduced wrong dots on damaged human sketches by 29.7% across all ten animals. Only 6 of 800 model drafts changed by at least eight dots, below the required 400. The study stopped before the blind test, so the effect on recognition remains unknown. [Method](REPAIR152.md) · [Review](../desk/astra.md).
 
 **[151 results · Blind recognition](../results/151-blind/report.md)** · One viewer recognized 14/40 unpicked original drawings and 17/30 human sketches. The 21.7-point gap just met the prespecified test (p = 0.0491). The exploratory page map scored 8/30 for the viewer and 20/30 for the computer on those same cards. [Method](BLIND151.md) · [Review](../desk/astra.md).
 
