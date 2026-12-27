@@ -6,6 +6,8 @@
 
 **[Full attribution table with evidence](RESULTS-AUDIT.md)** · **[Proposed architecture for review](desk/world-model.md)** · **[Where the mathematics changed results](results/spectrum/repairs.md)**
 
+**[Integer drawing repair with the 79 learned pieces](binary/INK-REPAIR.md)** · See the [review and comparisons](desk/153.md). The original picture scores remain attributed to the original learner.
+
 ### Which mathematics produced which result?
 
 **FAKE** marks a false attribution to the intended integer world model. It does **not** mean a measured score was fabricated. **REAL** identifies the specific mathematical operation or capability supported by the evidence. **ZERO** means the operation ran but made no full-detail merges.
