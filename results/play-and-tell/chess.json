@@ -1,0 +1,179 @@
+{
+ "player": {
+  "look_ahead": 4,
+  "training_look_ahead": 2,
+  "training_seconds": 903,
+  "training_games": 488448,
+  "rounds": 72,
+  "champions": 18
+ },
+ "stockfish": {
+  "version": "19",
+  "ms_per_move": 50,
+  "openings": {
+   "skill and 1320": [
+    0,
+    63
+   ],
+   "1400 to 1700": [
+    64,
+    127
+   ]
+  },
+  "settings": {
+   "skill 0": {
+    "wins": 103,
+    "draws": 4,
+    "losses": 21,
+    "plies": 9344,
+    "endings": {
+     "checkmate": 124,
+     "fifty-move rule": 3,
+     "threefold repetition": 1
+    }
+   },
+   "skill 3": {
+    "wins": 21,
+    "draws": 3,
+    "losses": 104,
+    "plies": 12879,
+    "endings": {
+     "checkmate": 125,
+     "threefold repetition": 1,
+     "fifty-move rule": 2
+    }
+   },
+   "skill 5": {
+    "wins": 13,
+    "draws": 3,
+    "losses": 112,
+    "plies": 11693,
+    "endings": {
+     "checkmate": 125,
+     "fifty-move rule": 2,
+     "threefold repetition": 1
+    }
+   },
+   "rated 1320": {
+    "wins": 103,
+    "draws": 1,
+    "losses": 24,
+    "plies": 9166,
+    "endings": {
+     "checkmate": 127,
+     "threefold repetition": 1
+    }
+   },
+   "rated 1400": {
+    "wins": 96,
+    "draws": 3,
+    "losses": 29,
+    "plies": 9790,
+    "replies": 4302,
+    "foreseen": 1077,
+    "endings": {
+     "checkmate": 125,
+     "threefold repetition": 2,
+     "stalemate": 1
+    }
+   },
+   "rated 1500": {
+    "wins": 78,
+    "draws": 5,
+    "losses": 45,
+    "plies": 12190,
+    "replies": 5511,
+    "foreseen": 1550,
+    "endings": {
+     "checkmate": 123,
+     "insufficient material": 1,
+     "threefold repetition": 1,
+     "stalemate": 1,
+     "fifty-move rule": 2
+    }
+   },
+   "rated 1600": {
+    "wins": 53,
+    "draws": 1,
+    "losses": 74,
+    "plies": 11007,
+    "replies": 4933,
+    "foreseen": 1408,
+    "endings": {
+     "checkmate": 127,
+     "threefold repetition": 1
+    }
+   },
+   "rated 1700": {
+    "wins": 38,
+    "draws": 2,
+    "losses": 88,
+    "plies": 11196,
+    "replies": 5035,
+    "foreseen": 1376,
+    "endings": {
+     "checkmate": 126,
+     "fifty-move rule": 1,
+     "insufficient material": 1
+    }
+   }
+  },
+  "even_rating": 1572,
+  "even_95": [
+   1543,
+   1599
+  ]
+ },
+ "published_players": {
+  "watch": {
+   "opponent": "watch",
+   "wins": 250,
+   "draws": 4,
+   "losses": 2,
+   "endings": {
+    "checkmate": 252,
+    "threefold repetition": 3,
+    "insufficient material": 1
+   },
+   "points": 252,
+   "games": 256
+  },
+  "greedy": {
+   "opponent": "greedy",
+   "wins": 254,
+   "draws": 2,
+   "losses": 0,
+   "endings": {
+    "checkmate": 254,
+    "threefold repetition": 2
+   },
+   "points": 255,
+   "games": 256
+  },
+  "practice": {
+   "opponent": "practice",
+   "wins": 249,
+   "draws": 6,
+   "losses": 1,
+   "endings": {
+    "checkmate": 250,
+    "threefold repetition": 6
+   },
+   "points": 252,
+   "games": 256
+  },
+  "spectrum": {
+   "opponent": "spectrum",
+   "wins": 251,
+   "draws": 4,
+   "losses": 1,
+   "endings": {
+    "checkmate": 252,
+    "threefold repetition": 3,
+    "fifty-move rule": 1
+   },
+   "points": 253,
+   "games": 256
+  }
+ }
+}

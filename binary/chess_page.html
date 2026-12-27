@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Watch it play chess</title>
+<style>
+:root{--bg:#14181c;--ink:#eef1ee;--dim:#9aa8a6;--line:#2b343a;--hot:#e8b04a;--l:#d9d3c0;--d:#6f8a7a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+main{max-width:1060px;margin:auto;padding:20px 16px;display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:28px}
+h1{font-size:1.35rem;margin:0 0 4px;grid-column:1/-1}h1 small{display:block;font-size:.95rem;font-weight:400;color:var(--dim)}
+#board{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;border-radius:6px;overflow:hidden}
+#board div{display:grid;place-items:center;font-size:min(9.5vw,54px);line-height:1;font-family:"DejaVu Sans","Segoe UI Symbol","Noto Sans Symbols2",sans-serif}
+.L{background:var(--l)}.D{background:var(--d)}.on{box-shadow:inset 0 0 0 5px var(--hot)}
+.w{color:#fff;-webkit-text-stroke:1.5px #1b1f22;paint-order:stroke fill}.b{color:#15181a}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+button,select{max-width:100%;font:inherit;background:#20272d;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px 14px;cursor:pointer}
+button:hover{border-color:var(--hot)}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+#go{background:var(--hot);color:#1a1405;border-color:var(--hot);font-weight:600;min-width:84px}input[type=range]{width:100%;accent-color:var(--hot);margin-top:12px}
+#who{color:var(--dim)}#mv{font-size:1.7rem;font-weight:650;margin:2px 0 10px}
+#say p{margin:0 0 10px}#say .doing{font-size:1.2rem;font-weight:600}#say .other,#say .feeling{color:var(--dim)}
+#say .bad::after{content:" (wording slip)";color:var(--hot);font-size:.85em}
+#end{margin-top:14px;font-weight:600;color:var(--hot)}label{color:var(--dim)}
+@media(max-width:800px){main{grid-template-columns:1fr;gap:16px}}
+</style><main><h1>Our self-taught player against Stockfish<small>It learned by playing itself, starting with only the rules. It learned to describe its thinking from example sentences.</small></h1>
+<section><div id="board" aria-label="Chess board"></div><input id="at" type="range" min="0" value="0" aria-label="Move">
+<div class="bar"><button id="go">Play</button><button id="back">Back</button><button id="next">Next</button><button id="voice" aria-pressed="false">Voice off</button><label>Speed <select id="speed"><option value="5200">Slow</option><option value="3000" selected>Normal</option><option value="1100">Fast</option></select></label></div></section>
+<section><select id="game" aria-label="Game"></select><div id="who" style="margin-top:16px"></div><div id="mv"></div><div id="say"></div><div id="end"></div></section></main>
+<script>
+const G=/*GAMES*/[],$=i=>document.getElementById(i),S=[4,2,3,5,6,3,2,4],start=[...S,...Array(8).fill(1),...Array(32).fill(0),...Array(8).fill(-1),...S.map(x=>-x)],P=" ♟♞♝♜♛♚";
+let g=0,n=0,timer=null,voice=false;
+G.forEach((x,i)=>{const o=document.createElement("option"),r=x.winner===x.side?"our player wins":x.winner?"Stockfish wins":"draw";o.value=i;o.textContent=`Game ${i+1}: Stockfish skill ${x.skill}, we play ${x.side>0?"White":"Black"} (${r})`;$("game").append(o)});
+function draw(){const x=G[g],p=n?x.plies[n-1]:null,b=p?p.board:start,B=$("board");B.replaceChildren();
+ for(let r=0;r<8;r++)for(let c=0;c<8;c++){const y=x.side>0?7-r:r,f=x.side>0?c:7-c,i=8*y+f,d=document.createElement("div");d.className=((y+f)%2?"L":"D")+(p&&(i===p.from||i===p.to)?" on":"")+(b[i]>0?" w":b[i]<0?" b":"");d.textContent=b[i]?P[Math.abs(b[i])]+"\uFE0E":"";B.append(d)}
+ $("at").max=x.plies.length;$("at").value=n;const mine=p&&p.say;
+ $("who").textContent=p?`Move ${Math.ceil(n/2)} · ${mine?"Our player":"Stockfish"}`:"Press Play to start";$("mv").textContent=p?p.san:"";
+ if(!p||mine||n===1){$("say").replaceChildren();if(mine)for(const [k,t,ok] of p.say){const e=document.createElement("p");e.className=k+(ok?"":" bad");e.textContent=t;$("say").append(e)}}
+ $("end").textContent=n===x.plies.length?(x.winner===x.side?"Our player wins":x.winner?"Stockfish wins":"Draw")+" by "+x.reason+".":""}
+function stop(){clearTimeout(timer);timer=null;$("go").textContent="Play";window.speechSynthesis&&speechSynthesis.cancel()}
+function step(){if(n>=G[g].plies.length)return stop();n++;draw();const p=G[g].plies[n-1],wait=p.say?+$("speed").value:Math.min(1200,$("speed").value/2);
+ if(voice&&p.say&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(p.say.filter(s=>s[0]==="doing"||s[0]==="next").map(s=>s[1]).join(" "));let done=false;const on=()=>{if(!done&&timer!==null){done=true;clearTimeout(timer);timer=setTimeout(step,400)}};u.onend=on;speechSynthesis.speak(u);timer=setTimeout(on,15000)}
+ else timer=setTimeout(step,wait)}
+$("go").onclick=()=>{if(timer!==null)return stop();if(n>=G[g].plies.length)n=0;$("go").textContent="Pause";timer=0;step()};
+$("next").onclick=()=>{stop();n=Math.min(n+1,G[g].plies.length);draw()};$("back").onclick=()=>{stop();n=Math.max(0,n-1);draw()};
+$("at").oninput=e=>{stop();n=+e.target.value;draw()};$("game").onchange=e=>{stop();g=+e.target.value;n=0;draw()};
+$("voice").onclick=()=>{voice=!voice;$("voice").textContent=voice?"Voice on":"Voice off";$("voice").setAttribute("aria-pressed",voice)};draw();
+</script></html>

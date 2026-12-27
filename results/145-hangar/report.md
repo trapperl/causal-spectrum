@@ -16,7 +16,7 @@
 
 ## Predictions in Doom
 
-40 fresh starts, with both alternatives played at ten decision points. This gave 311 usable pairs. Errors are average absolute differences in sensor bytes, from 0 to 255. Lower is better.
+40 fresh starts, with both alternatives played at ten decision points. This gave 311 usable pairs. In 39 of them a game ended before the next reading, so the effect of the action is scored on 272. Errors are average absolute differences in sensor bytes, from 0 to 255. Lower is better.
 
 | Learner | Effect of the action | Next picture | Next sound | Exit by 538, root mean squared error |
 |---|---:|---:|---:|---:|
