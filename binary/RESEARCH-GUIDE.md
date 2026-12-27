@@ -1,5 +1,7 @@
 # How the parts work, and what they share
 
+**Historical methods.** See the [later replacement studies](../results/spectrum/repairs.md) for the revised code and its separate scores. The links to route search here point to the original version.
+
 **Scope correction.** These are separate systems. The [project comparison](../README.md#which-mathematics-produced-which-result) identifies the mathematics and arithmetic behind each headline result. In particular, the previous description of Doom self-play as entirely integer was incorrect.
 
 This guide covers the drawing, letter, chess, words and Doom self-play code in one place. It gives the rules exactly as the code uses them. Results are in [pictures](../results/pictures/report.md), [chess and words](../results/play-and-tell/report.md), [Doom self-play](../results/hangar-selfplay/report.md) and [145](../results/145-hangar/report.md).
@@ -16,7 +18,7 @@ This guide covers the drawing, letter, chess, words and Doom self-play code in o
 | Animal photos, drawing | Which larger patches appear where and side by side | The same file | Nothing |
 | Chess | 30 whole numbers | [chess_practice.cpp](chess_practice.cpp) | Nothing |
 | Words | Counts of facts with sentences | [words.py](words.py) | **Chess and Doom commentary share one memory** |
-| Doom route | A list of button choices | [selfplay.py](doom/selfplay.py) | Nothing |
+| Doom route | A list of button choices | [selfplay.py](https://github.com/trapperl/causal-spectrum/blob/077e2c53c609987e965bafd14559407ab47f567d/binary/doom/selfplay.py) | Nothing |
 | Doom 145 and the cart | Counts of outcomes by history and action | [consequence145.py](consequence145.py) | Same code, separate memories |
 
 - **Shared code, separate memories:** letters with sketches, and Doom 145 with the cart.
@@ -99,12 +101,12 @@ The word with the highest lift names v if it is at least 300. A fact with at lea
 
 ### Doom
 
-- **Self-play:** one to three edits to the button list, judged only by wins on new starts. Weaker lists are dropped in stages, and the leader must beat the champion on further new starts. See [selfplay.py](doom/selfplay.py).
+- **Self-play:** one to three edits to the button list, judged only by wins on new starts. Weaker lists are dropped in stages, and the leader must beat the champion on further new starts. See [selfplay.py](https://github.com/trapperl/causal-spectrum/blob/077e2c53c609987e965bafd14559407ab47f567d/binary/doom/selfplay.py).
 - **144 and 145:** [sensory landmarks and corrections](doom/HANGAR144.md) and [action consequences](CONSEQUENCES145.md).
 
 ### Where decimals are used
 
-The chess engine described here and the words learner use integer learning. **The Hangar route search uses floating point during training.** In [selfplay.py](doom/selfplay.py), floating-point random draws influence route edits and parent selection. Win counts are integers. **The picture memories store whole-number counts but compute styles, chances and scores with decimals on a GPU.** The photo version also uses averages and a matrix decomposition. Nothing uses gradients or backpropagation.
+The chess engine described here and the words learner use integer learning. **The Hangar route search uses floating point during training.** In [selfplay.py](https://github.com/trapperl/causal-spectrum/blob/077e2c53c609987e965bafd14559407ab47f567d/binary/doom/selfplay.py), floating-point random draws influence route edits and parent selection. Win counts are integers. **The picture memories store whole-number counts but compute styles, chances and scores with decimals on a GPU.** The photo version also uses averages and a matrix decomposition. Nothing uses gradients or backpropagation.
 
 ## 3. Resources
 

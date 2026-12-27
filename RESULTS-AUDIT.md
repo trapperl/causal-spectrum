@@ -2,9 +2,11 @@
 
 **FAKE** marks a false attribution to the intended integer world model. It does **not** mean a measured score was fabricated. **REAL** identifies the specific mathematical operation or capability supported by the evidence. **ZERO** means the operation ran but made no full-detail merges.
 
+**Scope.** This table covers the original experiments. The [later replacements and their controls](results/spectrum/repairs.md) have separate results. Changing the implementation now cannot change the method used to obtain an earlier score.
+
 **Correction.** The repository contains several different learners and demonstrations. Describing them all as one trained Causal Spectrum world model was misleading. The scores below are attributed to the systems that produced them. Human time spent recording demonstrations or judging pictures cannot establish a claim the experiment never tested.
 
-This is a review of the [published source snapshot](https://github.com/trapperl/causal-spectrum/tree/077e2c53c609987e965bafd14559407ab47f567d) and stored reports. No training or tests were rerun. Statements about computations refer to the cited paths. The original local binaries and every private run have not been independently verified.
+This is a review of the [published source snapshot](https://github.com/trapperl/causal-spectrum/tree/077e2c53c609987e965bafd14559407ab47f567d) and stored reports. No training or tests were rerun for this historical audit. Statements about computations refer to the cited paths. The original local binaries and every private run have not been independently verified.
 
 **How to read the table.** “Integer” applies to the named component. FP means floating point. The [target](GOALS.md) requires integer operations throughout the learner, including encoding, random proposals, fitting, updates, scoring and planning. It separately prohibits gradients and backpropagation. A comparison can use another method if disclosed. Simulated measurements can test sensor use. They cannot by themselves establish real-world perception. A method appearing in source, changing a prediction and improving a result are three different claims.
 
@@ -37,11 +39,11 @@ This is a review of the [published source snapshot](https://github.com/trapperl/
 | Result | What happened | How it was made | What cannot be credited |
 |---|---|---|---|
 | **FAKE** · [139](results/139-hangar/report.md) through [143](results/143-hangar/report.md) | Both successful 143 runs followed the recorded buttons unchanged. Plain playback won those same starts. | Distinct route and sensory memory experiments. The numbered reports provide no positive full-detail merge result. | No net advantage from a learned spatial map on those two successes. |
-| **FAKE** · [Hangar champion](results/hangar-selfplay/report.md) | 490/500 exits on new skill-1 starts. | [Route mutation and selection](binary/doom/selfplay.py#L43) used FP random draws for edits and parent choices, integer wins and no backpropagation. The winning sequence of 538 decisions ran blind and deaf. | No integer-only training, learned navigation, or perception in that result. |
+| **FAKE** · [Hangar champion](results/hangar-selfplay/report.md) | 490/500 exits on new skill-1 starts. | [Route mutation and selection](https://github.com/trapperl/causal-spectrum/blob/077e2c53c609987e965bafd14559407ab47f567d/binary/doom/selfplay.py#L43) used FP random draws for edits and parent choices, integer wins and no backpropagation. The winning sequence of 538 decisions ran blind and deaf. | No integer-only training, learned navigation, or perception in that result. |
 | **FAKE** · [144](results/144-hangar/report.md) | On the same starts, 368/500 with corrections, 356 unchanged and 387 with one fixed edit. | Integer correction search, supplied visual and stereo features, and [landmarks along an earlier route](binary/doom/HANGAR144.md). | No gain over the better fixed edit. One route is insufficient evidence of a general map. |
 | **REAL test · ZERO merges** · [145 and cart](results/145-hangar/report.md) | 380 vs 407 exits on skill 2. The cart benefited from sensory history. | [Integer action histograms](binary/CONSEQUENCES145.md), exact weighted comparison and a separate nearest-history predictor. [Full detail](results/145-hangar/summary.json) yielded zero merged histories in either domain. Coarse goal-only cart histories fell from 354 to 176 tables with lower success. | No full-detail benefit from merging. Shared learning procedure, separate trained memories. |
 
-The [route prototype](binary/doom/route_test.py#L11) separately uses a [floating-point mean](binary/doom/route.py#L147) to detect stalled movement despite its integer-only header. That finding cannot be assigned to every numbered controller. The champion's training issue is visible directly in its own source.
+The [route prototype](binary/doom/route_test.py#L11) separately uses a [floating-point mean](https://github.com/trapperl/causal-spectrum/blob/077e2c53c609987e965bafd14559407ab47f567d/binary/doom/route.py#L147) to detect stalled movement despite its integer-only header. That finding cannot be assigned to every numbered controller. The champion's training issue is visible directly in its own source.
 
 ## Pictures and drawing
 

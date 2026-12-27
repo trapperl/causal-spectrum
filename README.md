@@ -4,7 +4,7 @@
 
 **Research status.** The goal is [one multimodal predictive world model](GOALS.md) using bits and integers from training through planning, without gradients or backpropagation. The pictures, Stockfish score and Hangar champion came from separate systems. They do **not** demonstrate that this goal has been reached.
 
-**[Full attribution table with evidence](RESULTS-AUDIT.md)** · **[Proposed architecture for review](desk/world-model.md)**
+**[Full attribution table with evidence](RESULTS-AUDIT.md)** · **[Proposed architecture for review](desk/world-model.md)** · **[Where the mathematics changed results](results/spectrum/repairs.md)**
 
 ### Which mathematics produced which result?
 
