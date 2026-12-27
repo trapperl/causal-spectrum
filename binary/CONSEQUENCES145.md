@@ -39,6 +39,19 @@ python3 -m binary.transfer145
 python3 -c 'from binary.abstraction145 import compare; print(compare())'
 ~~~
 
+## Recorded evidence
+
+[Worker report](../results/145-hangar/report.md) · [Per-start numbers and integer error totals](../results/145-hangar/summary.json)
+
+* The cart stabilized 254 of 384 starts with both sensors, 82 with the camera, 178 with stereo and 108 with mismatched audio. Only 268 starts had a successful command available. With a weaker motor the frozen multisensory policy achieved 229 of 384. The causal structure of this simulator deliberately makes the two streams complementary.
+* In Hangar, the mean absolute error of predicted action differences on 272 pairs with two observable next samples was 7.67 byte units, compared with 10.06 using only action and checkpoint and 13.69 predicting no change. Image-only error was 7.59. This offers no clear evidence that sound improved that prediction. Of 311 paired examples, 39 did not have two live next samples and were excluded from the action-difference calculation.
+* The policy changed course in 440 of 500 harder games. Relative to the unchanged champion it gained 45 wins and lost 72. Allowing a second correction cost seven net wins against the single-correction variant. Five nonzero map votes changed zero decisions. Thus this run provides no evidence of a navigation benefit from the graph. On return to skill 1 it finished 91 of 100 versus 97 for the champion. These outcomes argue against promoting this controller.
+* Full-resolution fits shared zero empirical tables in both domains. Exact repetition was scarce. At cart bucket width eight there were 354 input histories and 353 trajectory tables versus 176 goal-only tables. The trajectory model stabilized 240 versus 235 starts, and 207 versus 202 with the weaker motor. That difference compares target representations. It does not measure a loss from exact sharing, which preserves the empirical counts.
+
+### What to measure next
+
+Keep a fixed set of observed action trials. Compare a trajectory predictor with a bank of success predictors under an explicit byte budget that counts lookup keys, outcome tables and multiplicities. For each new target, give the planner only the requested position and tolerance. Score first-attempt control before any new observations, then charge for every additional observation used to improve. Measure the original target again. A conditional goal predictor that sees target coordinates at training and test time is a stronger control than a table for a single goal. Report both.
+
 ## Research decision
 
 Preserve the reusable predictor and the task-specific baselines. Promote an architectural change only with held-out evidence for its stated capability. For example, a lower sensor error supports forecasting, and a positive matched win difference supports control in that environment. Require a direct comparison against a single-stream fit before attributing gains to a second modality. Interpret the map-disabled control as removal of its vote at deployment, with practice held fixed.

@@ -1,5 +1,7 @@
 # Causal Spectrum · CPU experiments 096–100
 
+**[145 results · Prediction and control came apart](../results/145-hangar/report.md)** · On the cart, both sensors stabilized 254/384 starts and 229/384 after a motor change. On Hangar skill 2, history cut action-effect error by 24%, yet the responsive player finished 380/500 versus 407/500 with the [unchanged champion](../results/hangar-selfplay/report.md). Keep that route as the playing baseline. [The next proposed test](CONSEQUENCES145.md#research-decision) changes the goal with the dynamics memory frozen.
+
 **[145 · Action consequences across domains](CONSEQUENCES145.md)** · Predict the next sensory change under different commands. Test cart stabilization under a weaker motor and [harder Hangar](doom/HANGAR145.md) with two corrections and a sensor-based map. Score prediction, control and retained performance separately. [144 results](../results/144-hangar/report.md).
 
 **[144 · Give the champion sensory feedback](doom/HANGAR144.md)** · [Parallel practice](../results/hangar-selfplay/report.md) produced a fixed 544-decision route that won 379 of 500 starts. Learn when to correct that route from recent pictures and stereo sound. Compare against unchanged play and a fixed alternative on 500 fresh starts.

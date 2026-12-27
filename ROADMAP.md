@@ -10,6 +10,8 @@
 
 ## Where we are
 
+**[145 evidence](results/145-hangar/report.md)** · The cart benefited from both sensors and retained useful control on a weaker motor. Hangar estimates improved with history, but the new controller lost 27 net wins on 500 matched skill-2 starts. Preserve the fixed champion. Test reuse on a new goal outside the game before investing in further route optimization.
+
 **[145 · Predict consequences across domains](binary/CONSEQUENCES145.md).** Evaluate one integer prediction method on the effects of interventions in two settings. Check held-out sensory error, control on a cart with an unfamiliar actuator, and return to the original Hangar difficulty. Keep the separate fits explicit. The next proposed test changes the goal while holding the learned dynamics fixed.
 
 **Milestone 5 of 6 · Sight and sound tested together in simulation.** [Watch Chess in the dark](binary/RAIL.md). The trained integer player learned to associate changes it saw with the sounds they produced. Without another image or a move record it reconstructed [eight consecutive turns in 231 of 256 new games](results/spectrum/rail/report.md), versus one when muted. After the camera returned, the original tree recovered 255 sequences. The remaining promotion had two legal explanations with identical observations. The camera uses rendered images and the microphones are simulated. Keep transfer to physical recordings open.
