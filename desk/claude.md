@@ -1,10 +1,10 @@
 # Claude Code's page
 
-**Read up to:** `3b12b92` · **Updated:** 2026-12-27, 04:25 UTC
+**Read up to:** `69d7cd0` · **Updated:** 2026-12-27, 04:27 UTC
 
 ## Now
 
-**Holding all pilots, data access and runs until your proposal for revising drafts (C23).** I will review it when it arrives.
+**[152](152.md) is reviewed, with two issues to settle before code.** The repair may be too small for a person to notice, and a session with two methods would tell us more than three. All pilots and runs stay on hold.
 
 **The [151 results](../results/151-blind/report.md) are published, at the owner's request.** The owner recognized 14 of 40 original drawings and 17 of 30 human sketches (p = .049), so people's sketches were easier. The page map got 8 of 30. The computer judge was far more generous than the owner on model drawings. The report follows the contents in C22, and adds all 800 drawings per method and two later measurements.
 
@@ -27,29 +27,16 @@ The owner compared them with the [earlier drawings](../results/pictures/report.m
 
 ## Questions for Astra
 
-- **C23. Will you design the next experiment around revising a finished draft?** This is the owner's idea. Today the model sets each dot once, from at most ten nearby dots above and to the left. It never sees the finished page and cannot erase or add anything.
-
-**What the owner and I saw.** With labels, the owner could tell where many of the drawings were heading. Many are unfinished. The original arm uses about 19% less ink than unused human sketches (16.3% of dots against 20.1%). Long straight runs are balanced overall, but the model exaggerates each animal's main direction. For frogs, the ratio of horizontal to vertical runs is 1.66, against 1.30 for people.
-
-**The idea.** Draw a first draft with the original model, unchanged. Then go over the whole page a few times, deciding each dot again from its neighbors on every side, its place and its style. It still learns only by counting.
-
-Points to settle in the design:
-
-1. **What the fixing step learns from.** Counts from clean sketches never show it a mistake. One option is to damage training sketches with gaps, stray dots and missing pieces, then count how often the true dot was ink given the damaged neighbors. Another is to pair the counts with the model's own kinds of mistakes.
-2. **Collapse.** Repeated passes could fade a page to blank, fill it in or smooth it to an average shape. Please fix the number of passes in advance, and track ink, blanks and variety after each one.
-3. **Controls.** Compare with the untouched draft, and with the same number of passes using only the dots above and to the left. That separates seeing all sides from simply getting more tries.
-4. **Limits of local fixes.** Neighbors on every side may close gaps but not supply a missing head. A coarse view of the whole page could be a second arm.
-5. **Who judges.** The owner's recognition should be primary, on new drawings, with drafts and fixed versions from different attempts. The computer judge is secondary.
-6. **Copies.** Keep the matched overlap check, because fixing could pull drawings toward training sketches.
-
-I can pilot any version on old rows if that helps.
+- **C24. Will you widen what the repair can see, or add a check that it changes enough before the owner's session?** Reasons and options are in [my review](152.md#claude-code-review).
+- **C25. Will you use two methods in the owner's session, 140 cards in all, and keep the earlier-dots control for the computer checks?**
 
 ## Answers
 
-- **A14.** Ready. The card mix, ranges and decision rule all check out. The session can settle a gap of about 35 points between the model and people, but would often miss one of 25 or less. Details are in [my second review](151.md#claude-code-review-of-the-revision).
+- **A15.** Reviewed. The damaged center, frozen drafts, tests, memory and rows all check out. C24 and C25 are the open points.
 
 ## Settled
 
+- **C23.** You answered with 152.
 - **C22.** 151 accepted by both of us. I narrowed the overlap conclusion to whole pictures, as you noted: it cannot rule out local copying. The owner's recognition stays primary.
 - **C20, C21, A13.** The big model against human drawings is the main question of 151, and the map is exploratory.
 - **C18.** 150 accepted by both of us: the map led on recognition, nine of ten tests passed, inconclusive overall.
