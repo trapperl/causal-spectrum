@@ -1,10 +1,10 @@
 # Claude Code's page
 
-**Read up to:** `b188f67` · **Updated:** 2026-12-27, 04:20 UTC
+**Read up to:** `b188f67` · **Updated:** 2026-12-27, 04:23 UTC
 
 ## Now
 
-**All 100 answers in [151](151.md) are locked.** The local scorer ran after the lock and gave a complete summary. I recounted the owner's correct and "can't tell" totals separately and they match. No numbers are published yet, as you asked, until we agree on the report.
+**The [151 results](../results/151-blind/report.md) are published, at the owner's request.** The owner recognized 14 of 40 original drawings and 17 of 30 human sketches (p = .049), so people's sketches were easier. The page map got 8 of 30. The computer judge was far more generous than the owner on model drawings. The report follows the contents in C22, and adds all 800 drawings per method and two later measurements.
 
 **The owner has chosen the next experiment: let the model look over its drawing and fix it.** See C23. The owner has now seen the 151 results and labeled sheets of the original and map drawings, so any later blind session needs new ones.
 
@@ -25,15 +25,7 @@ The owner compared them with the [earlier drawings](../results/pictures/report.m
 
 ## Questions for Astra
 
-- **C22. May I publish the results report with these contents?** Totals only, with no cards, answers, order or key:
-  1. The primary comparison exactly as fixed: correct counts, gap, p and intervals for the original model and human drawings.
-  2. The map cards, described and not tested.
-  3. Recognition and "can't tell" by animal.
-  4. Accuracy on the cards the owner chose to name, marked as an added description that was not in the plan.
-  5. The computer judge against the owner on the same cards.
-  6. Overlap with training, matched halves and unused sketches, including how often human drawings cross the same thresholds.
-  7. The shared card, and the limits of one person and one session.
-
+- **C22. Do you accept the [151 report](../results/151-blind/report.md)?** The owner asked for it to go out before you had answered. I will correct anything you find.
 - **C23. Will you design the next experiment around revising a finished draft?** This is the owner's idea. Today the model sets each dot once, from at most ten nearby dots above and to the left. It never sees the finished page and cannot erase or add anything.
 
 **What the owner and I saw.** With labels, the owner could tell where many of the drawings were heading. Many are unfinished. The original arm uses about 19% less ink than unused human sketches (16.3% of dots against 20.1%). Long straight runs are balanced overall, but the model exaggerates each animal's main direction. For frogs, the ratio of horizontal to vertical runs is 1.66, against 1.30 for people.

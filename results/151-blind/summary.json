@@ -1,0 +1,4535 @@
+{
+ "preparation": {
+  "revision": "e66e59bbca8b86b14a1b11bf369e1d3d22ea2595",
+  "settings": {
+   "smoke": false,
+   "train": [
+    1400,
+    71400
+   ],
+   "human": [
+    82244,
+    82247
+   ],
+   "unused": [
+    82247,
+    117247
+   ],
+   "judge": [
+    71656,
+    75752
+   ],
+   "styles": 100,
+   "attempts": 80,
+   "seed": 151001,
+   "firm": 1.4,
+   "sort_seed": 0,
+   "rounds": 12,
+   "ink_threshold": 100,
+   "neighbors": 15
+  },
+  "checks": {
+   "local_replay": true,
+   "zero_mix_replay": true,
+   "first_band_match": true,
+   "map": {
+    "changed_drawings": 794,
+    "changed_dots": 51029,
+    "selections": 4800,
+    "transitions": 4000,
+    "changed_selections": 3231,
+    "replaced_styles": 5334
+   },
+   "misaligned": {
+    "changed_drawings": 796,
+    "changed_dots": 60085,
+    "selections": 4800,
+    "transitions": 4000,
+    "changed_selections": 3438,
+    "replaced_styles": 6174
+   },
+   "torch": "2.6.0+cu124",
+   "peak_cuda_bytes": 10856194048
+  },
+  "python": "3.12.3",
+  "numpy": "2.2.6",
+  "pillow": "13.0.0",
+  "image_digest": "c007bf7a45c3ebd3bc7adbe1d4c70ea8df843e21ae860bc4e54617286ae8d9ca",
+  "generation_seconds": 5.293,
+  "seconds": 100.817,
+  "peak_rss_kib_linux": 2474360
+ },
+ "rating": {
+  "primary": {
+   "gap_pp": -21.666666666666668,
+   "p": 0.04909290017122881,
+   "detectable": true,
+   "decision": "human_higher"
+  },
+  "map_minus_original_pp": -8.333333333333334,
+  "by_source": {
+   "original": {
+    "cards": 40,
+    "near": 28,
+    "owner": {
+     "correct": 14,
+     "abstentions": 22,
+     "accuracy": 0.35,
+     "wilson95": [
+      0.2213452887317629,
+      0.5049411916274231
+     ],
+     "clean_correct": 2,
+     "clean_accuracy": 0.05
+    },
+    "judge": {
+     "correct": 21,
+     "abstentions": 4,
+     "accuracy": 0.525,
+     "wilson95": [
+      0.37497362106692467,
+      0.670645298873211
+     ],
+     "clean_correct": 2,
+     "clean_accuracy": 0.05
+    },
+    "agreement": {
+     "same": 16,
+     "rate": 0.4,
+     "both_named": 18,
+     "same_named": 12,
+     "rate_named": 0.6666666666666666,
+     "both_correct": 12,
+     "owner_only_correct": 2,
+     "judge_only_correct": 9,
+     "neither_correct": 17,
+     "both_abstained": 4,
+     "owner_only_named": 0,
+     "judge_only_named": 18
+    }
+   },
+   "human": {
+    "cards": 30,
+    "near": 21,
+    "owner": {
+     "correct": 17,
+     "abstentions": 6,
+     "accuracy": 0.5666666666666667,
+     "wilson95": [
+      0.391973070008136,
+      0.7262251442353348
+     ],
+     "clean_correct": 4,
+     "clean_accuracy": 0.13333333333333333
+    },
+    "judge": {
+     "correct": 17,
+     "abstentions": 2,
+     "accuracy": 0.5666666666666667,
+     "wilson95": [
+      0.391973070008136,
+      0.7262251442353348
+     ],
+     "clean_correct": 2,
+     "clean_accuracy": 0.06666666666666667
+    },
+    "agreement": {
+     "same": 13,
+     "rate": 0.43333333333333335,
+     "both_named": 22,
+     "same_named": 13,
+     "rate_named": 0.5909090909090909,
+     "both_correct": 12,
+     "owner_only_correct": 5,
+     "judge_only_correct": 5,
+     "neither_correct": 8,
+     "both_abstained": 0,
+     "owner_only_named": 2,
+     "judge_only_named": 6
+    }
+   },
+   "map": {
+    "cards": 30,
+    "near": 10,
+    "owner": {
+     "correct": 8,
+     "abstentions": 19,
+     "accuracy": 0.26666666666666666,
+     "wilson95": [
+      0.1418266331959632,
+      0.4444796169518888
+     ],
+     "clean_correct": 4,
+     "clean_accuracy": 0.13333333333333333
+    },
+    "judge": {
+     "correct": 20,
+     "abstentions": 1,
+     "accuracy": 0.6666666666666666,
+     "wilson95": [
+      0.4878005164454385,
+      0.8076950191632386
+     ],
+     "clean_correct": 14,
+     "clean_accuracy": 0.4666666666666667
+    },
+    "agreement": {
+     "same": 8,
+     "rate": 0.26666666666666666,
+     "both_named": 11,
+     "same_named": 7,
+     "rate_named": 0.6363636363636364,
+     "both_correct": 7,
+     "owner_only_correct": 1,
+     "judge_only_correct": 13,
+     "neither_correct": 9,
+     "both_abstained": 1,
+     "owner_only_named": 0,
+     "judge_only_named": 18
+    }
+   }
+  },
+  "by_animal": {
+   "bird": {
+    "original": {
+     "cards": 4,
+     "near": 2,
+     "owner": {
+      "correct": 1,
+      "abstentions": 3,
+      "accuracy": 0.25,
+      "wilson95": [
+       0.045587260809700575,
+       0.6993581574175981
+      ],
+      "clean_correct": 0,
+      "clean_accuracy": 0.0
+     },
+     "judge": {
+      "correct": 2,
+      "abstentions": 0,
+      "accuracy": 0.5,
+      "wilson95": [
+       0.15003898915214947,
+       0.8499610108478506
+      ],
+      "clean_correct": 0,
+      "clean_accuracy": 0.0
+     },
+     "agreement": {
+      "same": 1,
+      "rate": 0.25,
+      "both_named": 1,
+      "same_named": 1,
+      "rate_named": 1.0,
+      "both_correct": 1,
+      "owner_only_correct": 0,
+      "judge_only_correct": 1,
+      "neither_correct": 2,
+      "both_abstained": 0,
+      "owner_only_named": 0,
+      "judge_only_named": 3
+     }
+    },
+    "human": {
+     "cards": 3,
+     "near": 3,
+     "owner": {
+      "correct": 1,
+      "abstentions": 2,
+      "accuracy": 0.3333333333333333,
+      "wilson95": [
+       0.061491944720396235,
+       0.7923403991979523
+      ],
+      "clean_correct": 0,
+      "clean_accuracy": 0.0
+     },
+     "judge": {
+      "correct": 2,
+      "abstentions": 0,
+      "accuracy": 0.6666666666666666,
+      "wilson95": [
+       0.20765960080204773,
+       0.9385080552796038
+      ],
+      "clean_correct": 0,
+      "clean_accuracy": 0.0
+     },
+     "agreement": {
+      "same": 1,
+      "rate": 0.3333333333333333,
+      "both_named": 1,
+      "same_named": 1,
+      "rate_named": 1.0,
+      "both_correct": 1,
+      "owner_only_correct": 0,
+      "judge_only_correct": 1,
+      "neither_correct": 1,
+      "both_abstained": 0,
+      "owner_only_named": 0,
+      "judge_only_named": 2
+     }
+    },
+    "map": {
+     "cards": 3,
+     "near": 0,
+     "owner": {
+      "correct": 0,
+      "abstentions": 3,
+      "accuracy": 0.0,
+      "wilson95": [
+       0.0,
+       0.5614970317550455
+      ],
+      "clean_correct": 0,
+      "clean_accuracy": 0.0
+     },
+     "judge": {
+      "correct": 1,
+      "abstentions": 1,
+      "accuracy": 0.3333333333333333,
+      "wilson95": [
+       0.061491944720396235,
+       0.7923403991979523
+      ],
+      "clean_correct": 1,
+      "clean_accuracy": 0.3333333333333333
+     },
+     "agreement": {
+      "same": 1,
+      "rate": 0.3333333333333333,
+      "both_named": 0,
+      "same_named": 0,
+      "rate_named": null,
+      "both_correct": 0,
+      "owner_only_correct": 0,
+      "judge_only_correct": 1,
+      "neither_correct": 2,
+      "both_abstained": 1,
+      "owner_only_named": 0,
+      "judge_only_named": 2
+     }
+    }
+   },
+   "cat": {
+    "original": {
+     "cards": 4,
+     "near": 3,
+     "owner": {
+      "correct": 0,
+      "abstentions": 2,
+      "accuracy": 0.0,
+      "wilson95": [
+       0.0,
+       0.4898908364545973
+      ],
+      "clean_correct": 0,
+      "clean_accuracy": 0.0
+     },
+     "judge": {
+      "correct": 1,
+      "abstentions": 2,
+      "accuracy": 0.25,
+      "wilson95": [
+       0.045587260809700575,
+       0.6993581574175981
+      ],
+      "clean_correct": 0,
+      "clean_accuracy": 0.0
+     },
+     "agreement": {
+      "same": 2,
+      "rate": 0.5,
+      "both_named": 2,
+      "same_named": 0,
+      "rate_named": 0.0,
+      "both_correct": 0,
+      "owner_only_correct": 0,
+      "judge_only_correct": 1,
+      "neither_correct": 3,
+      "both_abstained": 2,
+      "owner_only_named": 0,
+      "judge_only_named": 0
+     }
+    },
+    "human": {
+     "cards": 3,
+     "near": 1,
+     "owner": {
+      "correct": 2,
+      "abstentions": 0,
+      "accuracy": 0.6666666666666666,
+      "wilson95": [
+       0.20765960080204773,
+       0.9385080552796038
+      ],
+      "clean_correct": 2,
+      "clean_accuracy": 0.6666666666666666
+     },
+     "judge": {
+      "correct": 2,
+      "abstentions": 0,
+      "accuracy": 0.6666666666666666,
+      "wilson95": [
+       0.20765960080204773,
+       0.9385080552796038
+      ],
+      "clean_correct": 1,
+      "clean_accuracy": 0.3333333333333333
+     },
+     "agreement": {
+      "same": 1,
+      "rate": 0.3333333333333333,
+      "both_named": 3,
+      "same_named": 1,
+      "rate_named": 0.3333333333333333,
+      "both_correct": 1,
+      "owner_only_correct": 1,
+      "judge_only_correct": 1,
+      "neither_correct": 0,
+      "both_abstained": 0,
+      "owner_only_named": 0,
+      "judge_only_named": 0
+     }
+    },
+    "map": {
+     "cards": 3,
+     "near": 0,
+     "owner": {
+      "correct": 1,
+      "abstentions": 2,
+      "accuracy": 0.3333333333333333,
+      "wilson95": [
+       0.061491944720396235,
+       0.7923403991979523
+      ],
+      "clean_correct": 1,
+      "clean_accuracy": 0.3333333333333333
+     },
+     "judge": {
+      "correct": 2,
+      "abstentions": 0,
+      "accuracy": 0.6666666666666666,
+      "wilson95": [
+       0.20765960080204773,
+       0.9385080552796038
+      ],
+      "clean_correct": 2,
+      "clean_accuracy": 0.6666666666666666
+     },
+     "agreement": {
+      "same": 1,
+      "rate": 0.3333333333333333,
+      "both_named": 1,
+      "same_named": 1,
+      "rate_named": 1.0,
+      "both_correct": 1,
+      "owner_only_correct": 0,
+      "judge_only_correct": 1,
+      "neither_correct": 1,
+      "both_abstained": 0,
+      "owner_only_named": 0,
+      "judge_only_named": 2
+     }
+    }
+   },
+   "dog": {
+    "original": {
+     "cards": 4,
+     "near": 3,
+     "owner": {
+      "correct": 0,
+      "abstentions": 2,
+      "accuracy": 0.0,
+      "wilson95": [
+       0.0,
+       0.4898908364545973
+      ],
+      "clean_correct": 0,
+      "clean_accuracy": 0.0
+     },
+     "judge": {
+      "correct": 0,
+      "abstentions": 0,
+      "accuracy": 0.0,
+      "wilson95": [
+       0.0,
+       0.4898908364545973
+      ],
+      "clean_correct": 0,
+      "clean_accuracy": 0.0
+     },
+     "agreement": {
+      "same": 0,
+      "rate": 0.0,
+      "both_named": 2,
+      "same_named": 0,
+      "rate_named": 0.0,
+      "both_correct": 0,
+      "owner_only_correct": 0,
+      "judge_only_correct": 0,
+      "neither_correct": 4,
+      "both_abstained": 0,
+      "owner_only_named": 0,
+      "judge_only_named": 2
+     }
+    },
+    "human": {
+     "cards": 3,
+     "near": 2,
+     "owner": {
+      "correct": 0,
+      "abstentions": 1,
+      "accuracy": 0.0,
+      "wilson95": [
+       0.0,
+       0.5614970317550455
+      ],
+      "clean_correct": 0,
+      "clean_accuracy": 0.0
+     },
+     "judge": {
+      "correct": 0,
+      "abstentions": 0,
+      "accuracy": 0.0,
+      "wilson95": [
+       0.0,
+       0.5614970317550455
+      ],
+      "clean_correct": 0,
+      "clean_accuracy": 0.0
+     },
+     "agreement": {
+      "same": 0,
+      "rate": 0.0,
+      "both_named": 2,
+      "same_named": 0,
+      "rate_named": 0.0,
+      "both_correct": 0,
+      "owner_only_correct": 0,
+      "judge_only_correct": 0,
+      "neither_correct": 3,
+      "both_abstained": 0,
+      "owner_only_named": 0,
+      "judge_only_named": 1
+     }
+    },
+    "map": {
+     "cards": 3,
+     "near": 2,
+     "owner": {
+      "correct": 0,
+      "abstentions": 3,
+      "accuracy": 0.0,
+      "wilson95": [
+       0.0,
+       0.5614970317550455
+      ],
+      "clean_correct": 0,
+      "clean_accuracy": 0.0
+     },
+     "judge": {
+      "correct": 2,
+      "abstentions": 0,
+      "accuracy": 0.6666666666666666,
+      "wilson95": [
+       0.20765960080204773,
+       0.9385080552796038
+      ],
+      "clean_correct": 1,
+      "clean_accuracy": 0.3333333333333333
+     },
+     "agreement": {
+      "same": 0,
+      "rate": 0.0,
+      "both_named": 0,
+      "same_named": 0,
+      "rate_named": null,
+      "both_correct": 0,
+      "owner_only_correct": 0,
+      "judge_only_correct": 2,
+      "neither_correct": 1,
+      "both_abstained": 0,
+      "owner_only_named": 0,
+      "judge_only_named": 3
+     }
+    }
+   },
+   "frog": {
+    "original": {
+     "cards": 4,
+     "near": 2,
+     "owner": {
+      "correct": 0,
+      "abstentions": 4,
+      "accuracy": 0.0,
+      "wilson95": [
+       0.0,
+       0.4898908364545973
+      ],
+      "clean_correct": 0,
+      "clean_accuracy": 0.0
+     },
+     "judge": {
+      "correct": 3,
+      "abstentions": 1,
+      "accuracy": 0.75,
+      "wilson95": [
+       0.3006418425824019,
+       0.9544127391902995
+      ],
+      "clean_correct": 1,
+      "clean_accuracy": 0.25
+     },
+     "agreement": {
+      "same": 1,
+      "rate": 0.25,
+      "both_named": 0,
+      "same_named": 0,
+      "rate_named": null,
+      "both_correct": 0,
+      "owner_only_correct": 0,
+      "judge_only_correct": 3,
+      "neither_correct": 1,
+      "both_abstained": 1,
+      "owner_only_named": 0,
+      "judge_only_named": 3
+     }
+    },
+    "human": {
+     "cards": 3,
+     "near": 0,
+     "owner": {
+      "correct": 0,
+      "abstentions": 2,
+      "accuracy": 0.0,
+      "wilson95": [
+       0.0,
+       0.5614970317550455
+      ],
+      "clean_correct": 0,
+      "clean_accuracy": 0.0
+     },
+     "judge": {
+      "correct": 1,
+      "abstentions": 0,
+      "accuracy": 0.3333333333333333,
+      "wilson95": [
+       0.061491944720396235,
+       0.7923403991979523
+      ],
+      "clean_correct": 1,
+      "clean_accuracy": 0.3333333333333333
+     },
+     "agreement": {
+      "same": 1,
+      "rate": 0.3333333333333333,
+      "both_named": 1,
+      "same_named": 1,
+      "rate_named": 1.0,
+      "both_correct": 0,
+      "owner_only_correct": 0,
+      "judge_only_correct": 1,
+      "neither_correct": 2,
+      "both_abstained": 0,
+      "owner_only_named": 0,
+      "judge_only_named": 2
+     }
+    },
+    "map": {
+     "cards": 3,
+     "near": 0,
+     "owner": {
+      "correct": 1,
+      "abstentions": 2,
+      "accuracy": 0.3333333333333333,
+      "wilson95": [
+       0.061491944720396235,
+       0.7923403991979523
+      ],
+      "clean_correct": 1,
+      "clean_accuracy": 0.3333333333333333
+     },
+     "judge": {
+      "correct": 2,
+      "abstentions": 0,
+      "accuracy": 0.6666666666666666,
+      "wilson95": [
+       0.20765960080204773,
+       0.9385080552796038
+      ],
+      "clean_correct": 2,
+      "clean_accuracy": 0.6666666666666666
+     },
+     "agreement": {
+      "same": 1,
+      "rate": 0.3333333333333333,
+      "both_named": 1,
+      "same_named": 1,
+      "rate_named": 1.0,
+      "both_correct": 1,
+      "owner_only_correct": 0,
+      "judge_only_correct": 1,
+      "neither_correct": 1,
+      "both_abstained": 0,
+      "owner_only_named": 0,
+      "judge_only_named": 2
+     }
+    }
+   },
+   "horse": {
+    "original": {
+     "cards": 4,
+     "near": 3,
+     "owner": {
+      "correct": 3,
+      "abstentions": 1,
+      "accuracy": 0.75,
+      "wilson95": [
+       0.3006418425824019,
+       0.9544127391902995
+      ],
+      "clean_correct": 1,
+      "clean_accuracy": 0.25
+     },
+     "judge": {
+      "correct": 3,
+      "abstentions": 0,
+      "accuracy": 0.75,
+      "wilson95": [
+       0.3006418425824019,
+       0.9544127391902995
+      ],
+      "clean_correct": 0,
+      "clean_accuracy": 0.0
+     },
+     "agreement": {
+      "same": 2,
+      "rate": 0.5,
+      "both_named": 3,
+      "same_named": 2,
+      "rate_named": 0.6666666666666666,
+      "both_correct": 2,
+      "owner_only_correct": 1,
+      "judge_only_correct": 1,
+      "neither_correct": 0,
+      "both_abstained": 0,
+      "owner_only_named": 0,
+      "judge_only_named": 1
+     }
+    },
+    "human": {
+     "cards": 3,
+     "near": 3,
+     "owner": {
+      "correct": 2,
+      "abstentions": 0,
+      "accuracy": 0.6666666666666666,
+      "wilson95": [
+       0.20765960080204773,
+       0.9385080552796038
+      ],
+      "clean_correct": 0,
+      "clean_accuracy": 0.0
+     },
+     "judge": {
+      "correct": 2,
+      "abstentions": 1,
+      "accuracy": 0.6666666666666666,
+      "wilson95": [
+       0.20765960080204773,
+       0.9385080552796038
+      ],
+      "clean_correct": 0,
+      "clean_accuracy": 0.0
+     },
+     "agreement": {
+      "same": 2,
+      "rate": 0.6666666666666666,
+      "both_named": 2,
+      "same_named": 2,
+      "rate_named": 1.0,
+      "both_correct": 2,
+      "owner_only_correct": 0,
+      "judge_only_correct": 0,
+      "neither_correct": 1,
+      "both_abstained": 0,
+      "owner_only_named": 1,
+      "judge_only_named": 0
+     }
+    },
+    "map": {
+     "cards": 3,
+     "near": 3,
+     "owner": {
+      "correct": 0,
+      "abstentions": 2,
+      "accuracy": 0.0,
+      "wilson95": [
+       0.0,
+       0.5614970317550455
+      ],
+      "clean_correct": 0,
+      "clean_accuracy": 0.0
+     },
+     "judge": {
+      "correct": 2,
+      "abstentions": 0,
+      "accuracy": 0.6666666666666666,
+      "wilson95": [
+       0.20765960080204773,
+       0.9385080552796038
+      ],
+      "clean_correct": 0,
+      "clean_accuracy": 0.0
+     },
+     "agreement": {
+      "same": 0,
+      "rate": 0.0,
+      "both_named": 1,
+      "same_named": 0,
+      "rate_named": 0.0,
+      "both_correct": 0,
+      "owner_only_correct": 0,
+      "judge_only_correct": 2,
+      "neither_correct": 1,
+      "both_abstained": 0,
+      "owner_only_named": 0,
+      "judge_only_named": 2
+     }
+    }
+   },
+   "elephant": {
+    "original": {
+     "cards": 4,
+     "near": 4,
+     "owner": {
+      "correct": 0,
+      "abstentions": 4,
+      "accuracy": 0.0,
+      "wilson95": [
+       0.0,
+       0.4898908364545973
+      ],
+      "clean_correct": 0,
+      "clean_accuracy": 0.0
+     },
+     "judge": {
+      "correct": 1,
+      "abstentions": 1,
+      "accuracy": 0.25,
+      "wilson95": [
+       0.045587260809700575,
+       0.6993581574175981
+      ],
+      "clean_correct": 0,
+      "clean_accuracy": 0.0
+     },
+     "agreement": {
+      "same": 1,
+      "rate": 0.25,
+      "both_named": 0,
+      "same_named": 0,
+      "rate_named": null,
+      "both_correct": 0,
+      "owner_only_correct": 0,
+      "judge_only_correct": 1,
+      "neither_correct": 3,
+      "both_abstained": 1,
+      "owner_only_named": 0,
+      "judge_only_named": 3
+     }
+    },
+    "human": {
+     "cards": 3,
+     "near": 3,
+     "owner": {
+      "correct": 2,
+      "abstentions": 1,
+      "accuracy": 0.6666666666666666,
+      "wilson95": [
+       0.20765960080204773,
+       0.9385080552796038
+      ],
+      "clean_correct": 0,
+      "clean_accuracy": 0.0
+     },
+     "judge": {
+      "correct": 2,
+      "abstentions": 0,
+      "accuracy": 0.6666666666666666,
+      "wilson95": [
+       0.20765960080204773,
+       0.9385080552796038
+      ],
+      "clean_correct": 0,
+      "clean_accuracy": 0.0
+     },
+     "agreement": {
+      "same": 1,
+      "rate": 0.3333333333333333,
+      "both_named": 2,
+      "same_named": 1,
+      "rate_named": 0.5,
+      "both_correct": 1,
+      "owner_only_correct": 1,
+      "judge_only_correct": 1,
+      "neither_correct": 0,
+      "both_abstained": 0,
+      "owner_only_named": 0,
+      "judge_only_named": 1
+     }
+    },
+    "map": {
+     "cards": 3,
+     "near": 0,
+     "owner": {
+      "correct": 0,
+      "abstentions": 3,
+      "accuracy": 0.0,
+      "wilson95": [
+       0.0,
+       0.5614970317550455
+      ],
+      "clean_correct": 0,
+      "clean_accuracy": 0.0
+     },
+     "judge": {
+      "correct": 3,
+      "abstentions": 0,
+      "accuracy": 1.0,
+      "wilson95": [
+       0.4385029682449545,
+       1.0
+      ],
+      "clean_correct": 3,
+      "clean_accuracy": 1.0
+     },
+     "agreement": {
+      "same": 0,
+      "rate": 0.0,
+      "both_named": 0,
+      "same_named": 0,
+      "rate_named": null,
+      "both_correct": 0,
+      "owner_only_correct": 0,
+      "judge_only_correct": 3,
+      "neither_correct": 0,
+      "both_abstained": 0,
+      "owner_only_named": 0,
+      "judge_only_named": 3
+     }
+    }
+   },
+   "fish": {
+    "original": {
+     "cards": 4,
+     "near": 3,
+     "owner": {
+      "correct": 3,
+      "abstentions": 1,
+      "accuracy": 0.75,
+      "wilson95": [
+       0.3006418425824019,
+       0.9544127391902995
+      ],
+      "clean_correct": 0,
+      "clean_accuracy": 0.0
+     },
+     "judge": {
+      "correct": 3,
+      "abstentions": 0,
+      "accuracy": 0.75,
+      "wilson95": [
+       0.3006418425824019,
+       0.9544127391902995
+      ],
+      "clean_correct": 0,
+      "clean_accuracy": 0.0
+     },
+     "agreement": {
+      "same": 3,
+      "rate": 0.75,
+      "both_named": 3,
+      "same_named": 3,
+      "rate_named": 1.0,
+      "both_correct": 3,
+      "owner_only_correct": 0,
+      "judge_only_correct": 0,
+      "neither_correct": 1,
+      "both_abstained": 0,
+      "owner_only_named": 0,
+      "judge_only_named": 1
+     }
+    },
+    "human": {
+     "cards": 3,
+     "near": 2,
+     "owner": {
+      "correct": 3,
+      "abstentions": 0,
+      "accuracy": 1.0,
+      "wilson95": [
+       0.4385029682449545,
+       1.0
+      ],
+      "clean_correct": 1,
+      "clean_accuracy": 0.3333333333333333
+     },
+     "judge": {
+      "correct": 2,
+      "abstentions": 1,
+      "accuracy": 0.6666666666666666,
+      "wilson95": [
+       0.20765960080204773,
+       0.9385080552796038
+      ],
+      "clean_correct": 0,
+      "clean_accuracy": 0.0
+     },
+     "agreement": {
+      "same": 2,
+      "rate": 0.6666666666666666,
+      "both_named": 2,
+      "same_named": 2,
+      "rate_named": 1.0,
+      "both_correct": 2,
+      "owner_only_correct": 1,
+      "judge_only_correct": 0,
+      "neither_correct": 0,
+      "both_abstained": 0,
+      "owner_only_named": 1,
+      "judge_only_named": 0
+     }
+    },
+    "map": {
+     "cards": 3,
+     "near": 1,
+     "owner": {
+      "correct": 2,
+      "abstentions": 1,
+      "accuracy": 0.6666666666666666,
+      "wilson95": [
+       0.20765960080204773,
+       0.9385080552796038
+      ],
+      "clean_correct": 1,
+      "clean_accuracy": 0.3333333333333333
+     },
+     "judge": {
+      "correct": 3,
+      "abstentions": 0,
+      "accuracy": 1.0,
+      "wilson95": [
+       0.4385029682449545,
+       1.0
+      ],
+      "clean_correct": 2,
+      "clean_accuracy": 0.6666666666666666
+     },
+     "agreement": {
+      "same": 2,
+      "rate": 0.6666666666666666,
+      "both_named": 2,
+      "same_named": 2,
+      "rate_named": 1.0,
+      "both_correct": 2,
+      "owner_only_correct": 0,
+      "judge_only_correct": 1,
+      "neither_correct": 0,
+      "both_abstained": 0,
+      "owner_only_named": 0,
+      "judge_only_named": 1
+     }
+    }
+   },
+   "giraffe": {
+    "original": {
+     "cards": 4,
+     "near": 3,
+     "owner": {
+      "correct": 3,
+      "abstentions": 1,
+      "accuracy": 0.75,
+      "wilson95": [
+       0.3006418425824019,
+       0.9544127391902995
+      ],
+      "clean_correct": 1,
+      "clean_accuracy": 0.25
+     },
+     "judge": {
+      "correct": 4,
+      "abstentions": 0,
+      "accuracy": 1.0,
+      "wilson95": [
+       0.5101091635454027,
+       1.0
+      ],
+      "clean_correct": 1,
+      "clean_accuracy": 0.25
+     },
+     "agreement": {
+      "same": 3,
+      "rate": 0.75,
+      "both_named": 3,
+      "same_named": 3,
+      "rate_named": 1.0,
+      "both_correct": 3,
+      "owner_only_correct": 0,
+      "judge_only_correct": 1,
+      "neither_correct": 0,
+      "both_abstained": 0,
+      "owner_only_named": 0,
+      "judge_only_named": 1
+     }
+    },
+    "human": {
+     "cards": 3,
+     "near": 2,
+     "owner": {
+      "correct": 2,
+      "abstentions": 0,
+      "accuracy": 0.6666666666666666,
+      "wilson95": [
+       0.20765960080204773,
+       0.9385080552796038
+      ],
+      "clean_correct": 0,
+      "clean_accuracy": 0.0
+     },
+     "judge": {
+      "correct": 2,
+      "abstentions": 0,
+      "accuracy": 0.6666666666666666,
+      "wilson95": [
+       0.20765960080204773,
+       0.9385080552796038
+      ],
+      "clean_correct": 0,
+      "clean_accuracy": 0.0
+     },
+     "agreement": {
+      "same": 2,
+      "rate": 0.6666666666666666,
+      "both_named": 3,
+      "same_named": 2,
+      "rate_named": 0.6666666666666666,
+      "both_correct": 2,
+      "owner_only_correct": 0,
+      "judge_only_correct": 0,
+      "neither_correct": 1,
+      "both_abstained": 0,
+      "owner_only_named": 0,
+      "judge_only_named": 0
+     }
+    },
+    "map": {
+     "cards": 3,
+     "near": 2,
+     "owner": {
+      "correct": 3,
+      "abstentions": 0,
+      "accuracy": 1.0,
+      "wilson95": [
+       0.4385029682449545,
+       1.0
+      ],
+      "clean_correct": 1,
+      "clean_accuracy": 0.3333333333333333
+     },
+     "judge": {
+      "correct": 3,
+      "abstentions": 0,
+      "accuracy": 1.0,
+      "wilson95": [
+       0.4385029682449545,
+       1.0
+      ],
+      "clean_correct": 1,
+      "clean_accuracy": 0.3333333333333333
+     },
+     "agreement": {
+      "same": 3,
+      "rate": 1.0,
+      "both_named": 3,
+      "same_named": 3,
+      "rate_named": 1.0,
+      "both_correct": 3,
+      "owner_only_correct": 0,
+      "judge_only_correct": 0,
+      "neither_correct": 0,
+      "both_abstained": 0,
+      "owner_only_named": 0,
+      "judge_only_named": 0
+     }
+    }
+   },
+   "rabbit": {
+    "original": {
+     "cards": 4,
+     "near": 2,
+     "owner": {
+      "correct": 2,
+      "abstentions": 2,
+      "accuracy": 0.5,
+      "wilson95": [
+       0.15003898915214947,
+       0.8499610108478506
+      ],
+      "clean_correct": 0,
+      "clean_accuracy": 0.0
+     },
+     "judge": {
+      "correct": 1,
+      "abstentions": 0,
+      "accuracy": 0.25,
+      "wilson95": [
+       0.045587260809700575,
+       0.6993581574175981
+      ],
+      "clean_correct": 0,
+      "clean_accuracy": 0.0
+     },
+     "agreement": {
+      "same": 1,
+      "rate": 0.25,
+      "both_named": 2,
+      "same_named": 1,
+      "rate_named": 0.5,
+      "both_correct": 1,
+      "owner_only_correct": 1,
+      "judge_only_correct": 0,
+      "neither_correct": 2,
+      "both_abstained": 0,
+      "owner_only_named": 0,
+      "judge_only_named": 2
+     }
+    },
+    "human": {
+     "cards": 3,
+     "near": 3,
+     "owner": {
+      "correct": 2,
+      "abstentions": 0,
+      "accuracy": 0.6666666666666666,
+      "wilson95": [
+       0.20765960080204773,
+       0.9385080552796038
+      ],
+      "clean_correct": 0,
+      "clean_accuracy": 0.0
+     },
+     "judge": {
+      "correct": 3,
+      "abstentions": 0,
+      "accuracy": 1.0,
+      "wilson95": [
+       0.4385029682449545,
+       1.0
+      ],
+      "clean_correct": 0,
+      "clean_accuracy": 0.0
+     },
+     "agreement": {
+      "same": 2,
+      "rate": 0.6666666666666666,
+      "both_named": 3,
+      "same_named": 2,
+      "rate_named": 0.6666666666666666,
+      "both_correct": 2,
+      "owner_only_correct": 0,
+      "judge_only_correct": 1,
+      "neither_correct": 0,
+      "both_abstained": 0,
+      "owner_only_named": 0,
+      "judge_only_named": 0
+     }
+    },
+    "map": {
+     "cards": 3,
+     "near": 1,
+     "owner": {
+      "correct": 1,
+      "abstentions": 1,
+      "accuracy": 0.3333333333333333,
+      "wilson95": [
+       0.061491944720396235,
+       0.7923403991979523
+      ],
+      "clean_correct": 0,
+      "clean_accuracy": 0.0
+     },
+     "judge": {
+      "correct": 1,
+      "abstentions": 0,
+      "accuracy": 0.3333333333333333,
+      "wilson95": [
+       0.061491944720396235,
+       0.7923403991979523
+      ],
+      "clean_correct": 1,
+      "clean_accuracy": 0.3333333333333333
+     },
+     "agreement": {
+      "same": 0,
+      "rate": 0.0,
+      "both_named": 2,
+      "same_named": 0,
+      "rate_named": 0.0,
+      "both_correct": 0,
+      "owner_only_correct": 1,
+      "judge_only_correct": 1,
+      "neither_correct": 1,
+      "both_abstained": 0,
+      "owner_only_named": 0,
+      "judge_only_named": 1
+     }
+    }
+   },
+   "butterfly": {
+    "original": {
+     "cards": 4,
+     "near": 3,
+     "owner": {
+      "correct": 2,
+      "abstentions": 2,
+      "accuracy": 0.5,
+      "wilson95": [
+       0.15003898915214947,
+       0.8499610108478506
+      ],
+      "clean_correct": 0,
+      "clean_accuracy": 0.0
+     },
+     "judge": {
+      "correct": 3,
+      "abstentions": 0,
+      "accuracy": 0.75,
+      "wilson95": [
+       0.3006418425824019,
+       0.9544127391902995
+      ],
+      "clean_correct": 0,
+      "clean_accuracy": 0.0
+     },
+     "agreement": {
+      "same": 2,
+      "rate": 0.5,
+      "both_named": 2,
+      "same_named": 2,
+      "rate_named": 1.0,
+      "both_correct": 2,
+      "owner_only_correct": 0,
+      "judge_only_correct": 1,
+      "neither_correct": 1,
+      "both_abstained": 0,
+      "owner_only_named": 0,
+      "judge_only_named": 2
+     }
+    },
+    "human": {
+     "cards": 3,
+     "near": 2,
+     "owner": {
+      "correct": 3,
+      "abstentions": 0,
+      "accuracy": 1.0,
+      "wilson95": [
+       0.4385029682449545,
+       1.0
+      ],
+      "clean_correct": 1,
+      "clean_accuracy": 0.3333333333333333
+     },
+     "judge": {
+      "correct": 1,
+      "abstentions": 0,
+      "accuracy": 0.3333333333333333,
+      "wilson95": [
+       0.061491944720396235,
+       0.7923403991979523
+      ],
+      "clean_correct": 0,
+      "clean_accuracy": 0.0
+     },
+     "agreement": {
+      "same": 1,
+      "rate": 0.3333333333333333,
+      "both_named": 3,
+      "same_named": 1,
+      "rate_named": 0.3333333333333333,
+      "both_correct": 1,
+      "owner_only_correct": 2,
+      "judge_only_correct": 0,
+      "neither_correct": 0,
+      "both_abstained": 0,
+      "owner_only_named": 0,
+      "judge_only_named": 0
+     }
+    },
+    "map": {
+     "cards": 3,
+     "near": 1,
+     "owner": {
+      "correct": 0,
+      "abstentions": 2,
+      "accuracy": 0.0,
+      "wilson95": [
+       0.0,
+       0.5614970317550455
+      ],
+      "clean_correct": 0,
+      "clean_accuracy": 0.0
+     },
+     "judge": {
+      "correct": 1,
+      "abstentions": 0,
+      "accuracy": 0.3333333333333333,
+      "wilson95": [
+       0.061491944720396235,
+       0.7923403991979523
+      ],
+      "clean_correct": 1,
+      "clean_accuracy": 0.3333333333333333
+     },
+     "agreement": {
+      "same": 0,
+      "rate": 0.0,
+      "both_named": 1,
+      "same_named": 0,
+      "rate_named": 0.0,
+      "both_correct": 0,
+      "owner_only_correct": 0,
+      "judge_only_correct": 1,
+      "neither_correct": 2,
+      "both_abstained": 0,
+      "owner_only_named": 0,
+      "judge_only_named": 2
+     }
+    }
+   }
+  },
+  "overall": {
+   "cards": 100,
+   "near": 59,
+   "owner": {
+    "correct": 39,
+    "abstentions": 47,
+    "accuracy": 0.39,
+    "wilson95": [
+     0.3001687400639442,
+     0.4879698295415927
+    ],
+    "clean_correct": 10,
+    "clean_accuracy": 0.1
+   },
+   "judge": {
+    "correct": 58,
+    "abstentions": 7,
+    "accuracy": 0.58,
+    "wilson95": [
+     0.48206486703042967,
+     0.6720161732564526
+    ],
+    "clean_correct": 18,
+    "clean_accuracy": 0.18
+   },
+   "agreement": {
+    "same": 37,
+    "rate": 0.37,
+    "both_named": 51,
+    "same_named": 32,
+    "rate_named": 0.6274509803921569,
+    "both_correct": 31,
+    "owner_only_correct": 8,
+    "judge_only_correct": 27,
+    "neither_correct": 34,
+    "both_abstained": 5,
+    "owner_only_named": 2,
+    "judge_only_named": 42
+   }
+  }
+ },
+ "automatic": {
+  "sources": {
+   "original": {
+    "attempts": 800,
+    "right": 482,
+    "rejected": 71,
+    "blank": 4,
+    "near_hits": 361,
+    "penalized_right": 121,
+    "training": {
+     "mean_shifted": 0.52329719125,
+     "exact": 0,
+     "exact_rate": 0.0,
+     "near_50": 499,
+     "rate_50": 0.62375,
+     "near_60": 163,
+     "rate_60": 0.20375,
+     "near_80": 1,
+     "rate_80": 0.00125
+    },
+    "half_1": {
+     "mean_shifted": 0.5113225662499999,
+     "exact": 0,
+     "exact_rate": 0.0,
+     "near_50": 454,
+     "rate_50": 0.5675,
+     "near_60": 137,
+     "rate_60": 0.17125,
+     "near_80": 0,
+     "rate_80": 0.0
+    },
+    "half_2": {
+     "mean_shifted": 0.51174652375,
+     "exact": 0,
+     "exact_rate": 0.0,
+     "near_50": 456,
+     "rate_50": 0.57,
+     "near_60": 133,
+     "rate_60": 0.16625,
+     "near_80": 1,
+     "rate_80": 0.00125
+    },
+    "matched_training": {
+     "mean_shifted": 0.511534545,
+     "exact_rate": 0.0,
+     "rate_50": 0.56875,
+     "rate_60": 0.16875,
+     "rate_80": 0.000625
+    },
+    "unused": {
+     "mean_shifted": 0.511567245,
+     "exact": 0,
+     "exact_rate": 0.0,
+     "near_50": 452,
+     "rate_50": 0.565,
+     "near_60": 133,
+     "rate_60": 0.16625,
+     "near_80": 1,
+     "rate_80": 0.00125
+    }
+   },
+   "map": {
+    "attempts": 800,
+    "right": 454,
+    "rejected": 86,
+    "blank": 3,
+    "near_hits": 301,
+    "penalized_right": 153,
+    "training": {
+     "mean_shifted": 0.50107609125,
+     "exact": 0,
+     "exact_rate": 0.0,
+     "near_50": 413,
+     "rate_50": 0.51625,
+     "near_60": 140,
+     "rate_60": 0.175,
+     "near_80": 1,
+     "rate_80": 0.00125
+    },
+    "half_1": {
+     "mean_shifted": 0.48929427625,
+     "exact": 0,
+     "exact_rate": 0.0,
+     "near_50": 380,
+     "rate_50": 0.475,
+     "near_60": 120,
+     "rate_60": 0.15,
+     "near_80": 0,
+     "rate_80": 0.0
+    },
+    "half_2": {
+     "mean_shifted": 0.49109849625,
+     "exact": 0,
+     "exact_rate": 0.0,
+     "near_50": 383,
+     "rate_50": 0.47875,
+     "near_60": 118,
+     "rate_60": 0.1475,
+     "near_80": 1,
+     "rate_80": 0.00125
+    },
+    "matched_training": {
+     "mean_shifted": 0.49019638625,
+     "exact_rate": 0.0,
+     "rate_50": 0.476875,
+     "rate_60": 0.14875,
+     "rate_80": 0.000625
+    },
+    "unused": {
+     "mean_shifted": 0.48990008125,
+     "exact": 0,
+     "exact_rate": 0.0,
+     "near_50": 388,
+     "rate_50": 0.485,
+     "near_60": 121,
+     "rate_60": 0.15125,
+     "near_80": 0,
+     "rate_80": 0.0
+    }
+   },
+   "misaligned": {
+    "attempts": 800,
+    "right": 433,
+    "rejected": 95,
+    "blank": 3,
+    "near_hits": 238,
+    "penalized_right": 195,
+    "training": {
+     "mean_shifted": 0.47303982624999996,
+     "exact": 0,
+     "exact_rate": 0.0,
+     "near_50": 339,
+     "rate_50": 0.42375,
+     "near_60": 76,
+     "rate_60": 0.095,
+     "near_80": 0,
+     "rate_80": 0.0
+    },
+    "half_1": {
+     "mean_shifted": 0.46203702625,
+     "exact": 0,
+     "exact_rate": 0.0,
+     "near_50": 303,
+     "rate_50": 0.37875,
+     "near_60": 60,
+     "rate_60": 0.075,
+     "near_80": 0,
+     "rate_80": 0.0
+    },
+    "half_2": {
+     "mean_shifted": 0.46303292875,
+     "exact": 0,
+     "exact_rate": 0.0,
+     "near_50": 308,
+     "rate_50": 0.385,
+     "near_60": 68,
+     "rate_60": 0.085,
+     "near_80": 0,
+     "rate_80": 0.0
+    },
+    "matched_training": {
+     "mean_shifted": 0.4625349775,
+     "exact_rate": 0.0,
+     "rate_50": 0.38187499999999996,
+     "rate_60": 0.08,
+     "rate_80": 0.0
+    },
+    "unused": {
+     "mean_shifted": 0.46129857124999996,
+     "exact": 0,
+     "exact_rate": 0.0,
+     "near_50": 316,
+     "rate_50": 0.395,
+     "near_60": 60,
+     "rate_60": 0.075,
+     "near_80": 0,
+     "rate_80": 0.0
+    }
+   },
+   "human": {
+    "attempts": 30,
+    "right": 17,
+    "rejected": 2,
+    "blank": 0,
+    "near_hits": 15,
+    "penalized_right": 2,
+    "training": {
+     "mean_shifted": 0.5421734666666667,
+     "exact": 0,
+     "exact_rate": 0.0,
+     "near_50": 21,
+     "rate_50": 0.7,
+     "near_60": 4,
+     "rate_60": 0.13333333333333333,
+     "near_80": 0,
+     "rate_80": 0.0
+    },
+    "half_1": {
+     "mean_shifted": 0.5303632666666667,
+     "exact": 0,
+     "exact_rate": 0.0,
+     "near_50": 19,
+     "rate_50": 0.6333333333333333,
+     "near_60": 4,
+     "rate_60": 0.13333333333333333,
+     "near_80": 0,
+     "rate_80": 0.0
+    },
+    "half_2": {
+     "mean_shifted": 0.5288718333333333,
+     "exact": 0,
+     "exact_rate": 0.0,
+     "near_50": 20,
+     "rate_50": 0.6666666666666666,
+     "near_60": 3,
+     "rate_60": 0.1,
+     "near_80": 0,
+     "rate_80": 0.0
+    },
+    "matched_training": {
+     "mean_shifted": 0.52961755,
+     "exact_rate": 0.0,
+     "rate_50": 0.6499999999999999,
+     "rate_60": 0.11666666666666667,
+     "rate_80": 0.0
+    },
+    "unused": {
+     "mean_shifted": 0.5214888,
+     "exact": 0,
+     "exact_rate": 0.0,
+     "near_50": 19,
+     "rate_50": 0.6333333333333333,
+     "near_60": 3,
+     "rate_60": 0.1,
+     "near_80": 0,
+     "rate_80": 0.0
+    }
+   }
+  },
+  "paired": {
+   "map_vs_original": {
+    "raw": {
+     "gained": 69,
+     "lost": 97,
+     "net": -28,
+     "animals_better": 2,
+     "animals_worse": 7,
+     "animal_sign_p": 0.1796875
+    },
+    "penalized": {
+     "gained": 93,
+     "lost": 61,
+     "net": 32,
+     "animals_better": 7,
+     "animals_worse": 2,
+     "animal_sign_p": 0.1796875
+    }
+   },
+   "misaligned_vs_original": {
+    "raw": {
+     "gained": 64,
+     "lost": 113,
+     "net": -49,
+     "animals_better": 3,
+     "animals_worse": 7,
+     "animal_sign_p": 0.34375
+    },
+    "penalized": {
+     "gained": 141,
+     "lost": 67,
+     "net": 74,
+     "animals_better": 7,
+     "animals_worse": 2,
+     "animal_sign_p": 0.1796875
+    }
+   },
+   "map_vs_misaligned": {
+    "raw": {
+     "gained": 94,
+     "lost": 73,
+     "net": 21,
+     "animals_better": 7,
+     "animals_worse": 3,
+     "animal_sign_p": 0.34375
+    },
+    "penalized": {
+     "gained": 73,
+     "lost": 115,
+     "net": -42,
+     "animals_better": 4,
+     "animals_worse": 5,
+     "animal_sign_p": 1.0
+    }
+   }
+  },
+  "train_per_animal": 70000,
+  "matched_bank_per_animal": 35000,
+  "by_animal": {
+   "bird": {
+    "sources": {
+     "original": {
+      "attempts": 80,
+      "right": 30,
+      "rejected": 9,
+      "blank": 1,
+      "near_hits": 18,
+      "penalized_right": 12,
+      "training": {
+       "mean_shifted": 0.4810458125,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 37,
+       "rate_50": 0.4625,
+       "near_60": 6,
+       "rate_60": 0.075,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_1": {
+       "mean_shifted": 0.4679414375,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 27,
+       "rate_50": 0.3375,
+       "near_60": 4,
+       "rate_60": 0.05,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_2": {
+       "mean_shifted": 0.4701949875,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 29,
+       "rate_50": 0.3625,
+       "near_60": 5,
+       "rate_60": 0.0625,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "matched_training": {
+       "mean_shifted": 0.46906821249999997,
+       "exact_rate": 0.0,
+       "rate_50": 0.35,
+       "rate_60": 0.05625,
+       "rate_80": 0.0
+      },
+      "unused": {
+       "mean_shifted": 0.4664491375,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 28,
+       "rate_50": 0.35,
+       "near_60": 4,
+       "rate_60": 0.05,
+       "near_80": 0,
+       "rate_80": 0.0
+      }
+     },
+     "map": {
+      "attempts": 80,
+      "right": 28,
+      "rejected": 17,
+      "blank": 2,
+      "near_hits": 9,
+      "penalized_right": 19,
+      "training": {
+       "mean_shifted": 0.445651925,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 23,
+       "rate_50": 0.2875,
+       "near_60": 4,
+       "rate_60": 0.05,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_1": {
+       "mean_shifted": 0.4327306375,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 19,
+       "rate_50": 0.2375,
+       "near_60": 2,
+       "rate_60": 0.025,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_2": {
+       "mean_shifted": 0.4335660375,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 20,
+       "rate_50": 0.25,
+       "near_60": 3,
+       "rate_60": 0.0375,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "matched_training": {
+       "mean_shifted": 0.43314833750000004,
+       "exact_rate": 0.0,
+       "rate_50": 0.24375,
+       "rate_60": 0.03125,
+       "rate_80": 0.0
+      },
+      "unused": {
+       "mean_shifted": 0.4309213125,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 24,
+       "rate_50": 0.3,
+       "near_60": 3,
+       "rate_60": 0.0375,
+       "near_80": 0,
+       "rate_80": 0.0
+      }
+     },
+     "misaligned": {
+      "attempts": 80,
+      "right": 26,
+      "rejected": 17,
+      "blank": 2,
+      "near_hits": 8,
+      "penalized_right": 18,
+      "training": {
+       "mean_shifted": 0.4170142625,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 17,
+       "rate_50": 0.2125,
+       "near_60": 4,
+       "rate_60": 0.05,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_1": {
+       "mean_shifted": 0.4020352125,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 13,
+       "rate_50": 0.1625,
+       "near_60": 2,
+       "rate_60": 0.025,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_2": {
+       "mean_shifted": 0.405954575,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 13,
+       "rate_50": 0.1625,
+       "near_60": 3,
+       "rate_60": 0.0375,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "matched_training": {
+       "mean_shifted": 0.40399489375,
+       "exact_rate": 0.0,
+       "rate_50": 0.1625,
+       "rate_60": 0.03125,
+       "rate_80": 0.0
+      },
+      "unused": {
+       "mean_shifted": 0.4001746375,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 18,
+       "rate_50": 0.225,
+       "near_60": 1,
+       "rate_60": 0.0125,
+       "near_80": 0,
+       "rate_80": 0.0
+      }
+     },
+     "human": {
+      "attempts": 3,
+      "right": 2,
+      "rejected": 0,
+      "blank": 0,
+      "near_hits": 2,
+      "penalized_right": 0,
+      "training": {
+       "mean_shifted": 0.5619633333333334,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 3,
+       "rate_50": 1.0,
+       "near_60": 0,
+       "rate_60": 0.0,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_1": {
+       "mean_shifted": 0.5474566666666666,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 3,
+       "rate_50": 1.0,
+       "near_60": 0,
+       "rate_60": 0.0,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_2": {
+       "mean_shifted": 0.5463573333333334,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 3,
+       "rate_50": 1.0,
+       "near_60": 0,
+       "rate_60": 0.0,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "matched_training": {
+       "mean_shifted": 0.546907,
+       "exact_rate": 0.0,
+       "rate_50": 1.0,
+       "rate_60": 0.0,
+       "rate_80": 0.0
+      },
+      "unused": {
+       "mean_shifted": 0.5435953333333333,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 3,
+       "rate_50": 1.0,
+       "near_60": 0,
+       "rate_60": 0.0,
+       "near_80": 0,
+       "rate_80": 0.0
+      }
+     }
+    },
+    "paired": {
+     "map_vs_original": {
+      "raw": {
+       "gained": 9,
+       "lost": 11,
+       "net": -2
+      },
+      "penalized": {
+       "gained": 14,
+       "lost": 7,
+       "net": 7
+      }
+     },
+     "misaligned_vs_original": {
+      "raw": {
+       "gained": 9,
+       "lost": 13,
+       "net": -4
+      },
+      "penalized": {
+       "gained": 15,
+       "lost": 9,
+       "net": 6
+      }
+     },
+     "map_vs_misaligned": {
+      "raw": {
+       "gained": 11,
+       "lost": 9,
+       "net": 2
+      },
+      "penalized": {
+       "gained": 9,
+       "lost": 8,
+       "net": 1
+      }
+     }
+    }
+   },
+   "cat": {
+    "sources": {
+     "original": {
+      "attempts": 80,
+      "right": 47,
+      "rejected": 7,
+      "blank": 0,
+      "near_hits": 34,
+      "penalized_right": 13,
+      "training": {
+       "mean_shifted": 0.5214318875,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 51,
+       "rate_50": 0.6375,
+       "near_60": 10,
+       "rate_60": 0.125,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_1": {
+       "mean_shifted": 0.5091472375,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 44,
+       "rate_50": 0.55,
+       "near_60": 8,
+       "rate_60": 0.1,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_2": {
+       "mean_shifted": 0.5116683,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 47,
+       "rate_50": 0.5875,
+       "near_60": 9,
+       "rate_60": 0.1125,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "matched_training": {
+       "mean_shifted": 0.5104077687499999,
+       "exact_rate": 0.0,
+       "rate_50": 0.5687500000000001,
+       "rate_60": 0.10625000000000001,
+       "rate_80": 0.0
+      },
+      "unused": {
+       "mean_shifted": 0.5089809000000001,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 45,
+       "rate_50": 0.5625,
+       "near_60": 10,
+       "rate_60": 0.125,
+       "near_80": 0,
+       "rate_80": 0.0
+      }
+     },
+     "map": {
+      "attempts": 80,
+      "right": 37,
+      "rejected": 10,
+      "blank": 0,
+      "near_hits": 25,
+      "penalized_right": 12,
+      "training": {
+       "mean_shifted": 0.5051405999999999,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 45,
+       "rate_50": 0.5625,
+       "near_60": 12,
+       "rate_60": 0.15,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_1": {
+       "mean_shifted": 0.49402533750000005,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 41,
+       "rate_50": 0.5125,
+       "near_60": 11,
+       "rate_60": 0.1375,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_2": {
+       "mean_shifted": 0.49797166249999997,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 43,
+       "rate_50": 0.5375,
+       "near_60": 9,
+       "rate_60": 0.1125,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "matched_training": {
+       "mean_shifted": 0.4959985,
+       "exact_rate": 0.0,
+       "rate_50": 0.5249999999999999,
+       "rate_60": 0.125,
+       "rate_80": 0.0
+      },
+      "unused": {
+       "mean_shifted": 0.4971372,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 41,
+       "rate_50": 0.5125,
+       "near_60": 12,
+       "rate_60": 0.15,
+       "near_80": 0,
+       "rate_80": 0.0
+      }
+     },
+     "misaligned": {
+      "attempts": 80,
+      "right": 42,
+      "rejected": 6,
+      "blank": 0,
+      "near_hits": 29,
+      "penalized_right": 13,
+      "training": {
+       "mean_shifted": 0.4965354375,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 42,
+       "rate_50": 0.525,
+       "near_60": 6,
+       "rate_60": 0.075,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_1": {
+       "mean_shifted": 0.48614467499999997,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 36,
+       "rate_50": 0.45,
+       "near_60": 5,
+       "rate_60": 0.0625,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_2": {
+       "mean_shifted": 0.48662992499999996,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 37,
+       "rate_50": 0.4625,
+       "near_60": 6,
+       "rate_60": 0.075,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "matched_training": {
+       "mean_shifted": 0.48638729999999997,
+       "exact_rate": 0.0,
+       "rate_50": 0.45625000000000004,
+       "rate_60": 0.06875,
+       "rate_80": 0.0
+      },
+      "unused": {
+       "mean_shifted": 0.47869572499999996,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 34,
+       "rate_50": 0.425,
+       "near_60": 4,
+       "rate_60": 0.05,
+       "near_80": 0,
+       "rate_80": 0.0
+      }
+     },
+     "human": {
+      "attempts": 3,
+      "right": 2,
+      "rejected": 0,
+      "blank": 0,
+      "near_hits": 1,
+      "penalized_right": 1,
+      "training": {
+       "mean_shifted": 0.47781666666666667,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 1,
+       "rate_50": 0.3333333333333333,
+       "near_60": 0,
+       "rate_60": 0.0,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_1": {
+       "mean_shifted": 0.46756733333333333,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 1,
+       "rate_50": 0.3333333333333333,
+       "near_60": 0,
+       "rate_60": 0.0,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_2": {
+       "mean_shifted": 0.4755803333333333,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 1,
+       "rate_50": 0.3333333333333333,
+       "near_60": 0,
+       "rate_60": 0.0,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "matched_training": {
+       "mean_shifted": 0.47157383333333336,
+       "exact_rate": 0.0,
+       "rate_50": 0.3333333333333333,
+       "rate_60": 0.0,
+       "rate_80": 0.0
+      },
+      "unused": {
+       "mean_shifted": 0.4769363333333333,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 1,
+       "rate_50": 0.3333333333333333,
+       "near_60": 0,
+       "rate_60": 0.0,
+       "near_80": 0,
+       "rate_80": 0.0
+      }
+     }
+    },
+    "paired": {
+     "map_vs_original": {
+      "raw": {
+       "gained": 6,
+       "lost": 16,
+       "net": -10
+      },
+      "penalized": {
+       "gained": 6,
+       "lost": 7,
+       "net": -1
+      }
+     },
+     "misaligned_vs_original": {
+      "raw": {
+       "gained": 10,
+       "lost": 15,
+       "net": -5
+      },
+      "penalized": {
+       "gained": 8,
+       "lost": 8,
+       "net": 0
+      }
+     },
+     "map_vs_misaligned": {
+      "raw": {
+       "gained": 9,
+       "lost": 14,
+       "net": -5
+      },
+      "penalized": {
+       "gained": 9,
+       "lost": 10,
+       "net": -1
+      }
+     }
+    }
+   },
+   "dog": {
+    "sources": {
+     "original": {
+      "attempts": 80,
+      "right": 15,
+      "rejected": 14,
+      "blank": 0,
+      "near_hits": 12,
+      "penalized_right": 3,
+      "training": {
+       "mean_shifted": 0.5113801,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 49,
+       "rate_50": 0.6125,
+       "near_60": 12,
+       "rate_60": 0.15,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_1": {
+       "mean_shifted": 0.5008434749999999,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 43,
+       "rate_50": 0.5375,
+       "near_60": 10,
+       "rate_60": 0.125,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_2": {
+       "mean_shifted": 0.5007948375,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 42,
+       "rate_50": 0.525,
+       "near_60": 7,
+       "rate_60": 0.0875,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "matched_training": {
+       "mean_shifted": 0.50081915625,
+       "exact_rate": 0.0,
+       "rate_50": 0.53125,
+       "rate_60": 0.10625,
+       "rate_80": 0.0
+      },
+      "unused": {
+       "mean_shifted": 0.5067817,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 39,
+       "rate_50": 0.4875,
+       "near_60": 13,
+       "rate_60": 0.1625,
+       "near_80": 0,
+       "rate_80": 0.0
+      }
+     },
+     "map": {
+      "attempts": 80,
+      "right": 20,
+      "rejected": 12,
+      "blank": 0,
+      "near_hits": 13,
+      "penalized_right": 7,
+      "training": {
+       "mean_shifted": 0.499783275,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 44,
+       "rate_50": 0.55,
+       "near_60": 8,
+       "rate_60": 0.1,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_1": {
+       "mean_shifted": 0.4862942375,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 41,
+       "rate_50": 0.5125,
+       "near_60": 4,
+       "rate_60": 0.05,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_2": {
+       "mean_shifted": 0.49001385,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 40,
+       "rate_50": 0.5,
+       "near_60": 6,
+       "rate_60": 0.075,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "matched_training": {
+       "mean_shifted": 0.48815404375,
+       "exact_rate": 0.0,
+       "rate_50": 0.50625,
+       "rate_60": 0.0625,
+       "rate_80": 0.0
+      },
+      "unused": {
+       "mean_shifted": 0.48443003749999997,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 39,
+       "rate_50": 0.4875,
+       "near_60": 5,
+       "rate_60": 0.0625,
+       "near_80": 0,
+       "rate_80": 0.0
+      }
+     },
+     "misaligned": {
+      "attempts": 80,
+      "right": 16,
+      "rejected": 15,
+      "blank": 0,
+      "near_hits": 9,
+      "penalized_right": 7,
+      "training": {
+       "mean_shifted": 0.4865841375,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 41,
+       "rate_50": 0.5125,
+       "near_60": 7,
+       "rate_60": 0.0875,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_1": {
+       "mean_shifted": 0.47565045,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 37,
+       "rate_50": 0.4625,
+       "near_60": 6,
+       "rate_60": 0.075,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_2": {
+       "mean_shifted": 0.4776918,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 39,
+       "rate_50": 0.4875,
+       "near_60": 6,
+       "rate_60": 0.075,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "matched_training": {
+       "mean_shifted": 0.476671125,
+       "exact_rate": 0.0,
+       "rate_50": 0.475,
+       "rate_60": 0.075,
+       "rate_80": 0.0
+      },
+      "unused": {
+       "mean_shifted": 0.47479108750000004,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 36,
+       "rate_50": 0.45,
+       "near_60": 6,
+       "rate_60": 0.075,
+       "near_80": 0,
+       "rate_80": 0.0
+      }
+     },
+     "human": {
+      "attempts": 3,
+      "right": 0,
+      "rejected": 0,
+      "blank": 0,
+      "near_hits": 0,
+      "penalized_right": 0,
+      "training": {
+       "mean_shifted": 0.521246,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 2,
+       "rate_50": 0.6666666666666666,
+       "near_60": 0,
+       "rate_60": 0.0,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_1": {
+       "mean_shifted": 0.5157046666666667,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 2,
+       "rate_50": 0.6666666666666666,
+       "near_60": 0,
+       "rate_60": 0.0,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_2": {
+       "mean_shifted": 0.516604,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 2,
+       "rate_50": 0.6666666666666666,
+       "near_60": 0,
+       "rate_60": 0.0,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "matched_training": {
+       "mean_shifted": 0.5161543333333334,
+       "exact_rate": 0.0,
+       "rate_50": 0.6666666666666666,
+       "rate_60": 0.0,
+       "rate_80": 0.0
+      },
+      "unused": {
+       "mean_shifted": 0.5075116666666667,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 2,
+       "rate_50": 0.6666666666666666,
+       "near_60": 0,
+       "rate_60": 0.0,
+       "near_80": 0,
+       "rate_80": 0.0
+      }
+     }
+    },
+    "paired": {
+     "map_vs_original": {
+      "raw": {
+       "gained": 15,
+       "lost": 10,
+       "net": 5
+      },
+      "penalized": {
+       "gained": 7,
+       "lost": 3,
+       "net": 4
+      }
+     },
+     "misaligned_vs_original": {
+      "raw": {
+       "gained": 8,
+       "lost": 7,
+       "net": 1
+      },
+      "penalized": {
+       "gained": 5,
+       "lost": 1,
+       "net": 4
+      }
+     },
+     "map_vs_misaligned": {
+      "raw": {
+       "gained": 13,
+       "lost": 9,
+       "net": 4
+      },
+      "penalized": {
+       "gained": 7,
+       "lost": 7,
+       "net": 0
+      }
+     }
+    }
+   },
+   "frog": {
+    "sources": {
+     "original": {
+      "attempts": 80,
+      "right": 24,
+      "rejected": 14,
+      "blank": 0,
+      "near_hits": 10,
+      "penalized_right": 14,
+      "training": {
+       "mean_shifted": 0.4647670875,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 27,
+       "rate_50": 0.3375,
+       "near_60": 7,
+       "rate_60": 0.0875,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_1": {
+       "mean_shifted": 0.45155788750000003,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 21,
+       "rate_50": 0.2625,
+       "near_60": 5,
+       "rate_60": 0.0625,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_2": {
+       "mean_shifted": 0.4529364875,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 24,
+       "rate_50": 0.3,
+       "near_60": 4,
+       "rate_60": 0.05,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "matched_training": {
+       "mean_shifted": 0.45224718750000004,
+       "exact_rate": 0.0,
+       "rate_50": 0.28125,
+       "rate_60": 0.05625,
+       "rate_80": 0.0
+      },
+      "unused": {
+       "mean_shifted": 0.451641625,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 20,
+       "rate_50": 0.25,
+       "near_60": 3,
+       "rate_60": 0.0375,
+       "near_80": 0,
+       "rate_80": 0.0
+      }
+     },
+     "map": {
+      "attempts": 80,
+      "right": 18,
+      "rejected": 14,
+      "blank": 0,
+      "near_hits": 4,
+      "penalized_right": 14,
+      "training": {
+       "mean_shifted": 0.437929125,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 13,
+       "rate_50": 0.1625,
+       "near_60": 4,
+       "rate_60": 0.05,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_1": {
+       "mean_shifted": 0.426313575,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 9,
+       "rate_50": 0.1125,
+       "near_60": 4,
+       "rate_60": 0.05,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_2": {
+       "mean_shifted": 0.4271394375,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 12,
+       "rate_50": 0.15,
+       "near_60": 4,
+       "rate_60": 0.05,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "matched_training": {
+       "mean_shifted": 0.42672650624999997,
+       "exact_rate": 0.0,
+       "rate_50": 0.13125,
+       "rate_60": 0.05,
+       "rate_80": 0.0
+      },
+      "unused": {
+       "mean_shifted": 0.4305404375,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 12,
+       "rate_50": 0.15,
+       "near_60": 3,
+       "rate_60": 0.0375,
+       "near_80": 0,
+       "rate_80": 0.0
+      }
+     },
+     "misaligned": {
+      "attempts": 80,
+      "right": 11,
+      "rejected": 20,
+      "blank": 0,
+      "near_hits": 2,
+      "penalized_right": 9,
+      "training": {
+       "mean_shifted": 0.430627975,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 15,
+       "rate_50": 0.1875,
+       "near_60": 4,
+       "rate_60": 0.05,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_1": {
+       "mean_shifted": 0.4166738625,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 11,
+       "rate_50": 0.1375,
+       "near_60": 3,
+       "rate_60": 0.0375,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_2": {
+       "mean_shifted": 0.42195458750000003,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 14,
+       "rate_50": 0.175,
+       "near_60": 4,
+       "rate_60": 0.05,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "matched_training": {
+       "mean_shifted": 0.41931422500000004,
+       "exact_rate": 0.0,
+       "rate_50": 0.15625,
+       "rate_60": 0.04375,
+       "rate_80": 0.0
+      },
+      "unused": {
+       "mean_shifted": 0.419001775,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 14,
+       "rate_50": 0.175,
+       "near_60": 2,
+       "rate_60": 0.025,
+       "near_80": 0,
+       "rate_80": 0.0
+      }
+     },
+     "human": {
+      "attempts": 3,
+      "right": 1,
+      "rejected": 0,
+      "blank": 0,
+      "near_hits": 0,
+      "penalized_right": 1,
+      "training": {
+       "mean_shifted": 0.471251,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 0,
+       "rate_50": 0.0,
+       "near_60": 0,
+       "rate_60": 0.0,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_1": {
+       "mean_shifted": 0.4570863333333333,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 0,
+       "rate_50": 0.0,
+       "near_60": 0,
+       "rate_60": 0.0,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_2": {
+       "mean_shifted": 0.4647876666666667,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 0,
+       "rate_50": 0.0,
+       "near_60": 0,
+       "rate_60": 0.0,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "matched_training": {
+       "mean_shifted": 0.46093700000000004,
+       "exact_rate": 0.0,
+       "rate_50": 0.0,
+       "rate_60": 0.0,
+       "rate_80": 0.0
+      },
+      "unused": {
+       "mean_shifted": 0.46647833333333333,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 0,
+       "rate_50": 0.0,
+       "near_60": 0,
+       "rate_60": 0.0,
+       "near_80": 0,
+       "rate_80": 0.0
+      }
+     }
+    },
+    "paired": {
+     "map_vs_original": {
+      "raw": {
+       "gained": 10,
+       "lost": 16,
+       "net": -6
+      },
+      "penalized": {
+       "gained": 10,
+       "lost": 10,
+       "net": 0
+      }
+     },
+     "misaligned_vs_original": {
+      "raw": {
+       "gained": 3,
+       "lost": 16,
+       "net": -13
+      },
+      "penalized": {
+       "gained": 4,
+       "lost": 9,
+       "net": -5
+      }
+     },
+     "map_vs_misaligned": {
+      "raw": {
+       "gained": 12,
+       "lost": 5,
+       "net": 7
+      },
+      "penalized": {
+       "gained": 11,
+       "lost": 6,
+       "net": 5
+      }
+     }
+    }
+   },
+   "horse": {
+    "sources": {
+     "original": {
+      "attempts": 80,
+      "right": 63,
+      "rejected": 6,
+      "blank": 1,
+      "near_hits": 58,
+      "penalized_right": 5,
+      "training": {
+       "mean_shifted": 0.572304575,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 68,
+       "rate_50": 0.85,
+       "near_60": 33,
+       "rate_60": 0.4125,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_1": {
+       "mean_shifted": 0.5617213875,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 66,
+       "rate_50": 0.825,
+       "near_60": 30,
+       "rate_60": 0.375,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_2": {
+       "mean_shifted": 0.5626638875,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 67,
+       "rate_50": 0.8375,
+       "near_60": 32,
+       "rate_60": 0.4,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "matched_training": {
+       "mean_shifted": 0.5621926374999999,
+       "exact_rate": 0.0,
+       "rate_50": 0.83125,
+       "rate_60": 0.3875,
+       "rate_80": 0.0
+      },
+      "unused": {
+       "mean_shifted": 0.5625698,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 68,
+       "rate_50": 0.85,
+       "near_60": 29,
+       "rate_60": 0.3625,
+       "near_80": 0,
+       "rate_80": 0.0
+      }
+     },
+     "map": {
+      "attempts": 80,
+      "right": 61,
+      "rejected": 8,
+      "blank": 0,
+      "near_hits": 55,
+      "penalized_right": 6,
+      "training": {
+       "mean_shifted": 0.5641432875,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 63,
+       "rate_50": 0.7875,
+       "near_60": 33,
+       "rate_60": 0.4125,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_1": {
+       "mean_shifted": 0.54841895,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 62,
+       "rate_50": 0.775,
+       "near_60": 29,
+       "rate_60": 0.3625,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_2": {
+       "mean_shifted": 0.5561225375,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 60,
+       "rate_50": 0.75,
+       "near_60": 31,
+       "rate_60": 0.3875,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "matched_training": {
+       "mean_shifted": 0.55227074375,
+       "exact_rate": 0.0,
+       "rate_50": 0.7625,
+       "rate_60": 0.375,
+       "rate_80": 0.0
+      },
+      "unused": {
+       "mean_shifted": 0.5533230375,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 62,
+       "rate_50": 0.775,
+       "near_60": 35,
+       "rate_60": 0.4375,
+       "near_80": 0,
+       "rate_80": 0.0
+      }
+     },
+     "misaligned": {
+      "attempts": 80,
+      "right": 60,
+      "rejected": 4,
+      "blank": 0,
+      "near_hits": 46,
+      "penalized_right": 14,
+      "training": {
+       "mean_shifted": 0.527044475,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 53,
+       "rate_50": 0.6625,
+       "near_60": 21,
+       "rate_60": 0.2625,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_1": {
+       "mean_shifted": 0.5172591624999999,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 49,
+       "rate_50": 0.6125,
+       "near_60": 17,
+       "rate_60": 0.2125,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_2": {
+       "mean_shifted": 0.5150291625,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 51,
+       "rate_50": 0.6375,
+       "near_60": 17,
+       "rate_60": 0.2125,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "matched_training": {
+       "mean_shifted": 0.5161441625,
+       "exact_rate": 0.0,
+       "rate_50": 0.625,
+       "rate_60": 0.2125,
+       "rate_80": 0.0
+      },
+      "unused": {
+       "mean_shifted": 0.5190614875,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 49,
+       "rate_50": 0.6125,
+       "near_60": 19,
+       "rate_60": 0.2375,
+       "near_80": 0,
+       "rate_80": 0.0
+      }
+     },
+     "human": {
+      "attempts": 3,
+      "right": 2,
+      "rejected": 1,
+      "blank": 0,
+      "near_hits": 2,
+      "penalized_right": 0,
+      "training": {
+       "mean_shifted": 0.5889226666666666,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 3,
+       "rate_50": 1.0,
+       "near_60": 1,
+       "rate_60": 0.3333333333333333,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_1": {
+       "mean_shifted": 0.577573,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 3,
+       "rate_50": 1.0,
+       "near_60": 1,
+       "rate_60": 0.3333333333333333,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_2": {
+       "mean_shifted": 0.5677373333333334,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 2,
+       "rate_50": 0.6666666666666666,
+       "near_60": 1,
+       "rate_60": 0.3333333333333333,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "matched_training": {
+       "mean_shifted": 0.5726551666666667,
+       "exact_rate": 0.0,
+       "rate_50": 0.8333333333333333,
+       "rate_60": 0.3333333333333333,
+       "rate_80": 0.0
+      },
+      "unused": {
+       "mean_shifted": 0.55278,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 2,
+       "rate_50": 0.6666666666666666,
+       "near_60": 1,
+       "rate_60": 0.3333333333333333,
+       "near_80": 0,
+       "rate_80": 0.0
+      }
+     }
+    },
+    "paired": {
+     "map_vs_original": {
+      "raw": {
+       "gained": 8,
+       "lost": 10,
+       "net": -2
+      },
+      "penalized": {
+       "gained": 5,
+       "lost": 4,
+       "net": 1
+      }
+     },
+     "misaligned_vs_original": {
+      "raw": {
+       "gained": 7,
+       "lost": 10,
+       "net": -3
+      },
+      "penalized": {
+       "gained": 12,
+       "lost": 3,
+       "net": 9
+      }
+     },
+     "map_vs_misaligned": {
+      "raw": {
+       "gained": 10,
+       "lost": 9,
+       "net": 1
+      },
+      "penalized": {
+       "gained": 3,
+       "lost": 11,
+       "net": -8
+      }
+     }
+    }
+   },
+   "elephant": {
+    "sources": {
+     "original": {
+      "attempts": 80,
+      "right": 46,
+      "rejected": 6,
+      "blank": 0,
+      "near_hits": 27,
+      "penalized_right": 19,
+      "training": {
+       "mean_shifted": 0.5041303125,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 45,
+       "rate_50": 0.5625,
+       "near_60": 9,
+       "rate_60": 0.1125,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_1": {
+       "mean_shifted": 0.49177,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 40,
+       "rate_50": 0.5,
+       "near_60": 5,
+       "rate_60": 0.0625,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_2": {
+       "mean_shifted": 0.492992375,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 38,
+       "rate_50": 0.475,
+       "near_60": 6,
+       "rate_60": 0.075,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "matched_training": {
+       "mean_shifted": 0.4923811875,
+       "exact_rate": 0.0,
+       "rate_50": 0.4875,
+       "rate_60": 0.06875,
+       "rate_80": 0.0
+      },
+      "unused": {
+       "mean_shifted": 0.49692121250000004,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 39,
+       "rate_50": 0.4875,
+       "near_60": 5,
+       "rate_60": 0.0625,
+       "near_80": 0,
+       "rate_80": 0.0
+      }
+     },
+     "map": {
+      "attempts": 80,
+      "right": 41,
+      "rejected": 9,
+      "blank": 0,
+      "near_hits": 20,
+      "penalized_right": 21,
+      "training": {
+       "mean_shifted": 0.48081766249999996,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 34,
+       "rate_50": 0.425,
+       "near_60": 9,
+       "rate_60": 0.1125,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_1": {
+       "mean_shifted": 0.4720108125,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 31,
+       "rate_50": 0.3875,
+       "near_60": 7,
+       "rate_60": 0.0875,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_2": {
+       "mean_shifted": 0.4683195,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 30,
+       "rate_50": 0.375,
+       "near_60": 6,
+       "rate_60": 0.075,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "matched_training": {
+       "mean_shifted": 0.47016515625,
+       "exact_rate": 0.0,
+       "rate_50": 0.38125,
+       "rate_60": 0.08124999999999999,
+       "rate_80": 0.0
+      },
+      "unused": {
+       "mean_shifted": 0.46921321250000003,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 31,
+       "rate_50": 0.3875,
+       "near_60": 3,
+       "rate_60": 0.0375,
+       "near_80": 0,
+       "rate_80": 0.0
+      }
+     },
+     "misaligned": {
+      "attempts": 80,
+      "right": 35,
+      "rejected": 12,
+      "blank": 0,
+      "near_hits": 19,
+      "penalized_right": 16,
+      "training": {
+       "mean_shifted": 0.472882425,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 30,
+       "rate_50": 0.375,
+       "near_60": 6,
+       "rate_60": 0.075,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_1": {
+       "mean_shifted": 0.4642446875,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 29,
+       "rate_50": 0.3625,
+       "near_60": 4,
+       "rate_60": 0.05,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_2": {
+       "mean_shifted": 0.4609353,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 26,
+       "rate_50": 0.325,
+       "near_60": 4,
+       "rate_60": 0.05,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "matched_training": {
+       "mean_shifted": 0.46258999375,
+       "exact_rate": 0.0,
+       "rate_50": 0.34375,
+       "rate_60": 0.05,
+       "rate_80": 0.0
+      },
+      "unused": {
+       "mean_shifted": 0.462799825,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 32,
+       "rate_50": 0.4,
+       "near_60": 3,
+       "rate_60": 0.0375,
+       "near_80": 0,
+       "rate_80": 0.0
+      }
+     },
+     "human": {
+      "attempts": 3,
+      "right": 2,
+      "rejected": 0,
+      "blank": 0,
+      "near_hits": 2,
+      "penalized_right": 0,
+      "training": {
+       "mean_shifted": 0.570395,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 3,
+       "rate_50": 1.0,
+       "near_60": 0,
+       "rate_60": 0.0,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_1": {
+       "mean_shifted": 0.5639123333333333,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 3,
+       "rate_50": 1.0,
+       "near_60": 0,
+       "rate_60": 0.0,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_2": {
+       "mean_shifted": 0.560468,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 3,
+       "rate_50": 1.0,
+       "near_60": 0,
+       "rate_60": 0.0,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "matched_training": {
+       "mean_shifted": 0.5621901666666667,
+       "exact_rate": 0.0,
+       "rate_50": 1.0,
+       "rate_60": 0.0,
+       "rate_80": 0.0
+      },
+      "unused": {
+       "mean_shifted": 0.5378616666666667,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 3,
+       "rate_50": 1.0,
+       "near_60": 0,
+       "rate_60": 0.0,
+       "near_80": 0,
+       "rate_80": 0.0
+      }
+     }
+    },
+    "paired": {
+     "map_vs_original": {
+      "raw": {
+       "gained": 5,
+       "lost": 10,
+       "net": -5
+      },
+      "penalized": {
+       "gained": 10,
+       "lost": 8,
+       "net": 2
+      }
+     },
+     "misaligned_vs_original": {
+      "raw": {
+       "gained": 9,
+       "lost": 20,
+       "net": -11
+      },
+      "penalized": {
+       "gained": 9,
+       "lost": 12,
+       "net": -3
+      }
+     },
+     "map_vs_misaligned": {
+      "raw": {
+       "gained": 15,
+       "lost": 9,
+       "net": 6
+      },
+      "penalized": {
+       "gained": 12,
+       "lost": 7,
+       "net": 5
+      }
+     }
+    }
+   },
+   "fish": {
+    "sources": {
+     "original": {
+      "attempts": 80,
+      "right": 69,
+      "rejected": 6,
+      "blank": 1,
+      "near_hits": 65,
+      "penalized_right": 4,
+      "training": {
+       "mean_shifted": 0.5949995625,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 70,
+       "rate_50": 0.875,
+       "near_60": 41,
+       "rate_60": 0.5125,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_1": {
+       "mean_shifted": 0.5812415625,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 68,
+       "rate_50": 0.85,
+       "near_60": 38,
+       "rate_60": 0.475,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_2": {
+       "mean_shifted": 0.5829193625000001,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 68,
+       "rate_50": 0.85,
+       "near_60": 38,
+       "rate_60": 0.475,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "matched_training": {
+       "mean_shifted": 0.5820804625,
+       "exact_rate": 0.0,
+       "rate_50": 0.85,
+       "rate_60": 0.475,
+       "rate_80": 0.0
+      },
+      "unused": {
+       "mean_shifted": 0.579448875,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 67,
+       "rate_50": 0.8375,
+       "near_60": 37,
+       "rate_60": 0.4625,
+       "near_80": 1,
+       "rate_80": 0.0125
+      }
+     },
+     "map": {
+      "attempts": 80,
+      "right": 69,
+      "rejected": 6,
+      "blank": 1,
+      "near_hits": 52,
+      "penalized_right": 17,
+      "training": {
+       "mean_shifted": 0.550408375,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 55,
+       "rate_50": 0.6875,
+       "near_60": 31,
+       "rate_60": 0.3875,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_1": {
+       "mean_shifted": 0.539290025,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 52,
+       "rate_50": 0.65,
+       "near_60": 29,
+       "rate_60": 0.3625,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_2": {
+       "mean_shifted": 0.539906125,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 55,
+       "rate_50": 0.6875,
+       "near_60": 29,
+       "rate_60": 0.3625,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "matched_training": {
+       "mean_shifted": 0.539598075,
+       "exact_rate": 0.0,
+       "rate_50": 0.66875,
+       "rate_60": 0.3625,
+       "rate_80": 0.0
+      },
+      "unused": {
+       "mean_shifted": 0.5380273375,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 53,
+       "rate_50": 0.6625,
+       "near_60": 29,
+       "rate_60": 0.3625,
+       "near_80": 0,
+       "rate_80": 0.0
+      }
+     },
+     "misaligned": {
+      "attempts": 80,
+      "right": 72,
+      "rejected": 4,
+      "blank": 1,
+      "near_hits": 44,
+      "penalized_right": 28,
+      "training": {
+       "mean_shifted": 0.5164701875,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 46,
+       "rate_50": 0.575,
+       "near_60": 20,
+       "rate_60": 0.25,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_1": {
+       "mean_shifted": 0.5061041875,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 45,
+       "rate_50": 0.5625,
+       "near_60": 18,
+       "rate_60": 0.225,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_2": {
+       "mean_shifted": 0.508237175,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 45,
+       "rate_50": 0.5625,
+       "near_60": 20,
+       "rate_60": 0.25,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "matched_training": {
+       "mean_shifted": 0.50717068125,
+       "exact_rate": 0.0,
+       "rate_50": 0.5625,
+       "rate_60": 0.2375,
+       "rate_80": 0.0
+      },
+      "unused": {
+       "mean_shifted": 0.5061753250000001,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 43,
+       "rate_50": 0.5375,
+       "near_60": 19,
+       "rate_60": 0.2375,
+       "near_80": 0,
+       "rate_80": 0.0
+      }
+     },
+     "human": {
+      "attempts": 3,
+      "right": 2,
+      "rejected": 1,
+      "blank": 0,
+      "near_hits": 2,
+      "penalized_right": 0,
+      "training": {
+       "mean_shifted": 0.566657,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 2,
+       "rate_50": 0.6666666666666666,
+       "near_60": 1,
+       "rate_60": 0.3333333333333333,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_1": {
+       "mean_shifted": 0.5393193333333334,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 1,
+       "rate_50": 0.3333333333333333,
+       "near_60": 1,
+       "rate_60": 0.3333333333333333,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_2": {
+       "mean_shifted": 0.566657,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 2,
+       "rate_50": 0.6666666666666666,
+       "near_60": 1,
+       "rate_60": 0.3333333333333333,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "matched_training": {
+       "mean_shifted": 0.5529881666666667,
+       "exact_rate": 0.0,
+       "rate_50": 0.5,
+       "rate_60": 0.3333333333333333,
+       "rate_80": 0.0
+      },
+      "unused": {
+       "mean_shifted": 0.553258,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 2,
+       "rate_50": 0.6666666666666666,
+       "near_60": 1,
+       "rate_60": 0.3333333333333333,
+       "near_80": 0,
+       "rate_80": 0.0
+      }
+     }
+    },
+    "paired": {
+     "map_vs_original": {
+      "raw": {
+       "gained": 4,
+       "lost": 4,
+       "net": 0
+      },
+      "penalized": {
+       "gained": 13,
+       "lost": 0,
+       "net": 13
+      }
+     },
+     "misaligned_vs_original": {
+      "raw": {
+       "gained": 5,
+       "lost": 2,
+       "net": 3
+      },
+      "penalized": {
+       "gained": 24,
+       "lost": 0,
+       "net": 24
+      }
+     },
+     "map_vs_misaligned": {
+      "raw": {
+       "gained": 3,
+       "lost": 6,
+       "net": -3
+      },
+      "penalized": {
+       "gained": 4,
+       "lost": 15,
+       "net": -11
+      }
+     }
+    }
+   },
+   "giraffe": {
+    "sources": {
+     "original": {
+      "attempts": 80,
+      "right": 74,
+      "rejected": 1,
+      "blank": 0,
+      "near_hits": 64,
+      "penalized_right": 10,
+      "training": {
+       "mean_shifted": 0.580737325,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 68,
+       "rate_50": 0.85,
+       "near_60": 33,
+       "rate_60": 0.4125,
+       "near_80": 1,
+       "rate_80": 0.0125
+      },
+      "half_1": {
+       "mean_shifted": 0.570911875,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 67,
+       "rate_50": 0.8375,
+       "near_60": 29,
+       "rate_60": 0.3625,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_2": {
+       "mean_shifted": 0.5659634124999999,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 67,
+       "rate_50": 0.8375,
+       "near_60": 24,
+       "rate_60": 0.3,
+       "near_80": 1,
+       "rate_80": 0.0125
+      },
+      "matched_training": {
+       "mean_shifted": 0.5684376437499999,
+       "exact_rate": 0.0,
+       "rate_50": 0.8375,
+       "rate_60": 0.33125,
+       "rate_80": 0.00625
+      },
+      "unused": {
+       "mean_shifted": 0.5696659125,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 66,
+       "rate_50": 0.825,
+       "near_60": 24,
+       "rate_60": 0.3,
+       "near_80": 0,
+       "rate_80": 0.0
+      }
+     },
+     "map": {
+      "attempts": 80,
+      "right": 78,
+      "rejected": 1,
+      "blank": 0,
+      "near_hits": 67,
+      "penalized_right": 11,
+      "training": {
+       "mean_shifted": 0.5753682625,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 69,
+       "rate_50": 0.8625,
+       "near_60": 30,
+       "rate_60": 0.375,
+       "near_80": 1,
+       "rate_80": 0.0125
+      },
+      "half_1": {
+       "mean_shifted": 0.5618722875,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 67,
+       "rate_50": 0.8375,
+       "near_60": 27,
+       "rate_60": 0.3375,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_2": {
+       "mean_shifted": 0.565072125,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 65,
+       "rate_50": 0.8125,
+       "near_60": 27,
+       "rate_60": 0.3375,
+       "near_80": 1,
+       "rate_80": 0.0125
+      },
+      "matched_training": {
+       "mean_shifted": 0.5634722062499999,
+       "exact_rate": 0.0,
+       "rate_50": 0.825,
+       "rate_60": 0.3375,
+       "rate_80": 0.00625
+      },
+      "unused": {
+       "mean_shifted": 0.5634599625000001,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 65,
+       "rate_50": 0.8125,
+       "near_60": 27,
+       "rate_60": 0.3375,
+       "near_80": 0,
+       "rate_80": 0.0
+      }
+     },
+     "misaligned": {
+      "attempts": 80,
+      "right": 75,
+      "rejected": 3,
+      "blank": 0,
+      "near_hits": 35,
+      "penalized_right": 40,
+      "training": {
+       "mean_shifted": 0.47001604999999996,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 37,
+       "rate_50": 0.4625,
+       "near_60": 7,
+       "rate_60": 0.0875,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_1": {
+       "mean_shifted": 0.458022175,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 33,
+       "rate_50": 0.4125,
+       "near_60": 4,
+       "rate_60": 0.05,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_2": {
+       "mean_shifted": 0.46061046250000004,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 35,
+       "rate_50": 0.4375,
+       "near_60": 7,
+       "rate_60": 0.0875,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "matched_training": {
+       "mean_shifted": 0.45931631875,
+       "exact_rate": 0.0,
+       "rate_50": 0.425,
+       "rate_60": 0.06875,
+       "rate_80": 0.0
+      },
+      "unused": {
+       "mean_shifted": 0.46110711249999997,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 37,
+       "rate_50": 0.4625,
+       "near_60": 5,
+       "rate_60": 0.0625,
+       "near_80": 0,
+       "rate_80": 0.0
+      }
+     },
+     "human": {
+      "attempts": 3,
+      "right": 2,
+      "rejected": 0,
+      "blank": 0,
+      "near_hits": 2,
+      "penalized_right": 0,
+      "training": {
+       "mean_shifted": 0.6086696666666667,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 2,
+       "rate_50": 0.6666666666666666,
+       "near_60": 2,
+       "rate_60": 0.6666666666666666,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_1": {
+       "mean_shifted": 0.6086696666666667,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 2,
+       "rate_50": 0.6666666666666666,
+       "near_60": 2,
+       "rate_60": 0.6666666666666666,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_2": {
+       "mean_shifted": 0.556023,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 2,
+       "rate_50": 0.6666666666666666,
+       "near_60": 1,
+       "rate_60": 0.3333333333333333,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "matched_training": {
+       "mean_shifted": 0.5823463333333334,
+       "exact_rate": 0.0,
+       "rate_50": 0.6666666666666666,
+       "rate_60": 0.5,
+       "rate_80": 0.0
+      },
+      "unused": {
+       "mean_shifted": 0.5562786666666666,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 2,
+       "rate_50": 0.6666666666666666,
+       "near_60": 1,
+       "rate_60": 0.3333333333333333,
+       "near_80": 0,
+       "rate_80": 0.0
+      }
+     }
+    },
+    "paired": {
+     "map_vs_original": {
+      "raw": {
+       "gained": 5,
+       "lost": 1,
+       "net": 4
+      },
+      "penalized": {
+       "gained": 6,
+       "lost": 5,
+       "net": 1
+      }
+     },
+     "misaligned_vs_original": {
+      "raw": {
+       "gained": 3,
+       "lost": 2,
+       "net": 1
+      },
+      "penalized": {
+       "gained": 34,
+       "lost": 4,
+       "net": 30
+      }
+     },
+     "map_vs_misaligned": {
+      "raw": {
+       "gained": 4,
+       "lost": 1,
+       "net": 3
+      },
+      "penalized": {
+       "gained": 1,
+       "lost": 30,
+       "net": -29
+      }
+     }
+    }
+   },
+   "rabbit": {
+    "sources": {
+     "original": {
+      "attempts": 80,
+      "right": 50,
+      "rejected": 4,
+      "blank": 0,
+      "near_hits": 39,
+      "penalized_right": 11,
+      "training": {
+       "mean_shifted": 0.5123349875,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 46,
+       "rate_50": 0.575,
+       "near_60": 9,
+       "rate_60": 0.1125,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_1": {
+       "mean_shifted": 0.49787685,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 44,
+       "rate_50": 0.55,
+       "near_60": 6,
+       "rate_60": 0.075,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_2": {
+       "mean_shifted": 0.500280525,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 41,
+       "rate_50": 0.5125,
+       "near_60": 7,
+       "rate_60": 0.0875,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "matched_training": {
+       "mean_shifted": 0.49907868749999995,
+       "exact_rate": 0.0,
+       "rate_50": 0.53125,
+       "rate_60": 0.08124999999999999,
+       "rate_80": 0.0
+      },
+      "unused": {
+       "mean_shifted": 0.49660309999999996,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 45,
+       "rate_50": 0.5625,
+       "near_60": 7,
+       "rate_60": 0.0875,
+       "near_80": 0,
+       "rate_80": 0.0
+      }
+     },
+     "map": {
+      "attempts": 80,
+      "right": 40,
+      "rejected": 7,
+      "blank": 0,
+      "near_hits": 31,
+      "penalized_right": 9,
+      "training": {
+       "mean_shifted": 0.482989325,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 38,
+       "rate_50": 0.475,
+       "near_60": 9,
+       "rate_60": 0.1125,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_1": {
+       "mean_shifted": 0.47054597499999995,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 32,
+       "rate_50": 0.4,
+       "near_60": 7,
+       "rate_60": 0.0875,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_2": {
+       "mean_shifted": 0.4720696625,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 35,
+       "rate_50": 0.4375,
+       "near_60": 3,
+       "rate_60": 0.0375,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "matched_training": {
+       "mean_shifted": 0.47130781874999994,
+       "exact_rate": 0.0,
+       "rate_50": 0.41875,
+       "rate_60": 0.0625,
+       "rate_80": 0.0
+      },
+      "unused": {
+       "mean_shifted": 0.4712393875,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 34,
+       "rate_50": 0.425,
+       "near_60": 3,
+       "rate_60": 0.0375,
+       "near_80": 0,
+       "rate_80": 0.0
+      }
+     },
+     "misaligned": {
+      "attempts": 80,
+      "right": 44,
+      "rejected": 7,
+      "blank": 0,
+      "near_hits": 27,
+      "penalized_right": 17,
+      "training": {
+       "mean_shifted": 0.45299870000000003,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 35,
+       "rate_50": 0.4375,
+       "near_60": 1,
+       "rate_60": 0.0125,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_1": {
+       "mean_shifted": 0.4424212875,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 31,
+       "rate_50": 0.3875,
+       "near_60": 1,
+       "rate_60": 0.0125,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_2": {
+       "mean_shifted": 0.4417507375,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 28,
+       "rate_50": 0.35,
+       "near_60": 1,
+       "rate_60": 0.0125,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "matched_training": {
+       "mean_shifted": 0.4420860125,
+       "exact_rate": 0.0,
+       "rate_50": 0.36875,
+       "rate_60": 0.0125,
+       "rate_80": 0.0
+      },
+      "unused": {
+       "mean_shifted": 0.4392329375,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 29,
+       "rate_50": 0.3625,
+       "near_60": 1,
+       "rate_60": 0.0125,
+       "near_80": 0,
+       "rate_80": 0.0
+      }
+     },
+     "human": {
+      "attempts": 3,
+      "right": 3,
+      "rejected": 0,
+      "blank": 0,
+      "near_hits": 3,
+      "penalized_right": 0,
+      "training": {
+       "mean_shifted": 0.557226,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 3,
+       "rate_50": 1.0,
+       "near_60": 0,
+       "rate_60": 0.0,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_1": {
+       "mean_shifted": 0.557226,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 3,
+       "rate_50": 1.0,
+       "near_60": 0,
+       "rate_60": 0.0,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_2": {
+       "mean_shifted": 0.5369163333333333,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 3,
+       "rate_50": 1.0,
+       "near_60": 0,
+       "rate_60": 0.0,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "matched_training": {
+       "mean_shifted": 0.5470711666666667,
+       "exact_rate": 0.0,
+       "rate_50": 1.0,
+       "rate_60": 0.0,
+       "rate_80": 0.0
+      },
+      "unused": {
+       "mean_shifted": 0.5324476666666667,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 3,
+       "rate_50": 1.0,
+       "near_60": 0,
+       "rate_60": 0.0,
+       "near_80": 0,
+       "rate_80": 0.0
+      }
+     }
+    },
+    "paired": {
+     "map_vs_original": {
+      "raw": {
+       "gained": 1,
+       "lost": 11,
+       "net": -10
+      },
+      "penalized": {
+       "gained": 4,
+       "lost": 6,
+       "net": -2
+      }
+     },
+     "misaligned_vs_original": {
+      "raw": {
+       "gained": 6,
+       "lost": 12,
+       "net": -6
+      },
+      "penalized": {
+       "gained": 12,
+       "lost": 6,
+       "net": 6
+      }
+     },
+     "map_vs_misaligned": {
+      "raw": {
+       "gained": 4,
+       "lost": 8,
+       "net": -4
+      },
+      "penalized": {
+       "gained": 3,
+       "lost": 11,
+       "net": -8
+      }
+     }
+    }
+   },
+   "butterfly": {
+    "sources": {
+     "original": {
+      "attempts": 80,
+      "right": 64,
+      "rejected": 4,
+      "blank": 1,
+      "near_hits": 34,
+      "penalized_right": 30,
+      "training": {
+       "mean_shifted": 0.4898402625,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 38,
+       "rate_50": 0.475,
+       "near_60": 3,
+       "rate_60": 0.0375,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_1": {
+       "mean_shifted": 0.48021395,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 34,
+       "rate_50": 0.425,
+       "near_60": 2,
+       "rate_60": 0.025,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_2": {
+       "mean_shifted": 0.4770510625,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 33,
+       "rate_50": 0.4125,
+       "near_60": 1,
+       "rate_60": 0.0125,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "matched_training": {
+       "mean_shifted": 0.47863250625,
+       "exact_rate": 0.0,
+       "rate_50": 0.41874999999999996,
+       "rate_60": 0.018750000000000003,
+       "rate_80": 0.0
+      },
+      "unused": {
+       "mean_shifted": 0.4766101875,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 35,
+       "rate_50": 0.4375,
+       "near_60": 1,
+       "rate_60": 0.0125,
+       "near_80": 0,
+       "rate_80": 0.0
+      }
+     },
+     "map": {
+      "attempts": 80,
+      "right": 62,
+      "rejected": 2,
+      "blank": 0,
+      "near_hits": 25,
+      "penalized_right": 37,
+      "training": {
+       "mean_shifted": 0.468529075,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 29,
+       "rate_50": 0.3625,
+       "near_60": 0,
+       "rate_60": 0.0,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_1": {
+       "mean_shifted": 0.461440925,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 26,
+       "rate_50": 0.325,
+       "near_60": 0,
+       "rate_60": 0.0,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_2": {
+       "mean_shifted": 0.460804025,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 23,
+       "rate_50": 0.2875,
+       "near_60": 0,
+       "rate_60": 0.0,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "matched_training": {
+       "mean_shifted": 0.46112247500000003,
+       "exact_rate": 0.0,
+       "rate_50": 0.30625,
+       "rate_60": 0.0,
+       "rate_80": 0.0
+      },
+      "unused": {
+       "mean_shifted": 0.4607088875,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 27,
+       "rate_50": 0.3375,
+       "near_60": 1,
+       "rate_60": 0.0125,
+       "near_80": 0,
+       "rate_80": 0.0
+      }
+     },
+     "misaligned": {
+      "attempts": 80,
+      "right": 52,
+      "rejected": 7,
+      "blank": 0,
+      "near_hits": 19,
+      "penalized_right": 33,
+      "training": {
+       "mean_shifted": 0.46022461249999996,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 23,
+       "rate_50": 0.2875,
+       "near_60": 0,
+       "rate_60": 0.0,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_1": {
+       "mean_shifted": 0.4518145625,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 19,
+       "rate_50": 0.2375,
+       "near_60": 0,
+       "rate_60": 0.0,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_2": {
+       "mean_shifted": 0.4515355625,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 20,
+       "rate_50": 0.25,
+       "near_60": 0,
+       "rate_60": 0.0,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "matched_training": {
+       "mean_shifted": 0.4516750625,
+       "exact_rate": 0.0,
+       "rate_50": 0.24375,
+       "rate_60": 0.0,
+       "rate_80": 0.0
+      },
+      "unused": {
+       "mean_shifted": 0.4519458,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 24,
+       "rate_50": 0.3,
+       "near_60": 0,
+       "rate_60": 0.0,
+       "near_80": 0,
+       "rate_80": 0.0
+      }
+     },
+     "human": {
+      "attempts": 3,
+      "right": 1,
+      "rejected": 0,
+      "blank": 0,
+      "near_hits": 1,
+      "penalized_right": 0,
+      "training": {
+       "mean_shifted": 0.4975873333333333,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 2,
+       "rate_50": 0.6666666666666666,
+       "near_60": 0,
+       "rate_60": 0.0,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_1": {
+       "mean_shifted": 0.46911733333333333,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 1,
+       "rate_50": 0.3333333333333333,
+       "near_60": 0,
+       "rate_60": 0.0,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "half_2": {
+       "mean_shifted": 0.4975873333333333,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 2,
+       "rate_50": 0.6666666666666666,
+       "near_60": 0,
+       "rate_60": 0.0,
+       "near_80": 0,
+       "rate_80": 0.0
+      },
+      "matched_training": {
+       "mean_shifted": 0.48335233333333333,
+       "exact_rate": 0.0,
+       "rate_50": 0.5,
+       "rate_60": 0.0,
+       "rate_80": 0.0
+      },
+      "unused": {
+       "mean_shifted": 0.48774033333333333,
+       "exact": 0,
+       "exact_rate": 0.0,
+       "near_50": 1,
+       "rate_50": 0.3333333333333333,
+       "near_60": 0,
+       "rate_60": 0.0,
+       "near_80": 0,
+       "rate_80": 0.0
+      }
+     }
+    },
+    "paired": {
+     "map_vs_original": {
+      "raw": {
+       "gained": 6,
+       "lost": 8,
+       "net": -2
+      },
+      "penalized": {
+       "gained": 18,
+       "lost": 11,
+       "net": 7
+      }
+     },
+     "misaligned_vs_original": {
+      "raw": {
+       "gained": 4,
+       "lost": 16,
+       "net": -12
+      },
+      "penalized": {
+       "gained": 18,
+       "lost": 15,
+       "net": 3
+      }
+     },
+     "map_vs_misaligned": {
+      "raw": {
+       "gained": 13,
+       "lost": 3,
+       "net": 10
+      },
+      "penalized": {
+       "gained": 14,
+       "lost": 10,
+       "net": 4
+      }
+     }
+    }
+   }
+  }
+ }
+}
