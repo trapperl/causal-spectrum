@@ -1,0 +1,159 @@
+{
+  "games_sha256": "8dd0d2a36384c78683a5973deb7b6f112216b76a7e35d77f65d754fbe9113557",
+  "split": [
+    96,
+    96,
+    64
+  ],
+  "discovery": {
+    "complete": 5561,
+    "incomplete": 0,
+    "classes": 2516,
+    "merged": 3045,
+    "actions": 2,
+    "observations": 379804,
+    "supported_rows": 11122,
+    "distinct_rows": 1792,
+    "most_separating_readout": [
+      "reply",
+      6320108
+    ],
+    "per_class_addresses": [
+      345,
+      166,
+      110,
+      76,
+      76,
+      72,
+      65,
+      48,
+      43,
+      40
+    ],
+    "fitting": {
+      "choices": 6968,
+      "offers": 205660,
+      "group_cells": 7705,
+      "separate_cells": 10972
+    }
+  },
+  "held_out": {
+    "scores": {
+      "all": {
+        "positions": 4515,
+        "legal_candidates": 133273,
+        "classes": 1188,
+        "separate": 1217,
+        "changed_vs_separate": 1206,
+        "gained_vs_separate": 180,
+        "lost_vs_separate": 209,
+        "shuffled": 1157,
+        "changed_vs_shuffled": 1453,
+        "gained_vs_shuffled": 228,
+        "lost_vs_shuffled": 197,
+        "response_only": 821,
+        "changed_vs_response_only": 2814,
+        "gained_vs_response_only": 528,
+        "lost_vs_response_only": 161,
+        "picked_using_other_addresses": 1047
+      },
+      "outside_fit": {
+        "positions": 4200,
+        "legal_candidates": 125136,
+        "classes": 1058,
+        "separate": 1086,
+        "changed_vs_separate": 1199,
+        "gained_vs_separate": 180,
+        "lost_vs_separate": 208,
+        "shuffled": 1026,
+        "changed_vs_shuffled": 1449,
+        "gained_vs_shuffled": 228,
+        "lost_vs_shuffled": 196,
+        "response_only": 800,
+        "changed_vs_response_only": 2525,
+        "gained_vs_response_only": 416,
+        "lost_vs_response_only": 158,
+        "picked_using_other_addresses": 1047
+      }
+    },
+    "games_vs_separate": {
+      "better": 19,
+      "worse": 28,
+      "tied": 17
+    },
+    "examples": [
+      {
+        "game": "t6pEyh1T",
+        "ply": 12,
+        "human": "d1h5",
+        "picks": {
+          "classes": "d1h5",
+          "separate": "e1g1",
+          "shuffled": "e1g1",
+          "response_only": "d1h5"
+        },
+        "chosen_address": [
+          2499,
+          5,
+          0
+        ],
+        "response": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "class_support": 34,
+        "local_support": 34
+      },
+      {
+        "game": "t6pEyh1T",
+        "ply": 13,
+        "human": "e8e7",
+        "picks": {
+          "classes": "e8e7",
+          "separate": "g7g6",
+          "shuffled": "g7g6",
+          "response_only": "e8e7"
+        },
+        "chosen_address": [
+          772,
+          6,
+          0
+        ],
+        "response": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "class_support": 16461,
+        "local_support": 1240
+      },
+      {
+        "game": "t6pEyh1T",
+        "ply": 16,
+        "human": "c1f4",
+        "picks": {
+          "classes": "c1f4",
+          "separate": "e1g1",
+          "shuffled": "f7f4",
+          "response_only": "c1f4"
+        },
+        "chosen_address": [
+          1858,
+          3,
+          0
+        ],
+        "response": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "class_support": 4,
+        "local_support": 4
+      }
+    ]
+  }
+}

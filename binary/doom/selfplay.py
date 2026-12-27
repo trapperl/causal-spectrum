@@ -24,6 +24,12 @@ def _set(move, remove=(), add=()):
     return tuple(sorted((set(move) - set(remove)) | set(add)))
 
 
+def _draw(rng, tenths):
+    """Integer comparison using the original two MT words and threshold."""
+    ticket = (rng.getrandbits(27) << 26) | rng.getrandbits(26)
+    return ticket < (tenths << 53)//10
+
+
 def mutate(plan, rng, donors=()):
     """One to three small edits. Mostly timing, movement and firing."""
     plan = list(plan)
@@ -40,7 +46,7 @@ def mutate(plan, rng, donors=()):
         elif kind == "drop":
             # Prefer deleting idle time. Any decision can still be removed.
             idle = [j for j in range(n) if not plan[j]]
-            if idle and rng.random() < .7:
+            if idle and _draw(rng, 7):
                 i = rng.choice(idle)
             del plan[i:i+min(k, 4)]
         elif kind == "fire":
@@ -62,7 +68,7 @@ def mutate(plan, rng, donors=()):
                 i = rng.choice(moving)
             plan[i:i+k] = [_set(a, add=("SPEED",)) if "MOVE_FORWARD" in a else a
                            for a in plan[i:i+k]]
-            if k > 1 and rng.random() < .7:
+            if k > 1 and _draw(rng, 7):
                 del plan[i+k//2:i+k]
         elif kind == "nudge":
             side = rng.choice(("TURN_LEFT", "TURN_RIGHT"))
@@ -103,7 +109,7 @@ def improve(pool, start, out, seconds, seed=1, first=PRACTICE):
         # Parents come from the best plan about half the time.
         batch, seen = [], {best}
         while len(batch) < STAGES[0][0]:
-            parent = best if rng.random() < .5 else rng.choice(elite)
+            parent = best if _draw(rng, 5) else rng.choice(elite)
             child, note = mutate(parent, rng, elite)
             if child not in seen and len(child) > 40:
                 seen.add(child)

@@ -98,6 +98,25 @@
       "actions_changed_vs_stereo": 2469,
       "blind_end_mae": 1119.0625,
       "held_by_4s": 27,
+      "median_settle_start_steps": 32.0,
+      "starts": 64,
+      "upright_after_push": 64,
+      "upright_before_push": 64
+    },
+    "false_knock": {
+      "actions_changed_vs_stereo": 3714,
+      "blind_end_mae": 1432.96875,
+      "held_by_4s": 64,
+      "median_settle_start_steps": 28.0,
+      "starts": 64,
+      "upright_after_push": 64,
+      "upright_before_push": 64
+    },
+    "no_push": {
+      "actions_changed_vs_stereo": 3950,
+      "blind_end_mae": 15.578125,
+      "held_by_4s": 64,
+      "median_settle_start_steps": 0.0,
       "starts": 64,
       "upright_after_push": 64,
       "upright_before_push": 64
@@ -106,6 +125,7 @@
       "actions_changed_vs_stereo": 7845,
       "blind_end_mae": 832.796875,
       "held_by_4s": 0,
+      "median_settle_start_steps": null,
       "starts": 64,
       "upright_after_push": 0,
       "upright_before_push": 0
@@ -114,6 +134,7 @@
       "actions_changed_vs_stereo": 7353,
       "blind_end_mae": 104.609375,
       "held_by_4s": 46,
+      "median_settle_start_steps": 19.0,
       "starts": 64,
       "upright_after_push": 64,
       "upright_before_push": 26
@@ -122,6 +143,7 @@
       "actions_changed_vs_stereo": 3944,
       "blind_end_mae": 944.890625,
       "held_by_4s": 22,
+      "median_settle_start_steps": 33.0,
       "starts": 64,
       "upright_after_push": 64,
       "upright_before_push": 64
@@ -130,6 +152,7 @@
       "actions_changed_vs_stereo": 0,
       "blind_end_mae": 13.4375,
       "held_by_4s": 64,
+      "median_settle_start_steps": 18.0,
       "starts": 64,
       "upright_after_push": 64,
       "upright_before_push": 64
@@ -138,6 +161,7 @@
       "actions_changed_vs_stereo": 4225,
       "blind_end_mae": 1923.796875,
       "held_by_4s": 0,
+      "median_settle_start_steps": 33.0,
       "starts": 64,
       "upright_after_push": 64,
       "upright_before_push": 64
@@ -146,6 +170,25 @@
       "actions_changed_vs_stereo": 0,
       "blind_end_mae": 13.4375,
       "held_by_4s": 64,
+      "median_settle_start_steps": 18.0,
+      "starts": 64,
+      "upright_after_push": 64,
+      "upright_before_push": 64
+    },
+    "video_silent": {
+      "actions_changed_vs_stereo": 3556,
+      "blind_end_mae": 0.40625,
+      "held_by_4s": 64,
+      "median_settle_start_steps": 18.0,
+      "starts": 64,
+      "upright_after_push": 64,
+      "upright_before_push": 64
+    },
+    "video_stereo": {
+      "actions_changed_vs_stereo": 3208,
+      "blind_end_mae": 0.609375,
+      "held_by_4s": 64,
+      "median_settle_start_steps": 18.0,
       "starts": 64,
       "upright_after_push": 64,
       "upright_before_push": 64

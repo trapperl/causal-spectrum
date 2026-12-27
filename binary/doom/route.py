@@ -144,7 +144,8 @@ class Follower:
             if abs(side) <= 3:
                 return ("ATTACK",)
             return ("TURN_RIGHT",) if side > 0 else ("TURN_LEFT",)
-        still = "MOVE_FORWARD" in previous and not TURNS & set(previous) and int(change.mean() * 16) < 24
+        still = ("MOVE_FORWARD" in previous and not TURNS & set(previous)
+                 and int(change.sum(dtype=np.int64))*16 < 24*change.size)
         self.blocked = self.blocked + 1 if still else 0
         if self.bump and self.blocked >= 3 and not self.queue:
             self.blocked = 0

@@ -33,3 +33,20 @@ One turn is 4,096 ticks. A break in the inferred links already hurts swing-up, s
 ## Reproduce
 
 Use Python 3.12 and NumPy 2.3.5. From the repository root run `python3 binary/body_spectrum_run.py` to retrain and print the measurements. From the binary directory run `python3 -m unittest test_effect_rows test_body_spectrum_eye test_body_spectrum_ear`. Eleven tests passed, including a static arithmetic check and separate reconstruction against all 99,072 simulator outcomes.
+
+## Follow-up on sound and motor feedback
+
+The simulated camera delivers 48×48 gray frames at 12.5 frames per second. The controller observes motion and remembers each requested motor command. The experiment assumes the command is delivered. No independent torque sensor confirms it. Calibration uses 512 labelled views, 512 timed stereo packets and 91,052 measured transitions. The original used the same numbers of views and packets with 131,072 random transitions. The new reset design is more structured. Comparing row counts is not a proof of sample efficiency.
+
+These extra comparisons were added after seeing the original test results, using the same starts. No fitted parameter was changed. A settling start is the first frame of a qualifying 20-frame window. The timings below are medians, measured after the shove or the corresponding instant in the two no-shove controls.
+
+| Inputs | Held by four seconds | Settling start in frames | Forecast error at the comparison tick |
+|---|---:|---:|---:|
+| Stereo, blackout | 64/64 | 18 | 13.4375 |
+| Muted, blackout | 22/64 | 33 | 944.890625 |
+| Continuous video, muted | 64/64 | 18 | 0.40625 |
+| Continuous video, stereo | 64/64 | 18 | 0.609375 |
+| No shove, blackout, false knock | 64/64 | 28 | 1432.96875 |
+| No shove, blackout, silent | 64/64 | 0 | 15.578125 |
+
+The original and replacement both started settling after a median 18 frames (1.44 seconds) with stereo during the blackout. Sound filled the gap when vision was lost. The timed cue also made the replacement vulnerable to an impact sound played without contact.

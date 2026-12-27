@@ -46,10 +46,11 @@ def trials(eye, ear, dynamics, mode, count=64, seed=67140):
     for t in range(200):
         wave = None
         if t == 100:
-            rate += 4.5*sides
-            if mode in ('stereo', 'collapsed', 'swapped'):
+            if mode not in ('false_knock', 'no_push'):
+                rate += 4.5*sides
+            if mode in ('stereo', 'collapsed', 'swapped', 'video_stereo', 'false_knock'):
                 wave = [s[::-1] if mode == 'swapped' else s for s in sounds]
-        images = None if 100 < t <= 110 else [camera.frame(x) for x in angle]
+        images = None if 100 < t <= 110 and not mode.startswith('video_') else [camera.frame(x) for x in angle]
         action = control.act(images, wave, passive=mode == 'passive', collapse=mode == 'collapsed')
         actions.append(action)
         angle, rate = plant.step(angle, rate, action)
@@ -58,7 +59,9 @@ def trials(eye, ear, dynamics, mode, count=64, seed=67140):
             error = abs(core.wrap(control.forecast[0]-plant.tokens(angle)))
     held = np.array(held)
     windows = np.lib.stride_tricks.sliding_window_view(held[100:], 20, axis=0).all(-1)
-    return dict(starts=count, upright_before_push=int(held[80:100].all(0).sum()),
+    first = np.where(windows.any(0), windows.argmax(0), 100)
+    return dict(starts=count, median_settle_start_steps=float(np.median(first)) if np.all(first < 100) else None,
+                upright_before_push=int(held[80:100].all(0).sum()),
                 blind_end_mae=float(error.mean()),
                 held_by_4s=int(windows[:31].any(0).sum()),
                 upright_after_push=int(held[-20:].all(0).sum())), np.array(actions)
@@ -70,7 +73,8 @@ def run():
     audit['motion_classes'] = len(dynamics.classes)
     audit['states'] = core.STATES
     modes, commands = {}, {}
-    for mode in ('stereo', 'silent', 'swapped', 'passive', 'collapsed'):
+    for mode in ('stereo', 'silent', 'swapped', 'passive', 'collapsed', 'video_stereo',
+                 'video_silent', 'false_knock', 'no_push'):
         modes[mode], commands[mode] = trials(eye, ear, dynamics, mode)
     # Freeze forecasts and test runs before opening any withheld outcomes.
     actual = measurements(inferred, (1,)).ravel()
