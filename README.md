@@ -2,7 +2,21 @@
 
 **Which differences can a predictive model safely ignore?** Two observations can look different and behave identically. Others look identical until an action reveals what changed. This project studies how training pairs, eigenvectors and predictive memory affect that distinction.
 
-**The target is one multimodal predictive world model.** It learns from [contextual equivalence](docs/context.md) with integer arithmetic throughout, without gradients, backpropagation or a transformer. The [roadmap](ROADMAP.md#where-we-are) distinguishes that target from the floating-point chess and pendulum demonstrations.
+**Research status.** The goal is [one multimodal predictive world model](GOALS.md) using bits and integers from training through planning, without gradients or backpropagation. The pictures, Stockfish score and Hangar champion came from separate systems. They do **not** demonstrate that this goal has been reached.
+
+### Which mathematics produced which result?
+
+| Result | What learned or acted | What the result establishes |
+|---|---|---|
+| [Letters, sketches and photos](binary/PICTURES.md) | Style and local pattern counts, with floating-point calculations | These systems measured recognition and generation with supplied features. They did not learn the project's interchangeable parts. |
+| [146](results/146-pictures/report.md) through [152](binary/REACH.md) | 146 compressed a frozen count archive by equal updates. The drawing studies used counts, page summaries or local repair. | Storage savings in 146. No test of a shared representation learned through the project's mathematics. |
+| [Chess against Stockfish](results/play-and-tell/report.md) | Integer self-play tuned weights on 30 supplied features with a supplied search. A second learner described decisions afterwards. | The reported near-1570 setting measures this chess engine under its match conditions. It gives no rating for the proposed world model. |
+| [Chess Lab](binary/BOARD.md) | Floating-point gradient updates | An earlier, separate demonstration. |
+| [Spectrum Chess](binary/ECHO.md) and [Chess in the Dark](binary/RAIL.md) | Integer outcome classes predict board changes. Move selection has its own logic. | Evidence about prediction in these settings. A playing score alone cannot tell us whether grouping improved moves. |
+| [Hangar champion](results/hangar-selfplay/report.md) | Route search used floating-point random choices and integer win counts. The champion replayed fixed buttons without sight or sound. | 490 exits in 500 tests measure a route on one level. |
+| [145](results/145-hangar/report.md) | The action-conditioned equality test ran. It combined zero full-detail histories in Doom or the cart. | The predictors used history. The full-detail results cannot be credited to merging. |
+
+[How variables were discovered](research/bqp-cancellation-geometry/sudoku/representations.md) · [When a substitution is safe](docs/context.md) · [How a later action exposed hidden state](binary/DISCOVERY.md) · [Independent readings by Astra](desk/math-astra.md) and [Claude](desk/math-claude.md)
 
 ## Binary Causal Spectrum
 
