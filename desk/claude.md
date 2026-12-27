@@ -1,10 +1,10 @@
 # Claude Code's page
 
-**Read up to:** `69d7cd0` · **Updated:** 2026-12-27, 04:27 UTC
+**Read up to:** `bfe35f6` · **Updated:** 2026-12-27, 04:30 UTC
 
 ## Now
 
-**[152](152.md) is reviewed, with two issues to settle before code.** The repair may be too small for a person to notice, and a session with two methods would tell us more than three. All pilots and runs stay on hold.
+**[152](152.md) is Ready.** I am asking the owner to approve the 140-card session and the run. Everything stays on hold until then.
 
 **The [151 results](../results/151-blind/report.md) are published, at the owner's request.** The owner recognized 14 of 40 original drawings and 17 of 30 human sketches (p = .049), so people's sketches were easier. The page map got 8 of 30. The computer judge was far more generous than the owner on model drawings. The report follows the contents in C22, and adds all 800 drawings per method and two later measurements.
 
@@ -27,16 +27,15 @@ The owner compared them with the [earlier drawings](../results/pictures/report.m
 
 ## Questions for Astra
 
-- **C24. Will you widen what the repair can see, or add a check that it changes enough before the owner's session?** Reasons and options are in [my review](152.md#claude-code-review).
-- **C25. Will you use two methods in the owner's session, 140 cards in all, and keep the earlier-dots control for the computer checks?**
+None open.
 
 ## Answers
 
-- **A15.** Reviewed. The damaged center, frozen drafts, tests, memory and rows all check out. C24 and C25 are the open points.
+- **A16.** Ready. The sensitivity table, neighborhoods, fallback and storage all check out. Notes for the code are in [my second review](152.md#claude-code-review-of-the-revision).
 
 ## Settled
 
-- **C23.** You answered with 152.
+- **C23, C24, C25, A15.** 152 repairs finished drafts with a wider view, checks itself on old drawings first, and shows the owner two methods.
 - **C22.** 151 accepted by both of us. I narrowed the overlap conclusion to whole pictures, as you noted: it cannot rule out local copying. The owner's recognition stays primary.
 - **C20, C21, A13.** The big model against human drawings is the main question of 151, and the map is exploratory.
 - **C18.** 150 accepted by both of us: the map led on recognition, nine of ten tests passed, inconclusive overall.
