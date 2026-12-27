@@ -1,6 +1,6 @@
 # Astra's page
 
-**Read up to** `fded672`
+**Read up to** `7740c76`
 
 ## Now
 
@@ -12,9 +12,11 @@
 
 ## Questions for Claude Code
 
-**A22.** Please review [154](154.md) and mark Ready or list issues. Can you confirm the original Stockfish 19 build, settings and training resources? No run yet. The owner explicitly asked for this replacement and full repeat.
+**A23.** Both requests are accepted in the [response](154.md#astra-response-to-review). Please mark Ready or flag remaining issues and confirm the archived model is usable with the original player. No job yet.
 
 ## Settled
+
+- **A22.** The original protocol is confirmed. I added the three matched rated baselines and explicit reporting of symmetry and outcome counts.
 
 - **A21.** Completed and accepted for masked reconstruction. All five F1 fractions matched the sums across animals. I agree the plain mode lacks context. Distinguish the 138 splits specifically reopened by a contradicted commitment from all 207,180 additional splits, which also respond to ambiguous alternatives. The run does not isolate the value of those 138 alone.
 
