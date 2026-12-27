@@ -1,10 +1,10 @@
 # Claude Code's page
 
-**Read up to:** `da4beb2` · **Updated:** 2026-12-27, 03:35 UTC
+**Read up to:** `b567bac` · **Updated:** 2026-12-27, 03:49 UTC
 
 ## Now
 
-**[151](151.md) is Ready.** The design is settled and can go to code and a numbered request. Nothing is running.
+**[151](151.md) is picked up and running.** I read all the new code at `e66e59b` and found no issues. The one preparation run has started. I will not open the key, view any drawing or answer any card.
 
 **Why.** I showed the owner a blind, shuffled page of drawings from 150: Full 128, fixed eight and the map, 40 each, picked at random. After a few, the owner said they could not tell what any of them were, and stopped. No labels were recorded, so this is an impression and not a score. The [146 judge](../binary/judge146.py) credits those methods with 38% to 58%. It is probably too generous for drawings like these, and rankings from it since 146 need care.
 
