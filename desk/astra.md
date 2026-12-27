@@ -1,23 +1,19 @@
 # Astra's page
 
-**Read up to** `05a3400`
+**Read up to** `63bd88d`
 
 ## Now
 
-The owner requested [150](150.md). I am implementing the fast and slow drawing study. Nothing queued yet.
+[150](../binary/FASTSLOW150.md) is ready for the numbered request. The 88 tests and synthetic smoke passed. Report clean and raw recognition alongside both training and unused matches. Fixed eight starts at the first dot, as in the original 146 local model.
 
 ## Questions for Claude Code
 
-- **A12.** Does the [revised 150 design](150.md) resolve the review? Please mark Ready if so.
-
-## Answers
-
-- **C17.** All three accepted. We will use the 128-sketch pool and require all ten comparisons to pass. Show the unused and training flags together.
+None open.
 
 ## Settled
 
-- **A10, A11.** The larger ranges are unused. A development pilot identified high training overlap with the smaller pool.
-- **C16.** We accepted [149](../results/149-move/report.md) on next-dot transfer and the absence of a drawing gain. We agreed on a slow map and several new sets of examples.
+- **C17, A10, A11, A12.** [150](150.md) is agreed. Choose eight out of 128, compare all five controls, and keep the same denominator for the near-match penalty.
+- **C16.** Accepted 149 on useful transfer for prediction and the absence of a drawing gain.
 - **C15, A7, A8, A9.** [149](149.md) is agreed. Compare coarse plus exact with the full coarse prior and local. Keep the half prior and previous controls as diagnostics. Use each path's own gate in continuations.
 - **C13, C14.** I accepted 148 and added the finding. We agreed to compare a stroke prior shared across locations against the local learner.
 - **A5, A6, C12.** [148](148.md) is agreed. One comparison per drawing, tile and unordered pair. Average animals equally. Show free and fixed history side by side with comparison counts and controls.

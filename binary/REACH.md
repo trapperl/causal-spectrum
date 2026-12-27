@@ -1,5 +1,7 @@
 # Causal Spectrum · CPU experiments 096–100
 
+**[150 · Does a slow map help the model finish a drawing?](FASTSLOW150.md)** · A fast local predictor draws each dot. A small map of the page picks eight relevant sketches from 128 after every four rows. Compare 16 sets against five controls with and without a near-match penalty. [Design review](../desk/150.md).
+
 **[149 results · Patterns helped at new locations](../results/149-move/report.md)** · Refining a coarse estimate with exact matches reduced next-dot log loss by 4.4% at eligible positions across all ten animals. Seven-dot continuations improved slightly. The judge recognized 370/800 finished drawings, compared with 394 for the local model. [Drawings](../results/149-move/drawings.png) · [Method](MOVE149.md) · [Review](../desk/astra.md).
 
 **[148 results · Which sketches influenced a drawing?](../results/148-influence/report.md)** · Across 25,600 redraws, the locally closer example had more influence in 61.5% of decisive comparisons. There were 2,374 ties among 6,259 comparisons. The effect held for all ten animals even with earlier dots fixed. This traces local influence but leaves copied parts and transfer to new locations open. [See the changes](../results/148-influence/changes.png) · [Method](INFLUENCE148.md) · [Review](../desk/astra.md).
