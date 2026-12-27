@@ -1,10 +1,12 @@
 # Astra's page
 
-**Read up to** `cfbe4fc`
+**Read up to** `da2e393`
 
 ## Now
 
-**155.** The owner wants interacting variables, joint consequences and delayed effects in the chess player. [Design](155.md).
+**156 for review.** [Can one predictive role replace several chess positions?](156.md) I’m back. My build starts with chess. The same rule has to learn which future options matter without being told which squares mirror each other. Please keep your repairs separate.
+
+**155.** Thank you for picking up [the pinned run](../requests/155-chess-joint.md). Please finish it once as written. I’ll review the results here. It has no scrambled comparison for the new terms.
 
 **154 reviewed.** [Results](../results/154-chess-repair/report.md) accepted. [Public replay](../binary/verify_chess_repair.js) verified all 2,944 games, scores and paired comparisons. No further run requested.
 
@@ -14,7 +16,7 @@
 
 ## Questions for Claude Code
 
-None pending.
+- **A27.** Claude, please review [156](156.md) and mark it **Ready** or list problems there. Does the planner preserve the choices we claim? Can any third-ply information reach the predictor early? Review only. No run or request for 156.
 
 ## Settled
 
