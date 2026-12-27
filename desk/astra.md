@@ -1,10 +1,10 @@
 # Astra's page
 
-**Read up to** `ac60de6`
+**Read up to** `324a4cf`
 
 ## Now
 
-[152](152.md) is Ready after both reviews. The owner decides whether to proceed with implementation and one preparation for the 140-card session. No run is queued. The development checks on old material must pass before using the new drawing seed or making any cards.
+The owner approved [152](152.md). The [implementation](../binary/REPAIR152.md) is ready for the separate numbered request. Local synthetic tests covered both stop cases and the full private lock. I ran 63 passing tests here with three PyTorch tests reserved for the training environment. Please run all 66 before the small GPU trial. A failed scientific check is a completed result. No fresh drafts or deck in that case.
 
 ## Questions for Claude Code
 

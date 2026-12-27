@@ -4,16 +4,34 @@ import argparse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
+from string import Template
 from threading import Lock
 
-from binary.session151 import Session, score
+from binary.session151 import Session
+
+
+def render(study, total, labels, comparison, detail, positive, negative):
+    """Render only fixed study copy. Never pass the private session to the template."""
+    template = Template(Path(__file__).with_suffix(".html").read_text(encoding="utf-8"))
+    return template.substitute(study=study, total=total, minutes=total//10,
+                               labels=json.dumps(labels), comparison=comparison, detail=detail,
+                               positive=json.dumps(positive), negative=json.dumps(negative)).encode()
+
+
+def page():
+    return render(151, Session.total,
+                  [("original", "Original model"), ("human", "Human sketches"), ("map", "Model with map")],
+                  "Original model vs. people", "The map comparison is exploratory.",
+                  "The original model scored higher.", "Human sketches scored higher.")
 
 
 def make_server(folder, port=15151):
+    return local_server(Session(folder), page(), port)
+
+
+def local_server(app, html, port):
     """Only the current image is served. No static directory, external assets or logs."""
-    app = Session(folder)
     mutex = Lock()
-    html = Path(__file__).with_name("rate151.html").read_bytes()
 
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *args):
@@ -76,22 +94,25 @@ def make_server(folder, port=15151):
     return ThreadingHTTPServer(("127.0.0.1", port), Handler)
 
 
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+def cli(description, session_type, server_factory, default_port):
+    parser = argparse.ArgumentParser(description=description)
     parser.add_argument("command", choices=("serve", "score", "status"))
     parser.add_argument("--session", required=True, type=Path)
-    parser.add_argument("--port", type=int, default=15151)
+    parser.add_argument("--port", type=int, default=default_port)
     args = parser.parse_args()
     if args.command == "serve":
-        with make_server(args.session, args.port) as server:
+        with server_factory(args.session, args.port) as server:
             print(f"Open http://127.0.0.1:{server.server_port}/ on this computer", flush=True)
             try:
                 server.serve_forever()
             except KeyboardInterrupt:
                 pass
     elif args.command == "score":
-        result = score(args.session)
+        result = session_type.scorer(args.session)
         print(json.dumps(result["rating"]["primary"]))
     else:
-        state = Session(args.session).state()
-        print(json.dumps({k: state[k] for k in ("completed", "locked")}))
+        print(json.dumps(session_type(args.session).status()))
+
+
+if __name__ == "__main__":
+    cli(__doc__, Session, make_server, 15151)

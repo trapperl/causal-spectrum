@@ -76,12 +76,12 @@ td:nth-child(n+2),th:nth-child(n+2){text-align:right;font-variant-numeric:tabula
 </head>
 <body><main>
 <header><div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>Causal Spectrum</div>
-<div id="study" class="meta">Study 151</div><button class="subtle" id="pause" hidden>Pause &amp; save</button></header>
+<div id="study" class="meta">Study $study</div><button class="subtle" id="pause" hidden>Pause &amp; save</button></header>
 <section class="intro" id="intro">
 <div class="meta" id="eyebrow">Blind recognition study</div>
 <h1 class="title" id="welcome">What animal do you see?</h1>
 <p>Choose the animal you recognize in each sketch. If you’re unsure, choose <strong>Can’t tell</strong>. There’s no timer.</p>
-<div class="notes">100 sketches · About 10 minutes<br>Every choice saves immediately and is final.<br>You can pause and resume on this computer.</div>
+<div class="notes">$total sketches · About $minutes minutes<br>Every choice saves immediately and is final.<br>You can pause and resume on this computer.</div>
 <button class="action" id="start" disabled>Loading…</button></section>
 <section id="active" hidden>
 <div class="progress"><div class="spread"><span id="count" class="index" aria-live="polite"></span><span id="saved" class="percent"></span></div><div class="track"><div id="bar"></div></div></div>
@@ -89,14 +89,14 @@ td:nth-child(n+2),th:nth-child(n+2){text-align:right;font-variant-numeric:tabula
 <div class="paper"><span></span><span></span><span></span><span></span><img id="sketch" alt="Current sketch" draggable="false"></div>
 <div><h2>Which animal?</h2><p class="hint" id="hint">Choose one answer. Each choice is final.</p><div class="choices" id="choices"></div></div>
 </div>
-<footer><span class="ok" id="status" role="status">Saved on this computer</span><span>Results after card 100</span></footer></section>
+<footer><span class="ok" id="status" role="status">Saved on this computer</span><span>Results after card $total</span></footer></section>
 <section id="finish" hidden>
-<div class="meta">Study complete · 100 saved</div>
+<div class="meta">Study complete · $total saved</div>
 <h1 class="title">Your results</h1>
 <p>These are the animals you recognized. “Can’t tell” counts as a miss.</p>
 <table><thead><tr><th>Source</th><th>Correct</th><th>Can’t tell</th></tr></thead><tbody id="results"></tbody></table>
-<h2>Original model vs. people</h2><p id="decision"></p>
-<p>With a short session, even a meaningful difference can be hard to detect. The map comparison is exploratory.</p>
+<h2>$comparison</h2><p id="decision"></p>
+<p>With a short session, even a meaningful difference can be hard to detect. $detail</p>
 <div class="notes">Your choices are locked. Your results are saved on this computer.</div>
 </section>
 <section id="problem" class="intro" hidden><h2>Session paused</h2><p>Check that the local study is running. Reload to return to the first unanswered card. Your saved choices will stay in place.</p><button id="retry" class="action">Reload</button></section>
@@ -105,7 +105,7 @@ td:nth-child(n+2),th:nth-child(n+2){text-align:right;font-variant-numeric:tabula
 'use strict';
 const el=id=>document.getElementById(id);
 const names=['Bird','Cat','Dog','Frog','Horse','Elephant','Fish','Giraffe','Rabbit','Butterfly','Can’t tell'];
-const keys='1234567890x';
+const keys='1234567890x', total=$total;
 let state=null, busy=true, readyAt=0;
 function view(id){
   for(const section of ['intro','active','finish','problem'])el(section).hidden=id!==section;
@@ -118,21 +118,21 @@ function disable(on){
 function startScreen(){
   view('intro');el('sketch').removeAttribute('src');
   const n=state.completed;
-  el('eyebrow').textContent=n?n+' of 100 answers saved':'Blind recognition study';
+  el('eyebrow').textContent=n?n+' of $total answers saved':'Blind recognition study';
   el('welcome').textContent=n?'Ready to continue?':'What animal do you see?';
   el('start').textContent=n?'Resume at card '+(n+1)+'  →':'Start study  →';el('start').disabled=false;
 }
 function finish(){
   view('finish');el('sketch').removeAttribute('src');el('results').replaceChildren();
-  for(const [key,name] of [['original','Original model'],['human','Human sketches'],['map','Model with map']]){
+  for(const [key,name] of $labels){
     const item=state.scores[key],tr=document.createElement('tr');
     for(const v of [name,item.correct+' / '+item.total+'  ('+Math.round(100*item.correct/item.total)+'%)',item.unknown]){
       const td=document.createElement('td');td.textContent=v;tr.append(td);
     }el('results').append(tr);
   }
   const d=state.primary;
-  const summary=d.detectable?(d.gap_pp>0?'The original model scored higher.':'Human sketches scored higher.'):'The difference was inconclusive.';
-  el('decision').textContent=summary+' The original model scored '+(d.gap_pp>0?'+':'')+d.gap_pp.toFixed(1)+' percentage points relative to human sketches (p '+(d.p<.001?'< 0.001':'= '+d.p.toFixed(3))+').';
+  const summary=d.detectable?(d.gap_pp>0?$positive:$negative):'The difference was inconclusive.';
+  el('decision').textContent=summary+' The difference was '+(d.gap_pp>0?'+':'')+d.gap_pp.toFixed(1)+' percentage points (p '+(d.p<.001?'< 0.001':'= '+d.p.toFixed(3))+').';
 }
 async function show(){
   if(state.locked){finish();return;}
@@ -140,8 +140,8 @@ async function show(){
   const img=el('sketch');img.src='data:image/png;base64,'+state.image;
   await img.decode();
   const n=state.completed;
-  el('count').textContent='Card '+(n+1)+' of 100';
-  el('saved').textContent=n+' saved'; el('bar').style.width=n+'%';
+  el('count').textContent='Card '+(n+1)+' of $total';
+  el('saved').textContent=n+' saved'; el('bar').style.width=100*n/total+'%';
   el('status').textContent=n?'Saved on this computer':'Autosave on this computer';
   view('active');readyAt=performance.now()+240;disable(false);
 }

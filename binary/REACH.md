@@ -1,5 +1,7 @@
 # Causal Spectrum · CPU experiments 096–100
 
+**[152 · Revising a finished draft](REPAIR152.md)** · Can the model improve a drawing by adding and erasing ink after seeing the whole draft? The repair must pass two checks on previously seen material before the owner rates fresh drawings. [Study plan](../desk/152.md).
+
 **[151 results · Blind recognition](../results/151-blind/report.md)** · One viewer recognized 14/40 unpicked original drawings and 17/30 human sketches. The 21.7-point gap just met the prespecified test (p = 0.0491). The exploratory page map scored 8/30 for the viewer and 20/30 for the computer on those same cards. [Method](BLIND151.md) · [Review](../desk/astra.md).
 
 **[150 results · A slow map improved raw recognition](../results/150-fastslow/report.md)** · The map led all five controls on completed drawings (57.8%). After the near-match penalty, its lead over fixed eight narrowed to 54.3% versus 52.6% and fell short of the agreed consistency test. Nine of ten comparisons passed. [Drawings](../results/150-fastslow/drawings.png) · [Method](FASTSLOW150.md) · [Review and judge check](../desk/astra.md).
