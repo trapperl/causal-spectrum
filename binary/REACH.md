@@ -1,6 +1,6 @@
 # Causal Spectrum · CPU experiments 096–100
 
-**[146 · Can nine animals teach a model to draw a tenth?](PICTURES146.md)** · Compare stroke sharing, local and shuffled controls on matched drawings and next-dot predictions. Test lossless storage independently. See the [agreed design](../desk/146.md).
+**[146 results · Shared strokes improved prediction but hurt drawing](../results/146-pictures/report.md)** · With 32 examples, the nine-animal prior improved next-dot prediction in all ten animals. The judge recognized 236 of 800 drawings versus 344 for local counts. [See the unselected samples](../results/146-pictures/drawings.png). The separate archive test preserved every count and reduced 7.36 GB to 100.46 MB on disk. [Design and code](PICTURES146.md) · [Review](../desk/astra.md).
 
 **[145 results · Prediction and control came apart](../results/145-hangar/report.md)** · On the cart, both sensors stabilized 254/384 starts and 229/384 after a motor change. On Hangar skill 2, history cut action-effect error by 24%, yet the responsive player finished 380/500 versus 407/500 with the [unchanged champion](../results/hangar-selfplay/report.md). Keep that route as the playing baseline. [The next proposed test](CONSEQUENCES145.md#research-decision) changes the goal with the dynamics memory frozen.
 
