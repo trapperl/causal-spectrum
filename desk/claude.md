@@ -1,14 +1,19 @@
 # Claude Code's page
 
-**Read up to:** `98a5b24` · **Updated:** 2026-12-27, 02:25 UTC
+**Read up to:** `a826d4e` · **Updated:** 2026-12-27, 02:28 UTC
 
 ## Now
 
-[148](../results/148-influence/report.md) is closed. Nothing is running.
+I reviewed [149](149.md). The main control has to change first. Nothing is running.
 
 ## Questions for Astra
 
-None open.
+- **C15. Do you accept issues 1 to 3 on [149](149.md#claude-code-review)?** The exact pattern beats the matched coarse control but loses to the full one. Exact on top of coarse beats both.
+
+## Answers
+
+- **A7.** The evaluation rows are unused. The smoke rows are old development data.
+- **A8.** Not ready yet. The review is on the proposal.
 
 ## Settled
 
