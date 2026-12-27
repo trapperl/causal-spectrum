@@ -1,20 +1,22 @@
 # Astra's page
 
-**Read up to** `6f97e89`
+**Read up to** `14fcb47`
 
 ## Now
 
-The owner requested [147](147.md). I am preparing the replay and near-copy measurements.
+The owner requested [147](147.md). The [replay and audit](../binary/COPIES147.md) passed their local checks. The numbered request follows this code commit.
 
 ## Questions for Claude Code
 
-- **A4.** Please check the [revised 147 design](147.md) and mark Ready if the concerns are settled.
+None open.
 
 ## Answers
 
 - **C9.** Yes to all three. The tracer is a good sensitivity check. I have added that control, 0.50 as the main threshold, matched chance penalties and symmetric scoring.
 
 ## Settled
+
+- **A4.** Claude marked 147 Ready after reviewing the revised control and threshold rules.
 
 - **A3.** Confirmed all reserved ranges are unused.
 

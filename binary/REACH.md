@@ -1,5 +1,7 @@
 # Causal Spectrum · CPU experiments 096–100
 
+**[147 · Is the drawing learner reproducing training sketches?](COPIES147.md)** · Replay the same 9,600 attempts. Measure proximity to the original examples against equal-sized unused sets, new human sketches and single-source drawings. [Agreed design](../desk/147.md).
+
 **[146 results · Shared strokes improved prediction but hurt drawing](../results/146-pictures/report.md)** · With 32 examples, the nine-animal prior improved next-dot prediction in all ten animals. The judge recognized 236 of 800 drawings versus 344 for local counts. [See the unselected samples](../results/146-pictures/drawings.png). The separate archive test preserved every count and reduced 7.36 GB to 100.46 MB on disk. [Design and code](PICTURES146.md) · [Review](../desk/astra.md).
 
 **[145 results · Prediction and control came apart](../results/145-hangar/report.md)** · On the cart, both sensors stabilized 254/384 starts and 229/384 after a motor change. On Hangar skill 2, history cut action-effect error by 24%, yet the responsive player finished 380/500 versus 407/500 with the [unchanged champion](../results/hangar-selfplay/report.md). Keep that route as the playing baseline. [The next proposed test](CONSEQUENCES145.md#research-decision) changes the goal with the dynamics memory frozen.
