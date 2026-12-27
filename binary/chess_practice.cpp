@@ -8,6 +8,7 @@
 //
 //   practice OUT SECONDS THREADS DEPTH SEED [START]   learn
 //   serve WEIGHTS DEPTH                         answer moves on stdin
+//   think WEIGHTS DEPTH                         the same, with every move's score
 //   notes WEIGHTS DEPTH GAMES SEED               its own games with its thoughts
 //   match A B DEPTH GAMES SEED THREADS          paired games between two saves
 //   perft DEPTH FEN-LIKE-MOVES...               rules check
@@ -129,10 +130,10 @@ struct Mind{ const W&w; vector<U> seen; U nodes=0; explicit Mind(const W&a):w(a)
     for(int k=0;k<a.n;k++) if(ok(p,a.m[k],q)){ int v=-look(q,d-1,-hi,-lo,ply+1,line?&sub:nullptr); if(v>best){ best=v; if(line){ line->assign(1,a.m[k]); line->insert(line->end(),sub.begin(),sub.end()); } if(v>lo) lo=v; if(lo>=hi) break; } }
     seen.pop_back(); if(best==-INF) return inCheck(p)?-MATE+ply:0; return best; }
   // Ties are broken by the game's own random stream, never by move order.
-  int pick(const Pos&p,int d,Rng&r,int*score=nullptr,vector<int>*line=nullptr,int*second=nullptr,int*secondScore=nullptr){
+  int pick(const Pos&p,int d,Rng&r,int*score=nullptr,vector<int>*line=nullptr,int*second=nullptr,int*secondScore=nullptr,vector<pair<int,int>>*all=nullptr){
     List a; legal(p,a); for(int i=a.n-1;i>0;i--) swap(a.m[i],a.m[r.below(i+1)]); order(p,a,0);
     int best=-INF,move=0,b2=-INF,m2=0; seen.push_back(p.key); vector<int> sub;
-    for(int k=0;k<a.n;k++){ Pos q=play(p,a.m[k]); int lo=second?-INF:best; int v=-look(q,d-1,-INF,-lo,1,line?&sub:nullptr);
+    for(int k=0;k<a.n;k++){ Pos q=play(p,a.m[k]); int lo=second?-INF:best; int v=-look(q,d-1,-INF,-lo,1,line?&sub:nullptr); if(all) all->push_back({v,a.m[k]});
       if(v>best){ b2=best; m2=move; best=v; move=a.m[k]; if(line){ line->assign(1,move); line->insert(line->end(),sub.begin(),sub.end()); } } else if(v>b2){ b2=v; m2=a.m[k]; } }
     seen.pop_back(); if(score) *score=best; if(second){ *second=m2; *secondScore=b2; } return move; }
 };
@@ -194,11 +195,12 @@ static void practice(const string&out,int seconds,int threads,int depth,U seed,c
 static string uci(int m){ if(!m) return "-"; string s; for(int q:{m&63,(m>>6)&63}){ s+=char('a'+(q&7)); s+=char('1'+(q>>3)); } if(m>>12) s+=" pnbrqk"[m>>12]; return s; }
 // One request per line: all moves since the start, as integers. The answer is
 // the chosen move, its score, the runner-up, its score and the expected line.
-static void serve(const W&w,int depth){ string s; while(getline(cin,s)){ if(s=="Q") break; istringstream in(s); Pos p=start(); vector<U> hist{p.key}; U seed=0; int m;
+// With `think`, every legal move and its score follow after a semicolon.
+static void serve(const W&w,int depth,bool think){ string s; while(getline(cin,s)){ if(s=="Q") break; istringstream in(s); Pos p=start(); vector<U> hist{p.key}; U seed=0; int m;
     while(in>>m){ List a; legal(p,a); if(find(a.m,a.m+a.n,m)==a.m+a.n) throw runtime_error("illegal move in request"); p=play(p,m); hist.push_back(p.key); seed=mix(seed^U(m)); }
     Mind x(w); for(size_t i=0;i+1<hist.size();i++) if(count(hist.begin(),hist.end(),hist[i])>=2) x.seen.push_back(hist[i]);
-    Rng r(seed); int v=0,m2=0,v2=0; vector<int> line; m=x.pick(p,depth,r,&v,&line,&m2,&v2);
-    cout<<m<<' '<<v<<' '<<m2<<' '<<v2; for(int k:line) cout<<' '<<k; cout<<endl; } }
+    Rng r(seed); int v=0,m2=0,v2=0; vector<int> line; vector<pair<int,int>> all; m=x.pick(p,depth,r,&v,&line,&m2,&v2,&all);
+    cout<<m<<' '<<v<<' '<<m2<<' '<<v2; for(int k:line) cout<<' '<<k; if(think){ cout<<" ;"; for(auto&c:all) cout<<' '<<c.second<<' '<<c.first; } cout<<endl; } }
 
 // What a move does: piece, taken piece, from, to, promotion, check (2 = mate).
 static string about(const Pos&p,int m){ int i=m&63,j=(m>>6)&63,t=abs(p.b[i]),x=abs(p.b[j]); if(t==1&&j==p.ep) x=1; Pos q=play(p,m); List a; legal(q,a); int c=inCheck(q)?(a.n?1:2):0;
@@ -213,7 +215,7 @@ static void notes(const W&w,int depth,int games,U seed){ for(int g=0;g<games;g++
 int main(int argc,char**argv){ init(); vector<string> a(argv+1,argv+argc); if(a.empty()) return 2;
   if(a[0]=="perft"){ Pos p=start(); for(size_t i=2;i<a.size();i++){ List l; legal(p,l); bool hit=false; for(int k=0;k<l.n;k++) if(uci(l.m[k])==a[i]){ p=play(p,l.m[k]); hit=true; break; } if(!hit){ cerr<<"illegal "<<a[i]<<endl; return 1; } if(p.key!=fullKey(p)){ cerr<<"key"<<endl; return 1; } } cout<<perft(p,stoi(a[1]))<<endl; }
   else if(a[0]=="practice"&&a.size()>=6) practice(a[1],stoi(a[2]),stoi(a[3]),stoi(a[4]),stoull(a[5]),a.size()>6?a[6]:"zero");
-  else if(a[0]=="serve") serve(load(a[1]),stoi(a[2]));
+  else if(a[0]=="serve"||a[0]=="think") serve(load(a[1]),stoi(a[2]),a[0]=="think");
   else if(a[0]=="notes") notes(load(a[1]),stoi(a[2]),stoi(a[3]),stoull(a[4]));
   else if(a[0]=="match"){ Tally t=duel({load(a[1])},{load(a[2])},stoi(a[3]),stoi(a[4])/2,stoull(a[5]),stoi(a[6]))[0]; cout<<t.w<<" wins "<<t.d<<" draws "<<t.l<<" losses"<<endl; }
   else return 2;

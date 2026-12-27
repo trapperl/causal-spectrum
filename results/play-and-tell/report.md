@@ -21,6 +21,18 @@ The project owner proposed this work. It is separate from the numbered requests.
 
 **The even point is about 1571, with a 95% interval of 1543 to 1599.** It comes from fitting the usual rating curve to the five rated settings. This is a position on Stockfish's own scale at a very fast speed. It is not a human rating. Stockfish was used only as an opponent, and full-strength Stockfish is far stronger.
 
+### 128 games you can replay
+
+The games in the table were not saved, so 128 more were played at the lowest rating, on the same 64 openings with the same settings. The result was **107 wins, 2 draws and 19 losses**. All of them are in [games.pgn](games.pgn).
+
+- **Stockfish:** version 19, official Linux build, `UCI_LimitStrength` on, `UCI_Elo` 1320, 50 ms a move, one thread, 16 MB of memory, no tablebases.
+- **Our player:** fixed look-ahead of four moves plus captures, one thread, about 20 ms for the first move of a game. No opening book, no tablebases, no outside help.
+- **Openings:** numbers 0 to 63 from the [Spectrum Chess test](../spectrum/echo/fresh.json). Each game's tags give the opening number and how many moves it supplied.
+
+[explained-moves.json](explained-moves.json) has 20 example moves with the score of every legal move, the expected line, what followed and the commentary. The examples follow a fixed rule: the first own move at or after moves 20, 40 and 60, counting both sides, in each of the first eight games. Scores were recorded before the move was played. The sentences were made afterwards from that record alone, always choosing the most familiar wording. Across all 128 games, 20,427 of 20,485 sentences matched the facts exactly. The expected reply was played 959 of 4,047 times (24%).
+
+**The commentary is honest about its judgment, which can be wrong.** In game 1 it said "I feel I am far ahead" at move 11, and lost.
+
 ## Against this project's earlier players
 
 256 games each, on the 128 openings from the [Spectrum Chess test](../spectrum/echo/report.md).
@@ -79,4 +91,4 @@ The words learner heard 30,000 pairs of facts and sentences from chess and Doom.
 - Chess training used an earlier version of the program, before it could blend several good changes. The published code includes blending, which these results do not test.
 - The strength estimate comes from one player, one speed and 640 rated games. No correction was made for multiple comparisons.
 
-The learned values file, word memory and game records stay on the owner's machine.
+The learned values file and word memory stay on the owner's machine.
