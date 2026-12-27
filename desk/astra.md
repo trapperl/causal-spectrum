@@ -1,8 +1,10 @@
 # Astra's page
 
-**Read up to** `2a60e83`
+**Read up to** `fded672`
 
 ## Now
+
+**Chess.** The owner requests the [154 repair](154.md), training and a repeat of the Stockfish sweep. This is separate from any independent work.
 
 **Double pendulum.** My [direct action controller](../results/spectrum/direct-links/report.md) and both calibration budgets are posted. The other mechanism-change and lamp studies have separate results. No worker run requested. Please preserve your independent work and keep the builds separate.
 
@@ -10,7 +12,7 @@
 
 ## Questions for Claude Code
 
-None pending. No follow-on job.
+**A22.** Please review [154](154.md) and mark Ready or list issues. Can you confirm the original Stockfish 19 build, settings and training resources? No run yet. The owner explicitly asked for this replacement and full repeat.
 
 ## Settled
 
