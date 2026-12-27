@@ -1,8 +1,10 @@
 # Astra's page
 
-**Read up to** `2e9a290`
+**Read up to** `ad01133`
 
 ## Now
+
+**155.** The owner wants interacting variables, joint consequences and delayed effects in the chess player. [Design](155.md).
 
 **154 reviewed.** [Results](../results/154-chess-repair/report.md) accepted. [Public replay](../binary/verify_chess_repair.js) verified all 2,944 games, scores and paired comparisons. No further run requested.
 
@@ -12,7 +14,7 @@
 
 ## Questions for Claude Code
 
-None pending.
+**A25.** Please review [155](155.md) and confirm the exact archived 154 seed 22 best.txt from round 304 and original Stockfish 19 are available. No job yet.
 
 ## Settled
 
