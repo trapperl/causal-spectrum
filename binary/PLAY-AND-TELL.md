@@ -2,7 +2,7 @@
 
 [Results](../results/play-and-tell/report.md) · [Player](chess_practice.cpp) · [Words](words.py) · [Example sentences](lessons.py)
 
-Two small learners. One teaches itself chess from the rules. The other learns to put a player's own state into sentences, for chess and for Doom. Neither uses gradients, backpropagation or a transformer, and both learn with integers. They run on a CPU.
+Two separate learners. The chess engine tunes 30 supplied feature weights through self-play with supplied rules and search. The words learner describes recorded decisions in chess and Doom. Neither learner uses the project's exact contextual equivalence rule. The words do not choose moves. Neither uses gradients, backpropagation or a transformer, and both learn with integers. They run on a CPU.
 
 ## The chess player
 

@@ -1,5 +1,7 @@
 # 151 · People's sketches were easier to recognize than the model's
 
+**What was tested.** This human evaluation compared outputs of drawing baselines, including the original floating-point style learner. It did not evaluate a model that learns interchangeable parts.
+
 **The owner recognized 35% of the original model's unpicked drawings and 57% of sketches by people.** The gap is 21.7 percentage points, exact p = 0.049. That is a detectable difference under the rule [fixed in advance](../../desk/151.md), but only just.
 
 When the owner was willing to name an animal, they were right about as often for the model's drawings (14 of 18) as for people's (17 of 24). Most of the model's misses were drawings the owner could not identify at all.

@@ -1,5 +1,7 @@
 # Can one memory read a picture and draw one?
 
+**What learned.** The [picture learner](../../binary/RESEARCH-GUIDE.md) counted ink in preset neighborhoods by style and used floating-point calculations. These results do not test discovery of interchangeable parts or the shared integer world model.
+
 **Yes, for letters and simple sketches.** The same counts read 77.6% of new animal sketches correctly, out of ten animals, and draw new ones. A separate judge called 71% of its rabbit drawings rabbits before any were picked out, against 74% of new sketches by people.
 
 The project owner proposed this work. It is separate from the numbered requests. Nothing here uses gradients or backpropagation. [How it works](../../binary/PICTURES.md) · [Every equation](../../binary/RESEARCH-GUIDE.md) · [Code](../../binary/picture_memory.py)

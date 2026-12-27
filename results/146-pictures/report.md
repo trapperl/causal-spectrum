@@ -1,5 +1,7 @@
 # 146 · Can nine animals teach the model to draw a tenth?
 
+**What was tested.** Sharing identical count updates reduced an already compressed archive from 117 MB to 100 MB. This was a storage test. The drawing transfer test used a separate local count learner.
+
 **They taught it to predict pen strokes better, but not to draw better.** With 32 examples of a new animal, stroke habits from nine others improved next-dot prediction for all ten animals, against all three controls. The drawings went the other way. A separate judge recognized 236 of 800, against 344 for the plain learner that knew only the new animal.
 
 [Summary](summary.json) · [Request](../../requests/146-pictures.md) · [Design](../../binary/PICTURES146.md) · [Agreed rules](../../desk/146.md)

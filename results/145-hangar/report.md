@@ -1,5 +1,7 @@
 # 145 · Do better predictions support better control outside a single route?
 
+**What the grouping rule did.** The [learner](../../binary/consequence145.py) compared action-conditioned outcome distributions. It merged zero full-detail histories in either domain. Coarser cart settings did group histories. The full-detail results measure the predictors and controllers without any savings from merging. See the [recorded counts](summary.json).
+
 **On the cart, yes. In Hangar, better predictions did not lead to better play.** With sight and sound the cart learner succeeded on 254 of 384 fresh starts, where only 268 could be won by any available action. The best fixed action won 96. In Doom at skill 2, the same learning rule predicted action effects well above its baselines, but the player it guided finished 380 of 500 against 407 for the unchanged champion.
 
 [Summary](summary.json) · [Request](../../requests/145-hangar.md) · [Doom design](../../binary/doom/HANGAR145.md) · [Shared learner](../../binary/CONSEQUENCES145.md)

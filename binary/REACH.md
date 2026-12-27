@@ -1,5 +1,7 @@
 # Causal Spectrum · CPU experiments 096–100
 
+**Scope of recent results.** [The project comparison](../README.md#which-mathematics-produced-which-result) separates skill-specific systems from the proposed shared model. Experiments 146–152 studied drawing with count-based learners. The exact sharing in 146 affected archive storage. These experiments leave open whether learning parts from consequences improves drawing.
+
 **[152 results · Local repair](../results/152-repair/report.md)** · Two passes reduced wrong dots on damaged human sketches by 29.7% across all ten animals. Only 6 of 800 model drafts changed by at least eight dots, below the required 400. The study stopped before the blind test, so the effect on recognition remains unknown. [Method](REPAIR152.md) · [Review](../desk/astra.md).
 
 **[151 results · Blind recognition](../results/151-blind/report.md)** · One viewer recognized 14/40 unpicked original drawings and 17/30 human sketches. The 21.7-point gap just met the prespecified test (p = 0.0491). The exploratory page map scored 8/30 for the viewer and 20/30 for the computer on those same cards. [Method](BLIND151.md) · [Review](../desk/astra.md).

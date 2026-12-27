@@ -1,5 +1,7 @@
 # How the parts work, and what they share
 
+**Scope correction.** These are separate systems. The [project comparison](../README.md#which-mathematics-produced-which-result) identifies the mathematics and arithmetic behind each headline result. In particular, the previous description of Doom self-play as entirely integer was incorrect.
+
 This guide covers the drawing, letter, chess, words and Doom self-play code in one place. It gives the rules exactly as the code uses them. Results are in [pictures](../results/pictures/report.md), [chess and words](../results/play-and-tell/report.md), [Doom self-play](../results/hangar-selfplay/report.md) and [145](../results/145-hangar/report.md).
 
 ## 1. What is shared
@@ -20,7 +22,7 @@ This guide covers the drawing, letter, chess, words and Doom self-play code in o
 - **Shared code, separate memories:** letters with sketches, and Doom 145 with the cart.
 - **Shared memory:** only the words. Chess and Doom lessons add into one set of counts. After adding, chess sentences improved from 697 to 977 of 981 taught situations, compared with chess lessons alone. Doom went from 240 to 239 of 241. **This was not transfer between skills.** It hid a gap in the learner's memory, [explained here](../results/play-and-tell/report.md#a-memory-gap-found-by-astra).
 - [one_model.py](one_model.py) packs chess, Doom and words into one file. Outputs were unchanged: 30 of 30 Doom games, 15 of 15 chess games and 1,222 of 1,222 sentences. The skills sit side by side in it. This is packaging, not integration.
-- **Contextual equivalence is not used in the picture, chess or words code.** The words learner groups words by a related idea, but with a threshold and not the exact rule.
+- **The original picture learner, Stockfish-facing chess player and words learner do not use the exact contextual equivalence criterion. [Spectrum Chess](ECHO.md) is a separate system.** The words learner groups words by a related idea, but with a threshold and not the exact rule.
 
 ## 2. The mathematics
 
@@ -102,7 +104,7 @@ The word with the highest lift names v if it is at least 300. A fact with at lea
 
 ### Where decimals are used
 
-Chess play and learning, words, and Doom self-play use whole numbers. **The picture memories store whole-number counts but compute styles, chances and scores with decimals on a GPU.** The photo version also uses averages and a matrix decomposition. Nothing uses gradients or backpropagation.
+The chess engine described here and the words learner use integer learning. **The Hangar route search uses floating point during training.** In [selfplay.py](doom/selfplay.py), floating-point random draws influence route edits and parent selection. Win counts are integers. **The picture memories store whole-number counts but compute styles, chances and scores with decimals on a GPU.** The photo version also uses averages and a matrix decomposition. Nothing uses gradients or backpropagation.
 
 ## 3. Resources
 

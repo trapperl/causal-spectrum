@@ -1,5 +1,7 @@
 # 152 · The model learned to repair damage, but found little to fix in its own drawings
 
+**What was tested.** The two-pass repair used floating-point calculations on drafts from the existing picture learner. The stopping result concerns this repair procedure. It leaves the proposed shared model untested.
+
 **The repair rule fixed 30% of the wrong dots in damaged human sketches, with gains for all ten animals. On the model's own drawings it changed only about 1.5 dots each.** That was far below the [agreed minimum](../../desk/152.md) for asking the owner to rate new cards, so the study stopped there, as designed.
 
 No new drawings were made, seed 152001 is unused and there is no rating session. This says nothing about whether a stronger repair would help recognition.

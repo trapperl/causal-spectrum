@@ -1,5 +1,7 @@
 # 150 · Does a slow map help the model finish better drawings?
 
+**What was tested.** The slow page map was a supplied summary added to a local count learner. This test leaves open whether a shared model can discover which distinctions to retain over time.
+
 **The map made the most recognizable drawings of any method, 58% against 53% for the best control, but part of that lead came from close copies.** It won nine of the ten comparisons agreed before the run. The tenth was the lead over eight fixed sketches with close copies counted as misses. There the map was ahead, 54.3% against 52.6%, but not consistently enough.
 
 **Verdict under the agreed rule: inconclusive,** because all ten had to pass.

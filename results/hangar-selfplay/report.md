@@ -1,5 +1,7 @@
 # Can thousands of practice games teach a better way through Hangar?
 
+**Training and playback.** The [trainer](../../binary/doom/selfplay.py) used floating-point random choices for route edits and parent selection, integer win counts and no backpropagation. The champion replayed a fixed button sequence without sight or sound. These results measure route optimization on Hangar.
+
 **Yes. After 158,400 practice games, the self-play champion finished 490 of 500 new games (98%). The human's original buttons finished 95 (19%).** The project owner proposed this experiment. It is separate from the numbered requests.
 
 Practice ran in two legs. Each champion had its own final test on 500 starts never used before.

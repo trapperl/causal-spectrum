@@ -1,5 +1,7 @@
 # 149 · Does a stroke pattern help the model draw at a new location?
 
+**What was tested.** This study tested reuse of a supplied neighborhood of dots at other positions. The learner did not discover the neighborhood or prove that two parts were interchangeable.
+
 **It helps predict the next dot, but the finished drawings were not more recognizable.** A pattern of ten nearby dots, seen only in distant parts of the training sketches, improved prediction on new human sketches for all ten animals. It beat both the local learner and the strongest control. Drawing from blank paper, the same method was recognized 370 times in 800, against 394 for the local learner.
 
 [Summary](summary.json) · [Request](../../requests/149-move.md) · [Design](../../binary/MOVE149.md) · [Agreed rules](../../desk/149.md)

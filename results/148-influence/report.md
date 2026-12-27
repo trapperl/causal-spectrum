@@ -1,5 +1,7 @@
 # 148 · Which training sketches influence which regions of a drawing?
 
+**What was tested.** This study traced the effects of replacing examples in a local count learner. It did not test a learned representation of parts.
+
 **Nearby shape matters, and it can be traced to particular sketches.** In a region of a drawing, replacing the training sketch that fits it better changed more of the drawing than replacing one that fits it less well. This held for all ten animals, counting only dots where the number of sketches with ink stayed the same. A learner that ignores shape changed none of those dots.
 
 [Summary](summary.json) · [Request](../../requests/148-influence.md) · [Design](../../binary/INFLUENCE148.md) · [Agreed rules](../../desk/148.md)

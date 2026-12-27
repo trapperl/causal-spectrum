@@ -1,5 +1,7 @@
 # 147 · Are the drawings near copies of the training examples?
 
+**What was tested.** The copying test concerns a local count learner. It cannot establish whether a model that learns interchangeable parts would copy drawings.
+
 **They resemble the examples, but they are not close copies.** With eight sketches of an animal to learn from, the local learner's drawings lean toward those eight, for all ten animals. None of its 800 drawings reached the close-match line, so all 404 recognizable ones remain. A learner taught a single sketch crossed that line 80% of the time, so the check can catch simple copying.
 
 [Summary](summary.json) · [Request](../../requests/147-copies.md) · [Design](../../binary/COPIES147.md) · [Agreed rules](../../desk/147.md) · [The drawings, from 146](../146-pictures/report.md)

@@ -1,6 +1,8 @@
 # Can it teach itself chess and explain its moves?
 
-**Yes to both. Starting from only the rules, it taught itself to play about evenly with Stockfish 19 set to a rating near 1570.** A second learner put its moves, plans and doubts into words. On an untouched test, 1,463 of 1,483 sentences (98.7%) were exactly right.
+**Attribution correction.** The [original player](training/chess_practice_original.cpp) did not discover its own features or use the project's contextual equivalence rule. The language learner did not select moves. This score belongs to a different engine from [Spectrum Chess](../../binary/ECHO.md).
+
+**The chess engine was supplied with the rules, 30 features and an alpha–beta search.** Self-play tuned integer weights by mutation and selection. With Stockfish 19 limited to 50 milliseconds per move, the results suggest parity near its 1570 setting. A separate learner described recorded decisions afterwards. On an untouched test, 1,463 of 1,483 sentences (98.7%) were exactly right.
 
 The project owner proposed this work. It is separate from the numbered requests. There are no gradients, backpropagation or transformer in either learner, and both learn with integers. [How it works and how to run it](../../binary/PLAY-AND-TELL.md) · [Chess scores](chess.json) · [Word scores](words.json)
 
