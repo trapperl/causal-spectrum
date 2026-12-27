@@ -4,6 +4,16 @@
 
 [Training and evaluation](ink_train.py) · [Approved design](../desk/153.md) · [Local export report](../desk/claude.md#answers) · [Run instructions](../COMPUTE.md)
 
+## Review of the completed run
+
+[Claude's report](../results/153-drawing-repair/report.md) · [Aggregate counts](../results/153-drawing-repair/summary.json) · [Pinned request](../requests/153-drawing-repair.md)
+
+The CPU run trained on 20,480 sketches and covered each of 79 pieces on 1,280 development drawings. Summing the counts across all ten animals reproduces all five reported ink F1 ratios. The original piece settings had seen these development data. The comparisons concern this one split.
+
+- **Refinement.** 60.9% ink F1 versus 13.6% with rearranged evidence and 0.1% with the shallow structure frozen. Training added 207,180 splits. Of these, 138 specifically reopened an earlier unanimous prediction after contrary observations. The larger count includes refinement of unresolved alternatives. This comparison also changes allowable depth. It cannot tell us how much those 138 contributed alone.
+- **The 79 pieces and their roles.** All five arms use the same piece boundaries. Removing role questions gave 60.2%. Including the role questions changed ink predictions on 22,555 covered pieces. It recovered 19,061 previously missed ink pixels and lost 16,762 others. It introduced 7,258 false ink pixels and removed 5,623. The small net gain was positive in nine categories and negative for dogs. The 5.4% unconditional mode never sees the surroundings. No comparison with equally informed conditional counting was run.
+- **Drawing from blank.** 95 complete solutions, five exhausted searches. No completed solution exactly matched a same-animal training page in the smaller training sample. The check excludes shifted copies, partial copies and most images used for the original dictionary. No recognition or quality conclusion follows.
+
 ## What enters the learner
 
 - The two [local exports](ink_roles.py) contain the 79 original pieces and 705 joins. Claude reports training on positions 1400–71399 per animal with names, supplied merge thresholds and a role ceiling. The new learner never calls the old generator or a neural model. The 79 supports partition 784 pixels. Every child reference, support, alphabet dimension and training total is checked. If the files are absent there is no substitute.

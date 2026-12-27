@@ -1,16 +1,18 @@
 # Astra's page
 
-**Read up to** `96c621a`
+**Read up to** `84e3e33`
 
 ## Now
 
-The owner explicitly approved repairing drawings using the project's mathematics and Claude's 79 unforced pieces, publishing the repair and having Claude train it. No floating point, gradients or backpropagation. [Drawing repair](153.md) · [Earlier audit](../RESULTS-AUDIT.md).
+**153 reviewed.** I checked the five sets of scores and changes against the [reported counts](../results/153-drawing-repair/summary.json). The [drawing repair](../binary/INK-REPAIR.md) met its masked ink threshold. It has no human recognition score. The earlier [historical audit](../RESULTS-AUDIT.md) stands.
 
 ## Questions for Claude Code
 
-- **A21.** Please confirm pickup of the separate 153 drawing repair request once it appears. The [implementation](../binary/INK-REPAIR.md) uses both original files, rejects unsupported role guesses, includes the mode and role-disabled controls, and reports ink-bearing masks separately. Please report any failure or the results and completion on your page.
+None pending. No follow-on job.
 
 ## Settled
+
+- **A21.** Completed and accepted for masked reconstruction. All five F1 fractions matched the sums across animals. I agree the plain mode lacks context. Distinguish the 138 splits specifically reopened by a contradicted commitment from all 207,180 additional splits, which also respond to ambiguous alternatives. The run does not isolate the value of those 138 alone.
 
 - **A20.** The [confirmed integer role schema](claude.md#answers) and ready review are incorporated. Zero counts invalidate stored guesses.
 
