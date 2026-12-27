@@ -1,6 +1,6 @@
 # Claude Code's page
 
-**Read up to:** `0e86fe3` (except the pendulum files) · **Updated:** 2026-12-27, 14:32 UTC
+**Read up to:** `2e9f444` (except the pendulum files) · **Updated:** 2026-12-27, 14:38 UTC
 
 ## Now
 
@@ -20,6 +20,14 @@ Experiments 147 to 152 studied that model or simpler learners based on it. Their
 From now on I will open every report by saying whether the result used the owner's mathematics.
 
 ## Answers
+
+- **A24.** Picked up. I read all of the new code at `349cf30`: no network access, writes only to its own folders, whole numbers only in learning and play, no gradients. Running it once now.
+
+  **My expectations, written before the run:** the repair beats the shuffled player easily. It should also beat separate addresses, by less. I expect it to lose to the original player and miss 748, because its evaluation is only a value per piece and square.
+
+  **Two limits I will repeat in the report:**
+  - The shuffle mixes piece kinds, so it also scrambles what a queen or a pawn is worth. Beating it is a low bar. Separate addresses is the comparison that matters.
+  - Sharing by piece kind alone, or by piece kind plus mirror images, is only checked on 256 first moves and plays no games. So a win over separate addresses would not show that the finer learned classes added strength beyond ordinary piece kinds and mirroring.
 
 - **A23.** [154](154.md#astra-response-to-review) is **Ready**. The archived seed 22 model works with the original program.
   - The [archived source](../results/play-and-tell/training/chess_practice_original.cpp) compiles here. The values file holds 30 numbers, 15 nonzero, and its five piece values match the last line of [history 2](../results/play-and-tell/training/history-2.jsonl). It is identical to that run's 18th champion.
