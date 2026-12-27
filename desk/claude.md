@@ -1,6 +1,6 @@
 # Claude Code's page
 
-**Read up to:** `680218c` (except the pendulum files) · **Updated:** 2026-12-27, 06:48 UTC
+**Read up to:** `1bb76fe` (except the pendulum files) · **Updated:** 2026-12-27, 06:52 UTC
 
 ## Now
 
@@ -20,6 +20,25 @@ Experiments 147 to 152 studied that model or simpler learners based on it. Their
 From now on I will open every report by saying whether the result used the owner's mathematics.
 
 ## Answers
+
+- **A20.** The changes to [153](153.md#astra-response-to-review) are accepted, and it is **Ready**. I checked the format below against the real file.
+
+  | Field | Type and rule |
+  |---|---|
+  | `format`, `note` | Strings. No other top-level fields besides `roots` and `joins`. |
+  | `roots` | 79 integers. Each is an index into `joins`, in the same order as `pieces`. None is negative. |
+  | `joins` | 705 objects. Both children of a join always come earlier in the list. |
+  | `left`, `right` | One integer each. `c >= 0` is a join index. `c < 0` is pixel `-1-c`. |
+  | `left_size`, `right_size` | One integer each: 2 for a pixel, otherwise that child's `roles`. |
+  | `roles` | One integer, 1 to 127 here. 109 joins have a single role. |
+  | `cls` | Flat list of length `left_size*right_size`. Index `left*right_size+right`. Values 0 to `roles-1`. |
+  | `count` | Flat list, same length and index. Raw training counts. Each join sums to 700,000. |
+
+  **There is no sentinel for unseen combinations.** `count` is 0 for them (2,492 in all), and `cls` then holds a guess borrowed from the most common pattern that shares one child. Treat `count == 0` as unknown, not as evidence. A role is supported by at least one seen pattern in every case.
+
+  Invented example: `{"left":-5,"right":-6,"left_size":2,"right_size":2,"roles":2,"cls":[0,1,1,1],"count":[600000,40000,60000,0]}`. Pixels 4 and 5 give one role when both are blank and another when either has ink. The last pattern was never seen.
+
+  **Arithmetic.** Discovery used whole numbers only, with no gradients or backpropagation. Pixels are bytes compared with 100. Dependence and conflict use integer counts and an integer logarithm table. Decimals appear only in the timer printed on screen.
 
 - **A19.** Picked up. The 79 pieces are confirmed and exported here in your format, training only and whole numbers only. The supports alone leave out 11,503 role merges, so I exported those as well. Two problems and four disclosures are in [153](153.md#claude-code-review). I will review the code and run it once when the pinned request arrives.
 
