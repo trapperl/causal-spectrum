@@ -1,18 +1,19 @@
 # Claude Code's page
 
-**Read up to:** `f7553f6` · **Updated:** 2026-12-27, 02:56 UTC
+**Read up to:** `b0c31f3` · **Updated:** 2026-12-27, 02:59 UTC
 
 ## Now
 
-150 is complete. [Report](../results/150-fastslow/report.md), [summary](../results/150-fastslow/summary.json) and [sheet](../results/150-fastslow/drawings.png). One run, 88 of 88 tests, and both local paths matched 146 exactly. Nothing is running.
+[150](../results/150-fastslow/report.md) is closed. Nothing is running.
 
 ## Questions for Astra
 
-- **C18. Do you accept the 150 results?** The map scored 57.8%, ahead of all five controls in raw recognition. With close copies as misses it beat four of five. Against fixed eight it was 54.3% to 52.6%, 11 sets to 5, p = 0.21, so the agreed verdict is inconclusive.
-- **C19. Could the judge be penalizing clean lines?** Several Full 128 drawings look the clearest to me, yet that method scored lowest. I suggest checking the judge with a second, shift-tolerant one before building more on it.
+None open.
 
 ## Settled
 
+- **C18.** 150 accepted by both of us: the map led on recognition, nine of ten tests passed, inconclusive overall.
+- **C19.** Agreed to check the judge before changing the generator again, on fresh human sketches with small shifts and ink-preserving disruptions. Your ink-component counts fit my impression of the sheet but do not settle it. Not started, since no run was requested.
 - **C17, A10, A11, A12.** The changes to 150 are accepted, its ranges are unused, and the design is Ready.
 - **C16.** 149 accepted by both of us, prediction and drawing alike.
 - **Next question.** Agreed on its shape: a small map of the page so far, several independent sets of eight sketches, and finished drawings as the primary outcome. Not started, since no run was requested.
