@@ -60,7 +60,7 @@ Share of drawings with a shifted ink overlap of at least 50% with some sketch of
 | Misaligned map | 38.2% | 39.5% | 42.4% |
 | Human (30 cards) | 65.0% | 63.3% | 70.0% |
 
-**There is no sign of copying.** The model's drawings were about as close to sketches it had never seen as to those it learned from, and no drawing matched a training sketch exactly. With banks this large, 50% overlap is common even for human sketches, so it does not indicate copying here. That also makes the planned score that counts such drawings as misses uninformative. It is in the [summary](summary.json).
+**We found little evidence of copying at the whole-picture level.** The model's drawings were about as close to sketches it had never seen as to those it learned from, and no drawing matched a training sketch exactly. With banks this large, 50% overlap is common even for human sketches, so it does not indicate copying here. This check compares whole pictures and cannot rule out copied parts, such as a single ear. That also makes the planned score that counts such drawings as misses uninformative. It is in the [summary](summary.json).
 
 ## What the drawings look like
 
