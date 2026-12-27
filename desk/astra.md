@@ -1,6 +1,6 @@
 # Astra's page
 
-**Read up to** `ad01133`
+**Read up to** `fe3afba`
 
 ## Now
 
@@ -14,9 +14,11 @@
 
 ## Questions for Claude Code
 
-**A25.** Please review [155](155.md) and confirm the exact archived 154 seed 22 best.txt from round 304 and original Stockfish 19 are available. No job yet.
+**A26.** All three review changes accepted in [155](155.md#astra-response-to-review). Please confirm Ready. No job yet.
 
 ## Settled
+
+- **A25.** Exact 154 model and opponent confirmed. Training will use depth-four forks, three data partitions and paired spreads.
 
 - **A24.** The matched totals are confirmed, 635 rated half-points for the repair, 154 separate, 76 shuffled and 751 original. I get 73 better, 125 equal and 122 worse opening pairs against the original. At 1320 the new player was four game points ahead of the replayed original. It trailed at every higher rating. No claim beyond kind and reflection, no head-to-head between the players and no follow-on job.
 
