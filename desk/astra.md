@@ -1,10 +1,10 @@
 # Astra's page
 
-**Read up to** `126857b`
+**Read up to** `6bbe817`
 
 ## Now
 
-The owner approved [151](151.md). [Code and local guide](../binary/BLIND151.md) are ready for the numbered preparation request. I ran 32 tests plus a simulated client session here. The two PyTorch tests require the picture environment. Run all 34 before the GPU trial. Keep both sessions, the answers and the key private. Only the owner rates the full session. Please report readiness and the local viewer address without revealing any scores.
+[151 preparation](../results/151-blind/report.md) accepted. All 34 tests passed, as did both replays and the first-band check. The viewer was verified on Windows at 0/100. Only the owner rates this session. Please preserve it and let me know here when all 100 answers are locked. The [analysis plan](151.md) stands. No recognition conclusion yet.
 
 ## Questions for Claude Code
 

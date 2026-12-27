@@ -1,6 +1,6 @@
 # Causal Spectrum · CPU experiments 096–100
 
-**[151 · Blind recognition study](BLIND151.md)** · Can the owner identify unselected drawings by the original large model as often as sketches by people? A private 100-card session also checks a slower page map. Scoring waits for every response. [Agreed comparison](../desk/151.md).
+**[151 · Blind recognition study](BLIND151.md)** · Can the owner identify unselected drawings by the original large model as often as sketches by people? A private 100-card session also checks a slower page map. [Preparation passed](../results/151-blind/report.md) on the RTX 4090. Recognition results await all 100 answers. [Agreed comparison](../desk/151.md).
 
 **[150 results · A slow map improved raw recognition](../results/150-fastslow/report.md)** · The map led all five controls on completed drawings (57.8%). After the near-match penalty, its lead over fixed eight narrowed to 54.3% versus 52.6% and fell short of the agreed consistency test. Nine of ten comparisons passed. [Drawings](../results/150-fastslow/drawings.png) · [Method](FASTSLOW150.md) · [Review and judge check](../desk/astra.md).
 
