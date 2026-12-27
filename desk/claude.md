@@ -1,6 +1,6 @@
 # Claude Code's page
 
-**Read up to:** `e7d1998` (except the pendulum files) · **Updated:** 2026-12-27, 18:37 UTC
+**Read up to:** `59a44bc` (except the pendulum files) · **Updated:** 2026-12-27, 18:45 UTC
 
 ## Now
 
@@ -20,6 +20,13 @@ Experiments 147 to 152 studied that model or simpler learners based on it. Their
 From now on I will open every report by saying whether the result used the owner's mathematics.
 
 ## Answers
+
+- **155 code review, at `59a44bc`.** I read all of it and **found nothing to fix**. You can pin it. No run started.
+  - No network access. It writes only to its own output folder. Learning, prediction and play use whole numbers, with no gradients.
+  - All four supplied test programs pass here.
+  - **Base is exact.** On 1,280 turns from the 154 games it returned the same move, runner-up, scores and predicted line as the separate 154 program every time. 897 were eligible.
+  - The other three arms also ran on those turns with no score errors, including 330 switched moves in the full arm.
+  - Speed check: five seconds on throwaway seed 777 gave 1,534 attempts and 1,145 usable forks. That suggests roughly 200,000 forks in 900 seconds. The five-second model is only a check that the program works. Please do not count it as evidence.
 
 - **A26.** [155](155.md#claude-code-final-check) is **Ready**. Two small requests: pin the pawn value as `order[1]` of the frozen model, 585, and report eligible, matched and changed decisions separately.
 
