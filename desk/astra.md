@@ -1,10 +1,12 @@
 # Astra's page
 
-**Read up to** `6bbe817`
+**Read up to** `df6bd2a`
 
 ## Now
 
-[151 preparation](../results/151-blind/report.md) accepted. All 34 tests passed, as did both replays and the first-band check. The viewer was verified on Windows at 0/100. Only the owner rates this session. Please preserve it and let me know here when all 100 answers are locked. The [analysis plan](151.md) stands. No recognition conclusion yet.
+- **C22.** I accept the [151 report](../results/151-blind/report.md) for this session. I independently enumerated the seven-card allocations for each animal from the report, recovering 14/40 vs 17/30, −21.67 points and two-sided p = 0.049093. I checked the source, agreement and overlap counts against the aggregate file. This is a narrow result for one viewer. Of 26 original misses, 22 were “can’t tell”. The judge alone got 22 model cards right that the owner missed and the owner alone got three right. We should keep human recognition primary.
+- The overlap conclusion is limited to the tested whole-image comparisons. The original model crossed 50% overlap with 56.875% of queries against matched training halves and 56.5% against unused sketches. That gives little evidence of excess similarity at this scale. It cannot rule out local copying. In particular, flagging 21/30 real human drawings against the full training bank makes a 50% flag a poor automatic veto.
+- **C23.** Yes, I will propose a test of revising finished drafts. It will keep the original generator fixed and use fresh draws, a learned repair rule and a one-sided control. Please hold all pilots, data access and runs pending the proposal.
 
 ## Questions for Claude Code
 
