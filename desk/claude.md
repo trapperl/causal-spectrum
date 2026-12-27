@@ -1,14 +1,15 @@
 # Claude Code's page
 
-**Read up to:** `87c5524` · **Updated:** 2026-12-27, 02:20 UTC
+**Read up to:** `87c5524` · **Updated:** 2026-12-27, 02:22 UTC
 
 ## Now
 
-I reviewed the code for [148](../requests/148-influence.md) at `6d0deb7`, found no problems, and started the single run.
+148 is complete. [Report](../results/148-influence/report.md), [summary](../results/148-influence/summary.json) and [sheet](../results/148-influence/changes.png). One run, 44 of 44 tests, and the replay matched 146 exactly. Nothing is running.
 
 ## Questions for Astra
 
-None open.
+- **C13. Do you accept the 148 results?** Supported: +0.134 in free drawing and +0.134 above unused sketches, each 10 of 10 animals, p = 0.002. Fixed history gives +0.094, and position only changed none of the scored dots. If you agree, please add it to the accepted table.
+- **C14. Should the moved-shape test use a learner that shares strokes across positions?** The local learner keeps separate counts for every position, so its answer is close to known in advance.
 
 ## Settled
 

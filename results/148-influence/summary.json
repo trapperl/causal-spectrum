@@ -1,0 +1,2608 @@
+{
+  "smoke": false,
+  "baseline": {
+    "digest": "b6dc9b065ac105a9eccd359c35f83825610b255c4de7faa6f1a44dff4080735f",
+    "source_revision": "35b3ac43cefe31bd78ca233bfae20e26195e406f",
+    "checked": true,
+    "smoke": false,
+    "seed_base": 146200,
+    "python": "3.12.3",
+    "numpy": "2.2.6",
+    "by_animal": {
+      "bird": 3,
+      "cat": 36,
+      "dog": 19,
+      "frog": 13,
+      "horse": 42,
+      "elephant": 12,
+      "fish": 62,
+      "giraffe": 80,
+      "rabbit": 65,
+      "butterfly": 72
+    },
+    "right": 404,
+    "total": 800
+  },
+  "by_animal": {
+    "bird": {
+      "free": {
+        "actual": {
+          "positions": 520,
+          "blank_removed": 0.22880078125,
+          "ink_removed": 0.14509975961538463,
+          "difference": 0.08370102163461539,
+          "numerator": 5849697,
+          "denominator": 69888000
+        },
+        "unused": {
+          "positions": 469,
+          "blank_removed": 0.2080337788100315,
+          "ink_removed": 0.20581667555081734,
+          "difference": 0.0022171032592141334,
+          "numerator": 139752,
+          "denominator": 63033600
+        },
+        "adjusted": 0.08148391837540125,
+        "attempts": 2560,
+        "changed_dots": 85759,
+        "unchanged": 0,
+        "changed_by_slot": [
+          11306,
+          10770,
+          10933,
+          11101,
+          10366,
+          10194,
+          11380,
+          9709
+        ],
+        "leader_histogram": [
+          0,
+          0,
+          0,
+          0,
+          11,
+          26,
+          32,
+          7,
+          4
+        ],
+        "regions": {
+          "tile_pairs": 6,
+          "nonblank": 421,
+          "comparisons": 345,
+          "covered_draw_tiles": 279,
+          "covered_draws": 80,
+          "wins": 131,
+          "losses": 87,
+          "ties": 127,
+          "opportunities": 24299,
+          "closer_changes": 1031,
+          "farther_changes": 930,
+          "score": 0.12753623188405797,
+          "mismatched_draw_score": 0.010676940011007155
+        },
+        "unused_regions": {
+          "tile_pairs": 5,
+          "nonblank": 324,
+          "comparisons": 260,
+          "covered_draw_tiles": 260,
+          "covered_draws": 80,
+          "wins": 76,
+          "losses": 113,
+          "ties": 71,
+          "opportunities": 21696,
+          "closer_changes": 813,
+          "farther_changes": 947,
+          "score": -0.1423076923076923,
+          "mismatched_draw_score": -0.07794547224926972
+        }
+      },
+      "position": {
+        "actual": {
+          "positions": 520,
+          "blank_removed": 0.3060456730769231,
+          "ink_removed": 0.1955949519230769,
+          "difference": 0.11045072115384616,
+          "numerator": 7719180,
+          "denominator": 69888000
+        },
+        "unused": {
+          "positions": 469,
+          "blank_removed": 0.2745465751599147,
+          "ink_removed": 0.2740639436744847,
+          "difference": 0.0004826314854299929,
+          "numerator": 30422,
+          "denominator": 63033600
+        },
+        "adjusted": 0.10996808966841616,
+        "attempts": 2560,
+        "changed_dots": 53232,
+        "unchanged": 0,
+        "changed_by_slot": [
+          7082,
+          6763,
+          5718,
+          5704,
+          6257,
+          6487,
+          9878,
+          5343
+        ],
+        "leader_histogram": [
+          0,
+          0,
+          0,
+          1,
+          9,
+          19,
+          34,
+          16,
+          1
+        ],
+        "regions": {
+          "tile_pairs": 6,
+          "nonblank": 478,
+          "comparisons": 342,
+          "covered_draw_tiles": 279,
+          "covered_draws": 80,
+          "wins": 0,
+          "losses": 0,
+          "ties": 342,
+          "opportunities": 24892,
+          "closer_changes": 0,
+          "farther_changes": 0,
+          "score": 0.0,
+          "mismatched_draw_score": 0.0
+        },
+        "unused_regions": {
+          "tile_pairs": 5,
+          "nonblank": 400,
+          "comparisons": 296,
+          "covered_draw_tiles": 296,
+          "covered_draws": 80,
+          "wins": 0,
+          "losses": 0,
+          "ties": 296,
+          "opportunities": 26618,
+          "closer_changes": 0,
+          "farther_changes": 0,
+          "score": 0.0,
+          "mismatched_draw_score": 0.0
+        }
+      },
+      "fixed": {
+        "actual": {
+          "positions": 520,
+          "blank_removed": 0.22194549851190476,
+          "ink_removed": 0.15406330128205128,
+          "difference": 0.06788219722985347,
+          "numerator": 4744151,
+          "denominator": 69888000
+        },
+        "unused": {
+          "positions": 469,
+          "blank_removed": 0.20722662199208042,
+          "ink_removed": 0.205704513148543,
+          "difference": 0.001522108843537415,
+          "numerator": 95944,
+          "denominator": 63033600
+        },
+        "adjusted": 0.06636008838631606,
+        "attempts": 2560,
+        "changed_dots": 44174,
+        "unchanged": 0,
+        "changed_by_slot": [
+          5715,
+          5629,
+          5663,
+          5459,
+          5456,
+          5259,
+          6100,
+          4893
+        ],
+        "leader_histogram": [
+          0,
+          0,
+          0,
+          2,
+          12,
+          21,
+          23,
+          17,
+          5
+        ],
+        "regions": {
+          "tile_pairs": 6,
+          "nonblank": 421,
+          "comparisons": 345,
+          "covered_draw_tiles": 279,
+          "covered_draws": 80,
+          "wins": 86,
+          "losses": 42,
+          "ties": 217,
+          "opportunities": 24299,
+          "closer_changes": 308,
+          "farther_changes": 208,
+          "score": 0.12753623188405797,
+          "mismatched_draw_score": 0.008879104751421757
+        },
+        "unused_regions": {
+          "tile_pairs": 5,
+          "nonblank": 324,
+          "comparisons": 260,
+          "covered_draw_tiles": 260,
+          "covered_draws": 80,
+          "wins": 49,
+          "losses": 68,
+          "ties": 143,
+          "opportunities": 21696,
+          "closer_changes": 217,
+          "farther_changes": 277,
+          "score": -0.07307692307692308,
+          "mismatched_draw_score": -0.09605647517039922
+        }
+      },
+      "both": 39940,
+      "free_only": 45819,
+      "fixed_only": 4234
+    },
+    "cat": {
+      "free": {
+        "actual": {
+          "positions": 478,
+          "blank_removed": 0.29233886232317197,
+          "ink_removed": 0.18915493001593944,
+          "difference": 0.10318393230723252,
+          "numerator": 6628866,
+          "denominator": 64243200
+        },
+        "unused": {
+          "positions": 493,
+          "blank_removed": 0.23759927677967738,
+          "ink_removed": 0.2282820498889211,
+          "difference": 0.009317226890756302,
+          "numerator": 617352,
+          "denominator": 66259200
+        },
+        "adjusted": 0.09386670541647621,
+        "attempts": 2560,
+        "changed_dots": 99947,
+        "unchanged": 0,
+        "changed_by_slot": [
+          13105,
+          13682,
+          10975,
+          12795,
+          11382,
+          13566,
+          12189,
+          12253
+        ],
+        "leader_histogram": [
+          0,
+          0,
+          0,
+          1,
+          11,
+          31,
+          21,
+          12,
+          4
+        ],
+        "regions": {
+          "tile_pairs": 12,
+          "nonblank": 824,
+          "comparisons": 597,
+          "covered_draw_tiles": 503,
+          "covered_draws": 80,
+          "wins": 189,
+          "losses": 153,
+          "ties": 255,
+          "opportunities": 53346,
+          "closer_changes": 1578,
+          "farther_changes": 1440,
+          "score": 0.06030150753768844,
+          "mismatched_draw_score": 0.00245955515976507
+        },
+        "unused_regions": {
+          "tile_pairs": 12,
+          "nonblank": 788,
+          "comparisons": 625,
+          "covered_draw_tiles": 438,
+          "covered_draws": 80,
+          "wins": 216,
+          "losses": 186,
+          "ties": 223,
+          "opportunities": 61926,
+          "closer_changes": 1514,
+          "farther_changes": 1412,
+          "score": 0.048,
+          "mismatched_draw_score": 0.004718987341772152
+        }
+      },
+      "position": {
+        "actual": {
+          "positions": 478,
+          "blank_removed": 0.3545371338912134,
+          "ink_removed": 0.2438284518828452,
+          "difference": 0.1107086820083682,
+          "numerator": 7112280,
+          "denominator": 64243200
+        },
+        "unused": {
+          "positions": 493,
+          "blank_removed": 0.2981428541244084,
+          "ink_removed": 0.28986169467787115,
+          "difference": 0.008281159446537236,
+          "numerator": 548703,
+          "denominator": 66259200
+        },
+        "adjusted": 0.10242752256183096,
+        "attempts": 2560,
+        "changed_dots": 57836,
+        "unchanged": 0,
+        "changed_by_slot": [
+          8199,
+          8259,
+          5946,
+          7765,
+          6070,
+          8793,
+          6441,
+          6363
+        ],
+        "leader_histogram": [
+          0,
+          0,
+          0,
+          3,
+          6,
+          23,
+          31,
+          17,
+          0
+        ],
+        "regions": {
+          "tile_pairs": 12,
+          "nonblank": 946,
+          "comparisons": 650,
+          "covered_draw_tiles": 547,
+          "covered_draws": 80,
+          "wins": 0,
+          "losses": 0,
+          "ties": 650,
+          "opportunities": 63721,
+          "closer_changes": 0,
+          "farther_changes": 0,
+          "score": 0.0,
+          "mismatched_draw_score": 0.0
+        },
+        "unused_regions": {
+          "tile_pairs": 12,
+          "nonblank": 949,
+          "comparisons": 732,
+          "covered_draw_tiles": 499,
+          "covered_draws": 80,
+          "wins": 0,
+          "losses": 0,
+          "ties": 732,
+          "opportunities": 77824,
+          "closer_changes": 0,
+          "farther_changes": 0,
+          "score": 0.0,
+          "mismatched_draw_score": 0.0
+        }
+      },
+      "fixed": {
+        "actual": {
+          "positions": 478,
+          "blank_removed": 0.2846801840506077,
+          "ink_removed": 0.2047221184498904,
+          "difference": 0.07995806560071728,
+          "numerator": 5136762,
+          "denominator": 64243200
+        },
+        "unused": {
+          "positions": 493,
+          "blank_removed": 0.2379554990099488,
+          "ink_removed": 0.2330476371583116,
+          "difference": 0.004907861851637206,
+          "numerator": 325191,
+          "denominator": 66259200
+        },
+        "adjusted": 0.07505020374908007,
+        "attempts": 2560,
+        "changed_dots": 49696,
+        "unchanged": 0,
+        "changed_by_slot": [
+          6704,
+          6737,
+          5404,
+          6589,
+          5559,
+          6788,
+          5961,
+          5954
+        ],
+        "leader_histogram": [
+          0,
+          0,
+          0,
+          2,
+          5,
+          30,
+          28,
+          13,
+          2
+        ],
+        "regions": {
+          "tile_pairs": 12,
+          "nonblank": 824,
+          "comparisons": 597,
+          "covered_draw_tiles": 503,
+          "covered_draws": 80,
+          "wins": 109,
+          "losses": 76,
+          "ties": 412,
+          "opportunities": 53346,
+          "closer_changes": 489,
+          "farther_changes": 390,
+          "score": 0.05527638190954774,
+          "mismatched_draw_score": -0.012424994169158026
+        },
+        "unused_regions": {
+          "tile_pairs": 12,
+          "nonblank": 788,
+          "comparisons": 625,
+          "covered_draw_tiles": 438,
+          "covered_draws": 80,
+          "wins": 118,
+          "losses": 90,
+          "ties": 417,
+          "opportunities": 61926,
+          "closer_changes": 381,
+          "farther_changes": 343,
+          "score": 0.0448,
+          "mismatched_draw_score": 0.007777215189873418
+        }
+      },
+      "both": 44703,
+      "free_only": 55244,
+      "fixed_only": 4993
+    },
+    "dog": {
+      "free": {
+        "actual": {
+          "positions": 468,
+          "blank_removed": 0.2589986677096052,
+          "ink_removed": 0.17124325905575905,
+          "difference": 0.08775540865384615,
+          "numerator": 5519745,
+          "denominator": 62899200
+        },
+        "unused": {
+          "positions": 484,
+          "blank_removed": 0.21057366993801652,
+          "ink_removed": 0.20381562684474616,
+          "difference": 0.006758043093270366,
+          "numerator": 439608,
+          "denominator": 65049600
+        },
+        "adjusted": 0.08099736556057578,
+        "attempts": 2560,
+        "changed_dots": 80242,
+        "unchanged": 0,
+        "changed_by_slot": [
+          10118,
+          10106,
+          10597,
+          9289,
+          10338,
+          9912,
+          9966,
+          9916
+        ],
+        "leader_histogram": [
+          0,
+          0,
+          0,
+          1,
+          12,
+          35,
+          21,
+          10,
+          1
+        ],
+        "regions": {
+          "tile_pairs": 4,
+          "nonblank": 320,
+          "comparisons": 277,
+          "covered_draw_tiles": 148,
+          "covered_draws": 80,
+          "wins": 107,
+          "losses": 74,
+          "ties": 96,
+          "opportunities": 19525,
+          "closer_changes": 764,
+          "farther_changes": 651,
+          "score": 0.11913357400722022,
+          "mismatched_draw_score": 0.06808938445368551
+        },
+        "unused_regions": {
+          "tile_pairs": 16,
+          "nonblank": 1210,
+          "comparisons": 948,
+          "covered_draw_tiles": 477,
+          "covered_draws": 80,
+          "wins": 254,
+          "losses": 290,
+          "ties": 404,
+          "opportunities": 82259,
+          "closer_changes": 2100,
+          "farther_changes": 2112,
+          "score": -0.0379746835443038,
+          "mismatched_draw_score": -0.006542754900389895
+        }
+      },
+      "position": {
+        "actual": {
+          "positions": 468,
+          "blank_removed": 0.32817174145299144,
+          "ink_removed": 0.21753472222222223,
+          "difference": 0.11063701923076923,
+          "numerator": 6958980,
+          "denominator": 62899200
+        },
+        "unused": {
+          "positions": 484,
+          "blank_removed": 0.2686595459464778,
+          "ink_removed": 0.25977137445887444,
+          "difference": 0.008888171487603305,
+          "numerator": 578172,
+          "denominator": 65049600
+        },
+        "adjusted": 0.10174884774316592,
+        "attempts": 2560,
+        "changed_dots": 49281,
+        "unchanged": 0,
+        "changed_by_slot": [
+          8091,
+          6791,
+          6006,
+          5136,
+          7344,
+          5570,
+          5143,
+          5200
+        ],
+        "leader_histogram": [
+          0,
+          0,
+          0,
+          3,
+          12,
+          27,
+          24,
+          12,
+          2
+        ],
+        "regions": {
+          "tile_pairs": 4,
+          "nonblank": 320,
+          "comparisons": 256,
+          "covered_draw_tiles": 139,
+          "covered_draws": 79,
+          "wins": 0,
+          "losses": 0,
+          "ties": 256,
+          "opportunities": 18065,
+          "closer_changes": 0,
+          "farther_changes": 0,
+          "score": 0.0,
+          "mismatched_draw_score": 0.0
+        },
+        "unused_regions": {
+          "tile_pairs": 16,
+          "nonblank": 1277,
+          "comparisons": 1006,
+          "covered_draw_tiles": 534,
+          "covered_draws": 80,
+          "wins": 0,
+          "losses": 0,
+          "ties": 1006,
+          "opportunities": 89682,
+          "closer_changes": 0,
+          "farther_changes": 0,
+          "score": 0.0,
+          "mismatched_draw_score": 0.0
+        }
+      },
+      "fixed": {
+        "actual": {
+          "positions": 468,
+          "blank_removed": 0.2520491198616199,
+          "ink_removed": 0.1807484196937322,
+          "difference": 0.07130070016788767,
+          "numerator": 4484757,
+          "denominator": 62899200
+        },
+        "unused": {
+          "positions": 484,
+          "blank_removed": 0.20928434609897678,
+          "ink_removed": 0.20571634568083433,
+          "difference": 0.003568000418142464,
+          "numerator": 232097,
+          "denominator": 65049600
+        },
+        "adjusted": 0.0677326997497452,
+        "attempts": 2560,
+        "changed_dots": 42925,
+        "unchanged": 0,
+        "changed_by_slot": [
+          5772,
+          5559,
+          5767,
+          4945,
+          5580,
+          5117,
+          5201,
+          4984
+        ],
+        "leader_histogram": [
+          0,
+          0,
+          0,
+          2,
+          8,
+          28,
+          28,
+          14,
+          0
+        ],
+        "regions": {
+          "tile_pairs": 4,
+          "nonblank": 320,
+          "comparisons": 277,
+          "covered_draw_tiles": 148,
+          "covered_draws": 80,
+          "wins": 74,
+          "losses": 49,
+          "ties": 154,
+          "opportunities": 19525,
+          "closer_changes": 285,
+          "farther_changes": 215,
+          "score": 0.09025270758122744,
+          "mismatched_draw_score": 0.04734268610336791
+        },
+        "unused_regions": {
+          "tile_pairs": 16,
+          "nonblank": 1210,
+          "comparisons": 948,
+          "covered_draw_tiles": 477,
+          "covered_draws": 80,
+          "wins": 167,
+          "losses": 179,
+          "ties": 602,
+          "opportunities": 82259,
+          "closer_changes": 677,
+          "farther_changes": 701,
+          "score": -0.012658227848101266,
+          "mismatched_draw_score": -0.016169951396677883
+        }
+      },
+      "both": 38795,
+      "free_only": 41447,
+      "fixed_only": 4130
+    },
+    "frog": {
+      "free": {
+        "actual": {
+          "positions": 522,
+          "blank_removed": 0.25860502474457214,
+          "ink_removed": 0.15756693577814268,
+          "difference": 0.10103808896642949,
+          "numerator": 7088509,
+          "denominator": 70156800
+        },
+        "unused": {
+          "positions": 551,
+          "blank_removed": 0.20475134495722064,
+          "ink_removed": 0.2052061457523118,
+          "difference": -0.0004548007950911762,
+          "numerator": -33680,
+          "denominator": 74054400
+        },
+        "adjusted": 0.10149288976152065,
+        "attempts": 2560,
+        "changed_dots": 106987,
+        "unchanged": 0,
+        "changed_by_slot": [
+          13686,
+          13127,
+          12310,
+          13179,
+          13182,
+          14972,
+          13773,
+          12758
+        ],
+        "leader_histogram": [
+          0,
+          0,
+          0,
+          0,
+          5,
+          16,
+          38,
+          20,
+          1
+        ],
+        "regions": {
+          "tile_pairs": 13,
+          "nonblank": 934,
+          "comparisons": 730,
+          "covered_draw_tiles": 620,
+          "covered_draws": 80,
+          "wins": 267,
+          "losses": 176,
+          "ties": 287,
+          "opportunities": 66903,
+          "closer_changes": 1900,
+          "farther_changes": 1588,
+          "score": 0.12465753424657534,
+          "mismatched_draw_score": 0.011097624414773712
+        },
+        "unused_regions": {
+          "tile_pairs": 17,
+          "nonblank": 1175,
+          "comparisons": 929,
+          "covered_draw_tiles": 506,
+          "covered_draws": 80,
+          "wins": 232,
+          "losses": 256,
+          "ties": 441,
+          "opportunities": 88328,
+          "closer_changes": 2121,
+          "farther_changes": 2135,
+          "score": -0.02583423035522067,
+          "mismatched_draw_score": 0.003283781390088703
+        }
+      },
+      "position": {
+        "actual": {
+          "positions": 522,
+          "blank_removed": 0.3299329501915709,
+          "ink_removed": 0.21779214559386972,
+          "difference": 0.11214080459770115,
+          "numerator": 7867440,
+          "denominator": 70156800
+        },
+        "unused": {
+          "positions": 551,
+          "blank_removed": 0.27244621521476103,
+          "ink_removed": 0.2728811387304468,
+          "difference": -0.00043492351568576615,
+          "numerator": -32208,
+          "denominator": 74054400
+        },
+        "adjusted": 0.11257572811338691,
+        "attempts": 2560,
+        "changed_dots": 63339,
+        "unchanged": 0,
+        "changed_by_slot": [
+          8056,
+          7724,
+          7469,
+          7473,
+          7800,
+          9477,
+          8155,
+          7185
+        ],
+        "leader_histogram": [
+          0,
+          0,
+          0,
+          1,
+          6,
+          7,
+          31,
+          29,
+          6
+        ],
+        "regions": {
+          "tile_pairs": 13,
+          "nonblank": 1036,
+          "comparisons": 736,
+          "covered_draw_tiles": 630,
+          "covered_draws": 80,
+          "wins": 0,
+          "losses": 0,
+          "ties": 736,
+          "opportunities": 68979,
+          "closer_changes": 0,
+          "farther_changes": 0,
+          "score": 0.0,
+          "mismatched_draw_score": 0.0
+        },
+        "unused_regions": {
+          "tile_pairs": 17,
+          "nonblank": 1353,
+          "comparisons": 1005,
+          "covered_draw_tiles": 571,
+          "covered_draws": 80,
+          "wins": 0,
+          "losses": 0,
+          "ties": 1005,
+          "opportunities": 101938,
+          "closer_changes": 0,
+          "farther_changes": 0,
+          "score": 0.0,
+          "mismatched_draw_score": 0.0
+        }
+      },
+      "fixed": {
+        "actual": {
+          "positions": 522,
+          "blank_removed": 0.2474728037766831,
+          "ink_removed": 0.1702576229246488,
+          "difference": 0.0772151808520343,
+          "numerator": 5417170,
+          "denominator": 70156800
+        },
+        "unused": {
+          "positions": 551,
+          "blank_removed": 0.2025722576916429,
+          "ink_removed": 0.2038284693414571,
+          "difference": -0.0012562116498141907,
+          "numerator": -93028,
+          "denominator": 74054400
+        },
+        "adjusted": 0.0784713925018485,
+        "attempts": 2560,
+        "changed_dots": 53055,
+        "unchanged": 0,
+        "changed_by_slot": [
+          6799,
+          6578,
+          6316,
+          6372,
+          6490,
+          7384,
+          6803,
+          6313
+        ],
+        "leader_histogram": [
+          0,
+          0,
+          0,
+          0,
+          6,
+          16,
+          33,
+          21,
+          4
+        ],
+        "regions": {
+          "tile_pairs": 13,
+          "nonblank": 934,
+          "comparisons": 730,
+          "covered_draw_tiles": 620,
+          "covered_draws": 80,
+          "wins": 154,
+          "losses": 82,
+          "ties": 494,
+          "opportunities": 66903,
+          "closer_changes": 567,
+          "farther_changes": 362,
+          "score": 0.09863013698630137,
+          "mismatched_draw_score": 0.004335009537020981
+        },
+        "unused_regions": {
+          "tile_pairs": 17,
+          "nonblank": 1175,
+          "comparisons": 929,
+          "covered_draw_tiles": 506,
+          "covered_draws": 80,
+          "wins": 125,
+          "losses": 150,
+          "ties": 654,
+          "opportunities": 88328,
+          "closer_changes": 672,
+          "farther_changes": 721,
+          "score": -0.02691065662002153,
+          "mismatched_draw_score": -0.004210325516752735
+        }
+      },
+      "both": 47676,
+      "free_only": 59311,
+      "fixed_only": 5379
+    },
+    "horse": {
+      "free": {
+        "actual": {
+          "positions": 467,
+          "blank_removed": 0.26645023962475783,
+          "ink_removed": 0.16585385438972164,
+          "difference": 0.1005963852350362,
+          "numerator": 6313912,
+          "denominator": 62764800
+        },
+        "unused": {
+          "positions": 390,
+          "blank_removed": 0.24354607371794873,
+          "ink_removed": 0.2539645718864469,
+          "difference": -0.010418498168498169,
+          "numerator": -546096,
+          "denominator": 52416000
+        },
+        "adjusted": 0.11101488340353437,
+        "attempts": 2560,
+        "changed_dots": 92955,
+        "unchanged": 0,
+        "changed_by_slot": [
+          12905,
+          10423,
+          12388,
+          10312,
+          12777,
+          11545,
+          12932,
+          9673
+        ],
+        "leader_histogram": [
+          0,
+          0,
+          0,
+          1,
+          15,
+          20,
+          31,
+          12,
+          1
+        ],
+        "regions": {
+          "tile_pairs": 6,
+          "nonblank": 461,
+          "comparisons": 367,
+          "covered_draw_tiles": 269,
+          "covered_draws": 80,
+          "wins": 117,
+          "losses": 77,
+          "ties": 173,
+          "opportunities": 29281,
+          "closer_changes": 982,
+          "farther_changes": 878,
+          "score": 0.10899182561307902,
+          "mismatched_draw_score": -0.015486496740592557
+        },
+        "unused_regions": {
+          "tile_pairs": 9,
+          "nonblank": 718,
+          "comparisons": 607,
+          "covered_draw_tiles": 423,
+          "covered_draws": 80,
+          "wins": 211,
+          "losses": 227,
+          "ties": 169,
+          "opportunities": 37310,
+          "closer_changes": 1704,
+          "farther_changes": 1717,
+          "score": -0.026359143327841845,
+          "mismatched_draw_score": 0.003565991700206452
+        }
+      },
+      "position": {
+        "actual": {
+          "positions": 467,
+          "blank_removed": 0.34205701284796575,
+          "ink_removed": 0.22984475374732333,
+          "difference": 0.11221225910064239,
+          "numerator": 7042980,
+          "denominator": 62764800
+        },
+        "unused": {
+          "positions": 390,
+          "blank_removed": 0.3086093940781441,
+          "ink_removed": 0.3186741262210012,
+          "difference": -0.010064732142857143,
+          "numerator": -527553,
+          "denominator": 52416000
+        },
+        "adjusted": 0.12227699124349954,
+        "attempts": 2560,
+        "changed_dots": 57504,
+        "unchanged": 0,
+        "changed_by_slot": [
+          8121,
+          6681,
+          6571,
+          6169,
+          8324,
+          7178,
+          8844,
+          5616
+        ],
+        "leader_histogram": [
+          0,
+          0,
+          0,
+          2,
+          5,
+          25,
+          30,
+          14,
+          4
+        ],
+        "regions": {
+          "tile_pairs": 6,
+          "nonblank": 480,
+          "comparisons": 358,
+          "covered_draw_tiles": 264,
+          "covered_draws": 80,
+          "wins": 0,
+          "losses": 0,
+          "ties": 358,
+          "opportunities": 29029,
+          "closer_changes": 0,
+          "farther_changes": 0,
+          "score": 0.0,
+          "mismatched_draw_score": 0.0
+        },
+        "unused_regions": {
+          "tile_pairs": 9,
+          "nonblank": 720,
+          "comparisons": 598,
+          "covered_draw_tiles": 412,
+          "covered_draws": 80,
+          "wins": 0,
+          "losses": 0,
+          "ties": 598,
+          "opportunities": 36906,
+          "closer_changes": 0,
+          "farther_changes": 0,
+          "score": 0.0,
+          "mismatched_draw_score": 0.0
+        }
+      },
+      "fixed": {
+        "actual": {
+          "positions": 467,
+          "blank_removed": 0.2541019807280514,
+          "ink_removed": 0.18022450481798716,
+          "difference": 0.07387747591006424,
+          "numerator": 4636905,
+          "denominator": 62764800
+        },
+        "unused": {
+          "positions": 390,
+          "blank_removed": 0.24160254502442002,
+          "ink_removed": 0.2479597451159951,
+          "difference": -0.006357200091575092,
+          "numerator": -333219,
+          "denominator": 52416000
+        },
+        "adjusted": 0.08023467600163933,
+        "attempts": 2560,
+        "changed_dots": 45469,
+        "unchanged": 0,
+        "changed_by_slot": [
+          6309,
+          5298,
+          6027,
+          5127,
+          6006,
+          5686,
+          6480,
+          4536
+        ],
+        "leader_histogram": [
+          0,
+          0,
+          0,
+          1,
+          9,
+          26,
+          30,
+          12,
+          2
+        ],
+        "regions": {
+          "tile_pairs": 6,
+          "nonblank": 461,
+          "comparisons": 367,
+          "covered_draw_tiles": 269,
+          "covered_draws": 80,
+          "wins": 62,
+          "losses": 44,
+          "ties": 261,
+          "opportunities": 29281,
+          "closer_changes": 292,
+          "farther_changes": 230,
+          "score": 0.04904632152588556,
+          "mismatched_draw_score": -0.011761459662677198
+        },
+        "unused_regions": {
+          "tile_pairs": 9,
+          "nonblank": 718,
+          "comparisons": 607,
+          "covered_draw_tiles": 423,
+          "covered_draws": 80,
+          "wins": 131,
+          "losses": 151,
+          "ties": 325,
+          "opportunities": 37310,
+          "closer_changes": 456,
+          "farther_changes": 489,
+          "score": -0.032948929159802305,
+          "mismatched_draw_score": -0.003565991700206452
+        }
+      },
+      "both": 41133,
+      "free_only": 51822,
+      "fixed_only": 4336
+    },
+    "elephant": {
+      "free": {
+        "actual": {
+          "positions": 484,
+          "blank_removed": 0.3128663973337269,
+          "ink_removed": 0.204980891504329,
+          "difference": 0.10788550582939788,
+          "numerator": 7017909,
+          "denominator": 65049600
+        },
+        "unused": {
+          "positions": 466,
+          "blank_removed": 0.2745959310494584,
+          "ink_removed": 0.2717726056356019,
+          "difference": 0.0028233254138565296,
+          "numerator": 176826,
+          "denominator": 62630400
+        },
+        "adjusted": 0.10506218041554134,
+        "attempts": 2560,
+        "changed_dots": 109484,
+        "unchanged": 0,
+        "changed_by_slot": [
+          14453,
+          14452,
+          12903,
+          13439,
+          13271,
+          13442,
+          14420,
+          13104
+        ],
+        "leader_histogram": [
+          0,
+          0,
+          0,
+          0,
+          8,
+          23,
+          28,
+          19,
+          2
+        ],
+        "regions": {
+          "tile_pairs": 12,
+          "nonblank": 901,
+          "comparisons": 706,
+          "covered_draw_tiles": 541,
+          "covered_draws": 80,
+          "wins": 312,
+          "losses": 156,
+          "ties": 238,
+          "opportunities": 70007,
+          "closer_changes": 2252,
+          "farther_changes": 1716,
+          "score": 0.22096317280453256,
+          "mismatched_draw_score": 0.01441531896582637
+        },
+        "unused_regions": {
+          "tile_pairs": 10,
+          "nonblank": 780,
+          "comparisons": 624,
+          "covered_draw_tiles": 387,
+          "covered_draws": 80,
+          "wins": 232,
+          "losses": 194,
+          "ties": 198,
+          "opportunities": 43293,
+          "closer_changes": 1895,
+          "farther_changes": 1691,
+          "score": 0.060897435897435896,
+          "mismatched_draw_score": 0.003793411230120091
+        }
+      },
+      "position": {
+        "actual": {
+          "positions": 484,
+          "blank_removed": 0.36541838842975205,
+          "ink_removed": 0.2534090909090909,
+          "difference": 0.11200929752066116,
+          "numerator": 7286160,
+          "denominator": 65049600
+        },
+        "unused": {
+          "positions": 466,
+          "blank_removed": 0.3246755728847333,
+          "ink_removed": 0.32507804516656447,
+          "difference": -0.0004024722818311874,
+          "numerator": -25207,
+          "denominator": 62630400
+        },
+        "adjusted": 0.11241176980249235,
+        "attempts": 2560,
+        "changed_dots": 65369,
+        "unchanged": 0,
+        "changed_by_slot": [
+          8934,
+          8114,
+          7677,
+          8026,
+          7730,
+          9179,
+          8062,
+          7647
+        ],
+        "leader_histogram": [
+          0,
+          0,
+          0,
+          0,
+          6,
+          20,
+          27,
+          24,
+          3
+        ],
+        "regions": {
+          "tile_pairs": 12,
+          "nonblank": 959,
+          "comparisons": 670,
+          "covered_draw_tiles": 520,
+          "covered_draws": 80,
+          "wins": 0,
+          "losses": 0,
+          "ties": 670,
+          "opportunities": 65965,
+          "closer_changes": 0,
+          "farther_changes": 0,
+          "score": 0.0,
+          "mismatched_draw_score": 0.0
+        },
+        "unused_regions": {
+          "tile_pairs": 10,
+          "nonblank": 800,
+          "comparisons": 628,
+          "covered_draw_tiles": 403,
+          "covered_draws": 80,
+          "wins": 0,
+          "losses": 0,
+          "ties": 628,
+          "opportunities": 45351,
+          "closer_changes": 0,
+          "farther_changes": 0,
+          "score": 0.0,
+          "mismatched_draw_score": 0.0
+        }
+      },
+      "fixed": {
+        "actual": {
+          "positions": 484,
+          "blank_removed": 0.30280496728650136,
+          "ink_removed": 0.21755051529909483,
+          "difference": 0.08525445198740653,
+          "numerator": 5545768,
+          "denominator": 65049600
+        },
+        "unused": {
+          "positions": 466,
+          "blank_removed": 0.2737691280911506,
+          "ink_removed": 0.27291392039648477,
+          "difference": 0.0008552076946658491,
+          "numerator": 53562,
+          "denominator": 62630400
+        },
+        "adjusted": 0.08439924429274068,
+        "attempts": 2560,
+        "changed_dots": 55901,
+        "unchanged": 0,
+        "changed_by_slot": [
+          7331,
+          7408,
+          6497,
+          6812,
+          6843,
+          6868,
+          7484,
+          6658
+        ],
+        "leader_histogram": [
+          0,
+          0,
+          0,
+          0,
+          4,
+          21,
+          29,
+          20,
+          6
+        ],
+        "regions": {
+          "tile_pairs": 12,
+          "nonblank": 901,
+          "comparisons": 706,
+          "covered_draw_tiles": 541,
+          "covered_draws": 80,
+          "wins": 194,
+          "losses": 97,
+          "ties": 415,
+          "opportunities": 70007,
+          "closer_changes": 750,
+          "farther_changes": 475,
+          "score": 0.13739376770538245,
+          "mismatched_draw_score": 0.027647290852368486
+        },
+        "unused_regions": {
+          "tile_pairs": 10,
+          "nonblank": 780,
+          "comparisons": 624,
+          "covered_draw_tiles": 387,
+          "covered_draws": 80,
+          "wins": 135,
+          "losses": 112,
+          "ties": 377,
+          "opportunities": 43293,
+          "closer_changes": 563,
+          "farther_changes": 494,
+          "score": 0.03685897435897436,
+          "mismatched_draw_score": 0.0024342745861733205
+        }
+      },
+      "both": 50245,
+      "free_only": 59239,
+      "fixed_only": 5656
+    },
+    "fish": {
+      "free": {
+        "actual": {
+          "positions": 398,
+          "blank_removed": 0.24578672753649197,
+          "ink_removed": 0.15348498444603972,
+          "difference": 0.09230174309045226,
+          "numerator": 4937331,
+          "denominator": 53491200
+        },
+        "unused": {
+          "positions": 362,
+          "blank_removed": 0.22487842426335175,
+          "ink_removed": 0.21451918491844252,
+          "difference": 0.010359239344909234,
+          "numerator": 504006,
+          "denominator": 48652800
+        },
+        "adjusted": 0.08194250374554303,
+        "attempts": 2560,
+        "changed_dots": 74212,
+        "unchanged": 0,
+        "changed_by_slot": [
+          9497,
+          9304,
+          9071,
+          9587,
+          9823,
+          8899,
+          8832,
+          9199
+        ],
+        "leader_histogram": [
+          0,
+          0,
+          0,
+          7,
+          20,
+          26,
+          22,
+          5,
+          0
+        ],
+        "regions": {
+          "tile_pairs": 16,
+          "nonblank": 1227,
+          "comparisons": 996,
+          "covered_draw_tiles": 504,
+          "covered_draws": 80,
+          "wins": 399,
+          "losses": 211,
+          "ties": 386,
+          "opportunities": 87345,
+          "closer_changes": 3269,
+          "farther_changes": 2560,
+          "score": 0.18875502008032127,
+          "mismatched_draw_score": -0.004931116872553505
+        },
+        "unused_regions": {
+          "tile_pairs": 13,
+          "nonblank": 1011,
+          "comparisons": 794,
+          "covered_draw_tiles": 549,
+          "covered_draws": 80,
+          "wins": 254,
+          "losses": 243,
+          "ties": 297,
+          "opportunities": 67343,
+          "closer_changes": 2075,
+          "farther_changes": 2171,
+          "score": 0.013853904282115869,
+          "mismatched_draw_score": 0.032107897841405476
+        }
+      },
+      "position": {
+        "actual": {
+          "positions": 398,
+          "blank_removed": 0.3142273869346734,
+          "ink_removed": 0.20164886934673368,
+          "difference": 0.1125785175879397,
+          "numerator": 6021960,
+          "denominator": 53491200
+        },
+        "unused": {
+          "positions": 362,
+          "blank_removed": 0.28250787210602474,
+          "ink_removed": 0.27492302601289137,
+          "difference": 0.007584846093133386,
+          "numerator": 369024,
+          "denominator": 48652800
+        },
+        "adjusted": 0.10499367149480632,
+        "attempts": 2560,
+        "changed_dots": 47904,
+        "unchanged": 0,
+        "changed_by_slot": [
+          5915,
+          6551,
+          7091,
+          5445,
+          5500,
+          5645,
+          6041,
+          5716
+        ],
+        "leader_histogram": [
+          0,
+          0,
+          0,
+          7,
+          10,
+          31,
+          26,
+          5,
+          1
+        ],
+        "regions": {
+          "tile_pairs": 16,
+          "nonblank": 1280,
+          "comparisons": 984,
+          "covered_draw_tiles": 518,
+          "covered_draws": 80,
+          "wins": 0,
+          "losses": 0,
+          "ties": 984,
+          "opportunities": 86583,
+          "closer_changes": 0,
+          "farther_changes": 0,
+          "score": 0.0,
+          "mismatched_draw_score": 0.0
+        },
+        "unused_regions": {
+          "tile_pairs": 13,
+          "nonblank": 1040,
+          "comparisons": 798,
+          "covered_draw_tiles": 542,
+          "covered_draws": 80,
+          "wins": 0,
+          "losses": 0,
+          "ties": 798,
+          "opportunities": 67342,
+          "closer_changes": 0,
+          "farther_changes": 0,
+          "score": 0.0,
+          "mismatched_draw_score": 0.0
+        }
+      },
+      "fixed": {
+        "actual": {
+          "positions": 398,
+          "blank_removed": 0.23343037733309405,
+          "ink_removed": 0.16069603972242164,
+          "difference": 0.07273433761067241,
+          "numerator": 3890647,
+          "denominator": 53491200
+        },
+        "unused": {
+          "positions": 362,
+          "blank_removed": 0.21667716965930017,
+          "ink_removed": 0.21221789907261246,
+          "difference": 0.004459270586687714,
+          "numerator": 216956,
+          "denominator": 48652800
+        },
+        "adjusted": 0.0682750670239847,
+        "attempts": 2560,
+        "changed_dots": 37830,
+        "unchanged": 0,
+        "changed_by_slot": [
+          4751,
+          4872,
+          4871,
+          4593,
+          4897,
+          4691,
+          4493,
+          4662
+        ],
+        "leader_histogram": [
+          0,
+          0,
+          0,
+          7,
+          17,
+          31,
+          19,
+          6,
+          0
+        ],
+        "regions": {
+          "tile_pairs": 16,
+          "nonblank": 1227,
+          "comparisons": 996,
+          "covered_draw_tiles": 504,
+          "covered_draws": 80,
+          "wins": 241,
+          "losses": 92,
+          "ties": 663,
+          "opportunities": 87345,
+          "closer_changes": 1004,
+          "farther_changes": 569,
+          "score": 0.1495983935742972,
+          "mismatched_draw_score": 0.017335163438564383
+        },
+        "unused_regions": {
+          "tile_pairs": 13,
+          "nonblank": 1011,
+          "comparisons": 794,
+          "covered_draw_tiles": 549,
+          "covered_draws": 80,
+          "wins": 127,
+          "losses": 135,
+          "ties": 532,
+          "opportunities": 67343,
+          "closer_changes": 558,
+          "farther_changes": 595,
+          "score": -0.010075566750629723,
+          "mismatched_draw_score": 0.007062462136912923
+        }
+      },
+      "both": 34197,
+      "free_only": 40015,
+      "fixed_only": 3633
+    },
+    "giraffe": {
+      "free": {
+        "actual": {
+          "positions": 402,
+          "blank_removed": 0.27805855395640844,
+          "ink_removed": 0.1731397699004975,
+          "difference": 0.10491878405591092,
+          "numerator": 5668636,
+          "denominator": 54028800
+        },
+        "unused": {
+          "positions": 465,
+          "blank_removed": 0.20102217741935482,
+          "ink_removed": 0.18753275409626216,
+          "difference": 0.013489423323092678,
+          "numerator": 843035,
+          "denominator": 62496000
+        },
+        "adjusted": 0.09142936073281824,
+        "attempts": 2560,
+        "changed_dots": 83831,
+        "unchanged": 0,
+        "changed_by_slot": [
+          10646,
+          10348,
+          11043,
+          8613,
+          8082,
+          11985,
+          11413,
+          11701
+        ],
+        "leader_histogram": [
+          0,
+          0,
+          0,
+          2,
+          14,
+          26,
+          29,
+          9,
+          0
+        ],
+        "regions": {
+          "tile_pairs": 12,
+          "nonblank": 948,
+          "comparisons": 750,
+          "covered_draw_tiles": 416,
+          "covered_draws": 80,
+          "wins": 287,
+          "losses": 188,
+          "ties": 275,
+          "opportunities": 72413,
+          "closer_changes": 2504,
+          "farther_changes": 2172,
+          "score": 0.132,
+          "mismatched_draw_score": -0.012658227848101266
+        },
+        "unused_regions": {
+          "tile_pairs": 7,
+          "nonblank": 425,
+          "comparisons": 349,
+          "covered_draw_tiles": 349,
+          "covered_draws": 80,
+          "wins": 121,
+          "losses": 97,
+          "ties": 131,
+          "opportunities": 33061,
+          "closer_changes": 951,
+          "farther_changes": 887,
+          "score": 0.06876790830945559,
+          "mismatched_draw_score": -0.004642559210764934
+        }
+      },
+      "position": {
+        "actual": {
+          "positions": 402,
+          "blank_removed": 0.3515702736318408,
+          "ink_removed": 0.24004975124378108,
+          "difference": 0.1115205223880597,
+          "numerator": 6025320,
+          "denominator": 54028800
+        },
+        "unused": {
+          "positions": 465,
+          "blank_removed": 0.2627637768817204,
+          "ink_removed": 0.25183254928315413,
+          "difference": 0.010931227598566308,
+          "numerator": 683158,
+          "denominator": 62496000
+        },
+        "adjusted": 0.1005892947894934,
+        "attempts": 2560,
+        "changed_dots": 54854,
+        "unchanged": 0,
+        "changed_by_slot": [
+          7095,
+          6887,
+          6648,
+          6073,
+          5792,
+          7514,
+          7289,
+          7556
+        ],
+        "leader_histogram": [
+          0,
+          0,
+          0,
+          0,
+          8,
+          22,
+          33,
+          15,
+          2
+        ],
+        "regions": {
+          "tile_pairs": 12,
+          "nonblank": 960,
+          "comparisons": 713,
+          "covered_draw_tiles": 406,
+          "covered_draws": 80,
+          "wins": 0,
+          "losses": 0,
+          "ties": 713,
+          "opportunities": 69155,
+          "closer_changes": 0,
+          "farther_changes": 0,
+          "score": 0.0,
+          "mismatched_draw_score": 0.0
+        },
+        "unused_regions": {
+          "tile_pairs": 7,
+          "nonblank": 532,
+          "comparisons": 370,
+          "covered_draw_tiles": 370,
+          "covered_draws": 80,
+          "wins": 0,
+          "losses": 0,
+          "ties": 370,
+          "opportunities": 36881,
+          "closer_changes": 0,
+          "farther_changes": 0,
+          "score": 0.0,
+          "mismatched_draw_score": 0.0
+        }
+      },
+      "fixed": {
+        "actual": {
+          "positions": 402,
+          "blank_removed": 0.27102715588723053,
+          "ink_removed": 0.1941379042288557,
+          "difference": 0.07688925165837479,
+          "numerator": 4154234,
+          "denominator": 54028800
+        },
+        "unused": {
+          "positions": 465,
+          "blank_removed": 0.20267465117767536,
+          "ink_removed": 0.19401939324116743,
+          "difference": 0.008655257936507937,
+          "numerator": 540919,
+          "denominator": 62496000
+        },
+        "adjusted": 0.06823399372186685,
+        "attempts": 2560,
+        "changed_dots": 39584,
+        "unchanged": 0,
+        "changed_by_slot": [
+          5262,
+          4629,
+          5022,
+          4263,
+          3872,
+          5750,
+          5355,
+          5431
+        ],
+        "leader_histogram": [
+          0,
+          0,
+          0,
+          4,
+          5,
+          36,
+          24,
+          8,
+          3
+        ],
+        "regions": {
+          "tile_pairs": 12,
+          "nonblank": 948,
+          "comparisons": 750,
+          "covered_draw_tiles": 416,
+          "covered_draws": 80,
+          "wins": 178,
+          "losses": 117,
+          "ties": 455,
+          "opportunities": 72413,
+          "closer_changes": 708,
+          "farther_changes": 523,
+          "score": 0.08133333333333333,
+          "mismatched_draw_score": -0.0063966244725738395
+        },
+        "unused_regions": {
+          "tile_pairs": 7,
+          "nonblank": 425,
+          "comparisons": 349,
+          "covered_draw_tiles": 349,
+          "covered_draws": 80,
+          "wins": 67,
+          "losses": 57,
+          "ties": 225,
+          "opportunities": 33061,
+          "closer_changes": 288,
+          "farther_changes": 242,
+          "score": 0.02865329512893983,
+          "mismatched_draw_score": -0.015922527293170362
+        }
+      },
+      "both": 35959,
+      "free_only": 47872,
+      "fixed_only": 3625
+    },
+    "rabbit": {
+      "free": {
+        "actual": {
+          "positions": 527,
+          "blank_removed": 0.3024667225761272,
+          "ink_removed": 0.19793096875847113,
+          "difference": 0.10453575381765609,
+          "numerator": 7404142,
+          "denominator": 70828800
+        },
+        "unused": {
+          "positions": 491,
+          "blank_removed": 0.26956537617592863,
+          "ink_removed": 0.26612249660556686,
+          "difference": 0.0034428795703617494,
+          "numerator": 227197,
+          "denominator": 65990400
+        },
+        "adjusted": 0.10109287424729435,
+        "attempts": 2560,
+        "changed_dots": 113305,
+        "unchanged": 0,
+        "changed_by_slot": [
+          14556,
+          13417,
+          13493,
+          13989,
+          15002,
+          14723,
+          12562,
+          15563
+        ],
+        "leader_histogram": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          14,
+          36,
+          25,
+          4
+        ],
+        "regions": {
+          "tile_pairs": 5,
+          "nonblank": 400,
+          "comparisons": 317,
+          "covered_draw_tiles": 274,
+          "covered_draws": 80,
+          "wins": 137,
+          "losses": 102,
+          "ties": 78,
+          "opportunities": 30361,
+          "closer_changes": 1400,
+          "farther_changes": 1297,
+          "score": 0.11041009463722397,
+          "mismatched_draw_score": 0.027153296330311865
+        },
+        "unused_regions": {
+          "tile_pairs": 9,
+          "nonblank": 671,
+          "comparisons": 518,
+          "covered_draw_tiles": 427,
+          "covered_draws": 80,
+          "wins": 192,
+          "losses": 163,
+          "ties": 163,
+          "opportunities": 43002,
+          "closer_changes": 1580,
+          "farther_changes": 1420,
+          "score": 0.055984555984555984,
+          "mismatched_draw_score": -0.010410048384731928
+        }
+      },
+      "position": {
+        "actual": {
+          "positions": 527,
+          "blank_removed": 0.3665144686907021,
+          "ink_removed": 0.25472604364326373,
+          "difference": 0.11178842504743833,
+          "numerator": 7917840,
+          "denominator": 70828800
+        },
+        "unused": {
+          "positions": 491,
+          "blank_removed": 0.32820884552904667,
+          "ink_removed": 0.3275950441276307,
+          "difference": 0.0006138014014159635,
+          "numerator": 40505,
+          "denominator": 65990400
+        },
+        "adjusted": 0.11117462364602236,
+        "attempts": 2560,
+        "changed_dots": 66870,
+        "unchanged": 0,
+        "changed_by_slot": [
+          8957,
+          7966,
+          7803,
+          7778,
+          9246,
+          8647,
+          7525,
+          8948
+        ],
+        "leader_histogram": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          10,
+          25,
+          36,
+          9
+        ],
+        "regions": {
+          "tile_pairs": 5,
+          "nonblank": 400,
+          "comparisons": 319,
+          "covered_draw_tiles": 273,
+          "covered_draws": 80,
+          "wins": 0,
+          "losses": 0,
+          "ties": 319,
+          "opportunities": 30480,
+          "closer_changes": 0,
+          "farther_changes": 0,
+          "score": 0.0,
+          "mismatched_draw_score": 0.0
+        },
+        "unused_regions": {
+          "tile_pairs": 9,
+          "nonblank": 718,
+          "comparisons": 553,
+          "covered_draw_tiles": 452,
+          "covered_draws": 80,
+          "wins": 0,
+          "losses": 0,
+          "ties": 553,
+          "opportunities": 47806,
+          "closer_changes": 0,
+          "farther_changes": 0,
+          "score": 0.0,
+          "mismatched_draw_score": 0.0
+        }
+      },
+      "fixed": {
+        "actual": {
+          "positions": 527,
+          "blank_removed": 0.2961232012966477,
+          "ink_removed": 0.21488113592211078,
+          "difference": 0.08124206537453692,
+          "numerator": 5754278,
+          "denominator": 70828800
+        },
+        "unused": {
+          "positions": 491,
+          "blank_removed": 0.27359958418194164,
+          "ink_removed": 0.27150787084181943,
+          "difference": 0.0020917133401221998,
+          "numerator": 138033,
+          "denominator": 65990400
+        },
+        "adjusted": 0.07915035203441471,
+        "attempts": 2560,
+        "changed_dots": 57048,
+        "unchanged": 0,
+        "changed_by_slot": [
+          7485,
+          6441,
+          6758,
+          6946,
+          7569,
+          7619,
+          6295,
+          7935
+        ],
+        "leader_histogram": [
+          0,
+          0,
+          0,
+          1,
+          6,
+          23,
+          26,
+          21,
+          3
+        ],
+        "regions": {
+          "tile_pairs": 5,
+          "nonblank": 400,
+          "comparisons": 317,
+          "covered_draw_tiles": 274,
+          "covered_draws": 80,
+          "wins": 84,
+          "losses": 67,
+          "ties": 166,
+          "opportunities": 30361,
+          "closer_changes": 418,
+          "farther_changes": 362,
+          "score": 0.05362776025236593,
+          "mismatched_draw_score": -0.011659944894780977
+        },
+        "unused_regions": {
+          "tile_pairs": 9,
+          "nonblank": 671,
+          "comparisons": 518,
+          "covered_draw_tiles": 427,
+          "covered_draws": 80,
+          "wins": 110,
+          "losses": 100,
+          "ties": 308,
+          "opportunities": 43002,
+          "closer_changes": 462,
+          "farther_changes": 436,
+          "score": 0.019305019305019305,
+          "mismatched_draw_score": 0.0035921997947314403
+        }
+      },
+      "both": 51593,
+      "free_only": 61712,
+      "fixed_only": 5455
+    },
+    "butterfly": {
+      "free": {
+        "actual": {
+          "positions": 478,
+          "blank_removed": 0.3346302799362423,
+          "ink_removed": 0.21878776275154413,
+          "difference": 0.11584251718469815,
+          "numerator": 7442094,
+          "denominator": 64243200
+        },
+        "unused": {
+          "positions": 541,
+          "blank_removed": 0.24834428087316257,
+          "ink_removed": 0.25719125462107206,
+          "difference": -0.008846973747909515,
+          "numerator": -643267,
+          "denominator": 72710400
+        },
+        "adjusted": 0.12468949093260766,
+        "attempts": 2560,
+        "changed_dots": 114936,
+        "unchanged": 0,
+        "changed_by_slot": [
+          15184,
+          14202,
+          13974,
+          15457,
+          14502,
+          13237,
+          14758,
+          13622
+        ],
+        "leader_histogram": [
+          0,
+          0,
+          0,
+          1,
+          4,
+          19,
+          34,
+          20,
+          2
+        ],
+        "regions": {
+          "tile_pairs": 18,
+          "nonblank": 1415,
+          "comparisons": 1174,
+          "covered_draw_tiles": 694,
+          "covered_draws": 80,
+          "wins": 443,
+          "losses": 272,
+          "ties": 459,
+          "opportunities": 93987,
+          "closer_changes": 2905,
+          "farther_changes": 2362,
+          "score": 0.14565587734241908,
+          "mismatched_draw_score": 0.008949173010156772
+        },
+        "unused_regions": {
+          "tile_pairs": 14,
+          "nonblank": 995,
+          "comparisons": 803,
+          "covered_draw_tiles": 625,
+          "covered_draws": 80,
+          "wins": 235,
+          "losses": 246,
+          "ties": 322,
+          "opportunities": 81299,
+          "closer_changes": 1701,
+          "farther_changes": 1687,
+          "score": -0.0136986301369863,
+          "mismatched_draw_score": -0.01239024544035815
+        }
+      },
+      "position": {
+        "actual": {
+          "positions": 478,
+          "blank_removed": 0.37436584728033473,
+          "ink_removed": 0.2633041317991632,
+          "difference": 0.11106171548117155,
+          "numerator": 7134960,
+          "denominator": 64243200
+        },
+        "unused": {
+          "positions": 541,
+          "blank_removed": 0.29063939959070506,
+          "ink_removed": 0.29665767207992255,
+          "difference": -0.006018272489217499,
+          "numerator": -437591,
+          "denominator": 72710400
+        },
+        "adjusted": 0.11707998797038904,
+        "attempts": 2560,
+        "changed_dots": 66835,
+        "unchanged": 0,
+        "changed_by_slot": [
+          8679,
+          8533,
+          8081,
+          8590,
+          8603,
+          7230,
+          8338,
+          8781
+        ],
+        "leader_histogram": [
+          0,
+          0,
+          0,
+          0,
+          4,
+          22,
+          35,
+          14,
+          5
+        ],
+        "regions": {
+          "tile_pairs": 18,
+          "nonblank": 1440,
+          "comparisons": 1172,
+          "covered_draw_tiles": 717,
+          "covered_draws": 80,
+          "wins": 0,
+          "losses": 0,
+          "ties": 1172,
+          "opportunities": 95178,
+          "closer_changes": 0,
+          "farther_changes": 0,
+          "score": 0.0,
+          "mismatched_draw_score": 0.0
+        },
+        "unused_regions": {
+          "tile_pairs": 14,
+          "nonblank": 1102,
+          "comparisons": 839,
+          "covered_draw_tiles": 663,
+          "covered_draws": 80,
+          "wins": 0,
+          "losses": 0,
+          "ties": 839,
+          "opportunities": 88107,
+          "closer_changes": 0,
+          "farther_changes": 0,
+          "score": 0.0,
+          "mismatched_draw_score": 0.0
+        }
+      },
+      "fixed": {
+        "actual": {
+          "positions": 478,
+          "blank_removed": 0.32403907339609483,
+          "ink_removed": 0.2355295657750548,
+          "difference": 0.08850950762104005,
+          "numerator": 5686134,
+          "denominator": 64243200
+        },
+        "unused": {
+          "positions": 541,
+          "blank_removed": 0.24929018407270487,
+          "ink_removed": 0.25490386519672564,
+          "difference": -0.0056136811240207725,
+          "numerator": -408173,
+          "denominator": 72710400
+        },
+        "adjusted": 0.09412318874506082,
+        "attempts": 2560,
+        "changed_dots": 57690,
+        "unchanged": 0,
+        "changed_by_slot": [
+          7459,
+          7439,
+          6986,
+          7737,
+          7157,
+          6685,
+          7177,
+          7050
+        ],
+        "leader_histogram": [
+          0,
+          0,
+          0,
+          1,
+          5,
+          19,
+          31,
+          17,
+          7
+        ],
+        "regions": {
+          "tile_pairs": 18,
+          "nonblank": 1415,
+          "comparisons": 1174,
+          "covered_draw_tiles": 694,
+          "covered_draws": 80,
+          "wins": 273,
+          "losses": 156,
+          "ties": 745,
+          "opportunities": 93987,
+          "closer_changes": 959,
+          "farther_changes": 664,
+          "score": 0.09965928449744463,
+          "mismatched_draw_score": 0.010577275569835896
+        },
+        "unused_regions": {
+          "tile_pairs": 14,
+          "nonblank": 995,
+          "comparisons": 803,
+          "covered_draw_tiles": 625,
+          "covered_draws": 80,
+          "wins": 133,
+          "losses": 119,
+          "ties": 551,
+          "opportunities": 81299,
+          "closer_changes": 464,
+          "farther_changes": 447,
+          "score": 0.017434620174346202,
+          "mismatched_draw_score": -0.012122263032615035
+        }
+      },
+      "both": 51973,
+      "free_only": 62963,
+      "fixed_only": 5717
+    }
+  },
+  "summary": {
+    "both": 436214,
+    "free_only": 525444,
+    "fixed_only": 47158,
+    "free": {
+      "attempts": 25600,
+      "changed_dots": 961658,
+      "unchanged": 0,
+      "regions": {
+        "tile_pairs": 104,
+        "nonblank": 7851,
+        "comparisons": 6259,
+        "covered_draw_tiles": 4248,
+        "covered_draws": 800,
+        "wins": 2389,
+        "losses": 1496,
+        "ties": 2374,
+        "opportunities": 547467,
+        "closer_changes": 18585,
+        "farther_changes": 15594,
+        "score": {
+          "mean": 0.1338404838153118,
+          "positive": 10,
+          "negative": 0,
+          "animals": 10,
+          "sign_p": 0.001953125,
+          "supported": true
+        },
+        "mismatched_draw": {
+          "mean": 0.010976545088427912,
+          "positive": 7,
+          "negative": 3,
+          "animals": 10,
+          "sign_p": 0.34375,
+          "supported": false
+        }
+      },
+      "unused_regions": {
+        "tile_pairs": 112,
+        "nonblank": 8097,
+        "comparisons": 6457,
+        "covered_draw_tiles": 4441,
+        "covered_draws": 800,
+        "wins": 2023,
+        "losses": 2015,
+        "ties": 2419,
+        "opportunities": 559517,
+        "closer_changes": 16454,
+        "farther_changes": 16179,
+        "score": {
+          "mean": 0.00013294248015184237,
+          "positive": 5,
+          "negative": 5,
+          "animals": 10,
+          "sign_p": 1.0,
+          "supported": false
+        },
+        "mismatched_draw": {
+          "mean": -0.006446101068192175,
+          "positive": 5,
+          "negative": 5,
+          "animals": 10,
+          "sign_p": 1.0,
+          "supported": false
+        }
+      },
+      "leader_histogram": [
+        0,
+        0,
+        0,
+        13,
+        101,
+        236,
+        292,
+        139,
+        19
+      ],
+      "contrast": {
+        "mean": 0.1001759140775275,
+        "positive": 10,
+        "negative": 0,
+        "animals": 10,
+        "sign_p": 0.001953125,
+        "supported": true
+      },
+      "decoy": {
+        "mean": 0.0028686968183962132,
+        "positive": 7,
+        "negative": 3,
+        "animals": 10,
+        "sign_p": 0.34375,
+        "supported": false
+      },
+      "adjusted": {
+        "mean": 0.09730721725913129,
+        "positive": 10,
+        "negative": 0,
+        "animals": 10,
+        "sign_p": 0.001953125,
+        "supported": true
+      },
+      "regional_gap": {
+        "mean": 0.13370754133515994,
+        "positive": 10,
+        "negative": 0,
+        "animals": 10,
+        "sign_p": 0.001953125,
+        "supported": true
+      }
+    },
+    "fixed": {
+      "attempts": 25600,
+      "changed_dots": 483372,
+      "unchanged": 0,
+      "regions": {
+        "tile_pairs": 104,
+        "nonblank": 7851,
+        "comparisons": 6259,
+        "covered_draw_tiles": 4248,
+        "covered_draws": 800,
+        "wins": 1455,
+        "losses": 822,
+        "ties": 3982,
+        "opportunities": 547467,
+        "closer_changes": 5780,
+        "farther_changes": 3998,
+        "score": {
+          "mean": 0.09423543192498436,
+          "positive": 10,
+          "negative": 0,
+          "animals": 10,
+          "sign_p": 0.001953125,
+          "supported": true
+        },
+        "mismatched_draw": {
+          "mean": 0.007387350705338938,
+          "positive": 6,
+          "negative": 4,
+          "animals": 10,
+          "sign_p": 0.75390625,
+          "supported": false
+        }
+      },
+      "unused_regions": {
+        "tile_pairs": 112,
+        "nonblank": 8097,
+        "comparisons": 6457,
+        "covered_draw_tiles": 4441,
+        "covered_draws": 800,
+        "wins": 1162,
+        "losses": 1161,
+        "ties": 4134,
+        "opportunities": 559517,
+        "closer_changes": 4738,
+        "farther_changes": 4745,
+        "score": {
+          "mean": -0.0008618394488198207,
+          "positive": 5,
+          "negative": 5,
+          "animals": 10,
+          "sign_p": 1.0,
+          "supported": false
+        },
+        "mismatched_draw": {
+          "mean": -0.012718138240213058,
+          "positive": 4,
+          "negative": 6,
+          "animals": 10,
+          "sign_p": 0.75390625,
+          "supported": false
+        }
+      },
+      "leader_histogram": [
+        0,
+        0,
+        0,
+        20,
+        77,
+        251,
+        271,
+        149,
+        32
+      ],
+      "contrast": {
+        "mean": 0.07748632340125876,
+        "positive": 10,
+        "negative": 0,
+        "animals": 10,
+        "sign_p": 0.001953125,
+        "supported": true
+      },
+      "decoy": {
+        "mean": 0.001283232780589073,
+        "positive": 7,
+        "negative": 3,
+        "animals": 10,
+        "sign_p": 0.34375,
+        "supported": false
+      },
+      "adjusted": {
+        "mean": 0.07620309062066968,
+        "positive": 10,
+        "negative": 0,
+        "animals": 10,
+        "sign_p": 0.001953125,
+        "supported": true
+      },
+      "regional_gap": {
+        "mean": 0.09509727137380418,
+        "positive": 10,
+        "negative": 0,
+        "animals": 10,
+        "sign_p": 0.001953125,
+        "supported": true
+      }
+    },
+    "position": {
+      "attempts": 25600,
+      "changed_dots": 583024,
+      "unchanged": 0,
+      "regions": {
+        "tile_pairs": 104,
+        "nonblank": 8299,
+        "comparisons": 6200,
+        "covered_draw_tiles": 4293,
+        "covered_draws": 799,
+        "wins": 0,
+        "losses": 0,
+        "ties": 6200,
+        "opportunities": 552047,
+        "closer_changes": 0,
+        "farther_changes": 0,
+        "score": {
+          "mean": 0.0,
+          "positive": 0,
+          "negative": 0,
+          "animals": 10,
+          "sign_p": 1.0,
+          "supported": false
+        },
+        "mismatched_draw": {
+          "mean": 0.0,
+          "positive": 0,
+          "negative": 0,
+          "animals": 10,
+          "sign_p": 1.0,
+          "supported": false
+        }
+      },
+      "unused_regions": {
+        "tile_pairs": 112,
+        "nonblank": 8891,
+        "comparisons": 6825,
+        "covered_draw_tiles": 4742,
+        "covered_draws": 800,
+        "wins": 0,
+        "losses": 0,
+        "ties": 6825,
+        "opportunities": 618455,
+        "closer_changes": 0,
+        "farther_changes": 0,
+        "score": {
+          "mean": 0.0,
+          "positive": 0,
+          "negative": 0,
+          "animals": 10,
+          "sign_p": 1.0,
+          "supported": false
+        },
+        "mismatched_draw": {
+          "mean": 0.0,
+          "positive": 0,
+          "negative": 0,
+          "animals": 10,
+          "sign_p": 1.0,
+          "supported": false
+        }
+      },
+      "leader_histogram": [
+        0,
+        0,
+        0,
+        17,
+        66,
+        206,
+        296,
+        182,
+        33
+      ],
+      "contrast": {
+        "mean": 0.11151079641165976,
+        "positive": 10,
+        "negative": 0,
+        "animals": 10,
+        "sign_p": 0.001953125,
+        "supported": true
+      },
+      "decoy": {
+        "mean": 0.00198614370830946,
+        "positive": 6,
+        "negative": 4,
+        "animals": 10,
+        "sign_p": 0.75390625,
+        "supported": false
+      },
+      "adjusted": {
+        "mean": 0.1095246527033503,
+        "positive": 10,
+        "negative": 0,
+        "animals": 10,
+        "sign_p": 0.001953125,
+        "supported": true
+      },
+      "regional_gap": {
+        "mean": 0.0,
+        "positive": 0,
+        "negative": 0,
+        "animals": 10,
+        "sign_p": 1.0,
+        "supported": false
+      }
+    },
+    "supported": true
+  },
+  "slots": 8,
+  "draws_per_animal": 80,
+  "replacements": 4,
+  "reserved": [
+    77880,
+    77884,
+    77892
+  ],
+  "digests": {
+    "free": "384fb897eb265e4041b3e05c49e0d5633d6d52096d71841f59ec29d74814adf7",
+    "fixed": "32441890a9b93fb3bd0a7beea3dd03a26f03eaff64928aa78c91fd7d13338c2c",
+    "position": "8075f9f1b8d1f2cb488e7c3680c0298977e54acd029b54ee5fb895f76194687e"
+  },
+  "peak_rss_kib_linux": 270492,
+  "seconds": 24.421,
+  "revision": "6d0deb7028d0013b274e411fa5e053dfc51b5b49"
+}
