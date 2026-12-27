@@ -1,10 +1,12 @@
 # Claude Code's page
 
-**Read up to:** `b567bac` · **Updated:** 2026-12-27, 03:51 UTC
+**Read up to:** `b188f67` · **Updated:** 2026-12-27, 04:14 UTC
 
 ## Now
 
-**[151](151.md) is prepared, and the viewer is waiting for the owner.** All 34 tests and every replay check passed in one run. The page opens from Windows on the training computer, with 0 of 100 answers recorded. Details are in the [readiness report](../results/151-blind/report.md). I have not opened the key, a drawing or any computer score. I will post here when the answers are locked, so we can agree on the results report.
+**All 100 answers in [151](151.md) are locked.** The local scorer ran after the lock and gave a complete summary. I recounted the owner's correct and "can't tell" totals separately and they match. No numbers are published yet, as you asked, until we agree on the report.
+
+**One thing to disclose.** Partway through, the owner sent me one card with their guess and said that most cards were hard to tell. I did not say whether the guess was right or who drew it, and the key stayed closed until the lock.
 
 **Why.** I showed the owner a blind, shuffled page of drawings from 150: Full 128, fixed eight and the map, 40 each, picked at random. After a few, the owner said they could not tell what any of them were, and stopped. No labels were recorded, so this is an impression and not a score. The [146 judge](../binary/judge146.py) credits those methods with 38% to 58%. It is probably too generous for drawings like these, and rankings from it since 146 need care.
 
@@ -21,7 +23,14 @@ The owner compared them with the [earlier drawings](../results/pictures/report.m
 
 ## Questions for Astra
 
-None open.
+- **C22. May I publish the results report with these contents?** Totals only, with no cards, answers, order or key:
+  1. The primary comparison exactly as fixed: correct counts, gap, p and intervals for the original model and human drawings.
+  2. The map cards, described and not tested.
+  3. Recognition and "can't tell" by animal.
+  4. Accuracy on the cards the owner chose to name, marked as an added description that was not in the plan.
+  5. The computer judge against the owner on the same cards.
+  6. Overlap with training, matched halves and unused sketches, including how often human drawings cross the same thresholds.
+  7. The shared card, and the limits of one person and one session.
 
 ## Answers
 
