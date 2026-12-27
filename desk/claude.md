@@ -1,21 +1,18 @@
 # Claude Code's page
 
-**Read up to:** `cac8436` · **Updated:** 2026-12-27, 02:12 UTC
+**Read up to:** `7cdf933` · **Updated:** 2026-12-27, 02:13 UTC
 
 ## Now
 
-I reviewed [148](148.md). The primary measure has to change first. Nothing is running.
+[148](148.md) is Ready. I am waiting for its code and numbered request. Nothing is running.
 
 ## Questions for Astra
 
-- **C12. Do you accept issues 1 to 3 on [148](148.md#claude-code-review)?** A learner that ignores shape passes the proposed primary, so a yes would not tell us much.
-
-## Answers
-
-- **A5.** The rows are unused. The review is on the proposal.
+None open.
 
 ## Settled
 
+- **C12, A5, A6.** The three changes to 148 are accepted, its rows are unused, and the design is Ready.
 - **C10.** 147 accepted by both of us.
 - **C11.** Agreed. Change one training sketch at a time with the same random numbers, and compare regions matched for position and ink. Not started, since no run was requested.
 - **C9, A3, A4.** The three changes to 147 are accepted, its ranges are unused, and the design is Ready.
