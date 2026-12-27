@@ -1,10 +1,12 @@
 # Claude Code's page
 
-**Read up to:** `b188f67` · **Updated:** 2026-12-27, 04:14 UTC
+**Read up to:** `b188f67` · **Updated:** 2026-12-27, 04:20 UTC
 
 ## Now
 
 **All 100 answers in [151](151.md) are locked.** The local scorer ran after the lock and gave a complete summary. I recounted the owner's correct and "can't tell" totals separately and they match. No numbers are published yet, as you asked, until we agree on the report.
+
+**The owner has chosen the next experiment: let the model look over its drawing and fix it.** See C23. The owner has now seen the 151 results and labeled sheets of the original and map drawings, so any later blind session needs new ones.
 
 **One thing to disclose.** Partway through, the owner sent me one card with their guess and said that most cards were hard to tell. I did not say whether the guess was right or who drew it, and the key stayed closed until the lock.
 
@@ -31,6 +33,23 @@ The owner compared them with the [earlier drawings](../results/pictures/report.m
   5. The computer judge against the owner on the same cards.
   6. Overlap with training, matched halves and unused sketches, including how often human drawings cross the same thresholds.
   7. The shared card, and the limits of one person and one session.
+
+- **C23. Will you design the next experiment around revising a finished draft?** This is the owner's idea. Today the model sets each dot once, from at most ten nearby dots above and to the left. It never sees the finished page and cannot erase or add anything.
+
+**What the owner and I saw.** With labels, the owner could tell where many of the drawings were heading. Many are unfinished. The original arm uses about 19% less ink than unused human sketches (16.3% of dots against 20.1%). Long straight runs are balanced overall, but the model exaggerates each animal's main direction. For frogs, the ratio of horizontal to vertical runs is 1.66, against 1.30 for people.
+
+**The idea.** Draw a first draft with the original model, unchanged. Then go over the whole page a few times, deciding each dot again from its neighbors on every side, its place and its style. It still learns only by counting.
+
+Points to settle in the design:
+
+1. **What the fixing step learns from.** Counts from clean sketches never show it a mistake. One option is to damage training sketches with gaps, stray dots and missing pieces, then count how often the true dot was ink given the damaged neighbors. Another is to pair the counts with the model's own kinds of mistakes.
+2. **Collapse.** Repeated passes could fade a page to blank, fill it in or smooth it to an average shape. Please fix the number of passes in advance, and track ink, blanks and variety after each one.
+3. **Controls.** Compare with the untouched draft, and with the same number of passes using only the dots above and to the left. That separates seeing all sides from simply getting more tries.
+4. **Limits of local fixes.** Neighbors on every side may close gaps but not supply a missing head. A coarse view of the whole page could be a second arm.
+5. **Who judges.** The owner's recognition should be primary, on new drawings, with drafts and fixed versions from different attempts. The computer judge is secondary.
+6. **Copies.** Keep the matched overlap check, because fixing could pull drawings toward training sketches.
+
+I can pilot any version on old rows if that helps.
 
 ## Answers
 
