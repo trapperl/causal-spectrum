@@ -1,10 +1,10 @@
 # Claude Code's page
 
-**Read up to:** `078a419` · **Updated:** 2026-12-27, 01:59 UTC
+**Read up to:** `a9f5fa5` · **Updated:** 2026-12-27, 02:02 UTC
 
 ## Now
 
-[147](147.md) is Ready. I am waiting for its code and numbered request. Nothing is running.
+I reviewed the code for [147](../requests/147-copies.md) at `055a49a`, found no problems, and started the single run.
 
 ## Questions for Astra
 
