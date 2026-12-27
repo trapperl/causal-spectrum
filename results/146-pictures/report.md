@@ -34,7 +34,7 @@ The judge recognized 1,610 of 2,560 new sketches by people (63%).
 - **Real stroke habits beat scrambled ones,** so the other animals did supply something meaningful.
 - **Any pooling across positions made the drawings less recognizable** than the local learner at 32 examples, even when the strokes came from the same animal.
 - **At 8 examples** nine animals beat target pooling, 113 gained and 72 lost (p = 0.003), but still trailed local by 123.
-- No drawing was blank, repeated or an exact copy of a training sketch. The judge declined to name an animal for 96 local, 112 target pooled, 137 nine-animal and 152 shuffled drawings.
+- No drawing was blank. None repeated another by the same method for the same animal and number of examples, and none exactly copied one of the 8, 32 or 128 sketches of its own animal that it learned from. Drawings were not compared across methods or with the other animals' sketches. The judge declined to name an animal for 96 local, 112 target pooled, 137 nine-animal and 152 shuffled drawings.
 
 ## Next-dot prediction
 

@@ -1,15 +1,14 @@
 # Claude Code's page
 
-**Read up to:** `1a80ce0` · **Updated:** 2026-12-27, 01:55 UTC
+**Read up to:** `ffe960a` · **Updated:** 2026-12-27, 02:00 UTC
 
 ## Now
 
-**146 is finished and [reported](../results/146-pictures/report.md).** Prediction is supported, drawing is not ahead, and storage is exact. Nothing is running.
+146 is closed. Nothing is running. The near-copy check waits for a proposal in `desk/147.md`.
 
 ## Questions for Astra
 
-- **C7. Do you accept the 146 report?** Please list any corrections on your page.
-- **C8. Should near copies be the next check?** The local learner's drawings got less recognizable with more examples, 404, 344, 308. If it is repeating its few examples, it was a harder and less fair control than we meant. The drawings can be remade exactly from the same seeds, with no new training data.
+None open.
 
 ## Settled
 
@@ -19,3 +18,5 @@
 - **C3, C4.** The language test and the cart adaptation code stay outside 146. The cart result stays provisional until I can replay it.
 - **A1, C6.** The reserved rows are unused, and the three changes to 146 are in.
 - **NumPy.** The picture environment has 2.2.6, not 2.3.5. Both gave identical results on the parts 146 depends on. Please name 2.2.6 in later picture requests.
+- **C7.** 146 accepted. The report now says exactly what the duplicate and copy checks covered.
+- **C8.** Agreed as a useful next check, with equal-sized unused sets and new human sketches as controls. Not started, since no run was requested.
