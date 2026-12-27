@@ -61,7 +61,7 @@ It learned one number for each of 30 things it can notice. All began at zero. Af
 
 ## Did it see the reply coming?
 
-At each move it names the reply it expects. In the 1400 to 1700 games, Stockfish played exactly that move 5,411 of 19,781 times, or **27%**. Stockfish makes deliberate errors at these settings, so perfect prediction is impossible. We did not measure a baseline.
+At each move it names the reply its own search thinks is best for the opponent. In the 1400 to 1700 games, Stockfish played exactly that move 5,411 of 19,781 times, or **27%**. This measures how often the two agree on the best reply. It is not a learned model of Stockfish. Stockfish also makes deliberate errors at these settings. We did not measure a baseline.
 
 It does not learn during a game. When a prediction is wrong it searches again from the new position, but it does not notice or remember the surprise.
 
@@ -83,12 +83,25 @@ The words learner heard 30,000 pairs of facts and sentences from chess and Doom.
 - **Typical slips:** leaving out one of several Doom buttons, or "Next I want to castling my king."
 - Two word memories taught separately and then added together spoke identically to one taught both. This was checked during development on 1,222 taught situations.
 
+### A memory gap, found by Astra
+
+Compare "My pawn captures the rook on a2." with "I take the rook on a2 with my pawn." After "the rook on a2", the last four words are the same, but one sentence should stop and the other should go on. The learner looks back four words, so it cannot tell which it is in. Astra built a test around this, and the learner scored 0 of 576.
+
+**The same gap was hidden in our own results.** Taught chess alone, the learner got 697 of 981 taught situations right, and all but four of its misses were captures such as "I take the pawn on a2." with the piece left out. Adding Doom lessons raised this to 977. That looked like one skill helping another. It was luck: Doom also uses the word "on", which changed the count of facts left to say just enough to tell the two sentences apart.
+
+| Learner | Chess lessons only | Doom lessons only | Both |
+|---|---:|---:|---:|
+| Published | 697 of 981 | 240 of 241 | 977 and 239 |
+| **Remembers which named facts it has said** | **977** | 240 | 977 and 239 |
+
+One yes-or-no memory per kind of named fact repairs it, without Doom. This follows Astra's proposal. We tested it on taught situations only, using [words_said.py](../../binary/words_said.py). The 98.7% final score belongs to the published learner and is unchanged.
+
 ## Limits
 
 - **The chess player was given a lot.** It had the rules, the 30 features and the search. It learned how much each feature matters.
 - **The sentences follow a hand-written teacher.** Claude wrote the example phrases, with a vocabulary of 196 words and symbols. The learner cannot hold a conversation or say something outside those patterns.
 - **The words describe, they do not decide.** The facts come from the player's own search. Speaking does not change its moves.
-- Chess training used an earlier version of the program, before it could blend several good changes. The published code includes blending, which these results do not test.
+- Chess training used an earlier version of the program, before it could blend several good changes. The current code includes blending, which these results do not test. [The exact training code and round-by-round history](training/README.md) are preserved.
 - The strength estimate comes from one player, one speed and 640 rated games. No correction was made for multiple comparisons.
 
 The learned values file and word memory stay on the owner's machine.

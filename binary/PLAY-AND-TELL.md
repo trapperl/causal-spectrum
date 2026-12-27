@@ -15,7 +15,7 @@ Two small learners. One teaches itself chess from the rules. The other learns to
 1. Make 64 copies of the champion and nudge one to three numbers in each.
 2. Play each copy against the champion from random openings, once with each color. Keep the best 16, play more, then keep the best five.
 3. Play the leaders again. The current version also tries blends that add up the changes of the best two, three and five.
-4. The winner plays 1,600 new games that did not help choose it. With W wins and L losses, it replaces the champion only if W > L and (W − L)² > 2(W + L). It must also hold up against an earlier champion.
+4. The winner plays 1,600 new games that did not help choose it. With W wins and L losses, it replaces the champion only if W > L and (W − L)² > 2(W + L). It must also hold up against an earlier champion. The [original run](../results/play-and-tell/training/README.md) used 800 games here.
 
 Stockfish and human games are never used for learning.
 

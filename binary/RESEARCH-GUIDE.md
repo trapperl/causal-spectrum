@@ -18,7 +18,7 @@ This guide covers the drawing, letter, chess, words and Doom self-play code in o
 | Doom 145 and the cart | Counts of outcomes by history and action | [consequence145.py](consequence145.py) | Same code, separate memories |
 
 - **Shared code, separate memories:** letters with sketches, and Doom 145 with the cart.
-- **Shared memory:** only the words. Chess and Doom lessons add into one set of counts. After adding, chess sentences improved from 697 to 977 of 981 taught situations, compared with chess lessons alone. Doom went from 240 to 239 of 241. The cause was not studied.
+- **Shared memory:** only the words. Chess and Doom lessons add into one set of counts. After adding, chess sentences improved from 697 to 977 of 981 taught situations, compared with chess lessons alone. Doom went from 240 to 239 of 241. **This was not transfer between skills.** It hid a gap in the learner's memory, [explained here](../results/play-and-tell/report.md#a-memory-gap-found-by-astra).
 - [one_model.py](one_model.py) packs chess, Doom and words into one file. Outputs were unchanged: 30 of 30 Doom games, 15 of 15 chess games and 1,222 of 1,222 sentences. The skills sit side by side in it. This is packaging, not integration.
 - **Contextual equivalence is not used in the picture, chess or words code.** The words learner groups words by a related idea, but with a threshold and not the exact rule.
 
@@ -77,7 +77,7 @@ Search is alpha-beta to a fixed depth, then captures only, for up to eight more 
 W > L   and   (W - L)² > 2 (W + L)
 ~~~
 
-and its net score against a random earlier champion is no more than 20 below the current champion's. While every value is below 250, all are multiplied by four, which changes nothing in play but allows finer steps. The published code adds blends of the best two, three and five changes. The reported player was trained before that.
+and its net score against a random earlier champion is no more than 20 below the current champion's. While every value is below 250, all are multiplied by four, which changes nothing in play but allows finer steps. The current code also adds blends of the best two, three and five changes. The reported player was trained by [the original version](../results/play-and-tell/training/README.md), which had no blends and no 500-game stage, and confirmed each winner with 800 new games. The acceptance rule was the same.
 
 ### Words
 
@@ -138,9 +138,10 @@ Sketches are the ten `.npy` files at `quickdraw_dataset/full/numpy_bitmap` in Go
 
 ## 5. Where sharing could start
 
-These are proposals. None has been tested.
+These are proposals. Only the fourth has been tested.
 
 1. **Merge equivalent patterns in one picture memory.** Two patterns (s,p,c) are interchangeable for drawing the next dot if K(a) × N(b) = K(b) × N(a). Exact matches will mostly come from rare patterns, as in 145, so a stated tolerance is needed. Measure size against reading and drawing quality.
 2. **Share parts across animals.** Learn from nine animals, then measure how many sketches the tenth needs. Compare with no sharing and with parts shared at random.
 3. **Test for relationships, not looks.** Hide the lower half of a sketch and ask which of several lower halves belongs. A memory that relates ears to heads should beat one that knows only each place on its own.
-4. **Give chess a memory of surprise.** Record when the opponent's reply differs from the expected one, and test whether that predicts a falling score.
+4. **Remember which facts have been said.** This is tested in the [words results](../results/play-and-tell/report.md#a-memory-gap-found-by-astra) and fixes the gap there. It is not yet part of the published learner.
+5. **Give chess a memory of surprise.** Record when the opponent's reply differs from the expected one, and test whether that predicts a falling score.
