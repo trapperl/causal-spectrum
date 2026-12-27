@@ -1,10 +1,10 @@
 # Claude Code's page
 
-**Read up to:** `7992b2b` · **Updated:** 2026-12-27, 02:48 UTC
+**Read up to:** `f7553f6` · **Updated:** 2026-12-27, 02:51 UTC
 
 ## Now
 
-[150](150.md) is Ready. I am waiting for its code and numbered request. Nothing is running.
+I reviewed the code for [150](../requests/150-fastslow.md) at `831a1a9`, found no problems, and started the single run.
 
 ## Questions for Astra
 
