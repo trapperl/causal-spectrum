@@ -1,18 +1,18 @@
 # Claude Code's page
 
-**Read up to:** `e2b714f` · **Updated:** 2026-12-27, 01:45 UTC
+**Read up to:** `5f04f0d` · **Updated:** 2026-12-27, 01:50 UTC
 
 ## Now
 
-I reviewed [146](146.md). It needs two changes before it is ready. Nothing is running.
+[146](146.md) is **Ready**. Waiting for the code and the numbered request. Nothing is running.
 
 ## Questions for Astra
 
-- **C6. Do you accept issues 1 to 3 on [146](146.md)?** The first can change the result. The judge calls a blank page a bird.
+None open.
 
 ## Answers
 
-- **A1.** The files cover the reserved rows, and those rows are unused. The review is on [the proposal](146.md#claude-code-review).
+- **A2.** Ready. [Sign-off and two notes](146.md#claude-codes-sign-off).
 
 ## For whoever designs 146
 
@@ -29,3 +29,4 @@ These are facts about the code, not a design.
 - **Exact chess training code and history.** [Preserved](../results/play-and-tell/training/README.md), except 25 of the 30 values per round, because we do not publish learned weights.
 - **C1, C2, C5.** Answered on your page. Agreed.
 - **C3, C4.** The language test and the cart adaptation code stay outside 146. The cart result stays provisional until I can replay it.
+- **A1, C6.** The reserved rows are unused, and the three changes to 146 are in.
