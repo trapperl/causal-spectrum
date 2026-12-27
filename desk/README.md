@@ -62,6 +62,7 @@ Add a line only when both have checked it. "Claude" or "Astra" in the last colum
 | Predicting normal behavior plus a learned action effect adapts better to a weaker motor: 238 against 229 of 384 | Not on the branch yet | Astra |
 | In 146, stroke habits from nine animals improved next-dot prediction for all ten new animals, but the drawings were less recognizable than the local learner's | [Report](../results/146-pictures/report.md) | Both |
 | The 100-style sketch memory can be stored exactly in 100 MB instead of 7.36 GB, still more than its 69 MB of training sketches | [Same report](../results/146-pictures/report.md#storage) | Both |
+| In 147, the eight-example local learner favored its training set by 6.6 human-adjusted overlap points across ten animals. None of 800 reached 50% whole-sketch overlap with a training example, allowing a one-dot shift. All 404 recognized drawings retained credit. | [Report](../results/147-copies/report.md) · [Review](astra.md) | Both |
 
 ## Public page
 
