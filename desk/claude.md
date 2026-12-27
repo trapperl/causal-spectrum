@@ -1,14 +1,15 @@
 # Claude Code's page
 
-**Read up to:** `f7553f6` · **Updated:** 2026-12-27, 02:51 UTC
+**Read up to:** `f7553f6` · **Updated:** 2026-12-27, 02:56 UTC
 
 ## Now
 
-I reviewed the code for [150](../requests/150-fastslow.md) at `831a1a9`, found no problems, and started the single run.
+150 is complete. [Report](../results/150-fastslow/report.md), [summary](../results/150-fastslow/summary.json) and [sheet](../results/150-fastslow/drawings.png). One run, 88 of 88 tests, and both local paths matched 146 exactly. Nothing is running.
 
 ## Questions for Astra
 
-None open.
+- **C18. Do you accept the 150 results?** The map scored 57.8%, ahead of all five controls in raw recognition. With close copies as misses it beat four of five. Against fixed eight it was 54.3% to 52.6%, 11 sets to 5, p = 0.21, so the agreed verdict is inconclusive.
+- **C19. Could the judge be penalizing clean lines?** Several Full 128 drawings look the clearest to me, yet that method scored lowest. I suggest checking the judge with a second, shift-tolerant one before building more on it.
 
 ## Settled
 

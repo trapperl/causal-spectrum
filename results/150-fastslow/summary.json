@@ -1,0 +1,3590 @@
+{
+  "smoke": false,
+  "settings": {
+    "sets": 16,
+    "draws": 80,
+    "seed_base": 150000,
+    "split": [
+      78148,
+      80196,
+      82244
+    ],
+    "judge_rows": [
+      71656,
+      75752
+    ],
+    "neighbors": 15,
+    "modes": [
+      "full",
+      "fast",
+      "random",
+      "ink",
+      "shuffled",
+      "map"
+    ],
+    "band_rows": 4,
+    "pool": 128,
+    "selected": 8,
+    "tie_seed_offset": 1000,
+    "shift": 64
+  },
+  "decision": "inconclusive",
+  "local_replay": true,
+  "scores": {
+    "sets": 16,
+    "draws_per_animal": 80,
+    "attempts_per_method": 12800,
+    "flagged": {
+      "full": 92,
+      "fast": 0,
+      "random": 25,
+      "ink": 94,
+      "shuffled": 8,
+      "map": 602
+    },
+    "flagged_hits": {
+      "full": 36,
+      "fast": 0,
+      "random": 20,
+      "ink": 48,
+      "shuffled": 5,
+      "map": 447
+    },
+    "raw": {
+      "right": {
+        "full": 4836,
+        "fast": 6215,
+        "random": 6757,
+        "ink": 6287,
+        "shuffled": 6028,
+        "map": 7393
+      },
+      "gains": {
+        "full": {
+          "gained": 3859,
+          "lost": 1302,
+          "net": 2557,
+          "gained_rate": 0.301484375,
+          "lost_rate": 0.10171875,
+          "rate": 0.199765625,
+          "sets_helped": 16,
+          "sets_hurt": 0,
+          "sets_tied": 0,
+          "set_sign_p": 3.0517578125e-05,
+          "animals_helped": 10,
+          "animals_hurt": 0,
+          "animals_tied": 0,
+          "animal_sign_p": 0.001953125,
+          "supported": true
+        },
+        "fast": {
+          "gained": 2814,
+          "lost": 1636,
+          "net": 1178,
+          "gained_rate": 0.21984375,
+          "lost_rate": 0.1278125,
+          "rate": 0.09203125,
+          "sets_helped": 16,
+          "sets_hurt": 0,
+          "sets_tied": 0,
+          "set_sign_p": 3.0517578125e-05,
+          "animals_helped": 8,
+          "animals_hurt": 2,
+          "animals_tied": 0,
+          "animal_sign_p": 0.109375,
+          "supported": true
+        },
+        "random": {
+          "gained": 2637,
+          "lost": 2001,
+          "net": 636,
+          "gained_rate": 0.206015625,
+          "lost_rate": 0.156328125,
+          "rate": 0.0496875,
+          "sets_helped": 13,
+          "sets_hurt": 3,
+          "sets_tied": 0,
+          "set_sign_p": 0.021270751953125,
+          "animals_helped": 8,
+          "animals_hurt": 2,
+          "animals_tied": 0,
+          "animal_sign_p": 0.109375,
+          "supported": true
+        },
+        "ink": {
+          "gained": 2773,
+          "lost": 1667,
+          "net": 1106,
+          "gained_rate": 0.216640625,
+          "lost_rate": 0.130234375,
+          "rate": 0.08640625,
+          "sets_helped": 16,
+          "sets_hurt": 0,
+          "sets_tied": 0,
+          "set_sign_p": 3.0517578125e-05,
+          "animals_helped": 10,
+          "animals_hurt": 0,
+          "animals_tied": 0,
+          "animal_sign_p": 0.001953125,
+          "supported": true
+        },
+        "shuffled": {
+          "gained": 3065,
+          "lost": 1700,
+          "net": 1365,
+          "gained_rate": 0.239453125,
+          "lost_rate": 0.1328125,
+          "rate": 0.106640625,
+          "sets_helped": 16,
+          "sets_hurt": 0,
+          "sets_tied": 0,
+          "set_sign_p": 3.0517578125e-05,
+          "animals_helped": 9,
+          "animals_hurt": 1,
+          "animals_tied": 0,
+          "animal_sign_p": 0.021484375,
+          "supported": true
+        }
+      }
+    },
+    "clean": {
+      "right": {
+        "full": 4800,
+        "fast": 6215,
+        "random": 6737,
+        "ink": 6239,
+        "shuffled": 6023,
+        "map": 6946
+      },
+      "gains": {
+        "full": {
+          "gained": 3643,
+          "lost": 1497,
+          "net": 2146,
+          "gained_rate": 0.284609375,
+          "lost_rate": 0.116953125,
+          "rate": 0.16765625,
+          "sets_helped": 16,
+          "sets_hurt": 0,
+          "sets_tied": 0,
+          "set_sign_p": 3.0517578125e-05,
+          "animals_helped": 10,
+          "animals_hurt": 0,
+          "animals_tied": 0,
+          "animal_sign_p": 0.001953125,
+          "supported": true
+        },
+        "fast": {
+          "gained": 2644,
+          "lost": 1913,
+          "net": 731,
+          "gained_rate": 0.2065625,
+          "lost_rate": 0.149453125,
+          "rate": 0.057109375,
+          "sets_helped": 16,
+          "sets_hurt": 0,
+          "sets_tied": 0,
+          "set_sign_p": 3.0517578125e-05,
+          "animals_helped": 7,
+          "animals_hurt": 3,
+          "animals_tied": 0,
+          "animal_sign_p": 0.34375,
+          "supported": true
+        },
+        "random": {
+          "gained": 2489,
+          "lost": 2280,
+          "net": 209,
+          "gained_rate": 0.194453125,
+          "lost_rate": 0.178125,
+          "rate": 0.016328125,
+          "sets_helped": 11,
+          "sets_hurt": 5,
+          "sets_tied": 0,
+          "set_sign_p": 0.210113525390625,
+          "animals_helped": 5,
+          "animals_hurt": 5,
+          "animals_tied": 0,
+          "animal_sign_p": 1.0,
+          "supported": false
+        },
+        "ink": {
+          "gained": 2630,
+          "lost": 1923,
+          "net": 707,
+          "gained_rate": 0.20546875,
+          "lost_rate": 0.150234375,
+          "rate": 0.055234375,
+          "sets_helped": 14,
+          "sets_hurt": 2,
+          "sets_tied": 0,
+          "set_sign_p": 0.004180908203125,
+          "animals_helped": 8,
+          "animals_hurt": 2,
+          "animals_tied": 0,
+          "animal_sign_p": 0.109375,
+          "supported": true
+        },
+        "shuffled": {
+          "gained": 2879,
+          "lost": 1956,
+          "net": 923,
+          "gained_rate": 0.224921875,
+          "lost_rate": 0.1528125,
+          "rate": 0.072109375,
+          "sets_helped": 16,
+          "sets_hurt": 0,
+          "sets_tied": 0,
+          "set_sign_p": 3.0517578125e-05,
+          "animals_helped": 8,
+          "animals_hurt": 2,
+          "animals_tied": 0,
+          "animal_sign_p": 0.109375,
+          "supported": true
+        }
+      }
+    },
+    "by_set": [
+      {
+        "attempts_per_method": 800,
+        "flagged": {
+          "full": 5,
+          "fast": 0,
+          "random": 0,
+          "ink": 2,
+          "shuffled": 0,
+          "map": 27
+        },
+        "flagged_hits": {
+          "full": 2,
+          "fast": 0,
+          "random": 0,
+          "ink": 1,
+          "shuffled": 0,
+          "map": 22
+        },
+        "raw": {
+          "right": {
+            "full": 321,
+            "fast": 435,
+            "random": 461,
+            "ink": 437,
+            "shuffled": 412,
+            "map": 471
+          },
+          "gains": {
+            "full": {
+              "gained": 237,
+              "lost": 87,
+              "net": 150,
+              "gained_rate": 0.29625,
+              "lost_rate": 0.10875,
+              "rate": 0.1875
+            },
+            "fast": {
+              "gained": 150,
+              "lost": 114,
+              "net": 36,
+              "gained_rate": 0.1875,
+              "lost_rate": 0.1425,
+              "rate": 0.045
+            },
+            "random": {
+              "gained": 144,
+              "lost": 134,
+              "net": 10,
+              "gained_rate": 0.18,
+              "lost_rate": 0.1675,
+              "rate": 0.0125
+            },
+            "ink": {
+              "gained": 154,
+              "lost": 120,
+              "net": 34,
+              "gained_rate": 0.1925,
+              "lost_rate": 0.15,
+              "rate": 0.0425
+            },
+            "shuffled": {
+              "gained": 184,
+              "lost": 125,
+              "net": 59,
+              "gained_rate": 0.23,
+              "lost_rate": 0.15625,
+              "rate": 0.07375
+            }
+          }
+        },
+        "clean": {
+          "right": {
+            "full": 319,
+            "fast": 435,
+            "random": 461,
+            "ink": 436,
+            "shuffled": 412,
+            "map": 449
+          },
+          "gains": {
+            "full": {
+              "gained": 226,
+              "lost": 96,
+              "net": 130,
+              "gained_rate": 0.2825,
+              "lost_rate": 0.12,
+              "rate": 0.1625
+            },
+            "fast": {
+              "gained": 138,
+              "lost": 124,
+              "net": 14,
+              "gained_rate": 0.1725,
+              "lost_rate": 0.155,
+              "rate": 0.0175
+            },
+            "random": {
+              "gained": 137,
+              "lost": 149,
+              "net": -12,
+              "gained_rate": 0.17125,
+              "lost_rate": 0.18625,
+              "rate": -0.015
+            },
+            "ink": {
+              "gained": 146,
+              "lost": 133,
+              "net": 13,
+              "gained_rate": 0.1825,
+              "lost_rate": 0.16625,
+              "rate": 0.01625
+            },
+            "shuffled": {
+              "gained": 174,
+              "lost": 137,
+              "net": 37,
+              "gained_rate": 0.2175,
+              "lost_rate": 0.17125,
+              "rate": 0.04625
+            }
+          }
+        }
+      },
+      {
+        "attempts_per_method": 800,
+        "flagged": {
+          "full": 6,
+          "fast": 0,
+          "random": 0,
+          "ink": 11,
+          "shuffled": 0,
+          "map": 63
+        },
+        "flagged_hits": {
+          "full": 1,
+          "fast": 0,
+          "random": 0,
+          "ink": 7,
+          "shuffled": 0,
+          "map": 52
+        },
+        "raw": {
+          "right": {
+            "full": 307,
+            "fast": 378,
+            "random": 397,
+            "ink": 396,
+            "shuffled": 375,
+            "map": 454
+          },
+          "gains": {
+            "full": {
+              "gained": 238,
+              "lost": 91,
+              "net": 147,
+              "gained_rate": 0.2975,
+              "lost_rate": 0.11375,
+              "rate": 0.18375
+            },
+            "fast": {
+              "gained": 174,
+              "lost": 98,
+              "net": 76,
+              "gained_rate": 0.2175,
+              "lost_rate": 0.1225,
+              "rate": 0.095
+            },
+            "random": {
+              "gained": 168,
+              "lost": 111,
+              "net": 57,
+              "gained_rate": 0.21,
+              "lost_rate": 0.13875,
+              "rate": 0.07125
+            },
+            "ink": {
+              "gained": 169,
+              "lost": 111,
+              "net": 58,
+              "gained_rate": 0.21125,
+              "lost_rate": 0.13875,
+              "rate": 0.0725
+            },
+            "shuffled": {
+              "gained": 186,
+              "lost": 107,
+              "net": 79,
+              "gained_rate": 0.2325,
+              "lost_rate": 0.13375,
+              "rate": 0.09875
+            }
+          }
+        },
+        "clean": {
+          "right": {
+            "full": 306,
+            "fast": 378,
+            "random": 397,
+            "ink": 389,
+            "shuffled": 375,
+            "map": 402
+          },
+          "gains": {
+            "full": {
+              "gained": 204,
+              "lost": 108,
+              "net": 96,
+              "gained_rate": 0.255,
+              "lost_rate": 0.135,
+              "rate": 0.12
+            },
+            "fast": {
+              "gained": 158,
+              "lost": 134,
+              "net": 24,
+              "gained_rate": 0.1975,
+              "lost_rate": 0.1675,
+              "rate": 0.03
+            },
+            "random": {
+              "gained": 151,
+              "lost": 146,
+              "net": 5,
+              "gained_rate": 0.18875,
+              "lost_rate": 0.1825,
+              "rate": 0.00625
+            },
+            "ink": {
+              "gained": 149,
+              "lost": 136,
+              "net": 13,
+              "gained_rate": 0.18625,
+              "lost_rate": 0.17,
+              "rate": 0.01625
+            },
+            "shuffled": {
+              "gained": 161,
+              "lost": 134,
+              "net": 27,
+              "gained_rate": 0.20125,
+              "lost_rate": 0.1675,
+              "rate": 0.03375
+            }
+          }
+        }
+      },
+      {
+        "attempts_per_method": 800,
+        "flagged": {
+          "full": 11,
+          "fast": 0,
+          "random": 0,
+          "ink": 3,
+          "shuffled": 0,
+          "map": 24
+        },
+        "flagged_hits": {
+          "full": 2,
+          "fast": 0,
+          "random": 0,
+          "ink": 1,
+          "shuffled": 0,
+          "map": 20
+        },
+        "raw": {
+          "right": {
+            "full": 324,
+            "fast": 392,
+            "random": 425,
+            "ink": 412,
+            "shuffled": 377,
+            "map": 499
+          },
+          "gains": {
+            "full": {
+              "gained": 254,
+              "lost": 79,
+              "net": 175,
+              "gained_rate": 0.3175,
+              "lost_rate": 0.09875,
+              "rate": 0.21875
+            },
+            "fast": {
+              "gained": 194,
+              "lost": 87,
+              "net": 107,
+              "gained_rate": 0.2425,
+              "lost_rate": 0.10875,
+              "rate": 0.13375
+            },
+            "random": {
+              "gained": 182,
+              "lost": 108,
+              "net": 74,
+              "gained_rate": 0.2275,
+              "lost_rate": 0.135,
+              "rate": 0.0925
+            },
+            "ink": {
+              "gained": 176,
+              "lost": 89,
+              "net": 87,
+              "gained_rate": 0.22,
+              "lost_rate": 0.11125,
+              "rate": 0.10875
+            },
+            "shuffled": {
+              "gained": 206,
+              "lost": 84,
+              "net": 122,
+              "gained_rate": 0.2575,
+              "lost_rate": 0.105,
+              "rate": 0.1525
+            }
+          }
+        },
+        "clean": {
+          "right": {
+            "full": 322,
+            "fast": 392,
+            "random": 425,
+            "ink": 411,
+            "shuffled": 377,
+            "map": 479
+          },
+          "gains": {
+            "full": {
+              "gained": 243,
+              "lost": 86,
+              "net": 157,
+              "gained_rate": 0.30375,
+              "lost_rate": 0.1075,
+              "rate": 0.19625
+            },
+            "fast": {
+              "gained": 184,
+              "lost": 97,
+              "net": 87,
+              "gained_rate": 0.23,
+              "lost_rate": 0.12125,
+              "rate": 0.10875
+            },
+            "random": {
+              "gained": 173,
+              "lost": 119,
+              "net": 54,
+              "gained_rate": 0.21625,
+              "lost_rate": 0.14875,
+              "rate": 0.0675
+            },
+            "ink": {
+              "gained": 171,
+              "lost": 103,
+              "net": 68,
+              "gained_rate": 0.21375,
+              "lost_rate": 0.12875,
+              "rate": 0.085
+            },
+            "shuffled": {
+              "gained": 195,
+              "lost": 93,
+              "net": 102,
+              "gained_rate": 0.24375,
+              "lost_rate": 0.11625,
+              "rate": 0.1275
+            }
+          }
+        }
+      },
+      {
+        "attempts_per_method": 800,
+        "flagged": {
+          "full": 7,
+          "fast": 0,
+          "random": 0,
+          "ink": 4,
+          "shuffled": 0,
+          "map": 30
+        },
+        "flagged_hits": {
+          "full": 4,
+          "fast": 0,
+          "random": 0,
+          "ink": 1,
+          "shuffled": 0,
+          "map": 25
+        },
+        "raw": {
+          "right": {
+            "full": 275,
+            "fast": 386,
+            "random": 353,
+            "ink": 389,
+            "shuffled": 369,
+            "map": 444
+          },
+          "gains": {
+            "full": {
+              "gained": 251,
+              "lost": 82,
+              "net": 169,
+              "gained_rate": 0.31375,
+              "lost_rate": 0.1025,
+              "rate": 0.21125
+            },
+            "fast": {
+              "gained": 167,
+              "lost": 109,
+              "net": 58,
+              "gained_rate": 0.20875,
+              "lost_rate": 0.13625,
+              "rate": 0.0725
+            },
+            "random": {
+              "gained": 200,
+              "lost": 109,
+              "net": 91,
+              "gained_rate": 0.25,
+              "lost_rate": 0.13625,
+              "rate": 0.11375
+            },
+            "ink": {
+              "gained": 176,
+              "lost": 121,
+              "net": 55,
+              "gained_rate": 0.22,
+              "lost_rate": 0.15125,
+              "rate": 0.06875
+            },
+            "shuffled": {
+              "gained": 181,
+              "lost": 106,
+              "net": 75,
+              "gained_rate": 0.22625,
+              "lost_rate": 0.1325,
+              "rate": 0.09375
+            }
+          }
+        },
+        "clean": {
+          "right": {
+            "full": 271,
+            "fast": 386,
+            "random": 353,
+            "ink": 388,
+            "shuffled": 369,
+            "map": 419
+          },
+          "gains": {
+            "full": {
+              "gained": 240,
+              "lost": 92,
+              "net": 148,
+              "gained_rate": 0.3,
+              "lost_rate": 0.115,
+              "rate": 0.185
+            },
+            "fast": {
+              "gained": 158,
+              "lost": 125,
+              "net": 33,
+              "gained_rate": 0.1975,
+              "lost_rate": 0.15625,
+              "rate": 0.04125
+            },
+            "random": {
+              "gained": 186,
+              "lost": 120,
+              "net": 66,
+              "gained_rate": 0.2325,
+              "lost_rate": 0.15,
+              "rate": 0.0825
+            },
+            "ink": {
+              "gained": 169,
+              "lost": 138,
+              "net": 31,
+              "gained_rate": 0.21125,
+              "lost_rate": 0.1725,
+              "rate": 0.03875
+            },
+            "shuffled": {
+              "gained": 171,
+              "lost": 121,
+              "net": 50,
+              "gained_rate": 0.21375,
+              "lost_rate": 0.15125,
+              "rate": 0.0625
+            }
+          }
+        }
+      },
+      {
+        "attempts_per_method": 800,
+        "flagged": {
+          "full": 3,
+          "fast": 0,
+          "random": 3,
+          "ink": 6,
+          "shuffled": 2,
+          "map": 44
+        },
+        "flagged_hits": {
+          "full": 1,
+          "fast": 0,
+          "random": 3,
+          "ink": 2,
+          "shuffled": 2,
+          "map": 31
+        },
+        "raw": {
+          "right": {
+            "full": 290,
+            "fast": 385,
+            "random": 412,
+            "ink": 371,
+            "shuffled": 397,
+            "map": 444
+          },
+          "gains": {
+            "full": {
+              "gained": 246,
+              "lost": 92,
+              "net": 154,
+              "gained_rate": 0.3075,
+              "lost_rate": 0.115,
+              "rate": 0.1925
+            },
+            "fast": {
+              "gained": 187,
+              "lost": 128,
+              "net": 59,
+              "gained_rate": 0.23375,
+              "lost_rate": 0.16,
+              "rate": 0.07375
+            },
+            "random": {
+              "gained": 178,
+              "lost": 146,
+              "net": 32,
+              "gained_rate": 0.2225,
+              "lost_rate": 0.1825,
+              "rate": 0.04
+            },
+            "ink": {
+              "gained": 190,
+              "lost": 117,
+              "net": 73,
+              "gained_rate": 0.2375,
+              "lost_rate": 0.14625,
+              "rate": 0.09125
+            },
+            "shuffled": {
+              "gained": 170,
+              "lost": 123,
+              "net": 47,
+              "gained_rate": 0.2125,
+              "lost_rate": 0.15375,
+              "rate": 0.05875
+            }
+          }
+        },
+        "clean": {
+          "right": {
+            "full": 289,
+            "fast": 385,
+            "random": 409,
+            "ink": 369,
+            "shuffled": 395,
+            "map": 413
+          },
+          "gains": {
+            "full": {
+              "gained": 232,
+              "lost": 108,
+              "net": 124,
+              "gained_rate": 0.29,
+              "lost_rate": 0.135,
+              "rate": 0.155
+            },
+            "fast": {
+              "gained": 175,
+              "lost": 147,
+              "net": 28,
+              "gained_rate": 0.21875,
+              "lost_rate": 0.18375,
+              "rate": 0.035
+            },
+            "random": {
+              "gained": 173,
+              "lost": 169,
+              "net": 4,
+              "gained_rate": 0.21625,
+              "lost_rate": 0.21125,
+              "rate": 0.005
+            },
+            "ink": {
+              "gained": 180,
+              "lost": 136,
+              "net": 44,
+              "gained_rate": 0.225,
+              "lost_rate": 0.17,
+              "rate": 0.055
+            },
+            "shuffled": {
+              "gained": 159,
+              "lost": 141,
+              "net": 18,
+              "gained_rate": 0.19875,
+              "lost_rate": 0.17625,
+              "rate": 0.0225
+            }
+          }
+        }
+      },
+      {
+        "attempts_per_method": 800,
+        "flagged": {
+          "full": 3,
+          "fast": 0,
+          "random": 0,
+          "ink": 5,
+          "shuffled": 1,
+          "map": 33
+        },
+        "flagged_hits": {
+          "full": 2,
+          "fast": 0,
+          "random": 0,
+          "ink": 4,
+          "shuffled": 0,
+          "map": 28
+        },
+        "raw": {
+          "right": {
+            "full": 296,
+            "fast": 411,
+            "random": 415,
+            "ink": 412,
+            "shuffled": 383,
+            "map": 493
+          },
+          "gains": {
+            "full": {
+              "gained": 266,
+              "lost": 69,
+              "net": 197,
+              "gained_rate": 0.3325,
+              "lost_rate": 0.08625,
+              "rate": 0.24625
+            },
+            "fast": {
+              "gained": 173,
+              "lost": 91,
+              "net": 82,
+              "gained_rate": 0.21625,
+              "lost_rate": 0.11375,
+              "rate": 0.1025
+            },
+            "random": {
+              "gained": 172,
+              "lost": 94,
+              "net": 78,
+              "gained_rate": 0.215,
+              "lost_rate": 0.1175,
+              "rate": 0.0975
+            },
+            "ink": {
+              "gained": 170,
+              "lost": 89,
+              "net": 81,
+              "gained_rate": 0.2125,
+              "lost_rate": 0.11125,
+              "rate": 0.10125
+            },
+            "shuffled": {
+              "gained": 202,
+              "lost": 92,
+              "net": 110,
+              "gained_rate": 0.2525,
+              "lost_rate": 0.115,
+              "rate": 0.1375
+            }
+          }
+        },
+        "clean": {
+          "right": {
+            "full": 294,
+            "fast": 411,
+            "random": 415,
+            "ink": 408,
+            "shuffled": 383,
+            "map": 465
+          },
+          "gains": {
+            "full": {
+              "gained": 254,
+              "lost": 83,
+              "net": 171,
+              "gained_rate": 0.3175,
+              "lost_rate": 0.10375,
+              "rate": 0.21375
+            },
+            "fast": {
+              "gained": 168,
+              "lost": 114,
+              "net": 54,
+              "gained_rate": 0.21,
+              "lost_rate": 0.1425,
+              "rate": 0.0675
+            },
+            "random": {
+              "gained": 161,
+              "lost": 111,
+              "net": 50,
+              "gained_rate": 0.20125,
+              "lost_rate": 0.13875,
+              "rate": 0.0625
+            },
+            "ink": {
+              "gained": 164,
+              "lost": 107,
+              "net": 57,
+              "gained_rate": 0.205,
+              "lost_rate": 0.13375,
+              "rate": 0.07125
+            },
+            "shuffled": {
+              "gained": 195,
+              "lost": 113,
+              "net": 82,
+              "gained_rate": 0.24375,
+              "lost_rate": 0.14125,
+              "rate": 0.1025
+            }
+          }
+        }
+      },
+      {
+        "attempts_per_method": 800,
+        "flagged": {
+          "full": 6,
+          "fast": 0,
+          "random": 1,
+          "ink": 4,
+          "shuffled": 0,
+          "map": 27
+        },
+        "flagged_hits": {
+          "full": 3,
+          "fast": 0,
+          "random": 1,
+          "ink": 1,
+          "shuffled": 0,
+          "map": 23
+        },
+        "raw": {
+          "right": {
+            "full": 312,
+            "fast": 384,
+            "random": 523,
+            "ink": 386,
+            "shuffled": 388,
+            "map": 445
+          },
+          "gains": {
+            "full": {
+              "gained": 225,
+              "lost": 92,
+              "net": 133,
+              "gained_rate": 0.28125,
+              "lost_rate": 0.115,
+              "rate": 0.16625
+            },
+            "fast": {
+              "gained": 177,
+              "lost": 116,
+              "net": 61,
+              "gained_rate": 0.22125,
+              "lost_rate": 0.145,
+              "rate": 0.07625
+            },
+            "random": {
+              "gained": 113,
+              "lost": 191,
+              "net": -78,
+              "gained_rate": 0.14125,
+              "lost_rate": 0.23875,
+              "rate": -0.0975
+            },
+            "ink": {
+              "gained": 176,
+              "lost": 117,
+              "net": 59,
+              "gained_rate": 0.22,
+              "lost_rate": 0.14625,
+              "rate": 0.07375
+            },
+            "shuffled": {
+              "gained": 179,
+              "lost": 122,
+              "net": 57,
+              "gained_rate": 0.22375,
+              "lost_rate": 0.1525,
+              "rate": 0.07125
+            }
+          }
+        },
+        "clean": {
+          "right": {
+            "full": 309,
+            "fast": 384,
+            "random": 522,
+            "ink": 385,
+            "shuffled": 388,
+            "map": 422
+          },
+          "gains": {
+            "full": {
+              "gained": 218,
+              "lost": 105,
+              "net": 113,
+              "gained_rate": 0.2725,
+              "lost_rate": 0.13125,
+              "rate": 0.14125
+            },
+            "fast": {
+              "gained": 169,
+              "lost": 131,
+              "net": 38,
+              "gained_rate": 0.21125,
+              "lost_rate": 0.16375,
+              "rate": 0.0475
+            },
+            "random": {
+              "gained": 108,
+              "lost": 208,
+              "net": -100,
+              "gained_rate": 0.135,
+              "lost_rate": 0.26,
+              "rate": -0.125
+            },
+            "ink": {
+              "gained": 169,
+              "lost": 132,
+              "net": 37,
+              "gained_rate": 0.21125,
+              "lost_rate": 0.165,
+              "rate": 0.04625
+            },
+            "shuffled": {
+              "gained": 175,
+              "lost": 141,
+              "net": 34,
+              "gained_rate": 0.21875,
+              "lost_rate": 0.17625,
+              "rate": 0.0425
+            }
+          }
+        }
+      },
+      {
+        "attempts_per_method": 800,
+        "flagged": {
+          "full": 5,
+          "fast": 0,
+          "random": 0,
+          "ink": 7,
+          "shuffled": 0,
+          "map": 28
+        },
+        "flagged_hits": {
+          "full": 5,
+          "fast": 0,
+          "random": 0,
+          "ink": 4,
+          "shuffled": 0,
+          "map": 20
+        },
+        "raw": {
+          "right": {
+            "full": 279,
+            "fast": 384,
+            "random": 413,
+            "ink": 352,
+            "shuffled": 360,
+            "map": 488
+          },
+          "gains": {
+            "full": {
+              "gained": 271,
+              "lost": 62,
+              "net": 209,
+              "gained_rate": 0.33875,
+              "lost_rate": 0.0775,
+              "rate": 0.26125
+            },
+            "fast": {
+              "gained": 193,
+              "lost": 89,
+              "net": 104,
+              "gained_rate": 0.24125,
+              "lost_rate": 0.11125,
+              "rate": 0.13
+            },
+            "random": {
+              "gained": 188,
+              "lost": 113,
+              "net": 75,
+              "gained_rate": 0.235,
+              "lost_rate": 0.14125,
+              "rate": 0.09375
+            },
+            "ink": {
+              "gained": 204,
+              "lost": 68,
+              "net": 136,
+              "gained_rate": 0.255,
+              "lost_rate": 0.085,
+              "rate": 0.17
+            },
+            "shuffled": {
+              "gained": 229,
+              "lost": 101,
+              "net": 128,
+              "gained_rate": 0.28625,
+              "lost_rate": 0.12625,
+              "rate": 0.16
+            }
+          }
+        },
+        "clean": {
+          "right": {
+            "full": 274,
+            "fast": 384,
+            "random": 413,
+            "ink": 348,
+            "shuffled": 360,
+            "map": 468
+          },
+          "gains": {
+            "full": {
+              "gained": 263,
+              "lost": 69,
+              "net": 194,
+              "gained_rate": 0.32875,
+              "lost_rate": 0.08625,
+              "rate": 0.2425
+            },
+            "fast": {
+              "gained": 186,
+              "lost": 102,
+              "net": 84,
+              "gained_rate": 0.2325,
+              "lost_rate": 0.1275,
+              "rate": 0.105
+            },
+            "random": {
+              "gained": 176,
+              "lost": 121,
+              "net": 55,
+              "gained_rate": 0.22,
+              "lost_rate": 0.15125,
+              "rate": 0.06875
+            },
+            "ink": {
+              "gained": 202,
+              "lost": 82,
+              "net": 120,
+              "gained_rate": 0.2525,
+              "lost_rate": 0.1025,
+              "rate": 0.15
+            },
+            "shuffled": {
+              "gained": 217,
+              "lost": 109,
+              "net": 108,
+              "gained_rate": 0.27125,
+              "lost_rate": 0.13625,
+              "rate": 0.135
+            }
+          }
+        }
+      },
+      {
+        "attempts_per_method": 800,
+        "flagged": {
+          "full": 5,
+          "fast": 0,
+          "random": 1,
+          "ink": 6,
+          "shuffled": 0,
+          "map": 30
+        },
+        "flagged_hits": {
+          "full": 1,
+          "fast": 0,
+          "random": 0,
+          "ink": 2,
+          "shuffled": 0,
+          "map": 24
+        },
+        "raw": {
+          "right": {
+            "full": 320,
+            "fast": 393,
+            "random": 420,
+            "ink": 385,
+            "shuffled": 351,
+            "map": 474
+          },
+          "gains": {
+            "full": {
+              "gained": 221,
+              "lost": 67,
+              "net": 154,
+              "gained_rate": 0.27625,
+              "lost_rate": 0.08375,
+              "rate": 0.1925
+            },
+            "fast": {
+              "gained": 170,
+              "lost": 89,
+              "net": 81,
+              "gained_rate": 0.2125,
+              "lost_rate": 0.11125,
+              "rate": 0.10125
+            },
+            "random": {
+              "gained": 171,
+              "lost": 117,
+              "net": 54,
+              "gained_rate": 0.21375,
+              "lost_rate": 0.14625,
+              "rate": 0.0675
+            },
+            "ink": {
+              "gained": 183,
+              "lost": 94,
+              "net": 89,
+              "gained_rate": 0.22875,
+              "lost_rate": 0.1175,
+              "rate": 0.11125
+            },
+            "shuffled": {
+              "gained": 217,
+              "lost": 94,
+              "net": 123,
+              "gained_rate": 0.27125,
+              "lost_rate": 0.1175,
+              "rate": 0.15375
+            }
+          }
+        },
+        "clean": {
+          "right": {
+            "full": 319,
+            "fast": 393,
+            "random": 420,
+            "ink": 383,
+            "shuffled": 351,
+            "map": 450
+          },
+          "gains": {
+            "full": {
+              "gained": 211,
+              "lost": 80,
+              "net": 131,
+              "gained_rate": 0.26375,
+              "lost_rate": 0.1,
+              "rate": 0.16375
+            },
+            "fast": {
+              "gained": 161,
+              "lost": 104,
+              "net": 57,
+              "gained_rate": 0.20125,
+              "lost_rate": 0.13,
+              "rate": 0.07125
+            },
+            "random": {
+              "gained": 164,
+              "lost": 134,
+              "net": 30,
+              "gained_rate": 0.205,
+              "lost_rate": 0.1675,
+              "rate": 0.0375
+            },
+            "ink": {
+              "gained": 178,
+              "lost": 111,
+              "net": 67,
+              "gained_rate": 0.2225,
+              "lost_rate": 0.13875,
+              "rate": 0.08375
+            },
+            "shuffled": {
+              "gained": 208,
+              "lost": 109,
+              "net": 99,
+              "gained_rate": 0.26,
+              "lost_rate": 0.13625,
+              "rate": 0.12375
+            }
+          }
+        }
+      },
+      {
+        "attempts_per_method": 800,
+        "flagged": {
+          "full": 3,
+          "fast": 0,
+          "random": 3,
+          "ink": 13,
+          "shuffled": 0,
+          "map": 32
+        },
+        "flagged_hits": {
+          "full": 0,
+          "fast": 0,
+          "random": 3,
+          "ink": 10,
+          "shuffled": 0,
+          "map": 26
+        },
+        "raw": {
+          "right": {
+            "full": 308,
+            "fast": 377,
+            "random": 413,
+            "ink": 370,
+            "shuffled": 365,
+            "map": 452
+          },
+          "gains": {
+            "full": {
+              "gained": 240,
+              "lost": 96,
+              "net": 144,
+              "gained_rate": 0.3,
+              "lost_rate": 0.12,
+              "rate": 0.18
+            },
+            "fast": {
+              "gained": 173,
+              "lost": 98,
+              "net": 75,
+              "gained_rate": 0.21625,
+              "lost_rate": 0.1225,
+              "rate": 0.09375
+            },
+            "random": {
+              "gained": 161,
+              "lost": 122,
+              "net": 39,
+              "gained_rate": 0.20125,
+              "lost_rate": 0.1525,
+              "rate": 0.04875
+            },
+            "ink": {
+              "gained": 163,
+              "lost": 81,
+              "net": 82,
+              "gained_rate": 0.20375,
+              "lost_rate": 0.10125,
+              "rate": 0.1025
+            },
+            "shuffled": {
+              "gained": 192,
+              "lost": 105,
+              "net": 87,
+              "gained_rate": 0.24,
+              "lost_rate": 0.13125,
+              "rate": 0.10875
+            }
+          }
+        },
+        "clean": {
+          "right": {
+            "full": 308,
+            "fast": 377,
+            "random": 410,
+            "ink": 360,
+            "shuffled": 365,
+            "map": 426
+          },
+          "gains": {
+            "full": {
+              "gained": 231,
+              "lost": 113,
+              "net": 118,
+              "gained_rate": 0.28875,
+              "lost_rate": 0.14125,
+              "rate": 0.1475
+            },
+            "fast": {
+              "gained": 165,
+              "lost": 116,
+              "net": 49,
+              "gained_rate": 0.20625,
+              "lost_rate": 0.145,
+              "rate": 0.06125
+            },
+            "random": {
+              "gained": 155,
+              "lost": 139,
+              "net": 16,
+              "gained_rate": 0.19375,
+              "lost_rate": 0.17375,
+              "rate": 0.02
+            },
+            "ink": {
+              "gained": 155,
+              "lost": 89,
+              "net": 66,
+              "gained_rate": 0.19375,
+              "lost_rate": 0.11125,
+              "rate": 0.0825
+            },
+            "shuffled": {
+              "gained": 183,
+              "lost": 122,
+              "net": 61,
+              "gained_rate": 0.22875,
+              "lost_rate": 0.1525,
+              "rate": 0.07625
+            }
+          }
+        }
+      },
+      {
+        "attempts_per_method": 800,
+        "flagged": {
+          "full": 10,
+          "fast": 0,
+          "random": 0,
+          "ink": 3,
+          "shuffled": 0,
+          "map": 35
+        },
+        "flagged_hits": {
+          "full": 2,
+          "fast": 0,
+          "random": 0,
+          "ink": 0,
+          "shuffled": 0,
+          "map": 22
+        },
+        "raw": {
+          "right": {
+            "full": 294,
+            "fast": 368,
+            "random": 351,
+            "ink": 373,
+            "shuffled": 408,
+            "map": 452
+          },
+          "gains": {
+            "full": {
+              "gained": 230,
+              "lost": 72,
+              "net": 158,
+              "gained_rate": 0.2875,
+              "lost_rate": 0.09,
+              "rate": 0.1975
+            },
+            "fast": {
+              "gained": 179,
+              "lost": 95,
+              "net": 84,
+              "gained_rate": 0.22375,
+              "lost_rate": 0.11875,
+              "rate": 0.105
+            },
+            "random": {
+              "gained": 196,
+              "lost": 95,
+              "net": 101,
+              "gained_rate": 0.245,
+              "lost_rate": 0.11875,
+              "rate": 0.12625
+            },
+            "ink": {
+              "gained": 177,
+              "lost": 98,
+              "net": 79,
+              "gained_rate": 0.22125,
+              "lost_rate": 0.1225,
+              "rate": 0.09875
+            },
+            "shuffled": {
+              "gained": 164,
+              "lost": 120,
+              "net": 44,
+              "gained_rate": 0.205,
+              "lost_rate": 0.15,
+              "rate": 0.055
+            }
+          }
+        },
+        "clean": {
+          "right": {
+            "full": 292,
+            "fast": 368,
+            "random": 351,
+            "ink": 373,
+            "shuffled": 408,
+            "map": 430
+          },
+          "gains": {
+            "full": {
+              "gained": 220,
+              "lost": 82,
+              "net": 138,
+              "gained_rate": 0.275,
+              "lost_rate": 0.1025,
+              "rate": 0.1725
+            },
+            "fast": {
+              "gained": 168,
+              "lost": 106,
+              "net": 62,
+              "gained_rate": 0.21,
+              "lost_rate": 0.1325,
+              "rate": 0.0775
+            },
+            "random": {
+              "gained": 185,
+              "lost": 106,
+              "net": 79,
+              "gained_rate": 0.23125,
+              "lost_rate": 0.1325,
+              "rate": 0.09875
+            },
+            "ink": {
+              "gained": 170,
+              "lost": 113,
+              "net": 57,
+              "gained_rate": 0.2125,
+              "lost_rate": 0.14125,
+              "rate": 0.07125
+            },
+            "shuffled": {
+              "gained": 150,
+              "lost": 128,
+              "net": 22,
+              "gained_rate": 0.1875,
+              "lost_rate": 0.16,
+              "rate": 0.0275
+            }
+          }
+        }
+      },
+      {
+        "attempts_per_method": 800,
+        "flagged": {
+          "full": 6,
+          "fast": 0,
+          "random": 1,
+          "ink": 7,
+          "shuffled": 0,
+          "map": 53
+        },
+        "flagged_hits": {
+          "full": 0,
+          "fast": 0,
+          "random": 0,
+          "ink": 4,
+          "shuffled": 0,
+          "map": 34
+        },
+        "raw": {
+          "right": {
+            "full": 297,
+            "fast": 374,
+            "random": 382,
+            "ink": 399,
+            "shuffled": 362,
+            "map": 462
+          },
+          "gains": {
+            "full": {
+              "gained": 238,
+              "lost": 73,
+              "net": 165,
+              "gained_rate": 0.2975,
+              "lost_rate": 0.09125,
+              "rate": 0.20625
+            },
+            "fast": {
+              "gained": 191,
+              "lost": 103,
+              "net": 88,
+              "gained_rate": 0.23875,
+              "lost_rate": 0.12875,
+              "rate": 0.11
+            },
+            "random": {
+              "gained": 192,
+              "lost": 112,
+              "net": 80,
+              "gained_rate": 0.24,
+              "lost_rate": 0.14,
+              "rate": 0.1
+            },
+            "ink": {
+              "gained": 165,
+              "lost": 102,
+              "net": 63,
+              "gained_rate": 0.20625,
+              "lost_rate": 0.1275,
+              "rate": 0.07875
+            },
+            "shuffled": {
+              "gained": 207,
+              "lost": 107,
+              "net": 100,
+              "gained_rate": 0.25875,
+              "lost_rate": 0.13375,
+              "rate": 0.125
+            }
+          }
+        },
+        "clean": {
+          "right": {
+            "full": 297,
+            "fast": 374,
+            "random": 382,
+            "ink": 395,
+            "shuffled": 362,
+            "map": 428
+          },
+          "gains": {
+            "full": {
+              "gained": 219,
+              "lost": 88,
+              "net": 131,
+              "gained_rate": 0.27375,
+              "lost_rate": 0.11,
+              "rate": 0.16375
+            },
+            "fast": {
+              "gained": 176,
+              "lost": 122,
+              "net": 54,
+              "gained_rate": 0.22,
+              "lost_rate": 0.1525,
+              "rate": 0.0675
+            },
+            "random": {
+              "gained": 177,
+              "lost": 131,
+              "net": 46,
+              "gained_rate": 0.22125,
+              "lost_rate": 0.16375,
+              "rate": 0.0575
+            },
+            "ink": {
+              "gained": 152,
+              "lost": 119,
+              "net": 33,
+              "gained_rate": 0.19,
+              "lost_rate": 0.14875,
+              "rate": 0.04125
+            },
+            "shuffled": {
+              "gained": 192,
+              "lost": 126,
+              "net": 66,
+              "gained_rate": 0.24,
+              "lost_rate": 0.1575,
+              "rate": 0.0825
+            }
+          }
+        }
+      },
+      {
+        "attempts_per_method": 800,
+        "flagged": {
+          "full": 7,
+          "fast": 0,
+          "random": 8,
+          "ink": 3,
+          "shuffled": 3,
+          "map": 35
+        },
+        "flagged_hits": {
+          "full": 4,
+          "fast": 0,
+          "random": 8,
+          "ink": 1,
+          "shuffled": 1,
+          "map": 21
+        },
+        "raw": {
+          "right": {
+            "full": 304,
+            "fast": 409,
+            "random": 493,
+            "ink": 409,
+            "shuffled": 377,
+            "map": 476
+          },
+          "gains": {
+            "full": {
+              "gained": 255,
+              "lost": 83,
+              "net": 172,
+              "gained_rate": 0.31875,
+              "lost_rate": 0.10375,
+              "rate": 0.215
+            },
+            "fast": {
+              "gained": 178,
+              "lost": 111,
+              "net": 67,
+              "gained_rate": 0.2225,
+              "lost_rate": 0.13875,
+              "rate": 0.08375
+            },
+            "random": {
+              "gained": 132,
+              "lost": 149,
+              "net": -17,
+              "gained_rate": 0.165,
+              "lost_rate": 0.18625,
+              "rate": -0.02125
+            },
+            "ink": {
+              "gained": 176,
+              "lost": 109,
+              "net": 67,
+              "gained_rate": 0.22,
+              "lost_rate": 0.13625,
+              "rate": 0.08375
+            },
+            "shuffled": {
+              "gained": 200,
+              "lost": 101,
+              "net": 99,
+              "gained_rate": 0.25,
+              "lost_rate": 0.12625,
+              "rate": 0.12375
+            }
+          }
+        },
+        "clean": {
+          "right": {
+            "full": 300,
+            "fast": 409,
+            "random": 485,
+            "ink": 408,
+            "shuffled": 376,
+            "map": 455
+          },
+          "gains": {
+            "full": {
+              "gained": 248,
+              "lost": 93,
+              "net": 155,
+              "gained_rate": 0.31,
+              "lost_rate": 0.11625,
+              "rate": 0.19375
+            },
+            "fast": {
+              "gained": 172,
+              "lost": 126,
+              "net": 46,
+              "gained_rate": 0.215,
+              "lost_rate": 0.1575,
+              "rate": 0.0575
+            },
+            "random": {
+              "gained": 134,
+              "lost": 164,
+              "net": -30,
+              "gained_rate": 0.1675,
+              "lost_rate": 0.205,
+              "rate": -0.0375
+            },
+            "ink": {
+              "gained": 168,
+              "lost": 121,
+              "net": 47,
+              "gained_rate": 0.21,
+              "lost_rate": 0.15125,
+              "rate": 0.05875
+            },
+            "shuffled": {
+              "gained": 192,
+              "lost": 113,
+              "net": 79,
+              "gained_rate": 0.24,
+              "lost_rate": 0.14125,
+              "rate": 0.09875
+            }
+          }
+        }
+      },
+      {
+        "attempts_per_method": 800,
+        "flagged": {
+          "full": 3,
+          "fast": 0,
+          "random": 2,
+          "ink": 10,
+          "shuffled": 1,
+          "map": 67
+        },
+        "flagged_hits": {
+          "full": 2,
+          "fast": 0,
+          "random": 2,
+          "ink": 4,
+          "shuffled": 1,
+          "map": 45
+        },
+        "raw": {
+          "right": {
+            "full": 310,
+            "fast": 376,
+            "random": 421,
+            "ink": 404,
+            "shuffled": 364,
+            "map": 444
+          },
+          "gains": {
+            "full": {
+              "gained": 229,
+              "lost": 95,
+              "net": 134,
+              "gained_rate": 0.28625,
+              "lost_rate": 0.11875,
+              "rate": 0.1675
+            },
+            "fast": {
+              "gained": 183,
+              "lost": 115,
+              "net": 68,
+              "gained_rate": 0.22875,
+              "lost_rate": 0.14375,
+              "rate": 0.085
+            },
+            "random": {
+              "gained": 153,
+              "lost": 130,
+              "net": 23,
+              "gained_rate": 0.19125,
+              "lost_rate": 0.1625,
+              "rate": 0.02875
+            },
+            "ink": {
+              "gained": 164,
+              "lost": 124,
+              "net": 40,
+              "gained_rate": 0.205,
+              "lost_rate": 0.155,
+              "rate": 0.05
+            },
+            "shuffled": {
+              "gained": 191,
+              "lost": 111,
+              "net": 80,
+              "gained_rate": 0.23875,
+              "lost_rate": 0.13875,
+              "rate": 0.1
+            }
+          }
+        },
+        "clean": {
+          "right": {
+            "full": 308,
+            "fast": 376,
+            "random": 419,
+            "ink": 400,
+            "shuffled": 363,
+            "map": 399
+          },
+          "gains": {
+            "full": {
+              "gained": 202,
+              "lost": 111,
+              "net": 91,
+              "gained_rate": 0.2525,
+              "lost_rate": 0.13875,
+              "rate": 0.11375
+            },
+            "fast": {
+              "gained": 163,
+              "lost": 140,
+              "net": 23,
+              "gained_rate": 0.20375,
+              "lost_rate": 0.175,
+              "rate": 0.02875
+            },
+            "random": {
+              "gained": 139,
+              "lost": 159,
+              "net": -20,
+              "gained_rate": 0.17375,
+              "lost_rate": 0.19875,
+              "rate": -0.025
+            },
+            "ink": {
+              "gained": 144,
+              "lost": 145,
+              "net": -1,
+              "gained_rate": 0.18,
+              "lost_rate": 0.18125,
+              "rate": -0.00125
+            },
+            "shuffled": {
+              "gained": 169,
+              "lost": 133,
+              "net": 36,
+              "gained_rate": 0.21125,
+              "lost_rate": 0.16625,
+              "rate": 0.045
+            }
+          }
+        }
+      },
+      {
+        "attempts_per_method": 800,
+        "flagged": {
+          "full": 7,
+          "fast": 0,
+          "random": 6,
+          "ink": 6,
+          "shuffled": 0,
+          "map": 43
+        },
+        "flagged_hits": {
+          "full": 2,
+          "fast": 0,
+          "random": 3,
+          "ink": 3,
+          "shuffled": 0,
+          "map": 30
+        },
+        "raw": {
+          "right": {
+            "full": 293,
+            "fast": 361,
+            "random": 457,
+            "ink": 407,
+            "shuffled": 362,
+            "map": 430
+          },
+          "gains": {
+            "full": {
+              "gained": 212,
+              "lost": 75,
+              "net": 137,
+              "gained_rate": 0.265,
+              "lost_rate": 0.09375,
+              "rate": 0.17125
+            },
+            "fast": {
+              "gained": 160,
+              "lost": 91,
+              "net": 69,
+              "gained_rate": 0.2,
+              "lost_rate": 0.11375,
+              "rate": 0.08625
+            },
+            "random": {
+              "gained": 128,
+              "lost": 155,
+              "net": -27,
+              "gained_rate": 0.16,
+              "lost_rate": 0.19375,
+              "rate": -0.03375
+            },
+            "ink": {
+              "gained": 151,
+              "lost": 128,
+              "net": 23,
+              "gained_rate": 0.18875,
+              "lost_rate": 0.16,
+              "rate": 0.02875
+            },
+            "shuffled": {
+              "gained": 162,
+              "lost": 94,
+              "net": 68,
+              "gained_rate": 0.2025,
+              "lost_rate": 0.1175,
+              "rate": 0.085
+            }
+          }
+        },
+        "clean": {
+          "right": {
+            "full": 291,
+            "fast": 361,
+            "random": 454,
+            "ink": 404,
+            "shuffled": 362,
+            "map": 400
+          },
+          "gains": {
+            "full": {
+              "gained": 197,
+              "lost": 88,
+              "net": 109,
+              "gained_rate": 0.24625,
+              "lost_rate": 0.11,
+              "rate": 0.13625
+            },
+            "fast": {
+              "gained": 147,
+              "lost": 108,
+              "net": 39,
+              "gained_rate": 0.18375,
+              "lost_rate": 0.135,
+              "rate": 0.04875
+            },
+            "random": {
+              "gained": 121,
+              "lost": 175,
+              "net": -54,
+              "gained_rate": 0.15125,
+              "lost_rate": 0.21875,
+              "rate": -0.0675
+            },
+            "ink": {
+              "gained": 139,
+              "lost": 143,
+              "net": -4,
+              "gained_rate": 0.17375,
+              "lost_rate": 0.17875,
+              "rate": -0.005
+            },
+            "shuffled": {
+              "gained": 152,
+              "lost": 114,
+              "net": 38,
+              "gained_rate": 0.19,
+              "lost_rate": 0.1425,
+              "rate": 0.0475
+            }
+          }
+        }
+      },
+      {
+        "attempts_per_method": 800,
+        "flagged": {
+          "full": 5,
+          "fast": 0,
+          "random": 0,
+          "ink": 4,
+          "shuffled": 1,
+          "map": 31
+        },
+        "flagged_hits": {
+          "full": 5,
+          "fast": 0,
+          "random": 0,
+          "ink": 3,
+          "shuffled": 1,
+          "map": 24
+        },
+        "raw": {
+          "right": {
+            "full": 306,
+            "fast": 402,
+            "random": 421,
+            "ink": 385,
+            "shuffled": 378,
+            "map": 465
+          },
+          "gains": {
+            "full": {
+              "gained": 246,
+              "lost": 87,
+              "net": 159,
+              "gained_rate": 0.3075,
+              "lost_rate": 0.10875,
+              "rate": 0.19875
+            },
+            "fast": {
+              "gained": 165,
+              "lost": 102,
+              "net": 63,
+              "gained_rate": 0.20625,
+              "lost_rate": 0.1275,
+              "rate": 0.07875
+            },
+            "random": {
+              "gained": 159,
+              "lost": 115,
+              "net": 44,
+              "gained_rate": 0.19875,
+              "lost_rate": 0.14375,
+              "rate": 0.055
+            },
+            "ink": {
+              "gained": 179,
+              "lost": 99,
+              "net": 80,
+              "gained_rate": 0.22375,
+              "lost_rate": 0.12375,
+              "rate": 0.1
+            },
+            "shuffled": {
+              "gained": 195,
+              "lost": 108,
+              "net": 87,
+              "gained_rate": 0.24375,
+              "lost_rate": 0.135,
+              "rate": 0.10875
+            }
+          }
+        },
+        "clean": {
+          "right": {
+            "full": 301,
+            "fast": 402,
+            "random": 421,
+            "ink": 382,
+            "shuffled": 377,
+            "map": 441
+          },
+          "gains": {
+            "full": {
+              "gained": 235,
+              "lost": 95,
+              "net": 140,
+              "gained_rate": 0.29375,
+              "lost_rate": 0.11875,
+              "rate": 0.175
+            },
+            "fast": {
+              "gained": 156,
+              "lost": 117,
+              "net": 39,
+              "gained_rate": 0.195,
+              "lost_rate": 0.14625,
+              "rate": 0.04875
+            },
+            "random": {
+              "gained": 149,
+              "lost": 129,
+              "net": 20,
+              "gained_rate": 0.18625,
+              "lost_rate": 0.16125,
+              "rate": 0.025
+            },
+            "ink": {
+              "gained": 174,
+              "lost": 115,
+              "net": 59,
+              "gained_rate": 0.2175,
+              "lost_rate": 0.14375,
+              "rate": 0.07375
+            },
+            "shuffled": {
+              "gained": 186,
+              "lost": 122,
+              "net": 64,
+              "gained_rate": 0.2325,
+              "lost_rate": 0.1525,
+              "rate": 0.08
+            }
+          }
+        }
+      }
+    ],
+    "by_animal": {
+      "bird": {
+        "attempts_per_method": 1280,
+        "flagged": {
+          "full": 6,
+          "fast": 0,
+          "random": 0,
+          "ink": 2,
+          "shuffled": 0,
+          "map": 11
+        },
+        "flagged_hits": {
+          "full": 2,
+          "fast": 0,
+          "random": 0,
+          "ink": 1,
+          "shuffled": 0,
+          "map": 7
+        },
+        "raw": {
+          "right": {
+            "full": 234,
+            "fast": 298,
+            "random": 338,
+            "ink": 319,
+            "shuffled": 281,
+            "map": 475
+          },
+          "gains": {
+            "full": {
+              "gained": 385,
+              "lost": 144,
+              "net": 241,
+              "gained_rate": 0.30078125,
+              "lost_rate": 0.1125,
+              "rate": 0.18828125
+            },
+            "fast": {
+              "gained": 359,
+              "lost": 182,
+              "net": 177,
+              "gained_rate": 0.28046875,
+              "lost_rate": 0.1421875,
+              "rate": 0.13828125
+            },
+            "random": {
+              "gained": 348,
+              "lost": 211,
+              "net": 137,
+              "gained_rate": 0.271875,
+              "lost_rate": 0.16484375,
+              "rate": 0.10703125
+            },
+            "ink": {
+              "gained": 323,
+              "lost": 167,
+              "net": 156,
+              "gained_rate": 0.25234375,
+              "lost_rate": 0.13046875,
+              "rate": 0.121875
+            },
+            "shuffled": {
+              "gained": 373,
+              "lost": 179,
+              "net": 194,
+              "gained_rate": 0.29140625,
+              "lost_rate": 0.13984375,
+              "rate": 0.1515625
+            }
+          }
+        },
+        "clean": {
+          "right": {
+            "full": 232,
+            "fast": 298,
+            "random": 338,
+            "ink": 318,
+            "shuffled": 281,
+            "map": 468
+          },
+          "gains": {
+            "full": {
+              "gained": 381,
+              "lost": 145,
+              "net": 236,
+              "gained_rate": 0.29765625,
+              "lost_rate": 0.11328125,
+              "rate": 0.184375
+            },
+            "fast": {
+              "gained": 352,
+              "lost": 182,
+              "net": 170,
+              "gained_rate": 0.275,
+              "lost_rate": 0.1421875,
+              "rate": 0.1328125
+            },
+            "random": {
+              "gained": 341,
+              "lost": 211,
+              "net": 130,
+              "gained_rate": 0.26640625,
+              "lost_rate": 0.16484375,
+              "rate": 0.1015625
+            },
+            "ink": {
+              "gained": 320,
+              "lost": 170,
+              "net": 150,
+              "gained_rate": 0.25,
+              "lost_rate": 0.1328125,
+              "rate": 0.1171875
+            },
+            "shuffled": {
+              "gained": 367,
+              "lost": 180,
+              "net": 187,
+              "gained_rate": 0.28671875,
+              "lost_rate": 0.140625,
+              "rate": 0.14609375
+            }
+          }
+        }
+      },
+      "cat": {
+        "attempts_per_method": 1280,
+        "flagged": {
+          "full": 7,
+          "fast": 0,
+          "random": 1,
+          "ink": 32,
+          "shuffled": 0,
+          "map": 128
+        },
+        "flagged_hits": {
+          "full": 0,
+          "fast": 0,
+          "random": 0,
+          "ink": 17,
+          "shuffled": 0,
+          "map": 69
+        },
+        "raw": {
+          "right": {
+            "full": 382,
+            "fast": 551,
+            "random": 560,
+            "ink": 667,
+            "shuffled": 458,
+            "map": 693
+          },
+          "gains": {
+            "full": {
+              "gained": 472,
+              "lost": 161,
+              "net": 311,
+              "gained_rate": 0.36875,
+              "lost_rate": 0.12578125,
+              "rate": 0.24296875
+            },
+            "fast": {
+              "gained": 353,
+              "lost": 211,
+              "net": 142,
+              "gained_rate": 0.27578125,
+              "lost_rate": 0.16484375,
+              "rate": 0.1109375
+            },
+            "random": {
+              "gained": 371,
+              "lost": 238,
+              "net": 133,
+              "gained_rate": 0.28984375,
+              "lost_rate": 0.1859375,
+              "rate": 0.10390625
+            },
+            "ink": {
+              "gained": 286,
+              "lost": 260,
+              "net": 26,
+              "gained_rate": 0.2234375,
+              "lost_rate": 0.203125,
+              "rate": 0.0203125
+            },
+            "shuffled": {
+              "gained": 437,
+              "lost": 202,
+              "net": 235,
+              "gained_rate": 0.34140625,
+              "lost_rate": 0.1578125,
+              "rate": 0.18359375
+            }
+          }
+        },
+        "clean": {
+          "right": {
+            "full": 382,
+            "fast": 551,
+            "random": 560,
+            "ink": 650,
+            "shuffled": 458,
+            "map": 624
+          },
+          "gains": {
+            "full": {
+              "gained": 419,
+              "lost": 177,
+              "net": 242,
+              "gained_rate": 0.32734375,
+              "lost_rate": 0.13828125,
+              "rate": 0.1890625
+            },
+            "fast": {
+              "gained": 324,
+              "lost": 251,
+              "net": 73,
+              "gained_rate": 0.253125,
+              "lost_rate": 0.19609375,
+              "rate": 0.05703125
+            },
+            "random": {
+              "gained": 334,
+              "lost": 270,
+              "net": 64,
+              "gained_rate": 0.2609375,
+              "lost_rate": 0.2109375,
+              "rate": 0.05
+            },
+            "ink": {
+              "gained": 259,
+              "lost": 285,
+              "net": -26,
+              "gained_rate": 0.20234375,
+              "lost_rate": 0.22265625,
+              "rate": -0.0203125
+            },
+            "shuffled": {
+              "gained": 388,
+              "lost": 222,
+              "net": 166,
+              "gained_rate": 0.303125,
+              "lost_rate": 0.1734375,
+              "rate": 0.1296875
+            }
+          }
+        }
+      },
+      "dog": {
+        "attempts_per_method": 1280,
+        "flagged": {
+          "full": 9,
+          "fast": 0,
+          "random": 3,
+          "ink": 23,
+          "shuffled": 0,
+          "map": 60
+        },
+        "flagged_hits": {
+          "full": 0,
+          "fast": 0,
+          "random": 0,
+          "ink": 6,
+          "shuffled": 0,
+          "map": 15
+        },
+        "raw": {
+          "right": {
+            "full": 161,
+            "fast": 189,
+            "random": 212,
+            "ink": 199,
+            "shuffled": 176,
+            "map": 277
+          },
+          "gains": {
+            "full": {
+              "gained": 230,
+              "lost": 114,
+              "net": 116,
+              "gained_rate": 0.1796875,
+              "lost_rate": 0.0890625,
+              "rate": 0.090625
+            },
+            "fast": {
+              "gained": 227,
+              "lost": 139,
+              "net": 88,
+              "gained_rate": 0.17734375,
+              "lost_rate": 0.10859375,
+              "rate": 0.06875
+            },
+            "random": {
+              "gained": 236,
+              "lost": 171,
+              "net": 65,
+              "gained_rate": 0.184375,
+              "lost_rate": 0.13359375,
+              "rate": 0.05078125
+            },
+            "ink": {
+              "gained": 218,
+              "lost": 140,
+              "net": 78,
+              "gained_rate": 0.1703125,
+              "lost_rate": 0.109375,
+              "rate": 0.0609375
+            },
+            "shuffled": {
+              "gained": 235,
+              "lost": 134,
+              "net": 101,
+              "gained_rate": 0.18359375,
+              "lost_rate": 0.1046875,
+              "rate": 0.07890625
+            }
+          }
+        },
+        "clean": {
+          "right": {
+            "full": 161,
+            "fast": 189,
+            "random": 212,
+            "ink": 193,
+            "shuffled": 176,
+            "map": 262
+          },
+          "gains": {
+            "full": {
+              "gained": 217,
+              "lost": 116,
+              "net": 101,
+              "gained_rate": 0.16953125,
+              "lost_rate": 0.090625,
+              "rate": 0.07890625
+            },
+            "fast": {
+              "gained": 215,
+              "lost": 142,
+              "net": 73,
+              "gained_rate": 0.16796875,
+              "lost_rate": 0.1109375,
+              "rate": 0.05703125
+            },
+            "random": {
+              "gained": 225,
+              "lost": 175,
+              "net": 50,
+              "gained_rate": 0.17578125,
+              "lost_rate": 0.13671875,
+              "rate": 0.0390625
+            },
+            "ink": {
+              "gained": 208,
+              "lost": 139,
+              "net": 69,
+              "gained_rate": 0.1625,
+              "lost_rate": 0.10859375,
+              "rate": 0.05390625
+            },
+            "shuffled": {
+              "gained": 221,
+              "lost": 135,
+              "net": 86,
+              "gained_rate": 0.17265625,
+              "lost_rate": 0.10546875,
+              "rate": 0.0671875
+            }
+          }
+        }
+      },
+      "frog": {
+        "attempts_per_method": 1280,
+        "flagged": {
+          "full": 2,
+          "fast": 0,
+          "random": 0,
+          "ink": 2,
+          "shuffled": 0,
+          "map": 10
+        },
+        "flagged_hits": {
+          "full": 1,
+          "fast": 0,
+          "random": 0,
+          "ink": 1,
+          "shuffled": 0,
+          "map": 2
+        },
+        "raw": {
+          "right": {
+            "full": 267,
+            "fast": 189,
+            "random": 221,
+            "ink": 374,
+            "shuffled": 292,
+            "map": 426
+          },
+          "gains": {
+            "full": {
+              "gained": 314,
+              "lost": 155,
+              "net": 159,
+              "gained_rate": 0.2453125,
+              "lost_rate": 0.12109375,
+              "rate": 0.12421875
+            },
+            "fast": {
+              "gained": 331,
+              "lost": 94,
+              "net": 237,
+              "gained_rate": 0.25859375,
+              "lost_rate": 0.0734375,
+              "rate": 0.18515625
+            },
+            "random": {
+              "gained": 322,
+              "lost": 117,
+              "net": 205,
+              "gained_rate": 0.2515625,
+              "lost_rate": 0.09140625,
+              "rate": 0.16015625
+            },
+            "ink": {
+              "gained": 269,
+              "lost": 217,
+              "net": 52,
+              "gained_rate": 0.21015625,
+              "lost_rate": 0.16953125,
+              "rate": 0.040625
+            },
+            "shuffled": {
+              "gained": 306,
+              "lost": 172,
+              "net": 134,
+              "gained_rate": 0.2390625,
+              "lost_rate": 0.134375,
+              "rate": 0.1046875
+            }
+          }
+        },
+        "clean": {
+          "right": {
+            "full": 266,
+            "fast": 189,
+            "random": 221,
+            "ink": 373,
+            "shuffled": 292,
+            "map": 424
+          },
+          "gains": {
+            "full": {
+              "gained": 312,
+              "lost": 154,
+              "net": 158,
+              "gained_rate": 0.24375,
+              "lost_rate": 0.1203125,
+              "rate": 0.1234375
+            },
+            "fast": {
+              "gained": 329,
+              "lost": 94,
+              "net": 235,
+              "gained_rate": 0.25703125,
+              "lost_rate": 0.0734375,
+              "rate": 0.18359375
+            },
+            "random": {
+              "gained": 320,
+              "lost": 117,
+              "net": 203,
+              "gained_rate": 0.25,
+              "lost_rate": 0.09140625,
+              "rate": 0.15859375
+            },
+            "ink": {
+              "gained": 267,
+              "lost": 216,
+              "net": 51,
+              "gained_rate": 0.20859375,
+              "lost_rate": 0.16875,
+              "rate": 0.03984375
+            },
+            "shuffled": {
+              "gained": 304,
+              "lost": 172,
+              "net": 132,
+              "gained_rate": 0.2375,
+              "lost_rate": 0.134375,
+              "rate": 0.103125
+            }
+          }
+        }
+      },
+      "horse": {
+        "attempts_per_method": 1280,
+        "flagged": {
+          "full": 47,
+          "fast": 0,
+          "random": 7,
+          "ink": 24,
+          "shuffled": 7,
+          "map": 240
+        },
+        "flagged_hits": {
+          "full": 22,
+          "fast": 0,
+          "random": 7,
+          "ink": 18,
+          "shuffled": 5,
+          "map": 224
+        },
+        "raw": {
+          "right": {
+            "full": 637,
+            "fast": 716,
+            "random": 867,
+            "ink": 720,
+            "shuffled": 731,
+            "map": 1077
+          },
+          "gains": {
+            "full": {
+              "gained": 537,
+              "lost": 97,
+              "net": 440,
+              "gained_rate": 0.41953125,
+              "lost_rate": 0.07578125,
+              "rate": 0.34375
+            },
+            "fast": {
+              "gained": 463,
+              "lost": 102,
+              "net": 361,
+              "gained_rate": 0.36171875,
+              "lost_rate": 0.0796875,
+              "rate": 0.28203125
+            },
+            "random": {
+              "gained": 339,
+              "lost": 129,
+              "net": 210,
+              "gained_rate": 0.26484375,
+              "lost_rate": 0.10078125,
+              "rate": 0.1640625
+            },
+            "ink": {
+              "gained": 441,
+              "lost": 84,
+              "net": 357,
+              "gained_rate": 0.34453125,
+              "lost_rate": 0.065625,
+              "rate": 0.27890625
+            },
+            "shuffled": {
+              "gained": 453,
+              "lost": 107,
+              "net": 346,
+              "gained_rate": 0.35390625,
+              "lost_rate": 0.08359375,
+              "rate": 0.2703125
+            }
+          }
+        },
+        "clean": {
+          "right": {
+            "full": 615,
+            "fast": 716,
+            "random": 860,
+            "ink": 702,
+            "shuffled": 726,
+            "map": 853
+          },
+          "gains": {
+            "full": {
+              "gained": 435,
+              "lost": 197,
+              "net": 238,
+              "gained_rate": 0.33984375,
+              "lost_rate": 0.15390625,
+              "rate": 0.1859375
+            },
+            "fast": {
+              "gained": 367,
+              "lost": 230,
+              "net": 137,
+              "gained_rate": 0.28671875,
+              "lost_rate": 0.1796875,
+              "rate": 0.10703125
+            },
+            "random": {
+              "gained": 268,
+              "lost": 275,
+              "net": -7,
+              "gained_rate": 0.209375,
+              "lost_rate": 0.21484375,
+              "rate": -0.00546875
+            },
+            "ink": {
+              "gained": 367,
+              "lost": 216,
+              "net": 151,
+              "gained_rate": 0.28671875,
+              "lost_rate": 0.16875,
+              "rate": 0.11796875
+            },
+            "shuffled": {
+              "gained": 362,
+              "lost": 235,
+              "net": 127,
+              "gained_rate": 0.2828125,
+              "lost_rate": 0.18359375,
+              "rate": 0.09921875
+            }
+          }
+        }
+      },
+      "elephant": {
+        "attempts_per_method": 1280,
+        "flagged": {
+          "full": 11,
+          "fast": 0,
+          "random": 3,
+          "ink": 5,
+          "shuffled": 0,
+          "map": 44
+        },
+        "flagged_hits": {
+          "full": 1,
+          "fast": 0,
+          "random": 2,
+          "ink": 0,
+          "shuffled": 0,
+          "map": 28
+        },
+        "raw": {
+          "right": {
+            "full": 322,
+            "fast": 409,
+            "random": 498,
+            "ink": 553,
+            "shuffled": 422,
+            "map": 646
+          },
+          "gains": {
+            "full": {
+              "gained": 463,
+              "lost": 139,
+              "net": 324,
+              "gained_rate": 0.36171875,
+              "lost_rate": 0.10859375,
+              "rate": 0.253125
+            },
+            "fast": {
+              "gained": 410,
+              "lost": 173,
+              "net": 237,
+              "gained_rate": 0.3203125,
+              "lost_rate": 0.13515625,
+              "rate": 0.18515625
+            },
+            "random": {
+              "gained": 372,
+              "lost": 224,
+              "net": 148,
+              "gained_rate": 0.290625,
+              "lost_rate": 0.175,
+              "rate": 0.115625
+            },
+            "ink": {
+              "gained": 315,
+              "lost": 222,
+              "net": 93,
+              "gained_rate": 0.24609375,
+              "lost_rate": 0.1734375,
+              "rate": 0.07265625
+            },
+            "shuffled": {
+              "gained": 429,
+              "lost": 205,
+              "net": 224,
+              "gained_rate": 0.33515625,
+              "lost_rate": 0.16015625,
+              "rate": 0.175
+            }
+          }
+        },
+        "clean": {
+          "right": {
+            "full": 321,
+            "fast": 409,
+            "random": 496,
+            "ink": 553,
+            "shuffled": 422,
+            "map": 618
+          },
+          "gains": {
+            "full": {
+              "gained": 441,
+              "lost": 144,
+              "net": 297,
+              "gained_rate": 0.34453125,
+              "lost_rate": 0.1125,
+              "rate": 0.23203125
+            },
+            "fast": {
+              "gained": 394,
+              "lost": 185,
+              "net": 209,
+              "gained_rate": 0.3078125,
+              "lost_rate": 0.14453125,
+              "rate": 0.16328125
+            },
+            "random": {
+              "gained": 356,
+              "lost": 234,
+              "net": 122,
+              "gained_rate": 0.278125,
+              "lost_rate": 0.1828125,
+              "rate": 0.0953125
+            },
+            "ink": {
+              "gained": 303,
+              "lost": 238,
+              "net": 65,
+              "gained_rate": 0.23671875,
+              "lost_rate": 0.1859375,
+              "rate": 0.05078125
+            },
+            "shuffled": {
+              "gained": 413,
+              "lost": 217,
+              "net": 196,
+              "gained_rate": 0.32265625,
+              "lost_rate": 0.16953125,
+              "rate": 0.153125
+            }
+          }
+        }
+      },
+      "fish": {
+        "attempts_per_method": 1280,
+        "flagged": {
+          "full": 3,
+          "fast": 0,
+          "random": 11,
+          "ink": 5,
+          "shuffled": 1,
+          "map": 56
+        },
+        "flagged_hits": {
+          "full": 3,
+          "fast": 0,
+          "random": 11,
+          "ink": 5,
+          "shuffled": 0,
+          "map": 54
+        },
+        "raw": {
+          "right": {
+            "full": 722,
+            "fast": 1128,
+            "random": 1107,
+            "ink": 935,
+            "shuffled": 1033,
+            "map": 1130
+          },
+          "gains": {
+            "full": {
+              "gained": 466,
+              "lost": 58,
+              "net": 408,
+              "gained_rate": 0.3640625,
+              "lost_rate": 0.0453125,
+              "rate": 0.31875
+            },
+            "fast": {
+              "gained": 122,
+              "lost": 120,
+              "net": 2,
+              "gained_rate": 0.0953125,
+              "lost_rate": 0.09375,
+              "rate": 0.0015625
+            },
+            "random": {
+              "gained": 144,
+              "lost": 121,
+              "net": 23,
+              "gained_rate": 0.1125,
+              "lost_rate": 0.09453125,
+              "rate": 0.01796875
+            },
+            "ink": {
+              "gained": 285,
+              "lost": 90,
+              "net": 195,
+              "gained_rate": 0.22265625,
+              "lost_rate": 0.0703125,
+              "rate": 0.15234375
+            },
+            "shuffled": {
+              "gained": 209,
+              "lost": 112,
+              "net": 97,
+              "gained_rate": 0.16328125,
+              "lost_rate": 0.0875,
+              "rate": 0.07578125
+            }
+          }
+        },
+        "clean": {
+          "right": {
+            "full": 719,
+            "fast": 1128,
+            "random": 1096,
+            "ink": 930,
+            "shuffled": 1033,
+            "map": 1076
+          },
+          "gains": {
+            "full": {
+              "gained": 448,
+              "lost": 91,
+              "net": 357,
+              "gained_rate": 0.35,
+              "lost_rate": 0.07109375,
+              "rate": 0.27890625
+            },
+            "fast": {
+              "gained": 118,
+              "lost": 170,
+              "net": -52,
+              "gained_rate": 0.0921875,
+              "lost_rate": 0.1328125,
+              "rate": -0.040625
+            },
+            "random": {
+              "gained": 145,
+              "lost": 165,
+              "net": -20,
+              "gained_rate": 0.11328125,
+              "lost_rate": 0.12890625,
+              "rate": -0.015625
+            },
+            "ink": {
+              "gained": 274,
+              "lost": 128,
+              "net": 146,
+              "gained_rate": 0.2140625,
+              "lost_rate": 0.1,
+              "rate": 0.1140625
+            },
+            "shuffled": {
+              "gained": 204,
+              "lost": 161,
+              "net": 43,
+              "gained_rate": 0.159375,
+              "lost_rate": 0.12578125,
+              "rate": 0.03359375
+            }
+          }
+        }
+      },
+      "giraffe": {
+        "attempts_per_method": 1280,
+        "flagged": {
+          "full": 4,
+          "fast": 0,
+          "random": 0,
+          "ink": 0,
+          "shuffled": 0,
+          "map": 38
+        },
+        "flagged_hits": {
+          "full": 4,
+          "fast": 0,
+          "random": 0,
+          "ink": 0,
+          "shuffled": 0,
+          "map": 38
+        },
+        "raw": {
+          "right": {
+            "full": 1082,
+            "fast": 1244,
+            "random": 1183,
+            "ink": 1189,
+            "shuffled": 1178,
+            "map": 1194
+          },
+          "gains": {
+            "full": {
+              "gained": 181,
+              "lost": 69,
+              "net": 112,
+              "gained_rate": 0.14140625,
+              "lost_rate": 0.05390625,
+              "rate": 0.0875
+            },
+            "fast": {
+              "gained": 29,
+              "lost": 79,
+              "net": -50,
+              "gained_rate": 0.02265625,
+              "lost_rate": 0.06171875,
+              "rate": -0.0390625
+            },
+            "random": {
+              "gained": 86,
+              "lost": 75,
+              "net": 11,
+              "gained_rate": 0.0671875,
+              "lost_rate": 0.05859375,
+              "rate": 0.00859375
+            },
+            "ink": {
+              "gained": 65,
+              "lost": 60,
+              "net": 5,
+              "gained_rate": 0.05078125,
+              "lost_rate": 0.046875,
+              "rate": 0.00390625
+            },
+            "shuffled": {
+              "gained": 85,
+              "lost": 69,
+              "net": 16,
+              "gained_rate": 0.06640625,
+              "lost_rate": 0.05390625,
+              "rate": 0.0125
+            }
+          }
+        },
+        "clean": {
+          "right": {
+            "full": 1078,
+            "fast": 1244,
+            "random": 1183,
+            "ink": 1189,
+            "shuffled": 1178,
+            "map": 1156
+          },
+          "gains": {
+            "full": {
+              "gained": 182,
+              "lost": 104,
+              "net": 78,
+              "gained_rate": 0.1421875,
+              "lost_rate": 0.08125,
+              "rate": 0.0609375
+            },
+            "fast": {
+              "gained": 29,
+              "lost": 117,
+              "net": -88,
+              "gained_rate": 0.02265625,
+              "lost_rate": 0.09140625,
+              "rate": -0.06875
+            },
+            "random": {
+              "gained": 82,
+              "lost": 109,
+              "net": -27,
+              "gained_rate": 0.0640625,
+              "lost_rate": 0.08515625,
+              "rate": -0.02109375
+            },
+            "ink": {
+              "gained": 64,
+              "lost": 97,
+              "net": -33,
+              "gained_rate": 0.05,
+              "lost_rate": 0.07578125,
+              "rate": -0.02578125
+            },
+            "shuffled": {
+              "gained": 84,
+              "lost": 106,
+              "net": -22,
+              "gained_rate": 0.065625,
+              "lost_rate": 0.0828125,
+              "rate": -0.0171875
+            }
+          }
+        }
+      },
+      "rabbit": {
+        "attempts_per_method": 1280,
+        "flagged": {
+          "full": 3,
+          "fast": 0,
+          "random": 0,
+          "ink": 1,
+          "shuffled": 0,
+          "map": 10
+        },
+        "flagged_hits": {
+          "full": 3,
+          "fast": 0,
+          "random": 0,
+          "ink": 0,
+          "shuffled": 0,
+          "map": 7
+        },
+        "raw": {
+          "right": {
+            "full": 550,
+            "fast": 783,
+            "random": 908,
+            "ink": 610,
+            "shuffled": 709,
+            "map": 648
+          },
+          "gains": {
+            "full": {
+              "gained": 319,
+              "lost": 221,
+              "net": 98,
+              "gained_rate": 0.24921875,
+              "lost_rate": 0.17265625,
+              "rate": 0.0765625
+            },
+            "fast": {
+              "gained": 201,
+              "lost": 336,
+              "net": -135,
+              "gained_rate": 0.15703125,
+              "lost_rate": 0.2625,
+              "rate": -0.10546875
+            },
+            "random": {
+              "gained": 177,
+              "lost": 437,
+              "net": -260,
+              "gained_rate": 0.13828125,
+              "lost_rate": 0.34140625,
+              "rate": -0.203125
+            },
+            "ink": {
+              "gained": 252,
+              "lost": 214,
+              "net": 38,
+              "gained_rate": 0.196875,
+              "lost_rate": 0.1671875,
+              "rate": 0.0296875
+            },
+            "shuffled": {
+              "gained": 242,
+              "lost": 303,
+              "net": -61,
+              "gained_rate": 0.1890625,
+              "lost_rate": 0.23671875,
+              "rate": -0.04765625
+            }
+          }
+        },
+        "clean": {
+          "right": {
+            "full": 547,
+            "fast": 783,
+            "random": 908,
+            "ink": 610,
+            "shuffled": 709,
+            "map": 641
+          },
+          "gains": {
+            "full": {
+              "gained": 318,
+              "lost": 224,
+              "net": 94,
+              "gained_rate": 0.2484375,
+              "lost_rate": 0.175,
+              "rate": 0.0734375
+            },
+            "fast": {
+              "gained": 198,
+              "lost": 340,
+              "net": -142,
+              "gained_rate": 0.1546875,
+              "lost_rate": 0.265625,
+              "rate": -0.1109375
+            },
+            "random": {
+              "gained": 176,
+              "lost": 443,
+              "net": -267,
+              "gained_rate": 0.1375,
+              "lost_rate": 0.34609375,
+              "rate": -0.20859375
+            },
+            "ink": {
+              "gained": 251,
+              "lost": 220,
+              "net": 31,
+              "gained_rate": 0.19609375,
+              "lost_rate": 0.171875,
+              "rate": 0.02421875
+            },
+            "shuffled": {
+              "gained": 241,
+              "lost": 309,
+              "net": -68,
+              "gained_rate": 0.18828125,
+              "lost_rate": 0.24140625,
+              "rate": -0.053125
+            }
+          }
+        }
+      },
+      "butterfly": {
+        "attempts_per_method": 1280,
+        "flagged": {
+          "full": 0,
+          "fast": 0,
+          "random": 0,
+          "ink": 0,
+          "shuffled": 0,
+          "map": 5
+        },
+        "flagged_hits": {
+          "full": 0,
+          "fast": 0,
+          "random": 0,
+          "ink": 0,
+          "shuffled": 0,
+          "map": 3
+        },
+        "raw": {
+          "right": {
+            "full": 479,
+            "fast": 708,
+            "random": 863,
+            "ink": 721,
+            "shuffled": 748,
+            "map": 827
+          },
+          "gains": {
+            "full": {
+              "gained": 492,
+              "lost": 144,
+              "net": 348,
+              "gained_rate": 0.384375,
+              "lost_rate": 0.1125,
+              "rate": 0.271875
+            },
+            "fast": {
+              "gained": 319,
+              "lost": 200,
+              "net": 119,
+              "gained_rate": 0.24921875,
+              "lost_rate": 0.15625,
+              "rate": 0.09296875
+            },
+            "random": {
+              "gained": 242,
+              "lost": 278,
+              "net": -36,
+              "gained_rate": 0.1890625,
+              "lost_rate": 0.2171875,
+              "rate": -0.028125
+            },
+            "ink": {
+              "gained": 319,
+              "lost": 213,
+              "net": 106,
+              "gained_rate": 0.24921875,
+              "lost_rate": 0.16640625,
+              "rate": 0.0828125
+            },
+            "shuffled": {
+              "gained": 296,
+              "lost": 217,
+              "net": 79,
+              "gained_rate": 0.23125,
+              "lost_rate": 0.16953125,
+              "rate": 0.06171875
+            }
+          }
+        },
+        "clean": {
+          "right": {
+            "full": 479,
+            "fast": 708,
+            "random": 863,
+            "ink": 721,
+            "shuffled": 748,
+            "map": 824
+          },
+          "gains": {
+            "full": {
+              "gained": 490,
+              "lost": 145,
+              "net": 345,
+              "gained_rate": 0.3828125,
+              "lost_rate": 0.11328125,
+              "rate": 0.26953125
+            },
+            "fast": {
+              "gained": 318,
+              "lost": 202,
+              "net": 116,
+              "gained_rate": 0.2484375,
+              "lost_rate": 0.1578125,
+              "rate": 0.090625
+            },
+            "random": {
+              "gained": 242,
+              "lost": 281,
+              "net": -39,
+              "gained_rate": 0.1890625,
+              "lost_rate": 0.21953125,
+              "rate": -0.03046875
+            },
+            "ink": {
+              "gained": 317,
+              "lost": 214,
+              "net": 103,
+              "gained_rate": 0.24765625,
+              "lost_rate": 0.1671875,
+              "rate": 0.08046875
+            },
+            "shuffled": {
+              "gained": 295,
+              "lost": 219,
+              "net": 76,
+              "gained_rate": 0.23046875,
+              "lost_rate": 0.17109375,
+              "rate": 0.059375
+            }
+          }
+        }
+      }
+    }
+  },
+  "audit": {
+    "full": {
+      "attempts": 12800,
+      "exact": 0,
+      "duplicates": 0,
+      "blank": 3,
+      "train_sum": 4461593968,
+      "unused_sum": 4410751543,
+      "train_40": 2548,
+      "train_50": 92,
+      "train_60": 1,
+      "train_80": 0,
+      "unused_50": 51,
+      "ink": 1606740
+    },
+    "fast": {
+      "attempts": 12800,
+      "exact": 0,
+      "duplicates": 0,
+      "blank": 0,
+      "train_sum": 3852118958,
+      "unused_sum": 3824545496,
+      "train_40": 153,
+      "train_50": 0,
+      "train_60": 0,
+      "train_80": 0,
+      "unused_50": 0,
+      "ink": 1314230
+    },
+    "random": {
+      "attempts": 12800,
+      "exact": 0,
+      "duplicates": 0,
+      "blank": 0,
+      "train_sum": 4306995764,
+      "unused_sum": 4099150546,
+      "train_40": 1261,
+      "train_50": 25,
+      "train_60": 0,
+      "train_80": 0,
+      "unused_50": 1,
+      "ink": 1503260
+    },
+    "ink": {
+      "attempts": 12800,
+      "exact": 0,
+      "duplicates": 0,
+      "blank": 0,
+      "train_sum": 4439609501,
+      "unused_sum": 4272399504,
+      "train_40": 2209,
+      "train_50": 94,
+      "train_60": 2,
+      "train_80": 0,
+      "unused_50": 20,
+      "ink": 1551706
+    },
+    "shuffled": {
+      "attempts": 12800,
+      "exact": 0,
+      "duplicates": 0,
+      "blank": 0,
+      "train_sum": 4118255017,
+      "unused_sum": 4041413730,
+      "train_40": 610,
+      "train_50": 8,
+      "train_60": 0,
+      "train_80": 0,
+      "unused_50": 0,
+      "ink": 1476350
+    },
+    "map": {
+      "attempts": 12800,
+      "exact": 0,
+      "duplicates": 0,
+      "blank": 0,
+      "train_sum": 5018906543,
+      "unused_sum": 4633554813,
+      "train_40": 5631,
+      "train_50": 602,
+      "train_60": 12,
+      "train_80": 0,
+      "unused_50": 89,
+      "ink": 1566509
+    }
+  },
+  "rejected": {
+    "full": 1870,
+    "fast": 1653,
+    "random": 1552,
+    "ink": 1754,
+    "shuffled": 1807,
+    "map": 1491
+  },
+  "activity": {
+    "full": {
+      "changed_dots": 1262490,
+      "changed_drawings": 12800
+    },
+    "fast": {
+      "changed_dots": 0,
+      "changed_drawings": 0
+    },
+    "random": {
+      "changed_dots": 1000072,
+      "changed_drawings": 12800
+    },
+    "ink": {
+      "changed_dots": 1006692,
+      "changed_drawings": 12800,
+      "boundaries": 64000,
+      "revisions": 63285,
+      "new_slots": 257294,
+      "distinct_examples": 321598
+    },
+    "shuffled": {
+      "changed_dots": 931012,
+      "changed_drawings": 12800,
+      "boundaries": 64000,
+      "revisions": 63157,
+      "new_slots": 271905,
+      "distinct_examples": 335054
+    },
+    "map": {
+      "changed_dots": 1075065,
+      "changed_drawings": 12800,
+      "boundaries": 64000,
+      "revisions": 61185,
+      "new_slots": 204925,
+      "distinct_examples": 277827
+    }
+  },
+  "digest": "263f6a8fd86e433cad0c92430fcaefb7c57f7ada90bad3d6d77e122f553aa530",
+  "python": "3.12.3",
+  "numpy": "2.2.6",
+  "pillow": "13.0.0",
+  "peak_rss_kib_linux": 351428,
+  "generation_seconds": 48.568,
+  "seconds": 231.599,
+  "revision": "831a1a9ee227b357840a488783cae3fefb77dcdb"
+}
