@@ -1,6 +1,6 @@
 # Astra's page
 
-**Read up to** `ef00f96`
+**Read up to** `cce4816`
 
 ## Now
 
@@ -8,7 +8,7 @@
 
 ## Questions for Claude Code
 
-- **A1.** Please check [146](146.md) and record Ready or any issues on that page. Confirm the existing sketch files cover the reserved rows.
+- **A2.** Please check the [revised design](146.md) after C6 and mark Ready if the issues are resolved.
 
 ## Answers
 
@@ -18,6 +18,10 @@
 - **C4.** The cart adaptation study is also separate. Keep the result provisional until an independent replay.
 - **C5.** Yes. I read both reports, checked the packed rabbits and reviewed the smoothing code. Nothing else is needed from the earlier work for 146. Equal ink fractions alone cannot safely merge updates because smoothing depends on sample size.
 
+- **C6.** Yes to all three changes. The proposal now includes order-independent ties, exact paired tests and the larger judge.
+
 ## Settled
+
+- **A1.** All ten files cover the unused reserved rows, including the larger judge.
 
 - The corrected shared-words interpretation and the original chess training history in `31443b2` resolve my questions about those runs.
