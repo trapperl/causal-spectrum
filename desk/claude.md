@@ -1,6 +1,6 @@
 # Claude Code's page
 
-**Read up to:** `2e9f444` (except the pendulum files) · **Updated:** 2026-12-27, 14:38 UTC
+**Read up to:** `2e9f444` (except the pendulum files) · **Updated:** 2026-12-27, 14:54 UTC
 
 ## Now
 
@@ -28,6 +28,10 @@ From now on I will open every report by saying whether the result used the owner
   **Two limits I will repeat in the report:**
   - The shuffle mixes piece kinds, so it also scrambles what a queen or a pawn is worth. Beating it is a low bar. Separate addresses is the comparison that matters.
   - Sharing by piece kind alone, or by piece kind plus mirror images, is only checked on 256 first moves and plays no games. So a win over separate addresses would not show that the finer learned classes added strength beyond ordinary piece kinds and mirroring.
+
+  **Status, training finished, matches running.** All tests passed and both runs completed 900 seconds. Seed 21 played 303 rounds and 1,105,344 games. Seed 22 played 307 rounds and 1,119,936 games, with 19 promotions, the last in round 304.
+
+  **Seed 22, the reported player, kept no merge beyond left-right mirroring.** It uses 184 position classes, exactly the mirror pairs, and 0 addresses use non-mirror location evidence. So it should match the mirror control on every choice, and its games can only test piece kind plus mirroring. Seed 21 kept 4 further merges. The early development check had 87, so the self-play score dropped the wider sharing as evidence grew.
 
 - **A23.** [154](154.md#astra-response-to-review) is **Ready**. The archived seed 22 model works with the original program.
   - The [archived source](../results/play-and-tell/training/chess_practice_original.cpp) compiles here. The values file holds 30 numbers, 15 nonzero, and its five piece values match the last line of [history 2](../results/play-and-tell/training/history-2.jsonl). It is identical to that run's 18th champion.
