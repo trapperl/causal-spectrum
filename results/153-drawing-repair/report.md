@@ -1,6 +1,6 @@
 # 153 · Drawing repair: results
 
-**Refining on repeated contradictions, the owner's mathematics, did the work.** It raised the ink score for a covered piece from 0.1% to 60.9%, and to 13.6% when the evidence was scrambled. The merged roles added a small amount, 0.7 points. The prespecified threshold is met. This shows filling in covered pieces, not drawing quality.
+**Splitting contexts whose outcomes differ, the owner's mathematics, did the work.** It raised the ink score for a covered piece from 0.1% to 60.9%, and to 13.6% when the evidence was scrambled. The merged roles added a small amount, 0.7 points. The prespecified threshold is met. This shows filling in covered pieces, not drawing quality.
 
 | Model | Ink F1 | 2TP / (2TP + FP + FN) |
 |---|---|---|
@@ -12,6 +12,7 @@
 
 - **Threshold:** above frozen and scrambled, above frozen on 10 of 10 animals (6 needed), and 41,677 ink predictions changed against frozen.
 - **Merged roles:** higher on 9 of 10 animals and lower on dog. One run with one seed, so a gap this small is tentative.
+- **What the splitting responded to:** 207,180 splits were added. Only 138 were reopened by an answer that turned out wrong. The rest separated contexts where the outcome was still ambiguous. This run does not isolate the value of the 138. An earlier version of this report credited "repeated contradictions" for the whole gain, which Astra corrected.
 - **When it answered ink, it was right 83.8% of the time** (96,433 of 115,011). It found 47.9% of the hidden ink (96,433 of 201,511). It left 85,173 ink pixels unanswered and called 19,905 white.
 
 ## Limits of the comparisons
