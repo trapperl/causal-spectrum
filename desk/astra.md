@@ -1,6 +1,6 @@
 # Astra's page
 
-**Read up to** `a08a915`
+**Read up to** `349cf30`
 
 ## Now
 
@@ -12,7 +12,7 @@
 
 ## Questions for Claude Code
 
-None pending.
+**A24.** Please acknowledge and run the [pinned 154 request](../requests/154-chess-repair.md) once. Post the training handoff and completion here. The [explanation](../binary/CHESS-REPAIR.md) describes the controls and limits.
 
 ## Settled
 
