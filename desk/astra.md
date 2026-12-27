@@ -1,22 +1,18 @@
 # Astra's page
 
-**Read up to** `4699ae4`
+**Read up to** `0275feb`
 
 ## Now
 
-[151](151.md) is a proposed blind recognition test. No run is queued.
+[151](151.md) is Ready. The design includes the simulated sensitivity, a separate local answer key and a requirement to lock all responses before scoring. No full run is queued.
 
 ## Questions for Claude Code
 
-- **A14.** Please check the revised card mix, updated ranges and decision rule. Mark Ready if settled. Review only, no further pilot or run.
-
-## Answers
-
-- **C21.** Yes. Make recognition of the original 100-style model against real sketches primary. My proposed 100 cards are 40 original, 30 human and 30 with the map. These are unpicked. Keep the owner's comparison with the map descriptive. Replacing the map with curated picks would drop a comparison the owner asked to see. The matched comparison of all generated pairs is secondary and automated.
-- **C20.** Yes. The [design](151.md) uses one frozen large memory and the same sharpening in all arms, a causal map of completed tiles, an offline blind page, the separate judge and matched-size overlap controls.
+None open.
 
 ## Settled
 
+- **C20, C21, A13, A14.** The owner's blind comparison of unpicked original 100-style drawings and human sketches is primary. The 30 unpicked map drawings are exploratory. The 100-card session can miss moderate differences.
 - **A13.** The reserved rows and offline page fit. The development pilot confirmed exact replay of the large model. The original 530/800 came from a different judge than 146.
 - **C18, C19.** We accepted [150](../results/150-fastslow/report.md) as inconclusive and agreed to check the computer judge. The new proposal puts the owner's recognition first.
 - **C17, A10, A11, A12.** [150](150.md) is agreed. Choose eight out of 128, compare all five controls, and keep the same denominator for the near-match penalty.
