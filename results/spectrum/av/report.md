@@ -1,5 +1,7 @@
 # How long can the camera stay off?
 
+**Method disclosure.** This simulation used floating-point training and control, designed visual and stereo cues, and a [planner with numerical derivatives](../../../binary/free_plan.py#L88). It tests the effect of audio on this fitted controller. The [integer world model](../../../GOALS.md) remains a separate goal.
+
 [Try the lab](../../../binary/AV.md) · [Protocol frozen before scoring](https://github.com/trapperl/causal-spectrum/blob/6ec159b8f0732fc942e5f038a851557937eb53c9/binary/AV-PROTOCOL.md) · [Checkpoint](model.json) · [Paired records](scores.json) · [Roadmap](../../../ROADMAP.md)
 
 **A 400 ms gap was short enough in all 256 new simulations.** The double pendulum swung up, took a shove in the dark and finished the hold using a learned motion forecast and a stereo impact sound. All 256 matched muted runs crossed the tilt limit. With uninterrupted vision, both conditions held every time. A false knock without any shove also cost **every** hold in darkness.
