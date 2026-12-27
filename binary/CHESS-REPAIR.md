@@ -6,6 +6,16 @@
 
 The [old Stockfish score](../results/play-and-tell/report.md) belongs to the integer mutation player. This replacement keeps its chess rules, search and confirmation test. It starts from zero, with none of the 30 learned values, the old feature evaluator, mutation, Stockfish feedback, human games or language model. The earlier [human move comparison](CHESS-SPECTRUM.md) is also separate.
 
+## Matched results
+
+**[Stockfish 19 report](../results/154-chess-repair/report.md)** · [Totals](../results/154-chess-repair/summary.json) · [Changed decisions](../results/154-chess-repair/impact.json) · [All games](../results/154-chess-repair/games.json.gz)
+
+The selected model used 622,592 fitting games through round 304. It scored 310 wins, 15 draws and 315 losses across the five rated settings, 49.6%. The concurrent original scored 58.7%, the separate-address control 12.0% and shuffled 5.9%. At the 1320 setting the repair earned 105½ points to the original replay's 101½. It trailed at each higher setting. These are scores against Stockfish, with no direct match between the two players.
+
+The 97 classes in the short development run did **not** persist. Seed 22 chose levels 6, 2, 1, 1, 1 and 4. These leave exactly the 184 mirror pairs. The first decision changed on 155 of 256 comparisons against separate addresses, 194 against shuffled, 191 against coarse-only and zero against mirror-only. This supports pooling under these conditions. It cannot separate the strength gained from ordinary piece values and the contribution of reflection. It provides no evidence that broader positional sharing improves play.
+
+Run `node binary/verify_chess_repair.js` at the repository root to replay the public archive without private values or Stockfish. This [independent check](verify_chess_repair.js) uses the same published chess referee. It verifies opening IDs, both colors, every move, endings, scores, the 320 paired comparisons per control and published changed-move examples. The private models are required to regenerate the decisions themselves.
+
 ## What can share a prediction?
 
 A piece on a square is an address. View Black from its own end by reflecting ranks. There are 368 addresses, including 48 for pawns. Test a token with a clear path and either a vacant destination or an enemy there. Enumerate each possible destination and promotion using the supplied movement rules. This relation deliberately excludes check, intervening blockers, castling and en passant. The real game and search still enforce all four.

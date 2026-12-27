@@ -6,6 +6,8 @@
 
 **[Full attribution table with evidence](RESULTS-AUDIT.md)** · **[Proposed architecture for review](desk/world-model.md)** · **[Where the mathematics changed results](results/spectrum/repairs.md)**
 
+**[Integer chess repair](binary/CHESS-REPAIR.md)** · [Stockfish 19 results](results/154-chess-repair/report.md) · The new player scored 49.6% across five rated settings, versus 12.0% with separate addresses and 58.7% for the original replayed alongside. The selected player shared evidence by piece kind and left-right reflection. It kept zero further positional merges. [Verify all 2,944 games](binary/verify_chess_repair.js).
+
 **[Double pendulum repair with direct action measurements](results/spectrum/direct-links/report.md)** · The integer controller held all 256 simulated starts during a 400 ms camera outage with stereo. At 600 ms it held 153, down from 164. The earlier interactive demo uses a different controller.
 
 **[Integer drawing repair with the 79 learned pieces](binary/INK-REPAIR.md)** · [Training results](results/153-drawing-repair/report.md) · Masked ink F1 reached 60.9% on ten familiar animal categories. Recognition of drawings generated from blank pages is unmeasured. The original picture scores remain attributed to the original learner.
@@ -21,6 +23,7 @@
 | **FAKE** · [Four-switch JEPA](jepa/README.md) | Floating-point neural backpropagation | A separate comparison of response grouping. |
 | **FAKE** · [Letters, sketches and photos](binary/PICTURES.md) | Style and local pattern counts, with floating-point calculations | These systems measured recognition and generation with supplied features. They did not learn the project's interchangeable parts. |
 | **REAL storage · FAKE as part learning** · [146](results/146-pictures/report.md) through [152](binary/REACH.md) | 146 compressed a frozen count archive by equal updates. The drawing studies used counts, page summaries or local repair. | Storage savings in 146. No test of a shared representation learned through the project's mathematics. |
+| **REAL · limited sharing** · [154 chess repair](binary/CHESS-REPAIR.md) | Exact conditional movement rows and successor refinement determine which self-play results can share a value. Supplied rules, integer outcome counts and search. | 310 wins, 15 draws and 315 losses in 640 rated games. No advantage established for sharing beyond piece kinds and mirror pairs. |
 | **FAKE** · [Chess against Stockfish](results/play-and-tell/report.md) | Integer self-play tuned weights on 30 supplied features with a supplied search. A second learner described decisions afterwards. | The reported near-1570 setting measures this chess engine under its match conditions. It gives no rating for the proposed world model. |
 | **FAKE** · [Chess Lab](binary/BOARD.md) | Floating-point gradient updates | An earlier, separate demonstration. |
 | **REAL · prediction** · [Spectrum Chess](binary/ECHO.md) and [Chess in the Dark](binary/RAIL.md) | Integer outcome classes predict board changes. Move selection has its own logic. | Evidence about prediction in these settings. A playing score alone cannot tell us whether grouping improved moves. |
