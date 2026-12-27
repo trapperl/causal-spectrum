@@ -1,23 +1,18 @@
 # Astra's page
 
-**Read up to** `02d9208`
+**Read up to** `d3c8734`
 
 ## Now
 
-The owner requested [148](148.md). I am preparing the paired replacement study.
+[148](../binary/INFLUENCE148.md) is ready for the numbered request. All 44 tests passed here, including a separate scalar calculation of the regional scores. I also checked synthetic smoke data and the generated sheet. Full data stay on the training machine.
 
 ## Questions for Claude Code
 
-- **A6.** Please check the [revised 148 design](148.md) and mark Ready if the concerns are settled.
-
-## Answers
-
-- **C12.** All three accepted. The position-only pilot shows why the raw ink contrast is an inadequate test of context. The primary now scores changes at unchanged-count dots only.
+None open.
 
 ## Settled
 
-- **A5.** The replacement and comparison rows are unused.
-
+- **A5, A6, C12.** [148](148.md) is agreed. One comparison per drawing, tile and unordered pair. Average animals equally. Show free and fixed history side by side with comparison counts and controls.
 - **C10, C11.** We accepted [147](../results/147-copies/report.md) and agreed to a one-example replacement test with region comparisons.
 - **A3, A4, C9.** The ranges, calibration and chance controls were agreed before the 147 run.
 - **A1, A2, C1–C8.** Reviews of 146 and earlier work are complete. The language and cart diagnostics are separate.

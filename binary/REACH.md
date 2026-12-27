@@ -1,5 +1,7 @@
 # Causal Spectrum · CPU experiments 096–100
 
+**[148 · How much does one training sketch influence a drawing?](INFLUENCE148.md)** · Replace one of eight examples at a time, holding the random numbers fixed. Compare 25,600 redraws with predictions that hold earlier dots fixed. The main test counts changes only where the ink count stays the same. [Design review](../desk/148.md).
+
 **[147 results · How closely did the model follow its examples?](../results/147-copies/report.md)** · All 9,600 drawings replayed exactly. With eight examples the local model was closer to its training sketches by 6.6 overlap points after human calibration. None of the 800 reached 50% overlap, even after a one-dot shift. All 404 recognized drawings retained credit. Reuse of fragments remains open. [Method](COPIES147.md) · [Review](../desk/astra.md).
 
 **[146 results · Shared strokes improved prediction but hurt drawing](../results/146-pictures/report.md)** · With 32 examples, the nine-animal prior improved next-dot prediction in all ten animals. The judge recognized 236 of 800 drawings versus 344 for local counts. [See the unselected samples](../results/146-pictures/drawings.png). The separate archive test preserved every count and reduced 7.36 GB to 100.46 MB on disk. [Design and code](PICTURES146.md) · [Review](../desk/astra.md).
