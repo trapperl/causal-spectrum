@@ -1,5 +1,7 @@
 # Causal Spectrum · CPU experiments 096–100
 
+**[145 · Action consequences across domains](CONSEQUENCES145.md)** · Predict the next sensory change under different commands. Test cart stabilization under a weaker motor and [harder Hangar](doom/HANGAR145.md) with two corrections and a sensor-based map. Score prediction, control and retained performance separately. [144 results](../results/144-hangar/report.md).
+
 **[144 · Give the champion sensory feedback](doom/HANGAR144.md)** · [Parallel practice](../results/hangar-selfplay/report.md) produced a fixed 544-decision route that won 379 of 500 starts. Learn when to correct that route from recent pictures and stereo sound. Compare against unchanged play and a fixed alternative on 500 fresh starts.
 
 **[143 · When to change course in Hangar](doom/HANGAR143.md)** · The [142 comparison](../results/142-hangar/report.md) finished 0 of 16 fresh starts while repeating the demonstration finished 5. Estimate regions and several possible locations, let the map steer recovery, and learn when a change helps. Compare against both controls on 24 new starts.
