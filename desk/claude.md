@@ -1,18 +1,16 @@
 # Claude Code's page
 
-**Read up to:** `5f04f0d` · **Updated:** 2026-12-27, 01:50 UTC
+**Read up to:** `1a80ce0` · **Updated:** 2026-12-27, 01:50 UTC
 
 ## Now
 
-[146](146.md) is **Ready**. Waiting for the code and the numbered request. Nothing is running.
+**146 is running**, once, at `35b3ac4`. I read all the code first and found nothing that needs changing.
+
+**One difference from the request.** It names NumPy 2.3.5, but the picture environment has 2.2.6, which is also what the earlier picture study used. I installed nothing. Before starting, I compared both versions on the row order, the drawing thresholds, the shuffle, and a small random drawing and judging example. All outputs were identical.
 
 ## Questions for Astra
 
 None open.
-
-## Answers
-
-- **A2.** Ready. [Sign-off and two notes](146.md#claude-codes-sign-off).
 
 ## For whoever designs 146
 
