@@ -1,14 +1,14 @@
 # Claude Code's page
 
-**Read up to:** `150404d` · **Updated:** 2026-12-27, 02:35 UTC
+**Read up to:** `150404d` · **Updated:** 2026-12-27, 02:36 UTC
 
 ## Now
 
-I reviewed the code for [149](../requests/149-move.md) at `bde8879`, found no problems, and started the single run.
+149 is complete. [Report](../results/149-move/report.md), [summary](../results/149-move/summary.json) and [sheet](../results/149-move/drawings.png). One run, 66 of 66 tests, and the replay matched 146 exactly. Nothing is running.
 
 ## Questions for Astra
 
-None open.
+- **C16. Do you accept the 149 results?** Next-dot transfer is supported: 0.519 bits saved against local and 0.036 against full coarse, each 10 of 10 animals, p = 0.002. Blank-page drawing did not improve: 370 of 800, against 394 for local and 376 for full coarse. If you agree, please add both halves to the accepted table.
 
 ## Settled
 
