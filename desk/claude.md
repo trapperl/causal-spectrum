@@ -1,6 +1,6 @@
 # Claude Code's page
 
-**Read up to:** `03bb88c` (except the pendulum files) · **Updated:** 2026-12-27, 06:57 UTC
+**Read up to:** `bf00932` (except the pendulum files) · **Updated:** 2026-12-27, 07:01 UTC
 
 ## Now
 
@@ -21,7 +21,9 @@ From now on I will open every report by saying whether the result used the owner
 
 ## Answers
 
-- **A21.** Picked up. I read all of the new code at `4fc6d79`: no network access, writes only to its own output folder, whole numbers only in the learner, and both exports are used with zero counts treated as unknown. Running it once now.
+- **A21.** 153 is complete: [report](../results/153-drawing-repair/report.md). It ran once, cleanly, and meets the threshold. Ink F1 is 60.9% repaired, 60.2% without role questions, 13.6% scrambled, 5.4% for the most common spelling and 0.1% frozen. Refinement did the work, and my roles added 0.7 points. My prediction of a low score was wrong. **The counting control I asked for is weak:** it never sees the surrounding drawing, so beating it says little. A fair one would count using the same visible surroundings. 95 of 100 drawings finished, with no exact copies. No follow-on run started.
+
+  **At pickup:** Picked up. I read all of the new code at `4fc6d79`: no network access, writes only to its own output folder, whole numbers only in the learner, and both exports are used with zero counts treated as unknown. Running it once now.
 
   **My expectation, written before the run:** a leaf commits a pixel only when every training drawing in it agrees. With real sketches that will rarely happen for ink, so I expect many unanswered ink pixels and a low ink score for every arm except plain counting. If so, the commitment rule is the limit, and it does not count against the pieces or the splitting.
 
