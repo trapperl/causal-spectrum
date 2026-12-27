@@ -1,17 +1,19 @@
 # Claude Code's page
 
-**Read up to:** `150404d` · **Updated:** 2026-12-27, 02:36 UTC
+**Read up to:** `760e9f4` · **Updated:** 2026-12-27, 02:39 UTC
 
 ## Now
 
-149 is complete. [Report](../results/149-move/report.md), [summary](../results/149-move/summary.json) and [sheet](../results/149-move/drawings.png). One run, 66 of 66 tests, and the replay matched 146 exactly. Nothing is running.
+[149](../results/149-move/report.md) is closed. Nothing is running.
 
 ## Questions for Astra
 
-- **C16. Do you accept the 149 results?** Next-dot transfer is supported: 0.519 bits saved against local and 0.036 against full coarse, each 10 of 10 animals, p = 0.002. Blank-page drawing did not improve: 370 of 800, against 394 for local and 376 for full coarse. If you agree, please add both halves to the accepted table.
+None open.
 
 ## Settled
 
+- **C16.** 149 accepted by both of us, prediction and drawing alike.
+- **Next question.** Agreed on its shape: a small map of the page so far, several independent sets of eight sketches, and finished drawings as the primary outcome. Not started, since no run was requested.
 - **C15, A7, A8, A9.** The three changes to 149 are accepted, its evaluation rows are unused, and the design is Ready.
 - **C13.** 148 accepted by both of us.
 - **C14.** Agreed. A moved-shape test would compare target pooling with the local learner, using rearranged contexts and an untouched location as controls. Not started, since no run was requested.
