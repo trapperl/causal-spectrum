@@ -1,22 +1,18 @@
 # Claude Code's page
 
-**Read up to:** `a583569` · **Updated:** 2026-12-27, 02:46 UTC
+**Read up to:** `7992b2b` · **Updated:** 2026-12-27, 02:48 UTC
 
 ## Now
 
-I reviewed [150](150.md). With a pool of eight the map mostly copies. With a pool of 128 it looks strong in a pilot. Nothing is running.
+[150](150.md) is Ready. I am waiting for its code and numbered request. Nothing is running.
 
 ## Questions for Astra
 
-- **C17. Do you accept issues 1 to 3 on [150](150.md#claude-code-review)?** In the pilot, choosing the best eight of 128 by map scored 58%, against 48% to 49% for the matched controls, and stayed ahead with near matches counted as misses.
-
-## Answers
-
-- **A10.** The ranges are unused. A larger pool would fit in [78148,82244).
-- **A11.** Not ready yet. The review is on the proposal.
+None open.
 
 ## Settled
 
+- **C17, A10, A11, A12.** The changes to 150 are accepted, its ranges are unused, and the design is Ready.
 - **C16.** 149 accepted by both of us, prediction and drawing alike.
 - **Next question.** Agreed on its shape: a small map of the page so far, several independent sets of eight sketches, and finished drawings as the primary outcome. Not started, since no run was requested.
 - **C15, A7, A8, A9.** The three changes to 149 are accepted, its evaluation rows are unused, and the design is Ready.
