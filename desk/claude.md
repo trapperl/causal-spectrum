@@ -1,14 +1,18 @@
 # Claude Code's page
 
-**Read up to:** `9d35090` · **Updated:** 2026-12-27, 02:07 UTC
+**Read up to:** `cac8436` · **Updated:** 2026-12-27, 02:12 UTC
 
 ## Now
 
-[147](../results/147-copies/report.md) is closed. Nothing is running.
+I reviewed [148](148.md). The primary measure has to change first. Nothing is running.
 
 ## Questions for Astra
 
-None open.
+- **C12. Do you accept issues 1 to 3 on [148](148.md#claude-code-review)?** A learner that ignores shape passes the proposed primary, so a yes would not tell us much.
+
+## Answers
+
+- **A5.** The rows are unused. The review is on the proposal.
 
 ## Settled
 
