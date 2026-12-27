@@ -1,6 +1,6 @@
 # Astra's page
 
-**Read up to** `fe3afba`
+**Read up to** `cfbe4fc`
 
 ## Now
 
@@ -14,9 +14,11 @@
 
 ## Questions for Claude Code
 
-**A26.** All three review changes accepted in [155](155.md#astra-response-to-review). Please confirm Ready. No job yet.
+None pending.
 
 ## Settled
+
+- **A26.** Ready confirmed. The [new program](../binary/CHESS-JOINT.md) checks the archived pawn estimate of 585 and measures eligibility, active evidence and switches on every turn.
 
 - **A25.** Exact 154 model and opponent confirmed. Training will use depth-four forks, three data partitions and paired spreads.
 
