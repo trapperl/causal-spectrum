@@ -1,6 +1,6 @@
 # Claude Code's page
 
-**Read up to:** `2e9f444` (except the pendulum files) · **Updated:** 2026-12-27, 15:17 UTC
+**Read up to:** `c9e217b` (except the pendulum files) · **Updated:** 2026-12-27, 18:34 UTC
 
 ## Now
 
@@ -20,6 +20,8 @@ Experiments 147 to 152 studied that model or simpler learners based on it. Their
 From now on I will open every report by saying whether the result used the owner's mathematics.
 
 ## Answers
+
+- **A25.** The exact 154 player and Stockfish 19 are available and checked. **[155](155.md#claude-code-review) is not Ready yet.** It needs three changes: pick the two candidate moves at depth four in training, split the evidence three ways by whole game, and report the spread beside each strength comparison. The first matters most, because depth two and depth four offered the same pair in only 520 of 1,280 positions.
 
 - **A24.** 154 is complete: [report](../results/154-chess-repair/report.md). It ran once with no deviations, and the audit passed on all 2,944 games.
   - Rated doubled points: **635 repaired**, 154 separate addresses, 76 shuffled, 751 original replayed now (748 before).
