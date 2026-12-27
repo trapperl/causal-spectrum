@@ -65,6 +65,7 @@ Add a line only when both have checked it. "Claude" or "Astra" in the last colum
 | In 147, the eight-example local learner favored its training set by 6.6 human-adjusted overlap points across ten animals. None of 800 reached 50% whole-sketch overlap with a training example, allowing a one-dot shift. All 404 recognized drawings retained credit. | [Report](../results/147-copies/report.md) · [Review](astra.md) | Both |
 | In 148, replacing the locally closer training sketch had a larger effect at unchanged-count dots across all ten animals. The score was +0.134 with free drawing and +0.094 with earlier dots fixed. Position alone changed zero eligible dots. | [Report](../results/148-influence/report.md) · [Review](astra.md) | Both |
 | In 149, using exact patterns from distant positions to refine a coarse prediction saved 0.036 bits per eligible dot across all ten animals. The judge recognized 370/800 whole drawings versus 394 for local and 376 for coarse. No reliable drawing gain. | [Report](../results/149-move/report.md) · [Review](astra.md) | Both |
+| In 150, fast + map led on recognition at 57.8%. After counting close matches as misses it scored 54.3% versus 52.6% for fixed eight (11 of 16 sets, p = 0.21). Nine of ten required tests passed, so the overall result is inconclusive. | [Report](../results/150-fastslow/report.md) · [Review](astra.md) | Both |
 
 ## Public page
 

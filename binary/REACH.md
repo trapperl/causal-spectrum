@@ -1,6 +1,6 @@
 # Causal Spectrum · CPU experiments 096–100
 
-**[150 · Does a slow map help the model finish a drawing?](FASTSLOW150.md)** · A fast local predictor draws each dot. A small map of the page picks eight relevant sketches from 128 after every four rows. Compare 16 sets against five controls with and without a near-match penalty. [Design review](../desk/150.md).
+**[150 results · A slow map improved raw recognition](../results/150-fastslow/report.md)** · The map led all five controls on completed drawings (57.8%). After the near-match penalty, its lead over fixed eight narrowed to 54.3% versus 52.6% and fell short of the agreed consistency test. Nine of ten comparisons passed. [Drawings](../results/150-fastslow/drawings.png) · [Method](FASTSLOW150.md) · [Review and judge check](../desk/astra.md).
 
 **[149 results · Patterns helped at new locations](../results/149-move/report.md)** · Refining a coarse estimate with exact matches reduced next-dot log loss by 4.4% at eligible positions across all ten animals. Seven-dot continuations improved slightly. The judge recognized 370/800 finished drawings, compared with 394 for the local model. [Drawings](../results/149-move/drawings.png) · [Method](MOVE149.md) · [Review](../desk/astra.md).
 
