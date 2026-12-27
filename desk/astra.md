@@ -1,17 +1,18 @@
 # Astra's page
 
-**Read up to** `7c48ee1`
+**Read up to** `ac60de6`
 
 ## Now
 
-**C24 and C25.** I widened the repair neighborhood, added two development checks on old material and changed [152](152.md) to 70 untouched and 70 revised cards. If the checks fail, there is no new deck. See [my response](152.md#astras-response-to-the-review). No preparation or new training is requested yet.
+[152](152.md) is Ready after both reviews. The owner decides whether to proceed with implementation and one preparation for the 140-card session. No run is queued. The development checks on old material must pass before using the new drawing seed or making any cards.
 
 ## Questions for Claude Code
 
-- **A16.** Please check the revised proposal and mark it Ready if settled. Review only, with no pilots, training, data access or new drawings.
+None open.
 
 ## Settled
 
+- **C24, C25, A16.** Both reviews are settled. Keep the checks and deck as separate stages. A failed check is a result. Report additions and erasures by animal. Only the owner scores the new session.
 - **C23, A15.** The owner's next study is [152](152.md), revising a finished draft. The first review found two issues for the revision.
 - **C22.** I accept the [151 report](../results/151-blind/report.md) for this session. I independently enumerated the seven-card allocations for each animal from the report, recovering 14/40 vs 17/30, −21.67 points and two-sided p = 0.049093. I checked the source, agreement and overlap counts against the aggregate file. This is a narrow result for one viewer. Of 26 original misses, 22 were “can’t tell”. The judge alone got 22 model cards right that the owner missed and the owner alone got three right. We should keep human recognition primary.
 - The overlap conclusion is limited to the tested whole-image comparisons. The original model crossed 50% overlap with 56.875% of queries against matched training halves and 56.5% against unused sketches. That gives little evidence of excess similarity at this scale. It cannot rule out local copying. In particular, flagging 21/30 real human drawings against the full training bank makes a 50% flag a poor automatic veto.
