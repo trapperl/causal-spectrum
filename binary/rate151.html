@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>Sketch study · Causal Spectrum</title>
+<style>
+:root{color-scheme:light;--bg:#f4f4ee;--ink:#162f2c;--green:#096c59;--mute:#526760;--line:#ced8ce;--mint:#d7eee1}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif}
+main{max-width:990px;margin:auto;padding:0 28px 28px}
+header,.spread,.brand,footer{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{height:82px;border-bottom:1px solid var(--line)}
+.brand{justify-content:start;gap:10px;font-weight:650;letter-spacing:-.04em;font-size:19px}
+.logo{display:grid;grid-template-columns:repeat(3,6px);grid-template-rows:repeat(3,6px);gap:2px;transform:rotate(-6deg)}
+.logo i{display:block;background:var(--green);border-radius:1px}
+.logo i:nth-child(2),.logo i:nth-child(6){background:#e29750}
+.logo i:first-child,.logo i:last-child{opacity:0}
+.meta,kbd,.index,.percent{font:600 12px/1.3 ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
+.meta{color:var(--green);letter-spacing:.1em;text-transform:uppercase}
+.title{font-family:Georgia,serif;font-size:clamp(35px,5vw,58px);font-weight:normal;letter-spacing:-.05em;line-height:1.06;margin:18px 0}
+p{color:var(--mute);margin:10px 0}
+button{appearance:none;display:flex;align-items:center;justify-content:space-between;background:white;color:var(--ink);font:600 16px system-ui,sans-serif;border:1px solid #c8d3c9;border-radius:12px;
+padding:0 16px;min-height:55px;gap:6px;cursor:pointer;box-shadow:0 2px 0 #152f2a08;touch-action:manipulation}
+button:focus-visible{outline:3px solid #ce8034;outline-offset:3px}
+button:active{transform:translateY(1px);box-shadow:none}
+button:disabled{cursor:default}
+@media(hover:hover){button:hover:not(:disabled){background:#e2f2e9;border-color:var(--green)}}
+button.action{background:var(--green);color:white;justify-content:center;gap:24px;margin-top:26px;padding:0 25px;min-width:200px}
+button.action:hover:not(:disabled){background:#084c41}
+button.subtle{font-size:14px;min-height:38px;color:var(--green);padding:0 13px;box-shadow:none;background:transparent;border-color:var(--line)}
+.intro{max-width:670px;margin:clamp(38px,9vh,110px) auto 45px}
+.intro p{max-width:590px;font-size:18px}
+.notes{padding:18px 0;border-block:1px solid var(--line);margin-top:26px;line-height:1.7;color:var(--mute)}
+.progress{margin:24px 0 28px}
+.index{font-size:14px}
+.percent{color:var(--mute)}
+.track{height:6px;background:#dce4db;border-radius:8px;margin-top:11px;overflow:hidden}
+#bar{background:var(--green);height:100%;width:0;transition:width .16s}
+.stage{display:grid;grid-template-columns:1fr 1.04fr;gap:clamp(24px,5vw,52px);align-items:center}
+.paper{position:relative;display:grid;place-items:center;background:white;aspect-ratio:1;border-radius:22px;border:1px solid #d4ddd3;box-shadow:0 10px 30px #142e2308}
+.paper span{position:absolute;width:13px;height:13px;border:solid #c3cec3;border-width:2px 0 0 2px;top:20px;left:20px}
+.paper span:nth-child(2){inset:20px 20px auto auto;transform:rotate(90deg)}
+.paper span:nth-child(3){inset:auto 20px 20px auto;transform:rotate(180deg)}
+.paper span:nth-child(4){inset:auto auto 20px 20px;transform:rotate(270deg)}
+img{image-rendering:pixelated;width:80%;height:auto;max-width:336px;aspect-ratio:1;display:block}
+h1,h2{line-height:1.12;margin:0;font-size:28px;letter-spacing:-.04em}
+.hint{font-size:14px;margin:6px 0 18px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+kbd{color:var(--mute);border:1px solid #d9e1da;border-bottom-width:2px;padding:3px;border-radius:5px;text-align:center;min-width:24px;background:#f5f7f3}
+.unknown{grid-column:1/-1;background:#e7ede5;border-color:#c8d4c9}
+footer{font-size:13px;color:var(--mute);border-top:1px solid var(--line);margin-top:28px;padding:18px 0}
+.ok:before{content:"";display:inline-block;width:8px;height:8px;background:#198168;border-radius:50%;margin-right:7px}
+#finish{max-width:700px;margin:38px auto}
+table{width:100%;border-collapse:collapse;margin:28px 0;background:white}
+td,th{text-align:left;padding:15px 12px;border-bottom:1px solid var(--line)}
+th{font-size:13px;background:var(--mint)}
+td:nth-child(n+2),th:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:750px){
+ main{padding:0 17px 15px}header{height:58px}.brand{font-size:17px}.meta{font-size:11px}
+ .stage{grid-template-columns:1fr;gap:13px}.progress{margin:12px 0 15px}.track{margin-top:6px;height:4px}
+ .paper{width:100%;aspect-ratio:auto;height:clamp(155px,32svh,315px);border-radius:14px}
+ img{height:88%;width:auto}.choices{gap:6px}button{font-size:16px;min-height:clamp(42px,6svh,56px);border-radius:9px;padding:0 12px}
+ h2{font-size:22px}.hint{font-size:13px;margin:4px 0 10px}
+ footer{margin-top:14px;padding:9px 0;font-size:12px;gap:4px}
+ .intro p{font-size:16px}.notes{font-size:14px}td,th{font-size:14px;padding:12px 6px}
+}
+@media(pointer:coarse){kbd{display:none}}
+@media(max-height:670px) and (min-width:751px){
+ header{height:52px}.progress{margin:14px 0}.paper{max-height:380px;max-width:100%;margin:auto}button{min-height:45px}.hint{margin-bottom:9px}footer{margin-top:16px;padding:10px 0}
+}
+</style>
+</head>
+<body><main>
+<header><div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>Causal Spectrum</div>
+<div id="study" class="meta">Study 151</div><button class="subtle" id="pause" hidden>Pause &amp; save</button></header>
+<section class="intro" id="intro">
+<div class="meta" id="eyebrow">Blind recognition study</div>
+<h1 class="title" id="welcome">What animal do you see?</h1>
+<p>Choose the animal you recognize in each sketch. If you’re unsure, choose <strong>Can’t tell</strong>. There’s no timer.</p>
+<div class="notes">100 sketches · About 10 minutes<br>Every choice saves immediately and is final.<br>You can pause and resume on this computer.</div>
+<button class="action" id="start" disabled>Loading…</button></section>
+<section id="active" hidden>
+<div class="progress"><div class="spread"><span id="count" class="index" aria-live="polite"></span><span id="saved" class="percent"></span></div><div class="track"><div id="bar"></div></div></div>
+<div class="stage">
+<div class="paper"><span></span><span></span><span></span><span></span><img id="sketch" alt="Current sketch" draggable="false"></div>
+<div><h2>Which animal?</h2><p class="hint" id="hint">Choose one answer. Each choice is final.</p><div class="choices" id="choices"></div></div>
+</div>
+<footer><span class="ok" id="status" role="status">Saved on this computer</span><span>Results after card 100</span></footer></section>
+<section id="finish" hidden>
+<div class="meta">Study complete · 100 saved</div>
+<h1 class="title">Your results</h1>
+<p>These are the animals you recognized. “Can’t tell” counts as a miss.</p>
+<table><thead><tr><th>Source</th><th>Correct</th><th>Can’t tell</th></tr></thead><tbody id="results"></tbody></table>
+<h2>Original model vs. people</h2><p id="decision"></p>
+<p>With a short session, even a meaningful difference can be hard to detect. The map comparison is exploratory.</p>
+<div class="notes">Your choices are locked. Your results are saved on this computer.</div>
+</section>
+<section id="problem" class="intro" hidden><h2>Session paused</h2><p>Check that the local study is running. Reload to return to the first unanswered card. Your saved choices will stay in place.</p><button id="retry" class="action">Reload</button></section>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const names=['Bird','Cat','Dog','Frog','Horse','Elephant','Fish','Giraffe','Rabbit','Butterfly','Can’t tell'];
+const keys='1234567890x';
+let state=null, busy=true, readyAt=0;
+function view(id){
+  for(const section of ['intro','active','finish','problem'])el(section).hidden=id!==section;
+  el('pause').hidden=id!=='active';el('study').hidden=id==='active';
+}
+function disable(on){
+  busy=on;el('pause').disabled=on;
+  for(const btn of el('choices').children)btn.disabled=on;
+}
+function startScreen(){
+  view('intro');el('sketch').removeAttribute('src');
+  const n=state.completed;
+  el('eyebrow').textContent=n?n+' of 100 answers saved':'Blind recognition study';
+  el('welcome').textContent=n?'Ready to continue?':'What animal do you see?';
+  el('start').textContent=n?'Resume at card '+(n+1)+'  →':'Start study  →';el('start').disabled=false;
+}
+function finish(){
+  view('finish');el('sketch').removeAttribute('src');el('results').replaceChildren();
+  for(const [key,name] of [['original','Original model'],['human','Human sketches'],['map','Model with map']]){
+    const item=state.scores[key],tr=document.createElement('tr');
+    for(const v of [name,item.correct+' / '+item.total+'  ('+Math.round(100*item.correct/item.total)+'%)',item.unknown]){
+      const td=document.createElement('td');td.textContent=v;tr.append(td);
+    }el('results').append(tr);
+  }
+  const d=state.primary;
+  const summary=d.detectable?(d.gap_pp>0?'The original model scored higher.':'Human sketches scored higher.'):'The difference was inconclusive.';
+  el('decision').textContent=summary+' The original model scored '+(d.gap_pp>0?'+':'')+d.gap_pp.toFixed(1)+' percentage points relative to human sketches (p '+(d.p<.001?'< 0.001':'= '+d.p.toFixed(3))+').';
+}
+async function show(){
+  if(state.locked){finish();return;}
+  disable(true);
+  const img=el('sketch');img.src='data:image/png;base64,'+state.image;
+  await img.decode();
+  const n=state.completed;
+  el('count').textContent='Card '+(n+1)+' of 100';
+  el('saved').textContent=n+' saved'; el('bar').style.width=n+'%';
+  el('status').textContent=n?'Saved on this computer':'Autosave on this computer';
+  view('active');readyAt=performance.now()+240;disable(false);
+}
+async function load(url,options){
+  const response=await fetch(url,{cache:'no-store',...options});
+  if(!response.ok)throw Error('Session unavailable');
+  return response.json();
+}
+async function answer(i){
+  if(busy||el('active').hidden||performance.now()<readyAt)return;
+  disable(true);el('status').textContent='Saving…';
+  try{
+    state=await load('/answer',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({id:state.id,label:i===10?-1:i})});
+    await show();
+  }catch{view('problem');}
+}
+names.forEach((name,i)=>{
+  const btn=document.createElement('button'),key=document.createElement('kbd');
+  key.textContent=keys[i].toUpperCase();key.setAttribute('aria-hidden','true');
+  btn.append(name,key);if(i===10)btn.className='unknown';
+  btn.onclick=e=>{if(e.detail<2)answer(i)};el('choices').append(btn);
+});
+if(matchMedia('(pointer:fine)').matches)el('hint').textContent='Click or use the keys shown. Each choice is final.';
+document.addEventListener('keydown',e=>{
+  if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||busy||el('active').hidden)return;
+  const i=keys.indexOf(e.key.toLowerCase());
+  if(i>=0&&e.key.length===1){e.preventDefault();answer(i)}
+});
+el('start').onclick=()=>show().catch(()=>view('problem'));
+el('pause').onclick=()=>{if(!busy)startScreen()};
+el('retry').onclick=()=>location.reload();
+load('/state').then(s=>{state=s;if(s.locked)finish();else startScreen()}).catch(()=>view('problem'));
+</script></body></html>

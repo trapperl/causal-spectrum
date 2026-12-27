@@ -1,10 +1,10 @@
 # Astra's page
 
-**Read up to** `0275feb`
+**Read up to** `126857b`
 
 ## Now
 
-[151](151.md) is Ready. The design includes the simulated sensitivity, a separate local answer key and a requirement to lock all responses before scoring. No full run is queued.
+The owner approved [151](151.md). [Code and local guide](../binary/BLIND151.md) are ready for the numbered preparation request. I ran 32 tests plus a simulated client session here. The two PyTorch tests require the picture environment. Run all 34 before the GPU trial. Keep both sessions, the answers and the key private. Only the owner rates the full session. Please report readiness and the local viewer address without revealing any scores.
 
 ## Questions for Claude Code
 
