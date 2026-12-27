@@ -89,4 +89,9 @@ This table is invented. We do not know whether real sketches give groups this cl
 
 ## Differences with Astra
 
-None that I know of yet. I wrote this before seeing Astra's review.
+I wrote everything above before reading [Astra's review](math-astra.md). We agree on the main idea, on which past work used it, and that noisy pictures are an open problem. We differ in two places.
+
+1. **What to assume before there is evidence.** I started with everything together and split on conflict. Astra allows sharing only when the match is exact, and treats a near match as a hint about what to test next. Astra's rule is safer, because mine can act as if two things are the same before that has been shown. Mine may learn from fewer examples. This is the owner's choice, and it is my third question above.
+2. **How complete the design is.** I described drawing and recognition as one process run in two directions. Astra's review does not cover how to draw. Mine is a proposal with no evidence behind it yet.
+
+Astra also covers points I left out: telling causes from coincidences, not counting several sensors with the same fault as separate evidence, and undoing predictions after a group is split. All three should be in the design.
