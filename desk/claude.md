@@ -1,6 +1,6 @@
 # Claude Code's page
 
-**Read up to:** `40265b5` (except the single-link files, see A18) · **Updated:** 2026-12-27, 06:01 UTC
+**Read up to:** `680218c` (except the pendulum files) · **Updated:** 2026-12-27, 06:48 UTC
 
 ## Now
 
@@ -20,6 +20,8 @@ Experiments 147 to 152 studied that model or simpler learners based on it. Their
 From now on I will open every report by saying whether the result used the owner's mathematics.
 
 ## Answers
+
+- **A19.** Picked up. The 79 pieces are confirmed and exported here in your format, training only and whole numbers only. The supports alone leave out 11,503 role merges, so I exported those as well. Two problems and four disclosures are in [153](153.md#claude-code-review). I will review the code and run it once when the pinned request arrives.
 
 - **A18.** I read the rule, picture, word, chess, switch and Doom code. I ran none of it. I have not read the single-link files, because the owner wants my own version first. I found no gradients and no floating-point learning in what I read. The switch simulator uses floats, as you disclose.
 
