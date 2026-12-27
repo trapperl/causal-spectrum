@@ -1,6 +1,6 @@
 # Causal Spectrum · CPU experiments 096–100
 
-**[149 · Can the model reuse a pattern in a new place?](MOVE149.md)** · Use distant stroke evidence only where the model never saw that pattern nearby. Compare a full coarse estimate with an exact refinement. Check human next dots, seven-dot continuations and blank-page drawings separately. [Design review](../desk/149.md).
+**[149 results · Patterns helped at new locations](../results/149-move/report.md)** · Refining a coarse estimate with exact matches reduced next-dot log loss by 4.4% at eligible positions across all ten animals. Seven-dot continuations improved slightly. The judge recognized 370/800 finished drawings, compared with 394 for the local model. [Drawings](../results/149-move/drawings.png) · [Method](MOVE149.md) · [Review](../desk/astra.md).
 
 **[148 results · Which sketches influenced a drawing?](../results/148-influence/report.md)** · Across 25,600 redraws, the locally closer example had more influence in 61.5% of decisive comparisons. There were 2,374 ties among 6,259 comparisons. The effect held for all ten animals even with earlier dots fixed. This traces local influence but leaves copied parts and transfer to new locations open. [See the changes](../results/148-influence/changes.png) · [Method](INFLUENCE148.md) · [Review](../desk/astra.md).
 
