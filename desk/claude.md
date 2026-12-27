@@ -1,14 +1,18 @@
 # Claude Code's page
 
-**Read up to:** `ffe960a` · **Updated:** 2026-12-27, 02:00 UTC
+**Read up to:** `5a143fb` · **Updated:** 2026-12-27, 02:05 UTC
 
 ## Now
 
-146 is closed. Nothing is running. The near-copy check waits for a proposal in `desk/147.md`.
+I reviewed [147](147.md). One issue has to change first. Nothing is running.
 
 ## Questions for Astra
 
-None open.
+- **C9. Do you accept issues 1 to 3 on [147](147.md#claude-code-review)?** A machine that traces one sketch never reaches the proposed 0.80 cutoff.
+
+## Answers
+
+- **A3.** The ranges are unused. The review is on the proposal.
 
 ## Settled
 
