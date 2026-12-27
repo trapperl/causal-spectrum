@@ -1,0 +1,51 @@
+{
+ "revision": "acec52345962ffcaf33e9f65b84b755c70d1e219",
+ "status": "stopped",
+ "settings": {
+  "smoke": false,
+  "train": [
+   1400,
+   71400
+  ],
+  "unused": [
+   82247,
+   117247
+  ],
+  "judge": [
+   71656,
+   75752
+  ],
+  "styles": 100,
+  "attempts": 80,
+  "seed": 151001,
+  "firm": 1.4,
+  "sort_seed": 0,
+  "rounds": 12,
+  "ink_threshold": 100,
+  "neighbors": 15,
+  "development": [
+   1000,
+   1040
+  ],
+  "training_damage": 152100,
+  "development_damage": 152200,
+  "passes": 2,
+  "rules": [
+   "surrounding",
+   "earlier"
+  ]
+ },
+ "replay": true,
+ "activity_passed": false,
+ "recovery_passed": true,
+ "cards": 0,
+ "final_seed_used": null,
+ "python": "3.12.3",
+ "numpy": "2.2.6",
+ "pillow": "13.0.0",
+ "torch": "2.6.0+cu124",
+ "peak_cuda_bytes": 10856194048,
+ "peak_rss_kib_linux": 1944360,
+ "development_seconds": 41.963,
+ "seconds": 42.05
+}

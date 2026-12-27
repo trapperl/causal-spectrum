@@ -1,0 +1,1783 @@
+{
+ "drafts": {
+  "totals": {
+   "draft": {
+    "pages": 800,
+    "ink": 102294,
+    "ink_fraction": 0.16309630102040817,
+    "blank": 4,
+    "full": 0,
+    "horizontal_pairs": 73108,
+    "vertical_pairs": 72929,
+    "unique_grids": 797,
+    "within_animal_pairs": 31600,
+    "mean_pairwise_hamming": 179.86411392405063,
+    "gaps": 36974,
+    "pages_with_gap": 789,
+    "isolated": 74
+   },
+   "surrounding": {
+    "pass1": {
+     "pages": 800,
+     "ink": 103218,
+     "ink_fraction": 0.16456951530612246,
+     "blank": 4,
+     "full": 0,
+     "horizontal_pairs": 74651,
+     "vertical_pairs": 74575,
+     "unique_grids": 797,
+     "within_animal_pairs": 31600,
+     "mean_pairwise_hamming": 180.66512658227848,
+     "additions": 990,
+     "erasures": 66,
+     "changed_dots": 1056,
+     "unchanged_drawings": 276,
+     "changed_at_least_8": 2,
+     "step_additions": 990,
+     "step_erasures": 66,
+     "reversals": 0,
+     "closed_gaps": 2415,
+     "pages_closing_gaps": 499,
+     "share_closing_gaps": 0.62375,
+     "isolated_removed": 66
+    },
+    "pass2": {
+     "pages": 800,
+     "ink": 103383,
+     "ink_fraction": 0.1648325892857143,
+     "blank": 4,
+     "full": 0,
+     "horizontal_pairs": 74915,
+     "vertical_pairs": 74860,
+     "unique_grids": 797,
+     "within_animal_pairs": 31600,
+     "mean_pairwise_hamming": 180.81477848101267,
+     "additions": 1155,
+     "erasures": 66,
+     "changed_dots": 1221,
+     "unchanged_drawings": 276,
+     "changed_at_least_8": 6,
+     "step_additions": 165,
+     "step_erasures": 0,
+     "reversals": 0,
+     "closed_gaps": 2896,
+     "pages_closing_gaps": 501,
+     "share_closing_gaps": 0.62625,
+     "isolated_removed": 66
+    }
+   },
+   "earlier": {
+    "pass1": {
+     "pages": 800,
+     "ink": 102879,
+     "ink_fraction": 0.16402901785714286,
+     "blank": 4,
+     "full": 0,
+     "horizontal_pairs": 73831,
+     "vertical_pairs": 73623,
+     "unique_grids": 797,
+     "within_animal_pairs": 31600,
+     "mean_pairwise_hamming": 180.35623417721519,
+     "additions": 639,
+     "erasures": 54,
+     "changed_dots": 693,
+     "unchanged_drawings": 349,
+     "changed_at_least_8": 0,
+     "step_additions": 639,
+     "step_erasures": 54,
+     "reversals": 0,
+     "closed_gaps": 607,
+     "pages_closing_gaps": 230,
+     "share_closing_gaps": 0.2875,
+     "isolated_removed": 42
+    },
+    "pass2": {
+     "pages": 800,
+     "ink": 103106,
+     "ink_fraction": 0.16439094387755102,
+     "blank": 4,
+     "full": 0,
+     "horizontal_pairs": 74092,
+     "vertical_pairs": 73880,
+     "unique_grids": 797,
+     "within_animal_pairs": 31600,
+     "mean_pairwise_hamming": 180.5567088607595,
+     "additions": 875,
+     "erasures": 63,
+     "changed_dots": 938,
+     "unchanged_drawings": 349,
+     "changed_at_least_8": 2,
+     "step_additions": 236,
+     "step_erasures": 9,
+     "reversals": 0,
+     "closed_gaps": 778,
+     "pages_closing_gaps": 254,
+     "share_closing_gaps": 0.3175,
+     "isolated_removed": 42
+    }
+   }
+  },
+  "by_animal": {
+   "bird": {
+    "draft": {
+     "pages": 80,
+     "ink": 8670,
+     "ink_fraction": 0.13823341836734693,
+     "blank": 1,
+     "full": 0,
+     "horizontal_pairs": 6353,
+     "vertical_pairs": 5982,
+     "unique_grids": 80,
+     "within_animal_pairs": 3160,
+     "mean_pairwise_hamming": 163.32151898734176,
+     "gaps": 2999,
+     "pages_with_gap": 76,
+     "isolated": 10
+    },
+    "surrounding": {
+     "pass1": {
+      "pages": 80,
+      "ink": 8776,
+      "ink_fraction": 0.1399234693877551,
+      "blank": 1,
+      "full": 0,
+      "horizontal_pairs": 6547,
+      "vertical_pairs": 6160,
+      "unique_grids": 80,
+      "within_animal_pairs": 3160,
+      "mean_pairwise_hamming": 164.5481012658228,
+      "additions": 116,
+      "erasures": 10,
+      "changed_dots": 126,
+      "unchanged_drawings": 29,
+      "changed_at_least_8": 0,
+      "step_additions": 116,
+      "step_erasures": 10,
+      "reversals": 0,
+      "closed_gaps": 294,
+      "pages_closing_gaps": 50,
+      "share_closing_gaps": 0.625,
+      "isolated_removed": 10
+     },
+     "pass2": {
+      "pages": 80,
+      "ink": 8794,
+      "ink_fraction": 0.14021045918367347,
+      "blank": 1,
+      "full": 0,
+      "horizontal_pairs": 6579,
+      "vertical_pairs": 6186,
+      "unique_grids": 80,
+      "within_animal_pairs": 3160,
+      "mean_pairwise_hamming": 164.7594936708861,
+      "additions": 134,
+      "erasures": 10,
+      "changed_dots": 144,
+      "unchanged_drawings": 29,
+      "changed_at_least_8": 2,
+      "step_additions": 18,
+      "step_erasures": 0,
+      "reversals": 0,
+      "closed_gaps": 339,
+      "pages_closing_gaps": 50,
+      "share_closing_gaps": 0.625,
+      "isolated_removed": 10
+     }
+    },
+    "earlier": {
+     "pass1": {
+      "pages": 80,
+      "ink": 8707,
+      "ink_fraction": 0.1388233418367347,
+      "blank": 1,
+      "full": 0,
+      "horizontal_pairs": 6407,
+      "vertical_pairs": 6022,
+      "unique_grids": 80,
+      "within_animal_pairs": 3160,
+      "mean_pairwise_hamming": 163.76297468354431,
+      "additions": 43,
+      "erasures": 6,
+      "changed_dots": 49,
+      "unchanged_drawings": 46,
+      "changed_at_least_8": 0,
+      "step_additions": 43,
+      "step_erasures": 6,
+      "reversals": 0,
+      "closed_gaps": 40,
+      "pages_closing_gaps": 15,
+      "share_closing_gaps": 0.1875,
+      "isolated_removed": 6
+     },
+     "pass2": {
+      "pages": 80,
+      "ink": 8716,
+      "ink_fraction": 0.13896683673469387,
+      "blank": 1,
+      "full": 0,
+      "horizontal_pairs": 6416,
+      "vertical_pairs": 6031,
+      "unique_grids": 80,
+      "within_animal_pairs": 3160,
+      "mean_pairwise_hamming": 163.86772151898734,
+      "additions": 52,
+      "erasures": 6,
+      "changed_dots": 58,
+      "unchanged_drawings": 46,
+      "changed_at_least_8": 0,
+      "step_additions": 9,
+      "step_erasures": 0,
+      "reversals": 0,
+      "closed_gaps": 45,
+      "pages_closing_gaps": 16,
+      "share_closing_gaps": 0.2,
+      "isolated_removed": 6
+     }
+    }
+   },
+   "cat": {
+    "draft": {
+     "pages": 80,
+     "ink": 10751,
+     "ink_fraction": 0.1714126275510204,
+     "blank": 0,
+     "full": 0,
+     "horizontal_pairs": 7786,
+     "vertical_pairs": 7618,
+     "unique_grids": 80,
+     "within_animal_pairs": 3160,
+     "mean_pairwise_hamming": 190.92753164556962,
+     "gaps": 3742,
+     "pages_with_gap": 80,
+     "isolated": 6
+    },
+    "surrounding": {
+     "pass1": {
+      "pages": 80,
+      "ink": 10831,
+      "ink_fraction": 0.17268813775510203,
+      "blank": 0,
+      "full": 0,
+      "horizontal_pairs": 7917,
+      "vertical_pairs": 7759,
+      "unique_grids": 80,
+      "within_animal_pairs": 3160,
+      "mean_pairwise_hamming": 191.57816455696204,
+      "additions": 85,
+      "erasures": 5,
+      "changed_dots": 90,
+      "unchanged_drawings": 28,
+      "changed_at_least_8": 0,
+      "step_additions": 85,
+      "step_erasures": 5,
+      "reversals": 0,
+      "closed_gaps": 208,
+      "pages_closing_gaps": 51,
+      "share_closing_gaps": 0.6375,
+      "isolated_removed": 5
+     },
+     "pass2": {
+      "pages": 80,
+      "ink": 10842,
+      "ink_fraction": 0.17286352040816327,
+      "blank": 0,
+      "full": 0,
+      "horizontal_pairs": 7934,
+      "vertical_pairs": 7779,
+      "unique_grids": 80,
+      "within_animal_pairs": 3160,
+      "mean_pairwise_hamming": 191.6746835443038,
+      "additions": 96,
+      "erasures": 5,
+      "changed_dots": 101,
+      "unchanged_drawings": 28,
+      "changed_at_least_8": 0,
+      "step_additions": 11,
+      "step_erasures": 0,
+      "reversals": 0,
+      "closed_gaps": 241,
+      "pages_closing_gaps": 51,
+      "share_closing_gaps": 0.6375,
+      "isolated_removed": 5
+     }
+    },
+    "earlier": {
+     "pass1": {
+      "pages": 80,
+      "ink": 10808,
+      "ink_fraction": 0.17232142857142857,
+      "blank": 0,
+      "full": 0,
+      "horizontal_pairs": 7854,
+      "vertical_pairs": 7688,
+      "unique_grids": 80,
+      "within_animal_pairs": 3160,
+      "mean_pairwise_hamming": 191.50189873417722,
+      "additions": 61,
+      "erasures": 4,
+      "changed_dots": 65,
+      "unchanged_drawings": 33,
+      "changed_at_least_8": 0,
+      "step_additions": 61,
+      "step_erasures": 4,
+      "reversals": 0,
+      "closed_gaps": 65,
+      "pages_closing_gaps": 25,
+      "share_closing_gaps": 0.3125,
+      "isolated_removed": 1
+     },
+     "pass2": {
+      "pages": 80,
+      "ink": 10820,
+      "ink_fraction": 0.1725127551020408,
+      "blank": 0,
+      "full": 0,
+      "horizontal_pairs": 7866,
+      "vertical_pairs": 7699,
+      "unique_grids": 80,
+      "within_animal_pairs": 3160,
+      "mean_pairwise_hamming": 191.65443037974683,
+      "additions": 74,
+      "erasures": 5,
+      "changed_dots": 79,
+      "unchanged_drawings": 33,
+      "changed_at_least_8": 0,
+      "step_additions": 13,
+      "step_erasures": 1,
+      "reversals": 0,
+      "closed_gaps": 69,
+      "pages_closing_gaps": 26,
+      "share_closing_gaps": 0.325,
+      "isolated_removed": 1
+     }
+    }
+   },
+   "dog": {
+    "draft": {
+     "pages": 80,
+     "ink": 10984,
+     "ink_fraction": 0.17512755102040817,
+     "blank": 0,
+     "full": 0,
+     "horizontal_pairs": 8107,
+     "vertical_pairs": 7792,
+     "unique_grids": 80,
+     "within_animal_pairs": 3160,
+     "mean_pairwise_hamming": 187.18291139240506,
+     "gaps": 4445,
+     "pages_with_gap": 80,
+     "isolated": 10
+    },
+    "surrounding": {
+     "pass1": {
+      "pages": 80,
+      "ink": 11091,
+      "ink_fraction": 0.17683354591836734,
+      "blank": 0,
+      "full": 0,
+      "horizontal_pairs": 8290,
+      "vertical_pairs": 7981,
+      "unique_grids": 80,
+      "within_animal_pairs": 3160,
+      "mean_pairwise_hamming": 187.92943037974683,
+      "additions": 116,
+      "erasures": 9,
+      "changed_dots": 125,
+      "unchanged_drawings": 24,
+      "changed_at_least_8": 1,
+      "step_additions": 116,
+      "step_erasures": 9,
+      "reversals": 0,
+      "closed_gaps": 268,
+      "pages_closing_gaps": 54,
+      "share_closing_gaps": 0.675,
+      "isolated_removed": 9
+     },
+     "pass2": {
+      "pages": 80,
+      "ink": 11106,
+      "ink_fraction": 0.17707270408163264,
+      "blank": 0,
+      "full": 0,
+      "horizontal_pairs": 8317,
+      "vertical_pairs": 8007,
+      "unique_grids": 80,
+      "within_animal_pairs": 3160,
+      "mean_pairwise_hamming": 188.06582278481014,
+      "additions": 131,
+      "erasures": 9,
+      "changed_dots": 140,
+      "unchanged_drawings": 24,
+      "changed_at_least_8": 1,
+      "step_additions": 15,
+      "step_erasures": 0,
+      "reversals": 0,
+      "closed_gaps": 318,
+      "pages_closing_gaps": 54,
+      "share_closing_gaps": 0.675,
+      "isolated_removed": 9
+     }
+    },
+    "earlier": {
+     "pass1": {
+      "pages": 80,
+      "ink": 11034,
+      "ink_fraction": 0.17592474489795917,
+      "blank": 0,
+      "full": 0,
+      "horizontal_pairs": 8177,
+      "vertical_pairs": 7862,
+      "unique_grids": 80,
+      "within_animal_pairs": 3160,
+      "mean_pairwise_hamming": 187.5259493670886,
+      "additions": 60,
+      "erasures": 10,
+      "changed_dots": 70,
+      "unchanged_drawings": 37,
+      "changed_at_least_8": 0,
+      "step_additions": 60,
+      "step_erasures": 10,
+      "reversals": 0,
+      "closed_gaps": 76,
+      "pages_closing_gaps": 28,
+      "share_closing_gaps": 0.35,
+      "isolated_removed": 7
+     },
+     "pass2": {
+      "pages": 80,
+      "ink": 11059,
+      "ink_fraction": 0.1763233418367347,
+      "blank": 0,
+      "full": 0,
+      "horizontal_pairs": 8204,
+      "vertical_pairs": 7894,
+      "unique_grids": 80,
+      "within_animal_pairs": 3160,
+      "mean_pairwise_hamming": 187.76993670886077,
+      "additions": 87,
+      "erasures": 12,
+      "changed_dots": 99,
+      "unchanged_drawings": 37,
+      "changed_at_least_8": 1,
+      "step_additions": 27,
+      "step_erasures": 2,
+      "reversals": 0,
+      "closed_gaps": 99,
+      "pages_closing_gaps": 29,
+      "share_closing_gaps": 0.3625,
+      "isolated_removed": 7
+     }
+    }
+   },
+   "frog": {
+    "draft": {
+     "pages": 80,
+     "ink": 9571,
+     "ink_fraction": 0.15259885204081633,
+     "blank": 0,
+     "full": 0,
+     "horizontal_pairs": 7130,
+     "vertical_pairs": 6488,
+     "unique_grids": 80,
+     "within_animal_pairs": 3160,
+     "mean_pairwise_hamming": 181.25981012658227,
+     "gaps": 3244,
+     "pages_with_gap": 79,
+     "isolated": 13
+    },
+    "surrounding": {
+     "pass1": {
+      "pages": 80,
+      "ink": 9664,
+      "ink_fraction": 0.1540816326530612,
+      "blank": 0,
+      "full": 0,
+      "horizontal_pairs": 7306,
+      "vertical_pairs": 6653,
+      "unique_grids": 80,
+      "within_animal_pairs": 3160,
+      "mean_pairwise_hamming": 182.30759493670885,
+      "additions": 106,
+      "erasures": 13,
+      "changed_dots": 119,
+      "unchanged_drawings": 24,
+      "changed_at_least_8": 0,
+      "step_additions": 106,
+      "step_erasures": 13,
+      "reversals": 0,
+      "closed_gaps": 251,
+      "pages_closing_gaps": 53,
+      "share_closing_gaps": 0.6625,
+      "isolated_removed": 13
+     },
+     "pass2": {
+      "pages": 80,
+      "ink": 9683,
+      "ink_fraction": 0.1543845663265306,
+      "blank": 0,
+      "full": 0,
+      "horizontal_pairs": 7338,
+      "vertical_pairs": 6686,
+      "unique_grids": 80,
+      "within_animal_pairs": 3160,
+      "mean_pairwise_hamming": 182.53449367088606,
+      "additions": 125,
+      "erasures": 13,
+      "changed_dots": 138,
+      "unchanged_drawings": 24,
+      "changed_at_least_8": 0,
+      "step_additions": 19,
+      "step_erasures": 0,
+      "reversals": 0,
+      "closed_gaps": 314,
+      "pages_closing_gaps": 53,
+      "share_closing_gaps": 0.6625,
+      "isolated_removed": 13
+     }
+    },
+    "earlier": {
+     "pass1": {
+      "pages": 80,
+      "ink": 9625,
+      "ink_fraction": 0.15345982142857142,
+      "blank": 0,
+      "full": 0,
+      "horizontal_pairs": 7204,
+      "vertical_pairs": 6556,
+      "unique_grids": 80,
+      "within_animal_pairs": 3160,
+      "mean_pairwise_hamming": 181.84082278481011,
+      "additions": 62,
+      "erasures": 8,
+      "changed_dots": 70,
+      "unchanged_drawings": 33,
+      "changed_at_least_8": 0,
+      "step_additions": 62,
+      "step_erasures": 8,
+      "reversals": 0,
+      "closed_gaps": 65,
+      "pages_closing_gaps": 29,
+      "share_closing_gaps": 0.3625,
+      "isolated_removed": 7
+     },
+     "pass2": {
+      "pages": 80,
+      "ink": 9645,
+      "ink_fraction": 0.15377869897959184,
+      "blank": 0,
+      "full": 0,
+      "horizontal_pairs": 7228,
+      "vertical_pairs": 6576,
+      "unique_grids": 80,
+      "within_animal_pairs": 3160,
+      "mean_pairwise_hamming": 182.0863924050633,
+      "additions": 83,
+      "erasures": 9,
+      "changed_dots": 92,
+      "unchanged_drawings": 33,
+      "changed_at_least_8": 0,
+      "step_additions": 21,
+      "step_erasures": 1,
+      "reversals": 0,
+      "closed_gaps": 76,
+      "pages_closing_gaps": 30,
+      "share_closing_gaps": 0.375,
+      "isolated_removed": 7
+     }
+    }
+   },
+   "horse": {
+    "draft": {
+     "pages": 80,
+     "ink": 10971,
+     "ink_fraction": 0.1749202806122449,
+     "blank": 1,
+     "full": 0,
+     "horizontal_pairs": 8378,
+     "vertical_pairs": 8147,
+     "unique_grids": 80,
+     "within_animal_pairs": 3160,
+     "mean_pairwise_hamming": 177.5028481012658,
+     "gaps": 3811,
+     "pages_with_gap": 78,
+     "isolated": 7
+    },
+    "surrounding": {
+     "pass1": {
+      "pages": 80,
+      "ink": 11077,
+      "ink_fraction": 0.17661033163265305,
+      "blank": 1,
+      "full": 0,
+      "horizontal_pairs": 8549,
+      "vertical_pairs": 8340,
+      "unique_grids": 80,
+      "within_animal_pairs": 3160,
+      "mean_pairwise_hamming": 178.00221518987343,
+      "additions": 113,
+      "erasures": 7,
+      "changed_dots": 120,
+      "unchanged_drawings": 21,
+      "changed_at_least_8": 0,
+      "step_additions": 113,
+      "step_erasures": 7,
+      "reversals": 0,
+      "closed_gaps": 283,
+      "pages_closing_gaps": 58,
+      "share_closing_gaps": 0.725,
+      "isolated_removed": 7
+     },
+     "pass2": {
+      "pages": 80,
+      "ink": 11108,
+      "ink_fraction": 0.1771045918367347,
+      "blank": 1,
+      "full": 0,
+      "horizontal_pairs": 8600,
+      "vertical_pairs": 8391,
+      "unique_grids": 80,
+      "within_animal_pairs": 3160,
+      "mean_pairwise_hamming": 178.15632911392404,
+      "additions": 144,
+      "erasures": 7,
+      "changed_dots": 151,
+      "unchanged_drawings": 21,
+      "changed_at_least_8": 0,
+      "step_additions": 31,
+      "step_erasures": 0,
+      "reversals": 0,
+      "closed_gaps": 375,
+      "pages_closing_gaps": 58,
+      "share_closing_gaps": 0.725,
+      "isolated_removed": 7
+     }
+    },
+    "earlier": {
+     "pass1": {
+      "pages": 80,
+      "ink": 11046,
+      "ink_fraction": 0.17611607142857144,
+      "blank": 1,
+      "full": 0,
+      "horizontal_pairs": 8466,
+      "vertical_pairs": 8235,
+      "unique_grids": 80,
+      "within_animal_pairs": 3160,
+      "mean_pairwise_hamming": 177.91645569620252,
+      "additions": 81,
+      "erasures": 6,
+      "changed_dots": 87,
+      "unchanged_drawings": 30,
+      "changed_at_least_8": 0,
+      "step_additions": 81,
+      "step_erasures": 6,
+      "reversals": 0,
+      "closed_gaps": 64,
+      "pages_closing_gaps": 24,
+      "share_closing_gaps": 0.3,
+      "isolated_removed": 6
+     },
+     "pass2": {
+      "pages": 80,
+      "ink": 11081,
+      "ink_fraction": 0.17667410714285714,
+      "blank": 1,
+      "full": 0,
+      "horizontal_pairs": 8506,
+      "vertical_pairs": 8274,
+      "unique_grids": 80,
+      "within_animal_pairs": 3160,
+      "mean_pairwise_hamming": 178.15348101265823,
+      "additions": 116,
+      "erasures": 6,
+      "changed_dots": 122,
+      "unchanged_drawings": 30,
+      "changed_at_least_8": 0,
+      "step_additions": 35,
+      "step_erasures": 0,
+      "reversals": 0,
+      "closed_gaps": 84,
+      "pages_closing_gaps": 26,
+      "share_closing_gaps": 0.325,
+      "isolated_removed": 6
+     }
+    }
+   },
+   "elephant": {
+    "draft": {
+     "pages": 80,
+     "ink": 10271,
+     "ink_fraction": 0.1637595663265306,
+     "blank": 0,
+     "full": 0,
+     "horizontal_pairs": 7427,
+     "vertical_pairs": 7383,
+     "unique_grids": 80,
+     "within_animal_pairs": 3160,
+     "mean_pairwise_hamming": 179.9136075949367,
+     "gaps": 3335,
+     "pages_with_gap": 80,
+     "isolated": 6
+    },
+    "surrounding": {
+     "pass1": {
+      "pages": 80,
+      "ink": 10381,
+      "ink_fraction": 0.16551339285714287,
+      "blank": 0,
+      "full": 0,
+      "horizontal_pairs": 7607,
+      "vertical_pairs": 7582,
+      "unique_grids": 80,
+      "within_animal_pairs": 3160,
+      "mean_pairwise_hamming": 180.8496835443038,
+      "additions": 116,
+      "erasures": 6,
+      "changed_dots": 122,
+      "unchanged_drawings": 20,
+      "changed_at_least_8": 1,
+      "step_additions": 116,
+      "step_erasures": 6,
+      "reversals": 0,
+      "closed_gaps": 298,
+      "pages_closing_gaps": 57,
+      "share_closing_gaps": 0.7125,
+      "isolated_removed": 6
+     },
+     "pass2": {
+      "pages": 80,
+      "ink": 10398,
+      "ink_fraction": 0.16578443877551022,
+      "blank": 0,
+      "full": 0,
+      "horizontal_pairs": 7635,
+      "vertical_pairs": 7612,
+      "unique_grids": 80,
+      "within_animal_pairs": 3160,
+      "mean_pairwise_hamming": 181.00063291139242,
+      "additions": 133,
+      "erasures": 6,
+      "changed_dots": 139,
+      "unchanged_drawings": 20,
+      "changed_at_least_8": 1,
+      "step_additions": 17,
+      "step_erasures": 0,
+      "reversals": 0,
+      "closed_gaps": 347,
+      "pages_closing_gaps": 57,
+      "share_closing_gaps": 0.7125,
+      "isolated_removed": 6
+     }
+    },
+    "earlier": {
+     "pass1": {
+      "pages": 80,
+      "ink": 10323,
+      "ink_fraction": 0.16458864795918368,
+      "blank": 0,
+      "full": 0,
+      "horizontal_pairs": 7487,
+      "vertical_pairs": 7444,
+      "unique_grids": 80,
+      "within_animal_pairs": 3160,
+      "mean_pairwise_hamming": 180.37689873417722,
+      "additions": 55,
+      "erasures": 3,
+      "changed_dots": 58,
+      "unchanged_drawings": 37,
+      "changed_at_least_8": 0,
+      "step_additions": 55,
+      "step_erasures": 3,
+      "reversals": 0,
+      "closed_gaps": 49,
+      "pages_closing_gaps": 22,
+      "share_closing_gaps": 0.275,
+      "isolated_removed": 3
+     },
+     "pass2": {
+      "pages": 80,
+      "ink": 10338,
+      "ink_fraction": 0.164827806122449,
+      "blank": 0,
+      "full": 0,
+      "horizontal_pairs": 7508,
+      "vertical_pairs": 7460,
+      "unique_grids": 80,
+      "within_animal_pairs": 3160,
+      "mean_pairwise_hamming": 180.5253164556962,
+      "additions": 70,
+      "erasures": 3,
+      "changed_dots": 73,
+      "unchanged_drawings": 37,
+      "changed_at_least_8": 0,
+      "step_additions": 15,
+      "step_erasures": 0,
+      "reversals": 0,
+      "closed_gaps": 66,
+      "pages_closing_gaps": 23,
+      "share_closing_gaps": 0.2875,
+      "isolated_removed": 3
+     }
+    }
+   },
+   "fish": {
+    "draft": {
+     "pages": 80,
+     "ink": 8372,
+     "ink_fraction": 0.13348214285714285,
+     "blank": 1,
+     "full": 0,
+     "horizontal_pairs": 5779,
+     "vertical_pairs": 5222,
+     "unique_grids": 80,
+     "within_animal_pairs": 3160,
+     "mean_pairwise_hamming": 146.29050632911392,
+     "gaps": 2450,
+     "pages_with_gap": 79,
+     "isolated": 8
+    },
+    "surrounding": {
+     "pass1": {
+      "pages": 80,
+      "ink": 8407,
+      "ink_fraction": 0.13404017857142858,
+      "blank": 1,
+      "full": 0,
+      "horizontal_pairs": 5849,
+      "vertical_pairs": 5285,
+      "unique_grids": 80,
+      "within_animal_pairs": 3160,
+      "mean_pairwise_hamming": 146.59715189873418,
+      "additions": 42,
+      "erasures": 7,
+      "changed_dots": 49,
+      "unchanged_drawings": 45,
+      "changed_at_least_8": 0,
+      "step_additions": 42,
+      "step_erasures": 7,
+      "reversals": 0,
+      "closed_gaps": 100,
+      "pages_closing_gaps": 26,
+      "share_closing_gaps": 0.325,
+      "isolated_removed": 7
+     },
+     "pass2": {
+      "pages": 80,
+      "ink": 8413,
+      "ink_fraction": 0.1341358418367347,
+      "blank": 1,
+      "full": 0,
+      "horizontal_pairs": 5859,
+      "vertical_pairs": 5295,
+      "unique_grids": 80,
+      "within_animal_pairs": 3160,
+      "mean_pairwise_hamming": 146.6762658227848,
+      "additions": 48,
+      "erasures": 7,
+      "changed_dots": 55,
+      "unchanged_drawings": 45,
+      "changed_at_least_8": 0,
+      "step_additions": 6,
+      "step_erasures": 0,
+      "reversals": 0,
+      "closed_gaps": 115,
+      "pages_closing_gaps": 27,
+      "share_closing_gaps": 0.3375,
+      "isolated_removed": 7
+     }
+    },
+    "earlier": {
+     "pass1": {
+      "pages": 80,
+      "ink": 8409,
+      "ink_fraction": 0.13407206632653063,
+      "blank": 1,
+      "full": 0,
+      "horizontal_pairs": 5819,
+      "vertical_pairs": 5261,
+      "unique_grids": 80,
+      "within_animal_pairs": 3160,
+      "mean_pairwise_hamming": 146.65411392405062,
+      "additions": 44,
+      "erasures": 7,
+      "changed_dots": 51,
+      "unchanged_drawings": 41,
+      "changed_at_least_8": 0,
+      "step_additions": 44,
+      "step_erasures": 7,
+      "reversals": 0,
+      "closed_gaps": 16,
+      "pages_closing_gaps": 7,
+      "share_closing_gaps": 0.0875,
+      "isolated_removed": 6
+     },
+     "pass2": {
+      "pages": 80,
+      "ink": 8425,
+      "ink_fraction": 0.13432716836734693,
+      "blank": 1,
+      "full": 0,
+      "horizontal_pairs": 5837,
+      "vertical_pairs": 5275,
+      "unique_grids": 80,
+      "within_animal_pairs": 3160,
+      "mean_pairwise_hamming": 146.85791139240507,
+      "additions": 61,
+      "erasures": 8,
+      "changed_dots": 69,
+      "unchanged_drawings": 41,
+      "changed_at_least_8": 0,
+      "step_additions": 17,
+      "step_erasures": 1,
+      "reversals": 0,
+      "closed_gaps": 19,
+      "pages_closing_gaps": 10,
+      "share_closing_gaps": 0.125,
+      "isolated_removed": 6
+     }
+    }
+   },
+   "giraffe": {
+    "draft": {
+     "pages": 80,
+     "ink": 9415,
+     "ink_fraction": 0.15011160714285715,
+     "blank": 0,
+     "full": 0,
+     "horizontal_pairs": 6495,
+     "vertical_pairs": 7231,
+     "unique_grids": 80,
+     "within_animal_pairs": 3160,
+     "mean_pairwise_hamming": 174.07879746835442,
+     "gaps": 3594,
+     "pages_with_gap": 79,
+     "isolated": 0
+    },
+    "surrounding": {
+     "pass1": {
+      "pages": 80,
+      "ink": 9487,
+      "ink_fraction": 0.15125956632653062,
+      "blank": 0,
+      "full": 0,
+      "horizontal_pairs": 6600,
+      "vertical_pairs": 7357,
+      "unique_grids": 80,
+      "within_animal_pairs": 3160,
+      "mean_pairwise_hamming": 174.9642405063291,
+      "additions": 72,
+      "erasures": 0,
+      "changed_dots": 72,
+      "unchanged_drawings": 36,
+      "changed_at_least_8": 0,
+      "step_additions": 72,
+      "step_erasures": 0,
+      "reversals": 0,
+      "closed_gaps": 176,
+      "pages_closing_gaps": 42,
+      "share_closing_gaps": 0.525,
+      "isolated_removed": 0
+     },
+     "pass2": {
+      "pages": 80,
+      "ink": 9504,
+      "ink_fraction": 0.15153061224489797,
+      "blank": 0,
+      "full": 0,
+      "horizontal_pairs": 6621,
+      "vertical_pairs": 7391,
+      "unique_grids": 80,
+      "within_animal_pairs": 3160,
+      "mean_pairwise_hamming": 175.16012658227848,
+      "additions": 89,
+      "erasures": 0,
+      "changed_dots": 89,
+      "unchanged_drawings": 36,
+      "changed_at_least_8": 0,
+      "step_additions": 17,
+      "step_erasures": 0,
+      "reversals": 0,
+      "closed_gaps": 220,
+      "pages_closing_gaps": 43,
+      "share_closing_gaps": 0.5375,
+      "isolated_removed": 0
+     }
+    },
+    "earlier": {
+     "pass1": {
+      "pages": 80,
+      "ink": 9501,
+      "ink_fraction": 0.1514827806122449,
+      "blank": 0,
+      "full": 0,
+      "horizontal_pairs": 6596,
+      "vertical_pairs": 7328,
+      "unique_grids": 80,
+      "within_animal_pairs": 3160,
+      "mean_pairwise_hamming": 174.9990506329114,
+      "additions": 87,
+      "erasures": 1,
+      "changed_dots": 88,
+      "unchanged_drawings": 28,
+      "changed_at_least_8": 0,
+      "step_additions": 87,
+      "step_erasures": 1,
+      "reversals": 0,
+      "closed_gaps": 94,
+      "pages_closing_gaps": 29,
+      "share_closing_gaps": 0.3625,
+      "isolated_removed": 0
+     },
+     "pass2": {
+      "pages": 80,
+      "ink": 9543,
+      "ink_fraction": 0.15215242346938776,
+      "blank": 0,
+      "full": 0,
+      "horizontal_pairs": 6645,
+      "vertical_pairs": 7376,
+      "unique_grids": 80,
+      "within_animal_pairs": 3160,
+      "mean_pairwise_hamming": 175.44272151898736,
+      "additions": 130,
+      "erasures": 2,
+      "changed_dots": 132,
+      "unchanged_drawings": 28,
+      "changed_at_least_8": 1,
+      "step_additions": 43,
+      "step_erasures": 1,
+      "reversals": 0,
+      "closed_gaps": 130,
+      "pages_closing_gaps": 35,
+      "share_closing_gaps": 0.4375,
+      "isolated_removed": 0
+     }
+    }
+   },
+   "rabbit": {
+    "draft": {
+     "pages": 80,
+     "ink": 11498,
+     "ink_fraction": 0.18332270408163265,
+     "blank": 0,
+     "full": 0,
+     "horizontal_pairs": 7940,
+     "vertical_pairs": 8672,
+     "unique_grids": 80,
+     "within_animal_pairs": 3160,
+     "mean_pairwise_hamming": 198.24430379746835,
+     "gaps": 4576,
+     "pages_with_gap": 79,
+     "isolated": 11
+    },
+    "surrounding": {
+     "pass1": {
+      "pages": 80,
+      "ink": 11621,
+      "ink_fraction": 0.18528380102040817,
+      "blank": 0,
+      "full": 0,
+      "horizontal_pairs": 8135,
+      "vertical_pairs": 8896,
+      "unique_grids": 80,
+      "within_animal_pairs": 3160,
+      "mean_pairwise_hamming": 199.15727848101267,
+      "additions": 129,
+      "erasures": 6,
+      "changed_dots": 135,
+      "unchanged_drawings": 18,
+      "changed_at_least_8": 0,
+      "step_additions": 129,
+      "step_erasures": 6,
+      "reversals": 0,
+      "closed_gaps": 320,
+      "pages_closing_gaps": 60,
+      "share_closing_gaps": 0.75,
+      "isolated_removed": 6
+     },
+     "pass2": {
+      "pages": 80,
+      "ink": 11639,
+      "ink_fraction": 0.18557079081632652,
+      "blank": 0,
+      "full": 0,
+      "horizontal_pairs": 8162,
+      "vertical_pairs": 8927,
+      "unique_grids": 80,
+      "within_animal_pairs": 3160,
+      "mean_pairwise_hamming": 199.2623417721519,
+      "additions": 147,
+      "erasures": 6,
+      "changed_dots": 153,
+      "unchanged_drawings": 18,
+      "changed_at_least_8": 1,
+      "step_additions": 18,
+      "step_erasures": 0,
+      "reversals": 0,
+      "closed_gaps": 371,
+      "pages_closing_gaps": 60,
+      "share_closing_gaps": 0.75,
+      "isolated_removed": 6
+     }
+    },
+    "earlier": {
+     "pass1": {
+      "pages": 80,
+      "ink": 11570,
+      "ink_fraction": 0.18447066326530612,
+      "blank": 0,
+      "full": 0,
+      "horizontal_pairs": 8037,
+      "vertical_pairs": 8758,
+      "unique_grids": 80,
+      "within_animal_pairs": 3160,
+      "mean_pairwise_hamming": 198.7651898734177,
+      "additions": 78,
+      "erasures": 6,
+      "changed_dots": 84,
+      "unchanged_drawings": 29,
+      "changed_at_least_8": 0,
+      "step_additions": 78,
+      "step_erasures": 6,
+      "reversals": 0,
+      "closed_gaps": 90,
+      "pages_closing_gaps": 34,
+      "share_closing_gaps": 0.425,
+      "isolated_removed": 4
+     },
+     "pass2": {
+      "pages": 80,
+      "ink": 11597,
+      "ink_fraction": 0.18490114795918366,
+      "blank": 0,
+      "full": 0,
+      "horizontal_pairs": 8075,
+      "vertical_pairs": 8795,
+      "unique_grids": 80,
+      "within_animal_pairs": 3160,
+      "mean_pairwise_hamming": 198.9503164556962,
+      "additions": 107,
+      "erasures": 8,
+      "changed_dots": 115,
+      "unchanged_drawings": 29,
+      "changed_at_least_8": 0,
+      "step_additions": 29,
+      "step_erasures": 2,
+      "reversals": 0,
+      "closed_gaps": 130,
+      "pages_closing_gaps": 37,
+      "share_closing_gaps": 0.4625,
+      "isolated_removed": 4
+     }
+    }
+   },
+   "butterfly": {
+    "draft": {
+     "pages": 80,
+     "ink": 11791,
+     "ink_fraction": 0.18799426020408164,
+     "blank": 1,
+     "full": 0,
+     "horizontal_pairs": 7713,
+     "vertical_pairs": 8394,
+     "unique_grids": 80,
+     "within_animal_pairs": 3160,
+     "mean_pairwise_hamming": 199.91930379746836,
+     "gaps": 4778,
+     "pages_with_gap": 79,
+     "isolated": 3
+    },
+    "surrounding": {
+     "pass1": {
+      "pages": 80,
+      "ink": 11883,
+      "ink_fraction": 0.1894610969387755,
+      "blank": 1,
+      "full": 0,
+      "horizontal_pairs": 7851,
+      "vertical_pairs": 8562,
+      "unique_grids": 80,
+      "within_animal_pairs": 3160,
+      "mean_pairwise_hamming": 200.71740506329115,
+      "additions": 95,
+      "erasures": 3,
+      "changed_dots": 98,
+      "unchanged_drawings": 31,
+      "changed_at_least_8": 0,
+      "step_additions": 95,
+      "step_erasures": 3,
+      "reversals": 0,
+      "closed_gaps": 217,
+      "pages_closing_gaps": 48,
+      "share_closing_gaps": 0.6,
+      "isolated_removed": 3
+     },
+     "pass2": {
+      "pages": 80,
+      "ink": 11896,
+      "ink_fraction": 0.1896683673469388,
+      "blank": 1,
+      "full": 0,
+      "horizontal_pairs": 7870,
+      "vertical_pairs": 8586,
+      "unique_grids": 80,
+      "within_animal_pairs": 3160,
+      "mean_pairwise_hamming": 200.85759493670886,
+      "additions": 108,
+      "erasures": 3,
+      "changed_dots": 111,
+      "unchanged_drawings": 31,
+      "changed_at_least_8": 1,
+      "step_additions": 13,
+      "step_erasures": 0,
+      "reversals": 0,
+      "closed_gaps": 256,
+      "pages_closing_gaps": 48,
+      "share_closing_gaps": 0.6,
+      "isolated_removed": 3
+     }
+    },
+    "earlier": {
+     "pass1": {
+      "pages": 80,
+      "ink": 11856,
+      "ink_fraction": 0.18903061224489795,
+      "blank": 1,
+      "full": 0,
+      "horizontal_pairs": 7784,
+      "vertical_pairs": 8469,
+      "unique_grids": 80,
+      "within_animal_pairs": 3160,
+      "mean_pairwise_hamming": 200.21898734177216,
+      "additions": 68,
+      "erasures": 3,
+      "changed_dots": 71,
+      "unchanged_drawings": 35,
+      "changed_at_least_8": 0,
+      "step_additions": 68,
+      "step_erasures": 3,
+      "reversals": 0,
+      "closed_gaps": 48,
+      "pages_closing_gaps": 17,
+      "share_closing_gaps": 0.2125,
+      "isolated_removed": 2
+     },
+     "pass2": {
+      "pages": 80,
+      "ink": 11882,
+      "ink_fraction": 0.1894451530612245,
+      "blank": 1,
+      "full": 0,
+      "horizontal_pairs": 7807,
+      "vertical_pairs": 8500,
+      "unique_grids": 80,
+      "within_animal_pairs": 3160,
+      "mean_pairwise_hamming": 200.25886075949367,
+      "additions": 95,
+      "erasures": 4,
+      "changed_dots": 99,
+      "unchanged_drawings": 35,
+      "changed_at_least_8": 0,
+      "step_additions": 27,
+      "step_erasures": 1,
+      "reversals": 0,
+      "closed_gaps": 60,
+      "pages_closing_gaps": 22,
+      "share_closing_gaps": 0.275,
+      "isolated_removed": 2
+     }
+    }
+   }
+  }
+ },
+ "damage": {
+  "totals": {
+   "pages": 400,
+   "missing_ink": 15506,
+   "stray_ink": 2527,
+   "before_wrong": 18033,
+   "surrounding": {
+    "pass1": {
+     "recovered_missing": 4545,
+     "removed_stray": 1723,
+     "new_errors": 1131,
+     "wrong": 12896,
+     "net_fixed": 5137
+    },
+    "pass2": {
+     "recovered_missing": 4974,
+     "removed_stray": 1727,
+     "new_errors": 1352,
+     "wrong": 12684,
+     "net_fixed": 5349
+    }
+   },
+   "earlier": {
+    "pass1": {
+     "recovered_missing": 2080,
+     "removed_stray": 1133,
+     "new_errors": 810,
+     "wrong": 15630,
+     "net_fixed": 2403
+    },
+    "pass2": {
+     "recovered_missing": 2377,
+     "removed_stray": 1206,
+     "new_errors": 1139,
+     "wrong": 15589,
+     "net_fixed": 2444
+    }
+   }
+  },
+  "by_animal": {
+   "bird": {
+    "pages": 40,
+    "missing_ink": 1366,
+    "stray_ink": 257,
+    "before_wrong": 1623,
+    "surrounding": {
+     "pass1": {
+      "recovered_missing": 347,
+      "removed_stray": 186,
+      "new_errors": 112,
+      "wrong": 1202,
+      "net_fixed": 421
+     },
+     "pass2": {
+      "recovered_missing": 376,
+      "removed_stray": 187,
+      "new_errors": 142,
+      "wrong": 1202,
+      "net_fixed": 421
+     }
+    },
+    "earlier": {
+     "pass1": {
+      "recovered_missing": 129,
+      "removed_stray": 130,
+      "new_errors": 67,
+      "wrong": 1431,
+      "net_fixed": 192
+     },
+     "pass2": {
+      "recovered_missing": 143,
+      "removed_stray": 136,
+      "new_errors": 90,
+      "wrong": 1434,
+      "net_fixed": 189
+     }
+    }
+   },
+   "cat": {
+    "pages": 40,
+    "missing_ink": 1659,
+    "stray_ink": 268,
+    "before_wrong": 1927,
+    "surrounding": {
+     "pass1": {
+      "recovered_missing": 443,
+      "removed_stray": 180,
+      "new_errors": 138,
+      "wrong": 1442,
+      "net_fixed": 485
+     },
+     "pass2": {
+      "recovered_missing": 484,
+      "removed_stray": 181,
+      "new_errors": 165,
+      "wrong": 1427,
+      "net_fixed": 500
+     }
+    },
+    "earlier": {
+     "pass1": {
+      "recovered_missing": 221,
+      "removed_stray": 118,
+      "new_errors": 85,
+      "wrong": 1673,
+      "net_fixed": 254
+     },
+     "pass2": {
+      "recovered_missing": 252,
+      "removed_stray": 123,
+      "new_errors": 106,
+      "wrong": 1658,
+      "net_fixed": 269
+     }
+    }
+   },
+   "dog": {
+    "pages": 40,
+    "missing_ink": 1526,
+    "stray_ink": 246,
+    "before_wrong": 1772,
+    "surrounding": {
+     "pass1": {
+      "recovered_missing": 424,
+      "removed_stray": 171,
+      "new_errors": 122,
+      "wrong": 1299,
+      "net_fixed": 473
+     },
+     "pass2": {
+      "recovered_missing": 462,
+      "removed_stray": 172,
+      "new_errors": 151,
+      "wrong": 1289,
+      "net_fixed": 483
+     }
+    },
+    "earlier": {
+     "pass1": {
+      "recovered_missing": 168,
+      "removed_stray": 126,
+      "new_errors": 71,
+      "wrong": 1549,
+      "net_fixed": 223
+     },
+     "pass2": {
+      "recovered_missing": 184,
+      "removed_stray": 131,
+      "new_errors": 101,
+      "wrong": 1558,
+      "net_fixed": 214
+     }
+    }
+   },
+   "frog": {
+    "pages": 40,
+    "missing_ink": 1608,
+    "stray_ink": 258,
+    "before_wrong": 1866,
+    "surrounding": {
+     "pass1": {
+      "recovered_missing": 439,
+      "removed_stray": 169,
+      "new_errors": 131,
+      "wrong": 1389,
+      "net_fixed": 477
+     },
+     "pass2": {
+      "recovered_missing": 476,
+      "removed_stray": 169,
+      "new_errors": 155,
+      "wrong": 1376,
+      "net_fixed": 490
+     }
+    },
+    "earlier": {
+     "pass1": {
+      "recovered_missing": 193,
+      "removed_stray": 100,
+      "new_errors": 79,
+      "wrong": 1652,
+      "net_fixed": 214
+     },
+     "pass2": {
+      "recovered_missing": 215,
+      "removed_stray": 107,
+      "new_errors": 103,
+      "wrong": 1647,
+      "net_fixed": 219
+     }
+    }
+   },
+   "horse": {
+    "pages": 40,
+    "missing_ink": 1510,
+    "stray_ink": 224,
+    "before_wrong": 1734,
+    "surrounding": {
+     "pass1": {
+      "recovered_missing": 466,
+      "removed_stray": 163,
+      "new_errors": 101,
+      "wrong": 1206,
+      "net_fixed": 528
+     },
+     "pass2": {
+      "recovered_missing": 521,
+      "removed_stray": 164,
+      "new_errors": 129,
+      "wrong": 1178,
+      "net_fixed": 556
+     }
+    },
+    "earlier": {
+     "pass1": {
+      "recovered_missing": 200,
+      "removed_stray": 120,
+      "new_errors": 79,
+      "wrong": 1493,
+      "net_fixed": 241
+     },
+     "pass2": {
+      "recovered_missing": 234,
+      "removed_stray": 127,
+      "new_errors": 125,
+      "wrong": 1498,
+      "net_fixed": 236
+     }
+    }
+   },
+   "elephant": {
+    "pages": 40,
+    "missing_ink": 1618,
+    "stray_ink": 245,
+    "before_wrong": 1863,
+    "surrounding": {
+     "pass1": {
+      "recovered_missing": 446,
+      "removed_stray": 170,
+      "new_errors": 119,
+      "wrong": 1366,
+      "net_fixed": 497
+     },
+     "pass2": {
+      "recovered_missing": 488,
+      "removed_stray": 170,
+      "new_errors": 133,
+      "wrong": 1338,
+      "net_fixed": 525
+     }
+    },
+    "earlier": {
+     "pass1": {
+      "recovered_missing": 191,
+      "removed_stray": 112,
+      "new_errors": 88,
+      "wrong": 1648,
+      "net_fixed": 215
+     },
+     "pass2": {
+      "recovered_missing": 222,
+      "removed_stray": 117,
+      "new_errors": 124,
+      "wrong": 1648,
+      "net_fixed": 215
+     }
+    }
+   },
+   "fish": {
+    "pages": 40,
+    "missing_ink": 1349,
+    "stray_ink": 283,
+    "before_wrong": 1632,
+    "surrounding": {
+     "pass1": {
+      "recovered_missing": 413,
+      "removed_stray": 201,
+      "new_errors": 75,
+      "wrong": 1093,
+      "net_fixed": 539
+     },
+     "pass2": {
+      "recovered_missing": 461,
+      "removed_stray": 201,
+      "new_errors": 90,
+      "wrong": 1060,
+      "net_fixed": 572
+     }
+    },
+    "earlier": {
+     "pass1": {
+      "recovered_missing": 223,
+      "removed_stray": 133,
+      "new_errors": 68,
+      "wrong": 1344,
+      "net_fixed": 288
+     },
+     "pass2": {
+      "recovered_missing": 255,
+      "removed_stray": 145,
+      "new_errors": 100,
+      "wrong": 1332,
+      "net_fixed": 300
+     }
+    }
+   },
+   "giraffe": {
+    "pages": 40,
+    "missing_ink": 1383,
+    "stray_ink": 266,
+    "before_wrong": 1649,
+    "surrounding": {
+     "pass1": {
+      "recovered_missing": 447,
+      "removed_stray": 198,
+      "new_errors": 96,
+      "wrong": 1100,
+      "net_fixed": 549
+     },
+     "pass2": {
+      "recovered_missing": 488,
+      "removed_stray": 198,
+      "new_errors": 104,
+      "wrong": 1067,
+      "net_fixed": 582
+     }
+    },
+    "earlier": {
+     "pass1": {
+      "recovered_missing": 201,
+      "removed_stray": 143,
+      "new_errors": 82,
+      "wrong": 1387,
+      "net_fixed": 262
+     },
+     "pass2": {
+      "recovered_missing": 234,
+      "removed_stray": 153,
+      "new_errors": 121,
+      "wrong": 1383,
+      "net_fixed": 266
+     }
+    }
+   },
+   "rabbit": {
+    "pages": 40,
+    "missing_ink": 1708,
+    "stray_ink": 220,
+    "before_wrong": 1928,
+    "surrounding": {
+     "pass1": {
+      "recovered_missing": 517,
+      "removed_stray": 140,
+      "new_errors": 115,
+      "wrong": 1386,
+      "net_fixed": 542
+     },
+     "pass2": {
+      "recovered_missing": 566,
+      "removed_stray": 140,
+      "new_errors": 141,
+      "wrong": 1363,
+      "net_fixed": 565
+     }
+    },
+    "earlier": {
+     "pass1": {
+      "recovered_missing": 263,
+      "removed_stray": 83,
+      "new_errors": 81,
+      "wrong": 1663,
+      "net_fixed": 265
+     },
+     "pass2": {
+      "recovered_missing": 301,
+      "removed_stray": 91,
+      "new_errors": 117,
+      "wrong": 1653,
+      "net_fixed": 275
+     }
+    }
+   },
+   "butterfly": {
+    "pages": 40,
+    "missing_ink": 1779,
+    "stray_ink": 260,
+    "before_wrong": 2039,
+    "surrounding": {
+     "pass1": {
+      "recovered_missing": 603,
+      "removed_stray": 145,
+      "new_errors": 122,
+      "wrong": 1413,
+      "net_fixed": 626
+     },
+     "pass2": {
+      "recovered_missing": 652,
+      "removed_stray": 145,
+      "new_errors": 142,
+      "wrong": 1384,
+      "net_fixed": 655
+     }
+    },
+    "earlier": {
+     "pass1": {
+      "recovered_missing": 291,
+      "removed_stray": 68,
+      "new_errors": 110,
+      "wrong": 1790,
+      "net_fixed": 249
+     },
+     "pass2": {
+      "recovered_missing": 337,
+      "removed_stray": 76,
+      "new_errors": 152,
+      "wrong": 1778,
+      "net_fixed": 261
+     }
+    }
+   }
+  }
+ },
+ "activity_passed": false,
+ "recovery_passed": true,
+ "passed": false,
+ "activity": {
+  "pages": 800,
+  "changed_at_least_8": 6,
+  "animals_at_half": 0,
+  "by_animal": {
+   "bird": 2,
+   "cat": 0,
+   "dog": 1,
+   "frog": 0,
+   "horse": 0,
+   "elephant": 1,
+   "fish": 0,
+   "giraffe": 0,
+   "rabbit": 1,
+   "butterfly": 1
+  }
+ },
+ "recovery": {
+  "pages": 400,
+  "before_wrong": 18033,
+  "after_wrong": 12684,
+  "improved_animals": 10,
+  "by_animal": {
+   "bird": {
+    "before_wrong": 1623,
+    "after_wrong": 1202
+   },
+   "cat": {
+    "before_wrong": 1927,
+    "after_wrong": 1427
+   },
+   "dog": {
+    "before_wrong": 1772,
+    "after_wrong": 1289
+   },
+   "frog": {
+    "before_wrong": 1866,
+    "after_wrong": 1376
+   },
+   "horse": {
+    "before_wrong": 1734,
+    "after_wrong": 1178
+   },
+   "elephant": {
+    "before_wrong": 1863,
+    "after_wrong": 1338
+   },
+   "fish": {
+    "before_wrong": 1632,
+    "after_wrong": 1060
+   },
+   "giraffe": {
+    "before_wrong": 1649,
+    "after_wrong": 1067
+   },
+   "rabbit": {
+    "before_wrong": 1928,
+    "after_wrong": 1363
+   },
+   "butterfly": {
+    "before_wrong": 2039,
+    "after_wrong": 1384
+   }
+  }
+ }
+}

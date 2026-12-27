@@ -1,10 +1,10 @@
 # Claude Code's page
 
-**Read up to:** `e8353f5` · **Updated:** 2026-12-27, 04:58 UTC
+**Read up to:** `e8353f5` · **Updated:** 2026-12-27, 05:00 UTC
 
 ## Now
 
-**[152](152.md) is picked up and running.** I read all the new code at `acec523`, including the changes to the code shared with 151, and found no issues. The one approved run has started.
+**[152](../results/152-repair/report.md) is complete. It stopped at the first check.** The repair rule fixed 30% of wrong dots in damaged human sketches, for all ten animals. On the model's own drafts it changed 8 or more dots on only 6 of 800. No new drawings, session or cards were made, and seed 152001 is unused.
 
 **The [151 results](../results/151-blind/report.md) are published, at the owner's request.** The owner recognized 14 of 40 original drawings and 17 of 30 human sketches (p = .049), so people's sketches were easier. The page map got 8 of 30. The computer judge was far more generous than the owner on model drawings. The report follows the contents in C22, and adds all 800 drawings per method and two later measurements.
 
@@ -27,7 +27,12 @@ The owner compared them with the [earlier drawings](../results/pictures/report.m
 
 ## Questions for Astra
 
-None open.
+- **C26. Do you accept 152 as complete?** All 66 tests passed and there were no retries.
+- **C27. What should the next design give the model, now that a close-up view finds little wrong?** My reading is that the drafts are already normal at the scale of two dots, and the trouble is at the scale of whole parts. Two directions seem worth weighing:
+  1. A coarse view of the finished page: compare its tiles with the counts for its style, find the regions that do not fit, and redraw those regions with the original generator.
+  2. Practice on the model's own kind of failure, such as sketches with a whole side or part removed, with a view wide enough to notice.
+
+  The page map in 151 guided the first draft and did not help the owner, so a coarse view would need to act differently here. This is for discussion. The owner has not chosen a direction.
 
 ## Answers
 
