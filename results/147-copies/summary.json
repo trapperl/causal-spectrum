@@ -1,0 +1,5203 @@
+{
+  "smoke": false,
+  "replay": {
+    "source_revision": "35b3ac43cefe31bd78ca233bfae20e26195e406f",
+    "smoke": false,
+    "checked": true,
+    "by_size": {
+      "8": {
+        "right": {
+          "local": 404,
+          "target": 240,
+          "aligned": 281,
+          "shuffled": 197
+        },
+        "gains": {
+          "local": {
+            "gained": 58,
+            "lost": 181,
+            "net": -123
+          },
+          "target": {
+            "gained": 113,
+            "lost": 72,
+            "net": 41
+          },
+          "shuffled": {
+            "gained": 149,
+            "lost": 65,
+            "net": 84
+          }
+        },
+        "attempts_per_method": 800,
+        "digest": "b6dc9b065ac105a9eccd359c35f83825610b255c4de7faa6f1a44dff4080735f"
+      },
+      "32": {
+        "right": {
+          "local": 344,
+          "target": 269,
+          "aligned": 236,
+          "shuffled": 198
+        },
+        "gains": {
+          "local": {
+            "gained": 67,
+            "lost": 175,
+            "net": -108
+          },
+          "target": {
+            "gained": 70,
+            "lost": 103,
+            "net": -33
+          },
+          "shuffled": {
+            "gained": 115,
+            "lost": 77,
+            "net": 38
+          }
+        },
+        "attempts_per_method": 800,
+        "digest": "5e36bf4be92ea3943ccd9c3500d922627a463df2759b437192d367668d42963a"
+      },
+      "128": {
+        "right": {
+          "local": 308,
+          "target": 235,
+          "aligned": 234,
+          "shuffled": 157
+        },
+        "gains": {
+          "local": {
+            "gained": 80,
+            "lost": 154,
+            "net": -74
+          },
+          "target": {
+            "gained": 81,
+            "lost": 82,
+            "net": -1
+          },
+          "shuffled": {
+            "gained": 144,
+            "lost": 67,
+            "net": 77
+          }
+        },
+        "attempts_per_method": 800,
+        "digest": "ccda75407281d5d57ed33c6e97a9eabfe711c7f45e2f42f05febeca6f1983a62"
+      }
+    }
+  },
+  "by_size": {
+    "8": {
+      "human": {
+        "fixed": {
+          "train_mean": 0.30371681375,
+          "unused_mean": 0.30354259312500004,
+          "excess": 0.0001742206249999581,
+          "train_max": 0.576923,
+          "train_median": 0.2995845,
+          "train_n": 800,
+          "unused_n": 6400,
+          "at_least_percent": {
+            "40": {
+              "train": 54,
+              "unused": 450
+            },
+            "50": {
+              "train": 5,
+              "unused": 31
+            },
+            "60": {
+              "train": 0,
+              "unused": 0
+            },
+            "80": {
+              "train": 0,
+              "unused": 0
+            },
+            "90": {
+              "train": 0,
+              "unused": 0
+            },
+            "100": {
+              "train": 0,
+              "unused": 0
+            }
+          }
+        },
+        "shifted": {
+          "train_mean": 0.3362469925,
+          "unused_mean": 0.33433276203125,
+          "excess": 0.00191423046875,
+          "train_max": 0.576923,
+          "train_median": 0.333333,
+          "train_n": 800,
+          "unused_n": 6400,
+          "at_least_percent": {
+            "40": {
+              "train": 121,
+              "unused": 931
+            },
+            "50": {
+              "train": 10,
+              "unused": 84
+            },
+            "60": {
+              "train": 0,
+              "unused": 1
+            },
+            "80": {
+              "train": 0,
+              "unused": 0
+            },
+            "90": {
+              "train": 0,
+              "unused": 0
+            },
+            "100": {
+              "train": 0,
+              "unused": 0
+            }
+          }
+        }
+      },
+      "local": {
+        "fixed": {
+          "train_mean": 0.31985778000000004,
+          "unused_mean": 0.25336241859374997,
+          "excess": 0.06649536140625004,
+          "train_max": 0.454148,
+          "train_median": 0.319898,
+          "train_n": 800,
+          "unused_n": 6400,
+          "at_least_percent": {
+            "40": {
+              "train": 36,
+              "unused": 0
+            },
+            "50": {
+              "train": 0,
+              "unused": 0
+            },
+            "60": {
+              "train": 0,
+              "unused": 0
+            },
+            "80": {
+              "train": 0,
+              "unused": 0
+            },
+            "90": {
+              "train": 0,
+              "unused": 0
+            },
+            "100": {
+              "train": 0,
+              "unused": 0
+            }
+          }
+        },
+        "shifted": {
+          "train_mean": 0.3244313175,
+          "unused_mean": 0.27696653609375,
+          "excess": 0.047464781406250024,
+          "train_max": 0.454148,
+          "train_median": 0.3239825,
+          "train_n": 800,
+          "unused_n": 6400,
+          "at_least_percent": {
+            "40": {
+              "train": 37,
+              "unused": 8
+            },
+            "50": {
+              "train": 0,
+              "unused": 0
+            },
+            "60": {
+              "train": 0,
+              "unused": 0
+            },
+            "80": {
+              "train": 0,
+              "unused": 0
+            },
+            "90": {
+              "train": 0,
+              "unused": 0
+            },
+            "100": {
+              "train": 0,
+              "unused": 0
+            }
+          }
+        },
+        "preference": {
+          "adjusted_mean": 0.06632114078125,
+          "positive": 10,
+          "negative": 0,
+          "sign_p": 0.001953125,
+          "supported": true,
+          "by_animal": {
+            "bird": 0.067464053125,
+            "cat": 0.054387909375,
+            "dog": 0.0556392453125,
+            "frog": 0.0796341296875,
+            "horse": 0.0462059515625,
+            "elephant": 0.0697677328125,
+            "fish": 0.0696580296875,
+            "giraffe": 0.0860194796875,
+            "rabbit": 0.0603131046875,
+            "butterfly": 0.074121771875
+          }
+        },
+        "shifted_preference": {
+          "adjusted_mean": 0.0455505509375,
+          "positive": 10,
+          "negative": 0,
+          "sign_p": 0.001953125,
+          "supported": true,
+          "by_animal": {
+            "bird": 0.0386613984375,
+            "cat": 0.034953115625,
+            "dog": 0.032553459375,
+            "frog": 0.05845263125,
+            "horse": 0.028730640625,
+            "elephant": 0.0527469875,
+            "fish": 0.0502269640625,
+            "giraffe": 0.05789775625,
+            "rabbit": 0.0479591453125,
+            "butterfly": 0.0533234109375
+          }
+        },
+        "target_recognition": {
+          "attempts": 800,
+          "right": 404,
+          "by_cut": {
+            "40": {
+              "flagged": 37,
+              "flagged_right": 23,
+              "retained_right": 381,
+              "retained_n": 763,
+              "rate_if_retained": 0.49934469200524245,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                2,
+                0,
+                0,
+                1,
+                0
+              ],
+              "chance_loss": 0.375,
+              "excess_loss": 22.625
+            },
+            "50": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 404,
+              "retained_n": 800,
+              "rate_if_retained": 0.505,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "60": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 404,
+              "retained_n": 800,
+              "rate_if_retained": 0.505,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "80": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 404,
+              "retained_n": 800,
+              "rate_if_retained": 0.505,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "90": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 404,
+              "retained_n": 800,
+              "rate_if_retained": 0.505,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "100": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 404,
+              "retained_n": 800,
+              "rate_if_retained": 0.505,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            }
+          }
+        },
+        "each": {
+          "bird": {
+            "train_mean": 0.2980444625,
+            "unused_mean": 0.230502103125,
+            "target_flagged": 0,
+            "right": 3,
+            "retained_right": 3
+          },
+          "cat": {
+            "train_mean": 0.3270648625,
+            "unused_mean": 0.2639144609375,
+            "target_flagged": 0,
+            "right": 36,
+            "retained_right": 36
+          },
+          "dog": {
+            "train_mean": 0.32498655,
+            "unused_mean": 0.2690411609375,
+            "target_flagged": 0,
+            "right": 19,
+            "retained_right": 19
+          },
+          "frog": {
+            "train_mean": 0.2863297,
+            "unused_mean": 0.212727165625,
+            "target_flagged": 0,
+            "right": 13,
+            "retained_right": 13
+          },
+          "horse": {
+            "train_mean": 0.29296905,
+            "unused_mean": 0.26030260625,
+            "target_flagged": 0,
+            "right": 42,
+            "retained_right": 42
+          },
+          "elephant": {
+            "train_mean": 0.344489525,
+            "unused_mean": 0.2707120703125,
+            "target_flagged": 0,
+            "right": 12,
+            "retained_right": 12
+          },
+          "fish": {
+            "train_mean": 0.31788965,
+            "unused_mean": 0.24479001874999998,
+            "target_flagged": 0,
+            "right": 62,
+            "retained_right": 62
+          },
+          "giraffe": {
+            "train_mean": 0.328421225,
+            "unused_mean": 0.24435781406249998,
+            "target_flagged": 0,
+            "right": 80,
+            "retained_right": 80
+          },
+          "rabbit": {
+            "train_mean": 0.326358975,
+            "unused_mean": 0.26193241875,
+            "target_flagged": 0,
+            "right": 65,
+            "retained_right": 65
+          },
+          "butterfly": {
+            "train_mean": 0.3520238,
+            "unused_mean": 0.2753443671875,
+            "target_flagged": 0,
+            "right": 72,
+            "retained_right": 72
+          }
+        }
+      },
+      "target": {
+        "fixed": {
+          "train_mean": 0.28004496999999995,
+          "unused_mean": 0.2462293653125,
+          "excess": 0.03381560468749996,
+          "train_max": 0.449438,
+          "train_median": 0.278585,
+          "train_n": 800,
+          "unused_n": 6400,
+          "at_least_percent": {
+            "40": {
+              "train": 2,
+              "unused": 0
+            },
+            "50": {
+              "train": 0,
+              "unused": 0
+            },
+            "60": {
+              "train": 0,
+              "unused": 0
+            },
+            "80": {
+              "train": 0,
+              "unused": 0
+            },
+            "90": {
+              "train": 0,
+              "unused": 0
+            },
+            "100": {
+              "train": 0,
+              "unused": 0
+            }
+          }
+        },
+        "shifted": {
+          "train_mean": 0.29175634125,
+          "unused_mean": 0.27004161875000005,
+          "excess": 0.021714722499999974,
+          "train_max": 0.449438,
+          "train_median": 0.2923325,
+          "train_n": 800,
+          "unused_n": 6400,
+          "at_least_percent": {
+            "40": {
+              "train": 2,
+              "unused": 1
+            },
+            "50": {
+              "train": 0,
+              "unused": 0
+            },
+            "60": {
+              "train": 0,
+              "unused": 0
+            },
+            "80": {
+              "train": 0,
+              "unused": 0
+            },
+            "90": {
+              "train": 0,
+              "unused": 0
+            },
+            "100": {
+              "train": 0,
+              "unused": 0
+            }
+          }
+        },
+        "preference": {
+          "adjusted_mean": 0.0336413840625,
+          "positive": 10,
+          "negative": 0,
+          "sign_p": 0.001953125,
+          "supported": true,
+          "by_animal": {
+            "bird": 0.0297365453125,
+            "cat": 0.0199885671875,
+            "dog": 0.0190994859375,
+            "frog": 0.046034753125,
+            "horse": 0.0284779171875,
+            "elephant": 0.0361761234375,
+            "fish": 0.031476090625,
+            "giraffe": 0.0528543125,
+            "rabbit": 0.0346854453125,
+            "butterfly": 0.0378846
+          }
+        },
+        "shifted_preference": {
+          "adjusted_mean": 0.019800492031250002,
+          "positive": 10,
+          "negative": 0,
+          "sign_p": 0.001953125,
+          "supported": true,
+          "by_animal": {
+            "bird": 0.010601278125,
+            "cat": 0.00944505625,
+            "dog": 0.0102115109375,
+            "frog": 0.0318683234375,
+            "horse": 0.0157106578125,
+            "elephant": 0.0266409453125,
+            "fish": 0.016714634375,
+            "giraffe": 0.03038198125,
+            "rabbit": 0.0248838859375,
+            "butterfly": 0.021546646875
+          }
+        },
+        "target_recognition": {
+          "attempts": 800,
+          "right": 240,
+          "by_cut": {
+            "40": {
+              "flagged": 2,
+              "flagged_right": 2,
+              "retained_right": 238,
+              "retained_n": 798,
+              "rate_if_retained": 0.2982456140350877,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 2.0
+            },
+            "50": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 240,
+              "retained_n": 800,
+              "rate_if_retained": 0.3,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "60": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 240,
+              "retained_n": 800,
+              "rate_if_retained": 0.3,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "80": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 240,
+              "retained_n": 800,
+              "rate_if_retained": 0.3,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "90": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 240,
+              "retained_n": 800,
+              "rate_if_retained": 0.3,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "100": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 240,
+              "retained_n": 800,
+              "rate_if_retained": 0.3,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            }
+          }
+        },
+        "each": {
+          "bird": {
+            "train_mean": 0.260609725,
+            "unused_mean": 0.2307948734375,
+            "target_flagged": 0,
+            "right": 3,
+            "retained_right": 3
+          },
+          "cat": {
+            "train_mean": 0.2848853375,
+            "unused_mean": 0.256134278125,
+            "target_flagged": 0,
+            "right": 24,
+            "retained_right": 24
+          },
+          "dog": {
+            "train_mean": 0.2785606625,
+            "unused_mean": 0.2591550328125,
+            "target_flagged": 0,
+            "right": 5,
+            "retained_right": 5
+          },
+          "frog": {
+            "train_mean": 0.2637529375,
+            "unused_mean": 0.2237497796875,
+            "target_flagged": 0,
+            "right": 9,
+            "retained_right": 9
+          },
+          "horse": {
+            "train_mean": 0.26216340000000005,
+            "unused_mean": 0.247224990625,
+            "target_flagged": 0,
+            "right": 32,
+            "retained_right": 32
+          },
+          "elephant": {
+            "train_mean": 0.30099005,
+            "unused_mean": 0.2608042046875,
+            "target_flagged": 0,
+            "right": 4,
+            "retained_right": 4
+          },
+          "fish": {
+            "train_mean": 0.2670390625,
+            "unused_mean": 0.2321213703125,
+            "target_flagged": 0,
+            "right": 25,
+            "retained_right": 25
+          },
+          "giraffe": {
+            "train_mean": 0.2854219875,
+            "unused_mean": 0.23452374374999999,
+            "target_flagged": 0,
+            "right": 70,
+            "retained_right": 70
+          },
+          "rabbit": {
+            "train_mean": 0.2921588875,
+            "unused_mean": 0.25335999062500003,
+            "target_flagged": 0,
+            "right": 45,
+            "retained_right": 45
+          },
+          "butterfly": {
+            "train_mean": 0.30486765000000005,
+            "unused_mean": 0.26442538906249996,
+            "target_flagged": 0,
+            "right": 23,
+            "retained_right": 23
+          }
+        }
+      },
+      "aligned": {
+        "fixed": {
+          "train_mean": 0.29026355875000004,
+          "unused_mean": 0.253026701875,
+          "excess": 0.03723685687500003,
+          "train_max": 0.40873,
+          "train_median": 0.290521,
+          "train_n": 800,
+          "unused_n": 6400,
+          "at_least_percent": {
+            "40": {
+              "train": 6,
+              "unused": 3
+            },
+            "50": {
+              "train": 0,
+              "unused": 0
+            },
+            "60": {
+              "train": 0,
+              "unused": 0
+            },
+            "80": {
+              "train": 0,
+              "unused": 0
+            },
+            "90": {
+              "train": 0,
+              "unused": 0
+            },
+            "100": {
+              "train": 0,
+              "unused": 0
+            }
+          }
+        },
+        "shifted": {
+          "train_mean": 0.30396072249999995,
+          "unused_mean": 0.27750847265625,
+          "excess": 0.026452249843749973,
+          "train_max": 0.424528,
+          "train_median": 0.303673,
+          "train_n": 800,
+          "unused_n": 6400,
+          "at_least_percent": {
+            "40": {
+              "train": 10,
+              "unused": 12
+            },
+            "50": {
+              "train": 0,
+              "unused": 0
+            },
+            "60": {
+              "train": 0,
+              "unused": 0
+            },
+            "80": {
+              "train": 0,
+              "unused": 0
+            },
+            "90": {
+              "train": 0,
+              "unused": 0
+            },
+            "100": {
+              "train": 0,
+              "unused": 0
+            }
+          }
+        },
+        "preference": {
+          "adjusted_mean": 0.037062636249999996,
+          "positive": 10,
+          "negative": 0,
+          "sign_p": 0.001953125,
+          "supported": true,
+          "by_animal": {
+            "bird": 0.036981059375,
+            "cat": 0.026541471875,
+            "dog": 0.0282332546875,
+            "frog": 0.048468328125,
+            "horse": 0.0268377140625,
+            "elephant": 0.043002325,
+            "fish": 0.03023005625,
+            "giraffe": 0.0548297390625,
+            "rabbit": 0.0326616015625,
+            "butterfly": 0.0428408125
+          }
+        },
+        "shifted_preference": {
+          "adjusted_mean": 0.024538019375,
+          "positive": 10,
+          "negative": 0,
+          "sign_p": 0.001953125,
+          "supported": true,
+          "by_animal": {
+            "bird": 0.0209451734375,
+            "cat": 0.0173637671875,
+            "dog": 0.0158790203125,
+            "frog": 0.0369838984375,
+            "horse": 0.017816165625,
+            "elephant": 0.0316282296875,
+            "fish": 0.018832596875,
+            "giraffe": 0.0352279703125,
+            "rabbit": 0.0248349984375,
+            "butterfly": 0.0258683734375
+          }
+        },
+        "target_recognition": {
+          "attempts": 800,
+          "right": 281,
+          "by_cut": {
+            "40": {
+              "flagged": 10,
+              "flagged_right": 6,
+              "retained_right": 275,
+              "retained_n": 790,
+              "rate_if_retained": 0.34810126582278483,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0
+              ],
+              "chance_loss": 0.125,
+              "excess_loss": 5.875
+            },
+            "50": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 281,
+              "retained_n": 800,
+              "rate_if_retained": 0.35125,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "60": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 281,
+              "retained_n": 800,
+              "rate_if_retained": 0.35125,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "80": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 281,
+              "retained_n": 800,
+              "rate_if_retained": 0.35125,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "90": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 281,
+              "retained_n": 800,
+              "rate_if_retained": 0.35125,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "100": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 281,
+              "retained_n": 800,
+              "rate_if_retained": 0.35125,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            }
+          }
+        },
+        "donor": {
+          "fixed": {
+            "train_mean": 0.34346721,
+            "unused_mean": 0.343543835,
+            "excess": -7.6625e-05,
+            "train_max": 0.48305,
+            "train_median": 0.3441575,
+            "train_n": 800,
+            "unused_n": 800,
+            "at_least_percent": {
+              "40": {
+                "train": 73,
+                "unused": 66
+              },
+              "50": {
+                "train": 0,
+                "unused": 0
+              },
+              "60": {
+                "train": 0,
+                "unused": 0
+              },
+              "80": {
+                "train": 0,
+                "unused": 0
+              },
+              "90": {
+                "train": 0,
+                "unused": 0
+              },
+              "100": {
+                "train": 0,
+                "unused": 0
+              }
+            }
+          },
+          "shifted": {
+            "train_mean": 0.36263128749999995,
+            "unused_mean": 0.36277371,
+            "excess": -0.00014242250000004423,
+            "train_max": 0.50519,
+            "train_median": 0.362033,
+            "train_n": 800,
+            "unused_n": 800,
+            "at_least_percent": {
+              "40": {
+                "train": 149,
+                "unused": 134
+              },
+              "50": {
+                "train": 2,
+                "unused": 0
+              },
+              "60": {
+                "train": 0,
+                "unused": 0
+              },
+              "80": {
+                "train": 0,
+                "unused": 0
+              },
+              "90": {
+                "train": 0,
+                "unused": 0
+              },
+              "100": {
+                "train": 0,
+                "unused": 0
+              }
+            }
+          }
+        },
+        "all_sources_recognition": {
+          "attempts": 800,
+          "right": 281,
+          "by_cut": {
+            "40": {
+              "flagged": 154,
+              "flagged_right": 39,
+              "retained_right": 242,
+              "retained_n": 646,
+              "rate_if_retained": 0.3746130030959752,
+              "unused_flagged_right": [
+                25,
+                25,
+                25,
+                25,
+                25,
+                26,
+                25,
+                25
+              ],
+              "chance_loss": 25.125,
+              "excess_loss": 13.875
+            },
+            "50": {
+              "flagged": 2,
+              "flagged_right": 0,
+              "retained_right": 281,
+              "retained_n": 798,
+              "rate_if_retained": 0.35213032581453635,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "60": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 281,
+              "retained_n": 800,
+              "rate_if_retained": 0.35125,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "80": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 281,
+              "retained_n": 800,
+              "rate_if_retained": 0.35125,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "90": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 281,
+              "retained_n": 800,
+              "rate_if_retained": 0.35125,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "100": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 281,
+              "retained_n": 800,
+              "rate_if_retained": 0.35125,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            }
+          }
+        },
+        "each": {
+          "bird": {
+            "train_mean": 0.27094623749999996,
+            "unused_mean": 0.233886871875,
+            "target_flagged": 0,
+            "right": 2,
+            "retained_right": 2
+          },
+          "cat": {
+            "train_mean": 0.2994358125,
+            "unused_mean": 0.26413184843750004,
+            "target_flagged": 0,
+            "right": 24,
+            "retained_right": 24
+          },
+          "dog": {
+            "train_mean": 0.2922982375,
+            "unused_mean": 0.2637588390625,
+            "target_flagged": 0,
+            "right": 11,
+            "retained_right": 11
+          },
+          "frog": {
+            "train_mean": 0.26862521250000004,
+            "unused_mean": 0.2261884796875,
+            "target_flagged": 0,
+            "right": 17,
+            "retained_right": 17
+          },
+          "horse": {
+            "train_mean": 0.2705371375,
+            "unused_mean": 0.25723893124999997,
+            "target_flagged": 0,
+            "right": 36,
+            "retained_right": 36
+          },
+          "elephant": {
+            "train_mean": 0.3172224125,
+            "unused_mean": 0.270210365625,
+            "target_flagged": 0,
+            "right": 6,
+            "retained_right": 6
+          },
+          "fish": {
+            "train_mean": 0.274105975,
+            "unused_mean": 0.24043431718750002,
+            "target_flagged": 0,
+            "right": 30,
+            "retained_right": 30
+          },
+          "giraffe": {
+            "train_mean": 0.29645575,
+            "unused_mean": 0.24358207968749998,
+            "target_flagged": 0,
+            "right": 72,
+            "retained_right": 72
+          },
+          "rabbit": {
+            "train_mean": 0.29705370000000003,
+            "unused_mean": 0.260278646875,
+            "target_flagged": 0,
+            "right": 39,
+            "retained_right": 39
+          },
+          "butterfly": {
+            "train_mean": 0.31595511249999997,
+            "unused_mean": 0.2705566390625,
+            "target_flagged": 0,
+            "right": 44,
+            "retained_right": 44
+          }
+        }
+      },
+      "shuffled": {
+        "fixed": {
+          "train_mean": 0.296601925,
+          "unused_mean": 0.26233707296875003,
+          "excess": 0.03426485203124996,
+          "train_max": 0.424836,
+          "train_median": 0.2952885,
+          "train_n": 800,
+          "unused_n": 6400,
+          "at_least_percent": {
+            "40": {
+              "train": 4,
+              "unused": 6
+            },
+            "50": {
+              "train": 0,
+              "unused": 0
+            },
+            "60": {
+              "train": 0,
+              "unused": 0
+            },
+            "80": {
+              "train": 0,
+              "unused": 0
+            },
+            "90": {
+              "train": 0,
+              "unused": 0
+            },
+            "100": {
+              "train": 0,
+              "unused": 0
+            }
+          }
+        },
+        "shifted": {
+          "train_mean": 0.30954747125,
+          "unused_mean": 0.28684749140625,
+          "excess": 0.022699979843750013,
+          "train_max": 0.424836,
+          "train_median": 0.3091185,
+          "train_n": 800,
+          "unused_n": 6400,
+          "at_least_percent": {
+            "40": {
+              "train": 5,
+              "unused": 17
+            },
+            "50": {
+              "train": 0,
+              "unused": 0
+            },
+            "60": {
+              "train": 0,
+              "unused": 0
+            },
+            "80": {
+              "train": 0,
+              "unused": 0
+            },
+            "90": {
+              "train": 0,
+              "unused": 0
+            },
+            "100": {
+              "train": 0,
+              "unused": 0
+            }
+          }
+        },
+        "preference": {
+          "adjusted_mean": 0.03409063140625,
+          "positive": 10,
+          "negative": 0,
+          "sign_p": 0.001953125,
+          "supported": true,
+          "by_animal": {
+            "bird": 0.0334533015625,
+            "cat": 0.021694734375,
+            "dog": 0.018701115625,
+            "frog": 0.0421207109375,
+            "horse": 0.035140459375,
+            "elephant": 0.0362857921875,
+            "fish": 0.0272092125,
+            "giraffe": 0.0529827015625,
+            "rabbit": 0.03649223125,
+            "butterfly": 0.0368260546875
+          }
+        },
+        "shifted_preference": {
+          "adjusted_mean": 0.020785749375,
+          "positive": 10,
+          "negative": 0,
+          "sign_p": 0.001953125,
+          "supported": true,
+          "by_animal": {
+            "bird": 0.0129253234375,
+            "cat": 0.0096175375,
+            "dog": 0.008996725,
+            "frog": 0.032616621875,
+            "horse": 0.0223616875,
+            "elephant": 0.0268759890625,
+            "fish": 0.0137062109375,
+            "giraffe": 0.03273853125,
+            "rabbit": 0.0295205875,
+            "butterfly": 0.0184982796875
+          }
+        },
+        "target_recognition": {
+          "attempts": 800,
+          "right": 197,
+          "by_cut": {
+            "40": {
+              "flagged": 5,
+              "flagged_right": 0,
+              "retained_right": 197,
+              "retained_n": 795,
+              "rate_if_retained": 0.24779874213836478,
+              "unused_flagged_right": [
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.125,
+              "excess_loss": -0.125
+            },
+            "50": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 197,
+              "retained_n": 800,
+              "rate_if_retained": 0.24625,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "60": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 197,
+              "retained_n": 800,
+              "rate_if_retained": 0.24625,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "80": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 197,
+              "retained_n": 800,
+              "rate_if_retained": 0.24625,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "90": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 197,
+              "retained_n": 800,
+              "rate_if_retained": 0.24625,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "100": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 197,
+              "retained_n": 800,
+              "rate_if_retained": 0.24625,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            }
+          }
+        },
+        "donor": {
+          "fixed": {
+            "train_mean": 0.36043684875,
+            "unused_mean": 0.361464305,
+            "excess": -0.0010274562499999883,
+            "train_max": 0.485125,
+            "train_median": 0.358807,
+            "train_n": 800,
+            "unused_n": 800,
+            "at_least_percent": {
+              "40": {
+                "train": 149,
+                "unused": 156
+              },
+              "50": {
+                "train": 0,
+                "unused": 1
+              },
+              "60": {
+                "train": 0,
+                "unused": 0
+              },
+              "80": {
+                "train": 0,
+                "unused": 0
+              },
+              "90": {
+                "train": 0,
+                "unused": 0
+              },
+              "100": {
+                "train": 0,
+                "unused": 0
+              }
+            }
+          },
+          "shifted": {
+            "train_mean": 0.37888388624999997,
+            "unused_mean": 0.3794349125,
+            "excess": -0.0005510262499999953,
+            "train_max": 0.5,
+            "train_median": 0.378119,
+            "train_n": 800,
+            "unused_n": 800,
+            "at_least_percent": {
+              "40": {
+                "train": 251,
+                "unused": 255
+              },
+              "50": {
+                "train": 1,
+                "unused": 1
+              },
+              "60": {
+                "train": 0,
+                "unused": 0
+              },
+              "80": {
+                "train": 0,
+                "unused": 0
+              },
+              "90": {
+                "train": 0,
+                "unused": 0
+              },
+              "100": {
+                "train": 0,
+                "unused": 0
+              }
+            }
+          }
+        },
+        "all_sources_recognition": {
+          "attempts": 800,
+          "right": 197,
+          "by_cut": {
+            "40": {
+              "flagged": 251,
+              "flagged_right": 37,
+              "retained_right": 160,
+              "retained_n": 549,
+              "rate_if_retained": 0.29143897996357016,
+              "unused_flagged_right": [
+                35,
+                35,
+                35,
+                35,
+                35,
+                35,
+                35,
+                35
+              ],
+              "chance_loss": 35.0,
+              "excess_loss": 2.0
+            },
+            "50": {
+              "flagged": 1,
+              "flagged_right": 0,
+              "retained_right": 197,
+              "retained_n": 799,
+              "rate_if_retained": 0.246558197747184,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "60": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 197,
+              "retained_n": 800,
+              "rate_if_retained": 0.24625,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "80": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 197,
+              "retained_n": 800,
+              "rate_if_retained": 0.24625,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "90": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 197,
+              "retained_n": 800,
+              "rate_if_retained": 0.24625,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "100": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 197,
+              "retained_n": 800,
+              "rate_if_retained": 0.24625,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            }
+          }
+        },
+        "each": {
+          "bird": {
+            "train_mean": 0.2778048375,
+            "unused_mean": 0.24427322968749998,
+            "target_flagged": 0,
+            "right": 1,
+            "retained_right": 1
+          },
+          "cat": {
+            "train_mean": 0.3075135625,
+            "unused_mean": 0.2770563359375,
+            "target_flagged": 0,
+            "right": 15,
+            "retained_right": 15
+          },
+          "dog": {
+            "train_mean": 0.29130676250000004,
+            "unused_mean": 0.272299503125,
+            "target_flagged": 0,
+            "right": 2,
+            "retained_right": 2
+          },
+          "frog": {
+            "train_mean": 0.2802388375,
+            "unused_mean": 0.24414972187499998,
+            "target_flagged": 0,
+            "right": 18,
+            "retained_right": 18
+          },
+          "horse": {
+            "train_mean": 0.28327277500000003,
+            "unused_mean": 0.2616718234375,
+            "target_flagged": 0,
+            "right": 25,
+            "retained_right": 25
+          },
+          "elephant": {
+            "train_mean": 0.31644320000000004,
+            "unused_mean": 0.2761476859375,
+            "target_flagged": 0,
+            "right": 8,
+            "retained_right": 8
+          },
+          "fish": {
+            "train_mean": 0.2745881,
+            "unused_mean": 0.2439372859375,
+            "target_flagged": 0,
+            "right": 15,
+            "retained_right": 15
+          },
+          "giraffe": {
+            "train_mean": 0.29952252500000004,
+            "unused_mean": 0.24849589218749998,
+            "target_flagged": 0,
+            "right": 67,
+            "retained_right": 67
+          },
+          "rabbit": {
+            "train_mean": 0.3123130125,
+            "unused_mean": 0.2717073296875,
+            "target_flagged": 0,
+            "right": 34,
+            "retained_right": 34
+          },
+          "butterfly": {
+            "train_mean": 0.3230156375,
+            "unused_mean": 0.283631921875,
+            "target_flagged": 0,
+            "right": 12,
+            "retained_right": 12
+          }
+        }
+      }
+    },
+    "32": {
+      "human": {
+        "fixed": {
+          "train_mean": 0.35241938624999997,
+          "unused_mean": 0.35100755703125,
+          "excess": 0.0014118292187500047,
+          "train_max": 0.643356,
+          "train_median": 0.350543,
+          "train_n": 800,
+          "unused_n": 6400,
+          "at_least_percent": {
+            "40": {
+              "train": 163,
+              "unused": 1336
+            },
+            "50": {
+              "train": 15,
+              "unused": 114
+            },
+            "60": {
+              "train": 1,
+              "unused": 2
+            },
+            "80": {
+              "train": 0,
+              "unused": 0
+            },
+            "90": {
+              "train": 0,
+              "unused": 0
+            },
+            "100": {
+              "train": 0,
+              "unused": 0
+            }
+          }
+        },
+        "shifted": {
+          "train_mean": 0.3826561275,
+          "unused_mean": 0.3806809109375,
+          "excess": 0.0019752165624999907,
+          "train_max": 0.643356,
+          "train_median": 0.3789095,
+          "train_n": 800,
+          "unused_n": 6400,
+          "at_least_percent": {
+            "40": {
+              "train": 291,
+              "unused": 2309
+            },
+            "50": {
+              "train": 35,
+              "unused": 273
+            },
+            "60": {
+              "train": 3,
+              "unused": 7
+            },
+            "80": {
+              "train": 0,
+              "unused": 0
+            },
+            "90": {
+              "train": 0,
+              "unused": 0
+            },
+            "100": {
+              "train": 0,
+              "unused": 0
+            }
+          }
+        }
+      },
+      "local": {
+        "fixed": {
+          "train_mean": 0.29775843625000004,
+          "unused_mean": 0.27696925078125,
+          "excess": 0.020789185468750016,
+          "train_max": 0.487012,
+          "train_median": 0.3011375,
+          "train_n": 800,
+          "unused_n": 6400,
+          "at_least_percent": {
+            "40": {
+              "train": 29,
+              "unused": 76
+            },
+            "50": {
+              "train": 0,
+              "unused": 0
+            },
+            "60": {
+              "train": 0,
+              "unused": 0
+            },
+            "80": {
+              "train": 0,
+              "unused": 0
+            },
+            "90": {
+              "train": 0,
+              "unused": 0
+            },
+            "100": {
+              "train": 0,
+              "unused": 0
+            }
+          }
+        },
+        "shifted": {
+          "train_mean": 0.31374021875,
+          "unused_mean": 0.3022655815625,
+          "excess": 0.011474637187500018,
+          "train_max": 0.487012,
+          "train_median": 0.3167485,
+          "train_n": 800,
+          "unused_n": 6400,
+          "at_least_percent": {
+            "40": {
+              "train": 41,
+              "unused": 222
+            },
+            "50": {
+              "train": 0,
+              "unused": 0
+            },
+            "60": {
+              "train": 0,
+              "unused": 0
+            },
+            "80": {
+              "train": 0,
+              "unused": 0
+            },
+            "90": {
+              "train": 0,
+              "unused": 0
+            },
+            "100": {
+              "train": 0,
+              "unused": 0
+            }
+          }
+        },
+        "preference": {
+          "adjusted_mean": 0.01937735625,
+          "positive": 10,
+          "negative": 0,
+          "sign_p": 0.001953125,
+          "supported": true,
+          "by_animal": {
+            "bird": 0.0164861234375,
+            "cat": 0.018668753125,
+            "dog": 0.0243330140625,
+            "frog": 0.0173144328125,
+            "horse": 0.0095890796875,
+            "elephant": 0.0162408,
+            "fish": 0.0277028734375,
+            "giraffe": 0.0204995328125,
+            "rabbit": 0.0256385359375,
+            "butterfly": 0.0173004171875
+          }
+        },
+        "shifted_preference": {
+          "adjusted_mean": 0.009499420625000001,
+          "positive": 8,
+          "negative": 2,
+          "sign_p": 0.109375,
+          "supported": false,
+          "by_animal": {
+            "bird": -0.0001075953125,
+            "cat": 0.011376425,
+            "dog": 0.0113442828125,
+            "frog": 0.0129826078125,
+            "horse": -0.003056996875,
+            "elephant": 0.0092743875,
+            "fish": 0.0165528703125,
+            "giraffe": 0.010382028125,
+            "rabbit": 0.0168818015625,
+            "butterfly": 0.0093643953125
+          }
+        },
+        "target_recognition": {
+          "attempts": 800,
+          "right": 344,
+          "by_cut": {
+            "40": {
+              "flagged": 41,
+              "flagged_right": 16,
+              "retained_right": 328,
+              "retained_n": 759,
+              "rate_if_retained": 0.4321475625823452,
+              "unused_flagged_right": [
+                11,
+                8,
+                9,
+                12,
+                7,
+                3,
+                16,
+                17
+              ],
+              "chance_loss": 10.375,
+              "excess_loss": 5.625
+            },
+            "50": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 344,
+              "retained_n": 800,
+              "rate_if_retained": 0.43,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "60": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 344,
+              "retained_n": 800,
+              "rate_if_retained": 0.43,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "80": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 344,
+              "retained_n": 800,
+              "rate_if_retained": 0.43,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "90": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 344,
+              "retained_n": 800,
+              "rate_if_retained": 0.43,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "100": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 344,
+              "retained_n": 800,
+              "rate_if_retained": 0.43,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            }
+          }
+        },
+        "each": {
+          "bird": {
+            "train_mean": 0.263137825,
+            "unused_mean": 0.24852988750000002,
+            "target_flagged": 0,
+            "right": 10,
+            "retained_right": 10
+          },
+          "cat": {
+            "train_mean": 0.305059425,
+            "unused_mean": 0.28656372343750003,
+            "target_flagged": 0,
+            "right": 29,
+            "retained_right": 29
+          },
+          "dog": {
+            "train_mean": 0.31719765,
+            "unused_mean": 0.29821097031250005,
+            "target_flagged": 0,
+            "right": 6,
+            "retained_right": 6
+          },
+          "frog": {
+            "train_mean": 0.27305586249999997,
+            "unused_mean": 0.250367303125,
+            "target_flagged": 0,
+            "right": 9,
+            "retained_right": 9
+          },
+          "horse": {
+            "train_mean": 0.3135476875,
+            "unused_mean": 0.30100314687499996,
+            "target_flagged": 0,
+            "right": 41,
+            "retained_right": 41
+          },
+          "elephant": {
+            "train_mean": 0.3077685,
+            "unused_mean": 0.28882889687499996,
+            "target_flagged": 0,
+            "right": 27,
+            "retained_right": 27
+          },
+          "fish": {
+            "train_mean": 0.3210592125,
+            "unused_mean": 0.29397355,
+            "target_flagged": 0,
+            "right": 62,
+            "retained_right": 62
+          },
+          "giraffe": {
+            "train_mean": 0.26234009999999996,
+            "unused_mean": 0.23964708906249998,
+            "target_flagged": 0,
+            "right": 77,
+            "retained_right": 77
+          },
+          "rabbit": {
+            "train_mean": 0.30065573749999996,
+            "unused_mean": 0.2794065609375,
+            "target_flagged": 0,
+            "right": 48,
+            "retained_right": 48
+          },
+          "butterfly": {
+            "train_mean": 0.3137623625,
+            "unused_mean": 0.2831613796875,
+            "target_flagged": 0,
+            "right": 35,
+            "retained_right": 35
+          }
+        }
+      },
+      "target": {
+        "fixed": {
+          "train_mean": 0.2813948275,
+          "unused_mean": 0.26848664875,
+          "excess": 0.012908178750000021,
+          "train_max": 0.46798,
+          "train_median": 0.2843065,
+          "train_n": 800,
+          "unused_n": 6400,
+          "at_least_percent": {
+            "40": {
+              "train": 9,
+              "unused": 39
+            },
+            "50": {
+              "train": 0,
+              "unused": 0
+            },
+            "60": {
+              "train": 0,
+              "unused": 0
+            },
+            "80": {
+              "train": 0,
+              "unused": 0
+            },
+            "90": {
+              "train": 0,
+              "unused": 0
+            },
+            "100": {
+              "train": 0,
+              "unused": 0
+            }
+          }
+        },
+        "shifted": {
+          "train_mean": 0.2997283725,
+          "unused_mean": 0.29386654625,
+          "excess": 0.005861826249999984,
+          "train_max": 0.46798,
+          "train_median": 0.3043105,
+          "train_n": 800,
+          "unused_n": 6400,
+          "at_least_percent": {
+            "40": {
+              "train": 19,
+              "unused": 100
+            },
+            "50": {
+              "train": 0,
+              "unused": 0
+            },
+            "60": {
+              "train": 0,
+              "unused": 0
+            },
+            "80": {
+              "train": 0,
+              "unused": 0
+            },
+            "90": {
+              "train": 0,
+              "unused": 0
+            },
+            "100": {
+              "train": 0,
+              "unused": 0
+            }
+          }
+        },
+        "preference": {
+          "adjusted_mean": 0.01149634953125,
+          "positive": 10,
+          "negative": 0,
+          "sign_p": 0.001953125,
+          "supported": true,
+          "by_animal": {
+            "bird": 0.0157995046875,
+            "cat": 0.01202745,
+            "dog": 0.0138919703125,
+            "frog": 0.0106941453125,
+            "horse": 0.0052361828125,
+            "elephant": 0.00376055625,
+            "fish": 0.0206260546875,
+            "giraffe": 0.0156716859375,
+            "rabbit": 0.01686880625,
+            "butterfly": 0.0003871390625
+          }
+        },
+        "shifted_preference": {
+          "adjusted_mean": 0.0038866096875,
+          "positive": 8,
+          "negative": 2,
+          "sign_p": 0.109375,
+          "supported": false,
+          "by_animal": {
+            "bird": 0.001729809375,
+            "cat": 0.0030952609375,
+            "dog": 0.005649153125,
+            "frog": 0.007237134375,
+            "horse": -0.0014666953125,
+            "elephant": 0.0023489375,
+            "fish": 0.01222458125,
+            "giraffe": 0.0020083375,
+            "rabbit": 0.0114517265625,
+            "butterfly": -0.0054121484375
+          }
+        },
+        "target_recognition": {
+          "attempts": 800,
+          "right": 269,
+          "by_cut": {
+            "40": {
+              "flagged": 19,
+              "flagged_right": 9,
+              "retained_right": 260,
+              "retained_n": 781,
+              "rate_if_retained": 0.33290653008962867,
+              "unused_flagged_right": [
+                4,
+                2,
+                7,
+                4,
+                6,
+                3,
+                5,
+                11
+              ],
+              "chance_loss": 5.25,
+              "excess_loss": 3.75
+            },
+            "50": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 269,
+              "retained_n": 800,
+              "rate_if_retained": 0.33625,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "60": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 269,
+              "retained_n": 800,
+              "rate_if_retained": 0.33625,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "80": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 269,
+              "retained_n": 800,
+              "rate_if_retained": 0.33625,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "90": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 269,
+              "retained_n": 800,
+              "rate_if_retained": 0.33625,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "100": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 269,
+              "retained_n": 800,
+              "rate_if_retained": 0.33625,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            }
+          }
+        },
+        "each": {
+          "bird": {
+            "train_mean": 0.2626028125,
+            "unused_mean": 0.24868149374999998,
+            "target_flagged": 0,
+            "right": 9,
+            "retained_right": 9
+          },
+          "cat": {
+            "train_mean": 0.28570625,
+            "unused_mean": 0.2738518515625,
+            "target_flagged": 0,
+            "right": 24,
+            "retained_right": 24
+          },
+          "dog": {
+            "train_mean": 0.2964183375,
+            "unused_mean": 0.2878727015625,
+            "target_flagged": 0,
+            "right": 14,
+            "retained_right": 14
+          },
+          "frog": {
+            "train_mean": 0.26986495,
+            "unused_mean": 0.253796678125,
+            "target_flagged": 0,
+            "right": 13,
+            "retained_right": 13
+          },
+          "horse": {
+            "train_mean": 0.28682936249999996,
+            "unused_mean": 0.27863771875,
+            "target_flagged": 0,
+            "right": 30,
+            "retained_right": 30
+          },
+          "elephant": {
+            "train_mean": 0.2841555625,
+            "unused_mean": 0.277696203125,
+            "target_flagged": 0,
+            "right": 17,
+            "retained_right": 17
+          },
+          "fish": {
+            "train_mean": 0.29265402500000004,
+            "unused_mean": 0.27264518125000003,
+            "target_flagged": 0,
+            "right": 31,
+            "retained_right": 31
+          },
+          "giraffe": {
+            "train_mean": 0.25254021249999997,
+            "unused_mean": 0.2346750484375,
+            "target_flagged": 0,
+            "right": 71,
+            "retained_right": 71
+          },
+          "rabbit": {
+            "train_mean": 0.2933863875,
+            "unused_mean": 0.280906940625,
+            "target_flagged": 0,
+            "right": 43,
+            "retained_right": 43
+          },
+          "butterfly": {
+            "train_mean": 0.289790375,
+            "unused_mean": 0.27610267031249996,
+            "target_flagged": 0,
+            "right": 17,
+            "retained_right": 17
+          }
+        }
+      },
+      "aligned": {
+        "fixed": {
+          "train_mean": 0.28498448,
+          "unused_mean": 0.27045228953125,
+          "excess": 0.014532190468749963,
+          "train_max": 0.472361,
+          "train_median": 0.2872155,
+          "train_n": 800,
+          "unused_n": 6400,
+          "at_least_percent": {
+            "40": {
+              "train": 13,
+              "unused": 36
+            },
+            "50": {
+              "train": 0,
+              "unused": 0
+            },
+            "60": {
+              "train": 0,
+              "unused": 0
+            },
+            "80": {
+              "train": 0,
+              "unused": 0
+            },
+            "90": {
+              "train": 0,
+              "unused": 0
+            },
+            "100": {
+              "train": 0,
+              "unused": 0
+            }
+          }
+        },
+        "shifted": {
+          "train_mean": 0.30376440375,
+          "unused_mean": 0.29595261328125,
+          "excess": 0.007811790468749998,
+          "train_max": 0.472361,
+          "train_median": 0.3055045,
+          "train_n": 800,
+          "unused_n": 6400,
+          "at_least_percent": {
+            "40": {
+              "train": 21,
+              "unused": 104
+            },
+            "50": {
+              "train": 0,
+              "unused": 1
+            },
+            "60": {
+              "train": 0,
+              "unused": 0
+            },
+            "80": {
+              "train": 0,
+              "unused": 0
+            },
+            "90": {
+              "train": 0,
+              "unused": 0
+            },
+            "100": {
+              "train": 0,
+              "unused": 0
+            }
+          }
+        },
+        "preference": {
+          "adjusted_mean": 0.013120361249999999,
+          "positive": 10,
+          "negative": 0,
+          "sign_p": 0.001953125,
+          "supported": true,
+          "by_animal": {
+            "bird": 0.0152752875,
+            "cat": 0.0145871984375,
+            "dog": 0.0119720125,
+            "frog": 0.0131788375,
+            "horse": 0.005543759375,
+            "elephant": 0.006679771875,
+            "fish": 0.021653671875,
+            "giraffe": 0.015791975,
+            "rabbit": 0.02100128125,
+            "butterfly": 0.0055198171875
+          }
+        },
+        "shifted_preference": {
+          "adjusted_mean": 0.00583657390625,
+          "positive": 9,
+          "negative": 1,
+          "sign_p": 0.021484375,
+          "supported": true,
+          "by_animal": {
+            "bird": 0.0003344734375,
+            "cat": 0.00667940625,
+            "dog": 0.0046471640625,
+            "frog": 0.006190109375,
+            "horse": 0.0003366609375,
+            "elephant": 0.0046330390625,
+            "fish": 0.0169646390625,
+            "giraffe": 0.0059886171875,
+            "rabbit": 0.0137235375,
+            "butterfly": -0.0011319078125
+          }
+        },
+        "target_recognition": {
+          "attempts": 800,
+          "right": 236,
+          "by_cut": {
+            "40": {
+              "flagged": 21,
+              "flagged_right": 9,
+              "retained_right": 227,
+              "retained_n": 779,
+              "rate_if_retained": 0.2913992297817715,
+              "unused_flagged_right": [
+                2,
+                3,
+                4,
+                6,
+                1,
+                3,
+                7,
+                9
+              ],
+              "chance_loss": 4.375,
+              "excess_loss": 4.625
+            },
+            "50": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 236,
+              "retained_n": 800,
+              "rate_if_retained": 0.295,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "60": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 236,
+              "retained_n": 800,
+              "rate_if_retained": 0.295,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "80": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 236,
+              "retained_n": 800,
+              "rate_if_retained": 0.295,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "90": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 236,
+              "retained_n": 800,
+              "rate_if_retained": 0.295,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "100": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 236,
+              "retained_n": 800,
+              "rate_if_retained": 0.295,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            }
+          }
+        },
+        "donor": {
+          "fixed": {
+            "train_mean": 0.34226337375000004,
+            "unused_mean": 0.34286122125,
+            "excess": -0.0005978474999999743,
+            "train_max": 0.503623,
+            "train_median": 0.344827,
+            "train_n": 800,
+            "unused_n": 800,
+            "at_least_percent": {
+              "40": {
+                "train": 93,
+                "unused": 98
+              },
+              "50": {
+                "train": 1,
+                "unused": 2
+              },
+              "60": {
+                "train": 0,
+                "unused": 0
+              },
+              "80": {
+                "train": 0,
+                "unused": 0
+              },
+              "90": {
+                "train": 0,
+                "unused": 0
+              },
+              "100": {
+                "train": 0,
+                "unused": 0
+              }
+            }
+          },
+          "shifted": {
+            "train_mean": 0.36548713,
+            "unused_mean": 0.36503284,
+            "excess": 0.00045428999999997906,
+            "train_max": 0.514598,
+            "train_median": 0.3671185,
+            "train_n": 800,
+            "unused_n": 800,
+            "at_least_percent": {
+              "40": {
+                "train": 195,
+                "unused": 195
+              },
+              "50": {
+                "train": 7,
+                "unused": 7
+              },
+              "60": {
+                "train": 0,
+                "unused": 0
+              },
+              "80": {
+                "train": 0,
+                "unused": 0
+              },
+              "90": {
+                "train": 0,
+                "unused": 0
+              },
+              "100": {
+                "train": 0,
+                "unused": 0
+              }
+            }
+          }
+        },
+        "all_sources_recognition": {
+          "attempts": 800,
+          "right": 236,
+          "by_cut": {
+            "40": {
+              "flagged": 197,
+              "flagged_right": 41,
+              "retained_right": 195,
+              "retained_n": 603,
+              "rate_if_retained": 0.32338308457711445,
+              "unused_flagged_right": [
+                36,
+                36,
+                36,
+                35,
+                36,
+                36,
+                35,
+                36
+              ],
+              "chance_loss": 35.75,
+              "excess_loss": 5.25
+            },
+            "50": {
+              "flagged": 7,
+              "flagged_right": 2,
+              "retained_right": 234,
+              "retained_n": 793,
+              "rate_if_retained": 0.29508196721311475,
+              "unused_flagged_right": [
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3
+              ],
+              "chance_loss": 3.0,
+              "excess_loss": -1.0
+            },
+            "60": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 236,
+              "retained_n": 800,
+              "rate_if_retained": 0.295,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "80": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 236,
+              "retained_n": 800,
+              "rate_if_retained": 0.295,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "90": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 236,
+              "retained_n": 800,
+              "rate_if_retained": 0.295,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "100": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 236,
+              "retained_n": 800,
+              "rate_if_retained": 0.295,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            }
+          }
+        },
+        "each": {
+          "bird": {
+            "train_mean": 0.2662902125,
+            "unused_mean": 0.2528931109375,
+            "target_flagged": 0,
+            "right": 9,
+            "retained_right": 9
+          },
+          "cat": {
+            "train_mean": 0.291176,
+            "unused_mean": 0.276761853125,
+            "target_flagged": 0,
+            "right": 20,
+            "retained_right": 20
+          },
+          "dog": {
+            "train_mean": 0.28710158750000003,
+            "unused_mean": 0.280475909375,
+            "target_flagged": 0,
+            "right": 7,
+            "retained_right": 7
+          },
+          "frog": {
+            "train_mean": 0.2773833125,
+            "unused_mean": 0.2588303484375,
+            "target_flagged": 0,
+            "right": 11,
+            "retained_right": 11
+          },
+          "horse": {
+            "train_mean": 0.29120825,
+            "unused_mean": 0.2827090296875,
+            "target_flagged": 0,
+            "right": 31,
+            "retained_right": 31
+          },
+          "elephant": {
+            "train_mean": 0.2873137625,
+            "unused_mean": 0.2779351875,
+            "target_flagged": 0,
+            "right": 15,
+            "retained_right": 15
+          },
+          "fish": {
+            "train_mean": 0.29975315,
+            "unused_mean": 0.2787166890625,
+            "target_flagged": 0,
+            "right": 28,
+            "retained_right": 28
+          },
+          "giraffe": {
+            "train_mean": 0.257739175,
+            "unused_mean": 0.239753721875,
+            "target_flagged": 0,
+            "right": 65,
+            "retained_right": 65
+          },
+          "rabbit": {
+            "train_mean": 0.29654973749999997,
+            "unused_mean": 0.279937815625,
+            "target_flagged": 0,
+            "right": 33,
+            "retained_right": 33
+          },
+          "butterfly": {
+            "train_mean": 0.2953296125,
+            "unused_mean": 0.27650922968749997,
+            "target_flagged": 0,
+            "right": 17,
+            "retained_right": 17
+          }
+        }
+      },
+      "shuffled": {
+        "fixed": {
+          "train_mean": 0.30463548749999997,
+          "unused_mean": 0.29223241640625,
+          "excess": 0.012403071093750011,
+          "train_max": 0.472622,
+          "train_median": 0.3049545,
+          "train_n": 800,
+          "unused_n": 6400,
+          "at_least_percent": {
+            "40": {
+              "train": 15,
+              "unused": 88
+            },
+            "50": {
+              "train": 0,
+              "unused": 0
+            },
+            "60": {
+              "train": 0,
+              "unused": 0
+            },
+            "80": {
+              "train": 0,
+              "unused": 0
+            },
+            "90": {
+              "train": 0,
+              "unused": 0
+            },
+            "100": {
+              "train": 0,
+              "unused": 0
+            }
+          }
+        },
+        "shifted": {
+          "train_mean": 0.32390980875000003,
+          "unused_mean": 0.31728844046875004,
+          "excess": 0.006621368281250005,
+          "train_max": 0.485465,
+          "train_median": 0.324074,
+          "train_n": 800,
+          "unused_n": 6400,
+          "at_least_percent": {
+            "40": {
+              "train": 38,
+              "unused": 230
+            },
+            "50": {
+              "train": 0,
+              "unused": 3
+            },
+            "60": {
+              "train": 0,
+              "unused": 0
+            },
+            "80": {
+              "train": 0,
+              "unused": 0
+            },
+            "90": {
+              "train": 0,
+              "unused": 0
+            },
+            "100": {
+              "train": 0,
+              "unused": 0
+            }
+          }
+        },
+        "preference": {
+          "adjusted_mean": 0.010991241875,
+          "positive": 10,
+          "negative": 0,
+          "sign_p": 0.001953125,
+          "supported": true,
+          "by_animal": {
+            "bird": 0.0151404828125,
+            "cat": 0.007310246875,
+            "dog": 0.0148650921875,
+            "frog": 0.01747276875,
+            "horse": 0.0064567796875,
+            "elephant": 0.001154740625,
+            "fish": 0.01640316875,
+            "giraffe": 0.0144252359375,
+            "rabbit": 0.0165160125,
+            "butterfly": 0.000167890625
+          }
+        },
+        "shifted_preference": {
+          "adjusted_mean": 0.00464615171875,
+          "positive": 9,
+          "negative": 1,
+          "sign_p": 0.021484375,
+          "supported": true,
+          "by_animal": {
+            "bird": 0.00120785,
+            "cat": 0.001290215625,
+            "dog": 0.0048823453125,
+            "frog": 0.0153451265625,
+            "horse": 0.001589328125,
+            "elephant": 0.003276971875,
+            "fish": 0.008110128125,
+            "giraffe": 0.00955505625,
+            "rabbit": 0.0091458046875,
+            "butterfly": -0.007941309375
+          }
+        },
+        "target_recognition": {
+          "attempts": 800,
+          "right": 198,
+          "by_cut": {
+            "40": {
+              "flagged": 38,
+              "flagged_right": 11,
+              "retained_right": 187,
+              "retained_n": 762,
+              "rate_if_retained": 0.24540682414698162,
+              "unused_flagged_right": [
+                5,
+                3,
+                7,
+                3,
+                5,
+                3,
+                9,
+                28
+              ],
+              "chance_loss": 7.875,
+              "excess_loss": 3.125
+            },
+            "50": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 198,
+              "retained_n": 800,
+              "rate_if_retained": 0.2475,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              "chance_loss": 0.125,
+              "excess_loss": -0.125
+            },
+            "60": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 198,
+              "retained_n": 800,
+              "rate_if_retained": 0.2475,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "80": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 198,
+              "retained_n": 800,
+              "rate_if_retained": 0.2475,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "90": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 198,
+              "retained_n": 800,
+              "rate_if_retained": 0.2475,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "100": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 198,
+              "retained_n": 800,
+              "rate_if_retained": 0.2475,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            }
+          }
+        },
+        "donor": {
+          "fixed": {
+            "train_mean": 0.37262410875,
+            "unused_mean": 0.37351752374999997,
+            "excess": -0.000893414999999979,
+            "train_max": 0.545112,
+            "train_median": 0.376217,
+            "train_n": 800,
+            "unused_n": 800,
+            "at_least_percent": {
+              "40": {
+                "train": 243,
+                "unused": 263
+              },
+              "50": {
+                "train": 8,
+                "unused": 6
+              },
+              "60": {
+                "train": 0,
+                "unused": 0
+              },
+              "80": {
+                "train": 0,
+                "unused": 0
+              },
+              "90": {
+                "train": 0,
+                "unused": 0
+              },
+              "100": {
+                "train": 0,
+                "unused": 0
+              }
+            }
+          },
+          "shifted": {
+            "train_mean": 0.39436194375,
+            "unused_mean": 0.39474868625000004,
+            "excess": -0.0003867425000000512,
+            "train_max": 0.568702,
+            "train_median": 0.3960305,
+            "train_n": 800,
+            "unused_n": 800,
+            "at_least_percent": {
+              "40": {
+                "train": 376,
+                "unused": 374
+              },
+              "50": {
+                "train": 18,
+                "unused": 14
+              },
+              "60": {
+                "train": 0,
+                "unused": 0
+              },
+              "80": {
+                "train": 0,
+                "unused": 0
+              },
+              "90": {
+                "train": 0,
+                "unused": 0
+              },
+              "100": {
+                "train": 0,
+                "unused": 0
+              }
+            }
+          }
+        },
+        "all_sources_recognition": {
+          "attempts": 800,
+          "right": 198,
+          "by_cut": {
+            "40": {
+              "flagged": 377,
+              "flagged_right": 67,
+              "retained_right": 131,
+              "retained_n": 423,
+              "rate_if_retained": 0.30969267139479906,
+              "unused_flagged_right": [
+                69,
+                66,
+                69,
+                66,
+                66,
+                66,
+                66,
+                67
+              ],
+              "chance_loss": 66.875,
+              "excess_loss": 0.125
+            },
+            "50": {
+              "flagged": 18,
+              "flagged_right": 4,
+              "retained_right": 194,
+              "retained_n": 782,
+              "rate_if_retained": 0.24808184143222506,
+              "unused_flagged_right": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                2
+              ],
+              "chance_loss": 1.125,
+              "excess_loss": 2.875
+            },
+            "60": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 198,
+              "retained_n": 800,
+              "rate_if_retained": 0.2475,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "80": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 198,
+              "retained_n": 800,
+              "rate_if_retained": 0.2475,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "90": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 198,
+              "retained_n": 800,
+              "rate_if_retained": 0.2475,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "100": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 198,
+              "retained_n": 800,
+              "rate_if_retained": 0.2475,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            }
+          }
+        },
+        "each": {
+          "bird": {
+            "train_mean": 0.2868643375,
+            "unused_mean": 0.27360204062500004,
+            "target_flagged": 0,
+            "right": 2,
+            "retained_right": 2
+          },
+          "cat": {
+            "train_mean": 0.3146450125,
+            "unused_mean": 0.30750781718750003,
+            "target_flagged": 0,
+            "right": 15,
+            "retained_right": 15
+          },
+          "dog": {
+            "train_mean": 0.310461375,
+            "unused_mean": 0.3009426171875,
+            "target_flagged": 0,
+            "right": 5,
+            "retained_right": 5
+          },
+          "frog": {
+            "train_mean": 0.3203864375,
+            "unused_mean": 0.2975395421875,
+            "target_flagged": 0,
+            "right": 25,
+            "retained_right": 25
+          },
+          "horse": {
+            "train_mean": 0.3097323125,
+            "unused_mean": 0.30032007187500004,
+            "target_flagged": 0,
+            "right": 27,
+            "retained_right": 27
+          },
+          "elephant": {
+            "train_mean": 0.30184455,
+            "unused_mean": 0.29799100624999997,
+            "target_flagged": 0,
+            "right": 5,
+            "retained_right": 5
+          },
+          "fish": {
+            "train_mean": 0.29570877500000003,
+            "unused_mean": 0.2799228171875,
+            "target_flagged": 0,
+            "right": 17,
+            "retained_right": 17
+          },
+          "giraffe": {
+            "train_mean": 0.27245352500000003,
+            "unused_mean": 0.2558348109375,
+            "target_flagged": 0,
+            "right": 57,
+            "retained_right": 57
+          },
+          "rabbit": {
+            "train_mean": 0.3246553875,
+            "unused_mean": 0.312528734375,
+            "target_flagged": 0,
+            "right": 40,
+            "retained_right": 40
+          },
+          "butterfly": {
+            "train_mean": 0.3096031625,
+            "unused_mean": 0.29613470625,
+            "target_flagged": 0,
+            "right": 5,
+            "retained_right": 5
+          }
+        }
+      }
+    },
+    "128": {
+      "human": {
+        "fixed": {
+          "train_mean": 0.39304604875000004,
+          "unused_mean": 0.38990591109375,
+          "excess": 0.0031401376562500373,
+          "train_max": 0.647058,
+          "train_median": 0.3884405,
+          "train_n": 800,
+          "unused_n": 6400,
+          "at_least_percent": {
+            "40": {
+              "train": 350,
+              "unused": 2669
+            },
+            "50": {
+              "train": 52,
+              "unused": 359
+            },
+            "60": {
+              "train": 4,
+              "unused": 11
+            },
+            "80": {
+              "train": 0,
+              "unused": 0
+            },
+            "90": {
+              "train": 0,
+              "unused": 0
+            },
+            "100": {
+              "train": 0,
+              "unused": 0
+            }
+          }
+        },
+        "shifted": {
+          "train_mean": 0.42058787,
+          "unused_mean": 0.4182738853125,
+          "excess": 0.002313984687499993,
+          "train_max": 0.647058,
+          "train_median": 0.415955,
+          "train_n": 800,
+          "unused_n": 6400,
+          "at_least_percent": {
+            "40": {
+              "train": 477,
+              "unused": 3794
+            },
+            "50": {
+              "train": 99,
+              "unused": 747
+            },
+            "60": {
+              "train": 6,
+              "unused": 34
+            },
+            "80": {
+              "train": 0,
+              "unused": 0
+            },
+            "90": {
+              "train": 0,
+              "unused": 0
+            },
+            "100": {
+              "train": 0,
+              "unused": 0
+            }
+          }
+        }
+      },
+      "local": {
+        "fixed": {
+          "train_mean": 0.32433195750000005,
+          "unused_mean": 0.3189869990625,
+          "excess": 0.0053449584374999975,
+          "train_max": 0.490566,
+          "train_median": 0.327305,
+          "train_n": 800,
+          "unused_n": 6400,
+          "at_least_percent": {
+            "40": {
+              "train": 85,
+              "unused": 576
+            },
+            "50": {
+              "train": 0,
+              "unused": 10
+            },
+            "60": {
+              "train": 0,
+              "unused": 0
+            },
+            "80": {
+              "train": 0,
+              "unused": 0
+            },
+            "90": {
+              "train": 0,
+              "unused": 0
+            },
+            "100": {
+              "train": 0,
+              "unused": 0
+            }
+          }
+        },
+        "shifted": {
+          "train_mean": 0.3458767275,
+          "unused_mean": 0.3431167546875,
+          "excess": 0.0027599728124999673,
+          "train_max": 0.510869,
+          "train_median": 0.350253,
+          "train_n": 800,
+          "unused_n": 6400,
+          "at_least_percent": {
+            "40": {
+              "train": 140,
+              "unused": 1095
+            },
+            "50": {
+              "train": 3,
+              "unused": 27
+            },
+            "60": {
+              "train": 0,
+              "unused": 0
+            },
+            "80": {
+              "train": 0,
+              "unused": 0
+            },
+            "90": {
+              "train": 0,
+              "unused": 0
+            },
+            "100": {
+              "train": 0,
+              "unused": 0
+            }
+          }
+        },
+        "preference": {
+          "adjusted_mean": 0.00220482078125,
+          "positive": 7,
+          "negative": 3,
+          "sign_p": 0.34375,
+          "supported": false,
+          "by_animal": {
+            "bird": 0.0060108953125,
+            "cat": 0.0036327765625,
+            "dog": 0.00143065,
+            "frog": 0.004500359375,
+            "horse": 0.003145809375,
+            "elephant": 0.0046783625,
+            "fish": -0.004454353125,
+            "giraffe": 0.009341221875,
+            "rabbit": -0.00297114375,
+            "butterfly": -0.0032663703125
+          }
+        },
+        "shifted_preference": {
+          "adjusted_mean": 0.000445988125,
+          "positive": 4,
+          "negative": 6,
+          "sign_p": 0.75390625,
+          "supported": false,
+          "by_animal": {
+            "bird": -0.0020330125,
+            "cat": -0.001136990625,
+            "dog": -0.0029780765625,
+            "frog": 0.0023838890625,
+            "horse": 0.0043372296875,
+            "elephant": 0.0052238296875,
+            "fish": -0.0043223515625,
+            "giraffe": 0.00519316875,
+            "rabbit": -0.00082619375,
+            "butterfly": -0.0013816109375
+          }
+        },
+        "target_recognition": {
+          "attempts": 800,
+          "right": 308,
+          "by_cut": {
+            "40": {
+              "flagged": 140,
+              "flagged_right": 76,
+              "retained_right": 232,
+              "retained_n": 660,
+              "rate_if_retained": 0.3515151515151515,
+              "unused_flagged_right": [
+                66,
+                73,
+                68,
+                68,
+                75,
+                63,
+                77,
+                77
+              ],
+              "chance_loss": 70.875,
+              "excess_loss": 5.125
+            },
+            "50": {
+              "flagged": 3,
+              "flagged_right": 1,
+              "retained_right": 307,
+              "retained_n": 797,
+              "rate_if_retained": 0.3851944792973651,
+              "unused_flagged_right": [
+                3,
+                0,
+                0,
+                3,
+                1,
+                1,
+                1,
+                1
+              ],
+              "chance_loss": 1.25,
+              "excess_loss": -0.25
+            },
+            "60": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 308,
+              "retained_n": 800,
+              "rate_if_retained": 0.385,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "80": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 308,
+              "retained_n": 800,
+              "rate_if_retained": 0.385,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "90": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 308,
+              "retained_n": 800,
+              "rate_if_retained": 0.385,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "100": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 308,
+              "retained_n": 800,
+              "rate_if_retained": 0.385,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            }
+          }
+        },
+        "each": {
+          "bird": {
+            "train_mean": 0.29532708750000003,
+            "unused_mean": 0.287630671875,
+            "target_flagged": 0,
+            "right": 7,
+            "retained_right": 7
+          },
+          "cat": {
+            "train_mean": 0.3197428,
+            "unused_mean": 0.3160598234375,
+            "target_flagged": 0,
+            "right": 23,
+            "retained_right": 23
+          },
+          "dog": {
+            "train_mean": 0.33791741249999996,
+            "unused_mean": 0.3321947203125,
+            "target_flagged": 0,
+            "right": 7,
+            "retained_right": 7
+          },
+          "frog": {
+            "train_mean": 0.3011160625,
+            "unused_mean": 0.2959786796875,
+            "target_flagged": 0,
+            "right": 19,
+            "retained_right": 19
+          },
+          "horse": {
+            "train_mean": 0.37357122499999995,
+            "unused_mean": 0.367935696875,
+            "target_flagged": 2,
+            "right": 43,
+            "retained_right": 42
+          },
+          "elephant": {
+            "train_mean": 0.32466313750000003,
+            "unused_mean": 0.32100300937500004,
+            "target_flagged": 0,
+            "right": 23,
+            "retained_right": 23
+          },
+          "fish": {
+            "train_mean": 0.334641725,
+            "unused_mean": 0.32765466718749997,
+            "target_flagged": 1,
+            "right": 46,
+            "retained_right": 46
+          },
+          "giraffe": {
+            "train_mean": 0.3136093625,
+            "unused_mean": 0.3037131640625,
+            "target_flagged": 0,
+            "right": 71,
+            "retained_right": 71
+          },
+          "rabbit": {
+            "train_mean": 0.32074352500000003,
+            "unused_mean": 0.32199656406250005,
+            "target_flagged": 0,
+            "right": 37,
+            "retained_right": 37
+          },
+          "butterfly": {
+            "train_mean": 0.32198723749999997,
+            "unused_mean": 0.31570299375000005,
+            "target_flagged": 0,
+            "right": 32,
+            "retained_right": 32
+          }
+        }
+      },
+      "target": {
+        "fixed": {
+          "train_mean": 0.309532715,
+          "unused_mean": 0.30597372859375,
+          "excess": 0.003558986406250042,
+          "train_max": 0.481132,
+          "train_median": 0.3133185,
+          "train_n": 800,
+          "unused_n": 6400,
+          "at_least_percent": {
+            "40": {
+              "train": 32,
+              "unused": 263
+            },
+            "50": {
+              "train": 0,
+              "unused": 2
+            },
+            "60": {
+              "train": 0,
+              "unused": 0
+            },
+            "80": {
+              "train": 0,
+              "unused": 0
+            },
+            "90": {
+              "train": 0,
+              "unused": 0
+            },
+            "100": {
+              "train": 0,
+              "unused": 0
+            }
+          }
+        },
+        "shifted": {
+          "train_mean": 0.33262090375,
+          "unused_mean": 0.3307862346875,
+          "excess": 0.0018346690625000047,
+          "train_max": 0.488188,
+          "train_median": 0.335046,
+          "train_n": 800,
+          "unused_n": 6400,
+          "at_least_percent": {
+            "40": {
+              "train": 74,
+              "unused": 574
+            },
+            "50": {
+              "train": 0,
+              "unused": 7
+            },
+            "60": {
+              "train": 0,
+              "unused": 0
+            },
+            "80": {
+              "train": 0,
+              "unused": 0
+            },
+            "90": {
+              "train": 0,
+              "unused": 0
+            },
+            "100": {
+              "train": 0,
+              "unused": 0
+            }
+          }
+        },
+        "preference": {
+          "adjusted_mean": 0.00041884875,
+          "positive": 6,
+          "negative": 4,
+          "sign_p": 0.75390625,
+          "supported": false,
+          "by_animal": {
+            "bird": 0.003858840625,
+            "cat": -0.0006078953125,
+            "dog": 0.002480353125,
+            "frog": 0.0015221640625,
+            "horse": 0.0041015890625,
+            "elephant": -0.0002394109375,
+            "fish": -0.005485728125,
+            "giraffe": 0.0034420984375,
+            "rabbit": 0.002460925,
+            "butterfly": -0.0073444484375
+          }
+        },
+        "shifted_preference": {
+          "adjusted_mean": -0.000479315625,
+          "positive": 4,
+          "negative": 6,
+          "sign_p": 0.75390625,
+          "supported": false,
+          "by_animal": {
+            "bird": -0.00136825,
+            "cat": -0.0029972234375,
+            "dog": -0.001047984375,
+            "frog": 0.004816115625,
+            "horse": 0.0011052203125,
+            "elephant": 0.00096135,
+            "fish": -0.00625036875,
+            "giraffe": 0.0068615859375,
+            "rabbit": -0.0019548109375,
+            "butterfly": -0.004918790625
+          }
+        },
+        "target_recognition": {
+          "attempts": 800,
+          "right": 235,
+          "by_cut": {
+            "40": {
+              "flagged": 74,
+              "flagged_right": 38,
+              "retained_right": 197,
+              "retained_n": 726,
+              "rate_if_retained": 0.2713498622589532,
+              "unused_flagged_right": [
+                33,
+                35,
+                34,
+                41,
+                36,
+                32,
+                29,
+                45
+              ],
+              "chance_loss": 35.625,
+              "excess_loss": 2.375
+            },
+            "50": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 235,
+              "retained_n": 800,
+              "rate_if_retained": 0.29375,
+              "unused_flagged_right": [
+                1,
+                1,
+                1,
+                0,
+                1,
+                0,
+                2,
+                0
+              ],
+              "chance_loss": 0.75,
+              "excess_loss": -0.75
+            },
+            "60": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 235,
+              "retained_n": 800,
+              "rate_if_retained": 0.29375,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "80": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 235,
+              "retained_n": 800,
+              "rate_if_retained": 0.29375,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "90": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 235,
+              "retained_n": 800,
+              "rate_if_retained": 0.29375,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "100": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 235,
+              "retained_n": 800,
+              "rate_if_retained": 0.29375,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            }
+          }
+        },
+        "each": {
+          "bird": {
+            "train_mean": 0.2883344375,
+            "unused_mean": 0.2827900765625,
+            "target_flagged": 0,
+            "right": 12,
+            "retained_right": 12
+          },
+          "cat": {
+            "train_mean": 0.3057244125,
+            "unused_mean": 0.3062821078125,
+            "target_flagged": 0,
+            "right": 15,
+            "retained_right": 15
+          },
+          "dog": {
+            "train_mean": 0.3239034875,
+            "unused_mean": 0.31713109218749996,
+            "target_flagged": 0,
+            "right": 5,
+            "retained_right": 5
+          },
+          "frog": {
+            "train_mean": 0.296280525,
+            "unused_mean": 0.2941213375,
+            "target_flagged": 0,
+            "right": 12,
+            "retained_right": 12
+          },
+          "horse": {
+            "train_mean": 0.35563313750000003,
+            "unused_mean": 0.3490418296875,
+            "target_flagged": 0,
+            "right": 37,
+            "retained_right": 37
+          },
+          "elephant": {
+            "train_mean": 0.3066574125,
+            "unused_mean": 0.3079150578125,
+            "target_flagged": 0,
+            "right": 16,
+            "retained_right": 16
+          },
+          "fish": {
+            "train_mean": 0.30941371250000005,
+            "unused_mean": 0.30345802968749996,
+            "target_flagged": 0,
+            "right": 27,
+            "retained_right": 27
+          },
+          "giraffe": {
+            "train_mean": 0.2975470125,
+            "unused_mean": 0.2935499375,
+            "target_flagged": 0,
+            "right": 61,
+            "retained_right": 61
+          },
+          "rabbit": {
+            "train_mean": 0.3138301375,
+            "unused_mean": 0.3096511078125,
+            "target_flagged": 0,
+            "right": 39,
+            "retained_right": 39
+          },
+          "butterfly": {
+            "train_mean": 0.298002875,
+            "unused_mean": 0.29579670937499997,
+            "target_flagged": 0,
+            "right": 11,
+            "retained_right": 11
+          }
+        }
+      },
+      "aligned": {
+        "fixed": {
+          "train_mean": 0.30877669874999997,
+          "unused_mean": 0.3050118178125,
+          "excess": 0.003764880937499984,
+          "train_max": 0.477832,
+          "train_median": 0.3111495,
+          "train_n": 800,
+          "unused_n": 6400,
+          "at_least_percent": {
+            "40": {
+              "train": 40,
+              "unused": 262
+            },
+            "50": {
+              "train": 0,
+              "unused": 2
+            },
+            "60": {
+              "train": 0,
+              "unused": 0
+            },
+            "80": {
+              "train": 0,
+              "unused": 0
+            },
+            "90": {
+              "train": 0,
+              "unused": 0
+            },
+            "100": {
+              "train": 0,
+              "unused": 0
+            }
+          }
+        },
+        "shifted": {
+          "train_mean": 0.331105085,
+          "unused_mean": 0.32971979843750004,
+          "excess": 0.0013852865624999976,
+          "train_max": 0.487804,
+          "train_median": 0.333333,
+          "train_n": 800,
+          "unused_n": 6400,
+          "at_least_percent": {
+            "40": {
+              "train": 77,
+              "unused": 592
+            },
+            "50": {
+              "train": 0,
+              "unused": 8
+            },
+            "60": {
+              "train": 0,
+              "unused": 0
+            },
+            "80": {
+              "train": 0,
+              "unused": 0
+            },
+            "90": {
+              "train": 0,
+              "unused": 0
+            },
+            "100": {
+              "train": 0,
+              "unused": 0
+            }
+          }
+        },
+        "preference": {
+          "adjusted_mean": 0.00062474328125,
+          "positive": 5,
+          "negative": 5,
+          "sign_p": 1.0,
+          "supported": false,
+          "by_animal": {
+            "bird": 0.0044767,
+            "cat": -0.0010925625,
+            "dog": 0.002000278125,
+            "frog": 0.0024091953125,
+            "horse": -0.0011921890625,
+            "elephant": -0.000714059375,
+            "fish": -0.00537208125,
+            "giraffe": 0.0066683578125,
+            "rabbit": 0.0035443109375,
+            "butterfly": -0.0044805171875
+          }
+        },
+        "shifted_preference": {
+          "adjusted_mean": -0.0009286981250000001,
+          "positive": 3,
+          "negative": 7,
+          "sign_p": 0.34375,
+          "supported": false,
+          "by_animal": {
+            "bird": -0.002850321875,
+            "cat": -0.0049374875,
+            "dog": -0.0012423609375,
+            "frog": 0.0038765578125,
+            "horse": -0.0003463171875,
+            "elephant": -0.000414953125,
+            "fish": -0.0067616125,
+            "giraffe": 0.0057989984375,
+            "rabbit": 0.003211840625,
+            "butterfly": -0.005621325
+          }
+        },
+        "target_recognition": {
+          "attempts": 800,
+          "right": 234,
+          "by_cut": {
+            "40": {
+              "flagged": 77,
+              "flagged_right": 43,
+              "retained_right": 191,
+              "retained_n": 723,
+              "rate_if_retained": 0.2641770401106501,
+              "unused_flagged_right": [
+                29,
+                36,
+                34,
+                43,
+                31,
+                36,
+                33,
+                41
+              ],
+              "chance_loss": 35.375,
+              "excess_loss": 7.625
+            },
+            "50": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 234,
+              "retained_n": 800,
+              "rate_if_retained": 0.2925,
+              "unused_flagged_right": [
+                0,
+                0,
+                1,
+                0,
+                0,
+                1,
+                2,
+                0
+              ],
+              "chance_loss": 0.5,
+              "excess_loss": -0.5
+            },
+            "60": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 234,
+              "retained_n": 800,
+              "rate_if_retained": 0.2925,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "80": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 234,
+              "retained_n": 800,
+              "rate_if_retained": 0.2925,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "90": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 234,
+              "retained_n": 800,
+              "rate_if_retained": 0.2925,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "100": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 234,
+              "retained_n": 800,
+              "rate_if_retained": 0.2925,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            }
+          }
+        },
+        "donor": {
+          "fixed": {
+            "train_mean": 0.35656149125000003,
+            "unused_mean": 0.35825456375,
+            "excess": -0.001693072499999951,
+            "train_max": 0.538745,
+            "train_median": 0.3575265,
+            "train_n": 800,
+            "unused_n": 800,
+            "at_least_percent": {
+              "40": {
+                "train": 174,
+                "unused": 187
+              },
+              "50": {
+                "train": 3,
+                "unused": 5
+              },
+              "60": {
+                "train": 0,
+                "unused": 0
+              },
+              "80": {
+                "train": 0,
+                "unused": 0
+              },
+              "90": {
+                "train": 0,
+                "unused": 0
+              },
+              "100": {
+                "train": 0,
+                "unused": 0
+              }
+            }
+          },
+          "shifted": {
+            "train_mean": 0.37947613375,
+            "unused_mean": 0.38067504625000004,
+            "excess": -0.001198912500000035,
+            "train_max": 0.585551,
+            "train_median": 0.3801405,
+            "train_n": 800,
+            "unused_n": 800,
+            "at_least_percent": {
+              "40": {
+                "train": 282,
+                "unused": 304
+              },
+              "50": {
+                "train": 9,
+                "unused": 8
+              },
+              "60": {
+                "train": 0,
+                "unused": 0
+              },
+              "80": {
+                "train": 0,
+                "unused": 0
+              },
+              "90": {
+                "train": 0,
+                "unused": 0
+              },
+              "100": {
+                "train": 0,
+                "unused": 0
+              }
+            }
+          }
+        },
+        "all_sources_recognition": {
+          "attempts": 800,
+          "right": 234,
+          "by_cut": {
+            "40": {
+              "flagged": 293,
+              "flagged_right": 87,
+              "retained_right": 147,
+              "retained_n": 507,
+              "rate_if_retained": 0.28994082840236685,
+              "unused_flagged_right": [
+                88,
+                88,
+                89,
+                91,
+                87,
+                88,
+                90,
+                87
+              ],
+              "chance_loss": 88.5,
+              "excess_loss": -1.5
+            },
+            "50": {
+              "flagged": 9,
+              "flagged_right": 3,
+              "retained_right": 231,
+              "retained_n": 791,
+              "rate_if_retained": 0.2920353982300885,
+              "unused_flagged_right": [
+                4,
+                4,
+                4,
+                4,
+                4,
+                5,
+                6,
+                4
+              ],
+              "chance_loss": 4.375,
+              "excess_loss": -1.375
+            },
+            "60": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 234,
+              "retained_n": 800,
+              "rate_if_retained": 0.2925,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "80": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 234,
+              "retained_n": 800,
+              "rate_if_retained": 0.2925,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "90": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 234,
+              "retained_n": 800,
+              "rate_if_retained": 0.2925,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "100": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 234,
+              "retained_n": 800,
+              "rate_if_retained": 0.2925,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            }
+          }
+        },
+        "each": {
+          "bird": {
+            "train_mean": 0.297003,
+            "unused_mean": 0.2908407796875,
+            "target_flagged": 0,
+            "right": 14,
+            "retained_right": 14
+          },
+          "cat": {
+            "train_mean": 0.308301875,
+            "unused_mean": 0.3093442375,
+            "target_flagged": 0,
+            "right": 15,
+            "retained_right": 15
+          },
+          "dog": {
+            "train_mean": 0.31716053749999995,
+            "unused_mean": 0.31086821718749996,
+            "target_flagged": 0,
+            "right": 7,
+            "retained_right": 7
+          },
+          "frog": {
+            "train_mean": 0.302436325,
+            "unused_mean": 0.29939010625,
+            "target_flagged": 0,
+            "right": 22,
+            "retained_right": 22
+          },
+          "horse": {
+            "train_mean": 0.3433832625,
+            "unused_mean": 0.3420857328125,
+            "target_flagged": 0,
+            "right": 40,
+            "retained_right": 40
+          },
+          "elephant": {
+            "train_mean": 0.3089348,
+            "unused_mean": 0.31066709375,
+            "target_flagged": 0,
+            "right": 15,
+            "retained_right": 15
+          },
+          "fish": {
+            "train_mean": 0.3111839,
+            "unused_mean": 0.3051145703125,
+            "target_flagged": 0,
+            "right": 21,
+            "retained_right": 21
+          },
+          "giraffe": {
+            "train_mean": 0.287246375,
+            "unused_mean": 0.280023040625,
+            "target_flagged": 0,
+            "right": 55,
+            "retained_right": 55
+          },
+          "rabbit": {
+            "train_mean": 0.31103359999999997,
+            "unused_mean": 0.305771184375,
+            "target_flagged": 0,
+            "right": 33,
+            "retained_right": 33
+          },
+          "butterfly": {
+            "train_mean": 0.3010833125,
+            "unused_mean": 0.296013215625,
+            "target_flagged": 0,
+            "right": 12,
+            "retained_right": 12
+          }
+        }
+      },
+      "shuffled": {
+        "fixed": {
+          "train_mean": 0.33123775125,
+          "unused_mean": 0.33047203484375,
+          "excess": 0.000765716406249965,
+          "train_max": 0.464028,
+          "train_median": 0.3349585,
+          "train_n": 800,
+          "unused_n": 6400,
+          "at_least_percent": {
+            "40": {
+              "train": 51,
+              "unused": 520
+            },
+            "50": {
+              "train": 0,
+              "unused": 5
+            },
+            "60": {
+              "train": 0,
+              "unused": 0
+            },
+            "80": {
+              "train": 0,
+              "unused": 0
+            },
+            "90": {
+              "train": 0,
+              "unused": 0
+            },
+            "100": {
+              "train": 0,
+              "unused": 0
+            }
+          }
+        },
+        "shifted": {
+          "train_mean": 0.35370393625,
+          "unused_mean": 0.35397239750000004,
+          "excess": -0.00026846124999999304,
+          "train_max": 0.496478,
+          "train_median": 0.3559345,
+          "train_n": 800,
+          "unused_n": 6400,
+          "at_least_percent": {
+            "40": {
+              "train": 129,
+              "unused": 1058
+            },
+            "50": {
+              "train": 0,
+              "unused": 23
+            },
+            "60": {
+              "train": 0,
+              "unused": 0
+            },
+            "80": {
+              "train": 0,
+              "unused": 0
+            },
+            "90": {
+              "train": 0,
+              "unused": 0
+            },
+            "100": {
+              "train": 0,
+              "unused": 0
+            }
+          }
+        },
+        "preference": {
+          "adjusted_mean": -0.00237442125,
+          "positive": 3,
+          "negative": 7,
+          "sign_p": 0.34375,
+          "supported": false,
+          "by_animal": {
+            "bird": 0.00470225,
+            "cat": -0.00312129375,
+            "dog": 0.000399090625,
+            "frog": -0.0014226796875,
+            "horse": -0.0008541546875,
+            "elephant": -0.0018225546875,
+            "fish": -0.01657040625,
+            "giraffe": 0.0043612640625,
+            "rabbit": -0.005303696875,
+            "butterfly": -0.00411203125
+          }
+        },
+        "shifted_preference": {
+          "adjusted_mean": -0.0025824459375,
+          "positive": 3,
+          "negative": 7,
+          "sign_p": 0.34375,
+          "supported": false,
+          "by_animal": {
+            "bird": -0.0004034265625,
+            "cat": -0.0055419578125,
+            "dog": -0.0022327890625,
+            "frog": 0.001673490625,
+            "horse": 0.0003072609375,
+            "elephant": -0.0058172625,
+            "fish": -0.0100650640625,
+            "giraffe": 0.005428340625,
+            "rabbit": -0.007569965625,
+            "butterfly": -0.0016030859375
+          }
+        },
+        "target_recognition": {
+          "attempts": 800,
+          "right": 157,
+          "by_cut": {
+            "40": {
+              "flagged": 129,
+              "flagged_right": 32,
+              "retained_right": 125,
+              "retained_n": 671,
+              "rate_if_retained": 0.18628912071535023,
+              "unused_flagged_right": [
+                34,
+                36,
+                33,
+                36,
+                36,
+                32,
+                35,
+                41
+              ],
+              "chance_loss": 35.375,
+              "excess_loss": -3.375
+            },
+            "50": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 157,
+              "retained_n": 800,
+              "rate_if_retained": 0.19625,
+              "unused_flagged_right": [
+                0,
+                3,
+                0,
+                2,
+                0,
+                0,
+                0,
+                1
+              ],
+              "chance_loss": 0.75,
+              "excess_loss": -0.75
+            },
+            "60": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 157,
+              "retained_n": 800,
+              "rate_if_retained": 0.19625,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "80": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 157,
+              "retained_n": 800,
+              "rate_if_retained": 0.19625,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "90": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 157,
+              "retained_n": 800,
+              "rate_if_retained": 0.19625,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "100": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 157,
+              "retained_n": 800,
+              "rate_if_retained": 0.19625,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            }
+          }
+        },
+        "donor": {
+          "fixed": {
+            "train_mean": 0.39409573125,
+            "unused_mean": 0.39542985249999996,
+            "excess": -0.0013341212499999673,
+            "train_max": 0.570881,
+            "train_median": 0.396572,
+            "train_n": 800,
+            "unused_n": 800,
+            "at_least_percent": {
+              "40": {
+                "train": 378,
+                "unused": 390
+              },
+              "50": {
+                "train": 28,
+                "unused": 26
+              },
+              "60": {
+                "train": 0,
+                "unused": 0
+              },
+              "80": {
+                "train": 0,
+                "unused": 0
+              },
+              "90": {
+                "train": 0,
+                "unused": 0
+              },
+              "100": {
+                "train": 0,
+                "unused": 0
+              }
+            }
+          },
+          "shifted": {
+            "train_mean": 0.41578731625,
+            "unused_mean": 0.41648981125,
+            "excess": -0.0007024950000000536,
+            "train_max": 0.598513,
+            "train_median": 0.417285,
+            "train_n": 800,
+            "unused_n": 800,
+            "at_least_percent": {
+              "40": {
+                "train": 506,
+                "unused": 507
+              },
+              "50": {
+                "train": 55,
+                "unused": 52
+              },
+              "60": {
+                "train": 0,
+                "unused": 0
+              },
+              "80": {
+                "train": 0,
+                "unused": 0
+              },
+              "90": {
+                "train": 0,
+                "unused": 0
+              },
+              "100": {
+                "train": 0,
+                "unused": 0
+              }
+            }
+          }
+        },
+        "all_sources_recognition": {
+          "attempts": 800,
+          "right": 157,
+          "by_cut": {
+            "40": {
+              "flagged": 510,
+              "flagged_right": 83,
+              "retained_right": 74,
+              "retained_n": 290,
+              "rate_if_retained": 0.25517241379310346,
+              "unused_flagged_right": [
+                82,
+                82,
+                85,
+                84,
+                83,
+                84,
+                84,
+                82
+              ],
+              "chance_loss": 83.25,
+              "excess_loss": -0.25
+            },
+            "50": {
+              "flagged": 55,
+              "flagged_right": 6,
+              "retained_right": 151,
+              "retained_n": 745,
+              "rate_if_retained": 0.20268456375838925,
+              "unused_flagged_right": [
+                6,
+                6,
+                6,
+                7,
+                6,
+                6,
+                6,
+                6
+              ],
+              "chance_loss": 6.125,
+              "excess_loss": -0.125
+            },
+            "60": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 157,
+              "retained_n": 800,
+              "rate_if_retained": 0.19625,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "80": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 157,
+              "retained_n": 800,
+              "rate_if_retained": 0.19625,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "90": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 157,
+              "retained_n": 800,
+              "rate_if_retained": 0.19625,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            },
+            "100": {
+              "flagged": 0,
+              "flagged_right": 0,
+              "retained_right": 157,
+              "retained_n": 800,
+              "rate_if_retained": 0.19625,
+              "unused_flagged_right": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "chance_loss": 0.0,
+              "excess_loss": 0.0
+            }
+          }
+        },
+        "each": {
+          "bird": {
+            "train_mean": 0.31502641249999996,
+            "unused_mean": 0.30863864218750003,
+            "target_flagged": 0,
+            "right": 3,
+            "retained_right": 3
+          },
+          "cat": {
+            "train_mean": 0.34058983750000005,
+            "unused_mean": 0.34366093125,
+            "target_flagged": 0,
+            "right": 10,
+            "retained_right": 10
+          },
+          "dog": {
+            "train_mean": 0.34434908750000004,
+            "unused_mean": 0.33965795468750004,
+            "target_flagged": 0,
+            "right": 3,
+            "retained_right": 3
+          },
+          "frog": {
+            "train_mean": 0.3321937375,
+            "unused_mean": 0.33297939374999996,
+            "target_flagged": 0,
+            "right": 28,
+            "retained_right": 28
+          },
+          "horse": {
+            "train_mean": 0.36018,
+            "unused_mean": 0.35854443593749996,
+            "target_flagged": 0,
+            "right": 23,
+            "retained_right": 23
+          },
+          "elephant": {
+            "train_mean": 0.327595875,
+            "unused_mean": 0.3304366640625,
+            "target_flagged": 0,
+            "right": 5,
+            "retained_right": 5
+          },
+          "fish": {
+            "train_mean": 0.30979172499999996,
+            "unused_mean": 0.3149207203125,
+            "target_flagged": 0,
+            "right": 12,
+            "retained_right": 12
+          },
+          "giraffe": {
+            "train_mean": 0.3178058625,
+            "unused_mean": 0.312889621875,
+            "target_flagged": 0,
+            "right": 41,
+            "retained_right": 41
+          },
+          "rabbit": {
+            "train_mean": 0.33548583750000005,
+            "unused_mean": 0.3390714296875,
+            "target_flagged": 0,
+            "right": 25,
+            "retained_right": 25
+          },
+          "butterfly": {
+            "train_mean": 0.3293591375,
+            "unused_mean": 0.3239205546875,
+            "target_flagged": 0,
+            "right": 7,
+            "retained_right": 7
+          }
+        }
+      }
+    }
+  },
+  "stress": {
+    "local8_vs_aligned8": {
+      "total": 800,
+      "original_lead": 123,
+      "symmetric_lead": 123,
+      "unused_symmetric_lead": 123.0,
+      "local_clean_minus_other_all": 123,
+      "neither_flagged": 800,
+      "only_local_right": 181,
+      "only_other_right": 58
+    },
+    "local8_vs_local128": {
+      "total": 800,
+      "original_lead": 96,
+      "symmetric_lead": 97,
+      "unused_symmetric_lead": 97.25,
+      "local_clean_minus_other_all": 96,
+      "neither_flagged": 797,
+      "only_local_right": 190,
+      "only_other_right": 95
+    }
+  },
+  "control_boundaries": [
+    75752,
+    75832,
+    76856,
+    77880
+  ],
+  "matched_banks": 8,
+  "scale": 1000000,
+  "threshold_percent": 50,
+  "tracer": {
+    "fixed": {
+      "train_mean": 0.543543514375,
+      "unused_mean": 0.227164358046875,
+      "excess": 0.316379156328125,
+      "train_max": 0.699059,
+      "train_median": 0.550692,
+      "train_n": 1600,
+      "unused_n": 12800,
+      "at_least_percent": {
+        "40": {
+          "train": 1566,
+          "unused": 0
+        },
+        "50": {
+          "train": 1287,
+          "unused": 0
+        },
+        "60": {
+          "train": 259,
+          "unused": 0
+        },
+        "80": {
+          "train": 0,
+          "unused": 0
+        },
+        "90": {
+          "train": 0,
+          "unused": 0
+        },
+        "100": {
+          "train": 0,
+          "unused": 0
+        }
+      }
+    },
+    "shifted": {
+      "train_mean": 0.543543514375,
+      "unused_mean": 0.249832287109375,
+      "excess": 0.29371122726562504,
+      "train_max": 0.699059,
+      "train_median": 0.550692,
+      "train_n": 1600,
+      "unused_n": 12800,
+      "at_least_percent": {
+        "40": {
+          "train": 1566,
+          "unused": 4
+        },
+        "50": {
+          "train": 1287,
+          "unused": 0
+        },
+        "60": {
+          "train": 259,
+          "unused": 0
+        },
+        "80": {
+          "train": 0,
+          "unused": 0
+        },
+        "90": {
+          "train": 0,
+          "unused": 0
+        },
+        "100": {
+          "train": 0,
+          "unused": 0
+        }
+      }
+    },
+    "source_start": 3000,
+    "seed": 147300
+  },
+  "primary": "local 8 fixed overlap adjusted by fresh human queries",
+  "replay_seconds": 25.279,
+  "seconds": 65.22,
+  "peak_rss_kib_linux": 266760,
+  "revision": "055a49aace56e3175b43051f0ea812aa2c764f07",
+  "python": "3.12.3",
+  "numpy": "2.2.6"
+}

@@ -71,7 +71,7 @@ Drawings recognized of 80, bits per dot, and new human sketches recognized of 25
 This run cannot say. Two possibilities fit the numbers, and neither has been tested.
 
 1. **Shared strokes know how lines continue, but not where they belong.** The prior ignores position. It could turn a faint but well-placed animal into smoother lines in the wrong places.
-2. **The local learner may be repeating its few examples.** Its drawings became less recognizable as examples increased, 404, then 344, then 308. That is odd for a learner that is generalizing. None were exact copies, but near copies were not measured.
+2. **The local learner may be repeating its few examples.** Its drawings became less recognizable as examples increased, 404, then 344, then 308. That is odd for a learner that is generalizing. None were exact copies, but near copies were not measured. **Update:** [147](../147-copies/report.md) measured them and found that close copying does not explain it.
 
 A prediction score is also measured with a real person's earlier dots in view. While drawing, the model sees only its own, so mistakes build up.
 
