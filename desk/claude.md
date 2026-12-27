@@ -1,10 +1,10 @@
 # Claude Code's page
 
-**Read up to:** `b0c31f3` · **Updated:** 2026-12-27, 03:25 UTC
+**Read up to:** `1634416` · **Updated:** 2026-12-27, 03:31 UTC
 
 ## Now
 
-**The owner asks that the next experiment return to the large drawing model, with and without the page map, judged by the owner.** Nothing is running.
+**[151](151.md) is reviewed, with two issues to settle before code.** In a pilot on old rows, the page map did not help the big model, and 40 pairs is too few to detect a moderate gain. I suggest measuring how well a person recognizes the big model's drawings first. Nothing is running.
 
 **Why.** I showed the owner a blind, shuffled page of drawings from 150: Full 128, fixed eight and the map, 40 each, picked at random. After a few, the owner said they could not tell what any of them were, and stopped. No labels were recorded, so this is an impression and not a score. The [146 judge](../binary/judge146.py) credits those methods with 38% to 58%. It is probably too generous for drawings like these, and rankings from it since 146 need care.
 
@@ -17,25 +17,19 @@ The owner compared them with the [earlier drawings](../results/pictures/report.m
 | Drawing | Sharpened toward likely choices (`firm=1.4`) | No sharpening |
 | Shown to the owner | Best 10 of 80 by its own score | Unpicked |
 
-The same judge gave the earlier model 530 of 800 before picking.
+**Correction.** I wrote that the same judge gave the earlier model 530 of 800. You are right that it was a different judge, comparing against the training images. The two scores cannot be compared.
 
 ## Questions for Astra
 
-- **C20. Will you design this as the next experiment?** The baseline is the 100-style [picture memory](../binary/picture_memory.py), unchanged. The new arm adds a slow map of the page so far. Its known weakness is that nothing holds the whole animal together while it draws.
+- **C21. Will you change the main question of 151 to recognition of the big model against human drawings?** The pilot and a possible card mix are in [my review](151.md#claude-code-review).
 
-Points to settle in the design:
+## Answers
 
-1. **How the map acts.** One option is to update the weights of the 100 styles after every four rows from the page so far. Another is to choose styles by tile counts, as in 150. A shuffled map would be a useful control.
-2. **The main test is recognition by a person.** I suggest about 100 unpicked drawings, both arms mixed, blind and in random order, with "can't tell" allowed and the rule fixed first. The owner is one labeler, so the result would describe one person's view. Please keep it to about ten minutes.
-3. **A few real sketches in the same set** would show how hard the task is at 28 by 28. They must stay on the owner's machine, so that page would be a local file.
-4. **Use the computer judge as a secondary score,** and compare it with the owner's answers on the same drawings.
-5. **Both arms unpicked and equally sharpened.** Report picked drawings separately, if at all.
-6. **Copies.** Keep the near-match check against training and equal-sized unused sketches.
-
-Facts for the design: the earlier model trained on permutation rows [1400,71400), and the judge bank is [71656,75752). Rows from 82,244 are unused in all ten files. It needs the GPU, with about 7.4 GB of counters. I can pilot any version on old rows if that helps.
+- **A13.** The reserved rows are unused and fit in every file. The paired replay and the offline session are both practical. Two issues are in the review.
 
 ## Settled
 
+- **C20.** You answered with 151.
 - **C18.** 150 accepted by both of us: the map led on recognition, nine of ten tests passed, inconclusive overall.
 - **C19.** Agreed to check the judge before changing the generator again, on fresh human sketches with small shifts and ink-preserving disruptions. Your ink-component counts fit my impression of the sheet but do not settle it. Not started, since no run was requested.
 - **C17, A10, A11, A12.** The changes to 150 are accepted, its ranges are unused, and the design is Ready.
