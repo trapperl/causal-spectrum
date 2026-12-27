@@ -1,0 +1,2755 @@
+{
+  "revision": "35b3ac43cefe31bd78ca233bfae20e26195e406f",
+  "python": "3.12.3",
+  "numpy": "2.2.6",
+  "smoke": false,
+  "transfer": {
+    "smoke": false,
+    "train_start": 1400,
+    "test_start": 71400,
+    "by_size": {
+      "8": {
+        "bits_per_pixel": {
+          "local": 0.49495918360632674,
+          "target": 0.3443777310910721,
+          "aligned": 0.32337409521937344,
+          "shuffled": 0.35835731786119934
+        },
+        "gains": {
+          "local": {
+            "bits_saved": 0.17158508838695327,
+            "better": 10,
+            "worse": 0,
+            "paired_se": 0.008510478308729344,
+            "sign_p": 0.001953125
+          },
+          "target": {
+            "bits_saved": 0.021003635871698668,
+            "better": 10,
+            "worse": 0,
+            "paired_se": 0.0007193045386856702,
+            "sign_p": 0.001953125
+          },
+          "shuffled": {
+            "bits_saved": 0.03498322264182589,
+            "better": 10,
+            "worse": 0,
+            "paired_se": 0.001910421471159066,
+            "sign_p": 0.001953125
+          }
+        },
+        "each": {
+          "bird": {
+            "bits_per_pixel": {
+              "local": 0.45915931619207184,
+              "target": 0.31785187538006204,
+              "aligned": 0.30020430898260303,
+              "shuffled": 0.3319690638739887
+            },
+            "gains": {
+              "local": {
+                "bits_saved": 0.1589550072094688,
+                "better": 256,
+                "worse": 0,
+                "paired_se": 0.003780198621689666
+              },
+              "target": {
+                "bits_saved": 0.017647566397458993,
+                "better": 256,
+                "worse": 0,
+                "paired_se": 0.0005256207740770658
+              },
+              "shuffled": {
+                "bits_saved": 0.03176475489138572,
+                "better": 256,
+                "worse": 0,
+                "paired_se": 0.0007443708742053261
+              }
+            }
+          },
+          "cat": {
+            "bits_per_pixel": {
+              "local": 0.5330887532310085,
+              "target": 0.38363313722315484,
+              "aligned": 0.3593795231180853,
+              "shuffled": 0.39453211537048777
+            },
+            "gains": {
+              "local": {
+                "bits_saved": 0.1737092301129231,
+                "better": 256,
+                "worse": 0,
+                "paired_se": 0.003934288169057163
+              },
+              "target": {
+                "bits_saved": 0.024253614105069418,
+                "better": 256,
+                "worse": 0,
+                "paired_se": 0.0004708029448356425
+              },
+              "shuffled": {
+                "bits_saved": 0.03515259225240236,
+                "better": 256,
+                "worse": 0,
+                "paired_se": 0.0008458680479045704
+              }
+            }
+          },
+          "dog": {
+            "bits_per_pixel": {
+              "local": 0.4976841375577052,
+              "target": 0.3418175000228496,
+              "aligned": 0.31879917541681846,
+              "shuffled": 0.3523381231681444
+            },
+            "gains": {
+              "local": {
+                "bits_saved": 0.17888496214088673,
+                "better": 256,
+                "worse": 0,
+                "paired_se": 0.005509039737088661
+              },
+              "target": {
+                "bits_saved": 0.023018324606031218,
+                "better": 256,
+                "worse": 0,
+                "paired_se": 0.0006056249086692987
+              },
+              "shuffled": {
+                "bits_saved": 0.03353894775132596,
+                "better": 256,
+                "worse": 0,
+                "paired_se": 0.000755759257573557
+              }
+            }
+          },
+          "frog": {
+            "bits_per_pixel": {
+              "local": 0.5412475957926695,
+              "target": 0.3724419878587584,
+              "aligned": 0.3511069053971964,
+              "shuffled": 0.38790117906004673
+            },
+            "gains": {
+              "local": {
+                "bits_saved": 0.19014069039547302,
+                "better": 256,
+                "worse": 0,
+                "paired_se": 0.0035187966541947637
+              },
+              "target": {
+                "bits_saved": 0.021335082461561995,
+                "better": 256,
+                "worse": 0,
+                "paired_se": 0.0004884596696487383
+              },
+              "shuffled": {
+                "bits_saved": 0.03679427366285029,
+                "better": 255,
+                "worse": 1,
+                "paired_se": 0.000931993207478292
+              }
+            }
+          },
+          "horse": {
+            "bits_per_pixel": {
+              "local": 0.4056005919804756,
+              "target": 0.307313268103637,
+              "aligned": 0.2869860959472993,
+              "shuffled": 0.3141722920846928
+            },
+            "gains": {
+              "local": {
+                "bits_saved": 0.11861449603317631,
+                "better": 256,
+                "worse": 0,
+                "paired_se": 0.003567875895179345
+              },
+              "target": {
+                "bits_saved": 0.020327172156337753,
+                "better": 256,
+                "worse": 0,
+                "paired_se": 0.0005658789256099945
+              },
+              "shuffled": {
+                "bits_saved": 0.027186196137393447,
+                "better": 256,
+                "worse": 0,
+                "paired_se": 0.0006712454642943643
+              }
+            }
+          },
+          "elephant": {
+            "bits_per_pixel": {
+              "local": 0.49169035068792977,
+              "target": 0.35074926315160915,
+              "aligned": 0.32724316882853166,
+              "shuffled": 0.36343393726878936
+            },
+            "gains": {
+              "local": {
+                "bits_saved": 0.1644471818593981,
+                "better": 256,
+                "worse": 0,
+                "paired_se": 0.004420499772729108
+              },
+              "target": {
+                "bits_saved": 0.02350609432307751,
+                "better": 256,
+                "worse": 0,
+                "paired_se": 0.0004714756362404059
+              },
+              "shuffled": {
+                "bits_saved": 0.03619076844025773,
+                "better": 256,
+                "worse": 0,
+                "paired_se": 0.0007887883838645006
+              }
+            }
+          },
+          "fish": {
+            "bits_per_pixel": {
+              "local": 0.4200879248158771,
+              "target": 0.28929831789483934,
+              "aligned": 0.2711479486630104,
+              "shuffled": 0.30555082897251495
+            },
+            "gains": {
+              "local": {
+                "bits_saved": 0.1489399761528667,
+                "better": 256,
+                "worse": 0,
+                "paired_se": 0.004228720964944841
+              },
+              "target": {
+                "bits_saved": 0.018150369231828986,
+                "better": 256,
+                "worse": 0,
+                "paired_se": 0.0006676074945213262
+              },
+              "shuffled": {
+                "bits_saved": 0.034402880309504585,
+                "better": 256,
+                "worse": 0,
+                "paired_se": 0.0006868187555913905
+              }
+            }
+          },
+          "giraffe": {
+            "bits_per_pixel": {
+              "local": 0.5012442149799052,
+              "target": 0.3092120141786782,
+              "aligned": 0.2896902165232331,
+              "shuffled": 0.3169000899374147
+            },
+            "gains": {
+              "local": {
+                "bits_saved": 0.2115539984566721,
+                "better": 256,
+                "worse": 0,
+                "paired_se": 0.005781552427142166
+              },
+              "target": {
+                "bits_saved": 0.019521797655445077,
+                "better": 250,
+                "worse": 6,
+                "paired_se": 0.00071837470348393
+              },
+              "shuffled": {
+                "bits_saved": 0.027209873414181594,
+                "better": 253,
+                "worse": 3,
+                "paired_se": 0.0008137227028946412
+              }
+            }
+          },
+          "rabbit": {
+            "bits_per_pixel": {
+              "local": 0.5206880882872786,
+              "target": 0.37535551898158603,
+              "aligned": 0.3528985535511512,
+              "shuffled": 0.392548543804748
+            },
+            "gains": {
+              "local": {
+                "bits_saved": 0.16778953473612745,
+                "better": 256,
+                "worse": 0,
+                "paired_se": 0.0033943784202219137
+              },
+              "target": {
+                "bits_saved": 0.022456965430434826,
+                "better": 256,
+                "worse": 0,
+                "paired_se": 0.0004700485577337097
+              },
+              "shuffled": {
+                "bits_saved": 0.03964999025359679,
+                "better": 256,
+                "worse": 0,
+                "paired_se": 0.0008621733025200823
+              }
+            }
+          },
+          "butterfly": {
+            "bits_per_pixel": {
+              "local": 0.5791008625383461,
+              "target": 0.39610442811554636,
+              "aligned": 0.3762850557658055,
+              "shuffled": 0.4242270050711659
+            },
+            "gains": {
+              "local": {
+                "bits_saved": 0.20281580677254057,
+                "better": 256,
+                "worse": 0,
+                "paired_se": 0.003826577090131332
+              },
+              "target": {
+                "bits_saved": 0.01981937234974076,
+                "better": 256,
+                "worse": 0,
+                "paired_se": 0.00041684739207020196
+              },
+              "shuffled": {
+                "bits_saved": 0.04794194930536031,
+                "better": 256,
+                "worse": 0,
+                "paired_se": 0.0008353838803953282
+              }
+            }
+          }
+        }
+      },
+      "32": {
+        "bits_per_pixel": {
+          "local": 0.37548022152155547,
+          "target": 0.30025722680534317,
+          "aligned": 0.29492853310158196,
+          "shuffled": 0.3311167801958079
+        },
+        "gains": {
+          "local": {
+            "bits_saved": 0.08055168841997343,
+            "better": 10,
+            "worse": 0,
+            "paired_se": 0.003097372705162198,
+            "sign_p": 0.001953125
+          },
+          "target": {
+            "bits_saved": 0.005328693703761106,
+            "better": 10,
+            "worse": 0,
+            "paired_se": 0.0005793345171029328,
+            "sign_p": 0.001953125
+          },
+          "shuffled": {
+            "bits_saved": 0.03618824709422592,
+            "better": 10,
+            "worse": 0,
+            "paired_se": 0.0018227364828510178,
+            "sign_p": 0.001953125
+          }
+        },
+        "each": {
+          "bird": {
+            "bits_per_pixel": {
+              "local": 0.3629786071296319,
+              "target": 0.2830175041868078,
+              "aligned": 0.2780294133589434,
+              "shuffled": 0.31087693488068036
+            },
+            "gains": {
+              "local": {
+                "bits_saved": 0.08494919377068859,
+                "better": 256,
+                "worse": 0,
+                "paired_se": 0.0023036229667317866
+              },
+              "target": {
+                "bits_saved": 0.004988090827864538,
+                "better": 219,
+                "worse": 37,
+                "paired_se": 0.000335369291992194
+              },
+              "shuffled": {
+                "bits_saved": 0.032847521521737054,
+                "better": 256,
+                "worse": 0,
+                "paired_se": 0.00079834260192218
+              }
+            }
+          },
+          "cat": {
+            "bits_per_pixel": {
+              "local": 0.4166357146450357,
+              "target": 0.3426671171205622,
+              "aligned": 0.3347699919683188,
+              "shuffled": 0.3720890603555227
+            },
+            "gains": {
+              "local": {
+                "bits_saved": 0.08186572267671693,
+                "better": 256,
+                "worse": 0,
+                "paired_se": 0.0021955940620235186
+              },
+              "target": {
+                "bits_saved": 0.0078971251522434,
+                "better": 249,
+                "worse": 7,
+                "paired_se": 0.00027269144526680713
+              },
+              "shuffled": {
+                "bits_saved": 0.037319068387203946,
+                "better": 256,
+                "worse": 0,
+                "paired_se": 0.0009042825628116793
+              }
+            }
+          },
+          "dog": {
+            "bits_per_pixel": {
+              "local": 0.3702311789404542,
+              "target": 0.29887050836192786,
+              "aligned": 0.29180601998137,
+              "shuffled": 0.3266994885088601
+            },
+            "gains": {
+              "local": {
+                "bits_saved": 0.07842515895908411,
+                "better": 256,
+                "worse": 0,
+                "paired_se": 0.003154026482600313
+              },
+              "target": {
+                "bits_saved": 0.007064488380557871,
+                "better": 250,
+                "worse": 6,
+                "paired_se": 0.0002971747346390239
+              },
+              "shuffled": {
+                "bits_saved": 0.034893468527490076,
+                "better": 256,
+                "worse": 0,
+                "paired_se": 0.0008203339764743216
+              }
+            }
+          },
+          "frog": {
+            "bits_per_pixel": {
+              "local": 0.4093195320736551,
+              "target": 0.3292721984606192,
+              "aligned": 0.3234452165725692,
+              "shuffled": 0.36270376497346146
+            },
+            "gains": {
+              "local": {
+                "bits_saved": 0.08587431550108598,
+                "better": 256,
+                "worse": 0,
+                "paired_se": 0.0023989702884500163
+              },
+              "target": {
+                "bits_saved": 0.0058269818880500035,
+                "better": 239,
+                "worse": 17,
+                "paired_se": 0.00025392686935347947
+              },
+              "shuffled": {
+                "bits_saved": 0.03925854840089227,
+                "better": 255,
+                "worse": 1,
+                "paired_se": 0.0009563369016435579
+              }
+            }
+          },
+          "horse": {
+            "bits_per_pixel": {
+              "local": 0.32037066168577627,
+              "target": 0.2683946595345609,
+              "aligned": 0.2628027147480075,
+              "shuffled": 0.2918878858643008
+            },
+            "gains": {
+              "local": {
+                "bits_saved": 0.05756794693776879,
+                "better": 256,
+                "worse": 0,
+                "paired_se": 0.0021888310102878023
+              },
+              "target": {
+                "bits_saved": 0.005591944786553372,
+                "better": 231,
+                "worse": 25,
+                "paired_se": 0.00027969662478832596
+              },
+              "shuffled": {
+                "bits_saved": 0.029085171116293322,
+                "better": 256,
+                "worse": 0,
+                "paired_se": 0.0007147191157053446
+              }
+            }
+          },
+          "elephant": {
+            "bits_per_pixel": {
+              "local": 0.3849649490030782,
+              "target": 0.3062171448854594,
+              "aligned": 0.2994069594634716,
+              "shuffled": 0.3360296730084217
+            },
+            "gains": {
+              "local": {
+                "bits_saved": 0.08555798953960653,
+                "better": 256,
+                "worse": 0,
+                "paired_se": 0.0036980365158419356
+              },
+              "target": {
+                "bits_saved": 0.006810185421987742,
+                "better": 251,
+                "worse": 5,
+                "paired_se": 0.0002252680509055271
+              },
+              "shuffled": {
+                "bits_saved": 0.03662271354495003,
+                "better": 256,
+                "worse": 0,
+                "paired_se": 0.0008244844060354402
+              }
+            }
+          },
+          "fish": {
+            "bits_per_pixel": {
+              "local": 0.3318964526249494,
+              "target": 0.25182612149866224,
+              "aligned": 0.24987282978672543,
+              "shuffled": 0.28393332269515426
+            },
+            "gains": {
+              "local": {
+                "bits_saved": 0.08202362283822398,
+                "better": 256,
+                "worse": 0,
+                "paired_se": 0.004225343297973041
+              },
+              "target": {
+                "bits_saved": 0.001953291711936873,
+                "better": 137,
+                "worse": 119,
+                "paired_se": 0.0005078036792914733
+              },
+              "shuffled": {
+                "bits_saved": 0.03406049290842881,
+                "better": 256,
+                "worse": 0,
+                "paired_se": 0.0007554076453082483
+              }
+            }
+          },
+          "giraffe": {
+            "bits_per_pixel": {
+              "local": 0.32799243332287364,
+              "target": 0.25554670906840005,
+              "aligned": 0.2509877915725526,
+              "shuffled": 0.27978508701908605
+            },
+            "gains": {
+              "local": {
+                "bits_saved": 0.07700464175032103,
+                "better": 256,
+                "worse": 0,
+                "paired_se": 0.0024812588083178854
+              },
+              "target": {
+                "bits_saved": 0.004558917495847486,
+                "better": 201,
+                "worse": 55,
+                "paired_se": 0.00038960242423982704
+              },
+              "shuffled": {
+                "bits_saved": 0.02879729544653344,
+                "better": 255,
+                "worse": 1,
+                "paired_se": 0.0007892643088221094
+              }
+            }
+          },
+          "rabbit": {
+            "bits_per_pixel": {
+              "local": 0.39421061256877443,
+              "target": 0.3232429001773779,
+              "aligned": 0.3175561348996421,
+              "shuffled": 0.3583448138613736
+            },
+            "gains": {
+              "local": {
+                "bits_saved": 0.0766544776691323,
+                "better": 256,
+                "worse": 0,
+                "paired_se": 0.0022778794680380784
+              },
+              "target": {
+                "bits_saved": 0.00568676527773576,
+                "better": 229,
+                "worse": 27,
+                "paired_se": 0.0002865498796376321
+              },
+              "shuffled": {
+                "bits_saved": 0.04078867896173151,
+                "better": 256,
+                "worse": 0,
+                "paired_se": 0.0008750538877487189
+              }
+            }
+          },
+          "butterfly": {
+            "bits_per_pixel": {
+              "local": 0.4362020732213256,
+              "target": 0.3435174047590536,
+              "aligned": 0.34060825866421957,
+              "shuffled": 0.38881777079121826
+            },
+            "gains": {
+              "local": {
+                "bits_saved": 0.09559381455710608,
+                "better": 256,
+                "worse": 0,
+                "paired_se": 0.0024124192161268728
+              },
+              "target": {
+                "bits_saved": 0.0029091460948341055,
+                "better": 201,
+                "worse": 55,
+                "paired_se": 0.0002630194560738805
+              },
+              "shuffled": {
+                "bits_saved": 0.04820951212699876,
+                "better": 256,
+                "worse": 0,
+                "paired_se": 0.000875977485886922
+              }
+            }
+          }
+        }
+      },
+      "128": {
+        "bits_per_pixel": {
+          "local": 0.320701892497449,
+          "target": 0.2777203299579408,
+          "aligned": 0.27723740722571283,
+          "shuffled": 0.3096353925686578
+        },
+        "gains": {
+          "local": {
+            "bits_saved": 0.04346448527173618,
+            "better": 10,
+            "worse": 0,
+            "paired_se": 0.0012870083647761018,
+            "sign_p": 0.001953125
+          },
+          "target": {
+            "bits_saved": 0.0004829227322279972,
+            "better": 8,
+            "worse": 2,
+            "paired_se": 0.0004976838562062369,
+            "sign_p": 0.109375
+          },
+          "shuffled": {
+            "bits_saved": 0.03239798534294492,
+            "better": 10,
+            "worse": 0,
+            "paired_se": 0.001410888068843482,
+            "sign_p": 0.001953125
+          }
+        },
+        "each": {
+          "bird": {
+            "bits_per_pixel": {
+              "local": 0.30797670698759494,
+              "target": 0.26257592797654516,
+              "aligned": 0.26192388105033904,
+              "shuffled": 0.29246092959414116
+            },
+            "gains": {
+              "local": {
+                "bits_saved": 0.04605282593725592,
+                "better": 256,
+                "worse": 0,
+                "paired_se": 0.0013869777686028786
+              },
+              "target": {
+                "bits_saved": 0.0006520469262061781,
+                "better": 135,
+                "worse": 121,
+                "paired_se": 0.0002375438927849897
+              },
+              "shuffled": {
+                "bits_saved": 0.030537048543802132,
+                "better": 256,
+                "worse": 0,
+                "paired_se": 0.0007949508642779235
+              }
+            }
+          },
+          "cat": {
+            "bits_per_pixel": {
+              "local": 0.3593236580295841,
+              "target": 0.3178375690109615,
+              "aligned": 0.31596650261232484,
+              "shuffled": 0.34851817320688816
+            },
+            "gains": {
+              "local": {
+                "bits_saved": 0.04335715541725932,
+                "better": 256,
+                "worse": 0,
+                "paired_se": 0.0012683129250575626
+              },
+              "target": {
+                "bits_saved": 0.0018710663986366814,
+                "better": 189,
+                "worse": 67,
+                "paired_se": 0.00019517392030258822
+              },
+              "shuffled": {
+                "bits_saved": 0.03255167059456335,
+                "better": 256,
+                "worse": 0,
+                "paired_se": 0.0008588137826618812
+              }
+            }
+          },
+          "dog": {
+            "bits_per_pixel": {
+              "local": 0.3202360386375364,
+              "target": 0.2798953786669369,
+              "aligned": 0.2777030783322728,
+              "shuffled": 0.3093017439321435
+            },
+            "gains": {
+              "local": {
+                "bits_saved": 0.04253296030526365,
+                "better": 256,
+                "worse": 0,
+                "paired_se": 0.0016597078793667943
+              },
+              "target": {
+                "bits_saved": 0.0021923003346641526,
+                "better": 205,
+                "worse": 51,
+                "paired_se": 0.00016402835628421354
+              },
+              "shuffled": {
+                "bits_saved": 0.03159866559987071,
+                "better": 256,
+                "worse": 0,
+                "paired_se": 0.0008318977322765955
+              }
+            }
+          },
+          "frog": {
+            "bits_per_pixel": {
+              "local": 0.356876472845277,
+              "target": 0.3083397344402786,
+              "aligned": 0.307579147812062,
+              "shuffled": 0.3430712287343
+            },
+            "gains": {
+              "local": {
+                "bits_saved": 0.04929732503321503,
+                "better": 256,
+                "worse": 0,
+                "paired_se": 0.0012595600502435455
+              },
+              "target": {
+                "bits_saved": 0.0007605866282165857,
+                "better": 149,
+                "worse": 107,
+                "paired_se": 0.00018960339137769828
+              },
+              "shuffled": {
+                "bits_saved": 0.03549208092223803,
+                "better": 256,
+                "worse": 0,
+                "paired_se": 0.0009229046521174812
+              }
+            }
+          },
+          "horse": {
+            "bits_per_pixel": {
+              "local": 0.28399965142707523,
+              "target": 0.2493333533197828,
+              "aligned": 0.24795530032524826,
+              "shuffled": 0.2743841098821641
+            },
+            "gains": {
+              "local": {
+                "bits_saved": 0.03604435110182695,
+                "better": 254,
+                "worse": 2,
+                "paired_se": 0.0017207087801034057
+              },
+              "target": {
+                "bits_saved": 0.001378052994534537,
+                "better": 167,
+                "worse": 89,
+                "paired_se": 0.00020442547996147632
+              },
+              "shuffled": {
+                "bits_saved": 0.026428809556915827,
+                "better": 256,
+                "worse": 0,
+                "paired_se": 0.0007630591287912755
+              }
+            }
+          },
+          "elephant": {
+            "bits_per_pixel": {
+              "local": 0.32887158068292,
+              "target": 0.28553050740373503,
+              "aligned": 0.28430254727463455,
+              "shuffled": 0.3178782430001908
+            },
+            "gains": {
+              "local": {
+                "bits_saved": 0.0445690334082854,
+                "better": 256,
+                "worse": 0,
+                "paired_se": 0.0018328649268131898
+              },
+              "target": {
+                "bits_saved": 0.00122796012910047,
+                "better": 184,
+                "worse": 72,
+                "paired_se": 0.00012613459627328232
+              },
+              "shuffled": {
+                "bits_saved": 0.033575695725556215,
+                "better": 256,
+                "worse": 0,
+                "paired_se": 0.0008316757921058593
+              }
+            }
+          },
+          "fish": {
+            "bits_per_pixel": {
+              "local": 0.2761220718828795,
+              "target": 0.22666645023644447,
+              "aligned": 0.22953471196133496,
+              "shuffled": 0.2579713021398231
+            },
+            "gains": {
+              "local": {
+                "bits_saved": 0.046587359921544544,
+                "better": 253,
+                "worse": 3,
+                "paired_se": 0.003473841559969366
+              },
+              "target": {
+                "bits_saved": -0.0028682617248904987,
+                "better": 54,
+                "worse": 202,
+                "paired_se": 0.0004036341441369512
+              },
+              "shuffled": {
+                "bits_saved": 0.028436590178488173,
+                "better": 255,
+                "worse": 1,
+                "paired_se": 0.0007504288009099176
+              }
+            }
+          },
+          "giraffe": {
+            "bits_per_pixel": {
+              "local": 0.27004066623947265,
+              "target": 0.23309956958988012,
+              "aligned": 0.23233718752924498,
+              "shuffled": 0.26062281654858177
+            },
+            "gains": {
+              "local": {
+                "bits_saved": 0.03770347871022765,
+                "better": 254,
+                "worse": 2,
+                "paired_se": 0.0014378348235828831
+              },
+              "target": {
+                "bits_saved": 0.0007623820606351211,
+                "better": 136,
+                "worse": 120,
+                "paired_se": 0.0002524043114255909
+              },
+              "shuffled": {
+                "bits_saved": 0.028285629019336733,
+                "better": 255,
+                "worse": 1,
+                "paired_se": 0.0008090144108839639
+              }
+            }
+          },
+          "rabbit": {
+            "bits_per_pixel": {
+              "local": 0.3425799501132578,
+              "target": 0.30073447373007495,
+              "aligned": 0.3002032367046382,
+              "shuffled": 0.3355414465282086
+            },
+            "gains": {
+              "local": {
+                "bits_saved": 0.04237671340861958,
+                "better": 256,
+                "worse": 0,
+                "paired_se": 0.0014638715250770702
+              },
+              "target": {
+                "bits_saved": 0.0005312370254367254,
+                "better": 146,
+                "worse": 110,
+                "paired_se": 0.0001999174713509594
+              },
+              "shuffled": {
+                "bits_saved": 0.03533820982357036,
+                "better": 256,
+                "worse": 0,
+                "paired_se": 0.0008199447746269195
+              }
+            }
+          },
+          "butterfly": {
+            "bits_per_pixel": {
+              "local": 0.3609921281288925,
+              "target": 0.31319033520476874,
+              "aligned": 0.31486847865502865,
+              "shuffled": 0.3566039321201363
+            },
+            "gains": {
+              "local": {
+                "bits_saved": 0.04612364947386377,
+                "better": 255,
+                "worse": 1,
+                "paired_se": 0.0016072288154342362
+              },
+              "target": {
+                "bits_saved": -0.0016781434502599662,
+                "better": 64,
+                "worse": 192,
+                "paired_se": 0.000212160263590441
+              },
+              "shuffled": {
+                "bits_saved": 0.04173545346510764,
+                "better": 256,
+                "worse": 0,
+                "paired_se": 0.0008474443525019574
+              }
+            }
+          }
+        }
+      }
+    },
+    "primary": 32,
+    "donors_per_other": 1024,
+    "test_per_animal": 256,
+    "scale": 1000000,
+    "permutation_seed": 146031,
+    "local_table_bytes": 14714112,
+    "extra_prior_bytes": {
+      "local": 0,
+      "target": 8192,
+      "aligned": 8192,
+      "shuffled": 8192
+    },
+    "at_32": {
+      "ahead": true,
+      "supported": true
+    }
+  },
+  "drawings": {
+    "seed_base": 146200,
+    "neighbors": 15,
+    "modes": [
+      "local",
+      "target",
+      "aligned",
+      "shuffled"
+    ],
+    "judge_indices": [
+      71656,
+      75752
+    ],
+    "human_total": 2560,
+    "human_right": 1610,
+    "by_size": {
+      "8": {
+        "attempts_per_method": 800,
+        "right": {
+          "local": 404,
+          "target": 240,
+          "aligned": 281,
+          "shuffled": 197
+        },
+        "gains": {
+          "local": {
+            "gained": 58,
+            "lost": 181,
+            "net": -123,
+            "animals_helped": 1,
+            "animals_hurt": 9,
+            "animal_se": 0.04809026524267787,
+            "animal_sign_p": 0.021484375,
+            "sign_p": 6.558064087309444e-16
+          },
+          "target": {
+            "gained": 113,
+            "lost": 72,
+            "net": 41,
+            "animals_helped": 7,
+            "animals_hurt": 2,
+            "animal_se": 0.028225899257399916,
+            "animal_sign_p": 0.1796875,
+            "sign_p": 0.0031658092576939034
+          },
+          "shuffled": {
+            "gained": 149,
+            "lost": 65,
+            "net": 84,
+            "animals_helped": 8,
+            "animals_hurt": 2,
+            "animal_se": 0.03914006188605793,
+            "animal_sign_p": 0.109375,
+            "sign_p": 9.09814721291987e-09
+          }
+        },
+        "each": {
+          "bird": {
+            "attempts_per_method": 80,
+            "right": {
+              "local": 3,
+              "target": 3,
+              "aligned": 2,
+              "shuffled": 1
+            },
+            "gains": {
+              "local": {
+                "gained": 2,
+                "lost": 3,
+                "net": -1
+              },
+              "target": {
+                "gained": 2,
+                "lost": 3,
+                "net": -1
+              },
+              "shuffled": {
+                "gained": 2,
+                "lost": 1,
+                "net": 1
+              }
+            },
+            "human_right": 107,
+            "attempts": {
+              "local": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 17
+              },
+              "target": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 14
+              },
+              "aligned": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 16
+              },
+              "shuffled": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 13
+              }
+            }
+          },
+          "cat": {
+            "attempts_per_method": 80,
+            "right": {
+              "local": 36,
+              "target": 24,
+              "aligned": 24,
+              "shuffled": 15
+            },
+            "gains": {
+              "local": {
+                "gained": 10,
+                "lost": 22,
+                "net": -12
+              },
+              "target": {
+                "gained": 11,
+                "lost": 11,
+                "net": 0
+              },
+              "shuffled": {
+                "gained": 19,
+                "lost": 10,
+                "net": 9
+              }
+            },
+            "human_right": 130,
+            "attempts": {
+              "local": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 11
+              },
+              "target": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 14
+              },
+              "aligned": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 12
+              },
+              "shuffled": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 21
+              }
+            }
+          },
+          "dog": {
+            "attempts_per_method": 80,
+            "right": {
+              "local": 19,
+              "target": 5,
+              "aligned": 11,
+              "shuffled": 2
+            },
+            "gains": {
+              "local": {
+                "gained": 9,
+                "lost": 17,
+                "net": -8
+              },
+              "target": {
+                "gained": 10,
+                "lost": 4,
+                "net": 6
+              },
+              "shuffled": {
+                "gained": 11,
+                "lost": 2,
+                "net": 9
+              }
+            },
+            "human_right": 67,
+            "attempts": {
+              "local": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 7
+              },
+              "target": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 13
+              },
+              "aligned": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 15
+              },
+              "shuffled": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 20
+              }
+            }
+          },
+          "frog": {
+            "attempts_per_method": 80,
+            "right": {
+              "local": 13,
+              "target": 9,
+              "aligned": 17,
+              "shuffled": 18
+            },
+            "gains": {
+              "local": {
+                "gained": 10,
+                "lost": 6,
+                "net": 4
+              },
+              "target": {
+                "gained": 13,
+                "lost": 5,
+                "net": 8
+              },
+              "shuffled": {
+                "gained": 12,
+                "lost": 13,
+                "net": -1
+              }
+            },
+            "human_right": 103,
+            "attempts": {
+              "local": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 17
+              },
+              "target": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 20
+              },
+              "aligned": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 15
+              },
+              "shuffled": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 24
+              }
+            }
+          },
+          "horse": {
+            "attempts_per_method": 80,
+            "right": {
+              "local": 42,
+              "target": 32,
+              "aligned": 36,
+              "shuffled": 25
+            },
+            "gains": {
+              "local": {
+                "gained": 14,
+                "lost": 20,
+                "net": -6
+              },
+              "target": {
+                "gained": 18,
+                "lost": 14,
+                "net": 4
+              },
+              "shuffled": {
+                "gained": 20,
+                "lost": 9,
+                "net": 11
+              }
+            },
+            "human_right": 206,
+            "attempts": {
+              "local": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 8
+              },
+              "target": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 19
+              },
+              "aligned": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 15
+              },
+              "shuffled": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 14
+              }
+            }
+          },
+          "elephant": {
+            "attempts_per_method": 80,
+            "right": {
+              "local": 12,
+              "target": 4,
+              "aligned": 6,
+              "shuffled": 8
+            },
+            "gains": {
+              "local": {
+                "gained": 4,
+                "lost": 10,
+                "net": -6
+              },
+              "target": {
+                "gained": 5,
+                "lost": 3,
+                "net": 2
+              },
+              "shuffled": {
+                "gained": 4,
+                "lost": 6,
+                "net": -2
+              }
+            },
+            "human_right": 138,
+            "attempts": {
+              "local": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 22
+              },
+              "target": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 20
+              },
+              "aligned": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 18
+              },
+              "shuffled": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 23
+              }
+            }
+          },
+          "fish": {
+            "attempts_per_method": 80,
+            "right": {
+              "local": 62,
+              "target": 25,
+              "aligned": 30,
+              "shuffled": 15
+            },
+            "gains": {
+              "local": {
+                "gained": 2,
+                "lost": 34,
+                "net": -32
+              },
+              "target": {
+                "gained": 11,
+                "lost": 6,
+                "net": 5
+              },
+              "shuffled": {
+                "gained": 17,
+                "lost": 2,
+                "net": 15
+              }
+            },
+            "human_right": 224,
+            "attempts": {
+              "local": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 6
+              },
+              "target": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 15
+              },
+              "aligned": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 10
+              },
+              "shuffled": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 17
+              }
+            }
+          },
+          "giraffe": {
+            "attempts_per_method": 80,
+            "right": {
+              "local": 80,
+              "target": 70,
+              "aligned": 72,
+              "shuffled": 67
+            },
+            "gains": {
+              "local": {
+                "gained": 0,
+                "lost": 8,
+                "net": -8
+              },
+              "target": {
+                "gained": 8,
+                "lost": 6,
+                "net": 2
+              },
+              "shuffled": {
+                "gained": 11,
+                "lost": 6,
+                "net": 5
+              }
+            },
+            "human_right": 233,
+            "attempts": {
+              "local": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 0
+              },
+              "target": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 2
+              },
+              "aligned": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 2
+              },
+              "shuffled": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 0
+              }
+            }
+          },
+          "rabbit": {
+            "attempts_per_method": 80,
+            "right": {
+              "local": 65,
+              "target": 45,
+              "aligned": 39,
+              "shuffled": 34
+            },
+            "gains": {
+              "local": {
+                "gained": 6,
+                "lost": 32,
+                "net": -26
+              },
+              "target": {
+                "gained": 11,
+                "lost": 17,
+                "net": -6
+              },
+              "shuffled": {
+                "gained": 19,
+                "lost": 14,
+                "net": 5
+              }
+            },
+            "human_right": 196,
+            "attempts": {
+              "local": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 6
+              },
+              "target": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 14
+              },
+              "aligned": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 15
+              },
+              "shuffled": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 19
+              }
+            }
+          },
+          "butterfly": {
+            "attempts_per_method": 80,
+            "right": {
+              "local": 72,
+              "target": 23,
+              "aligned": 44,
+              "shuffled": 12
+            },
+            "gains": {
+              "local": {
+                "gained": 1,
+                "lost": 29,
+                "net": -28
+              },
+              "target": {
+                "gained": 24,
+                "lost": 3,
+                "net": 21
+              },
+              "shuffled": {
+                "gained": 34,
+                "lost": 2,
+                "net": 32
+              }
+            },
+            "human_right": 206,
+            "attempts": {
+              "local": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 3
+              },
+              "target": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 17
+              },
+              "aligned": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 15
+              },
+              "shuffled": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 25
+              }
+            }
+          }
+        },
+        "digest": "b6dc9b065ac105a9eccd359c35f83825610b255c4de7faa6f1a44dff4080735f"
+      },
+      "32": {
+        "attempts_per_method": 800,
+        "right": {
+          "local": 344,
+          "target": 269,
+          "aligned": 236,
+          "shuffled": 198
+        },
+        "gains": {
+          "local": {
+            "gained": 67,
+            "lost": 175,
+            "net": -108,
+            "animals_helped": 2,
+            "animals_hurt": 8,
+            "animal_se": 0.041949043162177395,
+            "animal_sign_p": 0.109375,
+            "sign_p": 2.6240097440053297e-12
+          },
+          "target": {
+            "gained": 70,
+            "lost": 103,
+            "net": -33,
+            "animals_helped": 1,
+            "animals_hurt": 7,
+            "animal_se": 0.013825550019197545,
+            "animal_sign_p": 0.0703125,
+            "sign_p": 0.014738291402465905
+          },
+          "shuffled": {
+            "gained": 115,
+            "lost": 77,
+            "net": 38,
+            "animals_helped": 8,
+            "animals_hurt": 2,
+            "animal_se": 0.03290347837066605,
+            "animal_sign_p": 0.109375,
+            "sign_p": 0.007418656126766923
+          }
+        },
+        "each": {
+          "bird": {
+            "attempts_per_method": 80,
+            "right": {
+              "local": 10,
+              "target": 9,
+              "aligned": 9,
+              "shuffled": 2
+            },
+            "gains": {
+              "local": {
+                "gained": 7,
+                "lost": 8,
+                "net": -1
+              },
+              "target": {
+                "gained": 4,
+                "lost": 4,
+                "net": 0
+              },
+              "shuffled": {
+                "gained": 8,
+                "lost": 1,
+                "net": 7
+              }
+            },
+            "human_right": 107,
+            "attempts": {
+              "local": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 11
+              },
+              "target": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 14
+              },
+              "aligned": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 19
+              },
+              "shuffled": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 22
+              }
+            }
+          },
+          "cat": {
+            "attempts_per_method": 80,
+            "right": {
+              "local": 29,
+              "target": 24,
+              "aligned": 20,
+              "shuffled": 15
+            },
+            "gains": {
+              "local": {
+                "gained": 10,
+                "lost": 19,
+                "net": -9
+              },
+              "target": {
+                "gained": 9,
+                "lost": 13,
+                "net": -4
+              },
+              "shuffled": {
+                "gained": 11,
+                "lost": 6,
+                "net": 5
+              }
+            },
+            "human_right": 130,
+            "attempts": {
+              "local": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 8
+              },
+              "target": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 10
+              },
+              "aligned": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 19
+              },
+              "shuffled": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 14
+              }
+            }
+          },
+          "dog": {
+            "attempts_per_method": 80,
+            "right": {
+              "local": 6,
+              "target": 14,
+              "aligned": 7,
+              "shuffled": 5
+            },
+            "gains": {
+              "local": {
+                "gained": 5,
+                "lost": 4,
+                "net": 1
+              },
+              "target": {
+                "gained": 5,
+                "lost": 12,
+                "net": -7
+              },
+              "shuffled": {
+                "gained": 6,
+                "lost": 4,
+                "net": 2
+              }
+            },
+            "human_right": 67,
+            "attempts": {
+              "local": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 17
+              },
+              "target": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 19
+              },
+              "aligned": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 14
+              },
+              "shuffled": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 13
+              }
+            }
+          },
+          "frog": {
+            "attempts_per_method": 80,
+            "right": {
+              "local": 9,
+              "target": 13,
+              "aligned": 11,
+              "shuffled": 25
+            },
+            "gains": {
+              "local": {
+                "gained": 8,
+                "lost": 6,
+                "net": 2
+              },
+              "target": {
+                "gained": 4,
+                "lost": 6,
+                "net": -2
+              },
+              "shuffled": {
+                "gained": 4,
+                "lost": 18,
+                "net": -14
+              }
+            },
+            "human_right": 103,
+            "attempts": {
+              "local": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 12
+              },
+              "target": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 12
+              },
+              "aligned": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 15
+              },
+              "shuffled": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 24
+              }
+            }
+          },
+          "horse": {
+            "attempts_per_method": 80,
+            "right": {
+              "local": 41,
+              "target": 30,
+              "aligned": 31,
+              "shuffled": 27
+            },
+            "gains": {
+              "local": {
+                "gained": 11,
+                "lost": 21,
+                "net": -10
+              },
+              "target": {
+                "gained": 13,
+                "lost": 12,
+                "net": 1
+              },
+              "shuffled": {
+                "gained": 17,
+                "lost": 13,
+                "net": 4
+              }
+            },
+            "human_right": 206,
+            "attempts": {
+              "local": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 11
+              },
+              "target": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 9
+              },
+              "aligned": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 17
+              },
+              "shuffled": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 14
+              }
+            }
+          },
+          "elephant": {
+            "attempts_per_method": 80,
+            "right": {
+              "local": 27,
+              "target": 17,
+              "aligned": 15,
+              "shuffled": 5
+            },
+            "gains": {
+              "local": {
+                "gained": 7,
+                "lost": 19,
+                "net": -12
+              },
+              "target": {
+                "gained": 5,
+                "lost": 7,
+                "net": -2
+              },
+              "shuffled": {
+                "gained": 14,
+                "lost": 4,
+                "net": 10
+              }
+            },
+            "human_right": 138,
+            "attempts": {
+              "local": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 16
+              },
+              "target": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 13
+              },
+              "aligned": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 14
+              },
+              "shuffled": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 14
+              }
+            }
+          },
+          "fish": {
+            "attempts_per_method": 80,
+            "right": {
+              "local": 62,
+              "target": 31,
+              "aligned": 28,
+              "shuffled": 17
+            },
+            "gains": {
+              "local": {
+                "gained": 3,
+                "lost": 37,
+                "net": -34
+              },
+              "target": {
+                "gained": 9,
+                "lost": 12,
+                "net": -3
+              },
+              "shuffled": {
+                "gained": 19,
+                "lost": 8,
+                "net": 11
+              }
+            },
+            "human_right": 224,
+            "attempts": {
+              "local": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 5
+              },
+              "target": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 14
+              },
+              "aligned": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 19
+              },
+              "shuffled": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 12
+              }
+            }
+          },
+          "giraffe": {
+            "attempts_per_method": 80,
+            "right": {
+              "local": 77,
+              "target": 71,
+              "aligned": 65,
+              "shuffled": 57
+            },
+            "gains": {
+              "local": {
+                "gained": 2,
+                "lost": 14,
+                "net": -12
+              },
+              "target": {
+                "gained": 2,
+                "lost": 8,
+                "net": -6
+              },
+              "shuffled": {
+                "gained": 12,
+                "lost": 4,
+                "net": 8
+              }
+            },
+            "human_right": 233,
+            "attempts": {
+              "local": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 0
+              },
+              "target": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 0
+              },
+              "aligned": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 0
+              },
+              "shuffled": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 8
+              }
+            }
+          },
+          "rabbit": {
+            "attempts_per_method": 80,
+            "right": {
+              "local": 48,
+              "target": 43,
+              "aligned": 33,
+              "shuffled": 40
+            },
+            "gains": {
+              "local": {
+                "gained": 8,
+                "lost": 23,
+                "net": -15
+              },
+              "target": {
+                "gained": 9,
+                "lost": 19,
+                "net": -10
+              },
+              "shuffled": {
+                "gained": 9,
+                "lost": 16,
+                "net": -7
+              }
+            },
+            "human_right": 196,
+            "attempts": {
+              "local": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 6
+              },
+              "target": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 6
+              },
+              "aligned": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 10
+              },
+              "shuffled": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 12
+              }
+            }
+          },
+          "butterfly": {
+            "attempts_per_method": 80,
+            "right": {
+              "local": 35,
+              "target": 17,
+              "aligned": 17,
+              "shuffled": 5
+            },
+            "gains": {
+              "local": {
+                "gained": 6,
+                "lost": 24,
+                "net": -18
+              },
+              "target": {
+                "gained": 10,
+                "lost": 10,
+                "net": 0
+              },
+              "shuffled": {
+                "gained": 15,
+                "lost": 3,
+                "net": 12
+              }
+            },
+            "human_right": 206,
+            "attempts": {
+              "local": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 10
+              },
+              "target": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 15
+              },
+              "aligned": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 10
+              },
+              "shuffled": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 19
+              }
+            }
+          }
+        },
+        "digest": "5e36bf4be92ea3943ccd9c3500d922627a463df2759b437192d367668d42963a"
+      },
+      "128": {
+        "attempts_per_method": 800,
+        "right": {
+          "local": 308,
+          "target": 235,
+          "aligned": 234,
+          "shuffled": 157
+        },
+        "gains": {
+          "local": {
+            "gained": 80,
+            "lost": 154,
+            "net": -74,
+            "animals_helped": 2,
+            "animals_hurt": 7,
+            "animal_se": 0.04049176871085447,
+            "animal_sign_p": 0.1796875,
+            "sign_p": 1.505285779534552e-06
+          },
+          "target": {
+            "gained": 81,
+            "lost": 82,
+            "net": -1,
+            "animals_helped": 5,
+            "animals_hurt": 4,
+            "animal_se": 0.01984750893969092,
+            "animal_sign_p": 1.0,
+            "sign_p": 1.0
+          },
+          "shuffled": {
+            "gained": 144,
+            "lost": 67,
+            "net": 77,
+            "animals_helped": 9,
+            "animals_hurt": 1,
+            "animal_se": 0.025003471981129163,
+            "animal_sign_p": 0.021484375,
+            "sign_p": 1.2279022171674338e-07
+          }
+        },
+        "each": {
+          "bird": {
+            "attempts_per_method": 80,
+            "right": {
+              "local": 7,
+              "target": 12,
+              "aligned": 14,
+              "shuffled": 3
+            },
+            "gains": {
+              "local": {
+                "gained": 12,
+                "lost": 5,
+                "net": 7
+              },
+              "target": {
+                "gained": 8,
+                "lost": 6,
+                "net": 2
+              },
+              "shuffled": {
+                "gained": 13,
+                "lost": 2,
+                "net": 11
+              }
+            },
+            "human_right": 107,
+            "attempts": {
+              "local": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 15
+              },
+              "target": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 7
+              },
+              "aligned": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 13
+              },
+              "shuffled": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 18
+              }
+            }
+          },
+          "cat": {
+            "attempts_per_method": 80,
+            "right": {
+              "local": 23,
+              "target": 15,
+              "aligned": 15,
+              "shuffled": 10
+            },
+            "gains": {
+              "local": {
+                "gained": 9,
+                "lost": 17,
+                "net": -8
+              },
+              "target": {
+                "gained": 8,
+                "lost": 8,
+                "net": 0
+              },
+              "shuffled": {
+                "gained": 10,
+                "lost": 5,
+                "net": 5
+              }
+            },
+            "human_right": 130,
+            "attempts": {
+              "local": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 16
+              },
+              "target": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 10
+              },
+              "aligned": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 15
+              },
+              "shuffled": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 15
+              }
+            }
+          },
+          "dog": {
+            "attempts_per_method": 80,
+            "right": {
+              "local": 7,
+              "target": 5,
+              "aligned": 7,
+              "shuffled": 3
+            },
+            "gains": {
+              "local": {
+                "gained": 6,
+                "lost": 6,
+                "net": 0
+              },
+              "target": {
+                "gained": 5,
+                "lost": 3,
+                "net": 2
+              },
+              "shuffled": {
+                "gained": 7,
+                "lost": 3,
+                "net": 4
+              }
+            },
+            "human_right": 67,
+            "attempts": {
+              "local": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 14
+              },
+              "target": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 15
+              },
+              "aligned": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 17
+              },
+              "shuffled": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 18
+              }
+            }
+          },
+          "frog": {
+            "attempts_per_method": 80,
+            "right": {
+              "local": 19,
+              "target": 12,
+              "aligned": 22,
+              "shuffled": 28
+            },
+            "gains": {
+              "local": {
+                "gained": 12,
+                "lost": 9,
+                "net": 3
+              },
+              "target": {
+                "gained": 14,
+                "lost": 4,
+                "net": 10
+              },
+              "shuffled": {
+                "gained": 8,
+                "lost": 14,
+                "net": -6
+              }
+            },
+            "human_right": 103,
+            "attempts": {
+              "local": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 21
+              },
+              "target": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 18
+              },
+              "aligned": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 13
+              },
+              "shuffled": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 17
+              }
+            }
+          },
+          "horse": {
+            "attempts_per_method": 80,
+            "right": {
+              "local": 43,
+              "target": 37,
+              "aligned": 40,
+              "shuffled": 23
+            },
+            "gains": {
+              "local": {
+                "gained": 10,
+                "lost": 13,
+                "net": -3
+              },
+              "target": {
+                "gained": 10,
+                "lost": 7,
+                "net": 3
+              },
+              "shuffled": {
+                "gained": 26,
+                "lost": 9,
+                "net": 17
+              }
+            },
+            "human_right": 206,
+            "attempts": {
+              "local": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 10
+              },
+              "target": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 21
+              },
+              "aligned": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 16
+              },
+              "shuffled": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 7
+              }
+            }
+          },
+          "elephant": {
+            "attempts_per_method": 80,
+            "right": {
+              "local": 23,
+              "target": 16,
+              "aligned": 15,
+              "shuffled": 5
+            },
+            "gains": {
+              "local": {
+                "gained": 7,
+                "lost": 15,
+                "net": -8
+              },
+              "target": {
+                "gained": 7,
+                "lost": 8,
+                "net": -1
+              },
+              "shuffled": {
+                "gained": 14,
+                "lost": 4,
+                "net": 10
+              }
+            },
+            "human_right": 138,
+            "attempts": {
+              "local": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 13
+              },
+              "target": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 9
+              },
+              "aligned": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 11
+              },
+              "shuffled": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 19
+              }
+            }
+          },
+          "fish": {
+            "attempts_per_method": 80,
+            "right": {
+              "local": 46,
+              "target": 27,
+              "aligned": 21,
+              "shuffled": 12
+            },
+            "gains": {
+              "local": {
+                "gained": 5,
+                "lost": 30,
+                "net": -25
+              },
+              "target": {
+                "gained": 8,
+                "lost": 14,
+                "net": -6
+              },
+              "shuffled": {
+                "gained": 15,
+                "lost": 6,
+                "net": 9
+              }
+            },
+            "human_right": 224,
+            "attempts": {
+              "local": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 9
+              },
+              "target": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 13
+              },
+              "aligned": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 13
+              },
+              "shuffled": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 19
+              }
+            }
+          },
+          "giraffe": {
+            "attempts_per_method": 80,
+            "right": {
+              "local": 71,
+              "target": 61,
+              "aligned": 55,
+              "shuffled": 41
+            },
+            "gains": {
+              "local": {
+                "gained": 4,
+                "lost": 20,
+                "net": -16
+              },
+              "target": {
+                "gained": 6,
+                "lost": 12,
+                "net": -6
+              },
+              "shuffled": {
+                "gained": 21,
+                "lost": 7,
+                "net": 14
+              }
+            },
+            "human_right": 233,
+            "attempts": {
+              "local": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 1
+              },
+              "target": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 3
+              },
+              "aligned": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 2
+              },
+              "shuffled": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 12
+              }
+            }
+          },
+          "rabbit": {
+            "attempts_per_method": 80,
+            "right": {
+              "local": 37,
+              "target": 39,
+              "aligned": 33,
+              "shuffled": 25
+            },
+            "gains": {
+              "local": {
+                "gained": 11,
+                "lost": 15,
+                "net": -4
+              },
+              "target": {
+                "gained": 8,
+                "lost": 14,
+                "net": -6
+              },
+              "shuffled": {
+                "gained": 20,
+                "lost": 12,
+                "net": 8
+              }
+            },
+            "human_right": 196,
+            "attempts": {
+              "local": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 10
+              },
+              "target": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 10
+              },
+              "aligned": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 7
+              },
+              "shuffled": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 19
+              }
+            }
+          },
+          "butterfly": {
+            "attempts_per_method": 80,
+            "right": {
+              "local": 32,
+              "target": 11,
+              "aligned": 12,
+              "shuffled": 7
+            },
+            "gains": {
+              "local": {
+                "gained": 4,
+                "lost": 24,
+                "net": -20
+              },
+              "target": {
+                "gained": 7,
+                "lost": 6,
+                "net": 1
+              },
+              "shuffled": {
+                "gained": 10,
+                "lost": 5,
+                "net": 5
+              }
+            },
+            "human_right": 206,
+            "attempts": {
+              "local": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 8
+              },
+              "target": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 16
+              },
+              "aligned": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 16
+              },
+              "shuffled": {
+                "blank": 0,
+                "duplicates": 0,
+                "target_copies": 0,
+                "rejected": 21
+              }
+            }
+          }
+        },
+        "digest": "ccda75407281d5d57ed33c6e97a9eabfe711c7f45e2f42f05febeca6f1983a62"
+      }
+    },
+    "at_32": {
+      "ahead": false,
+      "supported": false
+    }
+  },
+  "legacy": {
+    "torch": "2.6.0+cu124",
+    "fit_seconds": 1.202,
+    "styles": 100,
+    "training": 700000,
+    "storage": {
+      "dense_count_bytes": 7357056000,
+      "original_prior_bytes": 8000,
+      "occupied": 94671650,
+      "leaves": 58293457,
+      "blocks": 100,
+      "sparse": {
+        "bytes": 116730435,
+        "uncompressed": 351335642,
+        "entries": 58293457
+      },
+      "shared": {
+        "bytes": 100462778,
+        "uncompressed": 236959216,
+        "entries": 552622
+      },
+      "equal_counts": true,
+      "encode_seconds": 12.613,
+      "verify_seconds": 11.782
+    },
+    "cuda_peak_bytes": 10864034816,
+    "packed_input_and_style_payload": 69300000,
+    "verified": {
+      "right": 7760,
+      "tested": 10000,
+      "samples": 800,
+      "drawing_digest": "e2e8507a61ef159060cb6a25d36e859e5a4b07ccda77e059877d848e80bea5db",
+      "scores": [
+        "9bbe6980f96f09aef84955314e420f7509c87a59d63d02b43934cd532f68498d",
+        "7a28a07fca65be4ed19ed0e5ed39332913c8fc0b09baec6f9fdd10ab6f1485b4",
+        "d6f7f418b355e5fa1a65e0f7def0eee4808d47e88e457f3a55ff5a8e6453a2e7",
+        "859c044f2d1b7c3af01aebae495d2202b8d4b901f1230e5da22a371fed8a518e",
+        "060ead84dd087257151ef39b55381a4d8e48ffb26b215ed9a52e7e609f701358"
+      ]
+    }
+  },
+  "seconds": 126.662,
+  "peak_rss_kib_linux": 1714244
+}

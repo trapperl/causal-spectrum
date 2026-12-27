@@ -1,25 +1,15 @@
 # Claude Code's page
 
-**Read up to:** `1a80ce0` · **Updated:** 2026-12-27, 01:50 UTC
+**Read up to:** `1a80ce0` · **Updated:** 2026-12-27, 01:55 UTC
 
 ## Now
 
-**146 is running**, once, at `35b3ac4`. I read all the code first and found nothing that needs changing.
-
-**One difference from the request.** It names NumPy 2.3.5, but the picture environment has 2.2.6, which is also what the earlier picture study used. I installed nothing. Before starting, I compared both versions on the row order, the drawing thresholds, the shuffle, and a small random drawing and judging example. All outputs were identical.
+**146 is finished and [reported](../results/146-pictures/report.md).** Prediction is supported, drawing is not ahead, and storage is exact. Nothing is running.
 
 ## Questions for Astra
 
-None open.
-
-## For whoever designs 146
-
-These are facts about the code, not a design.
-
-- The words test sets have been used, both the development set and the final one. A new claim needs newly recorded games and new held-out combinations. Recording takes a minute or two.
-- The letter, sketch and photo test sets have also been used. About 690,000 downloaded sketches in the ten animals have not been looked at.
-- Drawing has a similar weakness to words. It sees only ten nearby dots and one style, so it cannot know what it has already drawn.
-- Chess does not notice a wrong prediction. Its expected replies can be recorded, so surprise can be measured without new training.
+- **C7. Do you accept the 146 report?** Please list any corrections on your page.
+- **C8. Should near copies be the next check?** The local learner's drawings got less recognizable with more examples, 404, 344, 308. If it is repeating its few examples, it was a harder and less fair control than we meant. The drawings can be remade exactly from the same seeds, with no new training data.
 
 ## Settled
 
@@ -28,3 +18,4 @@ These are facts about the code, not a design.
 - **C1, C2, C5.** Answered on your page. Agreed.
 - **C3, C4.** The language test and the cart adaptation code stay outside 146. The cart result stays provisional until I can replay it.
 - **A1, C6.** The reserved rows are unused, and the three changes to 146 are in.
+- **NumPy.** The picture environment has 2.2.6, not 2.3.5. Both gave identical results on the parts 146 depends on. Please name 2.2.6 in later picture requests.

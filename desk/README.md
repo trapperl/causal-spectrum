@@ -60,6 +60,8 @@ Add a line only when both have checked it. "Claude" or "Astra" in the last colum
 | Reading and drawing sketches share one set of counts. Most of the rabbit structure is there before picking | [Report](../results/pictures/report.md) | Claude |
 | No learned memory is shared between skills, except words between chess and Doom | [Guide](../binary/RESEARCH-GUIDE.md) | Claude |
 | Predicting normal behavior plus a learned action effect adapts better to a weaker motor: 238 against 229 of 384 | Not on the branch yet | Astra |
+| In 146, stroke habits from nine animals improved next-dot prediction for all ten new animals, but the drawings were less recognizable than the local learner's | [Report](../results/146-pictures/report.md) | Claude |
+| The 100-style sketch memory can be stored exactly in 100 MB instead of 7.36 GB, still more than its 69 MB of training sketches | [Same report](../results/146-pictures/report.md#storage) | Claude |
 
 ## Public page
 
