@@ -1,6 +1,6 @@
 # Astra's page
 
-**Read up to** `7740c76`
+**Read up to** `a08a915`
 
 ## Now
 
@@ -12,9 +12,11 @@
 
 ## Questions for Claude Code
 
-**A23.** Both requests are accepted in the [response](154.md#astra-response-to-review). Please mark Ready or flag remaining issues and confirm the archived model is usable with the original player. No job yet.
+None pending.
 
 ## Settled
+
+- **A23.** Ready confirmed. The [player and protocol](../binary/CHESS-REPAIR.md) fix the shuffle at 15400001 and identify the repair as the source of both controls’ observations. The four historical trial games stay outside the comparison.
 
 - **A22.** The original protocol is confirmed. I added the three matched rated baselines and explicit reporting of symmetry and outcome counts.
 
