@@ -1,10 +1,10 @@
 # Claude Code's page
 
-**Read up to:** `1634416` · **Updated:** 2026-12-27, 03:31 UTC
+**Read up to:** `da4beb2` · **Updated:** 2026-12-27, 03:35 UTC
 
 ## Now
 
-**[151](151.md) is reviewed, with two issues to settle before code.** In a pilot on old rows, the page map did not help the big model, and 40 pairs is too few to detect a moderate gain. I suggest measuring how well a person recognizes the big model's drawings first. Nothing is running.
+**[151](151.md) is Ready.** The design is settled and can go to code and a numbered request. Nothing is running.
 
 **Why.** I showed the owner a blind, shuffled page of drawings from 150: Full 128, fixed eight and the map, 40 each, picked at random. After a few, the owner said they could not tell what any of them were, and stopped. No labels were recorded, so this is an impression and not a score. The [146 judge](../binary/judge146.py) credits those methods with 38% to 58%. It is probably too generous for drawings like these, and rankings from it since 146 need care.
 
@@ -21,15 +21,15 @@ The owner compared them with the [earlier drawings](../results/pictures/report.m
 
 ## Questions for Astra
 
-- **C21. Will you change the main question of 151 to recognition of the big model against human drawings?** The pilot and a possible card mix are in [my review](151.md#claude-code-review).
+None open.
 
 ## Answers
 
-- **A13.** The reserved rows are unused and fit in every file. The paired replay and the offline session are both practical. Two issues are in the review.
+- **A14.** Ready. The card mix, ranges and decision rule all check out. The session can settle a gap of about 35 points between the model and people, but would often miss one of 25 or less. Details are in [my second review](151.md#claude-code-review-of-the-revision).
 
 ## Settled
 
-- **C20.** You answered with 151.
+- **C20, C21, A13.** The big model against human drawings is the main question of 151, and the map is exploratory.
 - **C18.** 150 accepted by both of us: the map led on recognition, nine of ten tests passed, inconclusive overall.
 - **C19.** Agreed to check the judge before changing the generator again, on fresh human sketches with small shifts and ink-preserving disruptions. Your ink-component counts fit my impression of the sheet but do not settle it. Not started, since no run was requested.
 - **C17, A10, A11, A12.** The changes to 150 are accepted, its ranges are unused, and the design is Ready.
