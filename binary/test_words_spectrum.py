@@ -60,12 +60,42 @@ class GroundedTests(unittest.TestCase):
         player, audit = fit([(x, (1, 0, 0))]*2, [], [], patches)
         intent = "Next I will sidestep left."
         decision = doom_decision(player, audit, model, x, intent)
+        self.assertFalse(decision["accepted"])
+        self.assertEqual(decision["verdict"], "training_veto")
+        self.assertEqual(decision["chosen"], 0)
+        # The initial winner is the right strafe. Only the left strafe
+        # independently passes its own validation on these matched starts.
+        training = [(x, (0, 1, 1)), (x, (0, 0, 1))]
+        player, audit = fit(training, [], [(x, (0, 1, 0))]*2, patches)
+        decision = doom_decision(player, audit, model, x, intent)
         self.assertTrue(decision["accepted"])
         self.assertEqual((decision["base"], decision["chosen"]), (0, 1))
         self.assertEqual(decision["saying"], "I am sidestepping left.")
         unsupported = doom_decision(player, audit, model, (1,)*6, intent)
         self.assertFalse(unsupported["accepted"])
         self.assertEqual(unsupported["chosen"], 0)
+
+    def test_doom_action_cannot_borrow_winners_calibration_or_hide_local_loss(self):
+        from binary.doom.spectrum_policy import fit
+        patches = (((),), (("MOVE_LEFT",),), (("MOVE_RIGHT",),))
+        model = teach(doom_facts(p, k) for p in patches for k in ("doing", "next"))
+        x, y = (0,)*6, (1,)*6
+        intent = "Next I will sidestep right."
+        training = [(x, (0, 1, 1)), (y, (0, 1, 1))]*2
+        for checks, reason in (
+                ([(x, (0, 1, 0))]*2, "unconfirmed"),
+                ([(x, (0, 1, 1))], "unconfirmed"),
+                ([(x, (1, 1, 0)), (y, (0, 1, 1)), (y, (0, 1, 1))], "local_loss"),
+                ([(x, (0, 1, 1)), (x, (0, 1, 0))], "weaker_than_active")):
+            player, audit = fit(training, [], checks, patches)
+            result = doom_decision(player, audit, model, x, intent)
+            self.assertEqual(result["verdict"], reason)
+            self.assertFalse(result["accepted"])
+            self.assertEqual(result["chosen"], result["base"])
+        player, audit = fit(training, [], [(x, (0, 1, 1))]*2, patches)
+        result = doom_decision(player, audit, model, x, intent)
+        self.assertEqual((result["base"], result["chosen"]), (1, 2))
+        self.assertTrue(result["accepted"])
 
 
 if __name__ == "__main__":

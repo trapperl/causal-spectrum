@@ -87,17 +87,44 @@ def doom_facts(patch, kind):
 
 
 def doom_decision(player, audit, model, cues, command):
-    """Read only the frozen fit and the pre-control cues. Report both exit rows."""
+    """Retrospective request audit. Only frozen pre-test evidence enters this choice."""
     base, why = player.explain(cues)
     candidates = {a: doom_facts(p, "next") for a, p in enumerate(player.patches)}
     matches = model.restrict(command, candidates)
     history = tuple(int(x > y) for x, y in zip(cues, player.limits, strict=True))
     item = next((r for r in audit["members"] if tuple(r["key"]) == history), None)
-    accept = bool(item and item["eligible"] and len(matches) == 1)
-    chosen = matches[0] if accept else base
-    return dict(accepted=accept, base=base, reason=why, chosen=chosen,
+    candidate = matches[0] if len(matches) == 1 else None
+    checks = item.get("action_checks", ()) if item else ()
+    if candidate is None:
+        verdict = "no_unique_match"
+    elif not item or not item["eligible"] or len(checks) != len(candidates):
+        verdict = "unsupported"
+    else:
+        def rate(a):
+            row = item["rows"][a]
+            return sum(y*n for y, n in row), sum(n for _, n in row)
+
+        wins, count = rate(candidate)
+        keep_wins, keep_count = rate(0)
+        base_wins, base_count = rate(base)
+        check = checks[candidate]
+        if wins*keep_count <= keep_wins*count or wins*base_count < base_wins*count:
+            verdict = "training_veto"
+        elif check["local_net"] < 0:
+            verdict = "local_loss"
+        elif item["check_count"] < 2 or check["check_net"] <= 0:
+            verdict = "unconfirmed"
+        elif any(check[k] < checks[base][k] for k in ("local_net", "check_net")):
+            verdict = "weaker_than_active"
+        else:
+            verdict = "supported"
+    accept = verdict == "supported"
+    chosen = candidate if accept else base
+    return dict(accepted=accept, verdict=verdict, base=base, reason=why, chosen=chosen,
                 saying=model.say(doom_facts(player.patches[chosen], "doing")),
-                evidence=None if item is None else dict(n=item["n"], rows=item["rows"]))
+                evidence=None if item is None else dict(n=item["n"], rows=item["rows"],
+                                                        check_count=item["check_count"],
+                                                        action_checks=checks))
 
 
 def doom_report(directory, command):
@@ -117,7 +144,7 @@ def doom_report(directory, command):
     patches = data["patches"]
     player, audit = fit(**data["rows"], patches=patches)
     model = teach(doom_facts(p, kind) for p in patches for kind in ("next", "doing"))
-    report = dict(command=command, grammar=model.audit(), starts=0, reached=0, accepted=0,
+    report = dict(command=command, grammar=model.audit(), starts=0, reached=0, accepted=0, verdicts={},
                   changes=0, gained=0, lost=0, examples=[])
     for r in load("audit.json"):
         report["starts"] += 1
@@ -129,6 +156,7 @@ def doom_report(directory, command):
         if a != r["decisions"]["grouped"]:
             raise ValueError("Mismatched frozen baseline")
         report["accepted"] += int(d["accepted"])
+        report["verdicts"][d["verdict"]] = report["verdicts"].get(d["verdict"], 0) + 1
         report["changes"] += int(b != a)
         outcome = r["by538"]
         report["gained"] += int(outcome[b] > outcome[a])

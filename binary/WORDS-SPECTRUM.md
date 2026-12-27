@@ -49,7 +49,7 @@ python -B binary/words_spectrum_run.py --position e2e4 e7e5 --intent 'Next I wan
 
 The last command fits from the archive and chooses a move on the given board. It reports both choices, the measured immediate effects, the forecast if available and the supporting count.
 
-## Local Hangar audit
+## Retrospective local Hangar audit
 
 After the [single-fork run](doom/SPECTRUM-REPAIR.md), the same phrase learner can use the three actual control options. Use an exact taught phrase for that local menu. For example, if a patch is just a left strafe, run
 
@@ -57,4 +57,14 @@ After the [single-fork run](doom/SPECTRUM-REPAIR.md), the same phrase learner ca
 python -B binary/words_spectrum_run.py --hangar "$HOME/hangar-spectrum" --intent 'Next I will sidestep left.'
 ~~~
 
-An unrecognized request, ambiguous action or unsupported context retains the underlying policy. The intent is applied to pre-action cues before looking up the recorded outcomes of the matched options. The report shows how often the request changed the option and gained or lost exits. It is a matched replay audit. No local Hangar measurements or transfer between the games are claimed.
+This audit reuses completed matched trials. It never sends a command to a live game.
+The requested patch must uniquely match a taught phrase, have an eligible history and
+beat the unchanged route in the training rows. Its **own** class must have at least
+two calibration starts and a positive net gain for that patch. A net loss on the
+specific history vetoes it. The requested patch must also match or exceed the
+active choice's training rate and both its local and pooled calibration gains.
+If any check fails, the original choice stands.
+
+The program applies these checks before looking up any held-out outcomes.
+The report counts verdicts, changed options and paired gains and losses.
+No local Hangar measurements or transfer between the games are claimed.

@@ -112,9 +112,12 @@ def fit(first, second, calibration, patches, mode="grouped"):
     for h, ys in encode(calibration):
         if h not in valid:
             continue
-        gain = ys[winners[h]] - ys[0]
-        own[h] += gain
-        pooled[bucket(h)] += gain
+        if len(ys) != len(ACTIONS) or any(type(y) is not int or y not in (0, 1) for y in ys):
+            raise ValueError("Expected three paired binary calibration outcomes")
+        for candidate in ACTIONS:
+            gain = ys[candidate] - ys[0]
+            own[h, candidate] += gain
+            pooled[bucket(h), candidate] += gain
         checks[bucket(h)] += 1
     choices, records = {}, []
     for h in members:
@@ -124,17 +127,19 @@ def fit(first, second, calibration, patches, mode="grouped"):
             why = "too_sparse"
         elif not a:
             why = "keep_best_or_tied"
-        elif own[h] < 0:
+        elif own[h, a] < 0:
             why = "local_loss"
-        elif checks[b] < 2 or pooled[b] <= 0:
+        elif checks[b] < 2 or pooled[b, a] <= 0:
             why = "unconfirmed"
         else:
             why = "correct"
         choices[h] = (a if why == "correct" else 0, why)
         records.append(dict(key=h, label=full.label(h), n=full.support(h, 0),
                             rows=[full.row(h, k) for k in ACTIONS], eligible=h in valid,
-                            winner=winners.get(h), local_net=own[h], check_count=checks[b],
-                            check_net=pooled[b], decision=choices[h]))
+                            winner=winners.get(h), local_net=own[h, a], check_count=checks[b],
+                            check_net=pooled[b, a], decision=choices[h],
+                            action_checks=[dict(local_net=own[h, k], check_net=pooled[b, k])
+                                           for k in ACTIONS]))
     audit = dict(early=early.audit(), full=full.audit(), eligible=len(valid),
                  eligible_merges=len(valid)-len({bucket(h) for h in valid}),
                  thresholds=limits, members=records)
