@@ -1,0 +1,268 @@
+{
+  "action_table": {
+    "actions": 2,
+    "classes": 1391,
+    "complete": 3693,
+    "distinct_rows": 908,
+    "incomplete": 0,
+    "merged": 2302,
+    "observations": 111160,
+    "supported_rows": 7386
+  },
+  "archived_explanations": {
+    "candidates": 687,
+    "facts_match": 100,
+    "positions": 20,
+    "teacher_accepts": 100,
+    "utterances": 100
+  },
+  "command": "Next I want to move my knight.",
+  "detected": {
+    "act": "move",
+    "check": "",
+    "game": "chess",
+    "kind": "next",
+    "piece": "knight",
+    "target": ""
+  },
+  "examples": [
+    {
+      "accepted": true,
+      "chosen": "c3e2",
+      "chosen_effect": [
+        [
+          2,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      "chosen_ratio": [
+        92744,
+        4691520
+      ],
+      "command": "Next I want to move my knight.",
+      "default": "g2g3",
+      "default_effect": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ]
+      ],
+      "default_ratio": [
+        102710,
+        1470392
+      ],
+      "forecast_words": "They will probably move their knight.",
+      "game": 1,
+      "observed_if_same_action": null,
+      "ply": 35,
+      "prediction": {
+        "act": "move",
+        "game": "chess",
+        "kind": "reply",
+        "piece": "knight",
+        "target": ""
+      },
+      "saying": "My knight goes to e2.",
+      "support": 3
+    },
+    {
+      "accepted": true,
+      "chosen": "b8c6",
+      "chosen_effect": [
+        [
+          2,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      "chosen_ratio": [
+        498184,
+        1969280
+      ],
+      "command": "Next I want to move my knight.",
+      "default": "c5d4",
+      "default_effect": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "default_ratio": [
+        915,
+        3310
+      ],
+      "forecast_words": "They will probably move their knight.",
+      "game": 2,
+      "observed_if_same_action": null,
+      "ply": 12,
+      "prediction": {
+        "act": "move",
+        "game": "chess",
+        "kind": "reply",
+        "piece": "knight",
+        "target": ""
+      },
+      "saying": "My knight goes to c6.",
+      "support": 17
+    },
+    {
+      "accepted": true,
+      "chosen": "b1c3",
+      "chosen_effect": [
+        [
+          2,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ]
+      ],
+      "chosen_ratio": [
+        69292,
+        451143
+      ],
+      "command": "Next I want to move my knight.",
+      "default": "e3d4",
+      "default_effect": [
+        [
+          1,
+          3,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          1
+        ]
+      ],
+      "default_ratio": [
+        776,
+        1544
+      ],
+      "forecast_words": "They will probably castle.",
+      "game": 3,
+      "observed_if_same_action": null,
+      "ply": 13,
+      "prediction": {
+        "act": "castle",
+        "game": "chess",
+        "kind": "reply",
+        "piece": "king",
+        "target": ""
+      },
+      "saying": "My knight goes to c3.",
+      "support": 4
+    }
+  ],
+  "explanations_sha256": "58819f54c7d96b77f9fa382f50557210602b6601bf14371c808191a9e452592d",
+  "pgn_sha256": "734019cfce816aa147ed9393fb0bc615afa608bd9c2b6726756af7339e7f58fb",
+  "phrases": {
+    "anchors": 1444,
+    "levels": [
+      {
+        "actions": 1,
+        "classes": 1,
+        "complete": 2894,
+        "distinct_rows": 1,
+        "incomplete": 0,
+        "merged": 2893,
+        "observations": 2924,
+        "supported_rows": 2894
+      },
+      {
+        "actions": 2,
+        "classes": 3,
+        "complete": 2894,
+        "distinct_rows": 4,
+        "incomplete": 0,
+        "merged": 2891,
+        "observations": 5848,
+        "supported_rows": 5788
+      },
+      {
+        "actions": 3,
+        "classes": 1450,
+        "complete": 2894,
+        "distinct_rows": 1454,
+        "incomplete": 0,
+        "merged": 1444,
+        "observations": 8772,
+        "supported_rows": 8682
+      }
+    ],
+    "split_examples": [
+      [
+        "I castle to protect my king.",
+        "Next I want to castle.",
+        "role"
+      ],
+      [
+        "I castle to protect my king.",
+        "I castle to protect my king and give check.",
+        "joint"
+      ]
+    ]
+  },
+  "preference_examples": 1367,
+  "reply_cells": {
+    "actions": 1,
+    "classes": 164,
+    "complete": 1751,
+    "distinct_rows": 164,
+    "incomplete": 0,
+    "merged": 1587,
+    "observations": 2654,
+    "supported_rows": 1751
+  },
+  "test": {
+    "accepted": 752,
+    "archived_replies": 1162,
+    "changed_from_literal_only": 600,
+    "changed_from_unprompted": 600,
+    "intent_satisfied": 752,
+    "positions": 1187,
+    "prompted_matches_archive": 177,
+    "prompted_reply_available": 171,
+    "prompted_reply_covered": 108,
+    "prompted_reply_exact": 21,
+    "separate_covered": 451,
+    "separate_exact": 74,
+    "shared_covered": 597,
+    "shared_exact": 114,
+    "speaker_covered": 1118,
+    "spoken_exact": 1118,
+    "unprompted_matches_archive": 317
+  }
+}
