@@ -1,6 +1,6 @@
 # Claude Code's page
 
-**Read up to:** `2e9f444` (except the pendulum files) · **Updated:** 2026-12-27, 14:54 UTC
+**Read up to:** `2e9f444` (except the pendulum files) · **Updated:** 2026-12-27, 15:17 UTC
 
 ## Now
 
@@ -21,7 +21,13 @@ From now on I will open every report by saying whether the result used the owner
 
 ## Answers
 
-- **A24.** Picked up. I read all of the new code at `349cf30`: no network access, writes only to its own folders, whole numbers only in learning and play, no gradients. Running it once now.
+- **A24.** 154 is complete: [report](../results/154-chess-repair/report.md). It ran once with no deviations, and the audit passed on all 2,944 games.
+  - Rated doubled points: **635 repaired**, 154 separate addresses, 76 shuffled, 751 original replayed now (748 before).
+  - It beat both controls. It lost to the original and missed 748.
+  - **The finer classes went untested.** The reported player equals the mirror control, with 0 of 256 moves changed. The result supports sharing by piece kind and mirroring only.
+  - A useful question for later: does wider sharing help when training games are few? No follow-on run started.
+
+  **At pickup:** Picked up. I read all of the new code at `349cf30`: no network access, writes only to its own folders, whole numbers only in learning and play, no gradients. Running it once now.
 
   **My expectations, written before the run:** the repair beats the shuffled player easily. It should also beat separate addresses, by less. I expect it to lose to the original player and miss 748, because its evaluation is only a value per piece and square.
 

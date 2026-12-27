@@ -1,0 +1,852 @@
+{
+  "revision": "349cf3029c9e0c7d4309ff6ab034c32e5502a8fa",
+  "python": "3.12.3",
+  "games": 1024,
+  "node": "v22.23.4",
+  "player": {
+    "seed": 22,
+    "depth": 4,
+    "threads": 1
+  },
+  "stockfish": {
+    "version": "19",
+    "ms_per_move": 50,
+    "threads": 1,
+    "hash_mib": 16
+  },
+  "status": "complete",
+  "phase": "matches",
+  "elapsed_seconds": 2270,
+  "smoke": {
+    "training": {
+      "19021": {
+        "seed": 19021,
+        "seconds": 5,
+        "threads": 13,
+        "depth": 2,
+        "rounds": 3,
+        "games": 10944,
+        "champions": 3,
+        "selected_round": 3,
+        "fit_games": 6144,
+        "selected_fit_games": 6144,
+        "addresses": 368,
+        "coarse_classes": 6,
+        "fine_classes": 184,
+        "class_counts": [
+          6,
+          115,
+          150,
+          167,
+          175,
+          178,
+          184
+        ],
+        "splits": 178,
+        "last_witness": [
+          6,
+          16,
+          19,
+          0,
+          0,
+          1,
+          2,
+          1,
+          0
+        ],
+        "selected_depths": [
+          3,
+          1,
+          1,
+          1,
+          1,
+          2
+        ],
+        "selected_classes": 132,
+        "merges_beyond_reflection": 52,
+        "addresses_with_nonmirror_location_evidence": 132,
+        "surplus_samples": 1008,
+        "location_observations": 50498,
+        "surplus_classes": 5,
+        "direct_addresses": 355,
+        "pooled_addresses": 359,
+        "different_values": 352
+      },
+      "19022": {
+        "seed": 19022,
+        "seconds": 5,
+        "threads": 13,
+        "depth": 2,
+        "rounds": 3,
+        "games": 10944,
+        "champions": 2,
+        "selected_round": 2,
+        "fit_games": 6144,
+        "selected_fit_games": 4096,
+        "addresses": 368,
+        "coarse_classes": 6,
+        "fine_classes": 184,
+        "class_counts": [
+          6,
+          115,
+          150,
+          167,
+          175,
+          178,
+          184
+        ],
+        "splits": 178,
+        "last_witness": [
+          6,
+          16,
+          19,
+          0,
+          0,
+          1,
+          2,
+          1,
+          0
+        ],
+        "selected_depths": [
+          5,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "selected_classes": 85,
+        "merges_beyond_reflection": 99,
+        "addresses_with_nonmirror_location_evidence": 208,
+        "surplus_samples": 704,
+        "location_observations": 36608,
+        "surplus_classes": 5,
+        "direct_addresses": 345,
+        "pooled_addresses": 368,
+        "different_values": 342
+      }
+    },
+    "training_seconds": 6,
+    "match_seconds": 11,
+    "games": 4,
+    "estimated_remaining_seconds": 2936
+  },
+  "training": {
+    "21": {
+      "seed": 21,
+      "seconds": 901,
+      "threads": 13,
+      "depth": 2,
+      "rounds": 303,
+      "games": 1105344,
+      "champions": 23,
+      "selected_round": 271,
+      "fit_games": 620544,
+      "selected_fit_games": 555008,
+      "addresses": 368,
+      "coarse_classes": 6,
+      "fine_classes": 184,
+      "class_counts": [
+        6,
+        115,
+        150,
+        167,
+        175,
+        178,
+        184
+      ],
+      "splits": 178,
+      "last_witness": [
+        6,
+        16,
+        19,
+        0,
+        0,
+        1,
+        2,
+        1,
+        0
+      ],
+      "selected_depths": [
+        6,
+        2,
+        1,
+        1,
+        1,
+        3
+      ],
+      "selected_classes": 180,
+      "merges_beyond_reflection": 4,
+      "addresses_with_nonmirror_location_evidence": 16,
+      "surplus_samples": 116892,
+      "location_observations": 4511164,
+      "surplus_classes": 5,
+      "direct_addresses": 366,
+      "pooled_addresses": 366,
+      "different_values": 366
+    },
+    "22": {
+      "seed": 22,
+      "seconds": 900,
+      "threads": 13,
+      "depth": 2,
+      "rounds": 307,
+      "games": 1119936,
+      "champions": 19,
+      "selected_round": 304,
+      "fit_games": 628736,
+      "selected_fit_games": 622592,
+      "addresses": 368,
+      "coarse_classes": 6,
+      "fine_classes": 184,
+      "class_counts": [
+        6,
+        115,
+        150,
+        167,
+        175,
+        178,
+        184
+      ],
+      "splits": 178,
+      "last_witness": [
+        6,
+        16,
+        19,
+        0,
+        0,
+        1,
+        2,
+        1,
+        0
+      ],
+      "selected_depths": [
+        6,
+        2,
+        1,
+        1,
+        1,
+        4
+      ],
+      "selected_classes": 184,
+      "merges_beyond_reflection": 0,
+      "addresses_with_nonmirror_location_evidence": 0,
+      "surplus_samples": 129795,
+      "location_observations": 5134492,
+      "surplus_classes": 5,
+      "direct_addresses": 368,
+      "pooled_addresses": 368,
+      "different_values": 368
+    }
+  },
+  "training_seconds": 902,
+  "baselines": {
+    "single": {
+      "settings": {
+        "elo:1320": {
+          "wins": 31,
+          "draws": 1,
+          "losses": 96,
+          "plies": 13264,
+          "replies": 6072,
+          "foreseen": 1216,
+          "endings": {
+            "checkmate": 127,
+            "fifty-move rule": 1
+          },
+          "games": 128,
+          "points_x2": 63,
+          "original": {
+            "wins": 103,
+            "draws": 1,
+            "losses": 24,
+            "points_x2": 207
+          },
+          "delta_x2": -144
+        },
+        "elo:1400": {
+          "wins": 25,
+          "draws": 1,
+          "losses": 102,
+          "plies": 12624,
+          "replies": 5755,
+          "foreseen": 1218,
+          "endings": {
+            "checkmate": 127,
+            "threefold repetition": 1
+          },
+          "games": 128,
+          "points_x2": 51,
+          "original": {
+            "wins": 96,
+            "draws": 3,
+            "losses": 29,
+            "points_x2": 195
+          },
+          "delta_x2": -144
+        },
+        "elo:1500": {
+          "wins": 14,
+          "draws": 0,
+          "losses": 114,
+          "plies": 10330,
+          "replies": 4614,
+          "foreseen": 990,
+          "endings": {
+            "checkmate": 128
+          },
+          "games": 128,
+          "points_x2": 28,
+          "original": {
+            "wins": 78,
+            "draws": 5,
+            "losses": 45,
+            "points_x2": 161
+          },
+          "delta_x2": -133
+        },
+        "elo:1600": {
+          "wins": 3,
+          "draws": 0,
+          "losses": 125,
+          "plies": 10365,
+          "replies": 4637,
+          "foreseen": 1050,
+          "endings": {
+            "checkmate": 128
+          },
+          "games": 128,
+          "points_x2": 6,
+          "original": {
+            "wins": 53,
+            "draws": 1,
+            "losses": 74,
+            "points_x2": 107
+          },
+          "delta_x2": -101
+        },
+        "elo:1700": {
+          "wins": 3,
+          "draws": 0,
+          "losses": 125,
+          "plies": 10161,
+          "replies": 4535,
+          "foreseen": 1023,
+          "endings": {
+            "checkmate": 128
+          },
+          "games": 128,
+          "points_x2": 6,
+          "original": {
+            "wins": 38,
+            "draws": 2,
+            "losses": 88,
+            "points_x2": 78
+          },
+          "delta_x2": -72
+        }
+      },
+      "games": 640,
+      "rated": {
+        "wins": 76,
+        "draws": 2,
+        "losses": 562,
+        "plies": 56744,
+        "replies": 25613,
+        "foreseen": 5497,
+        "endings": {
+          "checkmate": 638,
+          "fifty-move rule": 1,
+          "threefold repetition": 1
+        },
+        "games": 640,
+        "points_x2": 154,
+        "original": {
+          "wins": 368,
+          "draws": 12,
+          "losses": 260,
+          "points_x2": 748
+        },
+        "delta_x2": -594
+      },
+      "repair_minus_baseline_x2": 481
+    },
+    "shuffle": {
+      "settings": {
+        "elo:1320": {
+          "wins": 15,
+          "draws": 2,
+          "losses": 111,
+          "plies": 14189,
+          "replies": 6543,
+          "foreseen": 1183,
+          "endings": {
+            "checkmate": 126,
+            "fifty-move rule": 2
+          },
+          "games": 128,
+          "points_x2": 32,
+          "original": {
+            "wins": 103,
+            "draws": 1,
+            "losses": 24,
+            "points_x2": 207
+          },
+          "delta_x2": -175
+        },
+        "elo:1400": {
+          "wins": 14,
+          "draws": 2,
+          "losses": 112,
+          "plies": 13002,
+          "replies": 5950,
+          "foreseen": 1148,
+          "endings": {
+            "checkmate": 126,
+            "insufficient material": 1,
+            "fifty-move rule": 1
+          },
+          "games": 128,
+          "points_x2": 30,
+          "original": {
+            "wins": 96,
+            "draws": 3,
+            "losses": 29,
+            "points_x2": 195
+          },
+          "delta_x2": -165
+        },
+        "elo:1500": {
+          "wins": 3,
+          "draws": 0,
+          "losses": 125,
+          "plies": 10057,
+          "replies": 4483,
+          "foreseen": 929,
+          "endings": {
+            "checkmate": 128
+          },
+          "games": 128,
+          "points_x2": 6,
+          "original": {
+            "wins": 78,
+            "draws": 5,
+            "losses": 45,
+            "points_x2": 161
+          },
+          "delta_x2": -155
+        },
+        "elo:1600": {
+          "wins": 2,
+          "draws": 0,
+          "losses": 126,
+          "plies": 9178,
+          "replies": 4044,
+          "foreseen": 904,
+          "endings": {
+            "checkmate": 128
+          },
+          "games": 128,
+          "points_x2": 4,
+          "original": {
+            "wins": 53,
+            "draws": 1,
+            "losses": 74,
+            "points_x2": 107
+          },
+          "delta_x2": -103
+        },
+        "elo:1700": {
+          "wins": 2,
+          "draws": 0,
+          "losses": 126,
+          "plies": 9278,
+          "replies": 4094,
+          "foreseen": 905,
+          "endings": {
+            "checkmate": 128
+          },
+          "games": 128,
+          "points_x2": 4,
+          "original": {
+            "wins": 38,
+            "draws": 2,
+            "losses": 88,
+            "points_x2": 78
+          },
+          "delta_x2": -74
+        }
+      },
+      "games": 640,
+      "rated": {
+        "wins": 36,
+        "draws": 4,
+        "losses": 600,
+        "plies": 55704,
+        "replies": 25114,
+        "foreseen": 5069,
+        "endings": {
+          "checkmate": 636,
+          "fifty-move rule": 3,
+          "insufficient material": 1
+        },
+        "games": 640,
+        "points_x2": 76,
+        "original": {
+          "wins": 368,
+          "draws": 12,
+          "losses": 260,
+          "points_x2": 748
+        },
+        "delta_x2": -672
+      },
+      "repair_minus_baseline_x2": 559
+    },
+    "original": {
+      "settings": {
+        "elo:1320": {
+          "wins": 101,
+          "draws": 1,
+          "losses": 26,
+          "plies": 9974,
+          "replies": 4392,
+          "foreseen": 1123,
+          "endings": {
+            "checkmate": 127,
+            "threefold repetition": 1
+          },
+          "games": 128,
+          "points_x2": 203,
+          "original": {
+            "wins": 103,
+            "draws": 1,
+            "losses": 24,
+            "points_x2": 207
+          },
+          "delta_x2": -4
+        },
+        "elo:1400": {
+          "wins": 99,
+          "draws": 2,
+          "losses": 27,
+          "plies": 9185,
+          "replies": 3999,
+          "foreseen": 1049,
+          "endings": {
+            "checkmate": 126,
+            "threefold repetition": 2
+          },
+          "games": 128,
+          "points_x2": 200,
+          "original": {
+            "wins": 96,
+            "draws": 3,
+            "losses": 29,
+            "points_x2": 195
+          },
+          "delta_x2": 5
+        },
+        "elo:1500": {
+          "wins": 74,
+          "draws": 1,
+          "losses": 53,
+          "plies": 10727,
+          "replies": 4782,
+          "foreseen": 1379,
+          "endings": {
+            "checkmate": 127,
+            "stalemate": 1
+          },
+          "games": 128,
+          "points_x2": 149,
+          "original": {
+            "wins": 78,
+            "draws": 5,
+            "losses": 45,
+            "points_x2": 161
+          },
+          "delta_x2": -12
+        },
+        "elo:1600": {
+          "wins": 50,
+          "draws": 4,
+          "losses": 74,
+          "plies": 12795,
+          "replies": 5827,
+          "foreseen": 1623,
+          "endings": {
+            "insufficient material": 1,
+            "checkmate": 124,
+            "fifty-move rule": 1,
+            "threefold repetition": 1,
+            "stalemate": 1
+          },
+          "games": 128,
+          "points_x2": 104,
+          "original": {
+            "wins": 53,
+            "draws": 1,
+            "losses": 74,
+            "points_x2": 107
+          },
+          "delta_x2": -3
+        },
+        "elo:1700": {
+          "wins": 45,
+          "draws": 5,
+          "losses": 78,
+          "plies": 12257,
+          "replies": 5562,
+          "foreseen": 1556,
+          "endings": {
+            "checkmate": 123,
+            "fifty-move rule": 2,
+            "threefold repetition": 1,
+            "insufficient material": 2
+          },
+          "games": 128,
+          "points_x2": 95,
+          "original": {
+            "wins": 38,
+            "draws": 2,
+            "losses": 88,
+            "points_x2": 78
+          },
+          "delta_x2": 17
+        }
+      },
+      "games": 640,
+      "rated": {
+        "wins": 369,
+        "draws": 13,
+        "losses": 258,
+        "plies": 54938,
+        "replies": 24562,
+        "foreseen": 6730,
+        "endings": {
+          "checkmate": 627,
+          "threefold repetition": 5,
+          "stalemate": 2,
+          "insufficient material": 3,
+          "fifty-move rule": 3
+        },
+        "games": 640,
+        "points_x2": 751,
+        "original": {
+          "wins": 368,
+          "draws": 12,
+          "losses": 260,
+          "points_x2": 748
+        },
+        "delta_x2": 3
+      },
+      "repair_minus_baseline_x2": -116
+    }
+  },
+  "total_games": 2944,
+  "settings": {
+    "elo:1320": {
+      "wins": 104,
+      "draws": 3,
+      "losses": 21,
+      "plies": 11287,
+      "replies": 5047,
+      "foreseen": 1282,
+      "endings": {
+        "checkmate": 125,
+        "fifty-move rule": 3
+      },
+      "games": 128,
+      "points_x2": 211,
+      "original": {
+        "wins": 103,
+        "draws": 1,
+        "losses": 24,
+        "points_x2": 207
+      },
+      "delta_x2": 4
+    },
+    "elo:1400": {
+      "wins": 87,
+      "draws": 3,
+      "losses": 38,
+      "plies": 10543,
+      "replies": 4683,
+      "foreseen": 1215,
+      "endings": {
+        "checkmate": 125,
+        "threefold repetition": 2,
+        "fifty-move rule": 1
+      },
+      "games": 128,
+      "points_x2": 177,
+      "original": {
+        "wins": 96,
+        "draws": 3,
+        "losses": 29,
+        "points_x2": 195
+      },
+      "delta_x2": -18
+    },
+    "elo:1500": {
+      "wins": 60,
+      "draws": 2,
+      "losses": 66,
+      "plies": 11990,
+      "replies": 5421,
+      "foreseen": 1470,
+      "endings": {
+        "checkmate": 126,
+        "fifty-move rule": 1,
+        "threefold repetition": 1
+      },
+      "games": 128,
+      "points_x2": 122,
+      "original": {
+        "wins": 78,
+        "draws": 5,
+        "losses": 45,
+        "points_x2": 161
+      },
+      "delta_x2": -39
+    },
+    "elo:1600": {
+      "wins": 30,
+      "draws": 4,
+      "losses": 94,
+      "plies": 12391,
+      "replies": 5636,
+      "foreseen": 1557,
+      "endings": {
+        "checkmate": 124,
+        "threefold repetition": 2,
+        "insufficient material": 1,
+        "fifty-move rule": 1
+      },
+      "games": 128,
+      "points_x2": 64,
+      "original": {
+        "wins": 53,
+        "draws": 1,
+        "losses": 74,
+        "points_x2": 107
+      },
+      "delta_x2": -43
+    },
+    "elo:1700": {
+      "wins": 29,
+      "draws": 3,
+      "losses": 96,
+      "plies": 12203,
+      "replies": 5543,
+      "foreseen": 1521,
+      "endings": {
+        "checkmate": 125,
+        "fifty-move rule": 1,
+        "threefold repetition": 1,
+        "insufficient material": 1
+      },
+      "games": 128,
+      "points_x2": 61,
+      "original": {
+        "wins": 38,
+        "draws": 2,
+        "losses": 88,
+        "points_x2": 78
+      },
+      "delta_x2": -17
+    },
+    "skill:0": {
+      "wins": 94,
+      "draws": 3,
+      "losses": 31,
+      "plies": 11600,
+      "replies": 5209,
+      "foreseen": 1288,
+      "endings": {
+        "checkmate": 125,
+        "insufficient material": 1,
+        "fifty-move rule": 1,
+        "threefold repetition": 1
+      },
+      "games": 128,
+      "points_x2": 191,
+      "original": {
+        "wins": 103,
+        "draws": 4,
+        "losses": 21,
+        "points_x2": 210
+      },
+      "delta_x2": -19
+    },
+    "skill:3": {
+      "wins": 26,
+      "draws": 3,
+      "losses": 99,
+      "plies": 12145,
+      "replies": 5515,
+      "foreseen": 1525,
+      "endings": {
+        "checkmate": 125,
+        "fifty-move rule": 1,
+        "threefold repetition": 2
+      },
+      "games": 128,
+      "points_x2": 55,
+      "original": {
+        "wins": 21,
+        "draws": 3,
+        "losses": 104,
+        "points_x2": 45
+      },
+      "delta_x2": 10
+    },
+    "skill:5": {
+      "wins": 6,
+      "draws": 1,
+      "losses": 121,
+      "plies": 11915,
+      "replies": 5410,
+      "foreseen": 1520,
+      "endings": {
+        "checkmate": 127,
+        "threefold repetition": 1
+      },
+      "games": 128,
+      "points_x2": 13,
+      "original": {
+        "wins": 13,
+        "draws": 3,
+        "losses": 112,
+        "points_x2": 29
+      },
+      "delta_x2": -16
+    }
+  },
+  "rated": {
+    "wins": 310,
+    "draws": 15,
+    "losses": 315,
+    "plies": 58414,
+    "replies": 26330,
+    "foreseen": 7045,
+    "endings": {
+      "checkmate": 625,
+      "fifty-move rule": 7,
+      "threefold repetition": 6,
+      "insufficient material": 2
+    },
+    "games": 640,
+    "points_x2": 635,
+    "original": {
+      "wins": 368,
+      "draws": 12,
+      "losses": 260,
+      "points_x2": 748
+    },
+    "delta_x2": -113
+  },
+  "matched_rated_total": false,
+  "beat_both": true,
+  "beat_original": false
+}

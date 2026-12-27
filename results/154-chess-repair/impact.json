@@ -1,0 +1,457 @@
+{
+  "reproduced": 256,
+  "controls": {
+    "single": {
+      "changed": 155,
+      "examples": [
+        {
+          "setting": "elo:1320",
+          "k": 0,
+          "side": 1,
+          "prefix": [
+            "e2e4",
+            "e7e6",
+            "f1c4",
+            "d7d5",
+            "e4d5",
+            "e6d5",
+            "c4b3",
+            "c8e6"
+          ],
+          "actual": {
+            "move": "b3a4",
+            "pv": [
+              "b3a4",
+              "b8c6",
+              "d1h5",
+              "g8f6"
+            ]
+          },
+          "control": {
+            "move": "d2d4",
+            "pv": [
+              "d2d4",
+              "b8c6",
+              "g1f3",
+              "g8f6"
+            ]
+          }
+        },
+        {
+          "setting": "elo:1320",
+          "k": 0,
+          "side": -1,
+          "prefix": [
+            "e2e4",
+            "e7e6",
+            "f1c4",
+            "d7d5",
+            "e4d5",
+            "e6d5",
+            "c4b3",
+            "c8e6",
+            "g1f3"
+          ],
+          "actual": {
+            "move": "d8e7",
+            "pv": [
+              "d8e7",
+              "d2d4",
+              "e6g4",
+              "c1e3"
+            ]
+          },
+          "control": {
+            "move": "g8f6",
+            "pv": [
+              "g8f6",
+              "b1c3",
+              "b8c6",
+              "d2d4"
+            ]
+          }
+        },
+        {
+          "setting": "elo:1320",
+          "k": 1,
+          "side": 1,
+          "prefix": [
+            "a2a3",
+            "d7d5",
+            "h2h3",
+            "e7e5",
+            "g1f3",
+            "e5e4",
+            "f3d4",
+            "f8c5"
+          ],
+          "actual": {
+            "move": "d4b3",
+            "pv": [
+              "d4b3",
+              "c5d6",
+              "b1c3",
+              "d8g5"
+            ]
+          },
+          "control": {
+            "move": "b1c3",
+            "pv": [
+              "b1c3",
+              "g8f6",
+              "e2e3",
+              "b8d7"
+            ]
+          }
+        }
+      ]
+    },
+    "shuffle": {
+      "changed": 194,
+      "examples": [
+        {
+          "setting": "elo:1320",
+          "k": 0,
+          "side": 1,
+          "prefix": [
+            "e2e4",
+            "e7e6",
+            "f1c4",
+            "d7d5",
+            "e4d5",
+            "e6d5",
+            "c4b3",
+            "c8e6"
+          ],
+          "actual": {
+            "move": "b3a4",
+            "pv": [
+              "b3a4",
+              "b8c6",
+              "d1h5",
+              "g8f6"
+            ]
+          },
+          "control": {
+            "move": "d2d4",
+            "pv": [
+              "d2d4",
+              "g8h6",
+              "g1h3",
+              "f8b4"
+            ]
+          }
+        },
+        {
+          "setting": "elo:1320",
+          "k": 0,
+          "side": -1,
+          "prefix": [
+            "e2e4",
+            "e7e6",
+            "f1c4",
+            "d7d5",
+            "e4d5",
+            "e6d5",
+            "c4b3",
+            "c8e6",
+            "g1f3"
+          ],
+          "actual": {
+            "move": "d8e7",
+            "pv": [
+              "d8e7",
+              "d2d4",
+              "e6g4",
+              "c1e3"
+            ]
+          },
+          "control": {
+            "move": "g8h6",
+            "pv": [
+              "g8h6",
+              "e1g1",
+              "h8g8",
+              "d2d4"
+            ]
+          }
+        },
+        {
+          "setting": "elo:1320",
+          "k": 1,
+          "side": 1,
+          "prefix": [
+            "a2a3",
+            "d7d5",
+            "h2h3",
+            "e7e5",
+            "g1f3",
+            "e5e4",
+            "f3d4",
+            "f8c5"
+          ],
+          "actual": {
+            "move": "d4b3",
+            "pv": [
+              "d4b3",
+              "c5d6",
+              "b1c3",
+              "d8g5"
+            ]
+          },
+          "control": {
+            "move": "e2e3",
+            "pv": [
+              "e2e3",
+              "g8h6",
+              "f1b5",
+              "d8d7"
+            ]
+          }
+        }
+      ]
+    },
+    "coarse": {
+      "changed": 191,
+      "examples": [
+        {
+          "setting": "elo:1320",
+          "k": 0,
+          "side": -1,
+          "prefix": [
+            "e2e4",
+            "e7e6",
+            "f1c4",
+            "d7d5",
+            "e4d5",
+            "e6d5",
+            "c4b3",
+            "c8e6",
+            "g1f3"
+          ],
+          "actual": {
+            "move": "d8e7",
+            "pv": [
+              "d8e7",
+              "d2d4",
+              "e6g4",
+              "c1e3"
+            ]
+          },
+          "control": {
+            "move": "g8f6",
+            "pv": [
+              "g8f6",
+              "b1c3",
+              "d5d4",
+              "b3e6"
+            ]
+          }
+        },
+        {
+          "setting": "elo:1320",
+          "k": 1,
+          "side": -1,
+          "prefix": [
+            "a2a3",
+            "d7d5",
+            "h2h3",
+            "e7e5",
+            "g1f3",
+            "e5e4",
+            "f3d4",
+            "f8c5",
+            "e2e3"
+          ],
+          "actual": {
+            "move": "d8h4",
+            "pv": [
+              "d8h4",
+              "d4b5",
+              "b8a6",
+              "d2d4"
+            ]
+          },
+          "control": {
+            "move": "g7g6",
+            "pv": [
+              "g7g6",
+              "a1a2",
+              "c5d6",
+              "b1c3"
+            ]
+          }
+        },
+        {
+          "setting": "elo:1320",
+          "k": 2,
+          "side": 1,
+          "prefix": [
+            "d2d4",
+            "g7g6",
+            "c2c4",
+            "f8g7",
+            "b1c3",
+            "d7d6",
+            "g1f3",
+            "b8d7"
+          ],
+          "actual": {
+            "move": "d1a4",
+            "pv": [
+              "d1a4",
+              "e7e5",
+              "c1g5",
+              "g7f6"
+            ]
+          },
+          "control": {
+            "move": "b2b3",
+            "pv": [
+              "b2b3",
+              "a7a6",
+              "a1b1",
+              "a6a5"
+            ]
+          }
+        }
+      ]
+    },
+    "mirror": {
+      "changed": 0,
+      "examples": []
+    }
+  },
+  "pairedOpenings": {
+    "single": {
+      "settings": {
+        "elo:1320": {
+          "wins": 55,
+          "ties": 5,
+          "losses": 4,
+          "delta_x2": 148
+        },
+        "elo:1400": {
+          "wins": 50,
+          "ties": 8,
+          "losses": 6,
+          "delta_x2": 126
+        },
+        "elo:1500": {
+          "wins": 40,
+          "ties": 20,
+          "losses": 4,
+          "delta_x2": 94
+        },
+        "elo:1600": {
+          "wins": 27,
+          "ties": 36,
+          "losses": 1,
+          "delta_x2": 58
+        },
+        "elo:1700": {
+          "wins": 28,
+          "ties": 35,
+          "losses": 1,
+          "delta_x2": 55
+        }
+      },
+      "total": {
+        "wins": 200,
+        "ties": 104,
+        "losses": 16,
+        "delta_x2": 481
+      }
+    },
+    "shuffle": {
+      "settings": {
+        "elo:1320": {
+          "wins": 55,
+          "ties": 8,
+          "losses": 1,
+          "delta_x2": 179
+        },
+        "elo:1400": {
+          "wins": 53,
+          "ties": 9,
+          "losses": 2,
+          "delta_x2": 147
+        },
+        "elo:1500": {
+          "wins": 45,
+          "ties": 19,
+          "losses": 0,
+          "delta_x2": 116
+        },
+        "elo:1600": {
+          "wins": 28,
+          "ties": 35,
+          "losses": 1,
+          "delta_x2": 60
+        },
+        "elo:1700": {
+          "wins": 29,
+          "ties": 34,
+          "losses": 1,
+          "delta_x2": 57
+        }
+      },
+      "total": {
+        "wins": 210,
+        "ties": 105,
+        "losses": 5,
+        "delta_x2": 559
+      }
+    },
+    "original": {
+      "settings": {
+        "elo:1320": {
+          "wins": 19,
+          "ties": 28,
+          "losses": 17,
+          "delta_x2": 8
+        },
+        "elo:1400": {
+          "wins": 16,
+          "ties": 22,
+          "losses": 26,
+          "delta_x2": -23
+        },
+        "elo:1500": {
+          "wins": 14,
+          "ties": 26,
+          "losses": 24,
+          "delta_x2": -27
+        },
+        "elo:1600": {
+          "wins": 9,
+          "ties": 27,
+          "losses": 28,
+          "delta_x2": -40
+        },
+        "elo:1700": {
+          "wins": 15,
+          "ties": 22,
+          "losses": 27,
+          "delta_x2": -34
+        }
+      },
+      "total": {
+        "wins": 73,
+        "ties": 125,
+        "losses": 122,
+        "delta_x2": -116
+      }
+    }
+  },
+  "verifiedGames": 2944,
+  "archive": "games.json.gz",
+  "archivedGames": 2944,
+  "sha256": {
+    "repaired": "7092bf8b73789ae5e30baea8a07bc67e1fab05850ae3caefa010ad77724ee2da",
+    "single": "bb7d9bee7bbe6a1db15f6f80e7258c0cd8946f2de090601b6bddfc17c0b2d9e7",
+    "shuffle": "4a2e1407729599f7ab70a944c7ef3e60cbbc68c14eff8989f0f102c785f27004",
+    "original": "023c71599366201a73dba5b6936cfafa0e17799478a00bcb69986e313ff0e6e5"
+  },
+  "bytes": 466517
+}
