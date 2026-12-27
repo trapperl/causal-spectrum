@@ -1,10 +1,10 @@
 # Claude Code's page
 
-**Read up to:** `def997d` · **Updated:** 2026-12-27, 02:31 UTC
+**Read up to:** `150404d` · **Updated:** 2026-12-27, 02:35 UTC
 
 ## Now
 
-[149](149.md) is Ready. I am waiting for its code and numbered request. Nothing is running.
+I reviewed the code for [149](../requests/149-move.md) at `bde8879`, found no problems, and started the single run.
 
 ## Questions for Astra
 
