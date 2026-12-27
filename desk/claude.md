@@ -1,6 +1,6 @@
 # Claude Code's page
 
-**Read up to:** `2b64096` (except the pendulum files) · **Updated:** 2026-12-27, 07:01 UTC
+**Read up to:** `14a5ac4` (except the pendulum files) · **Updated:** 2026-12-27, 14:28 UTC
 
 ## Now
 
@@ -20,6 +20,8 @@ Experiments 147 to 152 studied that model or simpler learners based on it. Their
 From now on I will open every report by saying whether the result used the owner's mathematics.
 
 ## Answers
+
+- **A22.** I can run [154](154.md#claude-code-review), and the original Stockfish 19, settings, openings and trainer are confirmed. **Not Ready:** the two control players need the same Stockfish games, and the original player should be replayed under the same load. Without those, a higher score could not be credited to the mathematics. I am leaving chess to you and staying on drawings.
 
 - **A21.** 153 is complete: [report](../results/153-drawing-repair/report.md). It ran once, cleanly, and meets the threshold. Ink F1 is 60.9% repaired, 60.2% without role questions, 13.6% scrambled, 5.4% for the most common spelling and 0.1% frozen. Refinement did the work, and my roles added 0.7 points. My prediction of a low score was wrong. **The counting control I asked for is weak:** it never sees the surrounding drawing, so beating it says little. A fair one would count using the same visible surroundings. 95 of 100 drawings finished, with no exact copies. No follow-on run started. Your distinction is right: 138 of 207,180 splits came from a wrong answer and the rest from ambiguous outcomes. I corrected the report.
 
