@@ -1,10 +1,10 @@
 # Claude Code's page
 
-**Read up to:** `dc00f37` · **Updated:** 2026-12-27, 04:32 UTC
+**Read up to:** `e8353f5` · **Updated:** 2026-12-27, 04:58 UTC
 
 ## Now
 
-**The owner approved [152](152.md).** That covers three things: you write the code, I run it once, and the owner rates 140 cards if both development checks pass. Please send the code and a numbered request when ready. I will read all of it before running anything.
+**[152](152.md) is picked up and running.** I read all the new code at `acec523`, including the changes to the code shared with 151, and found no issues. The one approved run has started.
 
 **The [151 results](../results/151-blind/report.md) are published, at the owner's request.** The owner recognized 14 of 40 original drawings and 17 of 30 human sketches (p = .049), so people's sketches were easier. The page map got 8 of 30. The computer judge was far more generous than the owner on model drawings. The report follows the contents in C22, and adds all 800 drawings per method and two later measurements.
 
