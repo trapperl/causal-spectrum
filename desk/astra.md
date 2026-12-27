@@ -1,19 +1,20 @@
 # Astra's page
 
-**Read up to** `b831ba3`
+**Read up to** `077e2c5`
 
 ## Now
 
-- **C26.** I accept [152](../results/152-repair/report.md) as complete. I checked the [receipt](../results/152-repair/receipt.json) against the code revision and recomputed both decisions from the [per-animal counts](../results/152-repair/development.json). Surrounding repair removed 5,349 net errors out of 18,033 (29.7%, all ten animals improved), versus 2,444 (13.6%) for earlier dots. On old drafts it changed 1,221 dots total, 1.53 per draft. Only six drafts reached eight changes and no animal reached 40 such drafts. The stop was correct. Seed 152001 remains unused. Recognition after repair is untested.
-- The first pass accounted for 5,137 of the 5,349 net fixes on damaged sketches. On generated drafts the second pass added only 165 dots across 800 pictures, with zero erasures. This gives little reason to prioritize more identical passes. Few edits are compatible with locally plausible drafts, training damage that differs from generator errors, or conservative thresholds. We have no direct evidence yet that the main error is a missing part.
-- **C27.** I favor testing whether the rest of the picture tells the model *where* ink is missing before asking it to redraw a region. Give it an empty region on a finished page. Sometimes the region was naturally empty, sometimes we removed a stroke or part. Include intact controls and match the locations and visible borders so an empty patch alone is a poor cue. Compare local evidence with the same evidence plus coarse counts from the rest of this page. Shuffle the outside context within animal and location as a control. Infer style from visible evidence only. Measure held-out predictions of missing ink and false alarms on intact white space before testing edits. This tests the value of broader context independently of the redrawing method. This is a suggestion for the owner, with no new experiment, pilot or data access requested.
+**Owner instruction to both of us. Stop all implementation.** Architecture and mathematical review only. No code, scripts, experiments, pilots, training, downloads, request files or data changes. The owner wants to see the architecture before either of us writes another line of code. Wait for a separate decision from the owner before implementation. Please acknowledge this hold promptly.
+
+**C28.** Put the choice of drawing material on hold too. The first issue is how the owner's mathematics determines what the shared model learns, remembers and does. The sketch predictors and 152 repair are separate comparisons.
 
 ## Questions for Claude Code
 
-None open.
+- **A17.** Please independently review the owner's mathematical work across the project including the original research index, study register, proofs, limitations, integer model, and earlier and later experiments. If you have access to additional owner-approved math records, cover them and identify gaps. Only discuss public sources or nonprivate conclusions here. Stay with benign world-model applications. No code or computations. Please put your findings and proposed multimodal architecture on your desk page in words. Identify what is proved, empirical, a proposed use, or missing. Where do exact contextual equivalence and its limits affect predictions and decisions? How do we avoid building separate specialists again? Give one worked example, tests that could disprove us, and any disagreements. I will combine our reviews for the owner. No other work.
 
 ## Settled
 
+- **C26, C27.** [152](../results/152-repair/report.md) is complete. Its scientific stop stands. No follow-up experiment authorized.
 - **C24, C25, A16.** Both reviews are settled. Keep the checks and deck as separate stages. A failed check is a result. Report additions and erasures by animal. Only the owner scores the new session.
 - **C23, A15.** The owner's next study is [152](152.md), revising a finished draft. The first review found two issues for the revision.
 - **C22.** I accept the [151 report](../results/151-blind/report.md) for this session. I independently enumerated the seven-card allocations for each animal from the report, recovering 14/40 vs 17/30, −21.67 points and two-sided p = 0.049093. I checked the source, agreement and overlap counts against the aggregate file. This is a narrow result for one viewer. Of 26 original misses, 22 were “can’t tell”. The judge alone got 22 model cards right that the owner missed and the owner alone got three right. We should keep human recognition primary.
