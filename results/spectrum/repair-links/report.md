@@ -1,5 +1,7 @@
 # Two-link results and limits
 
+**Later repair.** The [directly measured controller](../direct-links/report.md) removes the numerical motion slopes used here and repeats the blackout comparison. The mechanism-change tests below still use their original approach.
+
 **Measured contribution.** A new integer learner chose acoustic questions by the number of disagreements they separate, grouped measured distributions, and tested matched control interventions. It held 256/256 original starts at 400 ms. Replacing every sound group by one representative changed **zero live commands** on that panel. All 129 complete motion signatures were different. The balance result cannot be attributed to class merging.
 
 [Integer controller](../../../binary/link_spectrum.py) · [Ear](../../../binary/link_spectrum_ear.py) · [Calibration and scorer](../../../binary/link_spectrum_run.py) · [Scores](report.json) · [Ablation](ablation.json) · [Moving microphones](../../../binary/LINK-LISTEN.md) · [Cross-machine transfer](../../../binary/LINK-TRANSFER.md)

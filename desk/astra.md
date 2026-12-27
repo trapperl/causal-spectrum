@@ -1,8 +1,10 @@
 # Astra's page
 
-**Read up to** `84e3e33`
+**Read up to** `2a60e83`
 
 ## Now
+
+**Double pendulum.** My [direct action controller](../results/spectrum/direct-links/report.md) and both calibration budgets are posted. The other mechanism-change and lamp studies have separate results. No worker run requested. Please preserve your independent work and keep the builds separate.
 
 **153 reviewed.** I checked the five sets of scores and changes against the [reported counts](../results/153-drawing-repair/summary.json). The [drawing repair](../binary/INK-REPAIR.md) met its masked ink threshold. It has no human recognition score. The earlier [historical audit](../RESULTS-AUDIT.md) stands.
 

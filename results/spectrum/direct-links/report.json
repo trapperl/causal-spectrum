@@ -1,0 +1,787 @@
+{
+  "bounded_comparison": {
+    "bounded": {
+      "backup_points": 20088,
+      "bounded": true,
+      "classes": 10449,
+      "contexts": 10449,
+      "max_extrapolation_subunits": 0,
+      "measured": 428409,
+      "merged": 0,
+      "nonintegral_commands": 9902,
+      "nonpositive_quadratic_points": 5427,
+      "outside_motor_range": 0,
+      "peak_magnitude_subunits": 1310720,
+      "radius": [
+        512,
+        512,
+        128,
+        128
+      ],
+      "relaxed_denominator": 65536,
+      "scale": 1024,
+      "upright_backups": 120
+    },
+    "relaxed": {
+      "failures": [
+        0,
+        0,
+        0
+      ],
+      "held": 32,
+      "median_peak_millirad": 76,
+      "reached_blackout": 32,
+      "starts": 32
+    },
+    "restricted": {
+      "failures": [
+        0,
+        32,
+        0
+      ],
+      "held": 0,
+      "median_peak_millirad": 2939,
+      "reached_blackout": 0,
+      "starts": 32
+    },
+    "seed": 83921
+  },
+  "camera": {
+    "frames": 16384,
+    "readouts": [
+      {
+        "actions": 1,
+        "classes": 16384,
+        "complete": 16384,
+        "distinct_rows": 16384,
+        "incomplete": 0,
+        "merged": 0,
+        "observations": 16384,
+        "supported_rows": 16384
+      },
+      {
+        "actions": 1,
+        "classes": 16384,
+        "complete": 16384,
+        "distinct_rows": 16384,
+        "incomplete": 0,
+        "merged": 0,
+        "observations": 16384,
+        "supported_rows": 16384
+      }
+    ]
+  },
+  "checks": {
+    "absolute_tick_error": 14358073,
+    "coordinates": 676992,
+    "exact_joint": 2153,
+    "max_error": 566,
+    "seed": 8112,
+    "trials": 338496
+  },
+  "controls": {
+    "additional_20": {
+      "changed_commands": 0,
+      "failures": [
+        0,
+        0,
+        0
+      ],
+      "gap_frames": 20,
+      "held": 256,
+      "median_peak_millirad": 69,
+      "mode": "stereo",
+      "paired_live": 92416,
+      "reached_blackout": 256,
+      "seed": 29830011,
+      "starts": 256
+    },
+    "additional_30": {
+      "changed_commands": 0,
+      "failures": [
+        0,
+        104,
+        0
+      ],
+      "gap_frames": 30,
+      "held": 152,
+      "median_peak_millirad": 214,
+      "mode": "stereo",
+      "paired_live": 80917,
+      "reached_blackout": 256,
+      "seed": 29830011,
+      "starts": 256
+    },
+    "combined_20": {
+      "changed_commands": 42540,
+      "failures": [
+        0,
+        0,
+        0
+      ],
+      "gap_frames": 20,
+      "held": 256,
+      "median_peak_millirad": 67,
+      "mode": "stereo",
+      "paired_live": 92416,
+      "reached_blackout": 256,
+      "seed": 84271601,
+      "starts": 256
+    },
+    "combined_30": {
+      "changed_commands": 34897,
+      "failures": [
+        0,
+        104,
+        0
+      ],
+      "gap_frames": 30,
+      "held": 152,
+      "median_peak_millirad": 225,
+      "mode": "stereo",
+      "paired_live": 78178,
+      "reached_blackout": 256,
+      "seed": 84271601,
+      "starts": 256
+    },
+    "combined_new_20": {
+      "changed_commands": 42591,
+      "failures": [
+        0,
+        0,
+        0
+      ],
+      "gap_frames": 20,
+      "held": 256,
+      "median_peak_millirad": 68,
+      "mode": "stereo",
+      "paired_live": 92416,
+      "reached_blackout": 256,
+      "seed": 29830011,
+      "starts": 256
+    },
+    "combined_new_30": {
+      "changed_commands": 34970,
+      "failures": [
+        0,
+        110,
+        0
+      ],
+      "gap_frames": 30,
+      "held": 146,
+      "median_peak_millirad": 259,
+      "mode": "stereo",
+      "paired_live": 77912,
+      "reached_blackout": 256,
+      "seed": 29830011,
+      "starts": 256
+    },
+    "decoy_20": {
+      "changed_commands": 538,
+      "failures": [
+        0,
+        256,
+        0
+      ],
+      "gap_frames": 20,
+      "held": 0,
+      "median_peak_millirad": 375,
+      "mode": "decoy",
+      "paired_live": 58821,
+      "reached_blackout": 256,
+      "seed": 84271601,
+      "starts": 256
+    },
+    "midpoint_20": {
+      "changed_commands": 42426,
+      "failures": [
+        0,
+        0,
+        0
+      ],
+      "gap_frames": 20,
+      "held": 256,
+      "median_peak_millirad": 67,
+      "mode": "stereo",
+      "paired_live": 92416,
+      "reached_blackout": 256,
+      "seed": 84271601,
+      "starts": 256
+    },
+    "midpoint_30": {
+      "changed_commands": 34930,
+      "failures": [
+        0,
+        110,
+        0
+      ],
+      "gap_frames": 30,
+      "held": 146,
+      "median_peak_millirad": 229,
+      "mode": "stereo",
+      "paired_live": 78142,
+      "reached_blackout": 256,
+      "seed": 84271601,
+      "starts": 256
+    },
+    "muted_0": {
+      "failures": [
+        0,
+        0,
+        0
+      ],
+      "gap_frames": 0,
+      "held": 256,
+      "median_peak_millirad": 43,
+      "mode": "muted",
+      "reached_blackout": 256,
+      "seed": 84271601,
+      "starts": 256
+    },
+    "muted_20": {
+      "changed_commands": 3757,
+      "failures": [
+        0,
+        256,
+        0
+      ],
+      "gap_frames": 20,
+      "held": 0,
+      "median_peak_millirad": 377,
+      "mode": "muted",
+      "paired_live": 58735,
+      "reached_blackout": 256,
+      "seed": 84271601,
+      "starts": 256
+    },
+    "no_feedback": {
+      "changed_commands": 18610,
+      "failures": [
+        0,
+        256,
+        0
+      ],
+      "gap_frames": 20,
+      "held": 0,
+      "median_peak_millirad": 2024,
+      "mode": "stereo",
+      "paired_live": 40960,
+      "reached_blackout": 0,
+      "seed": 84271601,
+      "starts": 256
+    },
+    "no_motor_history": {
+      "changed_commands": 42772,
+      "failures": [
+        0,
+        256,
+        0
+      ],
+      "gap_frames": 20,
+      "held": 0,
+      "median_peak_millirad": 398,
+      "mode": "stereo",
+      "paired_live": 55588,
+      "reached_blackout": 256,
+      "seed": 84271601,
+      "starts": 256
+    },
+    "small_camera": {
+      "changed_commands": 42305,
+      "failures": [
+        76,
+        164,
+        12
+      ],
+      "gap_frames": 20,
+      "held": 4,
+      "median_peak_millirad": 2126,
+      "mode": "stereo",
+      "paired_live": 46560,
+      "reached_blackout": 69,
+      "seed": 84271601,
+      "starts": 256
+    },
+    "sparse_20": {
+      "changed_commands": 39226,
+      "failures": [
+        0,
+        0,
+        0
+      ],
+      "gap_frames": 20,
+      "held": 256,
+      "median_peak_millirad": 66,
+      "mode": "stereo",
+      "paired_live": 92416,
+      "reached_blackout": 256,
+      "seed": 84271601,
+      "starts": 256
+    },
+    "sparse_30": {
+      "changed_commands": 31364,
+      "failures": [
+        0,
+        107,
+        0
+      ],
+      "gap_frames": 30,
+      "held": 149,
+      "median_peak_millirad": 237,
+      "mode": "stereo",
+      "paired_live": 78415,
+      "reached_blackout": 256,
+      "seed": 84271601,
+      "starts": 256
+    },
+    "stereo_0": {
+      "failures": [
+        0,
+        0,
+        0
+      ],
+      "gap_frames": 0,
+      "held": 256,
+      "median_peak_millirad": 39,
+      "mode": "stereo",
+      "reached_blackout": 256,
+      "seed": 84271601,
+      "starts": 256
+    },
+    "stereo_20": {
+      "changed_commands": 0,
+      "failures": [
+        0,
+        0,
+        0
+      ],
+      "gap_frames": 20,
+      "held": 256,
+      "median_peak_millirad": 67,
+      "mode": "stereo",
+      "paired_live": 92416,
+      "reached_blackout": 256,
+      "seed": 84271601,
+      "starts": 256
+    },
+    "stereo_30": {
+      "changed_commands": 0,
+      "failures": [
+        0,
+        103,
+        0
+      ],
+      "gap_frames": 30,
+      "held": 153,
+      "median_peak_millirad": 220,
+      "mode": "stereo",
+      "paired_live": 80908,
+      "reached_blackout": 256,
+      "seed": 84271601,
+      "starts": 256
+    },
+    "swapped_20": {
+      "changed_commands": 2867,
+      "failures": [
+        0,
+        256,
+        0
+      ],
+      "gap_frames": 20,
+      "held": 0,
+      "median_peak_millirad": 371,
+      "mode": "swapped",
+      "paired_live": 57267,
+      "reached_blackout": 256,
+      "seed": 84271601,
+      "starts": 256
+    }
+  },
+  "costs": [
+    175079699205,
+    107746185780,
+    55405582800,
+    36882251117,
+    21307543730,
+    11139386281,
+    10156737825,
+    9276213753,
+    8841586820,
+    7892406133,
+    7185885154,
+    6667365940,
+    6093174650,
+    6093174650,
+    5206797096,
+    5206797096,
+    4960329928,
+    4792119733,
+    4560105780,
+    4292818570,
+    4292818570,
+    3981578253,
+    3766815265,
+    3609094077,
+    3609094077,
+    3440812389,
+    3397782866,
+    3397782866,
+    3374008880,
+    3373185581,
+    3319050689,
+    3319050689,
+    3301215242,
+    3228025602,
+    3228025602,
+    3126393992,
+    3126393992,
+    3126393992,
+    3126393992,
+    3126393992,
+    3070745984,
+    3028333377,
+    3002203425,
+    3002203425,
+    2968142613,
+    2968142613,
+    2947865625,
+    2890832730,
+    2831954913,
+    2831954913,
+    2766355090,
+    2766355090,
+    2754249273,
+    2743219617,
+    2743219617,
+    2743219617,
+    2661651540,
+    2638185657,
+    2572913924,
+    2550838722,
+    2505757460,
+    2482654322,
+    2461198090,
+    2453769192,
+    2445142754,
+    2433707722,
+    2422659709,
+    2415036066,
+    2402575050,
+    2395804132,
+    2386408010,
+    2376402240,
+    2362084029,
+    2338339101
+  ],
+  "ear": {
+    "energy_gate": 10212,
+    "merged": 131,
+    "noise_floor": 1306,
+    "splits": [
+      {
+        "actions": 2,
+        "classes": 1,
+        "complete": 1,
+        "contrast": [
+          1,
+          1
+        ],
+        "distinct_rows": 2,
+        "incomplete": 0,
+        "merged": 0,
+        "observations": 4096,
+        "representative": [
+          0,
+          -15,
+          1
+        ],
+        "selected": 1,
+        "supported_rows": 2
+      },
+      {
+        "actions": 2,
+        "classes": 1,
+        "complete": 66,
+        "contrast": [
+          1,
+          1
+        ],
+        "distinct_rows": 2,
+        "incomplete": 0,
+        "merged": 65,
+        "observations": 134442,
+        "representative": [
+          2,
+          42106,
+          0
+        ],
+        "selected": 66,
+        "supported_rows": 132
+      },
+      {
+        "actions": 2,
+        "classes": 1,
+        "complete": 67,
+        "contrast": [
+          1,
+          1
+        ],
+        "distinct_rows": 2,
+        "incomplete": 0,
+        "merged": 66,
+        "observations": 137953,
+        "representative": [
+          2,
+          42097,
+          1
+        ],
+        "selected": 67,
+        "supported_rows": 134
+      }
+    ]
+  },
+  "forecast": {
+    "bins_per_side": 512,
+    "bytes": 47972952,
+    "classes": 260268,
+    "commands": 41,
+    "contexts": 528900,
+    "full_table_bytes": 173479200,
+    "merged": 268632,
+    "raw_classes": 528278,
+    "replicated_centers": 387,
+    "step": [
+      64,
+      64,
+      8,
+      8
+    ],
+    "transitions": 21684900,
+    "unpooled_with_same_widths": 90970800
+  },
+  "midpoint": {
+    "frames": 512,
+    "lookup_entries_per_link": 16384,
+    "lookup_merges": [
+      0,
+      0
+    ],
+    "readouts": [
+      {
+        "actions": 1,
+        "classes": 512,
+        "complete": 512,
+        "distinct_rows": 512,
+        "incomplete": 0,
+        "merged": 0,
+        "observations": 512,
+        "supported_rows": 512
+      },
+      {
+        "actions": 1,
+        "classes": 512,
+        "complete": 512,
+        "distinct_rows": 512,
+        "incomplete": 0,
+        "merged": 0,
+        "observations": 512,
+        "supported_rows": 512
+      }
+    ],
+    "synthesized_per_link": 15872
+  },
+  "predicted_memory": {
+    "bins_per_side": 512,
+    "bytes": 27458684,
+    "classes": 135181,
+    "commands": 41,
+    "contexts": 528900,
+    "full_table_bytes": 173479200,
+    "merged": 393719,
+    "raw_classes": 478604,
+    "replicated_centers": 387,
+    "step": [
+      64,
+      64,
+      8,
+      8
+    ],
+    "transitions": 21684900,
+    "unpooled_with_same_widths": 90970800
+  },
+  "score": {
+    "backup_points": 20088,
+    "bounded": false,
+    "classes": 10449,
+    "contexts": 10449,
+    "max_extrapolation_subunits": 3718107,
+    "measured": 428409,
+    "merged": 0,
+    "nonintegral_commands": 19887,
+    "nonpositive_quadratic_points": 0,
+    "outside_motor_range": 1386,
+    "peak_magnitude_subunits": 5028827,
+    "radius": [
+      512,
+      512,
+      128,
+      128
+    ],
+    "relaxed_denominator": 65536,
+    "scale": 1024,
+    "upright_backups": 120
+  },
+  "search_transitions": 13371648,
+  "sparse_checks": {
+    "absolute_tick_error": 14363859,
+    "coordinates": 676992,
+    "exact_joint": 2209,
+    "max_error": 564,
+    "seed": 8112,
+    "trials": 338496
+  },
+  "survey": {
+    "anchors_per_block": 9,
+    "blocks_per_axis": [
+      129,
+      0,
+      129,
+      129
+    ],
+    "contexts": 129,
+    "exact": 6972416,
+    "max_error": 1,
+    "measured": 5957220,
+    "withheld": 15727680
+  },
+  "swing": [
+    -2,
+    -2,
+    -2,
+    -2,
+    -2,
+    -2,
+    -2,
+    -2,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    6,
+    6,
+    6,
+    6,
+    6,
+    5,
+    6,
+    6,
+    -8,
+    -8,
+    -10,
+    -8,
+    -8,
+    -8,
+    -10,
+    -8,
+    -19,
+    -19,
+    -19,
+    -19,
+    -19,
+    -19,
+    -19,
+    -19,
+    -19,
+    -19,
+    -19,
+    -19,
+    -19,
+    -19,
+    -19,
+    -19,
+    -14,
+    -14,
+    -14,
+    -14,
+    -14,
+    -14,
+    -14,
+    -14,
+    -13,
+    -13,
+    -13,
+    -13,
+    -13,
+    -13,
+    -13,
+    -12,
+    19,
+    19,
+    19,
+    20,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    -2,
+    -2,
+    -2,
+    -2,
+    -2,
+    -2,
+    -2,
+    -2,
+    1,
+    1,
+    -3,
+    -6,
+    0,
+    1,
+    1,
+    9
+  ]
+}

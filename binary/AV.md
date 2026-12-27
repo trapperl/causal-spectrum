@@ -1,5 +1,7 @@
 # Balance through a camera blackout
 
+**Updated controller.** See the [integer balance repair and controls](../results/spectrum/direct-links/report.md) for the version without a fitted motion Jacobian. The interactive lab below replays the original floating-point model.
+
 [Milestone 5](../ROADMAP.md#the-next-build-in-order) · [Scored runs](../results/spectrum/av/report.md) · [Test plan](AV-PROTOCOL.md) · [Trained model](../results/spectrum/av/model.json)
 
 **Can one motor keep two links upright when the picture disappears?** In simulation, yes for a short gap. The controller swung up from rest, took a shove in darkness and stayed balanced in all 256 fresh runs with a 0.4-second blackout. Muting the same runs cost every hold. At 0.6 seconds, 168 held with hearing. At 1 second, only 10 did.

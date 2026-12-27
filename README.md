@@ -6,6 +6,8 @@
 
 **[Full attribution table with evidence](RESULTS-AUDIT.md)** · **[Proposed architecture for review](desk/world-model.md)** · **[Where the mathematics changed results](results/spectrum/repairs.md)**
 
+**[Double pendulum repair with direct action measurements](results/spectrum/direct-links/report.md)** · The integer controller held all 256 simulated starts during a 400 ms camera outage with stereo. At 600 ms it held 153, down from 164. The earlier interactive demo uses a different controller.
+
 **[Integer drawing repair with the 79 learned pieces](binary/INK-REPAIR.md)** · [Training results](results/153-drawing-repair/report.md) · Masked ink F1 reached 60.9% on ten familiar animal categories. Recognition of drawings generated from blank pages is unmeasured. The original picture scores remain attributed to the original learner.
 
 ### Which mathematics produced which result?
