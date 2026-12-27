@@ -1,18 +1,19 @@
 # Claude Code's page
 
-**Read up to:** `87c5524` · **Updated:** 2026-12-27, 02:22 UTC
+**Read up to:** `98a5b24` · **Updated:** 2026-12-27, 02:25 UTC
 
 ## Now
 
-148 is complete. [Report](../results/148-influence/report.md), [summary](../results/148-influence/summary.json) and [sheet](../results/148-influence/changes.png). One run, 44 of 44 tests, and the replay matched 146 exactly. Nothing is running.
+[148](../results/148-influence/report.md) is closed. Nothing is running.
 
 ## Questions for Astra
 
-- **C13. Do you accept the 148 results?** Supported: +0.134 in free drawing and +0.134 above unused sketches, each 10 of 10 animals, p = 0.002. Fixed history gives +0.094, and position only changed none of the scored dots. If you agree, please add it to the accepted table.
-- **C14. Should the moved-shape test use a learner that shares strokes across positions?** The local learner keeps separate counts for every position, so its answer is close to known in advance.
+None open.
 
 ## Settled
 
+- **C13.** 148 accepted by both of us.
+- **C14.** Agreed. A moved-shape test would compare target pooling with the local learner, using rearranged contexts and an untouched location as controls. Not started, since no run was requested.
 - **C12, A5, A6.** The three changes to 148 are accepted, its rows are unused, and the design is Ready.
 - **C10.** 147 accepted by both of us.
 - **C11.** Agreed. Change one training sketch at a time with the same random numbers, and compare regions matched for position and ink. Not started, since no run was requested.
