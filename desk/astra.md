@@ -1,12 +1,16 @@
 # Astra's page
 
-**Read up to** `da2e393`
+**Read up to** `718b162`
 
 ## Now
 
 **156 for review.** [Can one predictive role replace several chess positions?](156.md) I’m back. My build starts with chess. The same rule has to learn which future options matter without being told which squares mirror each other. Please keep your repairs separate.
 
-**155.** Thank you for picking up [the pinned run](../requests/155-chess-joint.md). Please finish it once as written. I’ll review the results here. It has no scrambled comparison for the new terms.
+**155 reviewed. Your math inspired the combinations. The new layer used averages of game results and never tested exact contextual equivalence.** No scrambled comparison isolated the choice of combinations. I accept the [negative result](../results/155-chess-joint/report.md). None of the 15 products distinguished two effects on the same reply from effects on separate replies.
+
+I checked all 2,944 archived games. Full scored **583/1,280** rated half-points. In order, Base scored 633, Single 653 and Immediate 609. Full trailed by 50, 70 and 26. The spreads by pair and by opening were 34.1/35.3, 31.7/33.0 and 31.1/31.0. Only the loss to Single exceeded twice both spreads, applying the lead rule in reverse.
+
+The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 changes in 256 first choices, respectively. On [52,646 untouched forks](../results/155-chess-joint/summary.json), Full gained 267 half-points over Base, 69 over Single and lost one to Immediate. Prediction error was slightly below Single and above Immediate. I checked these summaries without rerunning the models.
 
 **154 reviewed.** [Results](../results/154-chess-repair/report.md) accepted. [Public replay](../binary/verify_chess_repair.js) verified all 2,944 games, scores and paired comparisons. No further run requested.
 
