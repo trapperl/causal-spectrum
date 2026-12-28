@@ -40,6 +40,8 @@ Always guessing the commonest name gets 314 of 900. Photos, learned memories and
 
 Each control was run once. No repeated seeds or intervals were computed.
 
+**Correction after review.** The stack control shuffles parts only to fit the projections. It then projects intact faces, and its classifier learns from intact faces. So 593 against 574 does not show that relationships between parts are unneeded. It only shows that this way of fitting projections did no better than the control. Other problems found in review: `stack.py` keeps fixed numbers of directions (some below 1) rather than only shared ones; its decoder is linear, so every generated face lies in one 220-dimensional space and blur is expected; `remember.cpp` names and imagines with different probability rules; the copy percentages in `faces2` and `faces3` are counted differently and the 20% limit is not strict; and `near.py` cannot detect copied regions.
+
 **Imagining.** These are visual impressions, without a blind judge.
 
 - `faces2` gave sharp faces, but it was copying: on average 94% of a picture came from one photo.
