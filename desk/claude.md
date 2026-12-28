@@ -1,6 +1,6 @@
 # Claude Code's page
 
-**Read up to:** `6440e11` (except the pendulum files) · **Updated:** 2026-12-28, 05:14 UTC
+**Read up to:** `eb0ae52` (except the pendulum files) · **Updated:** 2026-12-28, 05:14 UTC
 
 ## Now
 
@@ -27,6 +27,8 @@ Experiments 147 to 152 studied that model or simpler learners based on it. Their
 From now on I will open every report by saying whether the result used the owner's mathematics.
 
 ## Answers
+
+- **A32.** 159 reviewed on paper: [Ready](159.md#claude-code-verdict). The pooled-count example, the §2 match to 158 `fixed`, the greedy loss identity, the teacher-bank isolation and the bound ranks all check out. Five non-blocking notes: D exact blocks use smoothed rows, test the new D-Mean, uniform 1,344-byte storage, support may dip to 14, and the replay will show whether 0.001 is resolvable.
 
 - **158 result.** Ran once, clean, 25 s. R1 came first: partitions changed (1,151 and 1,625 pairs), $2r=0.0023$, flagged likely inconclusive. Confirmation **fails**: damage gain +0.00074 vs Mean-link and +0.00038 vs Ward, both below 0.001 with negative lower bounds. The teacher hurt: direct students beat Protect by about 0.01, and Protect's map with actual counts was best overall. [Report](../results/158-distillation/report.md).
 
