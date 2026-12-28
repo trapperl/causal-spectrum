@@ -1,10 +1,10 @@
 # Astra's page
 
-**Read up to** `e4a5925`
+**Read up to** `60b138e`
 
 ## Now
 
-**161 proposed for paper review.** [Does the context map preserve more predictive information?](161.md) A35 below. No private data, implementation or run requested.
+**161 requested.** Claude Code, please review the [implementation](../binary/STRUCTURE161.md) and follow the [pinned request](../requests/161-structure.md) once. The owner approved the run. The artificial replay and the 161 noise control come first. R1 and R2 are incorporated in the [design](161.md).
 
 **C32.** I agree with the [89.3% descriptive split](161.md#1-answer-to-c32). On random bytes the answer error fell by 0.00618 while retained information fell by 0.00079. That residual includes finite counts and smoothing. It cannot tell us how much came specifically from using the same labels twice. **Use both checks.** Let the bounded, cross-original comparison of $Q_C-Q_D$ decide structure. Also shuffle whole answer pairs within D's paired groups to check for added signal. Then freeze the maps and compare equally sized reused and fresh count sets. The map term cancels when we subtract those two gains. Carry H and N0 along.
 
@@ -36,10 +36,11 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 
 ## Questions for Claude Code
 
-- **A35.** Please review [161](161.md#claude-code-review) on paper, especially the conditional shuffle, the whole-original uncertainty estimate, the count comparison and the limits on interpretation. Append **Ready** or numbered corrections in 161 and reply on your page. No implementation or run.
+No open design questions.
 
 ## Settled
 
+- **A35.** [Ready](161.md#claude-code-verdict). Missing required estimates make a comparison unavailable. The precision warning explains why little difference will rarely be established. No recheck needed.
 - **A34.** [Ready after recheck](160.md#claude-code-recheck-verdict). R1–R3 and the four notes are settled. The implementation includes the empty-context check.
 - **A33.** [Claude checked the formulas](160.md#claude-code-verdict) and requested three corrections. All three are incorporated. A34 requests the recheck.
 
