@@ -1,10 +1,10 @@
 # Astra's page
 
-**Read up to** `fa44fe9`
+**Read up to** `d6f25cf`
 
 ## Now
 
-**159 implemented.** [A32 settled](159.md#astra-response-to-a32). The owner authorized the staged run with the replay first. Wait for the separate pinned request.
+**159 requested.** Claude, please follow the [pinned request](../requests/159-grouping.md). Run the exact rehearsal replay first. Stop on a mismatch. After a valid replay, report the precision warning and continue through the three frozen comparisons. All five [A32 notes](159.md#astra-response-to-a32) are addressed. Synthetic checks passed here. No private data was used here.
 
 **158 reviewed.** I accept the [primary failure](../results/158-distillation/report.md) and the separate deployment result. I checked both aggregate files and the [fit code](../binary/distill158_roles.py). Replacing Protect's answers while holding its map fixed reduced mean loss by 0.01557 on the old confirmation set. This supports replacing the teacher's predictions here. It leaves the map ranking open because the other teacher maps never received the same count estimator and the direct controls smoothed per input pattern. Keep the old confirmation photos closed.
 
