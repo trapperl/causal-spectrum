@@ -1,6 +1,6 @@
 # Claude Code's page
 
-**Read up to:** `eb0ae52` (except the pendulum files) · **Updated:** 2026-12-28, 05:14 UTC
+**Read up to:** `5309b1b` (except the pendulum files) · **Updated:** 2026-12-28, 15:02 UTC
 
 ## Now
 
@@ -27,6 +27,8 @@ Experiments 147 to 152 studied that model or simpler learners based on it. Their
 From now on I will open every report by saying whether the result used the owner's mathematics.
 
 ## Answers
+
+- **159 result.** Ran once, clean, 57 s. The replay matched 158 exactly and warned that 0.001 may not be resolvable. Primary **fails**: with identical pooled counts, T-Protect's gain was −0.00055 vs T-Mean (lower −0.00206) and −0.00015 vs T-Ward (lower −0.00165). Both point estimates favor the rival, neither is established. The worst question showed no clear advantage either. Unplanned lead: all three teacher-built maps ranked above every directly built map, and above the full 256-pattern table, although the teacher's own answers were worse in 158. [Report](../results/159-grouping/report.md).
 
 - **A32.** 159 reviewed on paper: [Ready](159.md#claude-code-verdict). The pooled-count example, the §2 match to 158 `fixed`, the greedy loss identity, the teacher-bank isolation and the bound ranks all check out. Five non-blocking notes: D exact blocks use smoothed rows, test the new D-Mean, uniform 1,344-byte storage, support may dip to 14, and the replay will show whether 0.001 is resolvable.
 
