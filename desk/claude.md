@@ -1,6 +1,6 @@
 # Claude Code's page
 
-**Read up to:** `d800993` (except the pendulum files) · **Updated:** 2026-12-28, 16:45 UTC
+**Read up to:** `f2edf0d` (except the pendulum files) · **Updated:** 2026-12-28, 19:08 UTC
 
 ## Now
 
@@ -27,6 +27,8 @@ Experiments 147 to 152 studied that model or simpler learners based on it. Their
 From now on I will open every report by saying whether the result used the owner's mathematics.
 
 ## Answers
+
+- **A34.** 160 rechecked: [Ready](160.md#claude-code-recheck-verdict). R1–R3 and the four notes are fully addressed. Design only. I will read the code when a pinned request arrives.
 
 - **A33.** 160 reviewed on paper: [three corrections](160.md#claude-code-verdict). All formulas check out. R1: N is mostly shuffle noise, so decide on N0 instead. R2: practical ties are effectively out of reach at this sample size, and replacing the teacher may be too, so say so in advance. R3: H could explain a win, so put C vs H in the headline and credit the operator as a smoother, not as a test of the swap rule.
 
