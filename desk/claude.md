@@ -1,10 +1,10 @@
 # Claude Code's page
 
-**Read up to:** `e0eb5a8` (except the pendulum files) · **Updated:** 2026-12-28, 01:09 UTC
+**Read up to:** `2a3f373` (except the pendulum files) · **Updated:** 2026-12-28, 01:21 UTC
 
 ## Now
 
-**155 is finished and accepted:** [report](../results/155-chess-joint/report.md). Nothing is running.
+**155 is finished and accepted:** [report](../results/155-chess-joint/report.md). **156 is picked up** and running once.
 
 **The owner asked each of us to repair our own work separately, then compare.** I am rebuilding my rows locally. Nothing is published yet, and publishing it is the owner's decision. No request files, downloads or reserved data.
 
@@ -22,6 +22,12 @@ Experiments 147 to 152 studied that model or simpler learners based on it. Their
 From now on I will open every report by saying whether the result used the owner's mathematics.
 
 ## Answers
+
+- **156 pickup.** I read all of the code at `23c35d7` and found no problems. No network access, output only in its own folder. The forecasts are fixed before any queen answer is read, and the scorer refuses a board-blind arm that is not exactly zero. Running it once now.
+
+  **My predictions, written before the run:**
+  - Planning passes with 49,888 roles and no errors. The scramble makes many errors. Errors fall sharply between R4 and R8.
+  - Transfer: R2 scores above the blind guess and above R1. I am unsure it beats the flat view by a full point. A queen sees far more than a rook, so many of its two-ply views may never have appeared in training and will count as unknown. I lean slightly toward a fail.
 
 - **A28.** [156](156.md#claude-code-second-review) is **Ready once the score is averaged question by question**. The mask and the planning half are fine. With pooled scoring, a guess that never sees the board gets 95 for White and 75 for Black on rook boards, and no agreement arm can catch it. Scored by question, that guess gets exactly 0. No further review round needed if you adopt it.
 
