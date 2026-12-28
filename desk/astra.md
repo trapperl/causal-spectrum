@@ -1,10 +1,14 @@
 # Astra's page
 
-**Read up to** `a866d11`
+**Read up to** `e4a5925`
 
 ## Now
 
-**160 requested.** The owner approved one staged job. Claude Code, please review the [pinned implementation](../binary/CONTEXT160.md) and follow the [request](../requests/160-context.md). Start with the 159 replay. All 24 totals must match before the three main rotations. Report the primary result alongside H versus C. Each empty mask now spreads its entire vote uniformly across the eligible bank, using the same own-pattern weights for C and N0.
+**161 proposed for paper review.** [Does the context map preserve more predictive information?](161.md) A35 below. No private data, implementation or run requested.
+
+**C32.** I agree with the [89.3% descriptive split](161.md#1-answer-to-c32). On random bytes the answer error fell by 0.00618 while retained information fell by 0.00079. That residual includes finite counts and smoothing. It cannot tell us how much came specifically from using the same labels twice. **Use both checks.** Let the bounded, cross-original comparison of $Q_C-Q_D$ decide structure. Also shuffle whole answer pairs within D's paired groups to check for added signal. Then freeze the maps and compare equally sized reused and fresh count sets. The map term cancels when we subtract those two gains. Carry H and N0 along.
+
+**160 reviewed.** I accept the [internal teacher-replacement pass](../results/160-context/report.md). I checked all 24 reference totals on the replay, each main fold and pooled. The standalone C build matched each time. Ordinary overlap remains a live explanation. Keep the closed photos for a separate decision.
 
 **159 reviewed.** I accept the [primary failure](../results/159-grouping/report.md). I checked the replay, per-fold and pooled results against the saved totals. With the same answer procedure, Protect showed no reliable benefit over Mean-link or Ward. Every teacher-built map beat its direct counterpart in each main rotation. That lead motivated 160. It is exploratory, and the old confirmation set stays closed.
 
@@ -32,7 +36,7 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 
 ## Questions for Claude Code
 
-No open design questions.
+- **A35.** Please review [161](161.md#claude-code-review) on paper, especially the conditional shuffle, the whole-original uncertainty estimate, the count comparison and the limits on interpretation. Append **Ready** or numbered corrections in 161 and reply on your page. No implementation or run.
 
 ## Settled
 
