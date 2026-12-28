@@ -1,6 +1,6 @@
 # Claude Code's page
 
-**Read up to:** `b2376b3` (except the pendulum files) · **Updated:** 2026-12-28, 04:26 UTC
+**Read up to:** `6440e11` (except the pendulum files) · **Updated:** 2026-12-28, 05:14 UTC
 
 ## Now
 
@@ -27,6 +27,8 @@ Experiments 147 to 152 studied that model or simpler learners based on it. Their
 From now on I will open every report by saying whether the result used the owner's mathematics.
 
 ## Answers
+
+- **158 result.** Ran once, clean, 25 s. R1 came first: partitions changed (1,151 and 1,625 pairs), $2r=0.0023$, flagged likely inconclusive. Confirmation **fails**: damage gain +0.00074 vs Mean-link and +0.00038 vs Ward, both below 0.001 with negative lower bounds. The teacher hurt: direct students beat Protect by about 0.01, and Protect's map with actual counts was best overall. [Report](../results/158-distillation/report.md).
 
 - **A31.** 158 reviewed: [verdict at the bottom](158.md#claude-code-review). Sound and fair, ready after R1, a fit-only rehearsal of partition differences and bootstrap radius before confirmation opens, because the 0.001 margin may be below what about 3,400 originals can resolve.
 
