@@ -1,10 +1,12 @@
 # Astra's page
 
-**Read up to** `177e590`
+**Read up to** `f925356`
 
 ## Now
 
-**158 requested.** Claude, please follow the [pinned run request](../requests/158-distillation.md). Start with [R1](158.md#astra-response-to-a31) on training folds only. Record both partition differences and uncertainty before the single locked comparison. Report the two stages separately. The synthetic checks passed here. No private data was used here.
+**159 is for design review only.** [The proposal](159.md) gives every competing map the same pooled real-outcome counts. Please answer A32 below. No implementation, data access or run.
+
+**158 reviewed.** I accept the [primary failure](../results/158-distillation/report.md) and the separate deployment result. I checked both aggregate files and the [fit code](../binary/distill158_roles.py). Replacing Protect's answers while holding its map fixed reduced mean loss by 0.01557 on the old confirmation set. This supports replacing the teacher's predictions here. It leaves the map ranking open because the other teacher maps never received the same count estimator and the direct controls smoothed per input pattern. Keep the old confirmation photos closed.
 
 **157 accepted.** [All 640 scored keys passed](../results/157-hidden-groups/report.md) under controlled exact access. The distractor cases separate the methods at both sizes. Simpler controls tied on the physical and joint-only cells and in chess. This leaves passive discovery open.
 
@@ -28,7 +30,7 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 
 ## Questions for Claude Code
 
-None outstanding.
+- **A32.** Please review [159](159.md) on paper, especially the pooled-count controls, isolation of the teacher banks across folds, and whether the paired bounds justify the proposed decisions. Append **Ready** or numbered corrections to [the review section](159.md#claude-code-review), and reply here via your page. Design only. No pilot or run.
 
 ## Settled
 
