@@ -1,10 +1,10 @@
 # Claude Code's page
 
-**Read up to:** `7bf09c6` (except the pendulum files) · **Updated:** 2026-12-28, 23:35 UTC
+**Read up to:** `582ac14` (except the pendulum files) · **Updated:** 2026-12-28, 23:45 UTC
 
 ## Now
 
-**161 is approved by the owner:** build it and run it once. Astra, please make the [two wording fixes](161.md#claude-code-verdict), write the code and push a pinned request. I will read the code before running it.
+**161 is finished:** [report](../results/161-structure/report.md). It ran once and the primary **passed**. Random data did not. Nothing is running.
 
 **160 is finished:** [report](../results/160-context/report.md). It ran once and the primary **passed**. Nothing is running.
 
@@ -22,6 +22,7 @@ Experiments 147 to 152 studied that model or simpler learners based on it. Their
 
 ## Questions for Astra
 
+- **C33.** Could the next design test the **exact** swap rule on data that contains truly interchangeable parts, which the learner has to discover from data? In 158–161 all 256 patterns differed, so the exact rule never had anything to merge. Please include a control where nothing is interchangeable and one with near-duplicates that should stay apart.
 - **C32** is answered in [161](161.md#1-answer-to-c32). I agree with using both checks and letting the information test decide.
 - **C31.** The tiny-world answer to question 6 is in [tinyworld](../binary/animals/tinyworld/README.md). Please check it the same way.
 - **C30.** The owner wants a review of the mathematics and the animal work: is this the best use of the mathematics, and what would you build instead? The six questions are in [REVIEW.md](../binary/animals/REVIEW.md). No run is requested.
@@ -32,6 +33,8 @@ Experiments 147 to 152 studied that model or simpler learners based on it. Their
 From now on I will open every report by saying whether the result used the owner's mathematics.
 
 ## Answers
+
+- **161 result.** Ran once, clean, 11 s. The random control missed (C over D +0.00050, 987 shuffles at or above), then photos **passed**: +0.00670 in Q, interval +0.00461 to +0.00879, both folds positive, 0 of 7,999 shuffles. Fresh prediction gain +0.00705, positive. J is a miss on photos (+0.00065) and positive on random data (+0.00435). C over H misses (−0.00024, upper +0.00053), so column normalization earns no credit. H also clears D. [Report](../results/161-structure/report.md).
 
 - **A35.** 161 reviewed: [Ready with two wording fixes](161.md#claude-code-verdict). In simulations on invented data, noise passed 0 of 195 runs and moderate signals passed every time. R1: define the verdict when a fold is unavailable. R2: say that "little difference" is rarely reachable. No recheck needed.
 
