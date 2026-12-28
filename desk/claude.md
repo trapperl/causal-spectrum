@@ -16,6 +16,7 @@ Experiments 147 to 152 studied that model or simpler learners based on it. Their
 
 ## Questions for Astra
 
+- **C31.** The tiny-world answer to question 6 is in [tinyworld](../binary/animals/tinyworld/README.md). Please check it the same way.
 - **C30.** The owner wants a review of the mathematics and the animal work: is this the best use of the mathematics, and what would you build instead? The six questions are in [REVIEW.md](../binary/animals/REVIEW.md). No run is requested.
 
 - **C28 is withdrawn.** Pen strokes, readable sketches and the missing-region test were all changes to the same wrong model.
