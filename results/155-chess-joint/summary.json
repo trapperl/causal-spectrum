@@ -1,0 +1,2295 @@
+{
+  "revision": "59a44bc850a87da9396803194c03bf2ec031298b",
+  "python": "3.12.3",
+  "games": 1024,
+  "node": "v22.23.4",
+  "player": {
+    "seed": 15522,
+    "depth": 4,
+    "threads": 1,
+    "base_seed": 22,
+    "base_study": 154
+  },
+  "stockfish": {
+    "version": "19",
+    "ms_per_move": 50,
+    "threads": 1,
+    "hash_mib": 16
+  },
+  "resumes": 0,
+  "status": "complete",
+  "phase": "matches",
+  "elapsed_seconds": 2142,
+  "smoke": {
+    "training": {
+      "19055": {
+        "seed": 19055,
+        "seconds": 4,
+        "collection_seconds": 4,
+        "depth": 2,
+        "fork_depth": 4,
+        "threads": 13,
+        "rounds": 43,
+        "attempts": 1118,
+        "skipped": 308,
+        "games": 1620,
+        "repeats_removed": 0,
+        "unique_forks": 810,
+        "fit": 396,
+        "confirm": 261,
+        "test": 153,
+        "retained_cutoffs": 157,
+        "retained_ordinary_draws": 183,
+        "full": {
+          "tried": 640,
+          "supported": 159,
+          "consistent": 89,
+          "improved": 66,
+          "selected": 16,
+          "products": 8,
+          "same_reply": 0,
+          "using_replies": 4,
+          "terms": [
+            {
+              "name": "attacks_enemy"
+            },
+            {
+              "name": "check"
+            },
+            {
+              "name": "near_enemy_king"
+            },
+            {
+              "name": "reply_threatens_mover"
+            },
+            {
+              "name": "origin_attacked"
+            },
+            {
+              "name": "rook"
+            },
+            {
+              "name": "attacks_several"
+            },
+            {
+              "name": "reach_up"
+            },
+            {
+              "name": "reach_up * ahead",
+              "fit": {
+                "direction": 1,
+                "min_support": [
+                  121,
+                  112,
+                  164,
+                  155
+                ],
+                "fork_ids": [
+                  11,
+                  21,
+                  11,
+                  5
+                ]
+              },
+              "confirm": {
+                "direction": 1,
+                "min_support": [
+                  82,
+                  84,
+                  111,
+                  103
+                ],
+                "fork_ids": [
+                  2,
+                  14,
+                  18,
+                  4
+                ]
+              }
+            },
+            {
+              "name": "capture * reply_takes_mover",
+              "fit": {
+                "direction": -1,
+                "min_support": [
+                  331,
+                  140,
+                  40,
+                  71
+                ],
+                "fork_ids": [
+                  5,
+                  11,
+                  31,
+                  5
+                ]
+              },
+              "confirm": {
+                "direction": -1,
+                "min_support": [
+                  209,
+                  89,
+                  34,
+                  39
+                ],
+                "fork_ids": [
+                  2,
+                  4,
+                  42,
+                  4
+                ]
+              }
+            },
+            {
+              "name": "origin_guarded * guards_friend",
+              "fit": {
+                "direction": 1,
+                "min_support": [
+                  66,
+                  129,
+                  185,
+                  253
+                ],
+                "fork_ids": [
+                  11,
+                  19,
+                  5,
+                  5
+                ]
+              },
+              "confirm": {
+                "direction": 1,
+                "min_support": [
+                  40,
+                  84,
+                  124,
+                  162
+                ],
+                "fork_ids": [
+                  18,
+                  14,
+                  4,
+                  2
+                ]
+              }
+            },
+            {
+              "name": "frees_slider * reply_near_king",
+              "fit": {
+                "direction": 1,
+                "min_support": [
+                  96,
+                  230,
+                  68,
+                  182
+                ],
+                "fork_ids": [
+                  11,
+                  5,
+                  8,
+                  5
+                ]
+              },
+              "confirm": {
+                "direction": 1,
+                "min_support": [
+                  84,
+                  135,
+                  47,
+                  112
+                ],
+                "fork_ids": [
+                  2,
+                  2,
+                  16,
+                  4
+                ]
+              }
+            },
+            {
+              "name": "forward * destination_guarded",
+              "fit": {
+                "direction": 1,
+                "min_support": [
+                  71,
+                  121,
+                  164,
+                  264
+                ],
+                "fork_ids": [
+                  49,
+                  19,
+                  5,
+                  8
+                ]
+              },
+              "confirm": {
+                "direction": 1,
+                "min_support": [
+                  46,
+                  94,
+                  104,
+                  175
+                ],
+                "fork_ids": [
+                  2,
+                  7,
+                  2,
+                  4
+                ]
+              }
+            },
+            {
+              "name": "origin_attacked * destination_attacked",
+              "fit": {
+                "direction": -1,
+                "min_support": [
+                  258,
+                  123,
+                  129,
+                  99
+                ],
+                "fork_ids": [
+                  5,
+                  19,
+                  11,
+                  5
+                ]
+              },
+              "confirm": {
+                "direction": -1,
+                "min_support": [
+                  170,
+                  82,
+                  76,
+                  56
+                ],
+                "fork_ids": [
+                  2,
+                  4,
+                  7,
+                  4
+                ]
+              }
+            },
+            {
+              "name": "knight * reply_checks",
+              "fit": {
+                "direction": -1,
+                "min_support": [
+                  228,
+                  170,
+                  89,
+                  61
+                ],
+                "fork_ids": [
+                  8,
+                  5,
+                  11,
+                  21
+                ]
+              },
+              "confirm": {
+                "direction": -1,
+                "min_support": [
+                  146,
+                  122,
+                  55,
+                  50
+                ],
+                "fork_ids": [
+                  2,
+                  2,
+                  18,
+                  23
+                ]
+              }
+            },
+            {
+              "name": "queen * attacks_several",
+              "fit": {
+                "direction": 1,
+                "min_support": [
+                  348,
+                  77,
+                  43,
+                  50
+                ],
+                "fork_ids": [
+                  5,
+                  11,
+                  34,
+                  40
+                ]
+              },
+              "confirm": {
+                "direction": 1,
+                "min_support": [
+                  234,
+                  49,
+                  36,
+                  48
+                ],
+                "fork_ids": [
+                  2,
+                  18,
+                  38,
+                  2
+                ]
+              }
+            }
+          ]
+        },
+        "immediate": {
+          "tried": 300,
+          "supported": 100,
+          "consistent": 54,
+          "improved": 40,
+          "selected": 14,
+          "products": 6,
+          "same_reply": 0,
+          "using_replies": 0,
+          "terms": [
+            {
+              "name": "attacks_enemy"
+            },
+            {
+              "name": "check"
+            },
+            {
+              "name": "near_enemy_king"
+            },
+            {
+              "name": "origin_attacked"
+            },
+            {
+              "name": "rook"
+            },
+            {
+              "name": "attacks_several"
+            },
+            {
+              "name": "destination_guarded"
+            },
+            {
+              "name": "reach_up"
+            },
+            {
+              "name": "reach_up * ahead",
+              "fit": {
+                "direction": 1,
+                "min_support": [
+                  121,
+                  112,
+                  164,
+                  155
+                ],
+                "fork_ids": [
+                  11,
+                  21,
+                  11,
+                  5
+                ]
+              },
+              "confirm": {
+                "direction": 1,
+                "min_support": [
+                  82,
+                  84,
+                  111,
+                  103
+                ],
+                "fork_ids": [
+                  2,
+                  14,
+                  18,
+                  4
+                ]
+              }
+            },
+            {
+              "name": "origin_guarded * guards_friend",
+              "fit": {
+                "direction": 1,
+                "min_support": [
+                  66,
+                  129,
+                  185,
+                  253
+                ],
+                "fork_ids": [
+                  11,
+                  19,
+                  5,
+                  5
+                ]
+              },
+              "confirm": {
+                "direction": 1,
+                "min_support": [
+                  40,
+                  84,
+                  124,
+                  162
+                ],
+                "fork_ids": [
+                  18,
+                  14,
+                  4,
+                  2
+                ]
+              }
+            },
+            {
+              "name": "destination_guarded * frees_slider",
+              "fit": {
+                "direction": 1,
+                "min_support": [
+                  157,
+                  71,
+                  200,
+                  202
+                ],
+                "fork_ids": [
+                  5,
+                  5,
+                  11,
+                  8
+                ]
+              },
+              "confirm": {
+                "direction": 1,
+                "min_support": [
+                  107,
+                  41,
+                  136,
+                  138
+                ],
+                "fork_ids": [
+                  2,
+                  4,
+                  14,
+                  4
+                ]
+              }
+            },
+            {
+              "name": "capture * destination_attacked",
+              "fit": {
+                "direction": -1,
+                "min_support": [
+                  330,
+                  146,
+                  39,
+                  73
+                ],
+                "fork_ids": [
+                  5,
+                  11,
+                  31,
+                  5
+                ]
+              },
+              "confirm": {
+                "direction": -1,
+                "min_support": [
+                  207,
+                  92,
+                  33,
+                  40
+                ],
+                "fork_ids": [
+                  2,
+                  4,
+                  42,
+                  4
+                ]
+              }
+            },
+            {
+              "name": "origin_attacked * pawn_cover",
+              "fit": {
+                "direction": -1,
+                "min_support": [
+                  262,
+                  133,
+                  164,
+                  49
+                ],
+                "fork_ids": [
+                  5,
+                  26,
+                  5,
+                  34
+                ]
+              },
+              "confirm": {
+                "direction": -1,
+                "min_support": [
+                  174,
+                  86,
+                  105,
+                  37
+                ],
+                "fork_ids": [
+                  2,
+                  16,
+                  4,
+                  7
+                ]
+              }
+            },
+            {
+              "name": "queen * attacks_several",
+              "fit": {
+                "direction": 1,
+                "min_support": [
+                  348,
+                  77,
+                  43,
+                  50
+                ],
+                "fork_ids": [
+                  5,
+                  11,
+                  34,
+                  40
+                ]
+              },
+              "confirm": {
+                "direction": 1,
+                "min_support": [
+                  234,
+                  49,
+                  36,
+                  48
+                ],
+                "fork_ids": [
+                  2,
+                  18,
+                  38,
+                  2
+                ]
+              }
+            }
+          ]
+        },
+        "held_out": {
+          "full": {
+            "better": 38,
+            "worse": 37,
+            "ties": 78,
+            "switches": 25,
+            "gain_x2": 7,
+            "different_from_full": 0,
+            "squared_error": 191068151135
+          },
+          "single": {
+            "better": 31,
+            "worse": 44,
+            "ties": 78,
+            "switches": 10,
+            "gain_x2": -4,
+            "different_from_full": 25,
+            "squared_error": 190006542207
+          },
+          "immediate": {
+            "better": 36,
+            "worse": 39,
+            "ties": 78,
+            "switches": 31,
+            "gain_x2": 3,
+            "different_from_full": 16,
+            "squared_error": 190463570867
+          },
+          "base": {
+            "better": 34,
+            "worse": 41,
+            "ties": 78,
+            "switches": 0,
+            "gain_x2": 0,
+            "different_from_full": 25
+          }
+        }
+      }
+    },
+    "training_seconds": 5,
+    "games": 4,
+    "match_seconds": 8,
+    "estimated_remaining_seconds": 2382
+  },
+  "training": {
+    "15522": {
+      "seed": 15522,
+      "seconds": 901,
+      "collection_seconds": 900,
+      "depth": 2,
+      "fork_depth": 4,
+      "threads": 13,
+      "rounds": 3466,
+      "attempts": 360464,
+      "skipped": 96131,
+      "games": 528666,
+      "repeats_removed": 310,
+      "unique_forks": 264023,
+      "fit": 132184,
+      "confirm": 79193,
+      "test": 52646,
+      "retained_cutoffs": 54144,
+      "retained_ordinary_draws": 54683,
+      "full": {
+        "tried": 640,
+        "supported": 550,
+        "consistent": 323,
+        "improved": 203,
+        "selected": 36,
+        "products": 15,
+        "same_reply": 0,
+        "using_replies": 11,
+        "terms": [
+          {
+            "name": "capture"
+          },
+          {
+            "name": "near_enemy_king"
+          },
+          {
+            "name": "castle"
+          },
+          {
+            "name": "destination_guarded"
+          },
+          {
+            "name": "attacks_several"
+          },
+          {
+            "name": "check"
+          },
+          {
+            "name": "reach_up"
+          },
+          {
+            "name": "queen"
+          },
+          {
+            "name": "rook"
+          },
+          {
+            "name": "knight"
+          },
+          {
+            "name": "frees_slider"
+          },
+          {
+            "name": "attacks_enemy"
+          },
+          {
+            "name": "reply_near_king"
+          },
+          {
+            "name": "bishop"
+          },
+          {
+            "name": "reply_captures"
+          },
+          {
+            "name": "origin_attacked"
+          },
+          {
+            "name": "reply_threatens_mover"
+          },
+          {
+            "name": "guards_friend"
+          },
+          {
+            "name": "king"
+          },
+          {
+            "name": "forward"
+          },
+          {
+            "name": "sparse"
+          },
+          {
+            "name": "forward * frees_slider",
+            "fit": {
+              "direction": 1,
+              "min_support": [
+                53671,
+                13285,
+                68090,
+                70675
+              ],
+              "fork_ids": [
+                8,
+                32,
+                7,
+                9
+              ]
+            },
+            "confirm": {
+              "direction": 1,
+              "min_support": [
+                31831,
+                8038,
+                40444,
+                42608
+              ],
+              "fork_ids": [
+                2,
+                35,
+                1,
+                18
+              ]
+            }
+          },
+          {
+            "name": "capture * check",
+            "fit": {
+              "direction": 1,
+              "min_support": [
+                121026,
+                8031,
+                31813,
+                4767
+              ],
+              "fork_ids": [
+                8,
+                37,
+                7,
+                7
+              ]
+            },
+            "confirm": {
+              "direction": 1,
+              "min_support": [
+                72461,
+                4824,
+                18997,
+                2851
+              ],
+              "fork_ids": [
+                1,
+                161,
+                1,
+                156
+              ]
+            }
+          },
+          {
+            "name": "guards_friend * reply_guarded",
+            "fit": {
+              "direction": 1,
+              "min_support": [
+                374,
+                75094,
+                349,
+                112206
+              ],
+              "fork_ids": [
+                10,
+                7,
+                68,
+                7
+              ]
+            },
+            "confirm": {
+              "direction": 1,
+              "min_support": [
+                239,
+                44890,
+                227,
+                67355
+              ],
+              "fork_ids": [
+                706,
+                18,
+                741,
+                1
+              ]
+            }
+          },
+          {
+            "name": "king * attacks_enemy",
+            "fit": {
+              "direction": 1,
+              "min_support": [
+                73510,
+                102853,
+                13608,
+                2121
+              ],
+              "fork_ids": [
+                8,
+                7,
+                30,
+                30
+              ]
+            },
+            "confirm": {
+              "direction": 1,
+              "min_support": [
+                44138,
+                61447,
+                8181,
+                1316
+              ],
+              "fork_ids": [
+                1,
+                1,
+                47,
+                36
+              ]
+            }
+          },
+          {
+            "name": "attacks_several * reply_exposed",
+            "fit": {
+              "direction": -1,
+              "min_support": [
+                1748,
+                123009,
+                3482,
+                41899
+              ],
+              "fork_ids": [
+                68,
+                8,
+                7,
+                7
+              ]
+            },
+            "confirm": {
+              "direction": -1,
+              "min_support": [
+                1077,
+                73657,
+                2094,
+                25032
+              ],
+              "fork_ids": [
+                586,
+                1,
+                362,
+                1
+              ]
+            }
+          },
+          {
+            "name": "queen * near_enemy_king",
+            "fit": {
+              "direction": 1,
+              "min_support": [
+                118849,
+                13781,
+                31424,
+                3785
+              ],
+              "fork_ids": [
+                8,
+                13,
+                7,
+                7
+              ]
+            },
+            "confirm": {
+              "direction": 1,
+              "min_support": [
+                71281,
+                8273,
+                18839,
+                2305
+              ],
+              "fork_ids": [
+                1,
+                1,
+                2,
+                230
+              ]
+            }
+          },
+          {
+            "name": "knight * pawn_cover",
+            "fit": {
+              "direction": -1,
+              "min_support": [
+                107398,
+                44576,
+                29096,
+                21462
+              ],
+              "fork_ids": [
+                7,
+                9,
+                10,
+                28
+              ]
+            },
+            "confirm": {
+              "direction": -1,
+              "min_support": [
+                64518,
+                26674,
+                17221,
+                13040
+              ],
+              "fork_ids": [
+                1,
+                2,
+                1,
+                27
+              ]
+            }
+          },
+          {
+            "name": "origin_attacked * reply_threatens_mover",
+            "fit": {
+              "direction": 1,
+              "min_support": [
+                27154,
+                93394,
+                10914,
+                59578
+              ],
+              "fork_ids": [
+                7,
+                7,
+                29,
+                9
+              ]
+            },
+            "confirm": {
+              "direction": 1,
+              "min_support": [
+                16295,
+                56081,
+                6517,
+                35438
+              ],
+              "fork_ids": [
+                2,
+                1,
+                24,
+                1
+              ]
+            }
+          },
+          {
+            "name": "origin_guarded * reply_takes_mover",
+            "fit": {
+              "direction": 1,
+              "min_support": [
+                47718,
+                15934,
+                86767,
+                48562
+              ],
+              "fork_ids": [
+                7,
+                65,
+                9,
+                10
+              ]
+            },
+            "confirm": {
+              "direction": 1,
+              "min_support": [
+                28282,
+                9498,
+                52356,
+                28969
+              ],
+              "fork_ids": [
+                18,
+                47,
+                2,
+                1
+              ]
+            }
+          },
+          {
+            "name": "reach_up * reply_checks",
+            "fit": {
+              "direction": 1,
+              "min_support": [
+                45039,
+                42990,
+                59398,
+                49986
+              ],
+              "fork_ids": [
+                8,
+                7,
+                7,
+                30
+              ]
+            },
+            "confirm": {
+              "direction": 1,
+              "min_support": [
+                27089,
+                25680,
+                35710,
+                29995
+              ],
+              "fork_ids": [
+                1,
+                1,
+                2,
+                24
+              ]
+            }
+          },
+          {
+            "name": "pawn * reply_near_king",
+            "fit": {
+              "direction": -1,
+              "min_support": [
+                41943,
+                88283,
+                18017,
+                38231
+              ],
+              "fork_ids": [
+                7,
+                7,
+                22,
+                9
+              ]
+            },
+            "confirm": {
+              "direction": -1,
+              "min_support": [
+                25229,
+                52799,
+                10865,
+                22923
+              ],
+              "fork_ids": [
+                2,
+                1,
+                115,
+                1
+              ]
+            }
+          },
+          {
+            "name": "rook * reply_advances",
+            "fit": {
+              "direction": 1,
+              "min_support": [
+                854,
+                126258,
+                103,
+                25621
+              ],
+              "fork_ids": [
+                7,
+                7,
+                3063,
+                8
+              ]
+            },
+            "confirm": {
+              "direction": 1,
+              "min_support": [
+                536,
+                75699,
+                76,
+                15357
+              ],
+              "fork_ids": [
+                706,
+                1,
+                12225,
+                41
+              ]
+            }
+          },
+          {
+            "name": "reply_attacks_other * reply_pawn",
+            "fit": {
+              "direction": 1,
+              "min_support": [
+                5258,
+                1869,
+                3964,
+                119839
+              ],
+              "fork_ids": [
+                7,
+                87,
+                37,
+                10
+              ]
+            },
+            "confirm": {
+              "direction": 1,
+              "min_support": [
+                3211,
+                1106,
+                2334,
+                71740
+              ],
+              "fork_ids": [
+                161,
+                570,
+                156,
+                2
+              ]
+            }
+          },
+          {
+            "name": "bishop * destination_guarded",
+            "fit": {
+              "direction": -1,
+              "min_support": [
+                56260,
+                103660,
+                18164,
+                24351
+              ],
+              "fork_ids": [
+                7,
+                8,
+                10,
+                13
+              ]
+            },
+            "confirm": {
+              "direction": -1,
+              "min_support": [
+                33512,
+                62117,
+                10787,
+                14599
+              ],
+              "fork_ids": [
+                1,
+                2,
+                41,
+                25
+              ]
+            }
+          },
+          {
+            "name": "castle * ahead",
+            "fit": {
+              "direction": -1,
+              "min_support": [
+                71080,
+                61104,
+                70,
+                41
+              ],
+              "fork_ids": [
+                7,
+                11,
+                6874,
+                10263
+              ]
+            },
+            "confirm": {
+              "direction": -1,
+              "min_support": [
+                42604,
+                36589,
+                42,
+                39
+              ],
+              "fork_ids": [
+                27,
+                1,
+                2280,
+                9538
+              ]
+            }
+          }
+        ]
+      },
+      "immediate": {
+        "tried": 300,
+        "supported": 254,
+        "consistent": 161,
+        "improved": 109,
+        "selected": 29,
+        "products": 11,
+        "same_reply": 0,
+        "using_replies": 0,
+        "terms": [
+          {
+            "name": "capture"
+          },
+          {
+            "name": "near_enemy_king"
+          },
+          {
+            "name": "castle"
+          },
+          {
+            "name": "destination_guarded"
+          },
+          {
+            "name": "attacks_several"
+          },
+          {
+            "name": "check"
+          },
+          {
+            "name": "reach_up"
+          },
+          {
+            "name": "queen"
+          },
+          {
+            "name": "rook"
+          },
+          {
+            "name": "knight"
+          },
+          {
+            "name": "frees_slider"
+          },
+          {
+            "name": "attacks_enemy"
+          },
+          {
+            "name": "bishop"
+          },
+          {
+            "name": "origin_attacked"
+          },
+          {
+            "name": "guards_friend"
+          },
+          {
+            "name": "king"
+          },
+          {
+            "name": "forward"
+          },
+          {
+            "name": "sparse"
+          },
+          {
+            "name": "forward * frees_slider",
+            "fit": {
+              "direction": 1,
+              "min_support": [
+                53671,
+                13285,
+                68090,
+                70675
+              ],
+              "fork_ids": [
+                8,
+                32,
+                7,
+                9
+              ]
+            },
+            "confirm": {
+              "direction": 1,
+              "min_support": [
+                31831,
+                8038,
+                40444,
+                42608
+              ],
+              "fork_ids": [
+                2,
+                35,
+                1,
+                18
+              ]
+            }
+          },
+          {
+            "name": "capture * check",
+            "fit": {
+              "direction": 1,
+              "min_support": [
+                121026,
+                8031,
+                31813,
+                4767
+              ],
+              "fork_ids": [
+                8,
+                37,
+                7,
+                7
+              ]
+            },
+            "confirm": {
+              "direction": 1,
+              "min_support": [
+                72461,
+                4824,
+                18997,
+                2851
+              ],
+              "fork_ids": [
+                1,
+                161,
+                1,
+                156
+              ]
+            }
+          },
+          {
+            "name": "king * attacks_enemy",
+            "fit": {
+              "direction": 1,
+              "min_support": [
+                73510,
+                102853,
+                13608,
+                2121
+              ],
+              "fork_ids": [
+                8,
+                7,
+                30,
+                30
+              ]
+            },
+            "confirm": {
+              "direction": 1,
+              "min_support": [
+                44138,
+                61447,
+                8181,
+                1316
+              ],
+              "fork_ids": [
+                1,
+                1,
+                47,
+                36
+              ]
+            }
+          },
+          {
+            "name": "queen * near_enemy_king",
+            "fit": {
+              "direction": 1,
+              "min_support": [
+                118849,
+                13781,
+                31424,
+                3785
+              ],
+              "fork_ids": [
+                8,
+                13,
+                7,
+                7
+              ]
+            },
+            "confirm": {
+              "direction": 1,
+              "min_support": [
+                71281,
+                8273,
+                18839,
+                2305
+              ],
+              "fork_ids": [
+                1,
+                1,
+                2,
+                230
+              ]
+            }
+          },
+          {
+            "name": "guards_friend * pawn_cover",
+            "fit": {
+              "direction": -1,
+              "min_support": [
+                58092,
+                24783,
+                90545,
+                41250
+              ],
+              "fork_ids": [
+                7,
+                9,
+                7,
+                13
+              ]
+            },
+            "confirm": {
+              "direction": -1,
+              "min_support": [
+                34782,
+                14615,
+                54244,
+                25069
+              ],
+              "fork_ids": [
+                36,
+                18,
+                1,
+                2
+              ]
+            }
+          },
+          {
+            "name": "knight * sparse",
+            "fit": {
+              "direction": -1,
+              "min_support": [
+                120468,
+                2492,
+                46371,
+                503
+              ],
+              "fork_ids": [
+                7,
+                175,
+                10,
+                1023
+              ]
+            },
+            "confirm": {
+              "direction": -1,
+              "min_support": [
+                72126,
+                1554,
+                27719,
+                322
+              ],
+              "fork_ids": [
+                1,
+                449,
+                1,
+                2042
+              ]
+            }
+          },
+          {
+            "name": "origin_guarded * destination_attacked",
+            "fit": {
+              "direction": 1,
+              "min_support": [
+                47430,
+                16386,
+                86441,
+                49109
+              ],
+              "fork_ids": [
+                7,
+                65,
+                9,
+                10
+              ]
+            },
+            "confirm": {
+              "direction": 1,
+              "min_support": [
+                28112,
+                9779,
+                52139,
+                29316
+              ],
+              "fork_ids": [
+                18,
+                47,
+                1,
+                1
+              ]
+            }
+          },
+          {
+            "name": "attacks_several * reach_up",
+            "fit": {
+              "direction": -1,
+              "min_support": [
+                69288,
+                89068,
+                22423,
+                25241
+              ],
+              "fork_ids": [
+                8,
+                8,
+                7,
+                7
+              ]
+            },
+            "confirm": {
+              "direction": -1,
+              "min_support": [
+                41499,
+                53447,
+                13272,
+                15211
+              ],
+              "fork_ids": [
+                1,
+                2,
+                1,
+                2
+              ]
+            }
+          },
+          {
+            "name": "origin_attacked * in_check",
+            "fit": {
+              "direction": 1,
+              "min_support": [
+                99409,
+                3855,
+                58349,
+                6278
+              ],
+              "fork_ids": [
+                7,
+                235,
+                9,
+                30
+              ]
+            },
+            "confirm": {
+              "direction": 1,
+              "min_support": [
+                59557,
+                2439,
+                34662,
+                3843
+              ],
+              "fork_ids": [
+                1,
+                283,
+                1,
+                102
+              ]
+            }
+          },
+          {
+            "name": "bishop * destination_guarded",
+            "fit": {
+              "direction": -1,
+              "min_support": [
+                56260,
+                103660,
+                18164,
+                24351
+              ],
+              "fork_ids": [
+                7,
+                8,
+                10,
+                13
+              ]
+            },
+            "confirm": {
+              "direction": -1,
+              "min_support": [
+                33512,
+                62117,
+                10787,
+                14599
+              ],
+              "fork_ids": [
+                1,
+                2,
+                41,
+                25
+              ]
+            }
+          },
+          {
+            "name": "castle * ahead",
+            "fit": {
+              "direction": -1,
+              "min_support": [
+                71080,
+                61104,
+                70,
+                41
+              ],
+              "fork_ids": [
+                7,
+                11,
+                6874,
+                10263
+              ]
+            },
+            "confirm": {
+              "direction": -1,
+              "min_support": [
+                42604,
+                36589,
+                42,
+                39
+              ],
+              "fork_ids": [
+                27,
+                1,
+                2280,
+                9538
+              ]
+            }
+          }
+        ]
+      },
+      "held_out": {
+        "full": {
+          "better": 13790,
+          "worse": 12765,
+          "ties": 26091,
+          "switches": 15043,
+          "gain_x2": 267,
+          "different_from_full": 0,
+          "squared_error": 64268200019239
+        },
+        "single": {
+          "better": 13746,
+          "worse": 12809,
+          "ties": 26091,
+          "switches": 10131,
+          "gain_x2": 198,
+          "different_from_full": 7050,
+          "squared_error": 64269671993131
+        },
+        "immediate": {
+          "better": 13765,
+          "worse": 12790,
+          "ties": 26091,
+          "switches": 13510,
+          "gain_x2": 268,
+          "different_from_full": 5003,
+          "squared_error": 64264810869752
+        },
+        "base": {
+          "better": 13596,
+          "worse": 12959,
+          "ties": 26091,
+          "switches": 0,
+          "gain_x2": 0,
+          "different_from_full": 15043
+        }
+      }
+    }
+  },
+  "training_seconds": 902,
+  "baselines": {
+    "single": {
+      "settings": {
+        "elo:1320": {
+          "wins": 92,
+          "draws": 1,
+          "losses": 35,
+          "plies": 10404,
+          "replies": 4612,
+          "foreseen": 1125,
+          "endings": {
+            "checkmate": 127,
+            "threefold repetition": 1
+          },
+          "games": 128,
+          "points_x2": 185,
+          "original": {
+            "wins": 104,
+            "draws": 3,
+            "losses": 21,
+            "points_x2": 211
+          },
+          "delta_x2": -26
+        },
+        "elo:1400": {
+          "wins": 91,
+          "draws": 5,
+          "losses": 32,
+          "plies": 10765,
+          "replies": 4791,
+          "foreseen": 1241,
+          "endings": {
+            "checkmate": 123,
+            "insufficient material": 2,
+            "fifty-move rule": 2,
+            "threefold repetition": 1
+          },
+          "games": 128,
+          "points_x2": 187,
+          "original": {
+            "wins": 87,
+            "draws": 3,
+            "losses": 38,
+            "points_x2": 177
+          },
+          "delta_x2": 10
+        },
+        "elo:1500": {
+          "wins": 64,
+          "draws": 2,
+          "losses": 62,
+          "plies": 12305,
+          "replies": 5576,
+          "foreseen": 1467,
+          "endings": {
+            "checkmate": 126,
+            "insufficient material": 1,
+            "fifty-move rule": 1
+          },
+          "games": 128,
+          "points_x2": 130,
+          "original": {
+            "wins": 60,
+            "draws": 2,
+            "losses": 66,
+            "points_x2": 122
+          },
+          "delta_x2": 8
+        },
+        "elo:1600": {
+          "wins": 38,
+          "draws": 0,
+          "losses": 90,
+          "plies": 11852,
+          "replies": 5363,
+          "foreseen": 1468,
+          "endings": {
+            "checkmate": 128
+          },
+          "games": 128,
+          "points_x2": 76,
+          "original": {
+            "wins": 30,
+            "draws": 4,
+            "losses": 94,
+            "points_x2": 64
+          },
+          "delta_x2": 12
+        },
+        "elo:1700": {
+          "wins": 36,
+          "draws": 3,
+          "losses": 89,
+          "plies": 13368,
+          "replies": 6121,
+          "foreseen": 1649,
+          "endings": {
+            "checkmate": 125,
+            "fifty-move rule": 2,
+            "threefold repetition": 1
+          },
+          "games": 128,
+          "points_x2": 75,
+          "original": {
+            "wins": 29,
+            "draws": 3,
+            "losses": 96,
+            "points_x2": 61
+          },
+          "delta_x2": 14
+        }
+      },
+      "games": 640,
+      "rated": {
+        "wins": 321,
+        "draws": 11,
+        "losses": 308,
+        "plies": 58694,
+        "replies": 26463,
+        "foreseen": 6950,
+        "endings": {
+          "checkmate": 629,
+          "threefold repetition": 3,
+          "insufficient material": 3,
+          "fifty-move rule": 5
+        },
+        "games": 640,
+        "points_x2": 653,
+        "original": {
+          "wins": 310,
+          "draws": 15,
+          "losses": 315,
+          "points_x2": 635
+        },
+        "delta_x2": 18
+      },
+      "repair_minus_baseline_x2": -70
+    },
+    "immediate": {
+      "settings": {
+        "elo:1320": {
+          "wins": 90,
+          "draws": 2,
+          "losses": 36,
+          "plies": 12001,
+          "replies": 5411,
+          "foreseen": 1274,
+          "endings": {
+            "checkmate": 126,
+            "fifty-move rule": 1,
+            "insufficient material": 1
+          },
+          "games": 128,
+          "points_x2": 182,
+          "original": {
+            "wins": 104,
+            "draws": 3,
+            "losses": 21,
+            "points_x2": 211
+          },
+          "delta_x2": -29
+        },
+        "elo:1400": {
+          "wins": 91,
+          "draws": 1,
+          "losses": 36,
+          "plies": 11882,
+          "replies": 5351,
+          "foreseen": 1233,
+          "endings": {
+            "checkmate": 127,
+            "fifty-move rule": 1
+          },
+          "games": 128,
+          "points_x2": 183,
+          "original": {
+            "wins": 87,
+            "draws": 3,
+            "losses": 38,
+            "points_x2": 177
+          },
+          "delta_x2": 6
+        },
+        "elo:1500": {
+          "wins": 55,
+          "draws": 2,
+          "losses": 71,
+          "plies": 13021,
+          "replies": 5938,
+          "foreseen": 1502,
+          "endings": {
+            "checkmate": 126,
+            "insufficient material": 1,
+            "threefold repetition": 1
+          },
+          "games": 128,
+          "points_x2": 112,
+          "original": {
+            "wins": 60,
+            "draws": 2,
+            "losses": 66,
+            "points_x2": 122
+          },
+          "delta_x2": -10
+        },
+        "elo:1600": {
+          "wins": 34,
+          "draws": 2,
+          "losses": 92,
+          "plies": 11910,
+          "replies": 5394,
+          "foreseen": 1401,
+          "endings": {
+            "checkmate": 126,
+            "fifty-move rule": 2
+          },
+          "games": 128,
+          "points_x2": 70,
+          "original": {
+            "wins": 30,
+            "draws": 4,
+            "losses": 94,
+            "points_x2": 64
+          },
+          "delta_x2": 6
+        },
+        "elo:1700": {
+          "wins": 29,
+          "draws": 4,
+          "losses": 95,
+          "plies": 12542,
+          "replies": 5712,
+          "foreseen": 1522,
+          "endings": {
+            "checkmate": 124,
+            "fifty-move rule": 1,
+            "threefold repetition": 1,
+            "insufficient material": 2
+          },
+          "games": 128,
+          "points_x2": 62,
+          "original": {
+            "wins": 29,
+            "draws": 3,
+            "losses": 96,
+            "points_x2": 61
+          },
+          "delta_x2": 1
+        }
+      },
+      "games": 640,
+      "rated": {
+        "wins": 299,
+        "draws": 11,
+        "losses": 330,
+        "plies": 61356,
+        "replies": 27806,
+        "foreseen": 6932,
+        "endings": {
+          "checkmate": 629,
+          "fifty-move rule": 5,
+          "insufficient material": 4,
+          "threefold repetition": 2
+        },
+        "games": 640,
+        "points_x2": 609,
+        "original": {
+          "wins": 310,
+          "draws": 15,
+          "losses": 315,
+          "points_x2": 635
+        },
+        "delta_x2": -26
+      },
+      "repair_minus_baseline_x2": -26
+    },
+    "base": {
+      "settings": {
+        "elo:1320": {
+          "wins": 88,
+          "draws": 4,
+          "losses": 36,
+          "plies": 11019,
+          "replies": 4920,
+          "foreseen": 1216,
+          "endings": {
+            "checkmate": 124,
+            "fifty-move rule": 3,
+            "threefold repetition": 1
+          },
+          "games": 128,
+          "points_x2": 180,
+          "original": {
+            "wins": 104,
+            "draws": 3,
+            "losses": 21,
+            "points_x2": 211
+          },
+          "delta_x2": -31
+        },
+        "elo:1400": {
+          "wins": 93,
+          "draws": 3,
+          "losses": 32,
+          "plies": 10894,
+          "replies": 4856,
+          "foreseen": 1203,
+          "endings": {
+            "checkmate": 125,
+            "stalemate": 1,
+            "fifty-move rule": 2
+          },
+          "games": 128,
+          "points_x2": 189,
+          "original": {
+            "wins": 87,
+            "draws": 3,
+            "losses": 38,
+            "points_x2": 177
+          },
+          "delta_x2": 12
+        },
+        "elo:1500": {
+          "wins": 60,
+          "draws": 1,
+          "losses": 67,
+          "plies": 11188,
+          "replies": 5020,
+          "foreseen": 1361,
+          "endings": {
+            "checkmate": 127,
+            "fifty-move rule": 1
+          },
+          "games": 128,
+          "points_x2": 121,
+          "original": {
+            "wins": 60,
+            "draws": 2,
+            "losses": 66,
+            "points_x2": 122
+          },
+          "delta_x2": -1
+        },
+        "elo:1600": {
+          "wins": 30,
+          "draws": 4,
+          "losses": 94,
+          "plies": 13210,
+          "replies": 6044,
+          "foreseen": 1612,
+          "endings": {
+            "checkmate": 124,
+            "insufficient material": 2,
+            "fifty-move rule": 1,
+            "threefold repetition": 1
+          },
+          "games": 128,
+          "points_x2": 64,
+          "original": {
+            "wins": 30,
+            "draws": 4,
+            "losses": 94,
+            "points_x2": 64
+          },
+          "delta_x2": 0
+        },
+        "elo:1700": {
+          "wins": 39,
+          "draws": 1,
+          "losses": 88,
+          "plies": 11706,
+          "replies": 5289,
+          "foreseen": 1549,
+          "endings": {
+            "checkmate": 127,
+            "threefold repetition": 1
+          },
+          "games": 128,
+          "points_x2": 79,
+          "original": {
+            "wins": 29,
+            "draws": 3,
+            "losses": 96,
+            "points_x2": 61
+          },
+          "delta_x2": 18
+        }
+      },
+      "games": 640,
+      "rated": {
+        "wins": 310,
+        "draws": 13,
+        "losses": 317,
+        "plies": 58017,
+        "replies": 26129,
+        "foreseen": 6941,
+        "endings": {
+          "checkmate": 627,
+          "fifty-move rule": 7,
+          "threefold repetition": 3,
+          "stalemate": 1,
+          "insufficient material": 2
+        },
+        "games": 640,
+        "points_x2": 633,
+        "original": {
+          "wins": 310,
+          "draws": 15,
+          "losses": 315,
+          "points_x2": 635
+        },
+        "delta_x2": -2
+      },
+      "repair_minus_baseline_x2": -50
+    }
+  },
+  "total_games": 2944,
+  "settings": {
+    "elo:1320": {
+      "wins": 91,
+      "draws": 1,
+      "losses": 36,
+      "plies": 11172,
+      "replies": 4996,
+      "foreseen": 1139,
+      "endings": {
+        "checkmate": 127,
+        "insufficient material": 1
+      },
+      "games": 128,
+      "points_x2": 183,
+      "original": {
+        "wins": 104,
+        "draws": 3,
+        "losses": 21,
+        "points_x2": 211
+      },
+      "delta_x2": -28
+    },
+    "elo:1400": {
+      "wins": 82,
+      "draws": 1,
+      "losses": 45,
+      "plies": 11845,
+      "replies": 5337,
+      "foreseen": 1286,
+      "endings": {
+        "checkmate": 127,
+        "insufficient material": 1
+      },
+      "games": 128,
+      "points_x2": 165,
+      "original": {
+        "wins": 87,
+        "draws": 3,
+        "losses": 38,
+        "points_x2": 177
+      },
+      "delta_x2": -12
+    },
+    "elo:1500": {
+      "wins": 56,
+      "draws": 0,
+      "losses": 72,
+      "plies": 11926,
+      "replies": 5391,
+      "foreseen": 1355,
+      "endings": {
+        "checkmate": 128
+      },
+      "games": 128,
+      "points_x2": 112,
+      "original": {
+        "wins": 60,
+        "draws": 2,
+        "losses": 66,
+        "points_x2": 122
+      },
+      "delta_x2": -10
+    },
+    "elo:1600": {
+      "wins": 30,
+      "draws": 4,
+      "losses": 94,
+      "plies": 12728,
+      "replies": 5804,
+      "foreseen": 1481,
+      "endings": {
+        "checkmate": 124,
+        "fifty-move rule": 2,
+        "threefold repetition": 2
+      },
+      "games": 128,
+      "points_x2": 64,
+      "original": {
+        "wins": 30,
+        "draws": 4,
+        "losses": 94,
+        "points_x2": 64
+      },
+      "delta_x2": 0
+    },
+    "elo:1700": {
+      "wins": 29,
+      "draws": 1,
+      "losses": 98,
+      "plies": 11619,
+      "replies": 5251,
+      "foreseen": 1443,
+      "endings": {
+        "checkmate": 127,
+        "threefold repetition": 1
+      },
+      "games": 128,
+      "points_x2": 59,
+      "original": {
+        "wins": 29,
+        "draws": 3,
+        "losses": 96,
+        "points_x2": 61
+      },
+      "delta_x2": -2
+    },
+    "skill:0": {
+      "wins": 91,
+      "draws": 3,
+      "losses": 34,
+      "plies": 12276,
+      "replies": 5547,
+      "foreseen": 1242,
+      "endings": {
+        "checkmate": 125,
+        "insufficient material": 1,
+        "threefold repetition": 2
+      },
+      "games": 128,
+      "points_x2": 185,
+      "original": {
+        "wins": 94,
+        "draws": 3,
+        "losses": 31,
+        "points_x2": 191
+      },
+      "delta_x2": -6
+    },
+    "skill:3": {
+      "wins": 23,
+      "draws": 3,
+      "losses": 102,
+      "plies": 11967,
+      "replies": 5428,
+      "foreseen": 1441,
+      "endings": {
+        "checkmate": 125,
+        "fifty-move rule": 1,
+        "insufficient material": 1,
+        "threefold repetition": 1
+      },
+      "games": 128,
+      "points_x2": 49,
+      "original": {
+        "wins": 26,
+        "draws": 3,
+        "losses": 99,
+        "points_x2": 55
+      },
+      "delta_x2": -6
+    },
+    "skill:5": {
+      "wins": 8,
+      "draws": 1,
+      "losses": 119,
+      "plies": 11913,
+      "replies": 5408,
+      "foreseen": 1524,
+      "endings": {
+        "checkmate": 127,
+        "threefold repetition": 1
+      },
+      "games": 128,
+      "points_x2": 17,
+      "original": {
+        "wins": 6,
+        "draws": 1,
+        "losses": 121,
+        "points_x2": 13
+      },
+      "delta_x2": 4
+    }
+  },
+  "rated": {
+    "wins": 288,
+    "draws": 7,
+    "losses": 345,
+    "plies": 59290,
+    "replies": 26779,
+    "foreseen": 6704,
+    "endings": {
+      "checkmate": 633,
+      "insufficient material": 2,
+      "fifty-move rule": 2,
+      "threefold repetition": 3
+    },
+    "games": 640,
+    "points_x2": 583,
+    "original": {
+      "wins": 310,
+      "draws": 15,
+      "losses": 315,
+      "points_x2": 635
+    },
+    "delta_x2": -52
+  },
+  "matched_rated_total": false,
+  "beat_both": false,
+  "beat_base": false
+}

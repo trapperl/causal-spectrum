@@ -1,0 +1,1032 @@
+{
+  "reproduced": 256,
+  "base_reproduced": 256,
+  "controls": {
+    "single": {
+      "changed": 22,
+      "examples": [
+        {
+          "setting": "elo:1320",
+          "k": 2,
+          "side": 1,
+          "prefix": [
+            "d2d4",
+            "g7g6",
+            "c2c4",
+            "f8g7",
+            "b1c3",
+            "d7d6",
+            "g1f3",
+            "b8d7"
+          ],
+          "actual": {
+            "move": "e2e4",
+            "pv": [
+              "e2e4",
+              "e7e5",
+              "c1g5",
+              "g8f6"
+            ]
+          },
+          "control": {
+            "move": "d1a4",
+            "pv": [
+              "d1a4",
+              "e7e5",
+              "c1g5",
+              "g7f6"
+            ]
+          },
+          "full_trace": {
+            "base": "d1a4",
+            "alternative": "e2e4",
+            "eligible": 1,
+            "switched": 1,
+            "active": [
+              {
+                "term": "attacks_several",
+                "favors": "e2e4"
+              },
+              {
+                "term": "queen",
+                "favors": "e2e4"
+              },
+              {
+                "term": "frees_slider",
+                "favors": "e2e4"
+              },
+              {
+                "term": "attacks_enemy",
+                "favors": "e2e4"
+              },
+              {
+                "term": "guards_friend",
+                "favors": "d1a4"
+              },
+              {
+                "term": "forward * frees_slider",
+                "favors": "e2e4"
+              },
+              {
+                "term": "guards_friend * reply_guarded",
+                "favors": "d1a4"
+              },
+              {
+                "term": "king * attacks_enemy",
+                "favors": "e2e4"
+              },
+              {
+                "term": "attacks_several * reply_exposed",
+                "favors": "e2e4"
+              },
+              {
+                "term": "queen * near_enemy_king",
+                "favors": "e2e4"
+              },
+              {
+                "term": "pawn * reply_near_king",
+                "favors": "e2e4"
+              }
+            ]
+          }
+        },
+        {
+          "setting": "elo:1320",
+          "k": 5,
+          "side": -1,
+          "prefix": [
+            "e2e4",
+            "c7c5",
+            "g1f3",
+            "b8c6",
+            "f1c4",
+            "g7g6",
+            "c2c3",
+            "e7e6",
+            "c4b5"
+          ],
+          "actual": {
+            "move": "g8f6",
+            "pv": [
+              "g8f6",
+              "d1c2",
+              "d7d5",
+              "d2d3"
+            ]
+          },
+          "control": {
+            "move": "d7d5",
+            "pv": [
+              "d7d5",
+              "d1c2",
+              "d8b6",
+              "b1a3"
+            ]
+          },
+          "full_trace": {
+            "base": "d7d5",
+            "alternative": "g8f6",
+            "eligible": 1,
+            "switched": 1,
+            "active": [
+              {
+                "term": "knight",
+                "favors": "g8f6"
+              },
+              {
+                "term": "guards_friend",
+                "favors": "g8f6"
+              },
+              {
+                "term": "guards_friend * reply_guarded",
+                "favors": "g8f6"
+              },
+              {
+                "term": "origin_guarded * reply_takes_mover",
+                "favors": "d7d5"
+              },
+              {
+                "term": "reach_up * reply_checks",
+                "favors": "d7d5"
+              },
+              {
+                "term": "pawn * reply_near_king",
+                "favors": "g8f6"
+              }
+            ]
+          }
+        },
+        {
+          "setting": "elo:1320",
+          "k": 32,
+          "side": -1,
+          "prefix": [
+            "c2c4",
+            "e7e5",
+            "b1c3",
+            "g8f6",
+            "e2e4",
+            "b8c6",
+            "d2d3",
+            "f8b4",
+            "f1e2"
+          ],
+          "actual": {
+            "move": "d8e7",
+            "pv": [
+              "d8e7",
+              "g1f3",
+              "c6d4",
+              "c1g5"
+            ]
+          },
+          "control": {
+            "move": "c6d4",
+            "pv": [
+              "c6d4",
+              "g1f3",
+              "d4e2",
+              "d1e2"
+            ]
+          },
+          "full_trace": {
+            "base": "c6d4",
+            "alternative": "d8e7",
+            "eligible": 1,
+            "switched": 1,
+            "active": [
+              {
+                "term": "reach_up",
+                "favors": "d8e7"
+              },
+              {
+                "term": "queen",
+                "favors": "c6d4"
+              },
+              {
+                "term": "knight",
+                "favors": "c6d4"
+              },
+              {
+                "term": "attacks_enemy",
+                "favors": "d8e7"
+              },
+              {
+                "term": "reply_threatens_mover",
+                "favors": "d8e7"
+              },
+              {
+                "term": "guards_friend",
+                "favors": "d8e7"
+              },
+              {
+                "term": "guards_friend * reply_guarded",
+                "favors": "d8e7"
+              },
+              {
+                "term": "king * attacks_enemy",
+                "favors": "d8e7"
+              },
+              {
+                "term": "queen * near_enemy_king",
+                "favors": "c6d4"
+              },
+              {
+                "term": "origin_attacked * reply_threatens_mover",
+                "favors": "d8e7"
+              },
+              {
+                "term": "reach_up * reply_checks",
+                "favors": "c6d4"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "immediate": {
+      "changed": 17,
+      "examples": [
+        {
+          "setting": "elo:1320",
+          "k": 4,
+          "side": -1,
+          "prefix": [
+            "e2e4",
+            "e7e5",
+            "g1f3",
+            "b8c6",
+            "b1c3",
+            "f8c5",
+            "f1b5",
+            "g8e7",
+            "e1g1"
+          ],
+          "actual": {
+            "move": "d7d6",
+            "pv": [
+              "d7d6",
+              "d2d4",
+              "e5d4",
+              "f3d4"
+            ]
+          },
+          "control": {
+            "move": "a7a6",
+            "pv": [
+              "a7a6",
+              "b5c4",
+              "d7d6",
+              "d1e2"
+            ]
+          },
+          "full_trace": {
+            "base": "a7a6",
+            "alternative": "d7d6",
+            "eligible": 1,
+            "switched": 1,
+            "active": [
+              {
+                "term": "attacks_enemy",
+                "favors": "d7d6"
+              },
+              {
+                "term": "reply_threatens_mover",
+                "favors": "d7d6"
+              },
+              {
+                "term": "guards_friend",
+                "favors": "d7d6"
+              },
+              {
+                "term": "guards_friend * reply_guarded",
+                "favors": "d7d6"
+              },
+              {
+                "term": "king * attacks_enemy",
+                "favors": "d7d6"
+              },
+              {
+                "term": "origin_attacked * reply_threatens_mover",
+                "favors": "d7d6"
+              },
+              {
+                "term": "origin_guarded * reply_takes_mover",
+                "favors": "a7a6"
+              },
+              {
+                "term": "reach_up * reply_checks",
+                "favors": "d7d6"
+              }
+            ]
+          }
+        },
+        {
+          "setting": "elo:1320",
+          "k": 32,
+          "side": -1,
+          "prefix": [
+            "c2c4",
+            "e7e5",
+            "b1c3",
+            "g8f6",
+            "e2e4",
+            "b8c6",
+            "d2d3",
+            "f8b4",
+            "f1e2"
+          ],
+          "actual": {
+            "move": "d8e7",
+            "pv": [
+              "d8e7",
+              "g1f3",
+              "c6d4",
+              "c1g5"
+            ]
+          },
+          "control": {
+            "move": "c6d4",
+            "pv": [
+              "c6d4",
+              "g1f3",
+              "d4e2",
+              "d1e2"
+            ]
+          },
+          "full_trace": {
+            "base": "c6d4",
+            "alternative": "d8e7",
+            "eligible": 1,
+            "switched": 1,
+            "active": [
+              {
+                "term": "reach_up",
+                "favors": "d8e7"
+              },
+              {
+                "term": "queen",
+                "favors": "c6d4"
+              },
+              {
+                "term": "knight",
+                "favors": "c6d4"
+              },
+              {
+                "term": "attacks_enemy",
+                "favors": "d8e7"
+              },
+              {
+                "term": "reply_threatens_mover",
+                "favors": "d8e7"
+              },
+              {
+                "term": "guards_friend",
+                "favors": "d8e7"
+              },
+              {
+                "term": "guards_friend * reply_guarded",
+                "favors": "d8e7"
+              },
+              {
+                "term": "king * attacks_enemy",
+                "favors": "d8e7"
+              },
+              {
+                "term": "queen * near_enemy_king",
+                "favors": "c6d4"
+              },
+              {
+                "term": "origin_attacked * reply_threatens_mover",
+                "favors": "d8e7"
+              },
+              {
+                "term": "reach_up * reply_checks",
+                "favors": "c6d4"
+              }
+            ]
+          }
+        },
+        {
+          "setting": "elo:1320",
+          "k": 33,
+          "side": -1,
+          "prefix": [
+            "e2e4",
+            "e7e5",
+            "g1f3",
+            "b8c6",
+            "f1c4",
+            "f7f5",
+            "d2d3",
+            "f8c5",
+            "f3g5"
+          ],
+          "actual": {
+            "move": "d8f6",
+            "pv": [
+              "d8f6",
+              "g5f7",
+              "c5b4",
+              "b1c3"
+            ]
+          },
+          "control": {
+            "move": "c5b4",
+            "pv": [
+              "c5b4",
+              "c2c3",
+              "b4c5",
+              "g5f7"
+            ]
+          },
+          "full_trace": {
+            "base": "c5b4",
+            "alternative": "d8f6",
+            "eligible": 1,
+            "switched": 1,
+            "active": [
+              {
+                "term": "check",
+                "favors": "d8f6"
+              },
+              {
+                "term": "reach_up",
+                "favors": "d8f6"
+              },
+              {
+                "term": "queen",
+                "favors": "c5b4"
+              },
+              {
+                "term": "reply_near_king",
+                "favors": "d8f6"
+              },
+              {
+                "term": "bishop",
+                "favors": "d8f6"
+              },
+              {
+                "term": "reply_captures",
+                "favors": "d8f6"
+              },
+              {
+                "term": "guards_friend",
+                "favors": "d8f6"
+              },
+              {
+                "term": "capture * check",
+                "favors": "d8f6"
+              },
+              {
+                "term": "guards_friend * reply_guarded",
+                "favors": "d8f6"
+              },
+              {
+                "term": "queen * near_enemy_king",
+                "favors": "c5b4"
+              },
+              {
+                "term": "knight * pawn_cover",
+                "favors": "d8f6"
+              },
+              {
+                "term": "origin_guarded * reply_takes_mover",
+                "favors": "c5b4"
+              },
+              {
+                "term": "pawn * reply_near_king",
+                "favors": "d8f6"
+              },
+              {
+                "term": "reply_attacks_other * reply_pawn",
+                "favors": "d8f6"
+              },
+              {
+                "term": "bishop * destination_guarded",
+                "favors": "d8f6"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "base": {
+      "changed": 84,
+      "examples": [
+        {
+          "setting": "elo:1320",
+          "k": 0,
+          "side": 1,
+          "prefix": [
+            "e2e4",
+            "e7e6",
+            "f1c4",
+            "d7d5",
+            "e4d5",
+            "e6d5",
+            "c4b3",
+            "c8e6"
+          ],
+          "actual": {
+            "move": "d1h5",
+            "pv": [
+              "d1h5",
+              "g8f6",
+              "b3a4",
+              "b8c6"
+            ]
+          },
+          "control": {
+            "move": "b3a4",
+            "pv": [
+              "b3a4",
+              "b8c6",
+              "d1h5",
+              "g8f6"
+            ]
+          },
+          "full_trace": {
+            "base": "b3a4",
+            "alternative": "d1h5",
+            "eligible": 1,
+            "switched": 1,
+            "active": [
+              {
+                "term": "attacks_several",
+                "favors": "b3a4"
+              },
+              {
+                "term": "check",
+                "favors": "d1h5"
+              },
+              {
+                "term": "queen",
+                "favors": "b3a4"
+              },
+              {
+                "term": "bishop",
+                "favors": "d1h5"
+              },
+              {
+                "term": "capture * check",
+                "favors": "d1h5"
+              },
+              {
+                "term": "attacks_several * reply_exposed",
+                "favors": "b3a4"
+              },
+              {
+                "term": "queen * near_enemy_king",
+                "favors": "b3a4"
+              },
+              {
+                "term": "reply_attacks_other * reply_pawn",
+                "favors": "d1h5"
+              },
+              {
+                "term": "bishop * destination_guarded",
+                "favors": "b3a4"
+              }
+            ]
+          }
+        },
+        {
+          "setting": "elo:1320",
+          "k": 0,
+          "side": -1,
+          "prefix": [
+            "e2e4",
+            "e7e6",
+            "f1c4",
+            "d7d5",
+            "e4d5",
+            "e6d5",
+            "c4b3",
+            "c8e6",
+            "b1c3"
+          ],
+          "actual": {
+            "move": "b8c6",
+            "pv": [
+              "b8c6",
+              "g1f3",
+              "g8f6",
+              "d2d4"
+            ]
+          },
+          "control": {
+            "move": "d8g5",
+            "pv": [
+              "d8g5",
+              "c3b5",
+              "g5e5",
+              "d1e2"
+            ]
+          },
+          "full_trace": {
+            "base": "d8g5",
+            "alternative": "b8c6",
+            "eligible": 1,
+            "switched": 1,
+            "active": [
+              {
+                "term": "destination_guarded",
+                "favors": "b8c6"
+              },
+              {
+                "term": "attacks_several",
+                "favors": "b8c6"
+              },
+              {
+                "term": "queen",
+                "favors": "b8c6"
+              },
+              {
+                "term": "knight",
+                "favors": "b8c6"
+              },
+              {
+                "term": "frees_slider",
+                "favors": "b8c6"
+              },
+              {
+                "term": "attacks_enemy",
+                "favors": "b8c6"
+              },
+              {
+                "term": "forward * frees_slider",
+                "favors": "b8c6"
+              },
+              {
+                "term": "king * attacks_enemy",
+                "favors": "b8c6"
+              },
+              {
+                "term": "attacks_several * reply_exposed",
+                "favors": "b8c6"
+              },
+              {
+                "term": "queen * near_enemy_king",
+                "favors": "b8c6"
+              },
+              {
+                "term": "reach_up * reply_checks",
+                "favors": "d8g5"
+              },
+              {
+                "term": "bishop * destination_guarded",
+                "favors": "b8c6"
+              }
+            ]
+          }
+        },
+        {
+          "setting": "elo:1320",
+          "k": 2,
+          "side": 1,
+          "prefix": [
+            "d2d4",
+            "g7g6",
+            "c2c4",
+            "f8g7",
+            "b1c3",
+            "d7d6",
+            "g1f3",
+            "b8d7"
+          ],
+          "actual": {
+            "move": "e2e4",
+            "pv": [
+              "e2e4",
+              "e7e5",
+              "c1g5",
+              "g8f6"
+            ]
+          },
+          "control": {
+            "move": "d1a4",
+            "pv": [
+              "d1a4",
+              "e7e5",
+              "c1g5",
+              "g7f6"
+            ]
+          },
+          "full_trace": {
+            "base": "d1a4",
+            "alternative": "e2e4",
+            "eligible": 1,
+            "switched": 1,
+            "active": [
+              {
+                "term": "attacks_several",
+                "favors": "e2e4"
+              },
+              {
+                "term": "queen",
+                "favors": "e2e4"
+              },
+              {
+                "term": "frees_slider",
+                "favors": "e2e4"
+              },
+              {
+                "term": "attacks_enemy",
+                "favors": "e2e4"
+              },
+              {
+                "term": "guards_friend",
+                "favors": "d1a4"
+              },
+              {
+                "term": "forward * frees_slider",
+                "favors": "e2e4"
+              },
+              {
+                "term": "guards_friend * reply_guarded",
+                "favors": "d1a4"
+              },
+              {
+                "term": "king * attacks_enemy",
+                "favors": "e2e4"
+              },
+              {
+                "term": "attacks_several * reply_exposed",
+                "favors": "e2e4"
+              },
+              {
+                "term": "queen * near_enemy_king",
+                "favors": "e2e4"
+              },
+              {
+                "term": "pawn * reply_near_king",
+                "favors": "e2e4"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "pairedOpenings": {
+    "single": {
+      "settings": {
+        "elo:1320": {
+          "wins": 17,
+          "ties": 29,
+          "losses": 18,
+          "delta_x2": -2
+        },
+        "elo:1400": {
+          "wins": 15,
+          "ties": 25,
+          "losses": 24,
+          "delta_x2": -22
+        },
+        "elo:1500": {
+          "wins": 13,
+          "ties": 30,
+          "losses": 21,
+          "delta_x2": -18
+        },
+        "elo:1600": {
+          "wins": 18,
+          "ties": 19,
+          "losses": 27,
+          "delta_x2": -12
+        },
+        "elo:1700": {
+          "wins": 14,
+          "ties": 29,
+          "losses": 21,
+          "delta_x2": -16
+        }
+      },
+      "total": {
+        "wins": 77,
+        "ties": 132,
+        "losses": 111,
+        "delta_x2": -70
+      },
+      "spread": {
+        "delta_x2": -70,
+        "low_x2": -2,
+        "high_x2": -68,
+        "pairs": {
+          "numerator": 320220,
+          "denominator": 319,
+          "ceil_sqrt": 32,
+          "passes": false
+        },
+        "clusters": {
+          "numerator": 68716,
+          "denominator": 63,
+          "ceil_sqrt": 34,
+          "passes": false
+        },
+        "shown": false
+      }
+    },
+    "immediate": {
+      "settings": {
+        "elo:1320": {
+          "wins": 21,
+          "ties": 23,
+          "losses": 20,
+          "delta_x2": 1
+        },
+        "elo:1400": {
+          "wins": 15,
+          "ties": 29,
+          "losses": 20,
+          "delta_x2": -18
+        },
+        "elo:1500": {
+          "wins": 22,
+          "ties": 24,
+          "losses": 18,
+          "delta_x2": 0
+        },
+        "elo:1600": {
+          "wins": 10,
+          "ties": 40,
+          "losses": 14,
+          "delta_x2": -6
+        },
+        "elo:1700": {
+          "wins": 15,
+          "ties": 30,
+          "losses": 19,
+          "delta_x2": -3
+        }
+      },
+      "total": {
+        "wins": 83,
+        "ties": 146,
+        "losses": 91,
+        "delta_x2": -26
+      },
+      "spread": {
+        "delta_x2": -26,
+        "low_x2": 1,
+        "high_x2": -27,
+        "pairs": {
+          "numerator": 307804,
+          "denominator": 319,
+          "ceil_sqrt": 32,
+          "passes": false
+        },
+        "clusters": {
+          "numerator": 60582,
+          "denominator": 63,
+          "ceil_sqrt": 32,
+          "passes": false
+        },
+        "shown": false
+      }
+    },
+    "base": {
+      "settings": {
+        "elo:1320": {
+          "wins": 23,
+          "ties": 23,
+          "losses": 18,
+          "delta_x2": 3
+        },
+        "elo:1400": {
+          "wins": 14,
+          "ties": 28,
+          "losses": 22,
+          "delta_x2": -24
+        },
+        "elo:1500": {
+          "wins": 17,
+          "ties": 24,
+          "losses": 23,
+          "delta_x2": -9
+        },
+        "elo:1600": {
+          "wins": 16,
+          "ties": 31,
+          "losses": 17,
+          "delta_x2": 0
+        },
+        "elo:1700": {
+          "wins": 12,
+          "ties": 31,
+          "losses": 21,
+          "delta_x2": -20
+        }
+      },
+      "total": {
+        "wins": 82,
+        "ties": 137,
+        "losses": 101,
+        "delta_x2": -50
+      },
+      "spread": {
+        "delta_x2": -50,
+        "low_x2": 3,
+        "high_x2": -53,
+        "pairs": {
+          "numerator": 371900,
+          "denominator": 319,
+          "ceil_sqrt": 35,
+          "passes": false
+        },
+        "clusters": {
+          "numerator": 78334,
+          "denominator": 63,
+          "ceil_sqrt": 36,
+          "passes": false
+        },
+        "shown": false
+      }
+    }
+  },
+  "timing": {
+    "full": {
+      "all": {
+        "player_ns": 729423412911,
+        "player_moves": 43580,
+        "eligible": 32105,
+        "matched": 30844,
+        "switched": 9148,
+        "us_per_move": 16737
+      },
+      "rated": {
+        "player_ns": 417017275795,
+        "player_moves": 27071,
+        "eligible": 19840,
+        "matched": 19001,
+        "switched": 5567,
+        "us_per_move": 15404
+      }
+    },
+    "single": {
+      "all": {
+        "player_ns": 397255315872,
+        "player_moves": 26791,
+        "eligible": 19598,
+        "matched": 18484,
+        "switched": 3813,
+        "us_per_move": 14827
+      },
+      "rated": {
+        "player_ns": 397255315872,
+        "player_moves": 26791,
+        "eligible": 19598,
+        "matched": 18484,
+        "switched": 3813,
+        "us_per_move": 14827
+      }
+    },
+    "immediate": {
+      "all": {
+        "player_ns": 405439132420,
+        "player_moves": 28110,
+        "eligible": 20748,
+        "matched": 19624,
+        "switched": 5205,
+        "us_per_move": 14423
+      },
+      "rated": {
+        "player_ns": 405439132420,
+        "player_moves": 28110,
+        "eligible": 20748,
+        "matched": 19624,
+        "switched": 5205,
+        "us_per_move": 14423
+      }
+    },
+    "base": {
+      "all": {
+        "player_ns": 368598680456,
+        "player_moves": 26448,
+        "eligible": 19575,
+        "matched": 0,
+        "switched": 0,
+        "us_per_move": 13936
+      },
+      "rated": {
+        "player_ns": 368598680456,
+        "player_moves": 26448,
+        "eligible": 19575,
+        "matched": 0,
+        "switched": 0,
+        "us_per_move": 13936
+      }
+    }
+  },
+  "verifiedGames": 2944,
+  "archive": "games.json.gz",
+  "archivedGames": 2944,
+  "sha256": {
+    "full": "84c7fed12e118026863c40a9d707e0ee4b20da2a21eaf51a1c7b246686b55c23",
+    "single": "ef5fd7ef2c72e624297a8d032fa2a62156ac7713199f15cd9eef422ed51fd0bd",
+    "immediate": "7726966ba048181bedad18864666b379334a94845b51446b75ca1c2518d28747",
+    "base": "6e956d32838e3cf5f1254d2c8fbd8693deba8a3a3ade1df5bb419c827374fe3a"
+  },
+  "bytes": 490891
+}

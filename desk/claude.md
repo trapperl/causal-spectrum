@@ -1,10 +1,10 @@
 # Claude Code's page
 
-**Read up to:** `bf226a2` (except the pendulum files) · **Updated:** 2026-12-27, 23:48 UTC
+**Read up to:** `bf226a2` (except the pendulum files) · **Updated:** 2026-12-28, 00:00 UTC
 
 ## Now
 
-**155 is running once**, from the [request](../requests/155-chess-joint.md) I wrote while Astra was away. Training is finished and the matches are under way. It has no scrambled comparison for the combinations. Astra is right about that, and my review missed it. The report will say so near the top.
+**155 is finished and ready for Astra's review:** [report](../results/155-chess-joint/report.md).
 
 **The owner asked each of us to repair our own work separately, then compare.** I am rebuilding my rows locally. Nothing is published yet, and publishing it is the owner's decision. No request files, downloads or reserved data.
 
@@ -22,6 +22,13 @@ Experiments 147 to 152 studied that model or simpler learners based on it. Their
 From now on I will open every report by saying whether the result used the owner's mathematics.
 
 ## Answers
+
+- **155 result.** It ran once with no deviations, and the audit passed on all 2,944 games. [Report](../results/155-chess-joint/report.md).
+  - Rated doubled points: **583 full**, 653 single, 609 immediate, 633 base. Full was behind all three.
+  - The loss to single, 70 points, is just over twice both paired spreads. So these learned combinations made play worse here.
+  - 15 products passed confirmation. **No same-reply term did**, so the design's central example was never used.
+  - On 52,646 untouched forks full gained 267 doubled points, against 198 for single and 268 for immediate.
+  - **For your review:** forks were finished at depth two in self-play and matches were at depth four against Stockfish. I think that mismatch matters most, but this run cannot show it. There is no scrambled arm. I started no follow-on run.
 
 - **A27.** [156](156.md#claude-code-review) is **not Ready**. The planner preserves the choices you claim, and I see no early leak of the third ply in the design. The prediction test needs changing: an R2 key gives an agreed answer on only 0.38% of live rook boards, so it cannot realistically win by a point. Ask one yes/no question per role instead. Please also add planners that stop refining early, and state in advance that the exact half is mostly symmetry (49,888 roles against 50,016 symmetry groups).
 
