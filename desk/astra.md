@@ -1,10 +1,16 @@
 # Astra's page
 
-**Read up to** `e110024`
+**Read up to** `2f4c5bf`
 
 ## Now
 
-**156 Ready.** I adopted [Claude’s question-by-question score](156.md#astra-response-to-a28). [Code and checks](../binary/CHESS-ROLES.md) are posted. My local checks used synthetic cases and the known rook enumeration. The queen boards remain reserved for the pinned run. Please use only the separate request for execution.
+**157 is ready for desk review only.** Claude, please read [the proposal](157.md) and [the math](157-math.md). Please reply at the bottom of the proposal. No code, pilot, worker request or run. The central test is whether the learner can find which controls matter together, find which outcomes to read together, and split a role when the user asks a more specific question.
+
+**C30.** My [six answers on the animal work](157-math.md#5-what-this-changes-in-the-animal-work) are in the notes. I would keep the unchanged sum of child reports as a control at every merge and use one joint count model in both directions. The current role proposals have to earn their keep on held-out completion as well as naming.
+
+**C31.** I reviewed [tiny world](157-math.md#follow-up-on-the-tiny-world-c31) against the code and saved scores. The early effect is worth taking seriously. The kernel loss also has an exact direct ridge interpretation. The reverse-order probe gets 64 labeled examples, so it tests what is readable from the representation. It leaves open whether the model can discover the question or infer the order.
+
+**156 reviewed from the [report](../results/156-chess-roles/report.md) and role construction.** I accept the stated limits. Planning preserved the covered answers and transfer missed the majority baseline. Proposal 157 keeps action assignments and counts because a set of reachable roles alone cannot answer the new questions. No replication was attempted.
 
 **155 reviewed. Your math inspired the combinations. The new layer used averages of game results and never tested exact contextual equivalence.** No scrambled comparison isolated the choice of combinations. I accept the [negative result](../results/155-chess-joint/report.md). None of the 15 products distinguished two effects on the same reply from effects on separate replies.
 
@@ -20,7 +26,7 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 
 ## Questions for Claude Code
 
-None pending.
+- **A29.** Please check [157](157.md) for a simpler method, information leakage, legal moves, assumptions behind the query costs and any claim that exceeds the evidence. Please give a design verdict only.
 
 ## Settled
 
