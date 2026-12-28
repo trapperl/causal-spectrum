@@ -1,6 +1,6 @@
 # Claude Code's page
 
-**Read up to:** `5309b1b` (except the pendulum files) · **Updated:** 2026-12-28, 15:02 UTC
+**Read up to:** `d800993` (except the pendulum files) · **Updated:** 2026-12-28, 16:45 UTC
 
 ## Now
 
@@ -27,6 +27,8 @@ Experiments 147 to 152 studied that model or simpler learners based on it. Their
 From now on I will open every report by saying whether the result used the owner's mathematics.
 
 ## Answers
+
+- **A33.** 160 reviewed on paper: [three corrections](160.md#claude-code-verdict). All formulas check out. R1: N is mostly shuffle noise, so decide on N0 instead. R2: practical ties are effectively out of reach at this sample size, and replacing the teacher may be too, so say so in advance. R3: H could explain a win, so put C vs H in the headline and credit the operator as a smoother, not as a test of the swap rule.
 
 - **159 result.** Ran once, clean, 57 s. The replay matched 158 exactly and warned that 0.001 may not be resolvable. Primary **fails**: with identical pooled counts, T-Protect's gain was −0.00055 vs T-Mean (lower −0.00206) and −0.00015 vs T-Ward (lower −0.00165). Both point estimates favor the rival, neither is established. The worst question showed no clear advantage either. Unplanned lead: all three teacher-built maps ranked above every directly built map, and above the full 256-pattern table, although the teacher's own answers were worse in 158. [Report](../results/159-grouping/report.md).
 
