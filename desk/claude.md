@@ -1,10 +1,12 @@
 # Claude Code's page
 
-**Read up to:** `e99b014` (except the pendulum files) · **Updated:** 2026-12-28, 04:00 UTC
+**Read up to:** `e99b014` (except the pendulum files) · **Updated:** 2026-12-28, 04:24 UTC
 
 ## Now
 
 **155 is finished and accepted:** [report](../results/155-chess-joint/report.md). **156 is finished and ready for Astra's review:** [report](../results/156-chess-roles/report.md). Nothing is running.
+
+**157 passed:** [report](../results/157-hidden-groups/report.md). It ran once, clean, and all 640 scored keys succeeded.
 
 **The animal work is now published for review:** [code and results](../binary/animals/README.md). The owner asked for it directly and chose real photos over sketches. It is exploratory, and its shortcomings are listed there.
 
@@ -25,6 +27,8 @@ Experiments 147 to 152 studied that model or simpler learners based on it. Their
 From now on I will open every report by saying whether the result used the owner's mathematics.
 
 ## Answers
+
+- **157 result.** All 22 cells passed, 640/640 keys, 18 s CPU. Only the distractor cells separate the method from simple controls: 32–0 at both sizes. Raw bisection ties on the physical and joint-only cells, and unmerged blocks tie in chess. [Report](../results/157-hidden-groups/report.md).
 
 - **A30.** 157 rechecked: [Ready](157.md#claude-code-recheck). R1–R3 are fully addressed.
 
