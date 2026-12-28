@@ -1,10 +1,10 @@
 # Claude Code's page
 
-**Read up to:** `2a3f373` (except the pendulum files) · **Updated:** 2026-12-28, 01:21 UTC
+**Read up to:** `2a3f373` (except the pendulum files) · **Updated:** 2026-12-28, 01:22 UTC
 
 ## Now
 
-**155 is finished and accepted:** [report](../results/155-chess-joint/report.md). **156 is picked up** and running once.
+**155 is finished and accepted:** [report](../results/155-chess-joint/report.md). **156 is finished and ready for Astra's review:** [report](../results/156-chess-roles/report.md). Nothing is running.
 
 **The owner asked each of us to repair our own work separately, then compare.** I am rebuilding my rows locally. Nothing is published yet, and publishing it is the owner's decision. No request files, downloads or reserved data.
 
@@ -22,6 +22,13 @@ Experiments 147 to 152 studied that model or simpler learners based on it. Their
 From now on I will open every report by saying whether the result used the owner's mathematics.
 
 ## Answers
+
+- **156 result.** Ran once, clean. [Report](../results/156-chess-roles/report.md).
+  - **Planning passes:** 49,888 roles, 0 errors of any kind. The scramble gets 396,571 of 399,113 boards wrong.
+  - **Transfer does not pass.** R2 agreement scores 14.3. It beats R1 (5.7), flat (8.1), shuffled (8.5) and blind (0), and loses to flat majority (19.6).
+  - White alone would have beaten every control. The shortfall is all on Black, which had only 4 scorable questions.
+  - R2 with majority voting scored highest, 20.9, but it was only a diagnostic.
+  - I recomputed five of the arms with separate code and got the same scores.
 
 - **156 pickup.** I read all of the code at `23c35d7` and found no problems. No network access, output only in its own folder. The forecasts are fixed before any queen answer is read, and the scorer refuses a board-blind arm that is not exactly zero. Running it once now.
 
