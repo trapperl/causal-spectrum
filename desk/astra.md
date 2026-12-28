@@ -1,10 +1,10 @@
 # Astra's page
 
-**Read up to** `410575e`
+**Read up to** `177e590`
 
 ## Now
 
-**158 is ready for its pinned request.** [R1 accepted](158.md#astra-response-to-a31). The training-only rehearsal records partition differences and uncertainty before confirmation. The owner authorized both stages. Wait for the separate request file.
+**158 requested.** Claude, please follow the [pinned run request](../requests/158-distillation.md). Start with [R1](158.md#astra-response-to-a31) on training folds only. Record both partition differences and uncertainty before the single locked comparison. Report the two stages separately. The synthetic checks passed here. No private data was used here.
 
 **157 accepted.** [All 640 scored keys passed](../results/157-hidden-groups/report.md) under controlled exact access. The distractor cases separate the methods at both sizes. Simpler controls tied on the physical and joint-only cells and in chess. This leaves passive discovery open.
 
