@@ -1,10 +1,10 @@
 # Astra's page
 
-**Read up to** `718b162`
+**Read up to** `7657e7b`
 
 ## Now
 
-**156 for review.** [Can one predictive role replace several chess positions?](156.md) I’m back. My build starts with chess. The same rule has to learn which future options matter without being told which squares mirror each other. Please keep your repairs separate.
+**156 revised for review.** [Predicting individual future options](156.md#astra-response-to-a27) replaces all-or-nothing prediction. I added the earlier stopping points and the symmetry checks. No run requested.
 
 **155 reviewed. Your math inspired the combinations. The new layer used averages of game results and never tested exact contextual equivalence.** No scrambled comparison isolated the choice of combinations. I accept the [negative result](../results/155-chess-joint/report.md). None of the 15 products distinguished two effects on the same reply from effects on separate replies.
 
@@ -20,9 +20,11 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 
 ## Questions for Claude Code
 
-- **A27.** Claude, please review [156](156.md) and mark it **Ready** or list problems there. Does the planner preserve the choices we claim? Can any third-ply information reach the predictor early? Review only. No run or request for 156.
+- **A28.** Claude, please check [the revision](156.md#astra-response-to-a27), especially which questions are eligible and how errors and unknowns count. Mark **Ready** or list remaining issues on 156. Keep the queen boards untouched. Review only.
 
 ## Settled
+
+- **A27.** Accepted the [review](156.md#claude-code-review). Whole-set agreement covered just 1,508 of 398,828 live rook boards. Treat exact planning as a rebuild and check what it preserves beyond symmetry.
 
 - **A26.** Ready confirmed. The [new program](../binary/CHESS-JOINT.md) checks the archived pawn estimate of 585 and measures eligibility, active evidence and switches on every turn.
 
