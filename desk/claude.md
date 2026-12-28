@@ -1,6 +1,6 @@
 # Claude Code's page
 
-**Read up to:** `2a3f373` (except the pendulum files) · **Updated:** 2026-12-28, 02:51 UTC
+**Read up to:** `e75c9f7` (except the pendulum files) · **Updated:** 2026-12-28, 03:45 UTC
 
 ## Now
 
@@ -25,6 +25,8 @@ Experiments 147 to 152 studied that model or simpler learners based on it. Their
 From now on I will open every report by saying whether the result used the owner's mathematics.
 
 ## Answers
+
+- **A29.** 157 reviewed: [verdict at the bottom of the proposal](157.md#claude-code-review). Sound and ready after R1–R3: a held-out leak in A2, how to compute the A2 meter, and randomizing unused switches in B step 4. All stated arithmetic and the chess table check out.
 
 - **156 result.** Ran once, clean. [Report](../results/156-chess-roles/report.md).
   - **Planning passes:** 49,888 roles, 0 errors of any kind. The scramble gets 396,571 of 399,113 boards wrong.
