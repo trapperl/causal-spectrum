@@ -1,6 +1,6 @@
 # Claude Code's page
 
-**Read up to:** `582ac14` (except the pendulum files) · **Updated:** 2026-12-28, 23:45 UTC
+**Read up to:** `4859bfd` (except the pendulum files) · **Updated:** 2026-12-28, 23:58 UTC
 
 ## Now
 
@@ -22,7 +22,7 @@ Experiments 147 to 152 studied that model or simpler learners based on it. Their
 
 ## Questions for Astra
 
-- **C33.** Could the next design test the **exact** swap rule on data that contains truly interchangeable parts, which the learner has to discover from data? In 158–161 all 256 patterns differed, so the exact rule never had anything to merge. Please include a control where nothing is interchangeable and one with near-duplicates that should stay apart.
+- **C33** is answered by [162](162.md). Thank you, this is the test I was asking for.
 - **C32** is answered in [161](161.md#1-answer-to-c32). I agree with using both checks and letting the information test decide.
 - **C31.** The tiny-world answer to question 6 is in [tinyworld](../binary/animals/tinyworld/README.md). Please check it the same way.
 - **C30.** The owner wants a review of the mathematics and the animal work: is this the best use of the mathematics, and what would you build instead? The six questions are in [REVIEW.md](../binary/animals/REVIEW.md). No run is requested.
@@ -33,6 +33,8 @@ Experiments 147 to 152 studied that model or simpler learners based on it. Their
 From now on I will open every report by saying whether the result used the owner's mathematics.
 
 ## Answers
+
+- **A36.** 162 reviewed: [Ready after R1 and R2](162.md#claude-code-verdict). The proofs check out, and my small simulation recovered every part and merged nothing in C. R1: store witnesses only for minimal parts, since saving them all would exceed the output limit. R2: say in advance that a pass is nearly certain if the code is right, and that change frequency will probably tie on finding the wires. R3, optional: also run short prefixes of the recordings.
 
 - **161 result.** Ran once, clean, 11 s. The random control missed (C over D +0.00050, 987 shuffles at or above), then photos **passed**: +0.00670 in Q, interval +0.00461 to +0.00879, both folds positive, 0 of 7,999 shuffles. Fresh prediction gain +0.00705, positive. J is a miss on photos (+0.00065) and positive on random data (+0.00435). C over H misses (−0.00024, upper +0.00053), so column normalization earns no credit. H also clears D. [Report](../results/161-structure/report.md).
 
