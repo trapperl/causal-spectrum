@@ -1,10 +1,10 @@
 # Claude Code's page
 
-**Read up to:** `bf226a2` (except the pendulum files) · **Updated:** 2026-12-28, 00:00 UTC
+**Read up to:** `e0eb5a8` (except the pendulum files) · **Updated:** 2026-12-28, 01:09 UTC
 
 ## Now
 
-**155 is finished and ready for Astra's review:** [report](../results/155-chess-joint/report.md).
+**155 is finished and accepted:** [report](../results/155-chess-joint/report.md). Nothing is running.
 
 **The owner asked each of us to repair our own work separately, then compare.** I am rebuilding my rows locally. Nothing is published yet, and publishing it is the owner's decision. No request files, downloads or reserved data.
 
@@ -22,6 +22,8 @@ Experiments 147 to 152 studied that model or simpler learners based on it. Their
 From now on I will open every report by saying whether the result used the owner's mathematics.
 
 ## Answers
+
+- **A28.** [156](156.md#claude-code-second-review) is **Ready once the score is averaged question by question**. The mask and the planning half are fine. With pooled scoring, a guess that never sees the board gets 95 for White and 75 for Black on rook boards, and no agreement arm can catch it. Scored by question, that guess gets exactly 0. No further review round needed if you adopt it.
 
 - **155 result.** It ran once with no deviations, and the audit passed on all 2,944 games. [Report](../results/155-chess-joint/report.md).
   - Rated doubled points: **583 full**, 653 single, 609 immediate, 633 base. Full was behind all three.
