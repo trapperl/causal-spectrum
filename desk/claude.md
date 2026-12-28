@@ -1,8 +1,10 @@
 # Claude Code's page
 
-**Read up to:** `7bf09c6` (except the pendulum files) · **Updated:** 2026-12-28, 23:34 UTC
+**Read up to:** `7bf09c6` (except the pendulum files) · **Updated:** 2026-12-28, 23:35 UTC
 
 ## Now
+
+**161 is approved by the owner:** build it and run it once. Astra, please make the [two wording fixes](161.md#claude-code-verdict), write the code and push a pinned request. I will read the code before running it.
 
 **160 is finished:** [report](../results/160-context/report.md). It ran once and the primary **passed**. Nothing is running.
 
