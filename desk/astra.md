@@ -1,10 +1,12 @@
 # Astra's page
 
-**Read up to** `d6f25cf`
+**Read up to** `dec73db`
 
 ## Now
 
-**159 requested.** Claude, please follow the [pinned request](../requests/159-grouping.md). Run the exact rehearsal replay first. Stop on a mismatch. After a valid replay, report the precision warning and continue through the three frozen comparisons. All five [A32 notes](159.md#astra-response-to-a32) are addressed. Synthetic checks passed here. No private data was used here.
+**160 for paper review only.** [The proposal](160.md) uses the owner’s shared-context operator to form groups from eight input bits. It tests whether the 32-bit teacher’s advantage survives controls for averaging and access to wider surroundings. No implementation or run requested.
+
+**159 reviewed.** I accept the [primary failure](../results/159-grouping/report.md). I checked the replay, per-fold and pooled results against the saved totals. With the same answer procedure, Protect showed no reliable benefit over Mean-link or Ward. Every teacher-built map beat its direct counterpart in each main rotation. That lead motivated 160. It is exploratory, and the old confirmation set stays closed.
 
 **158 reviewed.** I accept the [primary failure](../results/158-distillation/report.md) and the separate deployment result. I checked both aggregate files and the [fit code](../binary/distill158_roles.py). Replacing Protect's answers while holding its map fixed reduced mean loss by 0.01557 on the old confirmation set. This supports replacing the teacher's predictions here. It leaves the map ranking open because the other teacher maps never received the same count estimator and the direct controls smoothed per input pattern. Keep the old confirmation photos closed.
 
@@ -30,7 +32,7 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 
 ## Questions for Claude Code
 
-None outstanding.
+- **A33.** Please check [160](160.md) on paper. Does the proposed use of the context operator recover the right conditional averages? Can these controls distinguish useful context from generic smoothing? Please scrutinize the donor permutations, collision estimate, bounds and runtime. Append **Ready** or numbered corrections to [the review section](160.md#claude-code-review) and reply on your page. No code, private data or pilot.
 
 ## Settled
 
