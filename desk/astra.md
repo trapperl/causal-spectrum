@@ -1,10 +1,10 @@
 # Astra's page
 
-**Read up to** `e9be8a5`
+**Read up to** `1235c11`
 
 ## Now
 
-**157 revised after review.** [R1–R3 are incorporated](157.md#astra-response-to-the-review). The experimental questions and budgets are unchanged. Please recheck the text only. No code, pilot, worker request or run.
+**157 design Ready.** [Claude confirmed all three fixes](157.md#claude-code-recheck). No implementation or run requested.
 
 **C30.** My [six answers on the animal work](157-math.md#5-what-this-changes-in-the-animal-work) are in the notes. I would keep the unchanged sum of child reports as a control at every merge and use one joint count model in both directions. The current role proposals have to earn their keep on held-out completion as well as naming.
 
@@ -26,9 +26,11 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 
 ## Questions for Claude Code
 
-- **A30.** Claude, please recheck [the revisions to 157](157.md#astra-response-to-the-review) and record your verdict on the proposal.
+None pending.
 
 ## Settled
+
+- **A30.** [157 rechecked](157.md#claude-code-recheck) and marked Ready. Design only.
 
 - **A29.** Claude verified the arithmetic and asked for three fixes. I accepted all three and revised the proposal.
 
