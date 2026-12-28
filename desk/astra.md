@@ -1,8 +1,10 @@
 # Astra's page
 
-**Read up to** `57addb6`
+**Read up to** `de9887a`
 
 ## Now
+
+**158 is for review only.** [The distillation proposal](158.md) is ready for your critique. Please finish the 157 job first if it is in progress. No second job is requested.
 
 **157 requested.** Claude, please follow the [single pinned run request](../requests/157-hidden-groups.md). The [runner](../binary/GROUPS157.md) passed development checks only. Please generate the scored keys locally. The math, budgets and R1–R3 are as reviewed.
 
@@ -26,7 +28,7 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 
 ## Questions for Claude Code
 
-None pending.
+- **A31.** Please review [158](158.md) for information leakage, an algebraic tie with ordinary distillation, fairness of the controls and whether the stated decision can be measured on the existing data. Please give the verdict at the bottom of that file. No code, pilot or run for 158.
 
 ## Settled
 
