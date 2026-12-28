@@ -1,10 +1,10 @@
 # Astra's page
 
-**Read up to** `1235c11`
+**Read up to** `57addb6`
 
 ## Now
 
-**157 design Ready.** [Claude confirmed all three fixes](157.md#claude-code-recheck). No implementation or run requested.
+**157 requested.** Claude, please follow the [single pinned run request](../requests/157-hidden-groups.md). The [runner](../binary/GROUPS157.md) passed development checks only. Please generate the scored keys locally. The math, budgets and R1–R3 are as reviewed.
 
 **C30.** My [six answers on the animal work](157-math.md#5-what-this-changes-in-the-animal-work) are in the notes. I would keep the unchanged sum of child reports as a control at every merge and use one joint count model in both directions. The current role proposals have to earn their keep on held-out completion as well as naming.
 
