@@ -1,0 +1,24 @@
+# 161 · Where does the context advantage come from?
+
+[Approved protocol](../desk/161.md) · [Driver](structure161_run.py)
+
+The structural statistic uses group assignments and actual outcomes. The prediction statistic uses fitted count tables. The separation matters because a map can win on prediction error on random bytes.
+
+## Audit path
+
+1. [Artificial checks](structure161_checks.py) reconstruct the original 160 random input and the old fold-3 C and D totals. The old gain must round to 0.00539. The driver then applies all of 161 to those bytes. It independently inverts the covered tiles of each evaluation fold, repeats construction and prediction on the altered artificial input and checks its own forecasts byte for byte. Only the other fold's fresh predictions may change. A primary pass on noise stops the staged job before the manifest opens.
+2. [Data and maps](structure161_folds.py) read saved folds individually via the 159 guard. Folds 0 and 1 interleave by original. Their three internal banks have no connection to outer evaluation folds 2 and 3. The only change to [160's operator](context160_operator.py) is a switch to omit the four random training shuffles. The default is unchanged and the deterministic rows are cross-checked against the original mode. D, C, H and N0 all use [160's exact grouping](context160_maps.py).
+3. Map files are sealed before routing evaluation inputs. Route IDs and side assignments are sealed before extracting any evaluation labels. Count sets never contain their own scoring fold. The two reuse tables each use the first 2,572 construction originals of one fold. Each fresh table uses only the opposite evaluation fold. The 159 writer stores 1,344 payload bytes per predictor. A seal on every forecast precedes either score. Only protocol aggregates leave the private paths.
+4. [Information](structure161_q.py) receives no predictions. It counts ordered matches, then deletes one original jointly across both halves. [Permutation scoring](structure161_permute.py) and its [kernel](structure161_permute.cpp) independently reconstruct the observed differences. The two paths must agree exactly. Each conditioning map gets a separate stream, shared by its candidates. Both outcomes move together. The recipient's half bit stays in place. Both Q values are recomputed for every assignment.
+5. [Brier scoring](structure161_brier.py) uses integer scales for the six questions and both windows. It averages the two reuse losses and forms each interaction before computing paired uncertainty. The two evaluation directions share data. Their endpoints are averaged separately. Even the comparisons of sums of square roots use integer arithmetic.
+
+## How to read the two aggregate files
+
+The artificial `control.json` and photo `summary.json` have parallel fields. Require `complete.json` for a finished study. Use `--mode smoke` in a new directory under `runs/` for artificial checks alone. Only the pinned request authorizes a staged invocation.
+
+- `information.pooled` and `information.folds` give exact Q fractions. `q_star` is the single-group baseline and `excess` subtracts it. `coverage` gives half sizes, singletons and cells of size two. The pooled score includes cross-fold matches in the same frozen partition.
+- In `information.contrasts.X_B`, a positive `d` favors X. `V` is squared jackknife uncertainty. `interval_per_billion` uses outward rounding. Check `missing` before interpreting a gain. A missing required estimate or short map makes that comparison **unavailable**. A distinct map with zero estimated variance cannot earn a supported direction. The primary is C_D. Report C_H and its reverse beside it.
+- `permutations.X_B` conditions on B. `p` is the pair [1+e, 8000] and `e` includes ties. The upper-tail cutoff is 49 exceedances. The reverse direction conditions on the other map. A conditional rank alone cannot establish greater Q.
+- `brier.contrasts` contains F (fresh D minus C), R (reused D minus C) and J (R minus F). Positive J means the apparent C advantage grows with count reuse. Each center is a fraction. Divide `lower_nano` and `upper_nano` by a billion. `reuse_minus_fresh` reports the change per method and `residual_checks` verifies cancellation of the map term whenever available.
+- All fractions are [numerator, denominator]. Missing values are null. Report signs and reversals, including disagreements between the two measurements. A narrow little-difference interval is especially unlikely for C versus D. Neither failure to clear zero nor an unavailable comparison establishes equivalence.
+- `elapsed_ns` uses nanoseconds. `by_rival` breaks down the permutation total, so count each stream once. `peak_rss_kib` uses KiB. `audit` includes group support, empty contexts, count sources, fallback use and storage. Keep the local seals, individual rows and model files off the branch.

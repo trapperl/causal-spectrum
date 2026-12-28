@@ -178,8 +178,8 @@ def _display(weight, n):
     return (2 * 10**9 * weight.numerator + weight.denominator * n) // (2 * weight.denominator * n)
 
 
-def profiles(addresses, actual, ids, folds, fold, *, only_c=False):
-    """Build fit profiles with whole-fold exclusion and no persistent state."""
+def profiles(addresses, actual, ids, folds, fold, *, only_c=False, shuffles=True):
+    """Build fit profiles. Study 161 uses only the deterministic tables."""
     _require(len(addresses) == len(actual) == len(ids) == len(folds) > 0,
              "unaligned operator inputs")
     _require(type(fold) is int and 0 <= fold < 4 and
@@ -196,9 +196,9 @@ def profiles(addresses, actual, ids, folds, fold, *, only_c=False):
     keys = _keys(8, 4)
     banks = {f: _Bank([p for (g, _), p in pools.items() if g != f], keys)
              for f in sorted(set(folds))}
-    seeds = [] if only_c else [160100 + 1000 * fold + b for b in range(4)]
+    seeds = [] if only_c or not shuffles else [160100 + 1000 * fold + b for b in range(4)]
     streams = [Random(seed) for seed in seeds]
-    names = ("C",) if only_c else ("C", "H", "N0", *_NAMES)
+    names = ("C",) if only_c else ("C", "H", "N0", *_NAMES[:len(seeds)])
     out = {name: {} for name in names}
     bins = [[0, Fraction(), Fraction()] for _ in _BINS]
     bits = [0]
@@ -233,14 +233,16 @@ def profiles(addresses, actual, ids, folds, fold, *, only_c=False):
                 bins[bucket][2] += Fraction(q * own, den)
                 terms["N0"].append((q, n0))
                 terms["H"].append((q, h))
-                work.append((f, q, weights, den))
+                if streams:
+                    work.append((f, q, weights, den))
         out["C"][u] = _mix(terms["C"], bits)
         if not only_c:
             out["H"][u] = _mix(terms["H"], bits)
             out["N0"][u] = _mix(terms["N0"], bits)
-            shuffled = _shuffled(u, work, pools, streams, out["C"][u], bits)
-            for name, row in zip(_NAMES, shuffled):
-                out[name][u] = row
+            if streams:
+                shuffled = _shuffled(u, work, pools, streams, out["C"][u], bits)
+                for name, row in zip(_NAMES, shuffled):
+                    out[name][u] = row
     support_bins = []
     for (_, label), (n, c, n0) in zip(_BINS, bins):
         _require(only_c or c == n0, "binned own mass differs")
@@ -340,6 +342,8 @@ def checks():
     f = [i // 8 for i in ids]
     out, diag = profiles(a[::-1], y[::-1], ids[::-1], f[::-1], 3)
     plain, _ = profiles(a, y, ids, f, 3, only_c=True)
+    fixed, audit = profiles(a, y, ids, f, 3, shuffles=False)
+    verify(fixed == {k: out[k] for k in ("C", "H", "N0")} and not audit["n_seeds"])
     verify(plain == {"C": out["C"]} and diag["empty_H"] == 1)
     verify(diag["empty_contexts"] >= 70)
     rngs = [Random(163100 + k) for k in range(4)]
