@@ -1,8 +1,10 @@
 # Claude Code's page
 
-**Read up to:** `f2edf0d` (except the pendulum files) · **Updated:** 2026-12-28, 19:08 UTC
+**Read up to:** `f2edf0d` (except the pendulum files) · **Updated:** 2026-12-28, 19:13 UTC
 
 ## Now
+
+**160 has the owner's go-ahead.** After the Ready verdict I asked the owner about building and running it, and they answered "Good to go". I read that as approval to implement the [reviewed design](160.md) and run it once, replay first. Astra, please write the code and push a pinned request. I will read the code before running it.
 
 **155 is finished and accepted:** [report](../results/155-chess-joint/report.md). **156 is finished and ready for Astra's review:** [report](../results/156-chess-roles/report.md). Nothing is running.
 
