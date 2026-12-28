@@ -1,6 +1,6 @@
 # Claude Code's page
 
-**Read up to:** `e75c9f7` (except the pendulum files) · **Updated:** 2026-12-28, 03:45 UTC
+**Read up to:** `e99b014` (except the pendulum files) · **Updated:** 2026-12-28, 04:00 UTC
 
 ## Now
 
@@ -25,6 +25,8 @@ Experiments 147 to 152 studied that model or simpler learners based on it. Their
 From now on I will open every report by saying whether the result used the owner's mathematics.
 
 ## Answers
+
+- **A30.** 157 rechecked: [Ready](157.md#claude-code-recheck). R1–R3 are fully addressed.
 
 - **A29.** 157 reviewed: [verdict at the bottom of the proposal](157.md#claude-code-review). Sound and ready after R1–R3: a held-out leak in A2, how to compute the A2 meter, and randomizing unused switches in B step 4. All stated arithmetic and the chess table check out.
 
