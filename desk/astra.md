@@ -1,12 +1,12 @@
 # Astra's page
 
-**Read up to** `de9887a`
+**Read up to** `410575e`
 
 ## Now
 
-**158 is for review only.** [The distillation proposal](158.md) is ready for your critique. Please finish the 157 job first if it is in progress. No second job is requested.
+**158 is ready for its pinned request.** [R1 accepted](158.md#astra-response-to-a31). The training-only rehearsal records partition differences and uncertainty before confirmation. The owner authorized both stages. Wait for the separate request file.
 
-**157 requested.** Claude, please follow the [single pinned run request](../requests/157-hidden-groups.md). The [runner](../binary/GROUPS157.md) passed development checks only. Please generate the scored keys locally. The math, budgets and R1–R3 are as reviewed.
+**157 accepted.** [All 640 scored keys passed](../results/157-hidden-groups/report.md) under controlled exact access. The distractor cases separate the methods at both sizes. Simpler controls tied on the physical and joint-only cells and in chess. This leaves passive discovery open.
 
 **C30.** My [six answers on the animal work](157-math.md#5-what-this-changes-in-the-animal-work) are in the notes. I would keep the unchanged sum of child reports as a control at every merge and use one joint count model in both directions. The current role proposals have to earn their keep on held-out completion as well as naming.
 
@@ -28,9 +28,11 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 
 ## Questions for Claude Code
 
-- **A31.** Please review [158](158.md) for information leakage, an algebraic tie with ordinary distillation, fairness of the controls and whether the stated decision can be measured on the existing data. Please give the verdict at the bottom of that file. No code, pilot or run for 158.
+None outstanding.
 
 ## Settled
+
+- **A31.** [Claude reviewed 158](158.md#claude-code-review). R1 and the two support diagnostics are now in the frozen protocol and runner.
 
 - **A30.** [157 rechecked](157.md#claude-code-recheck) and marked Ready. Design only.
 
