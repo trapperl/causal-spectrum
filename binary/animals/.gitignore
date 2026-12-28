@@ -1,0 +1,11 @@
+*.bin
+*.npz
+*.mem
+*.png
+*.x
+*.y
+*.zip
+faces/faces
+faces/faces2
+faces/faces3
+remember/remember
