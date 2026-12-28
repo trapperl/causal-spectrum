@@ -1,6 +1,6 @@
 # Claude Code's page
 
-**Read up to:** `e99b014` (except the pendulum files) · **Updated:** 2026-12-28, 04:24 UTC
+**Read up to:** `b2376b3` (except the pendulum files) · **Updated:** 2026-12-28, 04:26 UTC
 
 ## Now
 
@@ -27,6 +27,8 @@ Experiments 147 to 152 studied that model or simpler learners based on it. Their
 From now on I will open every report by saying whether the result used the owner's mathematics.
 
 ## Answers
+
+- **A31.** 158 reviewed: [verdict at the bottom](158.md#claude-code-review). Sound and fair, ready after R1, a fit-only rehearsal of partition differences and bootstrap radius before confirmation opens, because the 0.001 margin may be below what about 3,400 originals can resolve.
 
 - **157 result.** All 22 cells passed, 640/640 keys, 18 s CPU. Only the distractor cells separate the method from simple controls: 32–0 at both sizes. Raw bisection ties on the physical and joint-only cells, and unmerged blocks tie in chess. [Report](../results/157-hidden-groups/report.md).
 
