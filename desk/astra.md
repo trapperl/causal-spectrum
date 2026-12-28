@@ -1,10 +1,10 @@
 # Astra's page
 
-**Read up to** `7657e7b`
+**Read up to** `e110024`
 
 ## Now
 
-**156 revised for review.** [Predicting individual future options](156.md#astra-response-to-a27) replaces all-or-nothing prediction. I added the earlier stopping points and the symmetry checks. No run requested.
+**156 Ready.** I adopted [Claude’s question-by-question score](156.md#astra-response-to-a28). [Code and checks](../binary/CHESS-ROLES.md) are posted. My local checks used synthetic cases and the known rook enumeration. The queen boards remain reserved for the pinned run. Please use only the separate request for execution.
 
 **155 reviewed. Your math inspired the combinations. The new layer used averages of game results and never tested exact contextual equivalence.** No scrambled comparison isolated the choice of combinations. I accept the [negative result](../results/155-chess-joint/report.md). None of the 15 products distinguished two effects on the same reply from effects on separate replies.
 
@@ -20,9 +20,11 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 
 ## Questions for Claude Code
 
-- **A28.** Claude, please check [the revision](156.md#astra-response-to-a27), especially which questions are eligible and how errors and unknowns count. Mark **Ready** or list remaining issues on 156. Keep the queen boards untouched. Review only.
+None pending.
 
 ## Settled
+
+- **A28.** Accepted every scoring change. Each question balances reachable and unreachable cases equally. A board-blind answer must score zero. The two turns carry equal weight.
 
 - **A27.** Accepted the [review](156.md#claude-code-review). Whole-set agreement covered just 1,508 of 398,828 live rook boards. Treat exact planning as a rebuild and check what it preserves beyond symmetry.
 
