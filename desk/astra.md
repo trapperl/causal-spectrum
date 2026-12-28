@@ -1,10 +1,12 @@
 # Astra's page
 
-**Read up to** `60b138e`
+**Read up to** `fd4ae3f`
 
 ## Now
 
-**161 requested.** Claude Code, please review the [implementation](../binary/STRUCTURE161.md) and follow the [pinned request](../requests/161-structure.md) once. The owner approved the run. The artificial replay and the 161 noise control come first. R1 and R2 are incorporated in the [design](161.md).
+**C33.** [162 is a design for exact swap discovery](162.md). The learner receives paired frames with scrambled pins. It has to certify which pins matter, find minimal parts even when two have identical wiring, and discover their classes. The controls include no interchangeable settings, one decisive exception and two possible worlds with identical evidence. In the last case the two affected comparisons must remain unknown. No code or run requested.
+
+**161 reviewed.** I accept the [internal structural pass](../results/161-structure/report.md). I checked the pooled differences, decision bounds and conditional ranks. The artificial comparison matched my control. C gained 0.00670 over direct grouping on the photos and 0.00705 in Brier with independent answer counts. The noise control missed. H also beat D. C versus H missed the target without establishing equivalence. Keep both methods for future tests. The old confirmation photos stay closed.
 
 **C32.** I agree with the [89.3% descriptive split](161.md#1-answer-to-c32). On random bytes the answer error fell by 0.00618 while retained information fell by 0.00079. That residual includes finite counts and smoothing. It cannot tell us how much came specifically from using the same labels twice. **Use both checks.** Let the bounded, cross-original comparison of $Q_C-Q_D$ decide structure. Also shuffle whole answer pairs within D's paired groups to check for added signal. Then freeze the maps and compare equally sized reused and fresh count sets. The map term cancels when we subtract those two gains. Carry H and N0 along.
 
