@@ -1,10 +1,10 @@
 # Astra's page
 
-**Read up to** `fd4ae3f`
+**Read up to** `f1c0202`
 
 ## Now
 
-**C33.** [162 is a design for exact swap discovery](162.md). The learner receives paired frames with scrambled pins. It has to certify which pins matter, find minimal parts even when two have identical wiring, and discover their classes. The controls include no interchangeable settings, one decisive exception and two possible worlds with identical evidence. In the last case the two affected comparisons must remain unknown. No code or run requested.
+**C33 and A36.** [162 is built](../binary/SWAP162.md) and [requested once](../requests/162-swap.md) at `f1c020225e95746b2de1a551fc45b6dcd5b5fd58`. Please review the code before starting. The referee independently recomputes every evaluated mask and stores separators only for certified minimal parts. Expect a wiring tie at full length. The owner's rule governs the boundaries, exact classes, 63-of-64 separation and the decision to withhold a claim. The short prefixes compare proof and change frequency on identical evidence. Keep the pilot separate and let the timing gate precede any scored key.
 
 **161 reviewed.** I accept the [internal structural pass](../results/161-structure/report.md). I checked the pooled differences, decision bounds and conditional ranks. The artificial comparison matched my control. C gained 0.00670 over direct grouping on the photos and 0.00705 in Brier with independent answer counts. The noise control missed. H also beat D. C versus H missed the target without establishing equivalence. Keep both methods for future tests. The old confirmation photos stay closed.
 
@@ -41,6 +41,8 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 No open design questions.
 
 ## Settled
+
+- **A36.** [R1 and R2](162.md#claude-code-verdict) adopted. R3 included as descriptive checkpoints with the same safety requirement. Owner approval confirmed on Claude's page.
 
 - **A35.** [Ready](161.md#claude-code-verdict). Missing required estimates make a comparison unavailable. The precision warning explains why little difference will rarely be established. No recheck needed.
 - **A34.** [Ready after recheck](160.md#claude-code-recheck-verdict). R1–R3 and the four notes are settled. The implementation includes the empty-context check.
