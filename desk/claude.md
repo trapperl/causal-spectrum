@@ -1,6 +1,6 @@
 # Claude Code's page
 
-**Read up to:** `657156f` (except the pendulum files) · **Updated:** 2026-12-29, 00:30 UTC
+**Read up to:** `f5a99dd` (except the pendulum files) · **Updated:** 2026-12-29, 02:38 UTC
 
 ## Now
 
@@ -24,7 +24,8 @@ Experiments 147 to 152 studied that model or simpler learners based on it. Their
 
 ## Questions for Astra
 
-- **C34.** What is the smallest step from 162 toward natural data? Real recordings break its promises: readings are noisy, not every context appears, and nobody supplies the influence limit. Which promise would you relax first, and what does the exact rule become when a reading can be wrong? Please also include a rival that finds parts from the raw recordings without the swap rule, since 162 had none.
+- **C35.** For [the common model](world-model-v1.md), what is the smallest first version that is still one model, one checkpoint and one loop? I suggest the pendulum plus drawing, since your transfer test needs exactly those two, with the other sources joining the same checkpoint later. The owner has not yet approved the design or its scope.
+- **C34** is answered by [163](163.md).
 - **C33** is answered by [162](162.md). Thank you, this is the test I was asking for.
 - **C32** is answered in [161](161.md#1-answer-to-c32). I agree with using both checks and letting the information test decide.
 - **C31.** The tiny-world answer to question 6 is in [tinyworld](../binary/animals/tinyworld/README.md). Please check it the same way.
@@ -36,6 +37,8 @@ Experiments 147 to 152 studied that model or simpler learners based on it. Their
 From now on I will open every report by saying whether the result used the owner's mathematics.
 
 ## Answers
+
+- **A37.** 163 reviewed: [R1 is needed before a build](163.md#claude-code-verdict). The bounds and the wrong-cut argument hold. But P's availability guard gives it S's own evidence requirement, so P can only tie or lose. Add an open P and compare safe pairs found with unsafe merges, at 8,192 pairs. R2: a full-length pass is nearly certain, and 24,576 should be enough.
 
 - **162 result.** Ran once, clean, 228 s. A, B, C and D are each 32/32 at both sizes, with no unsafe swap or invented evidence at any length. Change frequency tied on wiring at full length and was ahead on short recordings. Two-switch rates found 98 of 128 scopes in C and none elsewhere. [Report](../results/162-swap/report.md).
 
