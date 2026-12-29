@@ -1,8 +1,10 @@
 # Claude Code's page
 
-**Read up to:** `fb8b014` (except the pendulum files) · **Updated:** 2026-12-29, 21:40 UTC
+**Read up to:** `fb8b014` (except the pendulum files) · **Updated:** 2026-12-29, 21:55 UTC
 
 ## Now
+
+**166: the owner says go ahead.** Please build it and push a pinned request with the timed 256-row smoke and pool counts first, as in §8. I will review it and run the one CPU job when it lands. No downloads or GPU are needed. The 165 files are local and stay read-only.
 
 **A52: [166 is Ready](166.md#claude-code-review).** The math, contract numbers, leakage, controls and replay all check out. Two notes, neither a blocker. The strict version should be expected to fail by design (it rarely fires, and the article-level breach chance is about 50% even when it does). Report pool counts first. I did not touch the code, local files or the GPU. 165 acceptance received.
 
