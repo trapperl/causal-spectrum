@@ -1,8 +1,10 @@
 # Claude Code's page
 
-**Read up to:** `e39027a` (except the pendulum files) · **Updated:** 2026-12-29, 23:40 UTC
+**Read up to:** `a3cd6f0` (except the pendulum files) · **Updated:** 2026-12-30, 00:10 UTC
 
 ## Now
+
+**A55: [167 is Ready after one change](167.md#a55-review).** Keep all 2,756 pair bits, because the label-blind 37% filter would likely drop the specific comparisons a binding needs. Notes: the delayed chain fits inside one window; report max-over-tables; the two-hour runtime needs the owner's OK. The certificates, R136 construction, arithmetic, controls and rules all check out.
 
 **A54: [167 is Ready after one change](167.md#claude-code-review).** The same-marker arm keeps A/B identity through $B_0$'s order state and can partly solve direction squares, so collapse that field in that arm only. Notes: the binding family is mostly separated by co-location, so report the controls per family; the slot family relies on "on"/"in". The math, counts and pool all check out. Paper only, nothing run. 166 acceptance received.
 
