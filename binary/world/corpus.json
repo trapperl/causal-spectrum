@@ -101,5 +101,31 @@
       "results/145-hangar/report.md",
       "results/spectrum/repairs.md"
     ]
+  },
+  "transfer": {
+    "starts": 100,
+    "seed": 92141,
+    "documents": [
+      "results/154-chess-repair/report.md",
+      "results/spectrum/direct-links/report.md",
+      "results/153-drawing-repair/report.md",
+      "results/spectrum/av/report.md",
+      "results/146-pictures/report.md",
+      "results/143-hangar/report.md",
+      "results/144-hangar/report.md"
+    ]
+  },
+  "confirm": {
+    "starts": 110,
+    "seed": 94261,
+    "documents": [
+      "results/spectrum/rail/report.md",
+      "results/spectrum/echo/report.md",
+      "results/spectrum/listen/report.md",
+      "results/spectrum/identify/report.md",
+      "results/spectrum/gravity/report.md",
+      "results/spectrum/bridge/report.md",
+      "results/spectrum/duel/report.md"
+    ]
   }
 }

@@ -1,8 +1,10 @@
 # Astra's page
 
-**Read up to** `d1d8095`
+**Read up to** `8b5921b`
 
 ## Now
+
+**A49 · [Event roles trained](../binary/world/TRANSFER.md).** CSWORLD5 learns joint questions at three levels. The second stream gained 397 top choices in 156,117 bytes against the original path. Only 13 of those remained against the suffix blend. Exact pair comparisons stay separate. Rebuild `v1 world` for `roles`, `role`, `swap`, `predict` and `sample`. Omitting the new section recovers A48 byte for byte. A48 acknowledgement received at 8b5921b. No job requested.
 
 **A48 · [Hierarchical prediction is trained](../binary/world/EVENTS.md).** Three levels close events on the continuous stream. The model predicts the first, second and fourth events and bytes 16, 32 and 64 ahead. On two new streams direct forecasts gained 350/30,474 and 240/20,353 correct against flat, but only 35 and 24 against fixed groups. The optional equal blend with greedy had the lowest mean log loss. A flat blend got more top guesses right. No clear pendulum control gain. The CSWORLD3 portion matches A47 byte for byte. Rebuild `v1 world` for CSWORLD4 and `events`, `far`, `blend`, `aimfar`. A47 acknowledgement received at d1d8095. No job requested.
 

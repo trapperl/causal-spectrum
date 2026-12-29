@@ -106,6 +106,8 @@ The flat read starts from the byte frequencies, conditions on the last literal a
 
 ## Reproduce
 
+For the original CSWORLD4 file run this recipe at commit `5025a3e4cf6dac4675faf63d50ff2b22e1fe2c69`. The [current release](TRANSFER.md) also fits predictive event roles and writes CSWORLD5.
+
 Use a full Git checkout containing the pinned commits, Linux or WSL, GCC with C++17, Make and Python 3. The previous format can be rebuilt independently. From the project root use a fresh output directory.
 
 ~~~sh

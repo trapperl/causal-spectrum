@@ -124,7 +124,7 @@ static void endToEnd() {
     assert(old.substr(0,8)=="CSWORLD1" && save(flat)==old);
     auto snap=save(m);
     auto n=restore(snap);
-    assert(snap.substr(0,8)=="CSWORLD4" && snap==save(n));
+    assert(snap.substr(0,8)=="CSWORLD5" && snap==save(n));
     auto enabled=m.forecast();
     m.useRecall(false);
     assert(m.forecast()==flat.forecast());

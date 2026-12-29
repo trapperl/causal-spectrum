@@ -176,12 +176,12 @@ inline BlockChoice block(const Model& m,const State& prefix) {
     return rankBlock(m,prefix,direct,greedy);
 }
 
-inline Bytes generate(const Model& m, State s, size_t count, std::mt19937_64& rng) {
+inline Bytes generate(const Model& m, State s, size_t count, std::mt19937_64& rng,bool roles=false) {
     static_assert(UNIT && !(UNIT & (UNIT-1)), "expected power of two");
     Bytes result;
     result.reserve(count);
     for (size_t t = 0; t < count; ++t) {
-        const auto q = m.forecast(s);
+        const auto q = roles?m.predict(s):m.forecast(s);
         uint32_t z = uint32_t(rng() & (UNIT-1));
         size_t b = 0;
         while (z >= q.at(b)) { z -= q[b]; ++b; }

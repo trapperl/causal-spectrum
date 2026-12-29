@@ -47,7 +47,7 @@ static void windows() {
     for(int i=0;i<8;++i) old.learn(8);
     assert(old.aheadBlocks()==1);
     auto snapshot=dump(m);
-    assert(snapshot.substr(0,8)=="CSWORLD4");
+    assert(snapshot.substr(0,8)=="CSWORLD5");
     for(auto data:{snapshot.substr(0,snapshot.size()-15),snapshot+"x"}) {
         bool rejected=false;
         try { restore(data); } catch(const std::runtime_error&) { rejected=true; }

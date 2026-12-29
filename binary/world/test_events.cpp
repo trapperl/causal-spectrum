@@ -33,7 +33,7 @@ static void training() {
     std::mt19937_64 rng(730);
     for(int i=0;i<700;++i) m.learn(uint8_t((i%23<15)?i%6:rng()%41));
     auto file=dump(m);
-    assert(file.substr(0,8)=="CSWORLD4");
+    assert(file.substr(0,8)=="CSWORLD5");
     auto old=dump(m,false);
     assert(old.substr(0,8)=="CSWORLD3");
     auto earlier=openBytes(old);

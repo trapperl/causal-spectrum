@@ -7,6 +7,7 @@
 #include "recall.h"
 #include "ahead.h"
 #include "events.h"
+#include "transfer.h"
 #include <fstream>
 #include <cstdio>
 
@@ -73,6 +74,8 @@ class Model {
     Recall recall;
     Ahead future;
     Events hierarchy;
+    std::array<Transfer,3> links;
+    uint64_t transferBytes=0;
     Recall::Mode readMode=Recall::Both; // query override, never part of the checkpoint
     Rows exactRows,coarseRows;
     std::array<Gate,257> gate;
@@ -95,6 +98,48 @@ public:
     uint64_t observations() const { return seen; }
     uint64_t recallExamples() const { return recall.observations(); }
     uint64_t aheadBlocks() const { return future.blocks(); }
+    uint64_t roleBytes() const { return transferBytes; }
+    const Transfer& modelRoles(unsigned level) const { return links.at(level); }
+    uint16_t wordId(unsigned level,const Bytes& x) const { return hierarchy.wordId(level,x); }
+    Transfer::Read transfer(const State& s,unsigned level,unsigned prefix=absent) const {
+        return links.at(level).read(Transfer::spelling(s,level),prefix);
+    }
+    static Dist integrate(const Dist& original,const Transfer::Read& r,unsigned method=3) {
+        if(!r.role || *std::max_element(original.begin(),original.end())>=UNIT/2)
+            return original;
+        const auto& add=r.law.at(method);
+        return apportion(2*UNIT,[&](unsigned b){return original[b]+add[b];});
+    }
+    // Only transport the change in odds attributable to grouping. Protect
+    // a majority forecast and cap the raw likelihood ratio in both directions.
+    static Dist adjust(const Dist& original,const Transfer::Read& r,unsigned method=3) {
+        if(!r.role || *std::max_element(original.begin(),original.end())>=UNIT/2 ||
+           r.law.at(method)==r.law[0]) return original;
+        std::array<uint64_t,256> mass{};
+        uint64_t sum=0;
+        for(unsigned i=0;i<256;++i) {
+            uint64_t ratio=(uint64_t(r.law[method][i])<<16)/r.law[0][i];
+            mass[i]=uint64_t(original[i])*std::clamp<uint64_t>(ratio,32768,131072);
+            sum+=mass[i];
+        }
+        return apportion(sum,[&](unsigned i){return mass[i];},true);
+    }
+    // One policy for an uninterrupted byte stream. Both the closure and
+    // the following byte still have the full event available in the ring.
+    unsigned activeLevel(const State& s) const {
+        for(unsigned i=3;i>0;--i)
+            if(s.events[i-1].id && s.events[i-1].age<=1 &&
+               links[i-1].observations()>RoleTree::sample) return i;
+        return 0;
+    }
+    Transfer::Read activeRead(const State& s) const {
+        unsigned level=activeLevel(s);
+        if(!level) return {};
+        return transfer(s,level-1,s.events[level-1].age?s.lag(0):absent);
+    }
+    // The first development stream favored a protected equal mixture.
+    // Keep ratio correction as a separately scored comparison.
+    Dist predict(const State& s) const { return integrate(forecast(s),activeRead(s)); }
     uint64_t eventBytes() const { return hierarchy.bytes(); }
     // Complete a partial interval, then the next three, on an isolated
     // branch. The end of each string is itself a prediction. This path
@@ -290,6 +335,8 @@ public:
     uint32_t learn(uint8_t b) {
         if(seen>=((uint64_t(1)<<40)-1)) throw std::length_error("stream limit");
         auto f=explain(live);
+        for(unsigned l=0;l<links.size();++l) links[l].observe(live,l,b);
+        ++transferBytes;
         future.observe(live,parts,b);
         if(live.n) recall.observe(f.beforeRecall,f.recall,b);
         edits.learn(live,f.address,b);
@@ -320,11 +367,12 @@ public:
     // Portable, materialized model. Includes active memory, counts,
     // unfinished proposal batches and the exact phase of online updates.
     // No access to training files and no replay needed to resume.
-    void save(std::ostream& out,bool baseOnly=false,bool withFuture=true,bool withEvents=true) const {
+    void save(std::ostream& out,bool baseOnly=false,bool withFuture=true,bool withEvents=true,bool withTransfer=true) const {
         const bool multi=!baseOnly && withFuture && future.observations()!=0;
         const bool events=multi && withEvents && eventBytes()!=0;
         const bool extended=!baseOnly && recall.observations()!=0;
-        out.write(events?"CSWORLD4":multi?"CSWORLD3":extended?"CSWORLD2":"CSWORLD1",8);
+        bool layer=events && withTransfer && transferBytes;
+        out.write(layer?"CSWORLD5":events?"CSWORLD4":multi?"CSWORLD3":extended?"CSWORLD2":"CSWORLD1",8);
         write(out,seen); write(out,nextBuild); live.save(out);
         parts.save(out); roles.save(out); edits.save(out);
         saveRows(out,exactRows); saveRows(out,coarseRows);
@@ -336,12 +384,16 @@ public:
         if(extended || multi) recall.save(out);
         if(multi) future.save(out);
         if(events) hierarchy.save(out,live);
+        if(layer) {
+            write(out,transferBytes);
+            for(auto& t:links) t.save(out);
+        }
         out.write("done",4);
         if(!out) throw std::runtime_error("write failed");
     }
     static Model load(std::istream& in) {
         char sig[8];
-        if(!in.read(sig,8) || std::string(sig,7)!="CSWORLD" || sig[7]<'1' || sig[7]>'4')
+        if(!in.read(sig,8) || std::string(sig,7)!="CSWORLD" || sig[7]<'1' || sig[7]>'5')
             throw std::runtime_error("expected a world model");
         bool extended=sig[7]>='2',multi=sig[7]>='3';
         Model m;
@@ -373,7 +425,14 @@ public:
         }
         if(extended) m.recall=Recall::load(in,m.seen);
         if(multi) m.future=Ahead::load(in,m.seen,m.live,m.parts);
-        if(sig[7]=='4') m.hierarchy=Events::load(in,m.live,m.parts,m.seen);
+        if(sig[7]>='4') m.hierarchy=Events::load(in,m.live,m.parts,m.seen);
+        if(sig[7]=='5') {
+            m.transferBytes=read<uint64_t>(in);
+            if(!m.transferBytes || m.transferBytes>m.eventBytes())
+                throw std::runtime_error("invalid role clock");
+            for(unsigned l=0;l<m.links.size();++l)
+                m.links[l]=Transfer::load(in,m.transferBytes,l,m.hierarchy.vocabulary(l));
+        }
         if(!in.read(sig,4) || std::string(sig,4)!="done" || in.peek()!=std::char_traits<char>::eof())
             throw std::runtime_error("invalid checkpoint end");
         return m;

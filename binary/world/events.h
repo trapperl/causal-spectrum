@@ -279,6 +279,12 @@ public:
     uint32_t wordGuess(unsigned i,uint32_t id,unsigned j) const {
         return words.at(i).transitions.guess(id,j);
     }
+    unsigned vocabulary(unsigned i) const { return unsigned(words.at(i).ids.size()); }
+    uint16_t wordId(unsigned i,const Bytes& x) const {
+        auto& ids=words.at(i).ids;
+        auto it=ids.find(x);
+        return it==ids.end()?0:it->second;
+    }
     const Bytes& word(unsigned i,unsigned id) const {
         return words.at(i).bytes.at(id);
     }

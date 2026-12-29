@@ -1,6 +1,6 @@
 # One world model for a continuous byte stream
 
-[How the math works](MATH.md) · [Model](world.h) · [Questions, planning and sampling](query.h) · [First development checks](CHECKS.md) · [Larger training run and retention](TRAINING.md) · [Eight-byte results and replay](AHEAD.md) · [Event hierarchy and longer forecasts](EVENTS.md)
+[How the math works](MATH.md) · [Model](world.h) · [Questions, planning and sampling](query.h) · [First development checks](CHECKS.md) · [Larger training run and retention](TRAINING.md) · [Eight-byte results and replay](AHEAD.md) · [Event hierarchy and longer forecasts](EVENTS.md) · [Learning transferable roles](TRANSFER.md)
 
 Every byte from 00 through ff is data. At every step the model predicts all 256 possibilities, observes one, then updates the same graph. It discovers repeated phrases, classes of joint futures, persistent memory reads, delays, relative changes and address-based edits. It can keep adapting indefinitely across input chunks, subject to the resource limits below. No header, window size, vocabulary, fixed episode length or list of modalities is required.
 
@@ -13,19 +13,22 @@ From the project root, use a C++17 compiler with 128-bit integer support such as
 ~~~sh
 make -C binary/world
 W=runs/world/world
-$W info Stream-Hierarchy.csw
-$W next Stream-Hierarchy.csw -
-$W ahead Stream-Hierarchy.csw 54686520
-$W block Stream-Hierarchy.csw 54686520
-$W events Stream-Hierarchy.csw -
-$W far Stream-Hierarchy.csw -
-$W blend Stream-Hierarchy.csw -
-$W live Stream-Hierarchy.csw
+$W info Stream-Roles.csw
+$W next Stream-Roles.csw -
+$W roles Stream-Roles.csw
+$W predict Stream-Roles.csw -
+$W sample Stream-Roles.csw 54686520 16 7
+$W ahead Stream-Roles.csw 54686520
+$W block Stream-Roles.csw 54686520
+$W events Stream-Roles.csw -
+$W far Stream-Roles.csw -
+$W blend Stream-Roles.csw -
+$W live Stream-Roles.csw
 ~~~
 
-Put the separately supplied checkpoint in the working directory or change the path. The prefix above is the four bytes of “The ”. [Stream-Hierarchy](EVENTS.md) adds three levels of nested events and forecasts at positions 16, 32 and 64. It retains the previous checkpoint's predictions. [Stream-Ahead](AHEAD.md) adds direct predictions for bytes two through eight alongside the original next-byte prediction. The [earlier model](TRAINING.md) introduced recent-history reads and retained edit rules. Both sets of features use only the current stream and the model's own learned state.
+Put the separately supplied checkpoint in the working directory or change the path. The prefix above is the four bytes of “The ”. [Stream-Roles](TRANSFER.md) learns a set of questions about the spelling of a completed event at each level. Use `predict` and `sample` to apply their answers to byte forecasts. The original `next` and `generate` paths remain available. [Stream-Hierarchy](EVENTS.md) adds three levels of nested events and forecasts at positions 16, 32 and 64. It retains the previous checkpoint's predictions. [Stream-Ahead](AHEAD.md) adds direct predictions for bytes two through eight alongside the original next-byte prediction. The [earlier model](TRAINING.md) introduced recent-history reads and retained edit rules. Both sets of features use only the current stream and the model's own learned state.
 
-For the V1 executable, rebuild [V1](../v1/README.md#run-it) and use `v1 world` wherever you see `$W`. Both executables read CSWORLD1 through CSWORLD4. Legacy checkpoints keep their original next-byte behavior. Resuming them starts fitting distant forecasts on new observations. Use the new executable to reopen CSWORLD4. The older specialists and fixed-window `v1 context` remain separate.
+For the V1 executable, rebuild [V1](../v1/README.md#run-it) and use `v1 world` wherever you see `$W`. Both executables read CSWORLD1 through CSWORLD5. Legacy checkpoints keep their original next-byte behavior. Resuming them starts fitting distant forecasts on new observations. Use the new executable to reopen CSWORLD5. The older specialists and fixed-window `v1 context` remain separate.
 
 ## Train on any binary input
 
@@ -49,6 +52,9 @@ info
 next
 learn 00ff02030405060708
 next
+roles
+predict
+sample 16 7
 ahead
 block
 events
@@ -71,6 +77,11 @@ A prefix of `-` continues the saved history. A prefix of `.` starts with empty w
 | Command after `world` | Meaning |
 |---|---|
 | `next FILE PREFIX` | Top eight next bytes, counts, phrase, active role IDs, register test, weights and any delay or edit candidate. |
+| `roles FILE` | Number of observed successor pairs, learned groups and exact empirical signatures at each level. |
+| `role FILE LEVEL EVENT` | Inspect the questions, role and first-byte forecast for the supplied complete event in hex. LEVEL is 1, 2 or 3. |
+| `swap FILE LEVEL EVENT_A EVENT_B` | Report the two role IDs and compare normalized joint successor counts for the two whole spellings. Returns equal, different with a witness, or unknown. |
+| `predict FILE PREFIX` | Average the role and original forecasts after an event. Keep the original when its top byte has at least half the mass. |
+| `sample FILE PREFIX COUNT SEED` | Generate raw bytes with the adjusted predictor. |
 | `ahead FILE PREFIX` | Eight forecasts from one prefix. Each entry gives the most likely byte and its mass. The modes can conflict as a sequence. |
 | `block FILE PREFIX` | Select a whole eight-byte continuation by rescoring up to three proposals under the original next-byte law. |
 | `aim FILE PREFIX GOAL HORIZON A B ...` | Rank supplied action strings by direct probability of GOAL at byte 1–8 after each action. No search bounds. |
@@ -82,6 +93,8 @@ A prefix of `-` continues the saved history. A prefix of `.` starts with empty w
 | `fill FILE PREFIX MASK BEAM SEED` | Fill each `??` in a hex mask. Return the best retained path, a posterior draw and a bound on the excluded fraction in parts per million. Width 256 suffices for one unknown byte. |
 | `plan FILE PREFIX GOAL DELAY BEAM A B ...` | Compare legal action strings A, B and so on by probability of the GOAL byte after DELAY unknown bytes. Report bounds, a distinguishing event for the first pair and a winner, tie or unknown. |
 | `probe FILE PREFIX REQUEST GOAL COST A B ...` | Calculate the gain from seeing the one-byte reply to REQUEST before choosing an action. COST uses 16,777,216 units per certain success. |
+
+`roles`, `predict` and `sample` also work in `live`. Only the initial 16,384 completed examples per level fit its questions. Later examples fit its answers. Before a level has answers it contributes nothing to `predict` or `sample`.
 
 Use `ahead`, `block`, `aim`, `events`, `far`, `blend` and `aimfar` in `live` with the file and prefix omitted. The first three require a completed eight-byte window. The others require at least 65 bytes of event training. Without a continuous 65-byte stretch the far reads can only use their prior. The first byte of `ahead` equals `next`. The first byte of `block` can differ if a different whole path has greater joint probability. Neither command alters the live state.
 

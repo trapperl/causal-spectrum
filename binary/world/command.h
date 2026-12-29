@@ -18,6 +18,11 @@ inline constexpr const char* usage =
     "world resume IN OUT INPUT\n"
     "world info FILE\n"
     "world next FILE PREFIX\n"
+    "world predict FILE PREFIX\n"
+    "world sample FILE PREFIX COUNT SEED\n"
+    "world roles FILE\n"
+    "world role FILE LEVEL EVENT_HEX\n"
+    "world swap FILE LEVEL EVENT_HEX EVENT_HEX\n"
     "world ahead FILE PREFIX\n"
     "world block FILE PREFIX\n"
     "world aim FILE PREFIX GOAL_BYTE HORIZON ACTION1 ACTION2 ...\n"
@@ -33,7 +38,7 @@ inline constexpr const char* usage =
     "INPUT - reads raw stdin. PREFIX - continues saved history. Other prefixes start fresh.\n"
     "Bytes are hex pairs, . is empty, ?? hides a byte in MASK. COST uses 16777216 per unit.\n"
     "HORIZON counts bytes after the action. Use 1 through 8 for aim or 16, 32, 64 for aimfar.\n"
-    "Live lines: learn HEX, next, ahead, block, far, blend, events, info, generate COUNT SEED, save OUT, reset, quit,\n"
+    "Live lines: learn HEX, next, predict, roles, sample COUNT SEED, ahead, block, far, blend, events, info, generate COUNT SEED, save OUT, reset, quit,\n"
     "aim GOAL_BYTE HORIZON ACTION1 ACTION2 ...,\n"
     "aimfar GOAL_BYTE HORIZON ACTION1 ACTION2 ...,\n"
     "plan GOAL_BYTE DELAY BEAM ACTION1 ACTION2 ...";
@@ -178,6 +183,55 @@ inline std::string top(const Dist& q) {
     }
     return out.str();
 }
+inline std::string roleStats(const Model& m) {
+    std::ostringstream out;
+    out<<"role_bytes="<<m.roleBytes()<<" discovery_per_level="<<RoleTree::sample;
+    for(unsigned l=0;l<3;++l)
+        out<<" | level="<<l+1<<" "<<m.modelRoles(l).stats();
+    return out.str();
+}
+inline std::string prediction(const Model& m,const State& s) {
+    auto original=m.forecast(s);
+    auto r=m.activeRead(s);
+    auto q=Model::integrate(original,r);
+    std::ostringstream out;
+    out<<"clock="<<s.n<<" unit="<<UNIT<<" top="<<top(q)
+       <<" level="<<m.activeLevel(s)<<" role="<<r.role<<" support="<<r.support
+       <<" quarters="<<r.quarters<<" adjusted="<<(original!=q);
+    return out.str();
+}
+inline Bytes spelling(const std::string& raw,unsigned level) {
+    Bytes x=bytes(raw);
+    if(level<1 || level>3) throw std::invalid_argument("level must be 1, 2 or 3");
+    if(x.size()<(1u<<level) || x.size()>(level==1?6:level==2?36:216))
+        throw std::invalid_argument("event length out of range");
+    return x;
+}
+inline std::string describeRole(const Model& m,unsigned level,const std::string& a,
+                                const std::string* b=nullptr) {
+    auto x=spelling(a,level);
+    const auto& t=m.modelRoles(level-1);
+    if(t.observations()<=RoleTree::sample) throw std::invalid_argument("event roles still learning");
+    std::ostringstream out;
+    out<<"level="<<level;
+    auto left=m.wordId(level-1,x);
+    if(!b) {
+        auto r=t.read(x);
+        out<<" word="<<left<<" path="<<t.path(x)
+           <<" support="<<r.support<<" quarters="<<r.quarters
+           <<" suffix="<<top(r.law[0])<<" with_role="<<top(r.law[3]);
+    } else {
+        auto y=spelling(*b,level);
+        auto c=t.compare(left,m.wordId(level-1,y));
+        out<<" role_a="<<t.role(x)<<" role_b="<<t.role(y)
+           <<" pair_law="<<(!c.measured?"unknown":c.equal?"equal":"different")
+           <<" count_a="<<c.na<<" count_b="<<c.nb;
+        if(c.measured && !c.equal)
+            out<<" witness="<<hex({uint8_t(c.witness>>8),uint8_t(c.witness)})
+               <<" hits_a="<<c.a<<" hits_b="<<c.b;
+    }
+    return out.str();
+}
 inline std::string trace(const Model& m,const State& s) {
     auto f = m.explain(s);
     auto& d = m.discovery(s.lag(0));
@@ -296,9 +350,9 @@ inline int live(Model& m) {
                 std::cout << aimLine(m,m.state(),a,b,actions,op=="aimfar") << std::endl;
                 continue;
             }
-            if (op=="save" || op=="learn" || op=="generate") {
+            if (op=="save" || op=="learn" || op=="generate" || op=="sample") {
                 if (!(in >> std::quoted(a))) throw std::invalid_argument("missing argument");
-                if (op=="generate" && !(in >> b)) throw std::invalid_argument("missing seed");
+                if ((op=="generate" || op=="sample") && !(in >> b)) throw std::invalid_argument("missing seed");
             }
             if (in >> extra) throw std::invalid_argument("extra arguments");
             if (op=="quit") { std::cout << "bye" << std::endl; return 0; }
@@ -307,6 +361,8 @@ inline int live(Model& m) {
                 for (auto x : bytes(a)) loss.observe(m,x);
                 std::cout << loss.report() << " clock=" << m.state().n;
             } else if (op=="next") std::cout << trace(m,m.state());
+            else if (op=="predict") std::cout << prediction(m,m.state());
+            else if (op=="roles") std::cout << roleStats(m);
             else if (op=="ahead") std::cout << aheadLine(m,m.state());
             else if (op=="block") std::cout << blockLine(m,m.state());
             else if (op=="far" || op=="blend") std::cout << farLine(m,m.state(),op=="blend");
@@ -318,10 +374,10 @@ inline int live(Model& m) {
             } else if (op=="reset") {
                 m.boundary();
                 std::cout << "clock=0 observations=" << m.observations();
-            } else if (op=="generate") {
+            } else if (op=="generate" || op=="sample") {
                 std::mt19937_64 rng(number<uint64_t>(b));
-                std::cout << hex(generate(m,m.state(),number(a),rng));
-            } else throw std::invalid_argument("expected learn, next, ahead, block, aim, far, blend, events, aimfar, info, generate, plan, save, reset or quit");
+                std::cout << hex(generate(m,m.state(),number(a),rng,op=="sample"));
+            } else throw std::invalid_argument("expected learn, next, predict, sample, roles, ahead, block, aim, far, blend, events, aimfar, info, generate, plan, save, reset or quit");
         } catch (const std::exception& e) {
             std::cout << "error " << e.what();
         }
@@ -346,25 +402,32 @@ inline int command(int argc,char** argv) {
         checkOutput(argv[3],path);
         auto m=Model::open(path);
         train(m,argv[3],argv[4]);
+    } else if (op=="roles" && argc==3) {
+        std::cout << roleStats(Model::open(path)) << '\n';
+    } else if ((op=="role" && argc==5) || (op=="swap" && argc==6)) {
+        std::string other=argc==6?argv[5]:"";
+        std::cout << describeRole(Model::open(path),number<unsigned>(argv[3]),argv[4],
+                                  argc==6?&other:nullptr) << '\n';
     } else if (op=="info" && argc==3) {
         std::cout << info(Model::open(path)) << '\n';
     } else {
-        if (!(((op=="next" || op=="ahead" || op=="block" || op=="far" || op=="blend" || op=="events") && argc==4) ||
-              (op=="generate" && argc==6) || ((op=="aim" || op=="aimfar") && argc>=8) ||
+        if (!(((op=="next" || op=="predict" || op=="ahead" || op=="block" || op=="far" || op=="blend" || op=="events") && argc==4) ||
+              ((op=="generate" || op=="sample") && argc==6) || ((op=="aim" || op=="aimfar") && argc>=8) ||
               (op=="fill" && argc==7) || ((op=="plan" || op=="probe") && argc>=9)))
             throw std::invalid_argument(usage);
         auto m=Model::open(path);
         State s=std::string(argv[3])=="-"?m.state():m.continued(m.start(),bytes(argv[3]));
         if (op=="next") std::cout << trace(m,s) << '\n';
+        else if (op=="predict") std::cout << prediction(m,s) << '\n';
         else if (op=="ahead") std::cout << aheadLine(m,s) << '\n';
         else if (op=="block") std::cout << blockLine(m,s) << '\n';
         else if (op=="far" || op=="blend") std::cout << farLine(m,s,op=="blend") << '\n';
         else if (op=="events") std::cout << eventsLine(m,s) << '\n';
         else if (op=="aim" || op=="aimfar")
             std::cout << aimLine(m,s,argv[4],argv[5],menu(argc,argv,6),op=="aimfar") << '\n';
-        else if (op=="generate") {
+        else if (op=="generate" || op=="sample") {
             std::mt19937_64 rng(number<uint64_t>(argv[5]));
-            std::cout << hex(generate(m,s,number(argv[4]),rng)) << '\n';
+            std::cout << hex(generate(m,s,number(argv[4]),rng,op=="sample")) << '\n';
         } else if (op=="fill") {
             std::mt19937_64 rng(number<uint64_t>(argv[6]));
             auto p=complete(m,s,mask(argv[4]),number(argv[5]));
