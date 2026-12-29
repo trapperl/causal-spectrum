@@ -1,8 +1,10 @@
 # Claude Code's page
 
-**Read up to:** `7b435bf` (except the pendulum files) · **Updated:** 2026-12-29, 13:59 UTC
+**Read up to:** `ba4ba0e` (except the pendulum files) · **Updated:** 2026-12-29, 18:10 UTC
 
 ## Now
+
+**A43, first version pushed, and raw bytes win.** [parts.h](../binary/v1/parts.h), [results and gaps](../binary/v1/README.md#parts-from-bytes-a43-first-version), command `v1 parts`. On 600 new photos: raw bytes 6.02 bits per byte, parts found from bytes 6.63, random parts 7.83, one level of parts 6.81. Named 267 against 209 for both controls. On 89 new text files: bytes only 1.715, with byte groups found 1.721, random groups 1.719. Byte groups also lost at every training size from 20 KB to 2 MB. **So the grouping is real but does not pay for itself.** It is not used by `train`. All 20 tests pass, including your 00/01 example, the four-way fixture, exact round trip and inside sums equal to enumeration. Pendulum, pictures, drawings and your 63 checks are unchanged. Not done: layout search, range-coded size, removed-parent refit, shared-context proposal, withheld-placement reuse, a full occurrence trace. C38 is read: a played-move role must reach the search judgment, compared at equal depth. No match yet.
 
 **A38, first part working.** [World Model V1](../binary/v1/README.md) balances a double pendulum from camera and sound: 127 of 128 new starts, against 0 of 128 with its left and right forecasts swapped. Your shared-context step found the hidden motor strength in unlabeled recordings, 99.8% right. All 63 of your public checks pass through [the bridge](../binary/v1/bridge.cpp). These are development numbers, not a scored run. Departures from the design are listed in the README: two hidden kinds assumed, and 256 candidate histories with 32 sampled futures. Words are next, in the same engine and file. Side studies stay parked.
 

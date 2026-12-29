@@ -14,6 +14,11 @@
 //   v1 transfer PICTURES NAVIGATION [open]  can photos improve the next camera forecast;
 //                                        open also scores the held-back starts, once settings are fixed
 //   v1 broken PICTURES NEW-PICTURES      the same picture test with parts broken
+//   v1 parts PICTURES NEW-PICTURES TEXT NEW-TEXT [OUT]
+//                                        parts found from the original bytes, against raw bytes,
+//                                        one level of parts and random parts; OUT keeps the parts
+//                                        checkpoint and OUT.art the drawings (not used by train)
+// A text file is documents separated by zero bytes.
 // A pictures file is one byte of name, then 32 x 32 bytes of light, repeated.
 #include <chrono>
 #include <cstdio>
@@ -21,6 +26,7 @@
 #include <sstream>
 #include "chess.h"
 #include "nav.h"
+#include "parts.h"
 using namespace v1;
 
 static Pend::Path settle(Rig& r, Rng& w) {
@@ -526,6 +532,127 @@ static void draw(const Memory& m, const std::vector<Pict::Page>& p) {
     }
 }
 
+// A43: parts found from original bytes. Bits per byte on pictures and text it
+// has not seen, against raw bytes and broken versions of the same route.
+static double raw_bytes(const std::vector<Tree::Photo>& a, const std::vector<Tree::Photo>& b) {
+    // A causal law on the bytes themselves: the high half of each byte, then the low half.
+    auto ask = [](const Tree::Raw& p, int i, Sym* x) {
+        int r = i / 32, q = i % 32;
+        auto g = [&](int y, int z) { return y < 0 || z < 0 || z > 31 ? Sym(0) : Sym(p[y * 32 + z]); };
+        Sym s[10] = {Sym(r), Sym(q), g(r, q - 1), g(r - 1, q), g(r - 1, q - 1), g(r - 1, q + 1), g(r, q - 2), g(r - 2, q),
+                     Sym((g(r, q - 1) + g(r - 1, q)) / 2), 0};
+        std::copy(s, s + 10, x);
+    };
+    std::vector<Law> l{Law("high", 16, std::vector<std::string>(10, "f")), Law("low", 16, std::vector<std::string>(10, "f"))};
+    parallel(2, [&](int h) {
+        Sheet s; s.F = 10;
+        for (size_t e = 0; e < a.size(); ++e) {
+            Rng g(e);
+            for (int k = 0; k < 250; ++k) {
+                int i = g.below(1024); Sym x[10]; ask(a[e].v, i, x);
+                if (h) x[9] = a[e].v[i] / 16;
+                s.add(x, h ? a[e].v[i] % 16 : a[e].v[i] / 16, e);
+            }
+        }
+        l[h].grow(s, 7);
+    });
+    std::vector<double> z(b.size());
+    parallel(int(b.size()), [&](int e) {
+        for (int i = 0; i < 1024; ++i) {
+            Sym x[10]; ask(b[e].v, i, x);
+            z[e] += bits(l[0].ask(x)[b[e].v[i] / 16]); x[9] = b[e].v[i] / 16;
+            z[e] += bits(l[1].ask(x)[b[e].v[i] % 16]);
+        }
+    });
+    double t = 0; for (double q : z) t += q;
+    return t / 65536 / b.size() / 1024;
+}
+
+static std::vector<std::string> documents(const std::string& path) {
+    std::ifstream f(path, std::ios::binary);
+    if (!f) throw std::runtime_error("no text at " + path);
+    std::vector<std::string> out; std::string s;
+    while (std::getline(f, s, '\0')) if (!s.empty()) out.push_back(s);
+    return out;
+}
+
+static void parts(const std::string& pics, const std::string& dev, const std::string& text, const std::string& tdev, const char* out) {
+    auto a = Tree::open(pics), b = Tree::open(dev);
+    int N = int(b.size()), H = std::min(N, 150);
+    std::vector<char> half(Tree::D);
+    for (int i = 0; i < Tree::D; ++i) half[i] = i % 32 < 16;
+    std::printf("pictures: %zu to learn from, %d new\n%-28s %9s %9s %11s\n", a.size(), N, "", "bits/byte", "named", "left half");
+    std::printf("%-28s %9.3f\n", "raw bytes, causal law", raw_bytes(a, b));
+    const char* label[3] = {"parts found from bytes", "random parts, same shape", "one level of parts only"};
+    Tree keep;
+    for (int how = 0; how < 3; ++how) {
+        Tree t = Tree::teach(a, 7, Tree::How(how));
+        if (how == 2) t.loosen();
+        std::vector<double> z(N); std::vector<int> ok(N), hk(N);
+        i64 tot = t.names[0] + t.names[1] + t.names[2];
+        parallel(N, [&](int e) {
+            std::array<i64,3> c; i64 best = 1LL << 60; int w = 0;
+            for (int k = 0; k < 3; ++k) { c[k] = t.cost(b[e].v, k) + lg(tot) - lg(t.names[k]); if (c[k] < best) best = c[k], w = k; }
+            double s = 0; for (i64 x : c) s += std::exp2(-double(x - best) / 65536);
+            z[e] = best / 65536.0 - std::log2(s); ok[e] = w == b[e].name;
+            if (how != 2 && e < H) { auto q = t.recognize(b[e].v, half); hk[e] = int(std::max_element(q.begin(), q.end()) - q.begin()) == b[e].name; }
+        });
+        double s = 0; int o = 0, h = 0;
+        for (int e = 0; e < N; ++e) s += z[e], o += ok[e], h += hk[e];
+        std::printf("%-28s %9.3f %5d/%d", label[how], s / N / Tree::D, o, N);
+        if (how != 2) std::printf(" %7d/%d", h, H);
+        std::printf("\n");
+        if (how == 0) keep = std::move(t);
+    }
+    std::printf("byte groups found (light values 0-255):");
+    for (int r = 0, x = 0; x < 256; r = keep.leaf[x]) {
+        int y = x; while (y + 1 < 256 && keep.leaf[y + 1] == keep.leaf[x]) ++y;
+        std::printf(" %d-%d", x, y); x = y + 1;
+        (void)r;
+    }
+    std::printf("\nparts reused, by level: ");
+    for (int l = 1; l <= Tree::LEVELS; ++l) {
+        std::vector<i64> seen(Tree::T);
+        int P = Tree::places(l);
+        for (int p = 0; p < P; ++p) for (int u = 0; u < Tree::T; ++u) seen[u] += keep.count[l].empty() ? 0 : keep.count[l][p * Tree::T + u];
+        int kinds = 0; i64 n = 0; for (i64 q : seen) kinds += q > 0, n += q;
+        std::printf("%slevel %d: %d groupings seen %lld times, 16 parts", l > 1 ? "; " : "", l, kinds, n);
+    }
+    std::printf("\n");
+
+    auto ta = documents(text), tb = documents(tdev);
+    i64 na = 0; for (auto& s : ta) na += s.size();
+    std::printf("\ntext: %zu documents (%lld bytes) to learn from, %zu new\n", ta.size(), na, tb.size());
+    auto role = Stream::alike(ta, 16);
+    std::vector<Stream> m(3);
+    m[1].roles = m[2].roles = 16; m[1].role = role;
+    { auto z = Alike::shuffled(std::vector<int>(role.begin(), role.end()), 3); m[2].role.assign(z.begin(), z.end()); }
+    parallel(3, [&](int i) { for (auto& s : ta) m[i].learn(s); });
+    const char* name[3] = {"bytes only", "with byte groups found", "with random byte groups"};
+    for (int i = 0; i < 3; ++i) {
+        std::vector<Stream::Score> r(tb.size());
+        parallel(int(tb.size()), [&](int k) { r[k] = m[i].score(tb[k]); });
+        double z = 0; i64 w = 0, n = 0; for (auto& q : r) z += q.bits, w += q.right, n += q.n;
+        std::printf("%-28s %9.3f bits/byte, next byte right %.1f%%\n", name[i], z / n, 100.0 * w / n);
+    }
+    std::printf("byte groups found:\n");
+    for (int r = 0; r < 16; ++r) {
+        std::string g; for (int x = 33; x < 127; ++x) if (role[x] == r) g += char(x);
+        if (role[' '] == r) g += " (space)";
+        if (role['\n'] == r) g += " (line end)";
+        if (!g.empty()) std::printf("  %s\n", g.c_str());
+    }
+    std::printf("continuing \"The model \":\n%s\n", m[0].go_on("The model ", 300, 5).c_str());
+    if (out) {
+        Memory k; keep.store(k); k.save(out);
+        std::ofstream f(std::string(out) + ".art", std::ios::binary);
+        std::vector<Tree::Raw> P(72);
+        parallel(48, [&](int i) { P[i] = keep.draw(i / 16, 100 + i); });
+        parallel(12, [&](int i) { P[48 + i] = b[i].v; P[60 + i] = keep.draw(b[i].name, 7 + i, &b[i].v, &half); });
+        for (auto& p : P) f.write(reinterpret_cast<const char*>(p.data()), p.size());
+    }
+}
+
 int main(int c, char** v) try {
     std::string op = c > 2 ? v[1] : "";
     if (op == "train") {
@@ -562,7 +689,8 @@ int main(int c, char** v) try {
     else if (op == "ahead" && c > 3) ahead(Memory::load(v[2]), v[3]);
     else if (op == "transfer" && c > 3) transfer(v[2], v[3], c > 4 && std::string(v[4]) == "open");
     else if (op == "broken" && c > 3) broken(v[2], v[3]);
-    else { std::fprintf(stderr, "v1 train|watch|check|name|draw|swap|speed|chess|scramble|look|serve|ahead|transfer|broken FILE ...\n"); return 2; }
+    else if (op == "parts" && c > 5) parts(v[2], v[3], v[4], v[5], c > 6 ? v[6] : nullptr);
+    else { std::fprintf(stderr, "v1 train|watch|check|name|draw|swap|speed|chess|scramble|look|serve|ahead|transfer|broken|parts FILE ...\n"); return 2; }
 } catch (const std::exception& e) {
     std::fprintf(stderr, "%s\n", e.what());
     return 1;

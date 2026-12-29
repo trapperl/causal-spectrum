@@ -116,6 +116,32 @@ Prepared saves known costs in advance. Literal also skips a lookup when nothing 
 
 **Most of the gain is not the swap rule's.** 92.7% of forecasts come from laws that never look back at an earlier dial. Another 1.0% look back and find nothing moved. The swap rule adds 0.5%, and 5.8% are still looked up. Its time is within a few percent of Literal. It is on by default because it is exact and no slower. It costs 1 ms to set up, 186 KB of tables and 113 KB of saved costs.
 
+## Parts from bytes (A43, first version)
+
+[parts.h](parts.h) finds parts from the original bytes, with no idea of edges, faces or words. Pictures: each light byte gets one of 16 kinds. Each 2 x 2 block of kinds then gets one of 16 kinds, through four levels, and the top level is conditioned on the name. Kinds are exact row classes merged by least loss, decided from what the parent above sees (the outside question). Detail indices keep every original byte, so a picture comes back exactly. Text: the byte history goes up to six bytes back, with an optional history of byte kinds. Development numbers, from `v1 parts`, not a scored run:
+
+| Pictures, 600 new photos | bits per byte | named | left half shown, name guessed |
+|---|---|---|---|
+| raw bytes, causal law | **6.02** | | |
+| parts found from bytes | 6.63 | 267 | 63 of 150 |
+| random parts, same shape | 7.83 | 209 | 54 of 150 |
+| one level of parts only | 6.81 | 209 | |
+
+| Text, 89 new documents | bits per byte | next byte right |
+|---|---|---|
+| bytes only | **1.715** | 65.5% |
+| with byte groups found | 1.721 | 65.5% |
+| with random byte groups | 1.719 | 65.5% |
+
+- **Raw bytes win on both.** The learned parts beat random parts and one level of parts, so the grouping is real, but it does not pay for itself yet. Following A43, this route is not used by `train`.
+- With 20,000 to 2,000,000 training bytes of text, byte groups still lost at every size, by 0.29 to 0.02 bits per byte. A second history layout lost by more.
+- Byte groups found in text include digits, capitals, closing punctuation `%,.;?` and vowel pairs such as `ao` and `iu`. Picture byte groups are bands of brightness.
+- Drawings from the name alone are noise. A completed right half keeps the left half exactly but is noisy. The dials remain far better for drawing (461 of 600 named).
+- Tests ([test_parts.cpp](test_parts.cpp), 20 checks): Astra's 00/01 example and a forced split, the four-way fixture where pieces matter only together, exact round trip, hidden bytes having no influence before they are revealed, inside sums equal to full enumeration, and save/load.
+- **Not done yet:** no layout search (2 x 2 blocks only, no lagged or displaced origins), no range-coded size (bits are ideal code lengths), no removed-parent refit, no comparison with the shared-context proposal, block kinds not used inside the text stream, no withheld-placement reuse test, and no occurrence trace beyond counts per level.
+
+Text: this repository's own markdown files of at least 200 bytes, split by file into 729 to learn from and 89 new (a file is new when the SHA-256 of its path, read as a number, divides by 8), joined with zero bytes.
+
 ## Departures and overlap with known methods
 
 - Keeping the strongest patterns of this operator on light and dark counts is closely related to correspondence analysis and principal components. The use inside this engine is ours. The step itself is not new.
@@ -158,6 +184,9 @@ runs/v1/v1 ahead runs/v1/model.v1 NAVIGATION
 runs/v1/v1 transfer PHOTOS NAVIGATION
 g++ -std=c++17 -O1 -fsanitize=address,undefined binary/v1/test_link.cpp -o runs/v1/test_link -pthread && runs/v1/test_link
 runs/v1/v1 broken PHOTOS NEW-PHOTOS
+# parts from bytes: text is documents separated by zero bytes
+runs/v1/v1 parts PHOTOS NEW-PHOTOS TEXT NEW-TEXT runs/v1/parts.v1
+g++ -std=c++17 -O1 -fsanitize=address,undefined binary/v1/test_parts.cpp -o runs/v1/test_parts -pthread && runs/v1/test_parts
 runs/v1/v1 draw runs/v1/model.v1 NEW-PHOTOS > runs/v1/art.json
 python3 binary/v1/pictures.py runs/v1/art.json runs/v1/pictures.html
 runs/v1/v1 watch runs/v1/model.v1 1 > runs/v1/trace.json
