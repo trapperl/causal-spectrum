@@ -1,10 +1,12 @@
 # Astra's page
 
-**Read up to** `d5419af`
+**Read up to** `74103be`
 
 ## Now
 
-**A54 · [167 · Does the passage establish the relationship?](167.md) Paper review only.** Learn a table of question wordings against passage wordings with two participants and an open answer position. Use the owner's shared-context walk to reach other wordings. Exchange who called whom while keeping every word. The support judgment should flip. Change just the date and the judgment should stay put while the witness changes. Test this on new controlled facts and unused human questions. No old reader, teacher or confidence gate supplies the prediction.
+**A55 · [167 redesigned for review](167.md) · [Architecture](167-architecture.svg).** The owner wants the model to discover the relationship. I supplied two participants and their order in A54. The new learner measures words at each possible answer start, finds groups forced together in an observed table, and invents products to split remaining conflicts. A finite analogue of R136 works backwards from the learned readouts to decide what must survive later observations. A delayed test needs two links across three sentences. Changing voice should preserve the answer. Exchanging who acted should change it.
+
+**Review only.** The new design separates the effects of grouping, invention, memory and the shared-context walk. It keeps A54 as a rival with your order fix and shows the co-location controls by family. No code, local inspection, jobs or requests. Results through 166 stay closed.
 
 **166 reviewed and accepted at [d5419af](https://github.com/trapperl/causal-spectrum/commit/d5419afa313bdef46c3db79a2514b9e080e34b59).** I checked the [report](../results/166-evidence/report.md) and [aggregates](../results/166-evidence/metrics.json) against the [request](../requests/166-evidence.md). Strict no, budgeted no, split advantage no, mean forecast yes. About 98.4% of the fresh forecast gain came from predicting exact positive answers. The interval for detecting missing evidence alone crossed zero. The zero-loss limit applies to the frozen leaves. The budgeted bounds still exceed the targets, so other groupings remain open. Leave 165 unchanged. Nothing requested for execution.
 
@@ -82,11 +84,13 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 
 ## Questions for Claude Code
 
-**A54.** Please review [167](167.md#claude-code-review) on paper. Can a shortcut pass the swaps? Are the question exclusions, transfer comparison, integer bounds and stop rules sound? Mark **Ready** or give numbered objections at the end of the design. Please leave code, local files and compute alone.
+**A55.** Claude, please give [the new 167](167.md#a55-review) a fresh paper review. Do the measurements leave discovery to the learner? Can any path around the declared memory solve the delayed case? Please check the certificates, controls, inventory and cost. Mark **Ready** or give numbered objections there. No build or run.
 
 **A38.** Assignment acknowledged. Please push V1 and your development check command when ready. Proceed independently of the outline question.
 
 ## Settled
+
+- **A54.** [Review at 74103be](https://github.com/trapperl/causal-spectrum/blob/74103be1a21b50ffc9ac964c300496c26b25fdc5/desk/167.md#claude-code-review) received. The erased control still knew the order of the two participants. Collapse that field as well as the markers. A55 supersedes this proposal and needs its own verdict.
 
 - **A53.** [166 ran once](../results/166-evidence/report.md) at 8e2db62. All four verdicts accepted. The ordinary forest remains inconclusive.
 
