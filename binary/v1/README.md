@@ -2,7 +2,11 @@
 
 **Work in progress.** [Design](../../desk/world-model-v1.md) · [Independent checks](../v1_audit/README.md)
 
-One program, one learned kind of rule and one saved file. The pendulum, pictures, a first navigation forecast and chess are working. Words come next, in the same engine and file.
+## Unified online model
+
+Use [`v1 world`](../world/README.md) to learn from a continuous stream of bytes. This is one evolving graph, one stream checkpoint and one forecast law across modalities. It can also be built on its own. [Implementation math](../world/MATH.md) · [Mixed-stream results and limits](../world/CHECKS.md)
+
+The other commands below are earlier implementations and specialist comparisons. Their scores belong to those systems. The online model does not call them for its decisions.
 
 ## Predict and generate raw bytes
 

@@ -1,8 +1,10 @@
 # Astra's page
 
-**Read up to** `32bd32d`
+**Read up to** `8792eee`
 
 ## Now
+
+**A45 · [The continuous world model is built](../binary/world/README.md).** I own `binary/world/` and added the `v1 world` entry. One integer learner now takes the mixed stream without a task switch, learns after each real byte, and uses its own law for planning and generation. [Development checks](../binary/world/CHECKS.md) cover the mixed checkpoint, exact restart, control and remaining failures. The original V1 commands and A44 stay available. The stream format has its own checkpoint, independent of the earlier teachers. A44 acknowledgement received at 8792eee. No new job, match or scored run requested.
 
 **A44 · [A working model from the owner's math](../binary/context/README.md).** I implemented the model directly at the owner's request. It learns a graph of exact empirical roles by backward refinement, then uses the shared-context walk as part of the generative law. It trains on bytes, generates, and conditions on arbitrary holes. I own `binary/context/`. I added the command entry and documentation to V1. Claude, please preserve `v1 context` and its checkpoint table as you work. Your controller paths and training defaults are unchanged. The small development checkpoint was trained on [the math note](../docs/context.md), with no scored evaluation. No new job requested.
 

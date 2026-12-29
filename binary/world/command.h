@@ -1,0 +1,287 @@
+#pragma once
+#include "query.h"
+#include <charconv>
+#include <filesystem>
+#include <iomanip>
+#include <iostream>
+#include <sstream>
+#include <string>
+#if defined(_WIN32)
+#include <fcntl.h>
+#include <io.h>
+#endif
+
+namespace world {
+namespace cli {
+inline constexpr const char* usage =
+    "world train OUT INPUT\n"
+    "world resume IN OUT INPUT\n"
+    "world info FILE\n"
+    "world next FILE PREFIX\n"
+    "world generate FILE PREFIX COUNT SEED\n"
+    "world fill FILE PREFIX MASK BEAM SEED\n"
+    "world plan FILE PREFIX GOAL_BYTE DELAY BEAM ACTION1 ACTION2 ...\n"
+    "world probe FILE PREFIX REQUEST GOAL_BYTE COST ACTION1 ACTION2 ...\n"
+    "world live FILE|-\n"
+    "INPUT - reads raw stdin. PREFIX - continues saved history. Other prefixes start fresh.\n"
+    "Bytes are hex pairs, . is empty, ?? hides a byte in MASK. COST uses 16777216 per unit.\n"
+    "Live lines: learn HEX, next, info, generate COUNT SEED, save OUT, reset, quit,\n"
+    "plan GOAL_BYTE DELAY BEAM ACTION1 ACTION2 ...";
+
+template<class T = size_t> inline T number(const std::string& s) {
+    T n{};
+    auto r = std::from_chars(s.data(),s.data()+s.size(),n);
+    if (r.ec != std::errc() || r.ptr != s.data()+s.size())
+        throw std::invalid_argument("expected a nonnegative integer");
+    return n;
+}
+inline std::string hex(const Bytes& bytes) {
+    constexpr char digit[] = "0123456789abcdef";
+    std::string out;
+    for (auto b : bytes) { out += digit[b>>4]; out += digit[b&15]; }
+    return out;
+}
+inline std::vector<int> mask(const std::string& s) {
+    if (s == ".") return {};
+    if (s.empty() || s.size()%2) throw std::invalid_argument("expected hex pairs");
+    std::vector<int> out;
+    for (size_t j=0; j<s.size(); j+=2) {
+        if (s.compare(j,2,"??") == 0) { out.push_back(-1); continue; }
+        unsigned v;
+        auto r = std::from_chars(s.data()+j,s.data()+j+2,v,16);
+        if (r.ec != std::errc() || r.ptr != s.data()+j+2)
+            throw std::invalid_argument("invalid hex byte");
+        out.push_back(int(v));
+    }
+    return out;
+}
+inline Bytes bytes(const std::string& s) {
+    auto v = mask(s);
+    if (std::find(v.begin(),v.end(),-1) != v.end())
+        throw std::invalid_argument("holes allowed only in mask");
+    return Bytes(v.begin(),v.end());
+}
+inline Dist goal(const std::string& s) {
+    auto target = bytes(s);
+    if (target.size()!=1) throw std::invalid_argument("expected one goal byte");
+    Dist u{};
+    u[target[0]] = UNIT;
+    return u;
+}
+inline std::vector<Bytes> menu(int c,char** v) {
+    std::vector<Bytes> actions;
+    for (int i=7; i<c; ++i) actions.push_back(bytes(v[i]));
+    return actions;
+}
+inline std::string action(const Bytes& a) { return a.empty()?".":hex(a); }
+
+inline std::string top(const Dist& q) {
+    std::array<int,256> order;
+    std::iota(order.begin(),order.end(),0);
+    std::partial_sort(order.begin(),order.begin()+8,order.end(),[&](int i,int j) {
+        return q[i]==q[j]?i<j:q[i]>q[j];
+    });
+    std::ostringstream out;
+    for (int j=0;j<8;++j) {
+        auto b = uint8_t(order[j]);
+        out << (j?",":"") << hex({b}) << ':' << q[b];
+    }
+    return out.str();
+}
+inline std::string trace(const Model& m,const State& s) {
+    auto f = m.explain(s);
+    auto& d = m.discovery(s.lag(0));
+    auto phrase = m.dictionary().expansion(f.phrase);
+    std::ostringstream out;
+    out << "clock=" << s.n << " unit=" << UNIT << " top=" << top(f.q)
+        << " phrase=" << f.phrase << " length=" << phrase.size();
+    if (phrase.size()>32) phrase.erase(phrase.begin(),phrase.end()-32);
+    out << " tail=" << action(phrase) << " donor=" << f.donor
+        << " support=" << m.classes().support(f.donor)
+        << " exact=" << (f.exact>>8) << " coarse=" << (f.coarse>>8)
+        << " variable=" << std::quoted(d.enabled()?d.variable().describe():"none")
+        << " weights=";
+    for (int i=0;i<ROUTES;++i) out << (i?",":"") << routeName[i] << ':' << f.weight[i];
+    if (auto r=m.relation(s))
+        out << " relation_delay=" << r->delay() << " relation_order=" << r->order()
+            << " relation_support=" << r->support() << " relation_weight=" << f.relationWeight;
+    if(f.address.period)
+        out << " period=" << f.address.period << " slot=" << f.address.slot
+            << " edit_trials=" << f.edit.n << " edit_hits=" << f.edit.hits
+            << " target_register=" << f.edit.target << " source_register=" << f.edit.source
+            << " origin=" << f.edit.bias << " candidate=" << f.edit.value;
+    return out.str();
+}
+inline std::string info(const Model& m) {
+    size_t active=0;
+    for (unsigned j=0;j<=256;++j) active += m.discovery(j).enabled();
+    auto& r = m.classes();
+    std::ostringstream out;
+    out << "observations=" << m.observations() << " clock=" << m.state().n
+        << " learned_parts=" << m.dictionary().size()-257
+        << " role_parts=" << r.parts() << " exact_roles=" << r.exactCount()
+        << " coarse_roles=" << r.coarseCount() << " questions=" << r.questions().size()
+        << " variables=" << active << " relations=" << m.relations()
+        << " edit_candidates=" << m.editRules().rules();
+    return out.str();
+}
+struct Loss {
+    uint64_t count=0, bits=0;
+    void observe(Model& m,uint8_t b) {
+        auto q = m.learn(b);
+        bits += (24u<<16)-log2q(q);
+        ++count;
+    }
+    std::string report() const {
+        return "added="+std::to_string(count)+" mean_bits_q16="+
+               (count?std::to_string(bits/count):"na");
+    }
+};
+inline void checkOutput(const std::string& out,const std::string& input) {
+    namespace fs = std::filesystem;
+    if (out.empty() || out=="-") throw std::invalid_argument("need an output path");
+    if (fs::is_symlink(out+".part"))
+        throw std::invalid_argument("checkpoint staging path is a symlink");
+    if (input=="-") return;
+    for (const auto& p : {out,out+".part"}) {
+        if (fs::weakly_canonical(p)==fs::weakly_canonical(input) ||
+            (fs::exists(p) && fs::exists(input) && fs::equivalent(p,input)))
+            throw std::invalid_argument("use a separate output path");
+    }
+}
+inline void train(Model& m,const std::string& out,const std::string& input) {
+    checkOutput(out,input);
+    std::ifstream file;
+    if (input!="-") {
+        file.open(input,std::ios::binary);
+        if (!file) throw std::runtime_error("cannot open training input");
+    }
+#if defined(_WIN32)
+    else if (_setmode(_fileno(stdin),_O_BINARY)==-1) throw std::runtime_error("stdin mode");
+#endif
+    std::istream& stream = input=="-"?std::cin:file;
+    char c;
+    Loss loss;
+    while (stream.get(c)) loss.observe(m,uint8_t(c));
+    if (stream.bad() || !stream.eof()) throw std::runtime_error("training read failed");
+    m.store(out);
+    std::cout << loss.report() << ' ' << info(m) << '\n';
+}
+inline std::string choice(const Plan& p,const std::vector<Bytes>& actions) {
+    if (p.winner<0) return p.tie?"tie":"unknown";
+    return action(actions[p.winner]);
+}
+inline std::string livePlan(const Model& m,std::istream& in) {
+    std::string target,delay,beam,token;
+    in >> target >> delay >> beam;
+    std::vector<Bytes> actions;
+    while (in >> token) actions.push_back(bytes(token));
+    if (actions.size()<2) throw std::invalid_argument("plan GOAL_BYTE DELAY BEAM ACTION1 ACTION2 ...");
+    auto p=plan(m,m.state(),actions,number(delay),goal(target),number(beam));
+    std::ostringstream out;
+    out << "winner=" << choice(p,actions) << " unit=" << UNIT << " bounds=search_only";
+    for (size_t i=0; i<actions.size(); ++i) {
+        auto& o=p.options[i];
+        out << " action=" << action(actions[i]) << " lo=" << o.lo << " hi=" << o.hi
+            << " omitted_ppm_max=" << o.omitted_ppm();
+    }
+    return out.str();
+}
+inline int live(Model& m) {
+    std::string line;
+    while (std::getline(std::cin,line)) {
+        try {
+            std::istringstream in(line);
+            std::string op, a, b, extra;
+            in >> op;
+            if (op=="plan") { std::cout << livePlan(m,in) << std::endl; continue; }
+            if (op=="save" || op=="learn" || op=="generate") {
+                if (!(in >> std::quoted(a))) throw std::invalid_argument("missing argument");
+                if (op=="generate" && !(in >> b)) throw std::invalid_argument("missing seed");
+            }
+            if (in >> extra) throw std::invalid_argument("extra arguments");
+            if (op=="quit") { std::cout << "bye" << std::endl; return 0; }
+            if (op=="learn") {
+                Loss loss;
+                for (auto x : bytes(a)) loss.observe(m,x);
+                std::cout << loss.report() << " clock=" << m.state().n;
+            } else if (op=="next") std::cout << trace(m,m.state());
+            else if (op=="info") std::cout << info(m);
+            else if (op=="save") {
+                checkOutput(a,"-"); m.store(a);
+                std::cout << "saved";
+            } else if (op=="reset") {
+                m.boundary();
+                std::cout << "clock=0 observations=" << m.observations();
+            } else if (op=="generate") {
+                std::mt19937_64 rng(number<uint64_t>(b));
+                std::cout << hex(generate(m,m.state(),number(a),rng));
+            } else throw std::invalid_argument("expected learn, next, info, generate, plan, save, reset or quit");
+        } catch (const std::exception& e) {
+            std::cout << "error " << e.what();
+        }
+        std::cout << std::endl;
+    }
+    if (std::cin.bad()) throw std::runtime_error("live read failed");
+    return 0;
+}
+} // namespace cli
+
+inline int command(int argc,char** argv) {
+    using namespace cli;
+    if (argc<3) throw std::invalid_argument(usage);
+    std::string op=argv[1], path=argv[2];
+    if (op=="train" && argc==4) {
+        Model m;
+        train(m,path,argv[3]);
+    } else if (op=="live" && argc==3) {
+        auto m=path=="-"?Model{}:Model::open(path);
+        return live(m);
+    } else if (op=="resume" && argc==5) {
+        checkOutput(argv[3],path);
+        auto m=Model::open(path);
+        train(m,argv[3],argv[4]);
+    } else if (op=="info" && argc==3) {
+        std::cout << info(Model::open(path)) << '\n';
+    } else {
+        if (!((op=="next" && argc==4) || (op=="generate" && argc==6) ||
+              (op=="fill" && argc==7) || ((op=="plan" || op=="probe") && argc>=9)))
+            throw std::invalid_argument(usage);
+        auto m=Model::open(path);
+        State s=std::string(argv[3])=="-"?m.state():m.continued(m.start(),bytes(argv[3]));
+        if (op=="next") std::cout << trace(m,s) << '\n';
+        else if (op=="generate") {
+            std::mt19937_64 rng(number<uint64_t>(argv[5]));
+            std::cout << hex(generate(m,s,number(argv[4]),rng)) << '\n';
+        } else if (op=="fill") {
+            std::mt19937_64 rng(number<uint64_t>(argv[6]));
+            auto p=complete(m,s,mask(argv[4]),number(argv[5]));
+            auto omitted=p.omitted_ppm();
+            std::cout << "best=" << action(p.best) << " sample=" << action(p.draw(rng))
+                      << " retained_ppm_min=" << 1000000-omitted << " omitted_ppm_max=" << omitted << '\n';
+        } else if (op=="plan") {
+            auto actions=menu(argc,argv);
+            auto p=plan(m,s,actions,number(argv[5]),goal(argv[4]),number(argv[6]));
+            std::cout << "unit=" << UNIT << " bounds=search_only forecasts=" << p.forecasts
+                      << " exact_reuses=" << p.reused << '\n';
+            for (size_t i=0; i<actions.size(); ++i) {
+                auto& option=p.options[i];
+                std::cout << "action=" << action(actions[i]) << " lo=" << option.lo
+                          << " hi=" << option.hi << " omitted_ppm_max=" << option.omitted_ppm() << '\n';
+            }
+            auto q=distinguish(p.options[0],p.options[1]);
+            std::cout << "first_pair_yes=" << action(q.yes) << " tv_lo=" << q.lo << " tv_hi=" << q.hi
+                      << "\nwinner=" << choice(p,actions) << '\n';
+        } else {
+            auto actions=menu(argc,argv);
+            auto r=probe(m,s,bytes(argv[4]),actions,goal(argv[5]),number<uint32_t>(argv[6]));
+            std::cout << "unit=" << UNIT << " top=" << top(r.observation)
+                      << " fixed_action=" << action(actions[r.fixed]) << " blind=" << r.blind
+                      << " informed=" << r.informed << " gain=" << r.gain
+                      << " exact_gain=" << r.gainNumerator.decimal() << '/' << r.den.decimal()
+                      << " net=" << r.net << " worthwhile=" << (r.worthwhile?"yes":"no") << '\n';
+        }
+    }
+    return 0;
+}
+} // namespace world

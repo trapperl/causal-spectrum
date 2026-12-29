@@ -1,0 +1,281 @@
+#pragma once
+#include "parts.h"
+#include "discover.h"
+#include "roles.h"
+#include "relation.h"
+#include "edits.h"
+#include <fstream>
+#include <cstdio>
+
+namespace world {
+// The byte is observed exactly once. Alternative factorizations of its
+// law compete by realized likelihood. They are never independent votes.
+enum Route { BASE, LOCAL, PART, WALK, EXACT, COARSE, MEMORY, CHANGE, ROUTES };
+inline constexpr const char* routeName[ROUTES]={
+    "base","literal","phrase","walk","exact","coarse","memory","change"
+};
+struct Forecast {
+    std::array<Dist,ROUTES> law;
+    std::array<uint32_t,ROUTES> weight;
+    Dist q{};
+    Dist basic{};
+    Edits::Address address;
+    Edits::Effect edit;
+    uint32_t relationWeight=0;
+    uint32_t phrase=0, donor=0;
+    uint64_t exact=0, coarse=0;
+};
+struct Gate {
+    std::array<uint32_t,ROUTES> w;
+    Gate(){ w.fill(UNIT/ROUTES); }
+    // A changed definition cannot spend the vote earned by its predecessor.
+    void renewMemory() {
+        constexpr uint32_t share=UNIT/ROUTES;
+        uint64_t other=UNIT-w[MEMORY],rem=0;
+        if(!other) { w.fill(share); return; }
+        for(unsigned j=0;j<ROUTES;++j) if(j!=MEMORY) {
+            auto v=uint64_t(w[j])*(UNIT-share)+rem;
+            w[j]=uint32_t(v/other);
+            rem=v%other;
+        }
+        w[MEMORY]=share;
+    }
+    void reward(const Forecast& f,uint8_t b) {
+        // Fixed-share Bayesian update, with 1/128 of the prior restored
+        // after each step. Zero likelihood on an alternative is allowed.
+        std::array<uint64_t,ROUTES> a{};
+        uint64_t sum=0;
+        for(unsigned j=0;j<ROUTES;++j) {
+            a[j]=uint64_t(w[j])*f.law[j][b];
+            sum+=a[j];
+        }
+        if(!sum) { w.fill(UNIT/ROUTES); return; }
+        uint64_t rem=0;
+        for(unsigned j=0;j<ROUTES;++j) {
+            auto n=__uint128_t(a[j])*(UNIT-UNIT/128)+rem;
+            w[j]=uint32_t(n/sum)+UNIT/(128*ROUTES);
+            rem=uint64_t(n%sum);
+        }
+    }
+};
+
+class Model {
+    State live;
+    Parts parts;
+    Roles roles;
+    Edits edits;
+    Rows exactRows,coarseRows;
+    std::array<Gate,257> gate;
+    std::array<Discovery,257> probes;
+    // Stationary changes share one table across all occurrences of a
+    // command byte, whatever the absolute value before that command.
+    std::array<Row,257> changes;
+    std::map<uint16_t,Relation> transforms;
+    static uint16_t pairKey(const State& s) { return uint16_t((s.lag(1)<<8)|s.lag(0)); }
+    uint64_t seen=0, nextBuild=256;
+    static constexpr uint32_t roleLimit=8192;
+    static uint64_t key(uint32_t role,uint16_t b) {
+        return role?(uint64_t(role)<<8)|b:0;
+    }
+    static Dist consult(const Rows& table,uint64_t k,const Dist& back) {
+        auto it=table.find(k);
+        return it==table.end()?back:it->second.law(back);
+    }
+public:
+    uint64_t observations() const { return seen; }
+    const State& state() const { return live; }
+    State start() const { return State{}; }
+    void boundary() { live=start(); } // explicit external discontinuity only
+    const Parts& dictionary() const { return parts; }
+    const Roles& classes() const { return roles; }
+    const Edits& editRules() const { return edits; }
+    const Discovery& discovery(unsigned b) const { return probes.at(b); }
+    const Gate& weights(unsigned b) const { return gate.at(b); }
+    const Relation* relation(const State& s) const {
+        if(s.n<2) return nullptr;
+        auto i=transforms.find(pairKey(s));
+        return i==transforms.end()?nullptr:&i->second;
+    }
+    size_t relations() const {
+        return std::count_if(transforms.begin(),transforms.end(),[](auto& r){ return r.second.delay()!=0; });
+    }
+
+    void advance(State& s,uint8_t b) const { s.accept(b,parts.follow(s.part,b)); }
+    State continued(State s,const Bytes& prefix) const {
+        for(auto b:prefix) advance(s,b);
+        return s;
+    }
+    // A sufficient congruence for a frozen model. Keep every register that
+    // any active rule can still ask about, even if it isn't read now.
+    // New training can make previously unused registers relevant again.
+    std::vector<unsigned> retained() const {
+        std::array<bool,256> active{};
+        for(auto& d:probes) if(d.enabled()) {
+            auto& v=d.variable();
+            if(v.origin>=64 && v.origin<v.none) active[v.origin-64]=true;
+            for(unsigned i=0;i<v.arity;++i)
+                if(v.fields[i]>=64) active[v.fields[i]-64]=true;
+        }
+        std::vector<unsigned> ids;
+        for(unsigned i=0;i<256;++i) if(active[i]) ids.push_back(i);
+        return ids;
+    }
+    std::vector<uint32_t> residual(const State& s,const std::vector<unsigned>& ids) const {
+        uint32_t prev=parts.within(s.previous,roleLimit);
+        std::vector<uint32_t> k;
+        k.reserve(4+s.ring.size()+ids.size());
+        k.push_back(s.part);
+        k.push_back(roles.exact(prev)); k.push_back(roles.coarse(prev));
+        auto n=unsigned(std::min<uint64_t>(s.n,s.ring.size()));
+        k.push_back(n);
+        for(unsigned j=0;j<n;++j) k.push_back(s.lag(j));
+        for(unsigned i:ids) k.push_back(s.after.at(i));
+        return k;
+    }
+    // A read-only query, including all hypothetical rollouts.
+    Forecast explain(const State& s) const {
+        Forecast f;
+        auto& p=f.law;
+        const unsigned prompt=s.lag(0);
+        f.weight=gate[prompt].w;
+        p[BASE]=parts.row(0).law(uniform(),0,16);
+        p[LOCAL]=prompt<256?parts.row(prompt+1).law(p[BASE]):p[BASE];
+        f.phrase=parts.best(s.part);
+        p[PART]=p[LOCAL];
+        if(f.phrase>256) {
+            auto k=parts.best(parts.shorter(f.phrase));
+            if(k>256) p[PART]=parts.row(k).law(p[LOCAL]);
+            p[PART]=parts.row(f.phrase).law(p[PART],0,2);
+        }
+        f.donor=parts.within(s.part,roleLimit);
+        while(f.donor && !roles.support(f.donor)) f.donor=parts.shorter(f.donor);
+        p[WALK]=f.donor?roles.walk(f.donor):p[LOCAL];
+
+        // A learned role of the preceding part interacted with the last
+        // byte. The latter can be a command, a pixel or ordinary text.
+        uint32_t from=parts.within(s.previous,roleLimit);
+        f.exact=key(roles.exact(from),prompt);
+        f.coarse=key(roles.coarse(from),prompt);
+        p[EXACT]=consult(exactRows,f.exact,p[LOCAL]);
+        p[COARSE]=consult(coarseRows,f.coarse,p[LOCAL]);
+        auto& d=probes[prompt];
+        const Row* row=d.lookup(s);
+        p[MEMORY]=row?row->law(p[LOCAL],d.variable().offset(s),2):p[LOCAL];
+        p[CHANGE]=s.n>=2?changes[prompt].law(p[LOCAL],s.lag(1)):p[LOCAL];
+        // All components sum to UNIT. One unit per byte reserves literal
+        // support so a new byte always has a finite loss.
+        f.q=apportion(uint64_t(UNIT)*UNIT,[&](unsigned b) {
+            uint64_t z=0;
+            for(int i=0;i<ROUTES;++i) z+=uint64_t(p[i][b])*f.weight[i];
+            return z;
+        },true);
+        f.basic=f.q;
+        if(auto r=relation(s); r && r->usable(s)) {
+            auto shifted=r->predict(s,f.basic);
+            uint32_t w=f.relationWeight=r->trust();
+            f.q=apportion(uint64_t(UNIT)*UNIT,[&](unsigned i) {
+                return uint64_t(w)*shifted[i]+uint64_t(UNIT-w)*f.basic[i];
+            },true);
+        }
+        f.address=edits.locate(s);
+        f.edit=edits.forecast(s,f.address);
+        f.edit.apply(f.q);
+        return f;
+    }
+    Dist forecast(const State& s) const { return explain(s).q; }
+    Dist forecast() const { return forecast(live); }
+
+    // Return the actual pre-observation mass, never the refitted answer.
+    uint32_t learn(uint8_t b) {
+        if(seen>=((uint64_t(1)<<40)-1)) throw std::length_error("stream limit");
+        auto f=explain(live);
+        edits.learn(live,f.address,b);
+        unsigned prompt=live.lag(0);
+        gate[prompt].reward(f,b);
+        if(f.exact) exactRows[f.exact].add(b);
+        if(f.coarse) coarseRows[f.coarse].add(b);
+        if(live.n>=2) {
+            transforms[pairKey(live)].learn(live,b,f.basic);
+            changes[prompt].add(uint8_t(b-live.lag(1)));
+            // The part before the last observation now has a complete
+            // measured two-byte continuation. Never count an imagined one.
+            roles.add(parts.within(live.previous,roleLimit),uint8_t(prompt),b);
+        }
+        auto old=probes[prompt].variable();
+        probes[prompt].observe(live,b);
+        if(!(probes[prompt].variable()==old)) gate[prompt].renewMemory();
+        auto k=parts.learn(live.part,b);
+        live.accept(b,k);
+        if(++seen==nextBuild) {
+            roles.rebuild();
+            nextBuild+=std::min<uint64_t>(nextBuild,65536);
+        }
+        return f.q[b];
+    }
+
+    // Portable, materialized model. Includes active memory, counts,
+    // unfinished proposal batches and the exact phase of online updates.
+    // No access to training files and no replay needed to resume.
+    void save(std::ostream& out) const {
+        out.write("CSWORLD1",8);
+        write(out,seen); write(out,nextBuild); live.save(out);
+        parts.save(out); roles.save(out); edits.save(out);
+        saveRows(out,exactRows); saveRows(out,coarseRows);
+        for(auto& g:gate) for(auto w:g.w) write(out,w);
+        for(auto& p:probes) p.save(out);
+        for(auto& r:changes) r.save(out);
+        count(out,transforms.size());
+        for(auto& e:transforms) { write(out,e.first); e.second.save(out); }
+        out.write("done",4);
+        if(!out) throw std::runtime_error("write failed");
+    }
+    static Model load(std::istream& in) {
+        char sig[8];
+        if(!in.read(sig,8) || std::string(sig,8)!="CSWORLD1")
+            throw std::runtime_error("expected a world model");
+        Model m;
+        m.seen=read<uint64_t>(in);
+        m.nextBuild=read<uint64_t>(in);
+        m.live=State::load(in);
+        m.parts=Parts::load(in);
+        auto& s=m.live;
+        if(m.seen>=(uint64_t(1)<<40) || m.nextBuild<=m.seen ||
+           m.nextBuild-m.seen>65536 || s.n>m.seen ||
+           s.part>=m.parts.size() || s.previous>=m.parts.size() ||
+           (s.part==0)!=(s.n==0) || (s.previous==0)!=(s.n<2))
+            throw std::runtime_error("invalid clock or live phrase");
+        m.roles=Roles::load(in);
+        m.edits=Edits::load(in);
+        m.exactRows=loadRows(in); m.coarseRows=loadRows(in);
+        for(auto& g:m.gate) {
+            uint64_t sum=0;
+            for(auto& w:g.w) { w=read<uint32_t>(in); sum+=w; }
+            if(sum!=UNIT) throw std::runtime_error("bad mixture");
+        }
+        for(auto& p:m.probes) p=Discovery::load(in);
+        for(auto& r:m.changes) r=Row::load(in);
+        size_t entries=sizeOf(in,65536);
+        while(entries--) {
+            auto k=read<uint16_t>(in);
+            if(!m.transforms.emplace(k,Relation::load(in)).second)
+                throw std::runtime_error("duplicate relation");
+        }
+        if(!in.read(sig,4) || std::string(sig,4)!="done" || in.peek()!=std::char_traits<char>::eof())
+            throw std::runtime_error("invalid checkpoint end");
+        return m;
+    }
+    static Model open(const std::string& path) {
+        std::ifstream in(path,std::ios::binary);
+        if(!in) throw std::runtime_error("cannot open "+path);
+        return load(in);
+    }
+    void store(const std::string& path) const {
+        std::string tmp=path+".part";
+        std::ofstream out(tmp,std::ios::binary);
+        if(!out) throw std::runtime_error("cannot create "+tmp);
+        save(out); out.close();
+        if(!out || std::rename(tmp.c_str(),path.c_str()))
+            throw std::runtime_error("cannot save "+path);
+    }
+};
+} // namespace world
