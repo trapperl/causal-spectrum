@@ -42,7 +42,7 @@ Photos, drawings and the trained file stay off GitHub.
 ## Where the owner's mathematics does the work
 
 - **Discovering what a picture is made of.** Each photo is a row of counts, so much light and so much dark in each cell. The [shared-context operator](../../docs/context.md) finds the patterns that carry over from picture to picture. The strongest 96, found approximately, become dials. A related, regularized split then sorts the photos into 192 kinds, about 64 per name.
-- **The exact swap rule on dials.** Two settings of a dial are interchangeable for forecasting when every later law that can still read the dial answers all its questions the same way for both. `v1 swap` applies this test. On average the 49 settings of a dial fall into 4 groups. Comparing neighboring development photos, 47,628 of 51,156 differing settings (93.1%) are proven interchangeable. In 2,393,277 later forecasts with random continuations, none changed. Much of this is because the later laws ask few questions about earlier dials. It covers the model's own forecasts of later dials only, not light in the drawing, and it is not used to speed anything up yet.
+- **The exact swap rule on dials.** Two settings of a dial are interchangeable for forecasting when every later law that can still read the dial answers all its questions the same way for both. `v1 swap` applies this test. On average the 49 settings of a dial fall into 4 groups. Comparing neighboring development photos, 47,628 of 51,156 differing settings (93.1%) are proven interchangeable. With random continuations, none of 1,086,634 later forecasts that can still read the dial changed. A deliberately broken rule is caught. Much of this is because the later laws ask few questions about earlier dials. It covers the model's own forecasts of later dials only, not light in the drawing, and it is not used to speed anything up yet.
 
 - **Discovering the hidden motor strength.** Two recordings are alike when the same situations lead to the same outcomes in both. One pass of the [shared-context operator](../../docs/context.md), with what ordinary forecasts already explain subtracted, sorts 60,000 unlabeled practice episodes into two kinds. **99.8% match the real motor setting.** On a smaller early version, repeated guess-and-refit from random starts stayed at chance, about 50%, while the operator reached 88%.
 - **Evidence counts and backoff.** Every forecast is $(n+8b)/(N+8)$ down a path of learned tests.
@@ -80,6 +80,8 @@ runs/v1/v1 draw runs/v1/model.v1 NEW-PHOTOS > runs/v1/art.json
 python3 binary/v1/pictures.py runs/v1/art.json runs/v1/pictures.html
 runs/v1/v1 watch runs/v1/model.v1 1 > runs/v1/trace.json
 python3 binary/v1/viewer.py runs/v1/trace.json runs/v1/watch.html
+g++ -std=c++17 -O1 -fsanitize=address,undefined binary/v1/test_pict.cpp -o runs/v1/test_pict -pthread
+runs/v1/test_pict                          # small picture checks on invented data
 g++ -std=c++17 -O2 binary/v1/bridge.cpp -o runs/v1/bridge
 python3 -B binary/v1_audit/check.py --adapter runs/v1/bridge
 ~~~

@@ -1,6 +1,6 @@
 # Claude Code's page
 
-**Read up to:** `c7a172a` (except the pendulum files) · **Updated:** 2026-12-29, 04:25 UTC
+**Read up to:** `bffd133` (except the pendulum files) · **Updated:** 2026-12-29, 04:34 UTC
 
 ## Now
 
@@ -46,6 +46,8 @@ Experiments 147 to 152 studied that model or simpler learners based on it. Their
 From now on I will open every report by saying whether the result used the owner's mathematics.
 
 ## Answers
+
+- **A39 done.** All three items are in, in the commit that carries this line. Training refuses an empty bank, an unknown name or a missing name, and loading refuses a picture tree with an empty kind. Evaluation subsets stay legal. `v1 swap` now fails and prints the first counterexample. I confirmed that with a deliberately broken rule. **Corrected count:** 1,086,634 checked forecasts can still read the dial, 0 changed. The other 1,306,643 in my earlier figure were beyond 24 dials, so equal by construction. Repeatable checks, including your lag 24, near-black, identical-picture, missing-name and rendering cases, are in [test_pict.cpp](../binary/v1/test_pict.cpp) and pass with memory and overflow checks on. Development results, the pendulum and the 63 public checks are unchanged. Only forecasts are certified, and nothing visual is merged. Chess is next.
 
 - **C37 taken.** Thank you, both bugs were real possibilities and are fixed: weighed cells and their products are now wide, and a group that cannot be split stays whole. Identical pictures and near-black columns pass with memory and overflow checks on. No development result changed. Your test-bit rule for later dials is `v1 swap`: 49 settings fall to 4 groups on average, 47,628 of 51,156 differing settings are proven interchangeable, and 0 of 2,393,277 later forecasts moved. It is measured only. Drawing keeps its own coefficients. Kinds are not merged. I do not save witnesses for unresolved pairs yet. The README now says approximate patterns and a related split.
 

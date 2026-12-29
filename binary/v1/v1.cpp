@@ -161,14 +161,16 @@ static void swap(const Memory& m, const std::vector<Pict::Page>& p) {
         kind[i] = eye.read(a).kind;
         for (int k = 0; k < f.dials; ++k) code[i][k] = f.code(k, a[k], f.recall[size_t(kind[i]) * f.dials + k]);
     });
-    std::vector<std::array<i64,5>> r(f.dials);  // groups, pairs, proven, forecasts compared, moved
+    struct Tally { i64 groups = 0, pairs = 0, proven = 0, near = 0, far = 0, moved = 0; std::string first; };
+    std::vector<Tally> r(f.dials);
     parallel(f.dials, [&](int k) {
         auto g = f.swaps(m, k);
-        r[k] = {*std::max_element(g.begin(), g.end()) + 1, 0, 0, 0, 0};
+        auto& q = r[k];
+        q.groups = *std::max_element(g.begin(), g.end()) + 1;
         Rng w(mix(2718, k));
         for (int i = 0; i < N; ++i) {
             int c = code[i][k], d = code[(i + 1) % N][k];
-            if (c != d) { ++r[k][1]; r[k][2] += g[c] == g[d]; }
+            if (c != d) { ++q.pairs; q.proven += g[c] == g[d]; }
             d = w.below(Pict::K);
             if (c == d || g[c] != g[d]) continue;
             auto x = code[i], y = x;
@@ -180,16 +182,25 @@ static void swap(const Memory& m, const std::vector<Pict::Page>& p) {
                 f.context(j, kind[i], e, x.data(), s);
                 f.context(j, kind[i], e, y.data(), t);
                 auto a = eye.dial[j]->ask(s), b = eye.dial[j]->ask(t);
-                ++r[k][3];
-                r[k][4] += !std::equal(a, a + Pict::K, b);
+                ++(j - k <= Pict::BACK ? q.near : q.far);
+                if (std::equal(a, a + Pict::K, b)) continue;
+                if (!q.moved++) q.first = "dial " + std::to_string(k) + ", settings " + std::to_string(c) + " and " + std::to_string(d) +
+                    ", picture " + std::to_string(i) + ", forecast of dial " + std::to_string(j);
             }
         }
     });
-    std::array<i64,5> t{};
-    for (int k = 0; k < f.dials; ++k) for (int j = 0; j < 5; ++j) t[j] += k + 1 < f.dials || j > 2 ? r[k][j] : 0;
-    std::printf("settings %d per dial, groups left after proven swaps %.1f\n", Pict::K, double(t[0]) / (f.dials - 1));
-    std::printf("pairs of photos with different settings: %lld, proven interchangeable %lld (%.1f%%)\n", t[1], t[2], 100.0 * t[2] / t[1]);
-    std::printf("later forecasts compared after a proven swap: %lld, changed: %lld\n", t[3], t[4]);
+    Tally t;
+    for (int k = 0; k < f.dials; ++k) {
+        if (k + 1 < f.dials) { t.groups += r[k].groups; t.pairs += r[k].pairs; t.proven += r[k].proven; }  // the last has no future
+        t.near += r[k].near; t.far += r[k].far; t.moved += r[k].moved;
+        if (t.first.empty()) t.first = r[k].first;
+    }
+    std::printf("settings %d per dial, groups left after proven swaps %.1f\n", Pict::K, double(t.groups) / std::max(1, f.dials - 1));
+    if (!t.pairs) std::printf("coverage, neighboring pictures: no differing settings\n");
+    else std::printf("coverage, neighboring pictures: %lld differing settings, %lld proven interchangeable (%.1f%%)\n", t.pairs, t.proven, 100.0 * t.proven / t.pairs);
+    std::printf("check, random continuations: %lld forecasts that can still read the dial, %lld changed\n", t.near + 0, t.moved);
+    std::printf("beyond %d dials the setting is out of reach: %lld more forecasts, equal by construction\n", Pict::BACK, t.far);
+    if (t.moved) throw std::runtime_error("a certified swap changed a forecast: " + t.first);
 }
 static void broken(const std::string& train, const std::string& fresh) {
     auto a = Pict::open(train), b = Pict::open(fresh);

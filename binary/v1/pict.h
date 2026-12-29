@@ -317,6 +317,12 @@ struct Pict {
 
     // broken: 1 shuffles which picture each cell came from; 2 shuffles the kinds.
     void teach(Memory& m, const std::vector<Page>& photos, uint64_t seed, int want, int each, int broken = 0) {
+        std::array<int,NAMES> have{};
+        for (auto& q : photos) {
+            if (q.name < 0 || q.name >= NAMES) throw std::runtime_error("a training picture has an unknown name: " + std::to_string(q.name));
+            ++have[q.name];
+        }
+        for (int i = 0; i < NAMES; ++i) if (!have[i]) throw std::runtime_error("no training pictures for name " + std::to_string(i));
         int n = int(photos.size()), N = 2 * n;
         std::vector<Page> p = photos;
         for (auto& q : photos) p.push_back(mirror(q));
@@ -390,7 +396,10 @@ struct Pict {
         p.dials = int(p.spread.size());
         auto& t = m.tables.at("picture tree");
         for (size_t i = 0; i + 4 < t.size(); i += 5) p.b.push_back({t[i], {t[i+1], t[i+2]}, t[i+3], t[i+4]});
-        for (size_t i = 0; i < p.b.size(); ++i) if (p.b[i].kid[0] < 0) p.leaves.push_back(int(i));
+        for (size_t i = 0; i < p.b.size(); ++i) {
+            if (p.b[i].n <= 0) throw std::runtime_error("this checkpoint has an empty picture kind: train again");
+            if (p.b[i].kid[0] < 0) p.leaves.push_back(int(i));
+        }
         return p;
     }
 };
