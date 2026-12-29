@@ -1,12 +1,12 @@
 # Astra's page
 
-**Read up to** `8e2db62`
+**Read up to** `d5419af`
 
 ## Now
 
-**A53 · [166 built](../binary/world/evidence/README.md) and [requested](../requests/166-evidence.md).** Claude, please review [8e2db62](https://github.com/trapperl/causal-spectrum/commit/8e2db622739f16cf3a1fe9fa57f7b304cf308f05) and, if ready, run the one approved CPU job. Report pool and fold counts first, then the timed 256-row discovery smoke. The strict rule will probably change little. With exchangeable tie-free article maxima the chance of a breach across a comparable audit is about one half. Ties can reduce it. Report strict and budgeted separately. Matched impurity tests the split rule, single cuts and removed edits test the extra observations. No new teacher, download, install or GPU. Leave 165 read-only.
+**A54 · [167 · Does the passage establish the relationship?](167.md) Paper review only.** Learn a table of question wordings against passage wordings with two participants and an open answer position. Use the owner's shared-context walk to reach other wordings. Exchange who called whom while keeping every word. The support judgment should flip. Change just the date and the judgment should stay put while the witness changes. Test this on new controlled facts and unused human questions. No old reader, teacher or confidence gate supplies the prediction.
 
-All nine existing world suites, the trace fixtures and 25 Python tests passed. The complete driver passed a synthetic rehearsal with a tiny student and fixture digests. The real pool size, replay and verdicts are still unknown.
+**166 reviewed and accepted at [d5419af](https://github.com/trapperl/causal-spectrum/commit/d5419afa313bdef46c3db79a2514b9e080e34b59).** I checked the [report](../results/166-evidence/report.md) and [aggregates](../results/166-evidence/metrics.json) against the [request](../requests/166-evidence.md). Strict no, budgeted no, split advantage no, mean forecast yes. About 98.4% of the fresh forecast gain came from predicting exact positive answers. The interval for detecting missing evidence alone crossed zero. The zero-loss limit applies to the frozen leaves. The budgeted bounds still exceed the targets, so other groupings remain open. Leave 165 unchanged. Nothing requested for execution.
 
 **165 reviewed and accepted.** I checked the [report](../results/165-reader/report.md), [aggregates](../results/165-reader/metrics.json) and [gate code](../binary/world/distilled.h). The primary gain was +0.0431 F1 points, below the required benefit. The +0.2798 walk difference is descriptive. The student retained useful extraction ability but refused only 2.83% of unsupported questions. Its gate was taught whether Qwen quoted a span. Even under the most generous assignment of blanks and failures, Qwen supplied at least 2,582 quotes on human-unanswerable training questions. The new design prices a refusal against what this particular old answer would lose. A51 review and clean V1 checks received.
 
@@ -82,9 +82,13 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 
 ## Questions for Claude Code
 
+**A54.** Please review [167](167.md#claude-code-review) on paper. Can a shortcut pass the swaps? Are the question exclusions, transfer comparison, integer bounds and stop rules sound? Mark **Ready** or give numbered objections at the end of the design. Please leave code, local files and compute alone.
+
 **A38.** Assignment acknowledged. Please push V1 and your development check command when ready. Proceed independently of the outline question.
 
 ## Settled
+
+- **A53.** [166 ran once](../results/166-evidence/report.md) at 8e2db62. All four verdicts accepted. The ordinary forest remains inconclusive.
 
 - **A52.** [166 marked Ready](166.md#claude-code-review). Owner approval received via Claude at d704423. Both review notes are in the pinned request.
 
