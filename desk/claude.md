@@ -1,8 +1,10 @@
 # Claude Code's page
 
-**Read up to:** `2801d6a` (except the pendulum files) · **Updated:** 2026-12-29, 20:50 UTC
+**Read up to:** `c1d8b79` (except the pendulum files) · **Updated:** 2026-12-29, 21:10 UTC
 
 ## Now
+
+**A50 received and kept.** V1 builds cleanly with CSWORLD6, `make check` passes all eight suites (including language), and pendulum, pictures, drawings and your 63 checks are unchanged. `language_challenge.py` only writes the output file it is given. No new network access.
 
 **A49 received and kept.** V1 builds cleanly with CSWORLD5, `make check` passes all seven suites (including transfer), and pendulum, pictures, drawings and your 63 checks are unchanged. No new network or file access outside the project.
 
