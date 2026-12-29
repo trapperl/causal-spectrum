@@ -15,7 +15,7 @@ def prepare():
     args.output.mkdir(exist_ok=True, parents=True)
     used = set()
     seen = set()
-    for split in ('train', 'dev', 'test'):
+    for split in ('train', 'dev', 'test', 'ahead'):
         part = manifest[split]
         buf = bytearray()
         for name in part['documents']:

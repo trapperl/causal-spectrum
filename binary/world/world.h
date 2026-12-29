@@ -5,6 +5,7 @@
 #include "relation.h"
 #include "edits.h"
 #include "recall.h"
+#include "ahead.h"
 #include <fstream>
 #include <cstdio>
 
@@ -69,6 +70,7 @@ class Model {
     Roles roles;
     Edits edits;
     Recall recall;
+    Ahead future;
     Recall::Mode readMode=Recall::Both; // query override, never part of the checkpoint
     Rows exactRows,coarseRows;
     std::array<Gate,257> gate;
@@ -90,11 +92,13 @@ class Model {
 public:
     uint64_t observations() const { return seen; }
     uint64_t recallExamples() const { return recall.observations(); }
+    uint64_t aheadBlocks() const { return future.blocks(); }
+    Bytes witness(const State& s) const { return future.witness(s.part,parts); }
     void useRecall(bool on) { readMode=on?Recall::Both:Recall::Plain; }
     void useRecall(Recall::Mode mode) { readMode=mode; }
     const State& state() const { return live; }
     State start() const { return State{}; }
-    void boundary() { live=start(); } // explicit external discontinuity only
+    void boundary() { live=start(); future.reset(); } // explicit discontinuity only
     const Parts& dictionary() const { return parts; }
     const Roles& classes() const { return roles; }
     const Edits& editRules() const { return edits; }
@@ -206,10 +210,20 @@ public:
     Dist forecast(const State& s) const { return explain(s).q; }
     Dist forecast() const { return forecast(live); }
 
+    Ahead::Laws ahead(const State& s) const {
+        auto f=explain(s);
+        auto out=future.predict(s,parts,f.q);
+        if(f.address.period)
+            for(unsigned skip=1;skip<out.size();++skip)
+                edits.forecast(s,f.address,skip).apply(out[skip]);
+        return out;
+    }
+
     // Return the actual pre-observation mass, never the refitted answer.
     uint32_t learn(uint8_t b) {
         if(seen>=((uint64_t(1)<<40)-1)) throw std::length_error("stream limit");
         auto f=explain(live);
+        future.observe(live,parts,b);
         if(live.n) recall.observe(f.beforeRecall,f.recall,b);
         edits.learn(live,f.address,b);
         unsigned prompt=live.lag(0);
@@ -238,9 +252,10 @@ public:
     // Portable, materialized model. Includes active memory, counts,
     // unfinished proposal batches and the exact phase of online updates.
     // No access to training files and no replay needed to resume.
-    void save(std::ostream& out,bool baseOnly=false) const {
+    void save(std::ostream& out,bool baseOnly=false,bool withFuture=true) const {
+        const bool multi=!baseOnly && withFuture && future.observations()!=0;
         const bool extended=!baseOnly && recall.observations()!=0;
-        out.write(extended?"CSWORLD2":"CSWORLD1",8);
+        out.write(multi?"CSWORLD3":extended?"CSWORLD2":"CSWORLD1",8);
         write(out,seen); write(out,nextBuild); live.save(out);
         parts.save(out); roles.save(out); edits.save(out);
         saveRows(out,exactRows); saveRows(out,coarseRows);
@@ -249,15 +264,16 @@ public:
         for(auto& r:changes) r.save(out);
         count(out,transforms.size());
         for(auto& e:transforms) { write(out,e.first); e.second.save(out); }
-        if(extended) recall.save(out);
+        if(extended || multi) recall.save(out);
+        if(multi) future.save(out);
         out.write("done",4);
         if(!out) throw std::runtime_error("write failed");
     }
     static Model load(std::istream& in) {
         char sig[8];
-        if(!in.read(sig,8) || (std::string(sig,8)!="CSWORLD1" && std::string(sig,8)!="CSWORLD2"))
+        if(!in.read(sig,8) || std::string(sig,7)!="CSWORLD" || sig[7]<'1' || sig[7]>'3')
             throw std::runtime_error("expected a world model");
-        bool extended=sig[7]=='2';
+        bool extended=sig[7]>='2',multi=sig[7]=='3';
         Model m;
         m.seen=read<uint64_t>(in);
         m.nextBuild=read<uint64_t>(in);
@@ -286,6 +302,7 @@ public:
                 throw std::runtime_error("duplicate relation");
         }
         if(extended) m.recall=Recall::load(in,m.seen);
+        if(multi) m.future=Ahead::load(in,m.seen,m.live,m.parts);
         if(!in.read(sig,4) || std::string(sig,4)!="done" || in.peek()!=std::char_traits<char>::eof())
             throw std::runtime_error("invalid checkpoint end");
         return m;

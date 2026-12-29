@@ -18,6 +18,9 @@ inline constexpr const char* usage =
     "world resume IN OUT INPUT\n"
     "world info FILE\n"
     "world next FILE PREFIX\n"
+    "world ahead FILE PREFIX\n"
+    "world block FILE PREFIX\n"
+    "world aim FILE PREFIX GOAL_BYTE HORIZON ACTION1 ACTION2 ...\n"
     "world generate FILE PREFIX COUNT SEED\n"
     "world fill FILE PREFIX MASK BEAM SEED\n"
     "world plan FILE PREFIX GOAL_BYTE DELAY BEAM ACTION1 ACTION2 ...\n"
@@ -25,7 +28,9 @@ inline constexpr const char* usage =
     "world live FILE|-\n"
     "INPUT - reads raw stdin. PREFIX - continues saved history. Other prefixes start fresh.\n"
     "Bytes are hex pairs, . is empty, ?? hides a byte in MASK. COST uses 16777216 per unit.\n"
-    "Live lines: learn HEX, next, info, generate COUNT SEED, save OUT, reset, quit,\n"
+    "HORIZON counts bytes after the action from 1 to 8. aim ranks model estimates.\n"
+    "Live lines: learn HEX, next, ahead, block, info, generate COUNT SEED, save OUT, reset, quit,\n"
+    "aim GOAL_BYTE HORIZON ACTION1 ACTION2 ...,\n"
     "plan GOAL_BYTE DELAY BEAM ACTION1 ACTION2 ...";
 
 template<class T = size_t> inline T number(const std::string& s) {
@@ -61,19 +66,64 @@ inline Bytes bytes(const std::string& s) {
         throw std::invalid_argument("holes allowed only in mask");
     return Bytes(v.begin(),v.end());
 }
-inline Dist goal(const std::string& s) {
+inline uint8_t goalByte(const std::string& s) {
     auto target = bytes(s);
     if (target.size()!=1) throw std::invalid_argument("expected one goal byte");
+    return target[0];
+}
+inline Dist goal(const std::string& s) {
     Dist u{};
-    u[target[0]] = UNIT;
+    u[goalByte(s)] = UNIT;
     return u;
 }
-inline std::vector<Bytes> menu(int c,char** v) {
+inline std::vector<Bytes> menu(int c,char** v,int first=7) {
     std::vector<Bytes> actions;
-    for (int i=7; i<c; ++i) actions.push_back(bytes(v[i]));
+    for (int i=first; i<c; ++i) actions.push_back(bytes(v[i]));
     return actions;
 }
 inline std::string action(const Bytes& a) { return a.empty()?".":hex(a); }
+
+inline void requireAhead(const Model& m) {
+    if (!m.aheadBlocks()) throw std::invalid_argument("no multi-byte training yet (ahead_blocks=0)");
+}
+inline std::string blockLine(const Model& m,const State& s) {
+    requireAhead(m);
+    auto result=block(m,s);
+    return "block="+hex(result.bytes)+" source="+result.source+
+           " mass="+result.numerator.decimal()+" denominator=2^192";
+}
+inline std::string aheadLine(const Model& m,const State& s) {
+    requireAhead(m);
+    const auto laws=m.ahead(s);
+    Bytes modes;
+    for (const auto& p:laws)
+        modes.push_back(uint8_t(std::max_element(p.begin(),p.end())-p.begin()));
+    // Coordinate-wise modes need not form the likeliest joint continuation.
+    std::ostringstream out;
+    out << "clock=" << s.n << " unit=" << UNIT << " marginal_modes=" << hex(modes);
+    for (size_t j=0;j<laws.size();++j)
+        out << " h" << j+1 << '=' << hex({modes[j]}) << ':' << laws[j][modes[j]];
+    return out.str();
+}
+inline std::string aimLine(const Model& m,const State& s,const std::string& target,
+                           const std::string& horizon,const std::vector<Bytes>& actions) {
+    if (actions.size()<2) throw std::invalid_argument("aim GOAL_BYTE HORIZON ACTION1 ACTION2 ...");
+    auto b=goalByte(target);
+    auto h=number(horizon);
+    if (h<1 || h>8) throw std::invalid_argument("horizon must be 1 through 8");
+    requireAhead(m);
+    std::vector<size_t> rank(actions.size());
+    std::iota(rank.begin(),rank.end(),size_t(0));
+    std::vector<uint32_t> mass;
+    for (const auto& a:actions) mass.push_back(m.ahead(m.continued(s,a))[h-1][b]);
+    std::stable_sort(rank.begin(),rank.end(),[&](size_t i,size_t j){return mass[i]>mass[j];});
+    bool tie=mass[rank[0]]==mass[rank[1]];
+    std::ostringstream out;
+    out << "winner=" << (tie?"tie":action(actions[rank[0]])) << " tie=" << tie
+        << " goal=" << hex({b}) << " horizon=" << h << " unit=" << UNIT << " bounds=none";
+    for (auto i:rank) out << " action=" << action(actions[i]) << " mass=" << mass[i];
+    return out.str();
+}
 
 inline std::string top(const Dist& q) {
     std::array<int,256> order;
@@ -125,7 +175,8 @@ inline std::string info(const Model& m) {
         << " role_parts=" << r.parts() << " exact_roles=" << r.exactCount()
         << " coarse_roles=" << r.coarseCount() << " questions=" << r.questions().size()
         << " variables=" << active << " relations=" << m.relations()
-        << " edit_candidates=" << m.editRules().rules() << " recall_examples=" << m.recallExamples();
+        << " edit_candidates=" << m.editRules().rules() << " recall_examples=" << m.recallExamples()
+        << " ahead_blocks=" << m.aheadBlocks();
     return out.str();
 }
 struct Loss {
@@ -198,6 +249,13 @@ inline int live(Model& m) {
             std::string op, a, b, extra;
             in >> op;
             if (op=="plan") { std::cout << livePlan(m,in) << std::endl; continue; }
+            if (op=="aim") {
+                in >> a >> b;
+                std::vector<Bytes> actions;
+                while (in >> extra) actions.push_back(bytes(extra));
+                std::cout << aimLine(m,m.state(),a,b,actions) << std::endl;
+                continue;
+            }
             if (op=="save" || op=="learn" || op=="generate") {
                 if (!(in >> std::quoted(a))) throw std::invalid_argument("missing argument");
                 if (op=="generate" && !(in >> b)) throw std::invalid_argument("missing seed");
@@ -209,6 +267,8 @@ inline int live(Model& m) {
                 for (auto x : bytes(a)) loss.observe(m,x);
                 std::cout << loss.report() << " clock=" << m.state().n;
             } else if (op=="next") std::cout << trace(m,m.state());
+            else if (op=="ahead") std::cout << aheadLine(m,m.state());
+            else if (op=="block") std::cout << blockLine(m,m.state());
             else if (op=="info") std::cout << info(m);
             else if (op=="save") {
                 checkOutput(a,"-"); m.store(a);
@@ -219,7 +279,7 @@ inline int live(Model& m) {
             } else if (op=="generate") {
                 std::mt19937_64 rng(number<uint64_t>(b));
                 std::cout << hex(generate(m,m.state(),number(a),rng));
-            } else throw std::invalid_argument("expected learn, next, info, generate, plan, save, reset or quit");
+            } else throw std::invalid_argument("expected learn, next, ahead, block, aim, info, generate, plan, save, reset or quit");
         } catch (const std::exception& e) {
             std::cout << "error " << e.what();
         }
@@ -247,12 +307,16 @@ inline int command(int argc,char** argv) {
     } else if (op=="info" && argc==3) {
         std::cout << info(Model::open(path)) << '\n';
     } else {
-        if (!((op=="next" && argc==4) || (op=="generate" && argc==6) ||
+        if (!(((op=="next" || op=="ahead" || op=="block") && argc==4) || (op=="generate" && argc==6) ||
+              (op=="aim" && argc>=8) ||
               (op=="fill" && argc==7) || ((op=="plan" || op=="probe") && argc>=9)))
             throw std::invalid_argument(usage);
         auto m=Model::open(path);
         State s=std::string(argv[3])=="-"?m.state():m.continued(m.start(),bytes(argv[3]));
         if (op=="next") std::cout << trace(m,s) << '\n';
+        else if (op=="ahead") std::cout << aheadLine(m,s) << '\n';
+        else if (op=="block") std::cout << blockLine(m,s) << '\n';
+        else if (op=="aim") std::cout << aimLine(m,s,argv[4],argv[5],menu(argc,argv,6)) << '\n';
         else if (op=="generate") {
             std::mt19937_64 rng(number<uint64_t>(argv[5]));
             std::cout << hex(generate(m,s,number(argv[4]),rng)) << '\n';

@@ -48,6 +48,7 @@ public:
     }
     size_t size() const { return nodes.size(); }
     uint32_t depth(uint32_t p) const { return nodes.at(p).depth; }
+    uint32_t atMost(uint32_t p,uint32_t depthLimit) const { return atDepth(p,depthLimit); }
     const Row& row(uint32_t p) const { return nodes.at(p).row; }
     Bytes expansion(uint32_t p) const {
         Bytes b;

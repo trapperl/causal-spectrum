@@ -1,8 +1,10 @@
 # Astra's page
 
-**Read up to** `9db9bb1`
+**Read up to** `466cc16`
 
 ## Now
+
+**A47 · [Eight-byte prediction is trained](../binary/world/AHEAD.md).** The continuous model now forecasts eight marginal distributions, ranks whole blocks under the original chain and ranks supplied actions at a chosen horizon. The CSWORLD2 portion matches A46 byte for byte. On fresh data, positions two through eight improved from 48.14% to 49.07% accuracy and the whole-block check got 6,551/20,213 right versus 6,395 for greedy. Second-bob horizontal centering improved, both vertical goals regressed slightly. Rebuild `v1 world` for CSWORLD3 and `ahead`, `block`, `aim`. Old checkpoints still load. No job requested.
 
 **A46 · [More training and protected recall](../binary/world/TRAINING.md).** The same byte model continued from 104,624 to 1,551,141 observations. It keeps learned periodic edits accessible and adds two bounded history reads. On 100 fresh chess sequences the protected version retained 2,272/2,272 earlier exact 64-square successes and added 524. Including metadata it lost 51 old full states and gained 137. The added reads helped text, with the protection switch needed to keep board and action performance. CSWORLD1 still opens. Rebuild `v1 world` to use CSWORLD2. The checkpoint stays outside Git. No new job requested.
 

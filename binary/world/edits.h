@@ -85,14 +85,14 @@ public:
         return best;
     }
 private:
-    template<class F> static void candidates(const State& s,const Address& a,F f) {
+    template<class F> static void candidates(const State& s,const Address& a,F f,unsigned skip=0) {
         // At current offset k, an earlier register r pointing here has
         // unknown origin h=k-x[r]. Repeated conflicts vote for that h.
         const unsigned k=a.slot,d=a.period;
         for(unsigned r=1;r<k && r<=registers;++r) {
             unsigned raw=s.lag(k-r-1);
-            if(raw>k) continue;
-            unsigned h=k-raw;
+            if(raw>k+skip) continue;
+            unsigned h=k+skip-raw;
             auto indirect=[&](unsigned j) -> unsigned {
                 if(j>=k) return absent;
                 unsigned slot=h+s.lag(k-j-1);
@@ -102,10 +102,10 @@ private:
         }
     }
 public:
-    Effect forecast(const State& s,const Address& a) const {
+    Effect forecast(const State& s,const Address& a,unsigned skip=0) const {
         Effect best;
         auto it=regions.find(a.id());
-        if(!a.period || it==regions.end()) return best;
+        if(a.slot>=a.period || skip>=a.period-a.slot || it==regions.end()) return best;
         auto& g=it->second;
         unsigned k=a.slot;
         // A regular interior byte can outlive the region it indicated.
@@ -119,7 +119,9 @@ public:
             agreement+=s.lag(k-j-1)==s.lag(k-j-1+a.period)?1:-1;
         }
         if(agreement<=-2) return best;
-        best.n=g.trials[k]; best.hits=g.same[k]; best.value=s.lag(a.period-1);
+        // Move only the target. The prefix check, visible registers and
+        // read addresses remain in the original observation frame.
+        best.n=g.trials[k+skip]; best.hits=g.same[k+skip]; best.value=s.lag(a.period-1-skip);
         uint32_t improvement=4;
         candidates(s,a,[&](uint16_t id,unsigned r,unsigned h,auto indirect) {
             auto found=g.rules.find(id);
@@ -135,7 +137,7 @@ public:
             };
             for(auto [v,hits]:rule.values.hits) check(v,hits,0);
             for(unsigned j=1;j<=registers;++j) check(indirect(j),rule.hit[j-1],j);
-        });
+        },skip);
         return best;
     }
     void learn(const State& s,const Address& a,uint8_t y) {

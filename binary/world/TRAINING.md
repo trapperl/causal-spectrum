@@ -54,7 +54,7 @@ The supplied `Stream-Retained.csw` is 35,106,799 bytes. It includes 482,412 lear
 
 A 1,024-byte continuation on a disposable copy, split at byte 541 across `world` and `v1 world`, matched uninterrupted continuation byte for byte. The mixed score also reproduced after reload. The four test suites passed under GCC 14.2 with warnings treated as errors. The recall tests also passed with address and undefined-behavior sanitizers.
 
-From the repository root, with the pinned commit available in Git and a fresh output directory, the following recreates the earlier learner, both fits and the mixed scores. The producer writes a diagnostic prefix on stderr. The old learner creates the original warm start so it has no prior recall calibration.
+For this historical CSWORLD2 replay use a checkout of [832bb81](https://github.com/trapperl/causal-spectrum/commit/832bb81fb9df4fdf7e06b927752b9ddee6397456). For the current CSWORLD3 build follow [the eight-byte replay](AHEAD.md). From the repository root, with the pinned commit available in Git and a fresh output directory, the following recreates the earlier learner, both fits and the mixed scores. The producer writes a diagnostic prefix on stderr. The old learner creates the original warm start so it has no prior recall calibration.
 
 ~~~sh
 set -eu

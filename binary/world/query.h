@@ -125,6 +125,57 @@ struct Beam {
 };
 } // namespace query_detail
 
+// A string of marginal modes can combine mutually incompatible futures.
+// Rank complete proposals with the ordinary chain rule, exactly. Keep
+// greedy on ties. The winning string is only best among these proposals.
+struct BlockChoice {
+    Bytes bytes;
+    ctx::Mass numerator;
+    const char* source="greedy";
+};
+inline BlockChoice rankBlock(const Model& m,const State& prefix,
+                             const Ahead::Laws& direct,const Ahead::Laws& greedy) {
+    auto mode=[](const Dist& p) {
+        return uint8_t(std::max_element(p.begin(),p.end())-p.begin());
+    };
+    BlockChoice best{{},1,"greedy"};
+    Bytes modes;
+    for(unsigned j=0;j<Ahead::width;++j) {
+        auto b=mode(greedy[j]);
+        best.bytes.push_back(b);
+        best.numerator=query_detail::times(best.numerator,greedy[j][b]);
+        modes.push_back(mode(direct[j]));
+    }
+    auto tryPath=[&](const Bytes& bytes,const char* source) {
+        if(bytes.empty() || bytes==best.bytes) return;
+        State s=prefix;
+        ctx::Mass n=1;
+        bool onGreedy=true;
+        for(unsigned j=0;j<Ahead::width;++j) {
+            auto b=bytes[j];
+            auto v=onGreedy?greedy[j][b]:m.forecast(s)[b];
+            n=query_detail::times(n,v);
+            onGreedy=onGreedy && mode(greedy[j])==b;
+            m.advance(s,b);
+        }
+        if(best.numerator<n) best={bytes,n,source};
+    };
+    tryPath(modes,"modes");
+    tryPath(m.witness(prefix),"observed");
+    return best;
+}
+inline BlockChoice block(const Model& m,const State& prefix) {
+    auto direct=m.ahead(prefix);
+    State s=prefix;
+    Ahead::Laws greedy;
+    for(unsigned j=0;j<Ahead::width;++j) {
+        auto& p=greedy[j];
+        p=j?m.forecast(s):direct[0];
+        m.advance(s,uint8_t(std::max_element(p.begin(),p.end())-p.begin()));
+    }
+    return rankBlock(m,prefix,direct,greedy);
+}
+
 inline Bytes generate(const Model& m, State s, size_t count, std::mt19937_64& rng) {
     static_assert(UNIT && !(UNIT & (UNIT-1)), "expected power of two");
     Bytes result;

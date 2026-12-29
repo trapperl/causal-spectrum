@@ -1,0 +1,211 @@
+SHA256 and bytes
+86521cf4d5043d8a0bbf7f66a2fe12e4b149e932fa20f3026b52a8539f08d3c4 104624 warm.bytes
+79ef6c682ab2c27402f1a48a559aa8b515107875989a0fd60b04e11a462af25b 1446517 train.bytes
+610e7143dcdfcc90ac2b46639ce74fa85cb94f314f7b50d3c221bf203d79f388 10557182 original.csw
+80f2622a7da174f1b60d20ca1b37882cdf221ceaa11990eb8a86f7605826f60d 35106799 Stream-Retained.csw
+646ac77584dfab6aa1908ba75abbf6a0b55851968518317127a84c9b23891672 59090469 Stream-Ahead.csw
+0a1acdbcc46d62710ff92e66a1982c67a8d2d9af8ef2de8f0bd18e0e2cde1e43 183862 ahead.bytes
+
+Direct, greedy, persistence, lag and block selection on the fresh stream
+stream_bytes=183862 scored_bytes=161704
+group=all method=direct chunks=20213 exact8=6353 lost8=126 gained8=84
+group=all method=direct h=1 bytes=20213 top1=12320 bits_q16=2865152944 bits_per_byte_q16=141748 lost=0 gained=0
+group=all method=direct h=2 bytes=20213 top1=11914 bits_q16=3340255640 bits_per_byte_q16=165252 lost=1107 gained=968
+group=all method=direct h=3 bytes=20213 top1=10888 bits_q16=3733916849 bits_per_byte_q16=184728 lost=804 gained=1118
+group=all method=direct h=4 bytes=20213 top1=10079 bits_q16=4106232910 bits_per_byte_q16=203148 lost=918 gained=1066
+group=all method=direct h=5 bytes=20213 top1=9383 bits_q16=5015099301 bits_per_byte_q16=248112 lost=652 gained=752
+group=all method=direct h=6 bytes=20213 top1=9207 bits_q16=5143953828 bits_per_byte_q16=254487 lost=609 gained=939
+group=all method=direct h=7 bytes=20213 top1=8942 bits_q16=5260011733 bits_per_byte_q16=260229 lost=595 gained=883
+group=all method=direct h=8 bytes=20213 top1=9022 bits_q16=5186008129 bits_per_byte_q16=256567 lost=547 gained=834
+group=all method=direct h=2-8 bytes=141491 top1=69435 bits_q16=31785478390 bits_per_byte_q16=224646 lost=5232 gained=6560
+group=all method=greedy chunks=20213 exact8=6395 lost8=0 gained8=0
+group=all method=greedy h=1 bytes=20213 top1=12320 bits_q16=2865152944 bits_per_byte_q16=141748 lost=0 gained=0
+group=all method=greedy h=2 bytes=20213 top1=12053 bits_q16=4175180519 bits_per_byte_q16=206559 lost=0 gained=0
+group=all method=greedy h=3 bytes=20213 top1=10574 bits_q16=4933501324 bits_per_byte_q16=244075 lost=0 gained=0
+group=all method=greedy h=4 bytes=20213 top1=9931 bits_q16=5697060676 bits_per_byte_q16=281851 lost=0 gained=0
+group=all method=greedy h=5 bytes=20213 top1=9283 bits_q16=5948637894 bits_per_byte_q16=294297 lost=0 gained=0
+group=all method=greedy h=6 bytes=20213 top1=8877 bits_q16=6063937887 bits_per_byte_q16=300001 lost=0 gained=0
+group=all method=greedy h=7 bytes=20213 top1=8654 bits_q16=6264702015 bits_per_byte_q16=309934 lost=0 gained=0
+group=all method=greedy h=8 bytes=20213 top1=8735 bits_q16=6360745395 bits_per_byte_q16=314685 lost=0 gained=0
+group=all method=greedy h=2-8 bytes=141491 top1=68107 bits_q16=39443765710 bits_per_byte_q16=278772 lost=0 gained=0
+group=all method=repeat chunks=20213 exact8=211 lost8=6185 gained8=1
+group=all method=repeat h=1 bytes=20213 top1=3637 bits_q16=26071800938 bits_per_byte_q16=1289853 lost=8896 gained=213
+group=all method=repeat h=2 bytes=20213 top1=3986 bits_q16=25522872100 bits_per_byte_q16=1262695 lost=8412 gained=345
+group=all method=repeat h=3 bytes=20213 top1=3603 bits_q16=26125278246 bits_per_byte_q16=1292498 lost=7338 gained=367
+group=all method=repeat h=4 bytes=20213 top1=4065 bits_q16=25398616002 bits_per_byte_q16=1256548 lost=6312 gained=446
+group=all method=repeat h=5 bytes=20213 top1=3157 bits_q16=26826774698 bits_per_byte_q16=1327204 lost=6514 gained=388
+group=all method=repeat h=6 bytes=20213 top1=2807 bits_q16=27377276398 bits_per_byte_q16=1354439 lost=6485 gained=415
+group=all method=repeat h=7 bytes=20213 top1=3091 bits_q16=26930583590 bits_per_byte_q16=1332339 lost=6017 gained=454
+group=all method=repeat h=8 bytes=20213 top1=2423 bits_q16=27981255406 bits_per_byte_q16=1384319 lost=6713 gained=401
+group=all method=repeat h=2-8 bytes=141491 top1=23132 bits_q16=186162656440 bits_per_byte_q16=1315720 lost=47791 gained=2816
+group=all method=lag chunks=20213 exact8=433 lost8=5974 gained8=12
+group=all method=lag h=1 bytes=20213 top1=5581 bits_q16=6003265096 bits_per_byte_q16=297000 lost=7138 gained=399
+group=all method=lag h=2 bytes=20213 top1=6183 bits_q16=5629694239 bits_per_byte_q16=278518 lost=6479 gained=609
+group=all method=lag h=3 bytes=20213 top1=5403 bits_q16=6270845389 bits_per_byte_q16=310238 lost=5734 gained=563
+group=all method=lag h=4 bytes=20213 top1=6203 bits_q16=6135187270 bits_per_byte_q16=303526 lost=4445 gained=717
+group=all method=lag h=5 bytes=20213 top1=6080 bits_q16=5968147349 bits_per_byte_q16=295262 lost=3950 gained=747
+group=all method=lag h=6 bytes=20213 top1=5632 bits_q16=6043923362 bits_per_byte_q16=299011 lost=4088 gained=843
+group=all method=lag h=7 bytes=20213 top1=5951 bits_q16=5934071027 bits_per_byte_q16=293576 lost=3560 gained=857
+group=all method=lag h=8 bytes=20213 top1=5733 bits_q16=5962702046 bits_per_byte_q16=294993 lost=3795 gained=793
+group=all method=lag h=2-8 bytes=141491 top1=41185 bits_q16=41944570682 bits_per_byte_q16=296446 lost=32051 gained=5129
+group=text method=direct chunks=6325 exact8=136 lost8=73 gained8=64
+group=text method=direct h=1 bytes=6325 top1=3689 bits_q16=947609763 bits_per_byte_q16=149819 lost=0 gained=0
+group=text method=direct h=2 bytes=6325 top1=2525 bits_q16=1432104501 bits_per_byte_q16=226419 lost=367 gained=445
+group=text method=direct h=3 bytes=6325 top1=1857 bits_q16=1696784067 bits_per_byte_q16=268266 lost=411 gained=532
+group=text method=direct h=4 bytes=6325 top1=1418 bits_q16=1890279107 bits_per_byte_q16=298858 lost=383 gained=569
+group=text method=direct h=5 bytes=6325 top1=1138 bits_q16=2005045917 bits_per_byte_q16=317003 lost=350 gained=558
+group=text method=direct h=6 bytes=6325 top1=1024 bits_q16=2055048662 bits_per_byte_q16=324908 lost=309 gained=630
+group=text method=direct h=7 bytes=6325 top1=871 bits_q16=2104932200 bits_per_byte_q16=332795 lost=328 gained=598
+group=text method=direct h=8 bytes=6325 top1=811 bits_q16=2133592414 bits_per_byte_q16=337326 lost=291 gained=593
+group=text method=direct h=2-8 bytes=44275 top1=9644 bits_q16=13317786868 bits_per_byte_q16=300796 lost=2439 gained=3925
+group=text method=greedy chunks=6325 exact8=145 lost8=0 gained8=0
+group=text method=greedy h=1 bytes=6325 top1=3689 bits_q16=947609763 bits_per_byte_q16=149819 lost=0 gained=0
+group=text method=greedy h=2 bytes=6325 top1=2447 bits_q16=1824244473 bits_per_byte_q16=288418 lost=0 gained=0
+group=text method=greedy h=3 bytes=6325 top1=1736 bits_q16=2379802246 bits_per_byte_q16=376253 lost=0 gained=0
+group=text method=greedy h=4 bytes=6325 top1=1232 bits_q16=2698299767 bits_per_byte_q16=426608 lost=0 gained=0
+group=text method=greedy h=5 bytes=6325 top1=930 bits_q16=2877321066 bits_per_byte_q16=454912 lost=0 gained=0
+group=text method=greedy h=6 bytes=6325 top1=703 bits_q16=3006156697 bits_per_byte_q16=475281 lost=0 gained=0
+group=text method=greedy h=7 bytes=6325 top1=601 bits_q16=3090258607 bits_per_byte_q16=488578 lost=0 gained=0
+group=text method=greedy h=8 bytes=6325 top1=509 bits_q16=3163967417 bits_per_byte_q16=500232 lost=0 gained=0
+group=text method=greedy h=2-8 bytes=44275 top1=8158 bits_q16=19040050273 bits_per_byte_q16=430040 lost=0 gained=0
+group=text method=repeat chunks=6325 exact8=0 lost8=145 gained8=0
+group=text method=repeat h=1 bytes=6325 top1=132 bits_q16=9740747016 bits_per_byte_q16=1540039 lost=3589 gained=32
+group=text method=repeat h=2 bytes=6325 top1=185 bits_q16=9657385330 bits_per_byte_q16=1526859 lost=2387 gained=125
+group=text method=repeat h=3 bytes=6325 top1=283 bits_q16=9503244854 bits_per_byte_q16=1502489 lost=1661 gained=208
+group=text method=repeat h=4 bytes=6325 top1=367 bits_q16=9371124446 bits_per_byte_q16=1481600 lost=1113 gained=248
+group=text method=repeat h=5 bytes=6325 top1=336 bits_q16=9419883168 bits_per_byte_q16=1489309 lost=869 gained=275
+group=text method=repeat h=6 bytes=6325 top1=344 bits_q16=9407300272 bits_per_byte_q16=1487320 lost=663 gained=304
+group=text method=repeat h=7 bytes=6325 top1=362 bits_q16=9378988756 bits_per_byte_q16=1482844 lost=560 gained=321
+group=text method=repeat h=8 bytes=6325 top1=336 bits_q16=9419883168 bits_per_byte_q16=1489309 lost=468 gained=295
+group=text method=repeat h=2-8 bytes=44275 top1=2213 bits_q16=66157809994 bits_per_byte_q16=1494247 lost=7721 gained=1776
+group=text method=lag chunks=6325 exact8=0 lost8=145 gained8=0
+group=text method=lag h=1 bytes=6325 top1=1376 bits_q16=1666770638 bits_per_byte_q16=263521 lost=2531 gained=218
+group=text method=lag h=2 bytes=6325 top1=1084 bits_q16=1876573454 bits_per_byte_q16=296691 lost=1791 gained=428
+group=text method=lag h=3 bytes=6325 top1=860 bits_q16=1967563196 bits_per_byte_q16=311077 lost=1276 gained=400
+group=text method=lag h=4 bytes=6325 top1=821 bits_q16=2011902938 bits_per_byte_q16=318087 lost=901 gained=490
+group=text method=lag h=5 bytes=6325 top1=806 bits_q16=2041775404 bits_per_byte_q16=322810 lost=659 gained=535
+group=text method=lag h=6 bytes=6325 top1=791 bits_q16=2035237879 bits_per_byte_q16=321776 lost=507 gained=595
+group=text method=lag h=7 bytes=6325 top1=763 bits_q16=2043314878 bits_per_byte_q16=323053 lost=437 gained=599
+group=text method=lag h=8 bytes=6325 top1=749 bits_q16=2051658285 bits_per_byte_q16=324372 lost=365 gained=605
+group=text method=lag h=2-8 bytes=44275 top1=5874 bits_q16=14028026034 bits_per_byte_q16=316838 lost=5936 gained=3652
+group=rig method=direct chunks=7680 exact8=151 lost8=2 gained8=3
+group=rig method=direct h=1 bytes=7680 top1=2483 bits_q16=1863748702 bits_per_byte_q16=242675 lost=0 gained=0
+group=rig method=direct h=2 bytes=7680 top1=3248 bits_q16=1862846066 bits_per_byte_q16=242558 lost=695 gained=491
+group=rig method=direct h=3 bytes=7680 top1=2893 bits_q16=1992031608 bits_per_byte_q16=259379 lost=349 gained=548
+group=rig method=direct h=4 bytes=7680 top1=2527 bits_q16=2169150762 bits_per_byte_q16=282441 lost=487 gained=442
+group=rig method=direct h=5 bytes=7680 top1=2133 bits_q16=2959580374 bits_per_byte_q16=385362 lost=254 gained=161
+group=rig method=direct h=6 bytes=7680 top1=2063 bits_q16=3035632983 bits_per_byte_q16=395264 lost=257 gained=264
+group=rig method=direct h=7 bytes=7680 top1=1971 bits_q16=3098295451 bits_per_byte_q16=403423 lost=219 gained=262
+group=rig method=direct h=8 bytes=7680 top1=2077 bits_q16=3005369982 bits_per_byte_q16=391324 lost=226 gained=198
+group=rig method=direct h=2-8 bytes=53760 top1=16912 bits_q16=18122907226 bits_per_byte_q16=337107 lost=2487 gained=2366
+group=rig method=greedy chunks=7680 exact8=150 lost8=0 gained8=0
+group=rig method=greedy h=1 bytes=7680 top1=2483 bits_q16=1863748702 bits_per_byte_q16=242675 lost=0 gained=0
+group=rig method=greedy h=2 bytes=7680 top1=3452 bits_q16=2291383192 bits_per_byte_q16=298357 lost=0 gained=0
+group=rig method=greedy h=3 bytes=7680 top1=2694 bits_q16=2490047121 bits_per_byte_q16=324224 lost=0 gained=0
+group=rig method=greedy h=4 bytes=7680 top1=2572 bits_q16=2932053442 bits_per_byte_q16=381777 lost=0 gained=0
+group=rig method=greedy h=5 bytes=7680 top1=2226 bits_q16=3003841676 bits_per_byte_q16=391125 lost=0 gained=0
+group=rig method=greedy h=6 bytes=7680 top1=2056 bits_q16=2989209070 bits_per_byte_q16=389219 lost=0 gained=0
+group=rig method=greedy h=7 bytes=7680 top1=1928 bits_q16=3108661607 bits_per_byte_q16=404773 lost=0 gained=0
+group=rig method=greedy h=8 bytes=7680 top1=2105 bits_q16=3133238419 bits_per_byte_q16=407973 lost=0 gained=0
+group=rig method=greedy h=2-8 bytes=53760 top1=17033 bits_q16=19948434527 bits_per_byte_q16=371064 lost=0 gained=0
+group=rig method=repeat chunks=7680 exact8=0 lost8=150 gained8=0
+group=rig method=repeat h=1 bytes=7680 top1=1338 bits_q16=9975106164 bits_per_byte_q16=1298841 lost=1326 gained=181
+group=rig method=repeat h=2 bytes=7680 top1=1245 bits_q16=10121382330 bits_per_byte_q16=1317888 lost=2426 gained=219
+group=rig method=repeat h=3 bytes=7680 top1=1179 bits_q16=10225191222 bits_per_byte_q16=1331405 lost=1672 gained=157
+group=rig method=repeat h=4 bytes=7680 top1=1356 bits_q16=9946794648 bits_per_byte_q16=1295155 lost=1413 gained=197
+group=rig method=repeat h=5 bytes=7680 top1=443 bits_q16=11382817654 bits_per_byte_q16=1482137 lost=1895 gained=112
+group=rig method=repeat h=6 bytes=7680 top1=388 bits_q16=11469325064 bits_per_byte_q16=1493401 lost=1776 gained=108
+group=rig method=repeat h=7 bytes=7680 top1=423 bits_q16=11414274894 bits_per_byte_q16=1486233 lost=1637 gained=132
+group=rig method=repeat h=8 bytes=7680 top1=433 bits_q16=11398546274 bits_per_byte_q16=1484185 lost=1776 gained=104
+group=rig method=repeat h=2-8 bytes=53760 top1=5467 bits_q16=75958332086 bits_per_byte_q16=1412915 lost=12595 gained=1029
+group=rig method=lag chunks=7680 exact8=160 lost8=1 gained8=11
+group=rig method=lag h=1 bytes=7680 top1=1438 bits_q16=3204095615 bits_per_byte_q16=417199 lost=1226 gained=181
+group=rig method=lag h=2 bytes=7680 top1=1584 bits_q16=2743528427 bits_per_byte_q16=357230 lost=2048 gained=180
+group=rig method=lag h=3 bytes=7680 top1=1411 bits_q16=3173747959 bits_per_byte_q16=413248 lost=1443 gained=160
+group=rig method=lag h=4 bytes=7680 top1=1894 bits_q16=3009669354 bits_per_byte_q16=391884 lost=904 gained=226
+group=rig method=lag h=5 bytes=7680 top1=1929 bits_q16=2823750174 bits_per_byte_q16=367675 lost=508 gained=211
+group=rig method=lag h=6 bytes=7680 top1=1686 bits_q16=2867889731 bits_per_byte_q16=373423 lost=614 gained=244
+group=rig method=lag h=7 bytes=7680 top1=1665 bits_q16=2851652200 bits_per_byte_q16=371308 lost=518 gained=255
+group=rig method=lag h=8 bytes=7680 top1=1884 bits_q16=2816335346 bits_per_byte_q16=366710 lost=405 gained=184
+group=rig method=lag h=2-8 bytes=53760 top1=12053 bits_q16=20286573191 bits_per_byte_q16=377354 lost=6440 gained=1460
+group=chess method=direct chunks=6208 exact8=6066 lost8=51 gained8=17
+group=chess method=direct h=1 bytes=6208 top1=6148 bits_q16=53794479 bits_per_byte_q16=8665 lost=0 gained=0
+group=chess method=direct h=2 bytes=6208 top1=6141 bits_q16=45305073 bits_per_byte_q16=7297 lost=45 gained=32
+group=chess method=direct h=3 bytes=6208 top1=6138 bits_q16=45101174 bits_per_byte_q16=7265 lost=44 gained=38
+group=chess method=direct h=4 bytes=6208 top1=6134 bits_q16=46803041 bits_per_byte_q16=7539 lost=48 gained=55
+group=chess method=direct h=5 bytes=6208 top1=6112 bits_q16=50473010 bits_per_byte_q16=8130 lost=48 gained=33
+group=chess method=direct h=6 bytes=6208 top1=6120 bits_q16=53272183 bits_per_byte_q16=8581 lost=43 gained=45
+group=chess method=direct h=7 bytes=6208 top1=6100 bits_q16=56784082 bits_per_byte_q16=9146 lost=48 gained=23
+group=chess method=direct h=8 bytes=6208 top1=6134 bits_q16=47045733 bits_per_byte_q16=7578 lost=30 gained=43
+group=chess method=direct h=2-8 bytes=43456 top1=42879 bits_q16=344784296 bits_per_byte_q16=7934 lost=306 gained=269
+group=chess method=greedy chunks=6208 exact8=6100 lost8=0 gained8=0
+group=chess method=greedy h=1 bytes=6208 top1=6148 bits_q16=53794479 bits_per_byte_q16=8665 lost=0 gained=0
+group=chess method=greedy h=2 bytes=6208 top1=6154 bits_q16=59552854 bits_per_byte_q16=9592 lost=0 gained=0
+group=chess method=greedy h=3 bytes=6208 top1=6144 bits_q16=63651957 bits_per_byte_q16=10253 lost=0 gained=0
+group=chess method=greedy h=4 bytes=6208 top1=6127 bits_q16=66707467 bits_per_byte_q16=10745 lost=0 gained=0
+group=chess method=greedy h=5 bytes=6208 top1=6127 bits_q16=67475152 bits_per_byte_q16=10869 lost=0 gained=0
+group=chess method=greedy h=6 bytes=6208 top1=6118 bits_q16=68572120 bits_per_byte_q16=11045 lost=0 gained=0
+group=chess method=greedy h=7 bytes=6208 top1=6125 bits_q16=65781801 bits_per_byte_q16=10596 lost=0 gained=0
+group=chess method=greedy h=8 bytes=6208 top1=6121 bits_q16=63539559 bits_per_byte_q16=10235 lost=0 gained=0
+group=chess method=greedy h=2-8 bytes=43456 top1=42916 bits_q16=455280910 bits_per_byte_q16=10476 lost=0 gained=0
+group=chess method=repeat chunks=6208 exact8=211 lost8=5890 gained8=1
+group=chess method=repeat h=1 bytes=6208 top1=2167 bits_q16=6355947758 bits_per_byte_q16=1023831 lost=3981 gained=0
+group=chess method=repeat h=2 bytes=6208 top1=2556 bits_q16=5744104440 bits_per_byte_q16=925274 lost=3599 gained=1
+group=chess method=repeat h=3 bytes=6208 top1=2141 bits_q16=6396842170 bits_per_byte_q16=1030419 lost=4005 gained=2
+group=chess method=repeat h=4 bytes=6208 top1=2342 bits_q16=6080696908 bits_per_byte_q16=979493 lost=3786 gained=1
+group=chess method=repeat h=5 bytes=6208 top1=2378 bits_q16=6024073876 bits_per_byte_q16=970372 lost=3750 gained=1
+group=chess method=repeat h=6 bytes=6208 top1=2075 bits_q16=6500651062 bits_per_byte_q16=1047140 lost=4046 gained=3
+group=chess method=repeat h=7 bytes=6208 top1=2306 bits_q16=6137319940 bits_per_byte_q16=988614 lost=3820 gained=1
+group=chess method=repeat h=8 bytes=6208 top1=1654 bits_q16=7162825964 bits_per_byte_q16=1153805 lost=4469 gained=2
+group=chess method=repeat h=2-8 bytes=43456 top1=15452 bits_q16=44046514360 bits_per_byte_q16=1013588 lost=27475 gained=11
+group=chess method=lag chunks=6208 exact8=273 lost8=5828 gained8=1
+group=chess method=lag h=1 bytes=6208 top1=2767 bits_q16=1132398843 bits_per_byte_q16=182409 lost=3381 gained=0
+group=chess method=lag h=2 bytes=6208 top1=3515 bits_q16=1009592358 bits_per_byte_q16=162627 lost=2640 gained=1
+group=chess method=lag h=3 bytes=6208 top1=3132 bits_q16=1129534234 bits_per_byte_q16=181948 lost=3015 gained=3
+group=chess method=lag h=4 bytes=6208 top1=3488 bits_q16=1113614978 bits_per_byte_q16=179383 lost=2640 gained=1
+group=chess method=lag h=5 bytes=6208 top1=3345 bits_q16=1102621771 bits_per_byte_q16=177613 lost=2783 gained=1
+group=chess method=lag h=6 bytes=6208 top1=3155 bits_q16=1140795752 bits_per_byte_q16=183762 lost=2967 gained=4
+group=chess method=lag h=7 bytes=6208 top1=3523 bits_q16=1039103949 bits_per_byte_q16=167381 lost=2605 gained=3
+group=chess method=lag h=8 bytes=6208 top1=3100 bits_q16=1094708415 bits_per_byte_q16=176338 lost=3025 gained=4
+group=chess method=lag h=2-8 bytes=43456 top1=23258 bits_q16=7629971457 bits_per_byte_q16=175579 lost=19675 gained=17
+group=all method=block chunks=20213 exact8=6551 lost8=5 gained8=161
+group=text method=block chunks=6325 exact8=201 lost8=5 gained8=61
+group=rig method=block chunks=7680 exact8=216 lost8=0 gained8=66
+group=chess method=block chunks=6208 exact8=6134 lost8=0 gained8=34
+selected=greedy chunks=18960 exact8=6390 lost8=0 gained8=0
+selected=modes chunks=359 exact8=47 lost8=2 gained8=47
+selected=observed chunks=894 exact8=114 lost8=3 gained8=114
+
+Fresh commands
+starts=256 control_seed=9476301 noise_seed=9476302
+horizon=1 coordinate=x1 direct=4695 greedy=4695 idle=5142 uniform_times_5=25847 best=4661 changed=0 won=0 lost=0
+horizon=2 coordinate=y1 direct=12832 greedy=12794 idle=12836 uniform_times_5=64167 best=12641 changed=189 won=41 lost=63
+horizon=3 coordinate=x2 direct=3132 greedy=3354 idle=3361 uniform_times_5=16841 best=3075 changed=199 won=150 lost=9
+horizon=4 coordinate=y2 direct=25893 greedy=25883 idle=25928 uniform_times_5=129576 best=25567 changed=171 won=68 lost=71
+beam=8 horizon=3 distance=3402 certified=0 unresolved=256 ties=0 unresolved_lo_ties=0 changed=212 direct_won=167 direct_lost=5
+
+Earlier next-byte test against CSWORLD2
+group=all bytes=135980 top1=79048 top1_ppm=581320 bits_q16=21530207462 bits_per_byte_q16=158333 protected=48152 kept=79048 lost=0 gained=0
+group=payload bytes=130136 top1=76905 top1_ppm=590958 bits_q16=20151521755 bits_per_byte_q16=154849 protected=46806 kept=76905 lost=0 gained=0
+group=tags bytes=2497 top1=894 top1_ppm=358029 bits_q16=700183951 bits_per_byte_q16=280410 protected=862 kept=894 lost=0 gained=0
+group=text_length bytes=407 top1=392 top1_ppm=963144 bits_q16=15246679 bits_per_byte_q16=37461 protected=14 kept=392 lost=0 gained=0
+group=text bytes=52016 top1=29668 top1_ppm=570362 bits_q16=7855991093 bits_per_byte_q16=151030 protected=159 kept=29668 lost=0 gained=0
+group=rig_action bytes=1500 top1=286 top1_ppm=190666 bits_q16=260149522 bits_per_byte_q16=173433 protected=0 kept=286 lost=0 gained=0
+group=rig bytes=44800 top1=14700 top1_ppm=328125 bits_q16=11820157295 bits_per_byte_q16=263842 protected=14505 kept=14700 lost=0 gained=0
+group=chess_move bytes=1440 top1=571 top1_ppm=396527 bits_q16=403105555 bits_per_byte_q16=279934 protected=470 kept=571 lost=0 gained=0
+group=chess bytes=33320 top1=32537 top1_ppm=976500 bits_q16=475373367 bits_per_byte_q16=14266 protected=32142 kept=32537 lost=0 gained=0
+
+Development commands
+starts=256 control_seed=9476201 noise_seed=9476202
+horizon=1 coordinate=x1 direct=4478 greedy=4478 idle=4969 uniform_times_5=24903 best=4461 changed=0 won=0 lost=0
+horizon=2 coordinate=y1 direct=12923 greedy=12920 idle=12944 uniform_times_5=64696 best=12761 changed=190 won=51 lost=52
+horizon=3 coordinate=x2 direct=3131 greedy=3374 idle=3360 uniform_times_5=16850 best=3074 changed=208 won=168 lost=16
+horizon=4 coordinate=y2 direct=25887 greedy=25920 idle=25939 uniform_times_5=129609 best=25567 changed=175 won=79 lost=69
+beam=8 horizon=3 distance=3402 certified=0 unresolved=256 ties=0 unresolved_lo_ties=0 changed=229 direct_won=189 direct_lost=8
+
+Development blocks
+group=all method=direct chunks=8123 exact8=2418 lost8=61 gained8=34
+group=all method=greedy chunks=8123 exact8=2445 lost8=0 gained8=0
+group=all method=repeat chunks=8123 exact8=107 lost8=2338 gained8=0
+group=all method=lag chunks=8123 exact8=208 lost8=2241 gained8=4
+group=all method=block chunks=8123 exact8=2504 lost8=2 gained8=61

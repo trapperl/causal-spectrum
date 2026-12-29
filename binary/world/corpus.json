@@ -65,5 +65,18 @@
       "research/bqp-cancellation-geometry/sudoku/representations.md",
       "research/bqp-cancellation-geometry/sudoku/invention.md"
     ]
+  },
+  "ahead": {
+    "starts": 160,
+    "seed": 62081,
+    "documents": [
+      "binary/IDENTIFY.md",
+      "binary/BRIDGE.md",
+      "binary/GRAVITY.md",
+      "binary/OPPONENTS.md",
+      "binary/LISTEN.md",
+      "binary/CHESS-REPAIR.md",
+      "binary/BOARD.md"
+    ]
   }
 }
