@@ -8,6 +8,7 @@
 #include "ahead.h"
 #include "events.h"
 #include "transfer.h"
+#include "language.h"
 #include <fstream>
 #include <cstdio>
 
@@ -76,6 +77,7 @@ class Model {
     Events hierarchy;
     std::array<Transfer,3> links;
     uint64_t transferBytes=0;
+    Language language;
     Recall::Mode readMode=Recall::Both; // query override, never part of the checkpoint
     Rows exactRows,coarseRows;
     std::array<Gate,257> gate;
@@ -98,6 +100,20 @@ public:
     uint64_t observations() const { return seen; }
     uint64_t recallExamples() const { return recall.observations(); }
     uint64_t aheadBlocks() const { return future.blocks(); }
+    const Language& english() const { return language; }
+    Language::Answer ask(const std::string& passage,const std::string& question) const {
+        if(passage!="-") return language.ask(passage,question);
+        std::string recent;
+        unsigned length=unsigned(std::min<uint64_t>(live.n,live.ring.size()));
+        for(unsigned j=length;j;--j) recent+=char(live.lag(j-1));
+        return language.ask(recent,question);
+    }
+    // The same observations train both the original stream and the
+    // variable-binding read. The lesson ID is deliberately excluded.
+    void teach(const std::string& passage,const std::string& question,const std::string& answer) {
+        language.teach(passage,question,answer);
+        for(unsigned char b:passage+"\nQ: "+question+"\nA: "+answer+"\n\n") learn(b);
+    }
     uint64_t roleBytes() const { return transferBytes; }
     const Transfer& modelRoles(unsigned level) const { return links.at(level); }
     uint16_t wordId(unsigned level,const Bytes& x) const { return hierarchy.wordId(level,x); }
@@ -372,7 +388,8 @@ public:
         const bool events=multi && withEvents && eventBytes()!=0;
         const bool extended=!baseOnly && recall.observations()!=0;
         bool layer=events && withTransfer && transferBytes;
-        out.write(layer?"CSWORLD5":events?"CSWORLD4":multi?"CSWORLD3":extended?"CSWORLD2":"CSWORLD1",8);
+        bool taught=layer && language.lessons();
+        out.write(taught?"CSWORLD6":layer?"CSWORLD5":events?"CSWORLD4":multi?"CSWORLD3":extended?"CSWORLD2":"CSWORLD1",8);
         write(out,seen); write(out,nextBuild); live.save(out);
         parts.save(out); roles.save(out); edits.save(out);
         saveRows(out,exactRows); saveRows(out,coarseRows);
@@ -388,12 +405,13 @@ public:
             write(out,transferBytes);
             for(auto& t:links) t.save(out);
         }
+        if(taught) language.save(out);
         out.write("done",4);
         if(!out) throw std::runtime_error("write failed");
     }
     static Model load(std::istream& in) {
         char sig[8];
-        if(!in.read(sig,8) || std::string(sig,7)!="CSWORLD" || sig[7]<'1' || sig[7]>'5')
+        if(!in.read(sig,8) || std::string(sig,7)!="CSWORLD" || sig[7]<'1' || sig[7]>'6')
             throw std::runtime_error("expected a world model");
         bool extended=sig[7]>='2',multi=sig[7]>='3';
         Model m;
@@ -426,13 +444,14 @@ public:
         if(extended) m.recall=Recall::load(in,m.seen);
         if(multi) m.future=Ahead::load(in,m.seen,m.live,m.parts);
         if(sig[7]>='4') m.hierarchy=Events::load(in,m.live,m.parts,m.seen);
-        if(sig[7]=='5') {
+        if(sig[7]>='5') {
             m.transferBytes=read<uint64_t>(in);
             if(!m.transferBytes || m.transferBytes>m.eventBytes())
                 throw std::runtime_error("invalid role clock");
             for(unsigned l=0;l<m.links.size();++l)
                 m.links[l]=Transfer::load(in,m.transferBytes,l,m.hierarchy.vocabulary(l));
         }
+        if(sig[7]=='6') m.language=Language::load(in);
         if(!in.read(sig,4) || std::string(sig,4)!="done" || in.peek()!=std::char_traits<char>::eof())
             throw std::runtime_error("invalid checkpoint end");
         return m;

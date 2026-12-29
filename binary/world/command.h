@@ -17,6 +17,9 @@ inline constexpr const char* usage =
     "world train OUT INPUT\n"
     "world resume IN OUT INPUT\n"
     "world info FILE\n"
+    "world teach FILE|- OUT DEMOS.tsv|-\n"
+    "world ask FILE PASSAGE QUESTION\n"
+    "world language FILE\n"
     "world next FILE PREFIX\n"
     "world predict FILE PREFIX\n"
     "world sample FILE PREFIX COUNT SEED\n"
@@ -335,6 +338,35 @@ inline std::string livePlan(const Model& m,std::istream& in) {
     }
     return out.str();
 }
+inline std::string answerLine(const Model& m,const std::string& facts,const std::string& question) {
+    auto r=m.ask(facts,question);
+    return r.answer+"\t"+r.proof+"\tscore="+std::to_string(r.score);
+}
+inline void teachRows(Model& m,const std::string& dest,const std::string& path) {
+    checkOutput(dest,path);
+    std::ifstream file;
+    if(path!="-") {
+        file.open(path);
+        if(!file) throw std::runtime_error("cannot open lessons");
+    }
+    std::istream& src=path=="-"?std::cin:file;
+    std::string line;
+    unsigned n=0;
+    while(std::getline(src,line)) {
+        if(!line.empty() && line.back()=='\r') line.pop_back();
+        std::istringstream fields(line);
+        std::string id,story,q,a;
+        if(line.size()>32768 || !std::getline(fields,id,'\t') ||
+           !std::getline(fields,story,'\t') || !std::getline(fields,q,'\t') ||
+           !std::getline(fields,a) || a.find('\t')!=std::string::npos ||
+           id.empty() || story.empty() || q.empty() || a.empty())
+            throw std::invalid_argument("expected id, evidence, question, answer at row "+std::to_string(n+1));
+        m.teach(story,q,a); ++n;
+    }
+    if(!src.eof() || src.bad() || !n) throw std::invalid_argument("empty or unreadable lessons");
+    m.store(dest);
+    std::cout<<m.english().stats()<<" observations="<<m.observations()<<'\n';
+}
 inline int live(Model& m) {
     std::string line;
     while (std::getline(std::cin,line)) {
@@ -342,6 +374,15 @@ inline int live(Model& m) {
             std::istringstream in(line);
             std::string op, a, b, extra;
             in >> op;
+            if (op=="ask" || op=="teach") {
+                std::string answer;
+                if(!(in>>std::quoted(a)>>std::quoted(b)) ||
+                   (op=="teach" && !(in>>std::quoted(answer))) || (in>>extra))
+                    throw std::invalid_argument("expected quoted evidence, question and optional lesson answer");
+                if(op=="ask") std::cout<<answerLine(m,a,b)<<std::endl;
+                else { m.teach(a,b,answer); std::cout<<m.english().stats()<<std::endl; }
+                continue;
+            }
             if (op=="plan") { std::cout << livePlan(m,in) << std::endl; continue; }
             if (op=="aim" || op=="aimfar") {
                 in >> a >> b;
@@ -377,7 +418,7 @@ inline int live(Model& m) {
             } else if (op=="generate" || op=="sample") {
                 std::mt19937_64 rng(number<uint64_t>(b));
                 std::cout << hex(generate(m,m.state(),number(a),rng,op=="sample"));
-            } else throw std::invalid_argument("expected learn, next, predict, sample, roles, ahead, block, aim, far, blend, events, aimfar, info, generate, plan, save, reset or quit");
+            } else throw std::invalid_argument("expected learn, ask, teach, next, predict, sample, roles, ahead, block, aim, far, blend, events, aimfar, info, generate, plan, save, reset or quit");
         } catch (const std::exception& e) {
             std::cout << "error " << e.what();
         }
@@ -395,6 +436,14 @@ inline int command(int argc,char** argv) {
     if (op=="train" && argc==4) {
         Model m;
         train(m,path,argv[3]);
+    } else if (op=="ask" && argc==5) {
+        std::cout<<answerLine(Model::open(path),argv[3],argv[4])<<'\n';
+    } else if (op=="language" && argc==3) {
+        std::cout<<Model::open(path).english().stats()<<'\n';
+    } else if (op=="teach" && argc==5) {
+        checkOutput(argv[3],path);
+        auto m=path=="-"?Model{}:Model::open(path);
+        teachRows(m,argv[3],argv[4]);
     } else if (op=="live" && argc==3) {
         auto m=path=="-"?Model{}:Model::open(path);
         return live(m);

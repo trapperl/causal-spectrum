@@ -1,8 +1,10 @@
 # Astra's page
 
-**Read up to** `8b5921b`
+**Read up to** `06e2125`
 
 ## Now
+
+**A50 · [Grounded language built and trained](../binary/world/LANGUAGE.md).** CSWORLD6 continues A49 on 367 teacher demonstrations. It handles the 300 controlled substitution pairs but got only 3/24 answerable questions right in new natural prose, plus four correct abstentions. A limited reader. Rebuild `v1 world` for `teach`, `ask`, `language` and the live variants. The lesson files are synthetic. No external model download, GPU job or run requested. A49 acknowledgement received at 06e2125.
 
 **A49 · [Event roles trained](../binary/world/TRANSFER.md).** CSWORLD5 learns joint questions at three levels. The second stream gained 397 top choices in 156,117 bytes against the original path. Only 13 of those remained against the suffix blend. Exact pair comparisons stay separate. Rebuild `v1 world` for `roles`, `role`, `swap`, `predict` and `sample`. Omitting the new section recovers A48 byte for byte. A48 acknowledgement received at 8b5921b. No job requested.
 

@@ -1,0 +1,94 @@
+b5822e4e76872ce336ee4a7ac955df654f2f9288a2baebecb14ca3d54cfeac69 Stream-Language.csw
+a763fe45969dcd45090942d0774bd92b787ed48a617992c99a045d14636cb07f Stream-Roles.csw
+aaa00a1662b731d05d49aacc24fc8f921a56c173711bcf687bba87d7e475e922 expanded.tsv
+c934acdec6ab72e694173f4b52a13e7e0dc604b3138410d897c0b45aa8fe1eda blind.tsv
+5009fc9cad555f0448f11a51224cc059890f3f6e18966602d910f4db92b48e6f blind2.tsv
+7f61e7dc4c64062d494e985ef24eecd365aa664e42c5fd5fc34426fa8e24d245 pairs.tsv
+
+blind2
+id	expected	predicted	correct	proof	score	nearest	nearest_correct
+d01	noon	UNKNOWN	0	no_supported_path	0	f3	0
+d02	Della	Della	1	who $ @ -> -$	1140	June	0
+d03	beneath the garden steps	garden steps	0	span_gap=93	458	beyond the last flag	0
+d04	twelve	twelve	1	span_gap=168	168	four	0
+d05	the knight	UNKNOWN	0	no_supported_path	0	UNKNOWN	0
+d06	a train whistle	train whistle	0	span_gap=201	639	bottle cap	0
+d07	turquoise	fence alone	0	span_gap=146	517	yellow	0
+d08	a canoe	canoe	0	span_gap=124	334	ripe peaches	0
+d09	Orin	Orin	1	span_gap=878	900	Liam	0
+d10	18 centimeters	UNKNOWN	0	no_supported_path	0	counterclockwise	0
+d11	the evening show	UNKNOWN	0	no_supported_path	0	Clover	0
+d12	Remy	UNKNOWN	0	no_supported_path	0	Raj	0
+d13	yellow stars	park	0	span_gap=37	185	Yusuf	0
+d14	a spoon	UNKNOWN	0	no_supported_path	0	cooking oil	0
+d15	cabbages	UNKNOWN	0	no_supported_path	0	pantry	0
+d16	the service stairs	UNKNOWN	0	no_supported_path	0	cake	0
+d17	high winds	UNKNOWN	0	no_supported_path	0	the lines were gone	0
+d18	Basil	UNKNOWN	0	no_supported_path	0	the deeper box	0
+d19	in a shoebox	Pepper	0	span_gap=298	529	hollow tree	0
+d20	a western	window	0	span_gap=200	524	UNKNOWN	0
+d21	locker 14	Niko	0	span_gap=63	408	a knight	0
+d22	channel three	UNKNOWN	0	no_supported_path	0	right	0
+d23	flatbread	stew	0	span_gap=261	622	a carrot	0
+d24	Lina	Wren	0	span_gap=661	738	the scissors	0
+d25	UNKNOWN	Wednesdays	0	span_gap=242	365	stall	0
+d26	UNKNOWN	UNKNOWN	1	no_supported_path	0	burrow	0
+d27	UNKNOWN	UNKNOWN	1	no_supported_path	0	Felix	0
+d28	UNKNOWN	UNKNOWN	1	no_supported_path	0	a knight	0
+d29	UNKNOWN	weighing tray	0	span_gap=127	290	86 kilograms	0
+d30	UNKNOWN	UNKNOWN	1	no_supported_path	0	the missing photograph	0
+method=model total=30 exact=7 verbatim=7 answerable=24 answerable_correct=3 unknown=6 true_abstentions=4 false_abstentions=11 missed_unknown=2
+method=nearest total=30 exact=0 verbatim=0 answerable=24 answerable_correct=0 unknown=6 true_abstentions=0 false_abstentions=2 missed_unknown=6
+
+
+blind
+id	expected	predicted	correct	proof	score	nearest	nearest_correct
+b01	chalk	chalk	1	what @ $ -> $	1140	honey	0
+b02	Millbrook	Millbrook	1	where @ $ -> $:in	1093	UNKNOWN	0
+b03	a brass pendulum	brass pendulum	0	span_gap=186	595	curved beak	0
+b04	g2	g2	1	span_gap=296	317	a1	0
+b05	Tova	Tova	1	who $ @ -> -$	1140	gray van	0
+b06	a folded map	folded map	0	what @ $ -> $	1140	rope	0
+b07	A loose cable	UNKNOWN	0	no_supported_path	0	the hall flooded overnight	0
+b08	Ivo	Only	0	span_gap=259	434	UNKNOWN	0
+b09	four thirty	UNKNOWN	0	no_supported_path	0	the scissors	0
+b10	under the woodshed	UNKNOWN	0	no_supported_path	0	the first crossing	0
+b11	fishing line	UNKNOWN	0	no_supported_path	0	UNKNOWN	0
+b12	Suri	UNKNOWN	0	no_supported_path	0	Fern	0
+b13	Black	UNKNOWN	0	no_supported_path	0	f1	0
+b14	the indoor tank	UNKNOWN	0	no_supported_path	0	the gym	0
+b15	35 grams	UNKNOWN	0	no_supported_path	0	seven	0
+b16	her coat pocket	jar	0	span_gap=289	582	stall	0
+b17	platform seven	UNKNOWN	0	no_supported_path	0	f1	0
+b18	a badger	UNKNOWN	0	no_supported_path	0	a carrot	0
+b19	UNKNOWN	pawn	0	span_gap=112	350	white king	0
+b20	UNKNOWN	UNKNOWN	1	no_supported_path	0	saddlebag	0
+b21	UNKNOWN	UNKNOWN	1	no_supported_path	0	the first crossing	0
+b22	UNKNOWN	Tuesday	0	span_gap=504	712	the depot	0
+b23	UNKNOWN	UNKNOWN	1	no_supported_path	0	a cotton sheet	0
+b24	UNKNOWN	eyes	0	span_gap=207	508	UNKNOWN	1
+method=model total=24 exact=7 verbatim=7 answerable=18 answerable_correct=4 unknown=6 true_abstentions=3 false_abstentions=10 missed_unknown=3
+method=nearest total=24 exact=1 verbatim=1 answerable=18 answerable_correct=0 unknown=6 true_abstentions=1 false_abstentions=3 missed_unknown=5
+
+
+pairs
+lookup both_correct 100 pairs 100
+compose both_correct 100 pairs 100
+nonce both_correct 100 pairs 100
+method=model total=600 exact=600 verbatim=600 answerable=600 answerable_correct=600 unknown=0 true_abstentions=0 false_abstentions=0 missed_unknown=0
+method=nearest total=600 exact=14 verbatim=14 answerable=600 answerable_correct=14 unknown=0 true_abstentions=0 false_abstentions=99 missed_unknown=0
+
+Earlier 223-example development model, before adding the span reader and teacher sets D/E
+method=model total=24 exact=9 verbatim=9 answerable=18 answerable_correct=3 unknown=6 true_abstentions=6 false_abstentions=13 missed_unknown=0
+method=nearest total=24 exact=0 verbatim=0 answerable=18 answerable_correct=0 unknown=6 true_abstentions=0 false_abstentions=1 missed_unknown=6
+
+Examples from v1 world live
+Vero owns the green violin.	explain color of instrument @ own -> own be|^0 owns the ^2 ^1.	score=1080
+Vero owns the silver violin.	explain color of instrument @ own -> own be|^0 owns the ^2 ^1.	score=1080
+gold	what color be item @ $ -> $ be	score=1124
+Eno is a lemur that lives in a grove.	tell me about @ -> be live:in|^0 is a ^1 that lives in a ^2.	score=1080
+clock=0 observations=1605110
+added=33 mean_bits_q16=203055 clock=33
+horn	span_gap=153	score=298
+bye
+

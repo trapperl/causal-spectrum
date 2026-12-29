@@ -1,0 +1,80 @@
+teacherB001	Mara carries a cup. The cup is blue. A red plate rests on the table.	What color is the item Mara carries?	blue
+teacherB002	The scarf is yellow. Hugo carries a scarf. Bea carries the green bag.	What color is the item Hugo carries?	yellow
+teacherB003	Jo carries a lantern. The bucket is gray. The lantern is silver.	What color is the item Jo carries?	silver
+teacherB004	The kite is purple. Zara carries a kite. A white boat floats nearby.	What color is the item Zara carries?	purple
+teacherB005	Eli carries a basket. The bottle in the basket is brown. Nia carries a pink umbrella.	What color is the item Eli carries?	UNKNOWN
+teacherB006	The key is inside a tin. The tin is in the pantry. An empty jar is in the attic.	Which room holds the key?	pantry
+teacherB007	The crate is in the cellar. The suitcase is in the bedroom. The map is inside the suitcase.	Which room holds the map?	bedroom
+teacherB008	A pearl is inside the pouch. The pouch is in the study. The kitchen is locked.	Which room holds the pearl?	study
+teacherB009	The ring is inside a box. A tray is in the lounge. Nobody has located the box.	Which room holds the ring?	UNKNOWN
+teacherB010	A seed is inside the envelope. A pen lies in the office. The envelope is in the hall.	Which room holds the seed?	hall
+teacherB011	Asha owns the violin. Ben owns the flute. The flute is in the den. The violin is in the loft.	Where is the instrument Asha owns?	loft
+teacherB012	The drum is in the studio. Lila owns the drum. A harp stands in the lobby.	Where is the instrument Lila owns?	studio
+teacherB013	Omar owns the piano. The cello is in the parlor. The piano is in the chapel.	Where is the instrument Omar owns?	chapel
+teacherB014	The trumpet is in the shed. The guitar is in the kitchen. Ivo owns the guitar. Lena owns the trumpet.	Where is the instrument Ivo owns?	kitchen
+teacherB015	Tess owns the banjo. Cal owns the oboe. The banjo is in the barn. The oboe is in the attic.	Where is the instrument Tess owns?	barn
+teacherB016	Luca looks after the otter. The otter lives by the river. A hare lives in the meadow.	Where does the animal Luca looks after live?	river
+teacherB017	The owl lives in the tower. The fox lives in the forest. Rosa looks after the owl.	Where does the animal Rosa looks after live?	tower
+teacherB018	Kim looks after the pony. A duck lives on the pond. The pony lives in the stable.	Where does the animal Kim looks after live?	stable
+teacherB019	The gecko lives in the greenhouse. Tao looks after the gecko. Eve looks after the mouse in the shed.	Where does the animal Tao looks after live?	greenhouse
+teacherB020	A wolf lives in the hills. Vera looks after the rabbit. The rabbit lives in the garden.	Where does the animal Vera looks after live?	garden
+teacherB021	Inez has the compass. She walks from the pier to the ferry with it. Max stays on the pier.	Where is the compass now?	ferry
+teacherB022	Rafi keeps the notebook in his hand. He walks to the cafe and then to the library. Meg goes to the cafe.	Where is the notebook now?	library
+teacherB023	Sara carries the drum from the beach to the square. Then she takes it to the stage. The crowd stays in the square.	Where is the drum now?	stage
+teacherB024	Jon leaves the dock carrying the rope. He takes it to a place he keeps secret. Kay puts a net in the shed.	Where is the rope now?	UNKNOWN
+teacherB025	The lamp stays in Mira's hand. Mira moves from the porch to the hall. Then she enters the kitchen.	Where is the lamp now?	kitchen
+teacherB026	Noah owns a ruby. He gives it to Uma as a gift. Uma lends a book to Ian.	Who owns the ruby now?	Uma
+teacherB027	Dina owns a bicycle. She sells it to Paz. Paz parks it outside Leo's house.	Who owns the bicycle now?	Paz
+teacherB028	Tom buys a clock from Hana. Then he gives it to Suri as a present. Hana keeps a watch.	Who owns the clock now?	Suri
+teacherB029	Faye owns a vase. She gives it to Amir as a gift. Amir sells it to June.	Who owns the vase now?	June
+teacherB030	The cabin belongs to Nico. He sells it to Ada. Bo rents the cabin from Ada.	Who owns the cabin now?	Ada
+teacherB031	Mina carries the flag. She moves from the school to the bridge. Then she walks to the park.	Where was the person carrying the flag just before the park?	bridge
+teacherB032	Evan carries the torch. He walks from the gate to the cave and then to the lake. Ruby waits at the gate.	Where was the person carrying the torch just before the lake?	cave
+teacherB033	The painter carries the canvas. He leaves the hotel for the gallery. Then he enters the plaza.	Where was the person carrying the canvas just before the plaza?	gallery
+teacherB034	Alma carries the parcel. She travels from the factory to the station. Next she goes to the market.	Where was the person carrying the parcel just before the market?	station
+teacherB035	Ken carries the whistle. Tia carries a ball. Ken goes from the field to the bench and then to the tunnel.	Where was the person carrying the whistle just before the tunnel?	bench
+teacherB036	Bea hands the lemon to Yusuf. Yusuf takes it to the cafe. Bea heads to the park.	Who took the fruit to the cafe?	Yusuf
+teacherB037	Wren gives the apple to Lin. Wren stays at the farm. Lin takes it to the school.	Who took the fruit to the school?	Lin
+teacherB038	Sam gives the melon to Petra. Petra passes it to Luis. Luis takes it to the beach.	Who took the fruit to the beach?	Luis
+teacherB039	Dev hands the pear to Cora. Cora takes it to the fair. Dev brings a hat to the fair.	Who took the fruit to the fair?	Cora
+teacherB040	Jules hands the peach to Omar. Omar takes it to the station. Ruth goes to the station with a ticket.	Who took the fruit to the station?	Omar
+teacherB041	A marble is in the bag. The bag is in the cart. The cart moves from the yard to the barn.	Where is the marble now?	barn
+teacherB042	The stamp is inside the book. The book is in the backpack. The backpack moves from the library to the bus.	Where is the stamp now?	bus
+teacherB043	The coin is inside a purse. The purse sits inside a chest. The chest is moved out of the castle. Its destination is a secret.	Where is the coin now?	UNKNOWN
+teacherB044	A lens is in a case. The case is in the van. The van leaves the garage and arrives at the hill.	Where is the lens now?	hill
+teacherB045	The bell is inside the box. The box is on the sled. The sled moves from the lodge to the rink and then to the cabin.	Where is the bell now?	cabin
+teacherB046	The striped animal is a tiger. The tiger lives in the jungle. A lion lives in the grassland.	Where does the striped animal live?	jungle
+teacherB047	The turtle lives in the pond. The prickly animal is a hedgehog. The hedgehog lives in the hedge.	Where does the prickly animal live?	hedge
+teacherB048	The spotted animal is a leopard. The leopard lives in the mountains. The zebra lives on the plains.	Where does the spotted animal live?	mountains
+teacherB049	The bat lives in the cave. A sparrow lives in the tree. The nocturnal animal is the bat.	Where does the nocturnal animal live?	cave
+teacherB050	The furry animal is a hamster. The fish lives in the tank. The hamster lives in the cage.	Where does the furry animal live?	cage
+teacherB051	Nora holds the kite. Ray holds the fan. The kite is orange and the fan is white.	Who holds the orange object?	Nora
+teacherB052	The hat is green. The scarf is black. Priya holds the scarf. Seth holds the hat.	Who holds the black object?	Priya
+teacherB053	Ben holds the brush. Ella holds the mirror. The mirror is gold. The brush is red.	Who holds the gold object?	Ella
+teacherB054	The pencil is pink and the ruler is blue. Ali holds the pencil. Rae holds the ruler.	Who holds the blue object?	Rae
+teacherB055	Fran holds the mug. Sid holds the bowl. The bowl is brown. The mug is yellow.	Who holds the yellow object?	Fran
+teacherB056	The white knight starts on g1. It moves from g1 to f3. The black knight moves from b8 to c6.	Which square is the white knight on now?	f3
+teacherB057	The black rook starts on a8. It moves to a5. The white bishop moves from c1 to e3. The rook then moves to d5.	Which square is the black rook on now?	d5
+teacherB058	The white queen is on d1. It moves to h5. A black pawn moves from g7 to g6. The queen retreats to f3.	Which square is the white queen on now?	f3
+teacherB059	The black bishop begins on f8. It moves away from f8. The white knight moves to c3.	Which square is the black bishop on now?	UNKNOWN
+teacherB060	A white pawn is on b2. It advances to b4. The black rook moves from h8 to h6.	Which square is the white pawn on now?	b4
+teacherB061	The upper bob is red. The lower bob is blue. The upper bob swings left and then turns right. The lower bob swings left.	Which way is the red bob moving now?	right
+teacherB062	The lower bob is green. The upper bob is silver. The lower bob moves right before turning left. The upper bob moves right.	Which way is the green bob moving now?	left
+teacherB063	The upper bob is gold. The lower bob is gray. The lower bob falls down. The upper bob moves down and then back up.	Which way is the gold bob moving now?	up
+teacherB064	The upper bob is black and the lower bob is white. The lower bob rises up and then moves down. The upper bob rises up.	Which way is the white bob moving now?	down
+teacherB065	The lower bob is orange. The upper bob is purple. The upper bob swings right, reverses, and heads left. The lower bob swings right.	Which way is the purple bob moving now?	left
+teacherB066	The piece on b1 is a knight. The piece on c1 is a bishop. The piece on b1 moves to a3.	Which piece moved to a3?	knight
+teacherB067	A rook starts on h8. A pawn starts on g7. The piece on h8 moves to h4.	Which piece moved to h4?	rook
+teacherB068	The piece on d8 is a queen. The queen stays still. A different piece moves to e5.	Which piece moved to e5?	UNKNOWN
+teacherB069	A bishop stands on f1. A knight stands on g1. The piece on f1 moves to c4.	Which piece moved to c4?	bishop
+teacherB070	A king stands on e8. A rook stands on a8. The piece on e8 moves to d7.	Which piece moved to d7?	king
+teacherB071	Milo watches the upper bob. Ana watches the lower bob. The upper bob stops first.	Who watches the bob that stops first?	Milo
+teacherB072	The lower bob stops first. Yara watches the upper bob. Ed watches the lower bob.	Who watches the bob that stops first?	Ed
+teacherB073	Ivy watches the lower bob. Bo watches the upper bob. They switch bobs. The upper bob stops first.	Who watches the bob that stops first?	Ivy
+teacherB074	Remy watches the upper bob. Tess watches the lower bob. The lower bob stops first.	Who watches the bob that stops first?	Tess
+teacherB075	Oren watches the lower bob. Sal watches the upper bob. They switch bobs. The lower bob stops first.	Who watches the bob that stops first?	Sal
+teacherB076	Hope carries a lantern. Theo carries a mat. Hope enters the tent. Theo stays outside.	What does the person in the tent carry?	lantern
+teacherB077	The pilot carries a suitcase. The nurse carries a bottle. The nurse enters the clinic. The pilot heads to the airport.	What does the person in the clinic carry?	bottle
+teacherB078	Leah enters the museum. Wes goes to the station. Wes carries an umbrella. Leah carries a sketchbook.	What does the person in the museum carry?	sketchbook
+teacherB079	Nell carries a towel. Jan enters the shop. Nell waits on the street.	What does the person in the shop carry?	UNKNOWN
+teacherB080	Ron carries a hammer. The gardener carries a rake. Ron moves from the yard to the workshop. The gardener stays in the yard.	What does the person in the workshop carry?	hammer

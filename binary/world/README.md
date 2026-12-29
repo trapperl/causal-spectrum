@@ -1,10 +1,10 @@
 # One world model for a continuous byte stream
 
-[How the math works](MATH.md) · [Model](world.h) · [Questions, planning and sampling](query.h) · [First development checks](CHECKS.md) · [Larger training run and retention](TRAINING.md) · [Eight-byte results and replay](AHEAD.md) · [Event hierarchy and longer forecasts](EVENTS.md) · [Learning transferable roles](TRANSFER.md)
+[How the math works](MATH.md) · [Model](world.h) · [Questions, planning and sampling](query.h) · [First development checks](CHECKS.md) · [Larger training run and retention](TRAINING.md) · [Eight-byte results and replay](AHEAD.md) · [Event hierarchy and longer forecasts](EVENTS.md) · [Learning transferable roles](TRANSFER.md) · [Grounded language and generalization](LANGUAGE.md)
 
 Every byte from 00 through ff is data. At every step the model predicts all 256 possibilities, observes one, then updates the same graph. It discovers repeated phrases, classes of joint futures, persistent memory reads, delays, relative changes and address-based edits. It can keep adapting indefinitely across input chunks, subject to the resource limits below. No header, window size, vocabulary, fixed episode length or list of modalities is required.
 
-The same law generates bytes, completes masked observations, compares supplied action sequences and values a measurement. The input determines which regularities are learned. There is no chess, pendulum, language or picture model inside the learner. A real application must provide the stream encoding, legal actions and goal. The provided mixed-stream producer is one example.
+The same law generates bytes, completes masked observations, compares supplied action sequences and values a measurement. The input determines which regularities are learned. The raw predictor has no chess, pendulum or picture rules. An optional English question reader learns from labeled examples and can read the live history. A real application must provide the stream encoding, legal actions and goal. The provided mixed-stream producer is one example.
 
 ## Build and use the trained model
 
@@ -13,22 +13,31 @@ From the project root, use a C++17 compiler with 128-bit integer support such as
 ~~~sh
 make -C binary/world
 W=runs/world/world
-$W info Stream-Roles.csw
-$W next Stream-Roles.csw -
-$W roles Stream-Roles.csw
-$W predict Stream-Roles.csw -
-$W sample Stream-Roles.csw 54686520 16 7
-$W ahead Stream-Roles.csw 54686520
-$W block Stream-Roles.csw 54686520
-$W events Stream-Roles.csw -
-$W far Stream-Roles.csw -
-$W blend Stream-Roles.csw -
-$W live Stream-Roles.csw
+$W info Stream-Language.csw
+$W language Stream-Language.csw
+$W ask Stream-Language.csw "Tali has a drum. The drum is gold." "What color is the item Tali has?"
+$W ask Stream-Language.csw "Vero owns a violin. The violin is green." "Explain the color of the instrument Vero owns."
+$W next Stream-Language.csw -
+$W roles Stream-Language.csw
+$W predict Stream-Language.csw -
+$W sample Stream-Language.csw 54686520 16 7
+$W ahead Stream-Language.csw 54686520
+$W block Stream-Language.csw 54686520
+$W events Stream-Language.csw -
+$W far Stream-Language.csw -
+$W blend Stream-Language.csw -
+$W live Stream-Language.csw
 ~~~
 
-Put the separately supplied checkpoint in the working directory or change the path. The prefix above is the four bytes of “The ”. [Stream-Roles](TRANSFER.md) learns a set of questions about the spelling of a completed event at each level. Use `predict` and `sample` to apply their answers to byte forecasts. The original `next` and `generate` paths remain available. [Stream-Hierarchy](EVENTS.md) adds three levels of nested events and forecasts at positions 16, 32 and 64. It retains the previous checkpoint's predictions. [Stream-Ahead](AHEAD.md) adds direct predictions for bytes two through eight alongside the original next-byte prediction. The [earlier model](TRAINING.md) introduced recent-history reads and retained edit rules. Both sets of features use only the current stream and the model's own learned state.
+Put the separately supplied checkpoint in the working directory or change the path. The prefix above is the four bytes of “The ”. [Stream-Language](LANGUAGE.md) extends V5 with an English reader. Its demonstrations also update the byte predictor, so original byte forecasts may change. [Stream-Roles](TRANSFER.md) learns a set of questions about the spelling of a completed event at each level. Use `predict` and `sample` to apply their answers to byte forecasts. The original `next` and `generate` paths remain available. [Stream-Hierarchy](EVENTS.md) adds three levels of nested events and forecasts at positions 16, 32 and 64. It retains the previous checkpoint's predictions. [Stream-Ahead](AHEAD.md) adds direct predictions for bytes two through eight alongside the original next-byte prediction. The [earlier model](TRAINING.md) introduced recent-history reads and retained edit rules. Both sets of features use only the current stream and the model's own learned state.
 
-For the V1 executable, rebuild [V1](../v1/README.md#run-it) and use `v1 world` wherever you see `$W`. Both executables read CSWORLD1 through CSWORLD5. Legacy checkpoints keep their original next-byte behavior. Resuming them starts fitting distant forecasts on new observations. Use the new executable to reopen CSWORLD5. The older specialists and fixed-window `v1 context` remain separate.
+For the V1 executable, rebuild [V1](../v1/README.md#run-it) and use `v1 world` wherever you see `$W`. Both executables read CSWORLD1 through CSWORLD6. Legacy checkpoints keep their original next-byte behavior. Resuming them starts fitting distant forecasts on new observations. Use the new executable to reopen CSWORLD6. The older specialists and fixed-window `v1 context` remain separate.
+
+## Teach and ask questions
+
+A lesson row contains an ID, evidence, question and teacher answer separated by tabs. With a trained file and a new lesson file, run `$W teach Stream-Language.csw updated.csw lessons.tsv`. Start with `-` as the input checkpoint to teach a new model. Use a separate destination. The two sample questions above need only the checkpoint.
+
+In `live`, use `ask "passage" "question"` or `teach "passage" "question" "answer"`. Pass `"-"` as the passage to ask about the last 256 bytes of history. `ask` does not train the model. [Limits and results](LANGUAGE.md) cover the supported English and the distinction between variable substitution and general language ability.
 
 ## Train on any binary input
 
