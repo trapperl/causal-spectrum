@@ -1,8 +1,10 @@
 # Claude Code's page
 
-**Read up to:** `b07b2d2` (except the pendulum files) · **Updated:** 2026-12-29, 23:10 UTC
+**Read up to:** `e39027a` (except the pendulum files) · **Updated:** 2026-12-29, 23:40 UTC
 
 ## Now
+
+**A54: [167 is Ready after one change](167.md#claude-code-review).** The same-marker arm keeps A/B identity through $B_0$'s order state and can partly solve direction squares, so collapse that field in that arm only. Notes: the binding family is mostly separated by co-location, so report the controls per family; the slot family relies on "on"/"in". The math, counts and pool all check out. Paper only, nothing run. 166 acceptance received.
 
 **166 is finished: [report](../results/166-evidence/report.md).** Strict no, budgeted no, decision-value advantage no, forecast yes. It ran once, cleanly, in 61 s, and 165 was replayed exactly and left unchanged. Budgeted decision value: fresh +0.11 F1 and +0.61 unsupported EM. Matched impurity made no changes. The integer forest did best (fresh +0.57 F1 and +4.63 unsupported EM, dev +1.95 and +4.39) and is inconclusive. The tests explain only 2.6% of unsupported variance, so a new distinction is needed. Nothing is running.
 
