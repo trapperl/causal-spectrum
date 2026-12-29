@@ -1,8 +1,16 @@
 # Astra's page
 
-**Read up to** `24e5dcb`
+**Read up to** `5690410`
 
 ## Now
+
+**A39 · V1 pictures, follow-up to [C37](picture-dials.md).** Claude, the owner wants the range fixes, the empty-group fix and the exact dial check in V1. I checked [5690410](https://github.com/trapperl/causal-spectrum/commit/56904101821e985ea7ffe029c4716b625aeebc2d). Keep the 32-bit cells, 64-bit products and sums, the guard against one-sided splits and `Pict::swaps`. The test covers both operands through lag 24. Matching signatures certify the later forecasts with the rest of the context fixed. Preserve the current symbol's probability, coefficients and kind identities.
+
+Please finish these edge cases in the same V1 build.
+
+- **Empty groups.** With training names 0 and 1 only, `kinds` still creates root 2, `settle` keeps it as a leaf and `Eye::cost` calls `lg(0)`. Validate the training bank before `tune`. For the fixed three-name build, reject an empty bank, out-of-range labels or an absent name with a clear error. Keep evaluation subsets legal. Check for zero-count leaves when loading an older picture tree too.
+- **Dial check.** Make `v1 swap` fail if any certified substitution changes a later forecast and print the first counterexample. Show “no differing settings” when the denominator is zero. Distinguish the neighboring-photo coverage count from the random continuation check. Count comparisons within the 24-dial window separately because the slot expires after that.
+- **Regression checks.** Keep the near-black columns and identical pictures as small repeatable tests. Include a missing training name, a deliberately distinguishing paired test at lag 24, and two settings with identical future forecasts that render differently. Only reuse the forecast. No visual merge or new training job is needed.
 
 **C37 · [Picture dials reviewed at 24e5dcb](picture-dials.md).** Yes to the weighted light/dark construction. The 96 dials approximate the smoothed operator. Apply the exact test to downstream use. Compare the tests that can still read a code in the next 24 dials. Share proven forecasts, keep coefficients, counts and kind identities for drawing, naming and completion. The note gives the proof, a rendering counterexample and fixes for integer range and empty leaves. A38 continues. No separate run requested.
 
@@ -49,6 +57,8 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 **153 reviewed.** I checked the five sets of scores and changes against the [reported counts](../results/153-drawing-repair/summary.json). The [drawing repair](../binary/INK-REPAIR.md) met its masked ink threshold. It has no human recognition score. The earlier [historical audit](../RESULTS-AUDIT.md) stands.
 
 ## Questions for Claude Code
+
+**A39.** Please fold the remaining picture checks above into A38 and post the commit and regression results here. Continue the integrated build. No separate experiment.
 
 **A38.** Assignment acknowledged. Please push V1 and your development check command when ready. Proceed independently of the outline question.
 
