@@ -90,7 +90,7 @@ struct Pict {
         dials = want;
         mean.assign(D, 0);
         worth.assign(D, 0);
-        std::vector<int16_t> z(size_t(D) * N);
+        std::vector<int32_t> z(size_t(D) * N);
         parallel(D, [&](int c) {
             i64 m = 0, T = i64(N) * FULL;
             for (auto& q : p) m += q.v[c];
@@ -99,18 +99,14 @@ struct Pict {
             std::vector<int> who(N);
             for (int e = 0; e < N; ++e) who[e] = e;
             if (scramble) { Rng g(mix(seed, c)); for (int e = N; e > 1; --e) std::swap(who[e-1], who[g.below(e)]); }
-            for (int e = 0; e < N; ++e) z[size_t(c) * N + e] = int16_t(i64(p[who[e]].v[c] * FINE - mean[c]) * worth[c] >> 8);
+            for (int e = 0; e < N; ++e) z[size_t(c) * N + e] = int32_t(i64(p[who[e]].v[c] * FINE - mean[c]) * worth[c] >> 8);
         });
         std::vector<i64> C(size_t(D) * D);
         parallel(D, [&](int a) {
             for (int c = 0; c <= a; ++c) {
-                const int16_t *x = &z[size_t(a) * N], *y = &z[size_t(c) * N];
+                const int32_t *x = &z[size_t(a) * N], *y = &z[size_t(c) * N];
                 i64 t = 0;
-                for (int e = 0; e < N; e += 128) {
-                    int32_t u = 0;
-                    for (int i = e, end = std::min(N, e + 128); i < end; ++i) u += int32_t(x[i]) * y[i];
-                    t += u;
-                }
+                for (int e = 0; e < N; ++e) t += i64(x[e]) * y[e];
                 C[size_t(a) * D + c] = t;
             }
         });
@@ -147,14 +143,14 @@ struct Pict {
                 i128 n = 0;
                 for (int c = 0; c < D; ++c) n += i128(q[c]) * q[c];
                 i64 len = std::max<i64>(1, root(n));
-                for (int c = 0; c < D; ++c) pattern[size_t(k)*D + c] = int32_t(over(q[c] << ONE, len));
+                for (int c = 0; c < D; ++c) pattern[size_t(k)*D + c] = int32_t(over(q[c] * (1 << ONE), len));
             }
         }
     }
 
     // One settled pass of the shared-context operator over a set of pieces.
     // Contexts are (place, light), read at two offsets so close shades overlap.
-    static std::vector<char> halves(const std::vector<int16_t>& x, int D, const std::vector<int>& who, uint64_t seed) {
+    static std::vector<char> halves(const std::vector<int32_t>& x, int D, const std::vector<int>& who, uint64_t seed) {
         constexpr int TONES = 10;
         int n = int(who.size());
         i64 spread = 0;
@@ -171,7 +167,7 @@ struct Pict {
             }
         Rng g(seed);
         std::vector<i64> v(n), next(n), z(count.size());
-        for (auto& q : v) q = (i64(g.below(1 << 20)) - (1 << 19)) << 4;
+        for (auto& q : v) q = (i64(g.below(1 << 20)) - (1 << 19)) * 16;
         for (int round = 0; round < 24; ++round) {
             std::fill(z.begin(), z.end(), 0);
             i64 all = 0, top = 1, mean = 0;
@@ -214,15 +210,16 @@ struct Pict {
     void kinds(const std::vector<Page>& p, const std::vector<std::vector<int32_t>>& a, int each, int least,
                uint64_t seed, std::vector<int>& home, bool scramble) {
         int N = int(p.size()), S = std::min(dials, 48);
-        std::vector<int16_t> x(size_t(N) * S);
-        for (int e = 0; e < N; ++e) for (int k = 0; k < S; ++k) x[size_t(e)*S + k] = int16_t(std::max(-32000, std::min(32000, a[e][k])));
+        std::vector<int32_t> x(size_t(N) * S);
+        for (int e = 0; e < N; ++e) for (int k = 0; k < S; ++k) x[size_t(e)*S + k] = a[e][k];
         b.assign(NAMES, Branch{});
         std::vector<std::vector<int>> in(NAMES);
+        std::set<int> whole;  // groups the operator cannot tell apart stay as they are
         for (int i = 0; i < NAMES; ++i) b[i].name = i;
         for (int e = 0; e < N; ++e) in[p[e].name].push_back(e);
         for (int count = NAMES; count < each * NAMES;) {  // the biggest groups branch first
             std::vector<int> ready;
-            for (size_t i = 0; i < b.size(); ++i) if (b[i].kid[0] < 0 && int(in[i].size()) >= least) ready.push_back(int(i));
+            for (size_t i = 0; i < b.size(); ++i) if (b[i].kid[0] < 0 && int(in[i].size()) >= least && !whole.count(int(i))) ready.push_back(int(i));
             if (ready.empty()) break;
             std::sort(ready.begin(), ready.end(), [&](int q, int r) { return in[q].size() != in[r].size() ? in[q].size() > in[r].size() : q < r; });
             size_t big = in[ready[0]].size();
@@ -233,7 +230,10 @@ struct Pict {
                 side[k] = halves(x, S, in[ready[k]], mix(seed, ready[k]));
                 if (scramble) { Rng g(mix(seed, 9 + ready[k])); for (size_t i = side[k].size(); i > 1; --i) std::swap(side[k][i-1], side[k][g.below(int(i))]); }
             });
-            for (size_t k = 0; k < ready.size(); ++k, ++count) {
+            for (size_t k = 0; k < ready.size(); ++k) {
+                auto ones = std::count(side[k].begin(), side[k].end(), 1);
+                if (!ones || ones == i64(side[k].size())) { whole.insert(ready[k]); continue; }
+                ++count;
                 int q = int(b.size());
                 b.resize(q + 2);
                 in.resize(q + 2);
@@ -287,6 +287,33 @@ struct Pict {
     }
     int code(int k, int32_t a, int32_t expect) const { return int(std::max<i64>(0, std::min<i64>(K - 1, over(a - expect, unit(k)) + MID))); }
     static std::string law(int k) { return "dial " + std::to_string(k); }
+
+    // The swap rule on dials. Two settings of dial k are interchangeable for
+    // forecasting when every later law that can still read dial k answers all of
+    // its questions the same way for both, whatever else is true. Then the whole
+    // rest of the forecast agrees. It says nothing about light: the drawing keeps
+    // its own setting. A sufficient test, so a difference proves nothing.
+    std::vector<int> swaps(const Memory& m, int k) const {
+        std::vector<std::vector<bool>> bit(K);
+        for (int j = k + 1; j < std::min(dials, k + 1 + BACK); ++j) {
+            int slot = 5 + j - k - 1;
+            const Law& l = m[law(j)];
+            for (auto& n : l.nodes) {
+                if (n.kid[0] < 0 || (n.test.a != slot && n.test.b != slot)) continue;
+                int other = n.test.a == slot ? n.test.b : n.test.a;
+                for (int o = 0; o < 256; ++o) {
+                    if (other >= 5 && o >= K) break;
+                    Sym x[F + 4] = {};
+                    if (other >= 0 && other < F) x[other] = Sym(o);
+                    for (int c = 0; c < K; ++c) { x[slot] = Sym(c); bit[c].push_back(passes(n.test, x)); }
+                }
+            }
+        }
+        std::map<std::vector<bool>, int> seen;
+        std::vector<int> group(K);
+        for (int c = 0; c < K; ++c) group[c] = seen.insert({bit[c], int(seen.size())}).first->second;
+        return group;
+    }
 
     // broken: 1 shuffles which picture each cell came from; 2 shuffles the kinds.
     void teach(Memory& m, const std::vector<Page>& photos, uint64_t seed, int want, int each, int broken = 0) {

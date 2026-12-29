@@ -41,7 +41,8 @@ Photos, drawings and the trained file stay off GitHub.
 
 ## Where the owner's mathematics does the work
 
-- **Discovering what a picture is made of.** Each photo is a row of counts, so much light and so much dark in each cell. The [shared-context operator](../../docs/context.md) finds the patterns that carry over from picture to picture. The strongest 96 become dials. The same operator then sorts the photos under each name into 64 kinds.
+- **Discovering what a picture is made of.** Each photo is a row of counts, so much light and so much dark in each cell. The [shared-context operator](../../docs/context.md) finds the patterns that carry over from picture to picture. The strongest 96, found approximately, become dials. A related, regularized split then sorts the photos into 192 kinds, about 64 per name.
+- **The exact swap rule on dials.** Two settings of a dial are interchangeable for forecasting when every later law that can still read the dial answers all its questions the same way for both. `v1 swap` applies this test. On average the 49 settings of a dial fall into 4 groups. Comparing neighboring development photos, 47,628 of 51,156 differing settings (93.1%) are proven interchangeable. In 2,393,277 later forecasts with random continuations, none changed. Much of this is because the later laws ask few questions about earlier dials. It covers the model's own forecasts of later dials only, not light in the drawing, and it is not used to speed anything up yet.
 
 - **Discovering the hidden motor strength.** Two recordings are alike when the same situations lead to the same outcomes in both. One pass of the [shared-context operator](../../docs/context.md), with what ordinary forecasts already explain subtracted, sorts 60,000 unlabeled practice episodes into two kinds. **99.8% match the real motor setting.** On a smaller early version, repeated guess-and-refit from random starts stayed at chance, about 50%, while the operator reached 88%.
 - **Evidence counts and backoff.** Every forecast is $(n+8b)/(N+8)$ down a path of learned tests.
@@ -50,7 +51,7 @@ Photos, drawings and the trained file stay off GitHub.
 ## Departures and overlap with known methods
 
 - Keeping the strongest patterns of this operator on light and dark counts is closely related to correspondence analysis and principal components. The use inside this engine is ours. The step itself is not new.
-- Dials are sliding amounts, not exact swap classes. Pictures do not use the exact swap rule yet.
+- Dials are sliding amounts, not exact swap classes. The exact rule is measured on them but does not change what is drawn or named.
 - No learned link runs between the pendulum and pictures yet. They share the engine and the file, not evidence.
 - Drawings for the page stay a quarter closer to their kind than a true sample.
 
@@ -73,6 +74,7 @@ runs/v1/v1 check runs/v1/model.v1 128
 # with pictures: one byte of name, then 32 x 32 bytes of light, repeated
 runs/v1/v1 train runs/v1/model.v1 60000 PHOTOS
 runs/v1/v1 name runs/v1/model.v1 NEW-PHOTOS
+runs/v1/v1 swap runs/v1/model.v1 NEW-PHOTOS
 runs/v1/v1 broken PHOTOS NEW-PHOTOS
 runs/v1/v1 draw runs/v1/model.v1 NEW-PHOTOS > runs/v1/art.json
 python3 binary/v1/pictures.py runs/v1/art.json runs/v1/pictures.html

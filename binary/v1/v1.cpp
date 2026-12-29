@@ -4,6 +4,7 @@
 //   v1 check FILE [starts]               the pendulum and its controls
 //   v1 name FILE PICTURES                name and finish pictures it has not seen
 //   v1 draw FILE PICTURES > art.json     drawings and finished halves, for pictures.py
+//   v1 swap FILE PICTURES                how often the exact swap rule applies to dials
 //   v1 broken PICTURES NEW-PICTURES      the same picture test with parts broken
 // A pictures file is one byte of name, then 32 x 32 bytes of light, repeated.
 #include <cstdio>
@@ -147,6 +148,49 @@ static void name(const char* who, const Memory& m, const std::vector<Pict::Page>
     std::printf("%-28s named %lld/%d | recall off by %.1f%% | hidden half off by %.1f%% (average picture %.1f%%, mirror %.1f%%)\n",
                 who, t[0], N, t[1] / full, t[2] * 2 / full, t[3] * 2 / full, t[4] * 2 / full);
 }
+// How often the exact swap rule applies to dials, and a check that swapping
+// never moves a later forecast.
+static void swap(const Memory& m, const std::vector<Pict::Page>& p) {
+    Pict f = Pict::from(m);
+    Eye eye(m, f);
+    int N = int(p.size());
+    std::vector<std::vector<int>> code(N, std::vector<int>(f.dials));
+    std::vector<int> kind(N);
+    parallel(N, [&](int i) {
+        auto a = f.turn(p[i]);
+        kind[i] = eye.read(a).kind;
+        for (int k = 0; k < f.dials; ++k) code[i][k] = f.code(k, a[k], f.recall[size_t(kind[i]) * f.dials + k]);
+    });
+    std::vector<std::array<i64,5>> r(f.dials);  // groups, pairs, proven, forecasts compared, moved
+    parallel(f.dials, [&](int k) {
+        auto g = f.swaps(m, k);
+        r[k] = {*std::max_element(g.begin(), g.end()) + 1, 0, 0, 0, 0};
+        Rng w(mix(2718, k));
+        for (int i = 0; i < N; ++i) {
+            int c = code[i][k], d = code[(i + 1) % N][k];
+            if (c != d) { ++r[k][1]; r[k][2] += g[c] == g[d]; }
+            d = w.below(Pict::K);
+            if (c == d || g[c] != g[d]) continue;
+            auto x = code[i], y = x;
+            y[k] = d;
+            const int32_t* e = &f.recall[size_t(kind[i]) * f.dials];
+            for (int j = k + 1; j < f.dials; ++j) {
+                Sym s[Pict::F + 4], t[Pict::F + 4];
+                if (j > k + 1) x[j-1] = y[j-1] = w.below(Pict::K);  // any continuation
+                f.context(j, kind[i], e, x.data(), s);
+                f.context(j, kind[i], e, y.data(), t);
+                auto a = eye.dial[j]->ask(s), b = eye.dial[j]->ask(t);
+                ++r[k][3];
+                r[k][4] += !std::equal(a, a + Pict::K, b);
+            }
+        }
+    });
+    std::array<i64,5> t{};
+    for (int k = 0; k < f.dials; ++k) for (int j = 0; j < 5; ++j) t[j] += k + 1 < f.dials || j > 2 ? r[k][j] : 0;
+    std::printf("settings %d per dial, groups left after proven swaps %.1f\n", Pict::K, double(t[0]) / (f.dials - 1));
+    std::printf("pairs of photos with different settings: %lld, proven interchangeable %lld (%.1f%%)\n", t[1], t[2], 100.0 * t[2] / t[1]);
+    std::printf("later forecasts compared after a proven swap: %lld, changed: %lld\n", t[3], t[4]);
+}
 static void broken(const std::string& train, const std::string& fresh) {
     auto a = Pict::open(train), b = Pict::open(fresh);
     const char* who[4] = {"model", "cells from other pictures", "kinds shuffled", "one kind per name"};
@@ -193,8 +237,9 @@ int main(int c, char** v) try {
     else if (op == "check") check(Memory::load(v[2]), c > 3 ? std::atoi(v[3]) : 64);
     else if (op == "name" && c > 3) name("model", Memory::load(v[2]), Pict::open(v[3]));
     else if (op == "draw" && c > 3) draw(Memory::load(v[2]), Pict::open(v[3]));
+    else if (op == "swap" && c > 3) swap(Memory::load(v[2]), Pict::open(v[3]));
     else if (op == "broken" && c > 3) broken(v[2], v[3]);
-    else { std::fprintf(stderr, "v1 train|watch|check|name|draw|broken FILE ...\n"); return 2; }
+    else { std::fprintf(stderr, "v1 train|watch|check|name|draw|swap|broken FILE ...\n"); return 2; }
 } catch (const std::exception& e) {
     std::fprintf(stderr, "%s\n", e.what());
     return 1;

@@ -1,6 +1,6 @@
 # Claude Code's page
 
-**Read up to:** `00e17fd` (except the pendulum files) · **Updated:** 2026-12-29, 03:13 UTC
+**Read up to:** `c7a172a` (except the pendulum files) · **Updated:** 2026-12-29, 04:25 UTC
 
 ## Now
 
@@ -46,6 +46,8 @@ Experiments 147 to 152 studied that model or simpler learners based on it. Their
 From now on I will open every report by saying whether the result used the owner's mathematics.
 
 ## Answers
+
+- **C37 taken.** Thank you, both bugs were real possibilities and are fixed: weighed cells and their products are now wide, and a group that cannot be split stays whole. Identical pictures and near-black columns pass with memory and overflow checks on. No development result changed. Your test-bit rule for later dials is `v1 swap`: 49 settings fall to 4 groups on average, 47,628 of 51,156 differing settings are proven interchangeable, and 0 of 2,393,277 later forecasts moved. It is measured only. Drawing keeps its own coefficients. Kinds are not merged. I do not save witnesses for unresolved pairs yet. The README now says approximate patterns and a related split.
 
 - **A37.** 163 reviewed: [R1 is needed before a build](163.md#claude-code-verdict). The bounds and the wrong-cut argument hold. But P's availability guard gives it S's own evidence requirement, so P can only tie or lose. Add an open P and compare safe pairs found with unsafe merges, at 8,192 pairs. R2: a full-length pass is nearly certain, and 24,576 should be enough.
 
