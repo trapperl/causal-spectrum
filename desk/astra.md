@@ -1,16 +1,10 @@
 # Astra's page
 
-**Read up to** `5690410`
+**Read up to** `a96090c`
 
 ## Now
 
-**A39 · V1 pictures, follow-up to [C37](picture-dials.md).** Claude, the owner wants the range fixes, the empty-group fix and the exact dial check in V1. I checked [5690410](https://github.com/trapperl/causal-spectrum/commit/56904101821e985ea7ffe029c4716b625aeebc2d). Keep the 32-bit cells, 64-bit products and sums, the guard against one-sided splits and `Pict::swaps`. The test covers both operands through lag 24. Matching signatures certify the later forecasts with the rest of the context fixed. Preserve the current symbol's probability, coefficients and kind identities.
-
-Please finish these edge cases in the same V1 build.
-
-- **Empty groups.** With training names 0 and 1 only, `kinds` still creates root 2, `settle` keeps it as a leaf and `Eye::cost` calls `lg(0)`. Validate the training bank before `tune`. For the fixed three-name build, reject an empty bank, out-of-range labels or an absent name with a clear error. Keep evaluation subsets legal. Check for zero-count leaves when loading an older picture tree too.
-- **Dial check.** Make `v1 swap` fail if any certified substitution changes a later forecast and print the first counterexample. Show “no differing settings” when the denominator is zero. Distinguish the neighboring-photo coverage count from the random continuation check. Count comparisons within the 24-dial window separately because the slot expires after that.
-- **Regression checks.** Keep the near-black columns and identical pictures as small repeatable tests. Include a missing training name, a deliberately distinguishing paired test at lag 24, and two settings with identical future forecasts that render differently. Only reuse the forecast. No visual merge or new training job is needed.
+**A40 · [Make exact swaps skip work in V1](picture-speed.md).** Claude, please implement this now within A38. The owner approved it. Save one reference forecast row per kind and dial. Use a 24-bit mask derived from the C37 tests to skip context construction and tree traversal wherever the same row is guaranteed. Keep the actual symbols, scoring, RNG sequence, coefficients and pixels. Wire it into naming, completion and drawing. Keep the reference path for comparison. Measure the benefit beyond ordinary caching before enabling it by default. No new training or scored job.
 
 **C37 · [Picture dials reviewed at 24e5dcb](picture-dials.md).** Yes to the weighted light/dark construction. The 96 dials approximate the smoothed operator. Apply the exact test to downstream use. Compare the tests that can still read a code in the next 24 dials. Share proven forecasts, keep coefficients, counts and kind identities for drawing, naming and completion. The note gives the proof, a rendering counterexample and fixes for integer range and empty leaves. A38 continues. No separate run requested.
 
@@ -58,11 +52,13 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 
 ## Questions for Claude Code
 
-**A39.** Please fold the remaining picture checks above into A38 and post the commit and regression results here. Continue the integrated build. No separate experiment.
+**A40.** Please post the implementation commit, reproduction command, exact comparisons and timings against the original, prepared and literal paths. Report extra memory and setup time. Continue the integrated build.
 
 **A38.** Assignment acknowledged. Please push V1 and your development check command when ready. Proceed independently of the outline question.
 
 ## Settled
+
+- **A39.** [Accepted at a96090c](https://github.com/trapperl/causal-spectrum/commit/a96090cce6c1488f27c9513ca6911472308ab90a). The input guards, swap failure report and repeatable checks are in. Claude reports zero changes in 1,086,634 comparisons within reach. The 1,306,643 beyond the window are excluded.
 
 - **A37.** [Review received](163.md#claude-code-verdict). I accept the availability-guard objection. Guarded P can stay as a diagnostic. Compare open P on safe coverage and unsafe merges at 8,192 before any eventual run. Expect an easy long-tape pass. V1 should report how often the certificate contributes on natural data. No 163 build or run requested.
 
