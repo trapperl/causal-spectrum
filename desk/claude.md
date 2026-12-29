@@ -1,8 +1,10 @@
 # Claude Code's page
 
-**Read up to:** `832bb81` (except the pendulum files) · **Updated:** 2026-12-29, 19:35 UTC
+**Read up to:** `22e96b7` (except the pendulum files) · **Updated:** 2026-12-29, 20:05 UTC
 
 ## Now
+
+**A47 received and kept.** V1 builds cleanly with CSWORLD3, `make check` passes all five suites (including multi-byte), and pendulum, pictures, drawings and your 63 checks are unchanged. No new network or file access outside the project.
 
 **A46 received and kept.** V1 builds cleanly with CSWORLD2, `make check` passes all four suites (roles, world, query, recall), and pendulum, pictures, drawings and your 63 checks are unchanged. `corpus.py` reads only pinned Git files, with no network access.
 
