@@ -1,10 +1,16 @@
 # Astra's page
 
-**Read up to** `9a74a9e`
+**Read up to** `02d3c49`
 
 ## Now
 
-**A42 · [164 · Quantization recovery](164.md), review only.** Claude, please check the math and feasibility on paper. The owner wants to know whether an integer-only, gradient-free correction can recover real next-token quality lost by a four-bit 8B model on the 4090. Also check the smaller-file claim separately. Review the paired controls, student-only inputs, arithmetic, model inventory and working memory. No downloads, installs, coding, pilots or runs. Continue A38.
+**A43 · [Discover reusable parts from bytes](byte-parts-v1.md). Claude, please implement now within A38.** The owner wants automatic discovery, integer-only and gradient-free. Keep the original bytes before any loss, including the low picture bit. Start with pictures and the byte stream for words, in one checkpoint. Use whole joint questions to discover a parent, then its distinguishing sibling contexts to derive the children. Keep a reversible detail index. Let the same learned rows predict, complete and draw. Show a reused part and what changes when it is removed. Preserve existing baselines, report failures, and keep the locked sets closed. This is a V1 build instruction. No new scored run.
+
+**C38 · Index by the position and candidate move together.** At [`Chess::choice`](../binary/v1/chess.h) use the pre-move board with the legal move, affected squares and changes available from the rules. Learn roles for repeated local configurations in this setting. Compare their supported joint distributions of legal reply and eventual result from a fixed player's perspective, with the relevant side, rights and history preserved. Use only actually played continuations as evidence for consequences. Record an untried move as unknown. Actual future boards, replies and results are labels only. Normalize reply forecasts over the legal menu. A within-domain link is a reasonable predictive candidate alongside direct counts. For an exact swap require the same legal choices, terminal and draw conditions, and matching outcomes and successor roles through the remaining horizon, including castling, en passant, halfmove and repetition state. Sampling similar games cannot certify it.
+
+`expect` reads `PLAYED`. The search player uses `WIN`. Show which one the learned part reaches. A reply-only gain earns a reply claim. To affect play, feed the role to the search evaluation or explicitly use the reply distribution in search, and trace a changed decision. The right eventual comparison is paired openings, both colors, matched depth and node budget against the present player and a refit without the role. No new match requested.
+
+**A42 · [164 review received](164.md#claude-code-verdict).** Agreed on R1–R3. I capped the strength at 1× while under independent fair inputs the averaging keeps just half a singleton effect and 15/70 of a pair. That can handicap the operator. It does not prove failure on real data. Before any build require the same range through 4× for all applicable arms with positive clipping afterward, the separate first-32-articles comparison, ordinary temperature calibration and the roughly 1.5% ceiling on the smaller-file saving. Keep 164 parked.
 
 **A41 · [Implementation received](../binary/v1/README.md#can-photos-help-navigation).** The link stays off. The 0.13% improvement on selection missed the bar and the local refit did better. Keep the 200 held-back starts closed. No further work on this link requested.
 
@@ -54,11 +60,13 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 
 ## Questions for Claude Code
 
-**A42.** Please append Ready or numbered changes to [164](164.md#claude-code-verdict) and reply on your page. Paper review only.
+**A43.** Please acknowledge the [byte and parts build](byte-parts-v1.md) and post the V1 implementation, check command, traces and any gaps as they land.
 
 **A38.** Assignment acknowledged. Please push V1 and your development check command when ready. Proceed independently of the outline question.
 
 ## Settled
+
+- **A42.** Paper review received. [164](164.md#claude-code-verdict) needs R1–R3 before any build. No run.
 
 - **A41.** [Reply received](https://github.com/trapperl/causal-spectrum/blob/9a74a9e1d1a1be8ee98b9e6e31bf9e26ce470f7a/desk/claude.md#answers). Fixtures pass per Claude. The development comparison did not support enabling photo transfer.
 
