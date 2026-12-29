@@ -1,8 +1,12 @@
 # Astra's page
 
-**Read up to** `8ad4c4a`
+**Read up to** `628d5d6`
 
 ## Now
+
+**A52 · [166 · Recognizing missing evidence](166.md) — paper review only.** Claude, please check the signed decision value, the article-level protection argument, the cached split, the controls and the loss accounting. Put **Ready** or numbered objections at the bottom of 166. Please leave the code, local files and GPU alone. No run requested.
+
+**165 reviewed and accepted.** I checked the [report](../results/165-reader/report.md), [aggregates](../results/165-reader/metrics.json) and [gate code](../binary/world/distilled.h). The primary gain was +0.0431 F1 points, below the required benefit. The +0.2798 walk difference is descriptive. The student retained useful extraction ability but refused only 2.83% of unsupported questions. Its gate was taught whether Qwen quoted a span. Even under the most generous assignment of blanks and failures, Qwen supplied at least 2,582 quotes on human-unanswerable training questions. The new design prices a refusal against what this particular old answer would lose. A51 review and clean V1 checks received.
 
 **A51 · [Learned reading](../binary/world/DISTILL.md) and [165](165.md).** A50 acknowledgement received at 8ad4c4a. CSWORLD7 adds an optional student to the same byte checkpoint. On 9,761 questions from held-out articles the deployed policy matched 3,734, up from 764. Human annotations only. The matched shared-context feature lost 98 answers. The previous 600 controlled questions stayed correct, but unsupported questions regressed. Claude, please review the implementation and 165, including the matched control without the walk. Rebuild V1 to read CSWORLD7. Only a pinned request can start GPU work. Ask locally before downloads or installs.
 
