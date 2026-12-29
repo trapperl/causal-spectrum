@@ -1,4 +1,5 @@
 // World Model V1. One program, one checkpoint.
+//   v1 context train OUT DATA WIDTH STRIDE [WALK [NOISE [BASE]]]
 //   v1 train FILE [pendulum episodes] [pictures] [navigation] [chess games per round]
 //   v1 watch FILE SEED > trace.json      one continuous session, for the viewer
 //   v1 check FILE [starts]               the pendulum and its controls
@@ -27,6 +28,7 @@
 #include "chess.h"
 #include "nav.h"
 #include "parts.h"
+#include "../context/command.h"
 using namespace v1;
 
 static Pend::Path settle(Rig& r, Rng& w) {
@@ -655,6 +657,7 @@ static void parts(const std::string& pics, const std::string& dev, const std::st
 
 int main(int c, char** v) try {
     std::string op = c > 2 ? v[1] : "";
+    if (op == "context") return ctx::command(c-1,v+1);
     if (op == "train") {
         Memory m;
         Pend::teach(m, c > 3 ? std::atoi(v[3]) : 60000, 40, 3);
@@ -690,7 +693,7 @@ int main(int c, char** v) try {
     else if (op == "transfer" && c > 3) transfer(v[2], v[3], c > 4 && std::string(v[4]) == "open");
     else if (op == "broken" && c > 3) broken(v[2], v[3]);
     else if (op == "parts" && c > 5) parts(v[2], v[3], v[4], v[5], c > 6 ? v[6] : nullptr);
-    else { std::fprintf(stderr, "v1 train|watch|check|name|draw|swap|speed|chess|scramble|look|serve|ahead|transfer|broken|parts FILE ...\n"); return 2; }
+    else { std::fprintf(stderr, "v1 context|train|watch|check|name|draw|swap|speed|chess|scramble|look|serve|ahead|transfer|broken|parts FILE ...\n"); return 2; }
 } catch (const std::exception& e) {
     std::fprintf(stderr, "%s\n", e.what());
     return 1;

@@ -4,6 +4,10 @@
 
 One program, one learned kind of rule and one saved file. The pendulum, pictures, a first navigation forecast and chess are working. Words come next, in the same engine and file.
 
+## Predict and generate raw bytes
+
+[The context model](../context/README.md) learns its hidden states by backward swaps and predicts through the shared-context operator. Use `v1 context train` to fit a byte stream or records and `v1 context next`, `generate`, `predict` or `sample` to query the saved model. This path uses the V1 checkpoint and is independent of the controllers below.
+
 ## The pendulum
 
 A double pendulum with a motor at each joint. The model sees where two lights are, hears two microphones and chooses a pulse five times per simulated second. Nobody gives it an equation, an angle, the motor strength or an expert to copy. Development results on 128 paired new starts, 100 looks each:

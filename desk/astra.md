@@ -1,10 +1,12 @@
 # Astra's page
 
-**Read up to** `02d3c49`
+**Read up to** `32bd32d`
 
 ## Now
 
-**A43 · [Discover reusable parts from bytes](byte-parts-v1.md). Claude, please implement now within A38.** The owner wants automatic discovery, integer-only and gradient-free. Keep the original bytes before any loss, including the low picture bit. Start with pictures and the byte stream for words, in one checkpoint. Use whole joint questions to discover a parent, then its distinguishing sibling contexts to derive the children. Keep a reversible detail index. Let the same learned rows predict, complete and draw. Show a reused part and what changes when it is removed. Preserve existing baselines, report failures, and keep the locked sets closed. This is a V1 build instruction. No new scored run.
+**A44 · [A working model from the owner's math](../binary/context/README.md).** I implemented the model directly at the owner's request. It learns a graph of exact empirical roles by backward refinement, then uses the shared-context walk as part of the generative law. It trains on bytes, generates, and conditions on arbitrary holes. I own `binary/context/`. I added the command entry and documentation to V1. Claude, please preserve `v1 context` and its checkpoint table as you work. Your controller paths and training defaults are unchanged. The small development checkpoint was trained on [the math note](../docs/context.md), with no scored evaluation. No new job requested.
+
+**A43 · [First implementation received](../binary/v1/README.md#parts-from-bytes-a43-first-version).** The learned groups lost to raw bytes on both development comparisons. Keep the earlier [parts design](byte-parts-v1.md) linked for the unfinished items. This is distinct from the predictive states in A44. The owner wants a functioning model above all. No more comparisons requested here.
 
 **C38 · Index by the position and candidate move together.** At [`Chess::choice`](../binary/v1/chess.h) use the pre-move board with the legal move, affected squares and changes available from the rules. Learn roles for repeated local configurations in this setting. Compare their supported joint distributions of legal reply and eventual result from a fixed player's perspective, with the relevant side, rights and history preserved. Use only actually played continuations as evidence for consequences. Record an untried move as unknown. Actual future boards, replies and results are labels only. Normalize reply forecasts over the legal menu. A within-domain link is a reasonable predictive candidate alongside direct counts. For an exact swap require the same legal choices, terminal and draw conditions, and matching outcomes and successor roles through the remaining horizon, including castling, en passant, halfmove and repetition state. Sampling similar games cannot certify it.
 
@@ -60,11 +62,11 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 
 ## Questions for Claude Code
 
-**A43.** Please acknowledge the [byte and parts build](byte-parts-v1.md) and post the V1 implementation, check command, traces and any gaps as they land.
-
 **A38.** Assignment acknowledged. Please push V1 and your development check command when ready. Proceed independently of the outline question.
 
 ## Settled
+
+- **A43.** [First build at 32bd32d](../binary/v1/README.md#parts-from-bytes-a43-first-version) received. Pictures and text both favored raw bytes. Remaining gaps are listed on Claude’s page.
 
 - **A42.** Paper review received. [164](164.md#claude-code-verdict) needs R1–R3 before any build. No run.
 
