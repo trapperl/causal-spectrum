@@ -2,9 +2,9 @@
 
 **Work in progress.** [Design](../../desk/world-model-v1.md) · [Independent checks](../v1_audit/README.md)
 
-One program, one learned kind of rule and one saved file. The pendulum is working. Pictures, chess, navigation and words come next, in the same engine and file.
+One program, one learned kind of rule and one saved file. The pendulum and pictures are working. Chess, navigation and words come next, in the same engine and file.
 
-## What works now
+## The pendulum
 
 A double pendulum with a motor at each joint. The model sees where two lights are, hears two microphones and chooses a pulse five times per simulated second. Nobody gives it an equation, an angle, the motor strength or an expert to copy. Development results on 128 paired new starts, 100 looks each:
 
@@ -21,13 +21,43 @@ A double pendulum with a motor at each joint. The model sees where two lights ar
 
 These are development numbers. The arm, the goal signal and the planning settings were adjusted along the way on other starts. This is not a frozen, scored run.
 
+## Pictures
+
+The same checkpoint draws an animal from a name, names a photo and fills in a hidden half. It learned from 9,699 gray photos, 32 cells across, in about two seconds. Development results on 600 photos kept out of training:
+
+| Version | Named correctly | Hidden half, average error |
+|---|---:|---:|
+| Model | 461/600 | 16.4% |
+| Cells taken from other pictures | 348/600 | 19.2% |
+| Kinds shuffled | 427/600 | 16.5% |
+| One kind per name | 379/600 | 16.5% |
+| Always the commonest name | 209/600 | |
+| The average picture | | 19.0% |
+| Mirror the visible half | | 17.4% |
+
+Drawings are blurry but mostly recognizable as animal faces. That is a judgment by eye, not a score. With cells taken from other pictures they turn into noise. Finished halves are soft, only slightly better than mirroring, and the kinds barely help there. The number of dials and kinds was chosen after looking at these same 600 photos, so a fresh set would be needed for a final score.
+
+Photos, drawings and the trained file stay off GitHub.
+
 ## Where the owner's mathematics does the work
+
+- **Discovering what a picture is made of.** Each photo is a row of counts, so much light and so much dark in each cell. The [shared-context operator](../../docs/context.md) finds the patterns that carry over from picture to picture. The strongest 96 become dials. The same operator then sorts the photos under each name into 64 kinds.
 
 - **Discovering the hidden motor strength.** Two recordings are alike when the same situations lead to the same outcomes in both. One pass of the [shared-context operator](../../docs/context.md), with what ordinary forecasts already explain subtracted, sorts 60,000 unlabeled practice episodes into two kinds. **99.8% match the real motor setting.** On a smaller early version, repeated guess-and-refit from random starts stayed at chance, about 50%, while the operator reached 88%.
 - **Evidence counts and backoff.** Every forecast is $(n+8b)/(N+8)$ down a path of learned tests.
 - **The exact swap rule** is implemented and passes the independent checks. It has not been applied to the pendulum yet, so it earns no credit there.
 
+## Departures and overlap with known methods
+
+- Keeping the strongest patterns of this operator on light and dark counts is closely related to correspondence analysis and principal components. The use inside this engine is ours. The step itself is not new.
+- Dials are sliding amounts, not exact swap classes. Pictures do not use the exact swap rule yet.
+- No learned link runs between the pendulum and pictures yet. They share the engine and the file, not evidence.
+- Drawings for the page stay a quarter closer to their kind than a true sample.
+
 ## What is supplied
+
+For pictures: the three names, the cell grid, mirrored copies of each photo, and the number of dials and kinds. For the pendulum:
+
 
 The simulated arm, camera and microphones. Four position measurements, the center of the light in each of two color planes. Loudness and pitch per ear. The goal signal, how far the lights are from standing straight up. Two hidden kinds are assumed. The planner looks six pulses ahead with 32 sampled futures and 256 candidate histories, more than the 32 histories in the design. Physics uses ordinary decimals. Learning, forecasting and choosing use integers only.
 
@@ -40,6 +70,12 @@ mkdir -p runs/v1
 g++ -std=c++17 -O3 -march=native binary/v1/v1.cpp -o runs/v1/v1 -pthread
 runs/v1/v1 train runs/v1/model.v1          # about 40 seconds on 32 threads
 runs/v1/v1 check runs/v1/model.v1 128
+# with pictures: one byte of name, then 32 x 32 bytes of light, repeated
+runs/v1/v1 train runs/v1/model.v1 60000 PHOTOS
+runs/v1/v1 name runs/v1/model.v1 NEW-PHOTOS
+runs/v1/v1 broken PHOTOS NEW-PHOTOS
+runs/v1/v1 draw runs/v1/model.v1 NEW-PHOTOS > runs/v1/art.json
+python3 binary/v1/pictures.py runs/v1/art.json runs/v1/pictures.html
 runs/v1/v1 watch runs/v1/model.v1 1 > runs/v1/trace.json
 python3 binary/v1/viewer.py runs/v1/trace.json runs/v1/watch.html
 g++ -std=c++17 -O2 binary/v1/bridge.cpp -o runs/v1/bridge

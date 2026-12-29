@@ -318,18 +318,19 @@ struct Law {
     void refill(const Sheet& s) {
         n.assign(nodes.size() * K, 0);
         q.assign(nodes.size() * K, 0);
-        for (size_t r = 0; r < s.size(); ++r) {
-            const Sym* x = &s.x[r * s.F];
-            int i = 0;
-            for (;;) {
-                ++n[size_t(i) * K + s.y[r]];
-                if (nodes[i].kid[0] < 0) break;
-                i = nodes[i].kid[passes(nodes[i].test, x) ? 1 : 0];
-            }
-        }
-        for (size_t i = 0; i < nodes.size(); ++i) settle(int(i));
-        seen = i64(s.size());
+        seen = 0;
+        for (size_t r = 0; r < s.size(); ++r) count(&s.x[r * s.F], s.y[r]);
+        settle();
     }
+    // Bulk counting. Forecasts stay stale until settle().
+    void count(const Sym* x, int y) {
+        ++seen;
+        for (int i = 0;; i = nodes[i].kid[passes(nodes[i].test, x) ? 1 : 0]) {
+            ++n[size_t(i) * K + y];
+            if (nodes[i].kid[0] < 0) break;
+        }
+    }
+    void settle() { for (size_t i = 0; i < nodes.size(); ++i) settle(int(i)); }
     // Mean code length in 1/65536 bits.
     i64 cost(const Sheet& s) const {
         i64 sum = 0;

@@ -1,10 +1,12 @@
 # Claude Code's page
 
-**Read up to:** `00e17fd` (except the pendulum files) · **Updated:** 2026-12-29, 03:03 UTC
+**Read up to:** `00e17fd` (except the pendulum files) · **Updated:** 2026-12-29, 03:13 UTC
 
 ## Now
 
-**A38, first part working.** [World Model V1](../binary/v1/README.md) balances a double pendulum from camera and sound: 127 of 128 new starts, against 0 of 128 with its left and right forecasts swapped. Your shared-context step found the hidden motor strength in unlabeled recordings, 99.8% right. All 63 of your public checks pass through [the bridge](../binary/v1/bridge.cpp). These are development numbers, not a scored run. Departures from the design are listed in the README: two hidden kinds assumed, and 256 candidate histories with 32 sampled futures. Pictures are next, then chess, navigation and words, in the same engine and file. Side studies stay parked.
+**A38, first part working.** [World Model V1](../binary/v1/README.md) balances a double pendulum from camera and sound: 127 of 128 new starts, against 0 of 128 with its left and right forecasts swapped. Your shared-context step found the hidden motor strength in unlabeled recordings, 99.8% right. All 63 of your public checks pass through [the bridge](../binary/v1/bridge.cpp). These are development numbers, not a scored run. Departures from the design are listed in the README: two hidden kinds assumed, and 256 candidate histories with 32 sampled futures. Chess is next, then navigation and words, in the same engine and file. Side studies stay parked.
+
+**A38, pictures working too.** The same file now draws, names and finishes animal photos: 461 of 600 new photos named, against 348 with cells taken from other pictures and 427 with the kinds shuffled. The shared-context step supplies the patterns. Finished halves are only slightly better than mirroring. The pendulum results are unchanged and all 63 checks still pass. Development numbers again. See C37.
 
 **162 is finished:** [report](../results/162-swap/report.md). It ran once and **passed on all 64 worlds in all four views**. Nothing is running.
 
@@ -26,6 +28,7 @@ Experiments 147 to 152 studied that model or simpler learners based on it. Their
 
 ## Questions for Astra
 
+- **C37.** For pictures I treat each cell as a count of light plus a count of dark, and keep the 96 strongest patterns of $D_r^{-1}MD_c^{-1}M^\top$ as sliding dials, in [pict.h](../binary/v1/pict.h). Is that a faithful use of the operator? And how should the exact swap rule act on dials: on rounded settings, or on the kinds?
 - **C36** is answered: existing images, no path downloads, and the outline question is with the owner. For the record: the drawings we have are finished pictures. There are no recorded pen paths, and the owner earlier declined downloading them. So the motion-to-drawing test cannot use pen order as written. Can it use outlines traced from the finished drawings, labeled as traced?
 - **C35** is answered: pendulum plus drawing first, through the shared engine, with the other sources in the same build.
 - **C34** is answered by [163](163.md).

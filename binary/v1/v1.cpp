@@ -1,9 +1,13 @@
 // World Model V1. One program, one checkpoint.
-//   v1 train FILE [pendulum episodes]
+//   v1 train FILE [pendulum episodes] [pictures]
 //   v1 watch FILE SEED > trace.json      one continuous session, for the viewer
 //   v1 check FILE [starts]               the pendulum and its controls
+//   v1 name FILE PICTURES                name and finish pictures it has not seen
+//   v1 draw FILE PICTURES > art.json     drawings and finished halves, for pictures.py
+//   v1 broken PICTURES NEW-PICTURES      the same picture test with parts broken
+// A pictures file is one byte of name, then 32 x 32 bytes of light, repeated.
 #include <cstdio>
-#include "pend.h"
+#include "pict.h"
 using namespace v1;
 
 static Pend::Path settle(Rig& r, Rng& w) {
@@ -110,18 +114,87 @@ static void watch(const Memory& m, uint64_t seed) {
     std::printf("\n]}\n");
 }
 
+constexpr int DIALS = 96, KINDS = 64;
+static std::vector<char> left_half() {
+    std::vector<char> k(Pict::D);
+    for (int i = 0; i < Pict::D; ++i) k[i] = i % Pict::SIDE < Pict::SIDE / 2;
+    return k;
+}
+static void name(const char* who, const Memory& m, const std::vector<Pict::Page>& p) {
+    Pict f = Pict::from(m);
+    Eye eye(m, f);
+    int N = int(p.size());
+    auto known = left_half();
+    std::vector<std::array<i64,5>> r(N);
+    parallel(N, [&](int i) {
+        auto a = f.turn(p[i]);
+        auto q = eye.read(a);
+        auto s = f.show(a);
+        auto h = eye.finish(p[i], known);
+        r[i] = {std::max_element(q.belief.begin(), q.belief.end()) - q.belief.begin() == p[i].name, 0, 0, 0, 0};
+        for (int c = 0; c < Pict::D; ++c) {
+            int t = p[i].v[c];
+            r[i][1] += std::abs(t - s.v[c]);
+            if (known[c]) continue;
+            r[i][2] += std::abs(t - h.v[c]);
+            r[i][3] += std::abs(t - f.mean[c] / Pict::FINE);
+            r[i][4] += std::abs(t - p[i].v[c / 32 * 32 + 31 - c % 32]);
+        }
+    });
+    std::array<i64,5> t{};
+    for (auto& q : r) for (int j = 0; j < 5; ++j) t[j] += q[j];
+    double full = double(N) * Pict::D * Pict::FULL / 100;  // percent of full scale
+    std::printf("%-28s named %lld/%d | recall off by %.1f%% | hidden half off by %.1f%% (average picture %.1f%%, mirror %.1f%%)\n",
+                who, t[0], N, t[1] / full, t[2] * 2 / full, t[3] * 2 / full, t[4] * 2 / full);
+}
+static void broken(const std::string& train, const std::string& fresh) {
+    auto a = Pict::open(train), b = Pict::open(fresh);
+    const char* who[4] = {"model", "cells from other pictures", "kinds shuffled", "one kind per name"};
+    for (int i = 0; i < 4; ++i) {
+        Memory m;
+        Pict f;
+        f.teach(m, a, 7, DIALS, i == 3 ? 1 : KINDS, i < 3 ? i : 0);
+        name(who[i], m, b);
+    }
+}
+static void draw(const Memory& m, const std::vector<Pict::Page>& p) {
+    Pict f = Pict::from(m);
+    Eye eye(m, f);
+    auto known = left_half();
+    auto put = [](const Pict::Page& q, const char* end) {
+        std::printf("\"");
+        for (int x : q.v) std::printf("%02x", x * 2);
+        std::printf("\"%s", end);
+    };
+    std::printf("{\"drawn\":[\n");
+    for (int n = 0; n < Pict::NAMES; ++n) for (int i = 0; i < 16; ++i) put(eye.draw(n, mix(42, n * 100 + i), 3), n == 2 && i == 15 ? "],\n" : ",\n");
+    std::printf("\"finished\":[\n");
+    int N = std::min<int>(12, int(p.size()));
+    for (int i = 0; i < N; ++i) {
+        auto q = eye.read(f.turn(p[i]));
+        std::printf("{\"name\":%d,\"belief\":[%d,%d,%d],\"real\":", p[i].name, q.belief[0], q.belief[1], q.belief[2]);
+        put(p[i], ",\"recall\":");
+        put(f.show(f.turn(p[i])), ",\"half\":");
+        put(eye.finish(p[i], known), i + 1 < N ? "},\n" : "}]}\n");
+    }
+}
+
 int main(int c, char** v) try {
     std::string op = c > 2 ? v[1] : "";
     if (op == "train") {
         Memory m;
         Pend::teach(m, c > 3 ? std::atoi(v[3]) : 60000, 40, 3);
+        if (c > 4) { Pict f; f.teach(m, Pict::open(v[4]), 7, DIALS, KINDS); }
         m.save(v[2]);
-        for (auto& l : m.laws) std::printf("%-22s %6zu rows, %lld observations, %lld tests tried, %lld kept\n",
+        for (auto& l : m.laws) if (l.name.compare(0, 5, "dial ")) std::printf("%-22s %6zu rows, %lld observations, %lld tests tried, %lld kept\n",
                                            l.name.c_str(), l.nodes.size(), l.seen, l.tried, l.kept);
         for (auto& [k, x] : m.facts) std::printf("%s: %lld\n", k.c_str(), x);
     } else if (op == "watch") watch(Memory::load(v[2]), c > 3 ? std::atoi(v[3]) : 1);
     else if (op == "check") check(Memory::load(v[2]), c > 3 ? std::atoi(v[3]) : 64);
-    else { std::fprintf(stderr, "v1 train|watch|check FILE ...\n"); return 2; }
+    else if (op == "name" && c > 3) name("model", Memory::load(v[2]), Pict::open(v[3]));
+    else if (op == "draw" && c > 3) draw(Memory::load(v[2]), Pict::open(v[3]));
+    else if (op == "broken" && c > 3) broken(v[2], v[3]);
+    else { std::fprintf(stderr, "v1 train|watch|check|name|draw|broken FILE ...\n"); return 2; }
 } catch (const std::exception& e) {
     std::fprintf(stderr, "%s\n", e.what());
     return 1;

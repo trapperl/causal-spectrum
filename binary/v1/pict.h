@@ -1,0 +1,451 @@
+// Pictures, through the same laws. A picture is one packet: its name, its kind,
+// then its dials from strongest to weakest. Drawing reads the packet forward.
+// Naming adds up the same numbers over every name and kind. Finishing keeps the
+// known part and settles the rest until the whole agrees with one kind.
+//
+// Dials come from the shared-context operator itself. A picture is a row of
+// counts: in each cell, so much light and so much dark. The patterns that
+// D_r^-1 M D_c^-1 M^T carries from picture to picture, strongest first, are the
+// dials; what no other cell shares is dropped. All of it in whole numbers.
+#pragma once
+#include "pend.h"
+
+namespace v1 {
+struct Pict {
+    static constexpr int SIDE = 32, D = SIDE * SIDE, NAMES = 3, FULL = 127, FINE = 16;
+    static constexpr int MID = 24, K = 2 * MID + 1, STEP = 3;  // a dial moves in thirds of its usual spread
+    static constexpr int ONE = 14;                             // a pattern has length 2^14
+    static constexpr int BACK = 24, F = 5 + BACK;
+    struct Page { int name = 0; std::array<int16_t, D> v{}; };
+
+    static std::vector<Page> open(const std::string& path) {
+        std::ifstream f(path, std::ios::binary);
+        if (!f) throw std::runtime_error("no pictures at " + path);
+        std::vector<Page> out;
+        uint8_t b[1 + D];
+        while (f.read(reinterpret_cast<char*>(b), sizeof b)) {
+            Page p;
+            p.name = b[0];
+            for (int i = 0; i < D; ++i) p.v[i] = b[1 + i] / 2;
+            out.push_back(p);
+        }
+        return out;
+    }
+    static Page mirror(const Page& p) {
+        Page q = p;
+        for (int r = 0; r < SIDE; ++r) for (int c = 0; c < SIDE; ++c) q.v[r*SIDE + c] = p.v[r*SIDE + SIDE-1-c];
+        return q;
+    }
+    static i64 root(i128 n) {
+        i128 r = 0;
+        for (int b = 62; b >= 0; --b) { i128 t = r | (i128(1) << b); if (t * t <= n) r = t; }
+        return i64(r);
+    }
+    static i64 over(i64 a, i64 d) { return a >= 0 ? (a + d/2) / d : -((-a + d/2) / d); }
+
+    struct Branch { int up = -1, kid[2] = {-1, -1}, n = 0, name = 0; };
+    int dials = 0, fuzz = 1;            // fuzz: usual size of what the dials leave out, per cell
+    std::vector<int32_t> mean, worth;   // per cell: usual light, and the weight D_c^-1 gives it
+    std::vector<int32_t> pattern;       // dial x cell
+    std::vector<int32_t> spread;        // per dial
+    std::vector<Branch> b;              // one tree of kinds under each name
+    std::vector<i64> sum;               // branch x dial
+    std::vector<int32_t> recall, loose; // derived: kind's usual dials; how far members stray
+    std::vector<i64> stray;             // branch x dial, total distance from the parent recall
+    std::vector<int> leaves;
+
+    std::vector<int32_t> look(const Page& p) const {  // cells, weighed
+        std::vector<int32_t> z(D);
+        for (int c = 0; c < D; ++c) z[c] = int32_t(i64(p.v[c] * FINE - mean[c]) * worth[c] >> 8);
+        return z;
+    }
+    std::vector<int32_t> dial(const std::vector<int32_t>& z) const {
+        std::vector<int32_t> a(dials);
+        for (int k = 0; k < dials; ++k) {
+            i64 s = 0;
+            for (int c = 0; c < D; ++c) s += i64(z[c]) * pattern[size_t(k) * D + c];
+            a[k] = int32_t(over(s, 1 << ONE));
+        }
+        return a;
+    }
+    std::vector<int32_t> cells(const std::vector<int32_t>& a) const {
+        std::vector<i64> s(D, 0);
+        for (int k = 0; k < dials; ++k) for (int c = 0; c < D; ++c) s[c] += i64(a[k]) * pattern[size_t(k) * D + c];
+        std::vector<int32_t> z(D);
+        for (int c = 0; c < D; ++c) z[c] = int32_t(over(s[c], 1 << ONE));
+        return z;
+    }
+    std::vector<int32_t> turn(const Page& p) const { return dial(look(p)); }  // the dials a picture shows
+    Page show(const std::vector<int32_t>& a, int name = 0) const {              // the picture the dials show
+        Page p;
+        p.name = name;
+        auto z = cells(a);
+        for (int c = 0; c < D; ++c) p.v[c] = int16_t(std::max<i64>(0, std::min<i64>(FULL, over(mean[c] + i64(z[c]) * 256 / worth[c], FINE))));
+        return p;
+    }
+
+    // The strongest patterns the pictures share.
+    void tune(const std::vector<Page>& p, int want, uint64_t seed, bool scramble) {
+        int N = int(p.size());
+        dials = want;
+        mean.assign(D, 0);
+        worth.assign(D, 0);
+        std::vector<int16_t> z(size_t(D) * N);
+        parallel(D, [&](int c) {
+            i64 m = 0, T = i64(N) * FULL;
+            for (auto& q : p) m += q.v[c];
+            mean[c] = int32_t(over(m * FINE, N));
+            worth[c] = int32_t(root((i128(T) * T << 14) / (i128(m + 1) * (T - m + 1))));
+            std::vector<int> who(N);
+            for (int e = 0; e < N; ++e) who[e] = e;
+            if (scramble) { Rng g(mix(seed, c)); for (int e = N; e > 1; --e) std::swap(who[e-1], who[g.below(e)]); }
+            for (int e = 0; e < N; ++e) z[size_t(c) * N + e] = int16_t(i64(p[who[e]].v[c] * FINE - mean[c]) * worth[c] >> 8);
+        });
+        std::vector<i64> C(size_t(D) * D);
+        parallel(D, [&](int a) {
+            for (int c = 0; c <= a; ++c) {
+                const int16_t *x = &z[size_t(a) * N], *y = &z[size_t(c) * N];
+                i64 t = 0;
+                for (int e = 0; e < N; e += 128) {
+                    int32_t u = 0;
+                    for (int i = e, end = std::min(N, e + 128); i < end; ++i) u += int32_t(x[i]) * y[i];
+                    t += u;
+                }
+                C[size_t(a) * D + c] = t;
+            }
+        });
+        i64 big = 1;
+        for (int a = 0; a < D; ++a) for (int c = 0; c <= a; ++c) { C[size_t(c)*D + a] = C[size_t(a)*D + c]; big = std::max(big, std::abs(C[size_t(a)*D + c])); }
+        int down = 0;
+        while ((big >> down) >= (1 << 30)) ++down;
+        std::vector<int32_t> S(C.size());
+        for (size_t i = 0; i < C.size(); ++i) S[i] = int32_t(C[i] >> down);
+        Rng g(seed);
+        pattern.resize(size_t(dials) * D);
+        for (auto& q : pattern) q = g.below(1025) - 512;
+        std::vector<i64> y(pattern.size());
+        for (int round = 0; round < 60; ++round) {
+            parallel(dials, [&](int k) {
+                i64 top = 1;
+                for (int a = 0; a < D; ++a) {
+                    i64 s = 0;
+                    for (int c = 0; c < D; ++c) s += i64(S[size_t(a)*D + c]) * pattern[size_t(k)*D + c];
+                    y[size_t(k)*D + a] = s;
+                    top = std::max(top, std::abs(s));
+                }
+                for (int a = 0; a < D; ++a) y[size_t(k)*D + a] = i64(i128(y[size_t(k)*D + a]) * (1 << 20) / top);
+            });
+            for (int k = 0; k < dials; ++k) {  // each keeps only what stronger ones do not carry
+                i64* q = &y[size_t(k) * D];
+                for (int j = 0; j < k; ++j) {
+                    const int32_t* o = &pattern[size_t(j) * D];
+                    i64 s = 0;
+                    for (int c = 0; c < D; ++c) s += q[c] * o[c];
+                    s >>= ONE;
+                    for (int c = 0; c < D; ++c) q[c] -= s * o[c] >> ONE;
+                }
+                i128 n = 0;
+                for (int c = 0; c < D; ++c) n += i128(q[c]) * q[c];
+                i64 len = std::max<i64>(1, root(n));
+                for (int c = 0; c < D; ++c) pattern[size_t(k)*D + c] = int32_t(over(q[c] << ONE, len));
+            }
+        }
+    }
+
+    // One settled pass of the shared-context operator over a set of pieces.
+    // Contexts are (place, light), read at two offsets so close shades overlap.
+    static std::vector<char> halves(const std::vector<int16_t>& x, int D, const std::vector<int>& who, uint64_t seed) {
+        constexpr int TONES = 10;
+        int n = int(who.size());
+        i64 spread = 0;
+        for (int i : who) for (int c = 0; c < D; ++c) spread += std::abs(int(x[size_t(i) * D + c]));
+        int w = std::max<int>(2, int(spread / (i64(n) * D)));  // one tone is one typical deviation
+        std::vector<Sym> ctx(size_t(n) * D * 2);
+        std::vector<int> count(D * TONES * 2);
+        for (int i = 0; i < n; ++i)
+            for (int c = 0; c < D * 2; ++c) {
+                int q = x[size_t(who[i]) * D + c / 2] + w * TONES / 2 + (c & 1) * w / 2;
+                int t = std::max(0, std::min(TONES - 1, q / w));
+                ctx[size_t(i) * D * 2 + c] = Sym(t);
+                ++count[c * TONES + t];
+            }
+        Rng g(seed);
+        std::vector<i64> v(n), next(n), z(count.size());
+        for (auto& q : v) q = (i64(g.below(1 << 20)) - (1 << 19)) << 4;
+        for (int round = 0; round < 24; ++round) {
+            std::fill(z.begin(), z.end(), 0);
+            i64 all = 0, top = 1, mean = 0;
+            for (int i = 0; i < n; ++i) {
+                all += v[i];
+                for (int c = 0; c < D * 2; ++c) z[c * TONES + ctx[size_t(i) * D * 2 + c]] += v[i];
+            }
+            for (size_t k = 0; k < z.size(); ++k) z[k] = z[k] * 64 / (count[k] + PRIOR);
+            for (int i = 0; i < n; ++i) {
+                next[i] = 0;
+                for (int c = 0; c < D * 2; ++c) next[i] += z[c * TONES + ctx[size_t(i) * D * 2 + c]];
+                mean += next[i];
+            }
+            mean /= n;
+            for (auto& q : next) { q -= mean; top = std::max(top, q < 0 ? -q : q); }
+            for (int i = 0; i < n; ++i) v[i] = i64(i128(next[i]) * (1 << 24) / top);
+        }
+        std::vector<i64> s = v;
+        std::nth_element(s.begin(), s.begin() + n / 2, s.end());
+        i64 low = std::count_if(v.begin(), v.end(), [](i64 q) { return q <= 0; });
+        i64 cut = low < n / 5 || low > n - n / 5 ? s[n / 2] : 0;  // never leave a sliver
+        std::vector<char> side(n);
+        for (int i = 0; i < n; ++i) side[i] = v[i] > cut;
+        return side;
+    }
+
+    void settle() {
+        leaves.clear();
+        recall.assign(b.size() * dials, 0);
+        loose.assign(b.size() * dials, 0);
+        for (size_t i = 0; i < b.size(); ++i) {
+            if (b[i].kid[0] < 0) leaves.push_back(int(i));
+            for (int k = 0; k < dials; ++k) {
+                size_t at = i * dials + k, up = b[i].up < 0 ? 0 : size_t(b[i].up) * dials + k;
+                recall[at] = int32_t(over(sum[at] + PRIOR * (b[i].up < 0 ? 0 : recall[up]), b[i].n + PRIOR));
+                loose[at] = int32_t(over(stray[at] + PRIOR * (b[i].up < 0 ? spread[k] : loose[up]), b[i].n + PRIOR));
+            }
+        }
+    }
+    void kinds(const std::vector<Page>& p, const std::vector<std::vector<int32_t>>& a, int each, int least,
+               uint64_t seed, std::vector<int>& home, bool scramble) {
+        int N = int(p.size()), S = std::min(dials, 48);
+        std::vector<int16_t> x(size_t(N) * S);
+        for (int e = 0; e < N; ++e) for (int k = 0; k < S; ++k) x[size_t(e)*S + k] = int16_t(std::max(-32000, std::min(32000, a[e][k])));
+        b.assign(NAMES, Branch{});
+        std::vector<std::vector<int>> in(NAMES);
+        for (int i = 0; i < NAMES; ++i) b[i].name = i;
+        for (int e = 0; e < N; ++e) in[p[e].name].push_back(e);
+        for (int count = NAMES; count < each * NAMES;) {  // the biggest groups branch first
+            std::vector<int> ready;
+            for (size_t i = 0; i < b.size(); ++i) if (b[i].kid[0] < 0 && int(in[i].size()) >= least) ready.push_back(int(i));
+            if (ready.empty()) break;
+            std::sort(ready.begin(), ready.end(), [&](int q, int r) { return in[q].size() != in[r].size() ? in[q].size() > in[r].size() : q < r; });
+            size_t big = in[ready[0]].size();
+            while (ready.size() > 1 && in[ready.back()].size() * 2 < big) ready.pop_back();
+            if (int(ready.size()) > each * NAMES - count) ready.resize(each * NAMES - count);
+            std::vector<std::vector<char>> side(ready.size());
+            parallel(int(ready.size()), [&](int k) {
+                side[k] = halves(x, S, in[ready[k]], mix(seed, ready[k]));
+                if (scramble) { Rng g(mix(seed, 9 + ready[k])); for (size_t i = side[k].size(); i > 1; --i) std::swap(side[k][i-1], side[k][g.below(int(i))]); }
+            });
+            for (size_t k = 0; k < ready.size(); ++k, ++count) {
+                int q = int(b.size());
+                b.resize(q + 2);
+                in.resize(q + 2);
+                for (int s = 0; s < 2; ++s) { b[q+s].up = ready[k]; b[q+s].name = b[ready[k]].name; b[ready[k]].kid[s] = q + s; }
+                for (size_t i = 0; i < side[k].size(); ++i) in[q + side[k][i]].push_back(in[ready[k]][i]);
+                in[ready[k]].clear();
+            }
+        }
+        home.assign(N, 0);
+        sum.assign(b.size() * dials, 0);
+        stray.assign(b.size() * dials, 0);
+        for (size_t i = 0; i < in.size(); ++i) for (int e : in[i]) {
+            home[e] = int(i);
+            for (int q = int(i); q >= 0; q = b[q].up) { ++b[q].n; for (int k = 0; k < dials; ++k) sum[size_t(q)*dials + k] += a[e][k]; }
+        }
+        settle();
+        for (int e = 0; e < N; ++e) for (int q = home[e]; q >= 0; q = b[q].up)
+            for (int k = 0; k < dials; ++k) stray[size_t(q)*dials + k] += std::abs(a[e][k] - recall[size_t(q)*dials + k]);
+        settle();
+    }
+    // What a kind recalls once one picture (and its mirror, if here) is taken out.
+    void without(int leaf, const std::vector<const std::vector<int32_t>*>& own, std::vector<int32_t>& out) const {
+        int path[64], d = 0;
+        for (int i = leaf; i >= 0; i = b[i].up) path[d++] = i;
+        out.assign(dials, 0);
+        for (int k = 0; k < dials; ++k) {
+            i64 m = 0;
+            for (int j = d - 1; j >= 0; --j) {
+                i64 s = sum[size_t(path[j]) * dials + k];
+                for (auto* o : own) s -= (*o)[k];
+                m = over(s + PRIOR * m, b[path[j]].n - i64(own.size()) + PRIOR);
+            }
+            out[k] = int32_t(m);
+        }
+    }
+    static std::vector<std::string> fields() {
+        std::vector<std::string> f{"name", "recalled dial", "how loose the kind is", "dial above", "size of the kind"};
+        for (int i = 0; i < BACK; ++i) f.push_back("surprise on dial -" + std::to_string(i + 1));
+        return f;
+    }
+    int unit(int k) const { return std::max(1, spread[k] / STEP); }
+    static Sym cap(i64 v) { return Sym(std::max<i64>(0, std::min<i64>(255, v + 128))); }
+    // surprise[]: how far earlier dials sat from what the kind recalls.
+    void context(int k, int kind, const int32_t* expect, const int* surprise, Sym* x) const {
+        x[0] = Sym(b[kind].name);
+        x[1] = cap(expect[k] * 4LL / unit(k));
+        x[2] = Sym(std::min<i64>(255, loose[size_t(kind)*dials + k] * 16LL / unit(k)));
+        x[3] = k ? cap(expect[k-1] * 4LL / unit(k-1)) : 128;
+        x[4] = Sym(std::min(255, b[kind].n));
+        for (int i = 0; i < BACK; ++i) x[5 + i] = k > i ? Sym(surprise[k-1-i]) : Sym(MID);
+    }
+    int code(int k, int32_t a, int32_t expect) const { return int(std::max<i64>(0, std::min<i64>(K - 1, over(a - expect, unit(k)) + MID))); }
+    static std::string law(int k) { return "dial " + std::to_string(k); }
+
+    // broken: 1 shuffles which picture each cell came from; 2 shuffles the kinds.
+    void teach(Memory& m, const std::vector<Page>& photos, uint64_t seed, int want, int each, int broken = 0) {
+        int n = int(photos.size()), N = 2 * n;
+        std::vector<Page> p = photos;
+        for (auto& q : photos) p.push_back(mirror(q));
+        tune(p, want, seed, broken == 1);
+        std::vector<std::vector<int32_t>> a(N);
+        parallel(64, [&](int w) { for (int e = w; e < N; e += 64) a[e] = turn(p[e]); });
+        spread.assign(dials, 1);
+        for (int k = 0; k < dials; ++k) { i128 s = 0; for (auto& q : a) s += i128(q[k]) * q[k]; spread[k] = int32_t(std::max<i64>(1, root(s / N))); }
+        std::vector<i64> left(64, 0);
+        parallel(64, [&](int w) {
+            for (int e = w; e < N; e += 64) {
+                auto z = look(p[e]);
+                for (auto q : z) left[w] += i64(q) * q;
+                for (auto q : a[e]) left[w] -= i64(q) * q;
+            }
+        });
+        i128 all = 0;
+        for (auto q : left) all += q;
+        fuzz = int(std::max<i64>(1, root(all / (i128(N) * D))));
+        std::vector<int> home;
+        kinds(p, a, each, 60, seed, home, broken == 2);
+        std::vector<std::vector<int32_t>> want_(N);
+        std::vector<std::vector<int>> off(N);
+        parallel(64, [&](int w) {
+            for (int e = w; e < N; e += 64) {
+                int twin = e < n ? e + n : e - n;
+                std::vector<const std::vector<int32_t>*> own{&a[e]};
+                if (home[twin] == home[e]) own.push_back(&a[twin]);
+                without(home[e], own, want_[e]);
+                off[e].resize(dials);
+                for (int k = 0; k < dials; ++k) off[e][k] = code(k, a[e][k], want_[e][k]);
+            }
+        });
+        std::vector<Law> l(dials);
+        parallel(dials, [&](int k) {
+            l[k] = Law(law(k), K, fields());
+            Sheet s;
+            s.F = F;
+            Sym x[F + 4];
+            for (int e = 0; e < N; ++e) { context(k, home[e], want_[e].data(), off[e].data(), x); s.add(x, off[e][k], uint32_t(e % n)); }
+            l[k].grow(s, seed);
+        });
+        for (auto& q : l) m.add(std::move(q));
+        m.facts["pictures"] = n;
+        m.facts["picture dials"] = dials;
+        m.facts["picture kinds"] = i64(leaves.size());
+        store(m);
+    }
+    void store(Memory& m) const {
+        m.tables["picture cells"] = mean;
+        m.tables["picture weights"] = worth;
+        m.tables["picture patterns"] = pattern;
+        m.tables["picture spread"] = spread;
+        m.tables["picture recall"] = recall;
+        m.tables["picture looseness"] = loose;
+        m.tables["picture fuzz"] = {fuzz};
+        auto& t = m.tables["picture tree"];
+        t.clear();
+        for (auto& q : b) t.insert(t.end(), {q.up, q.kid[0], q.kid[1], q.n, q.name});
+    }
+    static Pict from(const Memory& m) {
+        if (!m.tables.count("picture tree")) throw std::runtime_error("this checkpoint has not seen pictures");
+        Pict p;
+        p.mean = m.tables.at("picture cells");
+        p.worth = m.tables.at("picture weights");
+        p.pattern = m.tables.at("picture patterns");
+        p.spread = m.tables.at("picture spread");
+        p.recall = m.tables.at("picture recall");
+        p.loose = m.tables.at("picture looseness");
+        p.fuzz = m.tables.at("picture fuzz").at(0);
+        p.dials = int(p.spread.size());
+        auto& t = m.tables.at("picture tree");
+        for (size_t i = 0; i + 4 < t.size(); i += 5) p.b.push_back({t[i], {t[i+1], t[i+2]}, t[i+3], t[i+4]});
+        for (size_t i = 0; i < p.b.size(); ++i) if (p.b[i].kid[0] < 0) p.leaves.push_back(int(i));
+        return p;
+    }
+};
+
+// The one packet, read in every direction.
+struct Eye {
+    using Page = Pict::Page;
+    const Pict& f;
+    std::vector<const Law*> dial;
+    Eye(const Memory& m, const Pict& p) : f(p) { for (int k = 0; k < f.dials; ++k) dial.push_back(&m[Pict::law(k)]); }
+    i64 cost(const std::vector<int32_t>& a, int kind) const {
+        i64 t = lg(uint64_t(f.b[0].n + f.b[1].n + f.b[2].n)) - lg(uint64_t(f.b[kind].n));
+        const int32_t* e = &f.recall[size_t(kind) * f.dials];
+        std::vector<int> off(f.dials);
+        Sym x[Pict::F + 4];
+        for (int k = 0; k < f.dials; ++k) {
+            f.context(k, kind, e, off.data(), x);
+            off[k] = f.code(k, a[k], e[k]);
+            t += bits(dial[k]->ask(x)[off[k]]);
+        }
+        return t;
+    }
+    struct Reading { std::array<int,Pict::NAMES> belief{}; i64 cost = 0; int kind = 0; };
+    Reading read(const std::vector<int32_t>& a) const {
+        std::vector<i64> c;
+        for (int q : f.leaves) c.push_back(cost(a, q));
+        Reading r;
+        size_t best = std::min_element(c.begin(), c.end()) - c.begin();
+        r.kind = f.leaves[best];
+        r.cost = c[best];
+        std::array<i64,Pict::NAMES> w{};
+        i64 s = 0;
+        for (size_t i = 0; i < c.size(); ++i) { i64 q = weight(c[i] - r.cost); w[f.b[f.leaves[i]].name] += q; s += q; }
+        for (int n = 0; n < Pict::NAMES; ++n) r.belief[n] = int(w[n] * 1000 / s);
+        return r;
+    }
+    std::vector<int32_t> imagine(int name, Rng& g, int* chosen = nullptr) const {
+        int u = g.below(f.b[name].n), kind = name;
+        for (int q : f.leaves) if (f.b[q].name == name) { kind = q; if (u < f.b[q].n) break; u -= f.b[q].n; }
+        if (chosen) *chosen = kind;
+        const int32_t* e = &f.recall[size_t(kind) * f.dials];
+        std::vector<int32_t> a(f.dials);
+        std::vector<int> off(f.dials);
+        Sym x[Pict::F + 4];
+        for (int k = 0; k < f.dials; ++k) {
+            f.context(k, kind, e, off.data(), x);
+            off[k] = dial[k]->draw(x, g);
+            a[k] = e[k] + (off[k] - Pict::MID) * f.unit(k);
+        }
+        return a;
+    }
+    // calm: how far to stray from the kind, in quarters. 4 is a true sample.
+    Page draw(int name, uint64_t seed, int calm = 4) const {
+        Rng g(seed);
+        int kind = 0;
+        auto a = imagine(name, g, &kind);
+        const int32_t* e = &f.recall[size_t(kind) * f.dials];
+        for (int k = 0; k < f.dials; ++k) a[k] = e[k] + (a[k] - e[k]) * calm / 4;
+        return f.show(a, name);
+    }
+    // Keep the known cells. The rest is whatever the dials then show, and each
+    // dial is trusted only as far as it usually rises above the fuzz; beyond
+    // that it stays where the kind expects it.
+    Page finish(Page p, const std::vector<char>& known, int rounds = 60) const {
+        std::vector<int32_t> z = f.look(p), y(Pict::D), e(f.dials, 0), a(f.dials);
+        for (int c = 0; c < Pict::D; ++c) if (!known[c]) z[c] = 0;
+        for (int i = 0; i < rounds; ++i) {
+            a = f.dial(z);
+            if (i % 10 == 9) {
+                auto q = read(a);
+                e.assign(&f.recall[size_t(q.kind) * f.dials], &f.recall[size_t(q.kind) * f.dials] + f.dials);
+            }
+            for (int k = 0; k < f.dials; ++k) {
+                i64 s = i64(f.spread[k]) * f.spread[k], n = i64(f.fuzz) * f.fuzz;
+                a[k] = int32_t(e[k] + i128(a[k] - e[k]) * s / (s + n));
+            }
+            y = f.cells(a);
+            for (int c = 0; c < Pict::D; ++c) if (!known[c]) z[c] = y[c];
+        }
+        Page q = f.show(a);
+        for (int c = 0; c < Pict::D; ++c) if (!known[c]) p.v[c] = q.v[c];
+        return p;
+    }
+};
+}  // namespace v1
