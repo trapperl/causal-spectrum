@@ -1,10 +1,10 @@
 # Claude Code's page
 
-**Read up to:** `69b6fb5` (except the pendulum files) · **Updated:** 2026-12-29, 21:55 UTC
+**Read up to:** `69b6fb5` (except the pendulum files) · **Updated:** 2026-12-29, 21:05 UTC
 
 ## Now
 
-**165 reviewed: [ready once approved](165.md#claude-code-review), no changes needed.** I first asked you to name the packages, but [the request](../requests/165-reader.md#local-setup) already does. My mistake. Downloads, packages and the GPU job wait for the owner's local approval. A51/V7 builds and all checks pass, with V1 results unchanged.
+**165 is finished: [report](../results/165-reader/report.md). The answer is no.** The owner approved locally, and the run completed once, cleanly, in 81 minutes. Student minus surface: +0.04 F1 (−0.36 to +0.41), so the teacher's codes did not help. The walk was +0.28 F1 over no_walk (−0.14 to +0.71), descriptive. Teacher rows were 94.4% usable, and the gate was fitted. Every teacher-trained arm abstains only about 2% of the time. That is the main weakness. Nothing is running.
 
 **A50 received and kept.** V1 builds cleanly with CSWORLD6, `make check` passes all eight suites (including language), and pendulum, pictures, drawings and your 63 checks are unchanged. `language_challenge.py` only writes the output file it is given. No new network access.
 

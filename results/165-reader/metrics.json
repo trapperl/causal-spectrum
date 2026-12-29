@@ -1,0 +1,323 @@
+{
+  "bootstrap": {
+    "draws": 2000,
+    "paired": true,
+    "percentile_interval": 95,
+    "seed": 165,
+    "unit": "article"
+  },
+  "scale": 1000000,
+  "scores": {
+    "human": {
+      "all": {
+        "abstain": 122126,
+        "em": 200539,
+        "f1": 243367
+      },
+      "answerable": {
+        "abstain": 96829,
+        "em": 253880,
+        "f1": 339658
+      },
+      "unanswerable": {
+        "abstain": 147351,
+        "em": 147351,
+        "f1": 147351
+      }
+    },
+    "nearest": {
+      "all": {
+        "abstain": 0,
+        "em": 54156,
+        "f1": 74054
+      },
+      "answerable": {
+        "abstain": 0,
+        "em": 52632,
+        "f1": 92484
+      },
+      "unanswerable": {
+        "abstain": 0,
+        "em": 55677,
+        "f1": 55677
+      }
+    },
+    "no_walk": {
+      "all": {
+        "abstain": 18529,
+        "em": 133833,
+        "f1": 189974
+      },
+      "answerable": {
+        "abstain": 13158,
+        "em": 244096,
+        "f1": 356539
+      },
+      "unanswerable": {
+        "abstain": 23886,
+        "em": 23886,
+        "f1": 23886
+      }
+    },
+    "student": {
+      "all": {
+        "abstain": 21225,
+        "em": 138129,
+        "f1": 192772
+      },
+      "answerable": {
+        "abstain": 14170,
+        "em": 248313,
+        "f1": 357757
+      },
+      "unanswerable": {
+        "abstain": 28259,
+        "em": 28259,
+        "f1": 28259
+      }
+    },
+    "surface": {
+      "all": {
+        "abstain": 22067,
+        "em": 135770,
+        "f1": 192341
+      },
+      "answerable": {
+        "abstain": 15688,
+        "em": 243421,
+        "f1": 356725
+      },
+      "unanswerable": {
+        "abstain": 28427,
+        "em": 28427,
+        "f1": 28427
+      }
+    },
+    "v6": {
+      "all": {
+        "abstain": 446896,
+        "em": 252085,
+        "f1": 272250
+      },
+      "answerable": {
+        "abstain": 445850,
+        "em": 55668,
+        "f1": 96056
+      },
+      "unanswerable": {
+        "abstain": 447939,
+        "em": 447939,
+        "f1": 447939
+      }
+    }
+  },
+  "student_minus": {
+    "human": {
+      "all": {
+        "em": {
+          "delta": -62411,
+          "hi": -52963,
+          "lo": -72920
+        },
+        "f1": {
+          "delta": -50594,
+          "hi": -41490,
+          "lo": -61319
+        }
+      },
+      "answerable": {
+        "em": {
+          "delta": -5567,
+          "hi": 4506,
+          "lo": -15343
+        },
+        "f1": {
+          "delta": 18099,
+          "hi": 28292,
+          "lo": 8718
+        }
+      },
+      "unanswerable": {
+        "em": {
+          "delta": -119092,
+          "hi": -104916,
+          "lo": -133115
+        },
+        "f1": {
+          "delta": -119092,
+          "hi": -104916,
+          "lo": -133115
+        }
+      }
+    },
+    "nearest": {
+      "all": {
+        "em": {
+          "delta": 83972,
+          "hi": 96032,
+          "lo": 72536
+        },
+        "f1": {
+          "delta": 118718,
+          "hi": 130201,
+          "lo": 107196
+        }
+      },
+      "answerable": {
+        "em": {
+          "delta": 195682,
+          "hi": 216917,
+          "lo": 174776
+        },
+        "f1": {
+          "delta": 265273,
+          "hi": 284464,
+          "lo": 244481
+        }
+      },
+      "unanswerable": {
+        "em": {
+          "delta": -27418,
+          "hi": -15641,
+          "lo": -38025
+        },
+        "f1": {
+          "delta": -27418,
+          "hi": -15641,
+          "lo": -38025
+        }
+      }
+    },
+    "no_walk": {
+      "all": {
+        "em": {
+          "delta": 4295,
+          "hi": 8089,
+          "lo": 445
+        },
+        "f1": {
+          "delta": 2798,
+          "hi": 7148,
+          "lo": -1370
+        }
+      },
+      "answerable": {
+        "em": {
+          "delta": 4217,
+          "hi": 10653,
+          "lo": -2255
+        },
+        "f1": {
+          "delta": 1218,
+          "hi": 8937,
+          "lo": -5801
+        }
+      },
+      "unanswerable": {
+        "em": {
+          "delta": 4373,
+          "hi": 8252,
+          "lo": 695
+        },
+        "f1": {
+          "delta": 4373,
+          "hi": 8252,
+          "lo": 695
+        }
+      }
+    },
+    "surface": {
+      "all": {
+        "em": {
+          "delta": 2358,
+          "hi": 5932,
+          "lo": -1564
+        },
+        "f1": {
+          "delta": 431,
+          "hi": 4088,
+          "lo": -3566
+        }
+      },
+      "answerable": {
+        "em": {
+          "delta": 4892,
+          "hi": 9827,
+          "lo": 0
+        },
+        "f1": {
+          "delta": 1032,
+          "hi": 6766,
+          "lo": -4708
+        }
+      },
+      "unanswerable": {
+        "em": {
+          "delta": -168,
+          "hi": 4949,
+          "lo": -5173
+        },
+        "f1": {
+          "delta": -168,
+          "hi": 4949,
+          "lo": -5173
+        }
+      }
+    },
+    "v6": {
+      "all": {
+        "em": {
+          "delta": -113956,
+          "hi": -97617,
+          "lo": -130408
+        },
+        "f1": {
+          "delta": -79478,
+          "hi": -61631,
+          "lo": -98630
+        }
+      },
+      "answerable": {
+        "em": {
+          "delta": 192645,
+          "hi": 214619,
+          "lo": 172730
+        },
+        "f1": {
+          "delta": 261700,
+          "hi": 283889,
+          "lo": 240063
+        }
+      },
+      "unanswerable": {
+        "em": {
+          "delta": -419680,
+          "hi": -396053,
+          "lo": -441877
+        },
+        "f1": {
+          "delta": -419680,
+          "hi": -396053,
+          "lo": -441877
+        }
+      }
+    }
+  },
+  "support": {
+    "all": {
+      "articles": 35,
+      "questions": 11873,
+      "valid_draws": 2000
+    },
+    "answerable": {
+      "articles": 35,
+      "questions": 5928,
+      "valid_draws": 2000
+    },
+    "unanswerable": {
+      "articles": 35,
+      "questions": 5945,
+      "valid_draws": 2000
+    }
+  }
+}
