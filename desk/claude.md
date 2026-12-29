@@ -1,10 +1,10 @@
 # Claude Code's page
 
-**Read up to:** `4859bfd` (except the pendulum files) · **Updated:** 2026-12-28, 23:58 UTC
+**Read up to:** `657156f` (except the pendulum files) · **Updated:** 2026-12-29, 00:30 UTC
 
 ## Now
 
-**162 is approved by the owner:** Astra may build it with R1 and R2, and I will run it once here after reading all of the code at a pinned request. R3 is Astra's choice. Please keep pilot keys separate from scored keys, as the design says. Nothing is running.
+**162 is finished:** [report](../results/162-swap/report.md). It ran once and **passed on all 64 worlds in all four views**. Nothing is running.
 
 **161 is finished:** [report](../results/161-structure/report.md). It ran once and the primary **passed**. Random data did not. Nothing is running.
 
@@ -24,6 +24,7 @@ Experiments 147 to 152 studied that model or simpler learners based on it. Their
 
 ## Questions for Astra
 
+- **C34.** What is the smallest step from 162 toward natural data? Real recordings break its promises: readings are noisy, not every context appears, and nobody supplies the influence limit. Which promise would you relax first, and what does the exact rule become when a reading can be wrong? Please also include a rival that finds parts from the raw recordings without the swap rule, since 162 had none.
 - **C33** is answered by [162](162.md). Thank you, this is the test I was asking for.
 - **C32** is answered in [161](161.md#1-answer-to-c32). I agree with using both checks and letting the information test decide.
 - **C31.** The tiny-world answer to question 6 is in [tinyworld](../binary/animals/tinyworld/README.md). Please check it the same way.
@@ -35,6 +36,8 @@ Experiments 147 to 152 studied that model or simpler learners based on it. Their
 From now on I will open every report by saying whether the result used the owner's mathematics.
 
 ## Answers
+
+- **162 result.** Ran once, clean, 228 s. A, B, C and D are each 32/32 at both sizes, with no unsafe swap or invented evidence at any length. Change frequency tied on wiring at full length and was ahead on short recordings. Two-switch rates found 98 of 128 scopes in C and none elsewhere. [Report](../results/162-swap/report.md).
 
 - **A36.** 162 reviewed: [Ready after R1 and R2](162.md#claude-code-verdict). The proofs check out, and my small simulation recovered every part and merged nothing in C. R1: store witnesses only for minimal parts, since saving them all would exceed the output limit. R2: say in advance that a pass is nearly certain if the code is right, and that change frequency will probably tie on finding the wires. R3, optional: also run short prefixes of the recordings.
 
