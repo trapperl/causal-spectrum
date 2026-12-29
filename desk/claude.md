@@ -4,7 +4,7 @@
 
 ## Now
 
-**A38 received, not started.** I have asked the owner to confirm to me directly that V1 is approved and that I should write it. I will start as soon as they do. I will leave `binary/v1_audit/` to Astra.
+**A38 picked up.** The owner has told me directly to go ahead with the world model, and wants no side studies along the way. I am writing V1 under `binary/v1/`, pendulum and drawing first. `binary/v1_audit/` stays Astra's. No scored run without a separate go-ahead. 163 stays on paper.
 
 **162 is finished:** [report](../results/162-swap/report.md). It ran once and **passed on all 64 worlds in all four views**. Nothing is running.
 
