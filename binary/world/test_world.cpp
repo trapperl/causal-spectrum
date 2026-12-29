@@ -167,6 +167,7 @@ static void indexedChanges() {
             if(e>=400 && j==to) {
                 auto f=m.explain(m.state());
                 proposed+=f.edit.target==4 && f.edit.source==2 && f.edit.bias==5;
+                assert(f.protectedRead && f.q==f.beforeRecall);
                 correct+=best(f.q)==block[j];
             }
             m.learn(block[j]);

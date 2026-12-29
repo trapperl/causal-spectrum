@@ -1,0 +1,169 @@
+SHA256 and sizes in bytes
+86521cf4d5043d8a0bbf7f66a2fe12e4b149e932fa20f3026b52a8539f08d3c4 104624 warm.bytes
+79ef6c682ab2c27402f1a48a559aa8b515107875989a0fd60b04e11a462af25b 1446517 train.bytes
+5950200724e17deb34155f408bfc62ce4ca66e0bb5e56dbf5a8994c2c528e360 73386 dev.bytes
+a07805dfce946c6cfc73d5814ce404fa203e0603542dce93c1b7d8ce76f875d9 135980 test.bytes
+610e7143dcdfcc90ac2b46639ce74fa85cb94f314f7b50d3c221bf203d79f388 10557182 original.csw
+9e896251ad0cc5bc4d2f0a7d1252bf5fcec393d0708be539e7747f6eee42877b 35066946 larger.csw
+80f2622a7da174f1b60d20ca1b37882cdf221ceaa11990eb8a86f7605826f60d 35106799 Stream-Retained.csw
+
+Mixed stream old
+group=all bytes=135980 top1=61100 top1_ppm=449330 bits_q16=32936390151 bits_per_byte_q16=242214 protected=46520
+group=payload bytes=130136 top1=59026 top1_ppm=453571 bits_q16=31444233387 bits_per_byte_q16=241625 protected=45255
+group=tags bytes=2497 top1=833 top1_ppm=333600 bits_q16=823400833 bits_per_byte_q16=329756 protected=785
+group=text_length bytes=407 top1=397 top1_ppm=975429 bits_q16=29901247 bits_per_byte_q16=73467 protected=10
+group=text bytes=52016 top1=12944 top1_ppm=248846 bits_q16=18127274465 bits_per_byte_q16=348494 protected=176
+group=rig_action bytes=1500 top1=309 top1_ppm=206000 bits_q16=239646342 bits_per_byte_q16=159764 protected=0
+group=rig bytes=44800 top1=13570 top1_ppm=302901 bits_q16=12917573231 bits_per_byte_q16=288338 protected=12959
+group=chess_move bytes=1440 top1=535 top1_ppm=371527 bits_q16=399208342 bits_per_byte_q16=277228 protected=470
+group=chess bytes=33320 top1=32512 top1_ppm=975750 bits_q16=399385691 bits_per_byte_q16=11986 protected=32120
+
+Mixed stream larger
+group=all bytes=135980 top1=77242 top1_ppm=568039 bits_q16=22501009296 bits_per_byte_q16=165472 protected=47835
+group=payload bytes=130136 top1=75086 top1_ppm=576981 bits_q16=21087185967 bits_per_byte_q16=162039 protected=46319
+group=tags bytes=2497 top1=902 top1_ppm=361233 bits_q16=697121744 bits_per_byte_q16=279183 protected=854
+group=text_length bytes=407 top1=397 top1_ppm=975429 bits_q16=15250559 bits_per_byte_q16=37470 protected=9
+group=text bytes=52016 top1=29154 top1_ppm=560481 bits_q16=8290865321 bits_per_byte_q16=159390 protected=94
+group=rig_action bytes=1500 top1=291 top1_ppm=194000 bits_q16=259352803 bits_per_byte_q16=172901 protected=0
+group=rig bytes=44800 top1=14708 top1_ppm=328303 bits_q16=11840621604 bits_per_byte_q16=264299 protected=14521
+group=chess_move bytes=1440 top1=566 top1_ppm=393055 bits_q16=442098223 bits_per_byte_q16=307012 protected=653
+group=chess bytes=33320 top1=31224 top1_ppm=937094 bits_q16=955699042 bits_per_byte_q16=28682 protected=31704
+
+Mixed stream plain
+group=all bytes=135980 top1=78498 top1_ppm=577276 bits_q16=21991172075 bits_per_byte_q16=161723 protected=48152
+group=payload bytes=130136 top1=76341 top1_ppm=586624 bits_q16=20615545273 bits_per_byte_q16=158415 protected=46806
+group=tags bytes=2497 top1=898 top1_ppm=359631 bits_q16=700229229 bits_per_byte_q16=280428 protected=862
+group=text_length bytes=407 top1=392 top1_ppm=963144 bits_q16=15644389 bits_per_byte_q16=38438 protected=14
+group=text bytes=52016 top1=29120 top1_ppm=559827 bits_q16=8301756852 bits_per_byte_q16=159600 protected=159
+group=rig_action bytes=1500 top1=291 top1_ppm=194000 bits_q16=259352803 bits_per_byte_q16=172901 protected=0
+group=rig bytes=44800 top1=14713 top1_ppm=328415 bits_q16=11840545042 bits_per_byte_q16=264297 protected=14505
+group=chess_move bytes=1440 top1=576 top1_ppm=400000 bits_q16=400400381 bits_per_byte_q16=278055 protected=470
+group=chess bytes=33320 top1=32508 top1_ppm=975630 bits_q16=473243379 bits_per_byte_q16=14202 protected=32142
+
+Mixed stream match
+group=all bytes=135980 top1=79044 top1_ppm=581291 bits_q16=21597630419 bits_per_byte_q16=158829 protected=48152
+group=payload bytes=130136 top1=76902 top1_ppm=590935 bits_q16=20217762021 bits_per_byte_q16=155358 protected=46806
+group=tags bytes=2497 top1=896 top1_ppm=358830 bits_q16=701904212 bits_per_byte_q16=281099 protected=862
+group=text_length bytes=407 top1=392 top1_ppm=963144 bits_q16=15289820 bits_per_byte_q16=37567 protected=14
+group=text bytes=52016 top1=29663 top1_ppm=570266 bits_q16=7901379197 bits_per_byte_q16=151902 protected=159
+group=rig_action bytes=1500 top1=282 top1_ppm=188000 bits_q16=258853096 bits_per_byte_q16=172568 protected=0
+group=rig bytes=44800 top1=14705 top1_ppm=328236 bits_q16=11841366324 bits_per_byte_q16=264316 protected=14505
+group=chess_move bytes=1440 top1=572 top1_ppm=397222 bits_q16=403821270 bits_per_byte_q16=280431 protected=470
+group=chess bytes=33320 top1=32534 top1_ppm=976410 bits_q16=475016500 bits_per_byte_q16=14256 protected=32142
+
+Mixed stream recent
+group=all bytes=135980 top1=79038 top1_ppm=581247 bits_q16=21597895930 bits_per_byte_q16=158831 protected=48152
+group=payload bytes=130136 top1=76893 top1_ppm=590866 bits_q16=20218083759 bits_per_byte_q16=155361 protected=46806
+group=tags bytes=2497 top1=896 top1_ppm=358830 bits_q16=702014183 bits_per_byte_q16=281143 protected=862
+group=text_length bytes=407 top1=392 top1_ppm=963144 bits_q16=15289820 bits_per_byte_q16=37567 protected=14
+group=text bytes=52016 top1=29657 top1_ppm=570151 bits_q16=7901769552 bits_per_byte_q16=151910 protected=159
+group=rig_action bytes=1500 top1=285 top1_ppm=190000 bits_q16=258683211 bits_per_byte_q16=172455 protected=0
+group=rig bytes=44800 top1=14702 top1_ppm=328169 bits_q16=11841428278 bits_per_byte_q16=264317 protected=14505
+group=chess_move bytes=1440 top1=572 top1_ppm=397222 bits_q16=403824957 bits_per_byte_q16=280433 protected=470
+group=chess bytes=33320 top1=32534 top1_ppm=976410 bits_q16=474885929 bits_per_byte_q16=14252 protected=32142
+
+Mixed stream local
+group=all bytes=135980 top1=78486 top1_ppm=577187 bits_q16=21875665675 bits_per_byte_q16=160874 protected=48152
+group=payload bytes=130136 top1=76334 top1_ppm=586570 bits_q16=20500500814 bits_per_byte_q16=157531 protected=46806
+group=tags bytes=2497 top1=896 top1_ppm=358830 bits_q16=698463993 bits_per_byte_q16=279721 protected=862
+group=text_length bytes=407 top1=392 top1_ppm=963144 bits_q16=16211968 bits_per_byte_q16=39832 protected=14
+group=text bytes=52016 top1=29118 top1_ppm=559789 bits_q16=8207694110 bits_per_byte_q16=157791 protected=159
+group=rig_action bytes=1500 top1=288 top1_ppm=192000 bits_q16=260799202 bits_per_byte_q16=173866 protected=0
+group=rig bytes=44800 top1=14708 top1_ppm=328303 bits_q16=11819027582 bits_per_byte_q16=263817 protected=14505
+group=chess_move bytes=1440 top1=576 top1_ppm=400000 bits_q16=399689698 bits_per_byte_q16=277562 protected=470
+group=chess bytes=33320 top1=32508 top1_ppm=975630 bits_q16=473779122 bits_per_byte_q16=14219 protected=32142
+
+Mixed stream unguarded
+group=all bytes=135980 top1=79027 top1_ppm=581166 bits_q16=21420424368 bits_per_byte_q16=157526 protected=0
+group=payload bytes=130136 top1=76884 top1_ppm=590797 bits_q16=20042238413 bits_per_byte_q16=154009 protected=0
+group=tags bytes=2497 top1=894 top1_ppm=358029 bits_q16=699706036 bits_per_byte_q16=280218 protected=0
+group=text_length bytes=407 top1=392 top1_ppm=963144 bits_q16=15257113 bits_per_byte_q16=37486 protected=0
+group=text bytes=52016 top1=29668 top1_ppm=570362 bits_q16=7855833737 bits_per_byte_q16=151027 protected=0
+group=rig_action bytes=1500 top1=286 top1_ppm=190666 bits_q16=260149522 bits_per_byte_q16=173433 protected=0
+group=rig bytes=44800 top1=14694 top1_ppm=327991 bits_q16=11821174299 bits_per_byte_q16=263865 protected=0
+group=chess_move bytes=1440 top1=571 top1_ppm=396527 bits_q16=403073284 bits_per_byte_q16=279912 protected=0
+group=chess bytes=33320 top1=32522 top1_ppm=976050 bits_q16=365230377 bits_per_byte_q16=10961 protected=0
+
+Mixed stream both
+group=all bytes=135980 top1=79048 top1_ppm=581320 bits_q16=21530207462 bits_per_byte_q16=158333 protected=48152 kept=57965 lost=3135 gained=21083
+group=payload bytes=130136 top1=76905 top1_ppm=590958 bits_q16=20151521755 bits_per_byte_q16=154849 protected=46806 kept=56225 lost=2801 gained=20680
+group=tags bytes=2497 top1=894 top1_ppm=358029 bits_q16=700183951 bits_per_byte_q16=280410 protected=862 kept=775 lost=58 gained=119
+group=text_length bytes=407 top1=392 top1_ppm=963144 bits_q16=15246679 bits_per_byte_q16=37461 protected=14 kept=392 lost=5 gained=0
+group=text bytes=52016 top1=29668 top1_ppm=570362 bits_q16=7855991093 bits_per_byte_q16=151030 protected=159 kept=11273 lost=1671 gained=18395
+group=rig_action bytes=1500 top1=286 top1_ppm=190666 bits_q16=260149522 bits_per_byte_q16=173433 protected=0 kept=80 lost=229 gained=206
+group=rig bytes=44800 top1=14700 top1_ppm=328125 bits_q16=11820157295 bits_per_byte_q16=263842 protected=14505 kept=12572 lost=998 gained=2128
+group=chess_move bytes=1440 top1=571 top1_ppm=396527 bits_q16=403105555 bits_per_byte_q16=279934 protected=470 kept=493 lost=42 gained=78
+group=chess bytes=33320 top1=32537 top1_ppm=976500 bits_q16=475373367 bits_per_byte_q16=14266 protected=32142 kept=32380 lost=132 gained=157
+
+Motion old 882001 882002
+branches=320 absolute_error=538 before_relation=7420 repeat=1022 constant_velocity=676
+starts=64 first_action_distance=1054 first_rest_distance=1175 hindsight_best_distance=1049
+decisions=512 closed_distance=4402 idle_distance=10503 ties=0
+
+Motion larger 882001 882002
+branches=320 absolute_error=536 before_relation=11661 repeat=1022 constant_velocity=676
+starts=64 first_action_distance=1059 first_rest_distance=1175 hindsight_best_distance=1049
+decisions=512 closed_distance=4189 idle_distance=10503 ties=0
+
+Motion plain 882001 882002
+branches=320 absolute_error=536 before_relation=11661 repeat=1022 constant_velocity=676
+starts=64 first_action_distance=1059 first_rest_distance=1175 hindsight_best_distance=1049
+decisions=512 closed_distance=4189 idle_distance=10503 ties=0
+
+Motion unguarded 882001 882002
+branches=320 absolute_error=553 before_relation=11661 repeat=1022 constant_velocity=676
+starts=64 first_action_distance=1068 first_rest_distance=1175 hindsight_best_distance=1049
+decisions=512 closed_distance=4976 idle_distance=10503 ties=0
+
+Motion both 882001 882002
+branches=320 absolute_error=536 before_relation=11661 repeat=1022 constant_velocity=676
+starts=64 first_action_distance=1059 first_rest_distance=1175 hindsight_best_distance=1049
+decisions=512 closed_distance=4189 idle_distance=10503 ties=0
+
+Free board predictions larger
+seed=8851031 old_exact=165 kept=0 lost=165 gained=0 old_full=35 full_kept=0 full_lost=35 full_gained=0 games=10 plies=320 squares=20480 changed=640 copy_correct=19840 copy_changed=0 free_greedy_correct=17663 changed_correct=72 arrival_correct=0 exact_board64=0 exact_state68=0 any_legal_state68=0
+seed=8851041 old_exact=252 kept=0 lost=252 gained=0 old_full=47 full_kept=0 full_lost=47 full_gained=0 games=10 plies=320 squares=20480 changed=642 copy_correct=19838 copy_changed=0 free_greedy_correct=17634 changed_correct=71 arrival_correct=0 exact_board64=0 exact_state68=0 any_legal_state68=0
+seed=8851051 old_exact=235 kept=0 lost=235 gained=0 old_full=45 full_kept=0 full_lost=45 full_gained=0 games=10 plies=320 squares=20480 changed=640 copy_correct=19840 copy_changed=0 free_greedy_correct=17787 changed_correct=70 arrival_correct=0 exact_board64=0 exact_state68=0 any_legal_state68=0
+seed=8851061 old_exact=231 kept=0 lost=231 gained=0 old_full=52 full_kept=0 full_lost=52 full_gained=0 games=10 plies=320 squares=20480 changed=640 copy_correct=19840 copy_changed=0 free_greedy_correct=17697 changed_correct=74 arrival_correct=0 exact_board64=0 exact_state68=0 any_legal_state68=0
+seed=8851071 old_exact=247 kept=0 lost=247 gained=0 old_full=32 full_kept=0 full_lost=32 full_gained=0 games=10 plies=320 squares=20480 changed=640 copy_correct=19840 copy_changed=0 free_greedy_correct=17616 changed_correct=68 arrival_correct=0 exact_board64=0 exact_state68=0 any_legal_state68=0
+seed=8851081 old_exact=233 kept=0 lost=233 gained=0 old_full=34 full_kept=0 full_lost=34 full_gained=0 games=10 plies=320 squares=20480 changed=640 copy_correct=19840 copy_changed=0 free_greedy_correct=17611 changed_correct=72 arrival_correct=0 exact_board64=0 exact_state68=0 any_legal_state68=0
+seed=8851091 old_exact=206 kept=0 lost=206 gained=0 old_full=34 full_kept=0 full_lost=34 full_gained=0 games=10 plies=320 squares=20480 changed=642 copy_correct=19838 copy_changed=0 free_greedy_correct=17717 changed_correct=67 arrival_correct=0 exact_board64=0 exact_state68=0 any_legal_state68=0
+seed=8851101 old_exact=243 kept=0 lost=243 gained=0 old_full=36 full_kept=0 full_lost=36 full_gained=0 games=10 plies=320 squares=20480 changed=640 copy_correct=19840 copy_changed=0 free_greedy_correct=17736 changed_correct=74 arrival_correct=0 exact_board64=0 exact_state68=0 any_legal_state68=0
+seed=8851111 old_exact=226 kept=0 lost=226 gained=0 old_full=46 full_kept=0 full_lost=46 full_gained=0 games=10 plies=320 squares=20480 changed=640 copy_correct=19840 copy_changed=0 free_greedy_correct=17661 changed_correct=72 arrival_correct=0 exact_board64=0 exact_state68=0 any_legal_state68=0
+seed=8851121 old_exact=234 kept=0 lost=234 gained=0 old_full=44 full_kept=0 full_lost=44 full_gained=0 games=10 plies=320 squares=20480 changed=640 copy_correct=19840 copy_changed=0 free_greedy_correct=17732 changed_correct=72 arrival_correct=0 exact_board64=0 exact_state68=0 any_legal_state68=0
+
+Free board predictions plain
+seed=8851031 old_exact=165 kept=165 lost=0 gained=115 games=10 plies=320 squares=20480 changed=640 copy_correct=19840 copy_changed=0 free_greedy_correct=19269 changed_correct=598 arrival_correct=280 exact_board64=280 exact_state68=50 any_legal_state68=50
+seed=8851041 old_exact=252 kept=252 lost=0 gained=27 games=10 plies=320 squares=20480 changed=642 copy_correct=19838 copy_changed=0 free_greedy_correct=19215 changed_correct=599 arrival_correct=280 exact_board64=279 exact_state68=61 any_legal_state68=61
+seed=8851051 old_exact=235 kept=235 lost=0 gained=45 games=10 plies=320 squares=20480 changed=640 copy_correct=19840 copy_changed=0 free_greedy_correct=19263 changed_correct=598 arrival_correct=280 exact_board64=280 exact_state68=54 any_legal_state68=54
+seed=8851061 old_exact=231 kept=231 lost=0 gained=49 games=10 plies=320 squares=20480 changed=640 copy_correct=19840 copy_changed=0 free_greedy_correct=19264 changed_correct=599 arrival_correct=280 exact_board64=280 exact_state68=59 any_legal_state68=59
+seed=8851071 old_exact=247 kept=247 lost=0 gained=33 games=10 plies=320 squares=20480 changed=640 copy_correct=19840 copy_changed=0 free_greedy_correct=19188 changed_correct=597 arrival_correct=280 exact_board64=280 exact_state68=42 any_legal_state68=42
+seed=8851081 old_exact=233 kept=233 lost=0 gained=47 games=10 plies=320 squares=20480 changed=640 copy_correct=19840 copy_changed=0 free_greedy_correct=19171 changed_correct=597 arrival_correct=280 exact_board64=280 exact_state68=44 any_legal_state68=44
+seed=8851091 old_exact=206 kept=206 lost=0 gained=72 games=10 plies=320 squares=20480 changed=642 copy_correct=19838 copy_changed=0 free_greedy_correct=19206 changed_correct=596 arrival_correct=279 exact_board64=278 exact_state68=44 any_legal_state68=44
+seed=8851101 old_exact=243 kept=243 lost=0 gained=36 games=10 plies=320 squares=20480 changed=640 copy_correct=19840 copy_changed=0 free_greedy_correct=19258 changed_correct=598 arrival_correct=279 exact_board64=279 exact_state68=43 any_legal_state68=43
+seed=8851111 old_exact=226 kept=226 lost=0 gained=54 games=10 plies=320 squares=20480 changed=640 copy_correct=19840 copy_changed=0 free_greedy_correct=19247 changed_correct=600 arrival_correct=280 exact_board64=280 exact_state68=57 any_legal_state68=57
+seed=8851121 old_exact=234 kept=234 lost=0 gained=46 games=10 plies=320 squares=20480 changed=640 copy_correct=19840 copy_changed=0 free_greedy_correct=19252 changed_correct=600 arrival_correct=280 exact_board64=280 exact_state68=49 any_legal_state68=49
+
+Free board predictions unguarded
+seed=8851031 old_exact=165 kept=159 lost=6 gained=113 games=10 plies=320 squares=20480 changed=640 copy_correct=19840 copy_changed=0 free_greedy_correct=19135 changed_correct=600 arrival_correct=280 exact_board64=272 exact_state68=49 any_legal_state68=49
+seed=8851041 old_exact=252 kept=235 lost=17 gained=25 games=10 plies=320 squares=20480 changed=642 copy_correct=19838 copy_changed=0 free_greedy_correct=19054 changed_correct=598 arrival_correct=280 exact_board64=260 exact_state68=50 any_legal_state68=50
+seed=8851051 old_exact=235 kept=226 lost=9 gained=43 games=10 plies=320 squares=20480 changed=640 copy_correct=19840 copy_changed=0 free_greedy_correct=19136 changed_correct=597 arrival_correct=280 exact_board64=269 exact_state68=51 any_legal_state68=51
+seed=8851061 old_exact=231 kept=220 lost=11 gained=46 games=10 plies=320 squares=20480 changed=640 copy_correct=19840 copy_changed=0 free_greedy_correct=19129 changed_correct=598 arrival_correct=280 exact_board64=266 exact_state68=50 any_legal_state68=50
+seed=8851071 old_exact=247 kept=234 lost=13 gained=32 games=10 plies=320 squares=20480 changed=640 copy_correct=19840 copy_changed=0 free_greedy_correct=19041 changed_correct=596 arrival_correct=279 exact_board64=266 exact_state68=42 any_legal_state68=42
+seed=8851081 old_exact=233 kept=223 lost=10 gained=46 games=10 plies=320 squares=20480 changed=640 copy_correct=19840 copy_changed=0 free_greedy_correct=19036 changed_correct=593 arrival_correct=280 exact_board64=269 exact_state68=41 any_legal_state68=41
+seed=8851091 old_exact=206 kept=197 lost=9 gained=71 games=10 plies=320 squares=20480 changed=642 copy_correct=19838 copy_changed=0 free_greedy_correct=19051 changed_correct=597 arrival_correct=279 exact_board64=268 exact_state68=42 any_legal_state68=42
+seed=8851101 old_exact=243 kept=228 lost=15 gained=36 games=10 plies=320 squares=20480 changed=640 copy_correct=19840 copy_changed=0 free_greedy_correct=19127 changed_correct=596 arrival_correct=279 exact_board64=264 exact_state68=40 any_legal_state68=40
+seed=8851111 old_exact=226 kept=216 lost=10 gained=53 games=10 plies=320 squares=20480 changed=640 copy_correct=19840 copy_changed=0 free_greedy_correct=19114 changed_correct=599 arrival_correct=280 exact_board64=269 exact_state68=56 any_legal_state68=56
+seed=8851121 old_exact=234 kept=223 lost=11 gained=44 games=10 plies=320 squares=20480 changed=640 copy_correct=19840 copy_changed=0 free_greedy_correct=19141 changed_correct=599 arrival_correct=280 exact_board64=267 exact_state68=46 any_legal_state68=46
+
+Free board predictions both
+seed=8851031 old_exact=165 kept=165 lost=0 gained=115 old_full=35 full_kept=33 full_lost=2 full_gained=17 games=10 plies=320 squares=20480 changed=640 copy_correct=19840 copy_changed=0 free_greedy_correct=19143 changed_correct=600 arrival_correct=280 exact_board64=280 exact_state68=50 any_legal_state68=50
+seed=8851041 old_exact=252 kept=252 lost=0 gained=27 old_full=47 full_kept=37 full_lost=10 full_gained=18 games=10 plies=320 squares=20480 changed=642 copy_correct=19838 copy_changed=0 free_greedy_correct=19075 changed_correct=598 arrival_correct=280 exact_board64=279 exact_state68=55 any_legal_state68=55
+seed=8851051 old_exact=235 kept=235 lost=0 gained=45 old_full=45 full_kept=41 full_lost=4 full_gained=12 games=10 plies=320 squares=20480 changed=640 copy_correct=19840 copy_changed=0 free_greedy_correct=19147 changed_correct=597 arrival_correct=280 exact_board64=280 exact_state68=53 any_legal_state68=53
+seed=8851061 old_exact=231 kept=231 lost=0 gained=49 old_full=52 full_kept=46 full_lost=6 full_gained=8 games=10 plies=320 squares=20480 changed=640 copy_correct=19840 copy_changed=0 free_greedy_correct=19144 changed_correct=598 arrival_correct=280 exact_board64=280 exact_state68=54 any_legal_state68=54
+seed=8851071 old_exact=247 kept=247 lost=0 gained=33 old_full=32 full_kept=29 full_lost=3 full_gained=15 games=10 plies=320 squares=20480 changed=640 copy_correct=19840 copy_changed=0 free_greedy_correct=19057 changed_correct=597 arrival_correct=280 exact_board64=280 exact_state68=44 any_legal_state68=44
+seed=8851081 old_exact=233 kept=233 lost=0 gained=47 old_full=34 full_kept=28 full_lost=6 full_gained=17 games=10 plies=320 squares=20480 changed=640 copy_correct=19840 copy_changed=0 free_greedy_correct=19049 changed_correct=594 arrival_correct=280 exact_board64=280 exact_state68=45 any_legal_state68=45
+seed=8851091 old_exact=206 kept=206 lost=0 gained=72 old_full=34 full_kept=29 full_lost=5 full_gained=14 games=10 plies=320 squares=20480 changed=642 copy_correct=19838 copy_changed=0 free_greedy_correct=19063 changed_correct=597 arrival_correct=279 exact_board64=278 exact_state68=43 any_legal_state68=43
+seed=8851101 old_exact=243 kept=243 lost=0 gained=36 old_full=36 full_kept=30 full_lost=6 full_gained=12 games=10 plies=320 squares=20480 changed=640 copy_correct=19840 copy_changed=0 free_greedy_correct=19142 changed_correct=596 arrival_correct=279 exact_board64=279 exact_state68=42 any_legal_state68=42
+seed=8851111 old_exact=226 kept=226 lost=0 gained=54 old_full=46 full_kept=41 full_lost=5 full_gained=17 games=10 plies=320 squares=20480 changed=640 copy_correct=19840 copy_changed=0 free_greedy_correct=19126 changed_correct=599 arrival_correct=280 exact_board64=280 exact_state68=58 any_legal_state68=58
+seed=8851121 old_exact=234 kept=234 lost=0 gained=46 old_full=44 full_kept=40 full_lost=4 full_gained=7 games=10 plies=320 squares=20480 changed=640 copy_correct=19840 copy_changed=0 free_greedy_correct=19154 changed_correct=599 arrival_correct=280 exact_board64=280 exact_state68=47 any_legal_state68=47

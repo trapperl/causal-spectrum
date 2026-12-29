@@ -4,6 +4,7 @@
 #include "roles.h"
 #include "relation.h"
 #include "edits.h"
+#include "recall.h"
 #include <fstream>
 #include <cstdio>
 
@@ -19,8 +20,11 @@ struct Forecast {
     std::array<uint32_t,ROUTES> weight;
     Dist q{};
     Dist basic{};
+    Dist beforeRecall{};
+    Recall::Read recall;
     Edits::Address address;
     Edits::Effect edit;
+    bool protectedRead=false;
     uint32_t relationWeight=0;
     uint32_t phrase=0, donor=0;
     uint64_t exact=0, coarse=0;
@@ -64,6 +68,8 @@ class Model {
     Parts parts;
     Roles roles;
     Edits edits;
+    Recall recall;
+    Recall::Mode readMode=Recall::Both; // query override, never part of the checkpoint
     Rows exactRows,coarseRows;
     std::array<Gate,257> gate;
     std::array<Discovery,257> probes;
@@ -83,6 +89,9 @@ class Model {
     }
 public:
     uint64_t observations() const { return seen; }
+    uint64_t recallExamples() const { return recall.observations(); }
+    void useRecall(bool on) { readMode=on?Recall::Both:Recall::Plain; }
+    void useRecall(Recall::Mode mode) { readMode=mode; }
     const State& state() const { return live; }
     State start() const { return State{}; }
     void boundary() { live=start(); } // explicit external discontinuity only
@@ -177,9 +186,21 @@ public:
                 return uint64_t(w)*shifted[i]+uint64_t(UNIT-w)*f.basic[i];
             },true);
         }
-        f.address=edits.locate(s);
+        // Keep CSWORLD1 inference unchanged until online calibration begins.
+        f.address=edits.locate(s,recall.observations()!=0);
         f.edit=edits.forecast(s,f.address);
         f.edit.apply(f.q);
+        f.beforeRecall=f.q;
+        if(s.n) {
+            f.recall=Recall::readout(s,f.q);
+            // The add-on has no authority to rewrite a working edit or
+            // a strongly selected delay. Still score every challenger in
+            // shadow so the ablations share the same calibration table.
+            f.protectedRead=readMode!=Recall::Unguarded &&
+                ((f.edit.n>=8 && f.edit.hits>f.edit.n/2) || f.relationWeight>=7u*UNIT/8);
+            if(!f.protectedRead) f.recall.mix=recall.choose(f.recall,readMode);
+            f.q=Recall::combine(f.beforeRecall,f.recall,readMode);
+        }
         return f;
     }
     Dist forecast(const State& s) const { return explain(s).q; }
@@ -189,6 +210,7 @@ public:
     uint32_t learn(uint8_t b) {
         if(seen>=((uint64_t(1)<<40)-1)) throw std::length_error("stream limit");
         auto f=explain(live);
+        if(live.n) recall.observe(f.beforeRecall,f.recall,b);
         edits.learn(live,f.address,b);
         unsigned prompt=live.lag(0);
         gate[prompt].reward(f,b);
@@ -216,8 +238,9 @@ public:
     // Portable, materialized model. Includes active memory, counts,
     // unfinished proposal batches and the exact phase of online updates.
     // No access to training files and no replay needed to resume.
-    void save(std::ostream& out) const {
-        out.write("CSWORLD1",8);
+    void save(std::ostream& out,bool baseOnly=false) const {
+        const bool extended=!baseOnly && recall.observations()!=0;
+        out.write(extended?"CSWORLD2":"CSWORLD1",8);
         write(out,seen); write(out,nextBuild); live.save(out);
         parts.save(out); roles.save(out); edits.save(out);
         saveRows(out,exactRows); saveRows(out,coarseRows);
@@ -226,13 +249,15 @@ public:
         for(auto& r:changes) r.save(out);
         count(out,transforms.size());
         for(auto& e:transforms) { write(out,e.first); e.second.save(out); }
+        if(extended) recall.save(out);
         out.write("done",4);
         if(!out) throw std::runtime_error("write failed");
     }
     static Model load(std::istream& in) {
         char sig[8];
-        if(!in.read(sig,8) || std::string(sig,8)!="CSWORLD1")
+        if(!in.read(sig,8) || (std::string(sig,8)!="CSWORLD1" && std::string(sig,8)!="CSWORLD2"))
             throw std::runtime_error("expected a world model");
+        bool extended=sig[7]=='2';
         Model m;
         m.seen=read<uint64_t>(in);
         m.nextBuild=read<uint64_t>(in);
@@ -260,6 +285,7 @@ public:
             if(!m.transforms.emplace(k,Relation::load(in)).second)
                 throw std::runtime_error("duplicate relation");
         }
+        if(extended) m.recall=Recall::load(in,m.seen);
         if(!in.read(sig,4) || std::string(sig,4)!="done" || in.peek()!=std::char_traits<char>::eof())
             throw std::runtime_error("invalid checkpoint end");
         return m;

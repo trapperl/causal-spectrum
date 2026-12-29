@@ -15,12 +15,19 @@ static int mode(const Dist& q) {
 static int error(int x){ return std::abs(x-128); }
 
 int main(int argc,char** argv) try {
-    if(argc!=2) throw std::invalid_argument("check_motion MODEL");
-    const auto m=Model::open(argv[1]);
+    if(argc!=2 && argc!=4 && argc!=5)
+        throw std::invalid_argument("check_motion MODEL [CONTROL_SEED NOISE_SEED [both|plain|unguarded]]");
+    auto m=Model::open(argv[1]);
+    if(argc==5) {
+        std::string mode=argv[4];
+        if(mode=="plain") m.useRecall(Recall::Plain);
+        else if(mode=="unguarded") m.useRecall(Recall::Unguarded);
+        else if(mode!="both") throw std::invalid_argument("unknown ablation");
+    }
     std::vector<Bytes> menu{{0},{1},{2},{3},{4}};
     Dist goal{};
     for(int x=0;x<256;++x) goal[x]=UNIT-uint32_t(error(x))*(UNIT/128);
-    v1::Rng controls(67271), noise(38173);
+    v1::Rng controls(argc>=4?std::stoull(argv[2]):67271), noise(argc>=4?std::stoull(argv[3]):38173);
     int cases=0, direct=0, full=0, persistence=0, velocity=0;
     int decisions=0, chosen=0, rest=0, best=0, closed=0, idle=0, ties=0;
     for(int e=0;e<64;++e) {

@@ -1,5 +1,5 @@
 // Create observations only. No learner, labels from an expert, or private assets.
-//   ./experience OUT TEXT [PICTURES|- [NAV]]
+//   ./experience OUT TEXT [PICTURES|- [NAV|- [STARTS [SEED]]]]
 // OUT "-" streams binary bytes to stdout. Diagnostics go to stderr. Use only
 // training inputs. This is one possible wire format, not a required tokenizer.
 // Rig::push/camera/sound are the existing external floating-point simulator.
@@ -7,6 +7,7 @@
 #include "../v1/chess.h"
 #include "sensors.h"
 #include <array>
+#include <charconv>
 #include <fstream>
 #include <iostream>
 #include <sstream>
@@ -116,12 +117,37 @@ struct Source {
     }
 };
 
-void mix(std::ostream& out, Source& text, Source& pics, Source& nav) {
-    Rng controls(117), noise(118), moves(119);
-    for (size_t i = 0; i < 120 || text.more() || pics.more() || nav.more(); ++i) {
-        if (i < 120) episode(out,controls,noise);
-        if (i < 120 && i%10 == 0) game(out,moves);
-        if (text.more()) { // T count followed by count literal bytes, including NULs.
+template<class T> T number(const std::string& s) {
+    T n{};
+    auto result=std::from_chars(s.data(),s.data()+s.size(),n);
+    if (result.ec!=std::errc() || result.ptr!=s.data()+s.size())
+        throw std::invalid_argument("expected an unsigned decimal integer");
+    return n;
+}
+
+void mix(std::ostream& out, Source& text, Source& pics, Source& nav,
+         uint32_t starts, uint64_t seed) {
+    Rng controls(seed), noise(seed+1), moves(seed+2);
+    // Preserve the original one-chunk schedule for the 120-start example.
+    // Otherwise spread all literal chunks across the requested starts once.
+    uint64_t chunks=0, remainder=0;
+    if (starts && starts!=120 && text.f.is_open()) {
+        text.f.seekg(0,std::ios::end);
+        std::streamoff size=text.f.tellg();
+        text.f.seekg(0);
+        if (size<0 || !text.f) throw std::runtime_error("cannot measure text input");
+        chunks=(uint64_t(size)+127)/128;
+    }
+    for (uint64_t i=0; i<starts || text.more() || pics.more() || nav.more(); ++i) {
+        if (i<starts) episode(out,controls,noise);
+        if (i<starts && i%10==0) game(out,moves);
+        uint64_t due=1;
+        if (i<starts && starts!=120) {
+            remainder+=chunks;
+            due=remainder/starts;
+            remainder%=starts;
+        }
+        for (uint64_t t=0; t<due && text.more(); ++t) { // T count and literal bytes, including NULs.
             char data[128];
             text.f.read(data,sizeof data);
             auto n = text.f.gcount();
@@ -148,10 +174,12 @@ void mix(std::ostream& out, Source& text, Source& pics, Source& nav) {
 } // namespace
 
 int main(int argc, char** argv) try {
-    if (argc < 3 || argc > 5)
-        throw std::invalid_argument("usage: experience OUT TEXT [PICTURES|- [NAV]]");
+    if (argc < 3 || argc > 7)
+        throw std::invalid_argument("usage: experience OUT TEXT [PICTURES|- [NAV|- [STARTS [SEED]]]]");
+    uint32_t starts=argc>5 ? number<uint32_t>(argv[5]) : 120;
+    uint64_t seed=argc>6 ? number<uint64_t>(argv[6]) : 117;
     std::string path(argv[1]);
-    for (int i = 2; i < argc; ++i)
+    for (int i = 2; i < argc && i < 5; ++i)
         if (path != "-" && path == argv[i]) throw std::invalid_argument("output must be separate");
     Source text(argv[2]), pics(argc > 3 ? argv[3] : "-"), nav(argc > 4 ? argv[4] : "-");
     std::ofstream file;
@@ -161,7 +189,7 @@ int main(int argc, char** argv) try {
     }
     std::ostream& out = file.is_open() ? file : std::cout;
     out.exceptions(std::ios::failbit | std::ios::badbit);
-    mix(out,text,pics,nav);
+    mix(out,text,pics,nav,starts,seed);
     out.flush();
     if (file.is_open()) file.close();
     held_back();

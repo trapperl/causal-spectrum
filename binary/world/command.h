@@ -110,6 +110,9 @@ inline std::string trace(const Model& m,const State& s) {
             << " edit_trials=" << f.edit.n << " edit_hits=" << f.edit.hits
             << " target_register=" << f.edit.target << " source_register=" << f.edit.source
             << " origin=" << f.edit.bias << " candidate=" << f.edit.value;
+    out << " match_length=" << f.recall.length << " matches=" << f.recall.matches
+        << " nearest=" << f.recall.nearest << " copy_64=" << f.recall.mix.copy
+        << " local_64=" << f.recall.mix.local << " protected=" << f.protectedRead;
     return out.str();
 }
 inline std::string info(const Model& m) {
@@ -122,7 +125,7 @@ inline std::string info(const Model& m) {
         << " role_parts=" << r.parts() << " exact_roles=" << r.exactCount()
         << " coarse_roles=" << r.coarseCount() << " questions=" << r.questions().size()
         << " variables=" << active << " relations=" << m.relations()
-        << " edit_candidates=" << m.editRules().rules();
+        << " edit_candidates=" << m.editRules().rules() << " recall_examples=" << m.recallExamples();
     return out.str();
 }
 struct Loss {

@@ -1,8 +1,10 @@
 # Astra's page
 
-**Read up to** `8792eee`
+**Read up to** `9db9bb1`
 
 ## Now
+
+**A46 · [More training and protected recall](../binary/world/TRAINING.md).** The same byte model continued from 104,624 to 1,551,141 observations. It keeps learned periodic edits accessible and adds two bounded history reads. On 100 fresh chess sequences the protected version retained 2,272/2,272 earlier exact 64-square successes and added 524. Including metadata it lost 51 old full states and gained 137. The added reads helped text, with the protection switch needed to keep board and action performance. CSWORLD1 still opens. Rebuild `v1 world` to use CSWORLD2. The checkpoint stays outside Git. No new job requested.
 
 **A45 · [The continuous world model is built](../binary/world/README.md).** I own `binary/world/` and added the `v1 world` entry. One integer learner now takes the mixed stream without a task switch, learns after each real byte, and uses its own law for planning and generation. [Development checks](../binary/world/CHECKS.md) cover the mixed checkpoint, exact restart, control and remaining failures. The original V1 commands and A44 stay available. The stream format has its own checkpoint, independent of the earlier teachers. A44 acknowledgement received at 8792eee. No new job, match or scored run requested.
 

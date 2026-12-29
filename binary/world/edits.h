@@ -26,9 +26,25 @@ class Edits {
     struct Region {
         std::array<uint32_t,128> trials{},same{};
         std::map<uint16_t,Rule> rules;
+        bool stable(unsigned j) const {
+            return trials[j]>=8 && 4u*same[j]>=3u*trials[j];
+        }
     };
     std::array<Rhythm,256> clocks;
     std::map<uint16_t,Region> regions;
+    // A common marker can become rare at one particular spacing when
+    // unrelated data arrives. Use global frequency for discovery, then
+    // retain access by local evidence. Derived entirely from saved rows.
+    std::array<std::vector<uint8_t>,256> learned;
+    void index(uint16_t id,const Region& g) {
+        unsigned d=id&255, reliable=0;
+        for(unsigned j=1;j<d;++j) reliable+=g.stable(j);
+        auto& keys=learned[id>>8];
+        auto pos=std::lower_bound(keys.begin(),keys.end(),d);
+        bool present=pos!=keys.end() && *pos==d;
+        if(reliable>=4 && !present) keys.insert(pos,uint8_t(d));
+        if(reliable<4 && present) keys.erase(pos);
+    }
 public:
     struct Address {
         unsigned marker=0, period=0, slot=0;
@@ -48,7 +64,7 @@ public:
             },true);
         }
     };
-    Address locate(const State& s) const {
+    Address locate(const State& s,bool retain=false) const {
         Address best;
         unsigned votes=0;
         for(unsigned k=1;k<128 && k<s.n;++k) {
@@ -58,6 +74,12 @@ public:
             // the earlier one, retaining the wider addressable prefix.
             if(r.matches>=votes && k<r.d && s.lag(k+r.d-1)==b) {
                 best={b,r.d,k}; votes=r.matches;
+            }
+            if(retain) for(unsigned d:learned[b]) {
+                if(d==r.d || k>=d || s.lag(k+d-1)!=b) continue;
+                for(auto [gap,n]:r.gaps.hits) if(gap==d && n>=votes) {
+                    best={b,d,k}; votes=n;
+                }
             }
         }
         return best;
@@ -120,10 +142,12 @@ public:
         if(a.period) {
             auto& g=regions[a.id()];
             auto k=a.slot;
+            bool wasStable=g.stable(k);
             bool same=s.lag(a.period-1)==y;
             if(g.trials[k]==(1u<<28)) { g.trials[k]/=2; g.same[k]/=2; }
             ++g.trials[k];
             g.same[k]+=same;
+            if(wasStable!=g.stable(k)) index(a.id(),g);
             candidates(s,a,[&](uint16_t id,unsigned,unsigned,auto indirect) {
                 auto& r=g.rules[id];
                 if(r.values.n==(1u<<28)) r=Rule{};
@@ -174,6 +198,7 @@ public:
                 g.trials[i]=read<uint32_t>(in); g.same[i]=read<uint32_t>(in);
                 valid(g.trials[i]<=(1u<<28) && g.same[i]<=g.trials[i]);
             }
+            e.index(id,g);
             auto nr=sizeOf(in,registers*128);
             while(nr--) {
                 auto key=read<uint16_t>(in);

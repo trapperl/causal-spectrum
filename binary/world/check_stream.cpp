@@ -26,6 +26,7 @@ struct Check {
     uint64_t bytes=0, hits=0, loss=0;
     int plies=0, changed=0, forced=0, forcedChanged=0, forcedArrival=0;
     int freeRight=0, freeChanged=0, freeArrival=0, exactBoard=0, exactState=0, legal=0;
+    std::vector<bool> solved{}, complete{};
 
     bool text(std::istream& in) {
         uint8_t data[128];
@@ -68,8 +69,10 @@ struct Check {
                 m.advance(branch,b);
             }
             const auto truth=encode(next);
-            exactBoard+=std::equal(predicted.begin(),predicted.begin()+64,truth.begin());
-            exactState+=predicted==truth;
+            solved.push_back(std::equal(predicted.begin(),predicted.begin()+64,truth.begin()));
+            exactBoard+=solved.back();
+            complete.push_back(predicted==truth);
+            exactState+=complete.back();
             legal+=std::any_of(moves.begin(),moves.end(),
                 [&](const auto& v){return encode(v.second)==predicted;});
 
@@ -93,15 +96,42 @@ struct Check {
 } // namespace
 
 int main(int argc,char** argv) try {
-    if (argc!=3) throw std::invalid_argument("check_stream MODEL HELD_BACK_TEXT");
+    if (argc<3 || argc>6)
+        throw std::invalid_argument("check_stream MODEL HELD_BACK_TEXT [REFERENCE [SEED [both|plain|unguarded]]]");
+    uint64_t seed=argc>=5?std::stoull(argv[4]):7722301;
     std::ifstream in(argv[2],std::ios::binary);
     if (!in) throw std::runtime_error("cannot open held-back text");
     in.exceptions(std::ios::badbit);
-    const auto m=Model::open(argv[1]);
-    Check c{m,m.state()}; // Resume the live state once, including across games.
-    for (int g=0;g<10;++g) c.game(7722301+g,in);
+    auto m=Model::open(argv[1]);
+    if(argc==6) {
+        std::string mode=argv[5];
+        if(mode=="plain") m.useRecall(Recall::Plain);
+        else if(mode=="unguarded") m.useRecall(Recall::Unguarded);
+        else if(mode!="both") throw std::invalid_argument("unknown ablation");
+    }
+    // Preserve the original live-state check for a single model. For
+    // paired tests start both histories empty and feed identical bytes.
+    Check c{m,argc==3?m.state():m.start()};
+    for (int g=0;g<10;++g) c.game(seed+g,in);
     while (c.text(in)) {}
     if (!c.bytes) throw std::runtime_error("empty held-back text");
+    if (argc>=4) {
+        const auto original=Model::open(argv[3]);
+        Check old{original,original.start()};
+        in.clear(); in.seekg(0);
+        if(!in) throw std::runtime_error("cannot rewind text");
+        for(int g=0;g<10;++g) old.game(seed+g,in);
+        if(c.plies!=old.plies) throw std::logic_error("unpaired trajectories");
+        unsigned kept=0,full=0;
+        for(int i=0;i<c.plies;++i) {
+            kept+=old.solved[i] && c.solved[i];
+            full+=old.complete[i] && c.complete[i];
+        }
+        std::cout<<"seed="<<seed<<" old_exact="<<old.exactBoard<<" kept="<<kept
+                 <<" lost="<<old.exactBoard-kept<<" gained="<<c.exactBoard-kept
+                 <<" old_full="<<old.exactState<<" full_kept="<<full
+                 <<" full_lost="<<old.exactState-full<<" full_gained="<<c.exactState-full<<'\n';
+    }
     std::cout<<"games=10 plies="<<c.plies<<" squares="<<64*c.plies<<" changed="<<c.changed
              <<" copy_correct="<<64*c.plies-c.changed<<" copy_changed=0\n"
              <<"teacher_forced_correct="<<c.forced<<" changed_correct="<<c.forcedChanged

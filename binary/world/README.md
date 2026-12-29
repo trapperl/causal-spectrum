@@ -1,6 +1,6 @@
 # One world model for a continuous byte stream
 
-[How the math works](MATH.md) · [Model](world.h) · [Questions, planning and sampling](query.h) · [Development results](CHECKS.md)
+[How the math works](MATH.md) · [Model](world.h) · [Questions, planning and sampling](query.h) · [First development checks](CHECKS.md) · [Larger training run and retention](TRAINING.md)
 
 Every byte from 00 through ff is data. At every step the model predicts all 256 possibilities, observes one, then updates the same graph. It discovers repeated phrases, classes of joint futures, persistent memory reads, delays, relative changes and address-based edits. It can keep adapting indefinitely across input chunks, subject to the resource limits below. No header, window size, vocabulary, fixed episode length or list of modalities is required.
 
@@ -13,12 +13,12 @@ From the project root, use a C++17 compiler with 128-bit integer support such as
 ~~~sh
 make -C binary/world
 W=runs/world/world
-$W info Stream-World.csw
-$W next Stream-World.csw -
-$W live Stream-World.csw
+$W info Stream-Retained.csw
+$W next Stream-Retained.csw -
+$W live Stream-Retained.csw
 ~~~
 
-Put the separately supplied checkpoint in the working directory or change the path. To use the same code through the V1 executable, build [V1](../v1/README.md#run-it) and use `v1 world` wherever you see `$W`. Both interfaces read and write the same CSWORLD1 files. The older specialist commands and fixed-window `v1 context` remain available for comparison. They do not contribute predictions or load their weights into this graph.
+The [new mixed checkpoint](TRAINING.md) includes two causal reads of the previous 256 bytes. One looks up what followed a similar sequence. The other estimates the current byte frequencies. The learner also retains established periodic rules across changes of input. Put the separately supplied checkpoint in the working directory or change the path. To use the same code through the V1 executable, build [V1](../v1/README.md#run-it) and use `v1 world` wherever you see `$W`. Both interfaces read the original CSWORLD1 and the new CSWORLD2. Continuing training starts the new recall calibration after a history is available. Use the new executable to reopen CSWORLD2. Frozen reads of original checkpoints keep the original prediction rules. The older specialist commands and fixed-window `v1 context` remain available for comparison. They do not contribute predictions or load their weights into this graph.
 
 ## Train on any binary input
 
@@ -62,7 +62,7 @@ A prefix of `-` continues the saved history. A prefix of `.` starts with empty w
 | `plan FILE PREFIX GOAL DELAY BEAM A B ...` | Compare legal action strings A, B and so on by probability of the GOAL byte after DELAY unknown bytes. Report bounds, a distinguishing event for the first pair and a winner, tie or unknown. |
 | `probe FILE PREFIX REQUEST GOAL COST A B ...` | Calculate the gain from seeing the one-byte reply to REQUEST before choosing an action. COST uses 16,777,216 units per certain success. |
 
-All byte strings including GOAL and actions are hexadecimal. Counts, delays and seeds are decimal integers. Probabilities and mixture weights use 16,777,216 units. The eight route weights describe the first mixture. A learned relative prediction and an edit can further change the final forecast. The trace includes candidate support even when a candidate is too weak to fire. For graded rewards pass the vector of 256 integer utilities to `world::plan`. Supplied actions are conditioned on. Alternative outcomes are averaged. Bounds account for search truncation, not for the model being wrong or a lack of real intervention data.
+All byte strings including GOAL and actions are hexadecimal. Counts, delays and seeds are decimal integers. Probabilities and mixture weights use 16,777,216 units. The eight route weights describe the first mixture. A learned relative prediction and an edit can further change the final forecast. The final recall layer may then use recent history. The trace gives the matched length, nearest distance and the two selected weights in units of 1/64. A protected read leaves the entire pre-recall distribution unchanged. The trace includes candidate support even when a candidate is too weak to fire. For graded rewards pass the vector of 256 integer utilities to `world::plan`. Supplied actions are conditioned on. Alternative outcomes are averaged. Bounds account for search truncation, not for the model being wrong or a lack of real intervention data.
 
 ## Build the mixed example locally
 
@@ -78,7 +78,7 @@ $D/world next $D/local.csw "${prefix}02"
 $D/world plan $D/local.csw "$prefix" 72 0 32 00 01 02 03 04
 ~~~
 
-[The data producer](experience.cpp) interleaves the sources below. It alone defines this encoding. The model never receives these record definitions. Use permitted training inputs only. The optional syntax is `experience OUT TEXT [PICTURES|- [NAV]]`. The existing external pendulum environment uses real-valued physics and sensing. All model fitting, parameter updates, prediction and planning use integers. The core and its unit tests build without these environment sources.
+[The data producer](experience.cpp) interleaves the sources below. It alone defines this encoding. The model never receives these record definitions. Use permitted training inputs only. The optional syntax is `experience OUT TEXT [PICTURES|- [NAV|- [STARTS [SEED]]]]`. The existing external pendulum environment uses real-valued physics and sensing. All model fitting, parameter updates, prediction and planning use integers. The core and its unit tests build without these environment sources.
 
 | Input | Bytes supplied |
 |---|---|

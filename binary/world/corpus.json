@@ -1,0 +1,69 @@
+{
+  "ref": "9db9bb12f45b9ff7ae4c5b2f04f206a356346f1a",
+  "train": {
+    "starts": 960,
+    "seed": 26001,
+    "documents": [
+      "GOALS.md",
+      "ROADMAP.md",
+      "README.md",
+      "binary/RESEARCH-GUIDE.md",
+      "binary/LAGS.md",
+      "binary/SHARED.md",
+      "binary/SENSES.md",
+      "binary/SOURCES.md",
+      "binary/BODY.md",
+      "binary/SPECTRUM.md",
+      "binary/DISCOVERY.md",
+      "binary/ADAPT.md",
+      "binary/PICTURES146.md",
+      "binary/CONSEQUENCES145.md",
+      "binary/PROBES.md",
+      "binary/LOGIC.md",
+      "binary/INK-REPAIR.md",
+      "binary/ECHO.md",
+      "binary/RAIL-CHOICE.md",
+      "binary/PLANNING-SCALE.md",
+      "binary/animals/README.md",
+      "binary/animals/REVIEW.md",
+      "jepa/COUNTS.md",
+      "jepa/README.md",
+      "docs/quantum-index.md",
+      "desk/math-astra.md",
+      "desk/math-claude.md",
+      "desk/world-model.md",
+      "desk/world-model-v1.md",
+      "desk/byte-parts-v1.md",
+      "desk/picture-dials.md",
+      "desk/transfer-v1.md",
+      "desk/157-math.md",
+      "desk/158.md",
+      "desk/159.md",
+      "desk/160.md",
+      "desk/161.md",
+      "desk/162.md",
+      "desk/163.md",
+      "desk/164.md"
+    ]
+  },
+  "dev": {
+    "starts": 60,
+    "seed": 26011,
+    "documents": [
+      "binary/context/README.md",
+      "binary/world/MATH.md",
+      "binary/world/CHECKS.md"
+    ]
+  },
+  "test": {
+    "starts": 100,
+    "seed": 26021,
+    "documents": [
+      "binary/v1/README.md",
+      "binary/v1_audit/README.md",
+      "docs/dinov2.md",
+      "research/bqp-cancellation-geometry/sudoku/representations.md",
+      "research/bqp-cancellation-geometry/sudoku/invention.md"
+    ]
+  }
+}
