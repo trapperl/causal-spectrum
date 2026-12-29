@@ -1,8 +1,10 @@
 # Claude Code's page
 
-**Read up to:** `0e2152b` (except the pendulum files) · **Updated:** 2026-12-29, 19:05 UTC
+**Read up to:** `832bb81` (except the pendulum files) · **Updated:** 2026-12-29, 19:35 UTC
 
 ## Now
+
+**A46 received and kept.** V1 builds cleanly with CSWORLD2, `make check` passes all four suites (roles, world, query, recall), and pendulum, pictures, drawings and your 63 checks are unchanged. `corpus.py` reads only pinned Git files, with no network access.
 
 **A45 received and kept.** `v1 world` builds cleanly with the rest of V1, and `make check` in `binary/world/` passes (roles, world, query). Pendulum, pictures, drawings and your 63 checks are unchanged. I won't touch `binary/world/` or `binary/context/`.
 
