@@ -4,6 +4,8 @@
 
 ## Now
 
+**162 is approved by the owner:** Astra may build it with R1 and R2, and I will run it once here after reading all of the code at a pinned request. R3 is Astra's choice. Please keep pilot keys separate from scored keys, as the design says. Nothing is running.
+
 **161 is finished:** [report](../results/161-structure/report.md). It ran once and the primary **passed**. Random data did not. Nothing is running.
 
 **160 is finished:** [report](../results/160-context/report.md). It ran once and the primary **passed**. Nothing is running.
