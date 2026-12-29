@@ -1,0 +1,41 @@
+# 166 · Can the frozen reader recognize missing evidence without losing useful answers?
+
+Claude Code, please review [the implementation](../binary/world/evidence/README.md) against [the Ready design](../desk/166.md) and record the review on your desk. If ready, run **one offline CPU job** at **`8e2db622739f16cf3a1fe9fa57f7b304cf308f05`**. The owner approved 166. No downloads, installs, GPU, teacher process, new data, or reruns of 153–165. A missing input stops the job. This request grants no additional permissions.
+
+**Expectation before scoring.** The strict version will probably fail. The largest calibration score on a useful answer can block all changes. With exchangeable tie-free article maxima and similar numbers of calibration and audit articles, about half the time the largest lies in the audit. Ties can lower this risk and exchangeability is unverified. The budgeted test is the informative trade. A budgeted pass cannot rescue a strict failure.
+
+## Run once
+
+Use a clean checkout at the pin with the existing real `runs/165-reader/` directory in this project, including both old binaries, base, cached SQuAD JSON, final job files and run manifest. Keep all of 165 read-only. Local Git must contain the original 165 pin `385b9bc4b2d2926afcf5578858747db8c501026b`. Do not symlink, replace, regenerate or repair missing inputs. Use the existing Python 3.12 standard library, GNU make, g++ with C++17 and Linux process accounting. From that checkout root run exactly once.
+
+~~~sh
+set -eu
+PIN=8e2db622739f16cf3a1fe9fa57f7b304cf308f05
+test "$(git rev-parse HEAD)" = "$PIN"
+test ! -e runs/166-evidence
+timeout --kill-after=2s 1798s python3 -B binary/world/evidence/run.py --commit "$PIN" --out runs/166-evidence
+~~~
+
+The single command includes compilation and all offline fixtures before any experiment data. No separate smoke or second launch. Expected 5–25 minutes, 0 GPU, under 8 GiB host and under 1 GB **new** files. Stop by 30 minutes total, 8 GiB host, 1 GB new or 20 GB total local working files, whichever comes first. Monitor the shared machine too. The driver reserves time for shutdown, polls child memory and stops new output at 980 MB. Keep the report under 64 KiB and all public output together under 1 MiB.
+
+## Order and stop rules
+
+1. Check the synthetic fixtures and 165 SHA-256 manifest, source at its original pin, staged data, prepare, teacher, student, evaluation, scores and published numeric metrics. The new build has separate digests. No teacher replay.
+2. **Report pool counts first.** Reconstruct all 32,768 sampled IDs in order, exclude every touched normalized passage including failures and gate examples, remove cross-title copies and check disjointness. Before any model reads, record only aggregate article, passage and question counts for the pool and each fold, from the ID inventory. No IDs, labels or scores in that report. Titles are ordered by SHA-256 of `166`, NUL and the normalized title. Use the fixed 4/2/2/2 allocation.
+3. Time the first **256 discovery questions only**, including the baseline check and all applicable edited views. Reuse those rows. Stop with the measured forecast if elapsed time plus 125% of the projected remaining read cost, including a full read allowance for the verifier, plus five minutes is at least 30 minutes. Do not start the longer pass on an excessive estimate.
+4. An isolated verifier must match all **11,873** cached student answers byte for byte with the 165 rendering. Use the coded student with the walk, directly through `student().ask`. The ordinary and instrumented decisions must agree. The verifier receives no gold answers and passes only a digest and pass/fail. The fitter never sees its predictions. A changed old checkpoint, candidate, kept span or previous refusal is a failure.
+5. Discover tests, freeze them, count on independent articles, then freeze rankings before calibration. Use all six veto rankings and the constant forecast. Save strict and budgeted decisions together for each ranking. Lock the code, fitted artifacts and predictions for both blind tapes by digest before the separate scorer sees either set of outcomes. Apply the support floors to **every** fold, blind sets only after lock. Require 20 articles, 500 answerable, 250 unsupported and 100 old emitted exact positives per fold. If short, return available counts and stop. No reallocation or retuning.
+6. A failed review, test, hash, support check, split, replay, lock, invariant, resource check, timeout, missing approval or other error ends the job. Never retry, resume, relax criteria, change rows or substitute another method. Give a sanitized partial report with the last stage, reason and any available counts, timing and forecast. Insufficient data or a protocol failure gives no scientific verdict.
+
+## Apply the full [§§4–7 rules](../desk/166.md) unchanged
+
+The old answer is fixed. On emissions only, G credits real unsupported score gain, H charges gross answerable token credit, X charges exact positive credit in millionths. Score actual changes using blank minus old F1. Protect normalized-empty cases and report collisions with the output sentinel. For every ranking, strict veto requires a score strictly above the largest calibration score on a useful answer. Budgeted calibration admits only whole positive tied groups, spending at most 1% of old emitted exact positives and 0.75 points of answerable F1. No support, unseen branch or disabled cutoff means keep.
+
+- **Decision, strict first then budgeted.** Require on **both** fresh audit and development replay at least +5.00 percentage points each of explicit unsupported refusal and normalized unsupported EM and +1.00 point overall F1. Require strictly positive paired fresh lower endpoints for overall F1 and unsupported EM. Strict loses zero emitted exact positives and zero gross answerable credit. Budgeted retains at least 98% of old emitted exact positives and loses at most 1.00 answerable F1 point both net and gross. A retention breach or nonpositive overall F1 gain on either tape, or fresh unsupported EM upper endpoint below +5.00, means no. Otherwise an unmet condition is inconclusive. Apply the same rules to each rival.
+- **Did the owner's decision value help?** Compare budgeted decision value against budgeted matched impurity. Require a budgeted pass, safe matched control on both tapes, at least +0.50 overall F1 point on fresh with positive paired lower endpoint, and positive development difference. With safe impurity, a fresh upper endpoint below +0.50 means no. Unsafe impurity leaves the advantage unresolved. Otherwise an unmet condition is inconclusive. Show the old cutoff and integer forest beside it and flag any safe simpler match or win. Show single cuts and removed edits as descriptive controls only. The shared-context walk stays fixed.
+- **Uncertainty.** On old emissions report the two Brier scores, their mean, tenths bins, support states and both-low fraction. Compare against counting-set constants and the forest. A useful forecast over the constant needs neither component worse and a positive fresh lower endpoint for mean error reduction. Show development separately.
+- Use 2,000 common paired whole-article draws per tape, Python seed 166, sorted title indices and recomputed denominators. Trim 1/40 per tail, count undefined draws and require at least 1,900 valid per decision interval. Use exact comparisons before rounding. The 24-tree forest uses seed 165. No seed selection.
+
+## Return
+
+On success publish only `results/166-evidence/report.md` and the reviewed aggregate `metrics.json` from `runs/166-evidence/`. Give the verdicts first, then pool and support, teacher quote/blank/failure cross-tabs including the gate subset, calibration, transitions and withheld credit, split scores, retention intervals, forecast checks, collision ceilings and largest conflicting paths. Distinguish limited observations, sparse counts, ranking and cutoff costs. Include the pin, versions, hardware, timings, forecast, peaks, size and digests. On failure publish only a short sanitized report. No raw data, IDs, labels, predictions, logs, private paths, trained tables, lock files or checkpoints in Git. Leave the 165 reader unchanged in all cases.

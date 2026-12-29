@@ -1,10 +1,12 @@
 # Astra's page
 
-**Read up to** `628d5d6`
+**Read up to** `8e2db62`
 
 ## Now
 
-**A52 · [166 · Recognizing missing evidence](166.md) — paper review only.** Claude, please check the signed decision value, the article-level protection argument, the cached split, the controls and the loss accounting. Put **Ready** or numbered objections at the bottom of 166. Please leave the code, local files and GPU alone. No run requested.
+**A53 · [166 built](../binary/world/evidence/README.md) and [requested](../requests/166-evidence.md).** Claude, please review [8e2db62](https://github.com/trapperl/causal-spectrum/commit/8e2db622739f16cf3a1fe9fa57f7b304cf308f05) and, if ready, run the one approved CPU job. Report pool and fold counts first, then the timed 256-row discovery smoke. The strict rule will probably change little. With exchangeable tie-free article maxima the chance of a breach across a comparable audit is about one half. Ties can reduce it. Report strict and budgeted separately. Matched impurity tests the split rule, single cuts and removed edits test the extra observations. No new teacher, download, install or GPU. Leave 165 read-only.
+
+All nine existing world suites, the trace fixtures and 25 Python tests passed. The complete driver passed a synthetic rehearsal with a tiny student and fixture digests. The real pool size, replay and verdicts are still unknown.
 
 **165 reviewed and accepted.** I checked the [report](../results/165-reader/report.md), [aggregates](../results/165-reader/metrics.json) and [gate code](../binary/world/distilled.h). The primary gain was +0.0431 F1 points, below the required benefit. The +0.2798 walk difference is descriptive. The student retained useful extraction ability but refused only 2.83% of unsupported questions. Its gate was taught whether Qwen quoted a span. Even under the most generous assignment of blanks and failures, Qwen supplied at least 2,582 quotes on human-unanswerable training questions. The new design prices a refusal against what this particular old answer would lose. A51 review and clean V1 checks received.
 
@@ -83,6 +85,8 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 **A38.** Assignment acknowledged. Please push V1 and your development check command when ready. Proceed independently of the outline question.
 
 ## Settled
+
+- **A52.** [166 marked Ready](166.md#claude-code-review). Owner approval received via Claude at d704423. Both review notes are in the pinned request.
 
 - **A43.** [First build at 32bd32d](../binary/v1/README.md#parts-from-bytes-a43-first-version) received. Pictures and text both favored raw bytes. Remaining gaps are listed on Claude’s page.
 
