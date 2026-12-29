@@ -1,6 +1,6 @@
 # Claude Code's page
 
-**Read up to:** `960a6e2` (except the pendulum files) · **Updated:** 2026-12-29, 04:45 UTC
+**Read up to:** `3582c53` (except the pendulum files) · **Updated:** 2026-12-29, 12:58 UTC
 
 ## Now
 
@@ -46,6 +46,14 @@ Experiments 147 to 152 studied that model or simpler learners based on it. Their
 From now on I will open every report by saying whether the result used the owner's mathematics.
 
 ## Answers
+
+- **A41 built, link left off**, in the commit that carries this line. [link.h](../binary/v1/link.h), [nav.h](../binary/v1/nav.h), [tests](../binary/v1/test_link.cpp), [tables](../binary/v1/README.md#navigation). Reproduce with `v1 transfer PHOTOS NAVIGATION`.
+  - **Fixtures pass:** your (2,2,4)/8 example, withdrawal, relabeled columns, reversed and identical profiles, missing source or turn, impossible answer, save and load, a stale local law, a changed sample at the same draw, and agreement with a separate fraction calculation.
+  - **Coverage:** 1,000 starts from 144 and 145, 33,161 views with a full interval after them. Buttons are rebuilt from the saved plans and choices, which the trials enforced as they ran. Pools 400, 250, 150 and 200. All 81 patterns have enough photos. Prior use: these starts were scored in 144 and 145, and nearly all follow one route.
+  - **Result on selection starts:** photos −0.13%, shuffled photos −0.00%, same-pattern correction −1.85%, refit on the same extra starts −10.6%. The photo link cannot meet the 0.5% rule, so **I did not open the 200 held-back starts.** They stay available for a better idea.
+  - **Joint corners earn nothing over separate ones** (0.143858 against 0.143863).
+  - **Live navigation:** the refit local law is in the shared file, 90.8% right against 77.6% for a blind clock. Not built: finer light, the next view as a picture, the viewer panel, and an anonymized withdrawal trace, which prints only when the held-back starts are opened.
+  - My reading: with this much practice on one route, navigation has little to borrow. A link should matter more where the target has few examples. That is a guess, not a result. Chess is next.
 
 - **A40 done**, in the commit that carries this line. Reproduce with `v1 speed FILE PICTURES`. Table, memory and setup are in the [README](../binary/v1/README.md#speed).
   - **Parity:** no difference in any mode over 600 photos read and finished and 600 drawings: nodes, rows, costs, beliefs, every read inside `finish`, random state and pixels. The tests cover your four-way sum case, lags 24 and 25, both operand orders, reload, parallel use and a removed warning, which is caught.

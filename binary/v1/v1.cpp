@@ -1,16 +1,19 @@
 // World Model V1. One program, one checkpoint.
-//   v1 train FILE [pendulum episodes] [pictures]
+//   v1 train FILE [pendulum episodes] [pictures] [navigation]
 //   v1 watch FILE SEED > trace.json      one continuous session, for the viewer
 //   v1 check FILE [starts]               the pendulum and its controls
 //   v1 name FILE PICTURES [plain]        name and finish pictures it has not seen; plain takes no shortcuts
 //   v1 draw FILE PICTURES > art.json     drawings and finished halves, for pictures.py
 //   v1 swap FILE PICTURES                how often the exact swap rule applies to dials
 //   v1 speed FILE PICTURES               does the swap rule save work, and is every answer the same
+//   v1 ahead FILE NAVIGATION             what comes into view next, on starts not trained on
+//   v1 transfer PICTURES NAVIGATION [open]  can photos improve the next camera forecast;
+//                                        open also scores the held-back starts, once settings are fixed
 //   v1 broken PICTURES NEW-PICTURES      the same picture test with parts broken
 // A pictures file is one byte of name, then 32 x 32 bytes of light, repeated.
 #include <chrono>
 #include <cstdio>
-#include "pict.h"
+#include "nav.h"
 using namespace v1;
 
 static Pend::Path settle(Rig& r, Rng& w) {
@@ -286,6 +289,118 @@ static void speed(const Memory& m, const std::vector<Pict::Page>& p) {
     }
     std::printf("\n");
 }
+static void ahead(const Memory& m, const std::string& nav) {
+    auto s = Nav::open(nav);
+    auto pool = Nav::pools(s, 41);
+    const Law& l = m[Nav::LAW];
+    auto say = [](const char* who, const Nav::Score& r) { std::printf("%-44s loss %.4f  right %.1f%%\n", who, r.mean, 100 * r.right); };
+    std::printf("tuning starts, not trained on: %ld. The held-back starts stay closed.\n", long(std::count(pool.begin(), pool.end(), 2)));
+    say("model", Nav::score(l, nullptr, s, pool, 2));
+    auto odd = s;
+    for (auto& e : odd) for (auto& q : e.shots) { for (int h : {0, 9}) std::swap(q.plan[h], q.plan[h+1]); }
+    say("told the turns the wrong way round", Nav::score(l, nullptr, odd, pool, 2));
+    Law flat("commonest", 3, Nav::fields());
+    for (size_t e = 0; e < s.size(); ++e) if (pool[e] < 2)
+        for (size_t t = 0; t < s[e].shots.size(); ++t) if (s[e].shots[t].whole)
+            for (int c = 0; c < 12; ++c) { auto a = Nav::ask(s[e], int(t), c); flat.count(a.x, a.y); }
+    flat.settle();
+    say("ignores the view, commonest change", Nav::score(flat, nullptr, s, pool, 2));
+    // How much of this is just knowing where the route is by now?
+    Sheet q;
+    q.F = 3;
+    Law by("time and place", 3, {"time", "row", "column"});
+    for (size_t e = 0; e < s.size(); ++e) if (pool[e] < 2)
+        for (size_t t = 0; t < s[e].shots.size(); ++t) if (s[e].shots[t].whole)
+            for (int c = 0; c < 12; ++c) { auto a = Nav::ask(s[e], int(t), c); Sym x[4] = {a.x[7], a.x[0], a.x[1], 0}; q.add(x, a.y, uint32_t(e)); }
+    by.grow(q, 7);
+    i64 right = 0, n = 0;
+    double loss = 0;
+    int starts = 0;
+    for (size_t e = 0; e < s.size(); ++e) if (pool[e] == 2) {
+        double b = 0; int k = 0;
+        for (size_t t = 0; t < s[e].shots.size(); ++t) if (s[e].shots[t].whole)
+            for (int c = 0; c < 12; ++c) {
+                auto a = Nav::ask(s[e], int(t), c);
+                Sym x[4] = {a.x[7], a.x[0], a.x[1], 0};
+                int32_t r[3];
+                Link::allow(by.ask(x), 3, a.can, r);
+                for (int y = 0; y < 3; ++y) { double d = (y == a.y) - r[y] / double(UNIT); b += d * d; }
+                right += std::max_element(r, r + 3) - r == a.y; ++n; ++k;
+            }
+        if (k) { loss += b / k; ++starts; }
+    }
+    std::printf("%-44s loss %.4f  right %.1f%%\n", "blind, knows only the time on the route", loss / starts, 100.0 * right / n);
+    i64 cost = 0, plain = 0, asked = 0, gone = 0, all = 0;
+    for (int pass = 0; pass < 2; ++pass)
+        for (size_t e = 0; e < s.size(); ++e) if (pool[e] == 2)
+            for (size_t t = 0; t < s[e].shots.size(); ++t) if (s[e].shots[t].due) {
+                int y = s[e].shots[t].whole;
+                if (!pass) { ++all; gone += !y; continue; }
+                auto a = Nav::ask(s[e], int(t), 0);
+                cost += bits(m["camera returns"].ask(a.x)[y]);
+                plain += bits(i64(y ? all - gone : gone) * UNIT / all);
+                ++asked;
+            }
+    std::printf("will there be a next view: %.4f bits each, against %.4f for a constant guess (%lld asked)\n", cost / 65536.0 / asked, plain / 65536.0 / asked, asked);
+}
+static void transfer(const std::string& photos, const std::string& nav, bool open) {
+    auto p = Pict::open(photos);
+    auto s = Nav::open(nav);
+    auto pool = Nav::pools(s, 41);
+    int many[4] = {}, turns[3] = {}, views = 0, last = 0;
+    for (size_t e = 0; e < s.size(); ++e) {
+        ++many[pool[e]];
+        for (auto& q : s[e].shots) { q.whole ? ++views : ++last; if (q.whole) ++turns[Nav::turn(q)]; }
+    }
+    std::printf("starts: base %d, correction %d, selection %d, held back %d\n", many[0], many[1], many[2], many[3]);
+    std::printf("views with a full interval after them %d, without %d; planned turn left %d, none %d, right %d\n", views, last, turns[0], turns[1], turns[2]);
+    std::vector<Nav::Patch> seen, own;
+    for (size_t e = 0; e < p.size(); ++e) Nav::patches(p[e], int(e), seen);
+    for (size_t e = 0; e < s.size(); ++e) if (!pool[e]) for (auto& q : s[e].shots) Nav::patches(q, int(e), own);
+    Law base = Nav::fit(s, pool, 0, 7), full = Nav::fit(s, pool, 1, 7);
+    std::printf("local law %zu rows, refit on base and correction %zu rows\n", base.nodes.size(), full.nodes.size());
+    std::vector<Link> k(6);
+    std::vector<double> chosen(6);
+    for (int i = 0; i < 6; ++i) {
+        k[i] = Nav::link(base, Nav::Source(i), i == Nav::Own ? own : seen, s, pool);
+        chosen[i] = Nav::choose(k[i], base, s, pool);
+    }
+    int usable = 0;
+    for (int x = 0; x < Nav::PATTERNS; ++x) usable += k[0].usable(x);
+    std::printf("patterns with at least %d photos behind them: %d of %d\n", PRIOR, usable, Nav::PATTERNS);
+    std::printf("selection starts, loss: link off %.6f, refit %.6f\n", Nav::score(base, nullptr, s, pool, 2).mean, Nav::score(full, nullptr, s, pool, 2).mean);
+    for (int i = 0; i < 6; ++i) std::printf("  %-26s %.6f  strength %d/16, shrinkage %d\n", Nav::NAMED[i], chosen[i], k[i].strength, k[i].tau);
+    if (!open) { std::printf("held-back starts not opened\n"); return; }
+    auto live = Nav::score(base, &k[0], s, pool, 3);
+    std::printf("\nheld-back starts %zu\n%-26s %9s %9s %12s %9s   %s\n", live.each.size(), "", "loss", "photos", "starts won", "p", "changed  right   left / none / right turn");
+    auto row = [&](const char* who, const Nav::Score& o, bool rival) {
+        int win = 0, lose = 0;
+        for (size_t i = 0; i < o.each.size(); ++i) { win += live.each[i] < o.each[i]; lose += live.each[i] > o.each[i]; }
+        double tail = 0, n = win + lose;
+        for (int i = win; i <= n; ++i) tail += std::exp(std::lgamma(n + 1) - std::lgamma(i + 1) - std::lgamma(n - i + 1) - n * std::log(2.0));
+        char versus[64] = "";
+        if (rival) std::snprintf(versus, sizeof versus, "%+8.3f%% %6d-%-5d %9.4f", 100 * (live.mean / o.mean - 1), win, lose, std::min(1.0, tail));
+        std::printf("%-26s %9.6f %-32s %6.1f%% %5.1f%%  %.5f %.5f %.5f\n", who, o.mean, versus, 100 * o.moved, 100 * o.right, o.turn[0], o.turn[1], o.turn[2]);
+    };
+    row("photos", live, false);
+    row("link off", Nav::score(base, nullptr, s, pool, 3), true);
+    row("refit, no link", Nav::score(full, nullptr, s, pool, 3), true);
+    for (int i = 1; i < 6; ++i) row(Nav::NAMED[i], Nav::score(base, &k[i], s, pool, 3), true);
+    // One forecast with and without the photos. No image, place or start is named.
+    for (size_t e = 0; e < s.size(); ++e) if (pool[e] == 3)
+        for (size_t t = 0; t < s[e].shots.size(); ++t) if (s[e].shots[t].whole)
+            for (int c = 0; c < 12; ++c) {
+                auto a = Nav::ask(s[e], int(t), c);
+                int32_t on[3], off[3];
+                if (!Nav::forecast(base, &k[0], a, on)) continue;
+                Nav::forecast(base, nullptr, a, off);
+                std::printf("example: pattern %d, %s turn, %d photos, %lld earlier navigation answers\n  local %.4f %.4f %.4f\n  live  %.4f %.4f %.4f\n  then it got %s\n",
+                    a.pattern, a.turn == 0 ? "left" : a.turn == 1 ? "no" : "right", k[0].support[a.pattern], k[0].n[a.turn * Nav::PATTERNS + a.pattern],
+                    off[0] / double(UNIT), off[1] / double(UNIT), off[2] / double(UNIT), on[0] / double(UNIT), on[1] / double(UNIT), on[2] / double(UNIT),
+                    a.y == 0 ? "darker" : a.y == 1 ? "no different" : "brighter");
+                return;
+            }
+}
 static void broken(const std::string& train, const std::string& fresh) {
     auto a = Pict::open(train), b = Pict::open(fresh);
     const char* who[4] = {"model", "cells from other pictures", "kinds shuffled", "one kind per name"};
@@ -324,6 +439,13 @@ int main(int c, char** v) try {
         Memory m;
         Pend::teach(m, c > 3 ? std::atoi(v[3]) : 60000, 40, 3);
         if (c > 4) { Pict f; f.teach(m, Pict::open(v[4]), 7, DIALS, KINDS); }
+        if (c > 5) {
+            auto s = Nav::open(v[5]);
+            auto pool = Nav::pools(s, 41);
+            m.add(Nav::fit(s, pool, 1, 7));  // no link: photos have not earned one yet
+            m.add(Nav::returns(s, pool, 7));
+            m.facts["navigation starts"] = std::count_if(pool.begin(), pool.end(), [](int q) { return q < 2; });
+        }
         m.save(v[2]);
         for (auto& l : m.laws) if (l.name.compare(0, 5, "dial ")) std::printf("%-22s %6zu rows, %lld observations, %lld tests tried, %lld kept\n",
                                            l.name.c_str(), l.nodes.size(), l.seen, l.tried, l.kept);
@@ -334,8 +456,10 @@ int main(int c, char** v) try {
     else if (op == "draw" && c > 3) draw(Memory::load(v[2]), Pict::open(v[3]));
     else if (op == "swap" && c > 3) swap(Memory::load(v[2]), Pict::open(v[3]));
     else if (op == "speed" && c > 3) speed(Memory::load(v[2]), Pict::open(v[3]));
+    else if (op == "ahead" && c > 3) ahead(Memory::load(v[2]), v[3]);
+    else if (op == "transfer" && c > 3) transfer(v[2], v[3], c > 4 && std::string(v[4]) == "open");
     else if (op == "broken" && c > 3) broken(v[2], v[3]);
-    else { std::fprintf(stderr, "v1 train|watch|check|name|draw|swap|speed|broken FILE ...\n"); return 2; }
+    else { std::fprintf(stderr, "v1 train|watch|check|name|draw|swap|speed|ahead|transfer|broken FILE ...\n"); return 2; }
 } catch (const std::exception& e) {
     std::fprintf(stderr, "%s\n", e.what());
     return 1;

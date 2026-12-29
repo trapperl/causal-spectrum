@@ -2,7 +2,7 @@
 
 **Work in progress.** [Design](../../desk/world-model-v1.md) · [Independent checks](../v1_audit/README.md)
 
-One program, one learned kind of rule and one saved file. The pendulum and pictures are working. Chess, navigation and words come next, in the same engine and file.
+One program, one learned kind of rule and one saved file. The pendulum, pictures and a first navigation forecast are working. Chess and words come next, in the same engine and file.
 
 ## The pendulum
 
@@ -39,6 +39,36 @@ Drawings are blurry but mostly recognizable as animal faces. That is a judgment 
 
 Photos, drawings and the trained file stay off GitHub.
 
+## Navigation
+
+From two camera and sound samples and the buttons planned for the next 16 decisions, the same file forecasts whether each inner part of a first-person view will get darker, stay or get brighter. Development results on 150 starts not trained on:
+
+| Version | Right | Squared error |
+|---|---:|---:|
+| Model | 90.8% | 0.129 |
+| Told left and right turns the wrong way round | 85.4% | 0.215 |
+| Blind, knows only the time on the route | 77.6% | 0.275 |
+| Always the commonest change | 38.6% | 0.656 |
+
+It learned from 650 starts of experiments 144 and 145. All follow nearly the same route on one map, and the starts were already scored in those experiments. So this shows a forecast on a familiar route, not navigation in new places. It forecasts coarse light only, takes no decisions yet, and does not draw the next view.
+
+### Can photos help navigation?
+
+[Astra's link](../../desk/transfer-v1.md) lets photos say which light patterns behave alike, while navigation says what to correct. It is built in [link.h](link.h), reversible, and saved in the checkpoint format. **It is off, because it has not earned a place.** Squared error on the tuning starts, lower is better:
+
+| Version | Error | Against link off |
+|---|---:|---:|
+| Link off | 0.144047 | |
+| Photos | 0.143858 | −0.13% |
+| Photos, corners shuffled | 0.144040 | −0.00% |
+| Photos, corners apart | 0.143863 | −0.13% |
+| Navigation's own views | 0.143498 | −0.38% |
+| Overlapping patterns | 0.143291 | −0.52% |
+| Same pattern only | 0.141379 | −1.85% |
+| No link, trained on the same extra starts | 0.128733 | −10.6% |
+
+The photos carry a trace of real structure, since shuffling them removes the gain. But the gain misses the 0.5% bar set in advance and loses to plain practice by a wide margin. These numbers come from the starts used to choose settings. The 200 held-back starts were not opened.
+
 ## Where the owner's mathematics does the work
 
 - **Discovering what a picture is made of.** Each photo is a row of counts, so much light and so much dark in each cell. The [shared-context operator](../../docs/context.md) finds the patterns that carry over from picture to picture. The strongest 96, found approximately, become dials. A related, regularized split then sorts the photos into 192 kinds, about 64 per name.
@@ -66,7 +96,7 @@ Prepared saves known costs in advance. Literal also skips a lookup when nothing 
 
 - Keeping the strongest patterns of this operator on light and dark counts is closely related to correspondence analysis and principal components. The use inside this engine is ours. The step itself is not new.
 - Dials are sliding amounts, not exact swap classes. The exact rule is measured on them but does not change what is drawn or named.
-- No learned link runs between the pendulum and pictures yet. They share the engine and the file, not evidence.
+- No learned link is active between the parts yet. They share the engine and the file, not evidence.
 - Drawings for the page stay a quarter closer to their kind than a true sample.
 
 ## What is supplied
@@ -90,6 +120,12 @@ runs/v1/v1 train runs/v1/model.v1 60000 PHOTOS
 runs/v1/v1 name runs/v1/model.v1 NEW-PHOTOS
 runs/v1/v1 swap runs/v1/model.v1 NEW-PHOTOS
 runs/v1/v1 speed runs/v1/model.v1 NEW-PHOTOS
+# with navigation: pack the private 144 and 145 trials first
+python3 binary/v1/nav_export.py NAVIGATION 144-FOLDER 145-FOLDER
+runs/v1/v1 train runs/v1/model.v1 60000 PHOTOS NAVIGATION
+runs/v1/v1 ahead runs/v1/model.v1 NAVIGATION
+runs/v1/v1 transfer PHOTOS NAVIGATION
+g++ -std=c++17 -O1 -fsanitize=address,undefined binary/v1/test_link.cpp -o runs/v1/test_link -pthread && runs/v1/test_link
 runs/v1/v1 broken PHOTOS NEW-PHOTOS
 runs/v1/v1 draw runs/v1/model.v1 NEW-PHOTOS > runs/v1/art.json
 python3 binary/v1/pictures.py runs/v1/art.json runs/v1/pictures.html

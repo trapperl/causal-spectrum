@@ -5,6 +5,7 @@
 #include <memory>
 #include <set>
 #include "exact.h"
+#include "link.h"
 
 namespace v1 {
 struct Event { i64 id; int law; std::vector<Sym> x; int y; };  // y<0: not seen
@@ -13,6 +14,7 @@ struct Loan { int to, from; std::vector<Sym> at; bool on; };
 struct Memory {
     std::vector<Law> laws;
     std::vector<Loan> loans;
+    std::vector<Link> links;     // what one kind of experience lends another
     std::vector<Event> events;   // individually addressable evidence
     std::set<i64> ids;
     std::map<std::string, i64> facts;  // versions, seeds, source counts
@@ -57,7 +59,7 @@ struct Memory {
     void save(const std::string& path) const {
         std::ofstream f(path + ".part", std::ios::binary);
         Out o{f};
-        o.str("V1 checkpoint 2");
+        o.str("V1 checkpoint 3");
         o.raw(int(laws.size()));
         for (auto& l : laws) v1::save(o, l);
         o.raw(int(loans.size()));
@@ -66,6 +68,8 @@ struct Memory {
         for (auto& e : events) { o.raw(e.id); o.raw(e.law); o.vec(e.x); o.raw(e.y); }
         o.raw(int(facts.size()));
         for (auto& [k, v] : facts) { o.str(k); o.raw(v); }
+        o.raw(int(links.size()));
+        for (auto& l : links) l.save(o);
         o.raw(int(tables.size()));
         for (auto& [k, v] : tables) { o.str(k); o.vec(v); }
         o.str("end");
@@ -81,7 +85,7 @@ struct Memory {
         std::string s;
         int n;
         i.str(s);
-        if (s != "V1 checkpoint 2") throw std::runtime_error("not a V1 checkpoint, or an older one: train again");
+        if (s != "V1 checkpoint 3") throw std::runtime_error("not a V1 checkpoint, or an older one: train again");
         i.raw(n); m.laws.resize(n);
         for (auto& l : m.laws) v1::load(i, l);
         i.raw(n); m.loans.resize(n);
@@ -90,6 +94,8 @@ struct Memory {
         for (auto& e : m.events) { i.raw(e.id); i.raw(e.law); i.vec(e.x); i.raw(e.y); m.ids.insert(e.id); }
         i.raw(n);
         while (n--) { i64 v; i.str(s); i.raw(v); m.facts[s] = v; }
+        i.raw(n); m.links.resize(n);
+        for (auto& l : m.links) { l.load(i); l.check(m[l.law]); }
         i.raw(n);
         while (n--) { i.str(s); i.vec(m.tables[s]); }
         i.str(s);
