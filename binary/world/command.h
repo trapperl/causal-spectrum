@@ -19,6 +19,11 @@ inline constexpr const char* usage =
     "world info FILE\n"
     "world teach FILE|- OUT DEMOS.tsv|-\n"
     "world ask FILE PASSAGE QUESTION\n"
+    "world ask6 FILE PASSAGE QUESTION\n"
+    "world extract FILE PASSAGE QUESTION\n"
+    "world distill BASE OUT DEMOS.tsv CODES.tsv|-\n"
+    "world distill-flat BASE OUT DEMOS.tsv CODES.tsv|-\n"
+    "world undistill FILE OUT\n"
     "world language FILE\n"
     "world next FILE PREFIX\n"
     "world predict FILE PREFIX\n"
@@ -338,8 +343,8 @@ inline std::string livePlan(const Model& m,std::istream& in) {
     }
     return out.str();
 }
-inline std::string answerLine(const Model& m,const std::string& facts,const std::string& question) {
-    auto r=m.ask(facts,question);
+inline std::string answerLine(const Model& m,const std::string& facts,const std::string& question,bool old=false) {
+    auto r=m.ask(facts,question,old);
     return r.answer+"\t"+r.proof+"\tscore="+std::to_string(r.score);
 }
 inline void teachRows(Model& m,const std::string& dest,const std::string& path) {
@@ -436,10 +441,30 @@ inline int command(int argc,char** argv) {
     if (op=="train" && argc==4) {
         Model m;
         train(m,path,argv[3]);
-    } else if (op=="ask" && argc==5) {
-        std::cout<<answerLine(Model::open(path),argv[3],argv[4])<<'\n';
+    } else if ((op=="distill" || op=="distill-flat") && argc==6) {
+        for(int i:{2,4,5}) checkOutput(argv[3],argv[i]);
+        auto m=Model::open(path);
+        std::ifstream data(argv[4]),codes;
+        bool extra=std::string(argv[5])!="-";
+        if(extra) codes.open(argv[5]);
+        if(!data || (extra && !codes)) throw std::invalid_argument("missing distillation inputs");
+        m.distill(data,extra?&codes:nullptr,op=="distill");
+        m.store(argv[3]);
+        std::cout<<m.student().stats()<<'\n';
+    } else if (op=="undistill" && argc==4) {
+        checkOutput(argv[3],path);
+        auto m=Model::open(path);
+        m.removeStudent();
+        m.store(argv[3]);
+    } else if (op=="extract" && argc==5) {
+        auto r=Model::open(path).student().ask(argv[3],argv[4]);
+        std::cout<<r.answer<<'\t'<<r.proof<<"\tscore="<<r.score<<'\n';
+    } else if ((op=="ask" || op=="ask6") && argc==5) {
+        std::cout<<answerLine(Model::open(path),argv[3],argv[4],op=="ask6")<<'\n';
     } else if (op=="language" && argc==3) {
-        std::cout<<Model::open(path).english().stats()<<'\n';
+        auto m=Model::open(path);
+        std::cout<<m.english().stats()<<'\n';
+        if(m.student().ready()) std::cout<<m.student().stats()<<'\n';
     } else if (op=="teach" && argc==5) {
         checkOutput(argv[3],path);
         auto m=path=="-"?Model{}:Model::open(path);

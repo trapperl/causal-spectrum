@@ -1,6 +1,6 @@
 # One world model for a continuous byte stream
 
-[How the math works](MATH.md) · [Model](world.h) · [Questions, planning and sampling](query.h) · [First development checks](CHECKS.md) · [Larger training run and retention](TRAINING.md) · [Eight-byte results and replay](AHEAD.md) · [Event hierarchy and longer forecasts](EVENTS.md) · [Learning transferable roles](TRANSFER.md) · [Grounded language and generalization](LANGUAGE.md)
+[How the math works](MATH.md) · [Model](world.h) · [Questions, planning and sampling](query.h) · [First development checks](CHECKS.md) · [Larger training run and retention](TRAINING.md) · [Eight-byte results and replay](AHEAD.md) · [Event hierarchy and longer forecasts](EVENTS.md) · [Learning transferable roles](TRANSFER.md) · [Grounded language and generalization](LANGUAGE.md) · [Learned reading and teacher distillation](DISTILL.md)
 
 Every byte from 00 through ff is data. At every step the model predicts all 256 possibilities, observes one, then updates the same graph. It discovers repeated phrases, classes of joint futures, persistent memory reads, delays, relative changes and address-based edits. It can keep adapting indefinitely across input chunks, subject to the resource limits below. No header, window size, vocabulary, fixed episode length or list of modalities is required.
 

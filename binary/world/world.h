@@ -9,6 +9,7 @@
 #include "events.h"
 #include "transfer.h"
 #include "language.h"
+#include "distilled.h"
 #include <fstream>
 #include <cstdio>
 
@@ -78,6 +79,7 @@ class Model {
     std::array<Transfer,3> links;
     uint64_t transferBytes=0;
     Language language;
+    Distilled distilled;
     Recall::Mode readMode=Recall::Both; // query override, never part of the checkpoint
     Rows exactRows,coarseRows;
     std::array<Gate,257> gate;
@@ -101,12 +103,29 @@ public:
     uint64_t recallExamples() const { return recall.observations(); }
     uint64_t aheadBlocks() const { return future.blocks(); }
     const Language& english() const { return language; }
-    Language::Answer ask(const std::string& passage,const std::string& question) const {
-        if(passage!="-") return language.ask(passage,question);
+    const Distilled& student() const {return distilled;}
+    void distill(std::istream& input,std::istream* codes=nullptr,bool walk=true) {
+        if(!language.lessons()) throw std::invalid_argument("need a taught world checkpoint");
+        if(distilled.ready()) throw std::invalid_argument("refit from V6 or remove the previous reader");
+        distilled=Distilled::fit(input,codes,walk);
+    }
+    void removeStudent() {distilled=Distilled{};}
+    Language::Answer ask(const std::string& passage,const std::string& question,bool old=false) const {
+        auto read=[&](const std::string& s) {
+            if(old || !distilled.ready()) return language.ask(s,question);
+            // Keep V6's own high-confidence route precedence. A route
+            // input limit must not disable the longer passage reader.
+            try {
+                auto r=language.route(s,question);
+                if(r.score>=900) return r;
+            } catch(const std::length_error&) {}
+            return distilled.ask(s,question);
+        };
+        if(passage!="-") return read(passage);
         std::string recent;
         unsigned length=unsigned(std::min<uint64_t>(live.n,live.ring.size()));
         for(unsigned j=length;j;--j) recent+=char(live.lag(j-1));
-        return language.ask(recent,question);
+        return read(recent);
     }
     // The same observations train both the original stream and the
     // variable-binding read. The lesson ID is deliberately excluded.
@@ -389,7 +408,7 @@ public:
         const bool extended=!baseOnly && recall.observations()!=0;
         bool layer=events && withTransfer && transferBytes;
         bool taught=layer && language.lessons();
-        out.write(taught?"CSWORLD6":layer?"CSWORLD5":events?"CSWORLD4":multi?"CSWORLD3":extended?"CSWORLD2":"CSWORLD1",8);
+        out.write(taught && distilled.ready()?"CSWORLD7":taught?"CSWORLD6":layer?"CSWORLD5":events?"CSWORLD4":multi?"CSWORLD3":extended?"CSWORLD2":"CSWORLD1",8);
         write(out,seen); write(out,nextBuild); live.save(out);
         parts.save(out); roles.save(out); edits.save(out);
         saveRows(out,exactRows); saveRows(out,coarseRows);
@@ -406,12 +425,13 @@ public:
             for(auto& t:links) t.save(out);
         }
         if(taught) language.save(out);
+        if(taught && distilled.ready()) distilled.save(out);
         out.write("done",4);
         if(!out) throw std::runtime_error("write failed");
     }
     static Model load(std::istream& in) {
         char sig[8];
-        if(!in.read(sig,8) || std::string(sig,7)!="CSWORLD" || sig[7]<'1' || sig[7]>'6')
+        if(!in.read(sig,8) || std::string(sig,7)!="CSWORLD" || sig[7]<'1' || sig[7]>'7')
             throw std::runtime_error("expected a world model");
         bool extended=sig[7]>='2',multi=sig[7]>='3';
         Model m;
@@ -451,7 +471,8 @@ public:
             for(unsigned l=0;l<m.links.size();++l)
                 m.links[l]=Transfer::load(in,m.transferBytes,l,m.hierarchy.vocabulary(l));
         }
-        if(sig[7]=='6') m.language=Language::load(in);
+        if(sig[7]>='6') m.language=Language::load(in);
+        if(sig[7]=='7') m.distilled=Distilled::load(in);
         if(!in.read(sig,4) || std::string(sig,4)!="done" || in.peek()!=std::char_traits<char>::eof())
             throw std::runtime_error("invalid checkpoint end");
         return m;

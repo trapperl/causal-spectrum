@@ -232,8 +232,8 @@ private:
     static int similarity(const Text& input,const Text& learned) {
         if(input==learned) return 1000;
         auto a=split(input),b=split(learned);
-        if((a.back()=="from" && b.back()=="to") || (a.back()=="to" && b.back()=="from")) return 0;
         if(a.empty() || b.empty()) return 0;
+        if((a.back()=="from" && b.back()=="to") || (a.back()=="to" && b.back()=="from")) return 0;
         if((input.find('$')!=Text::npos)!=(learned.find('$')!=Text::npos)) return 0;
         std::vector<int> dp(b.size()+1);
         for(auto& x:a) {

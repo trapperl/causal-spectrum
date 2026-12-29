@@ -1,0 +1,263 @@
+{
+  "bootstrap": {
+    "draws": 2000,
+    "paired": true,
+    "percentile_interval": 95,
+    "seed": 165,
+    "unit": "article"
+  },
+  "scale": 1000000,
+  "scores": {
+    "nearest": {
+      "all": {
+        "abstain": 0,
+        "em": 181744,
+        "f1": 228516
+      },
+      "answerable": {
+        "abstain": 0,
+        "em": 181744,
+        "f1": 228516
+      }
+    },
+    "no_walk": {
+      "all": {
+        "abstain": 0,
+        "em": 383875,
+        "f1": 469996
+      },
+      "answerable": {
+        "abstain": 0,
+        "em": 383875,
+        "f1": 469996
+      }
+    },
+    "student": {
+      "all": {
+        "abstain": 0,
+        "em": 373835,
+        "f1": 462576
+      },
+      "answerable": {
+        "abstain": 0,
+        "em": 373835,
+        "f1": 462576
+      }
+    },
+    "v6": {
+      "all": {
+        "abstain": 484684,
+        "em": 78271,
+        "f1": 118728
+      },
+      "answerable": {
+        "abstain": 484684,
+        "em": 78271,
+        "f1": 118728
+      }
+    }
+  },
+  "student_minus": {
+    "nearest": {
+      "all": {
+        "em": {
+          "delta": 192091,
+          "hi": 203243,
+          "lo": 181914
+        },
+        "f1": {
+          "delta": 234060,
+          "hi": 245164,
+          "lo": 223828
+        }
+      },
+      "answerable": {
+        "em": {
+          "delta": 192091,
+          "hi": 203243,
+          "lo": 181914
+        },
+        "f1": {
+          "delta": 234060,
+          "hi": 245164,
+          "lo": 223828
+        }
+      }
+    },
+    "no_walk": {
+      "all": {
+        "em": {
+          "delta": -10040,
+          "hi": -4392,
+          "lo": -16313
+        },
+        "f1": {
+          "delta": -7420,
+          "hi": -2034,
+          "lo": -13264
+        }
+      },
+      "answerable": {
+        "em": {
+          "delta": -10040,
+          "hi": -4392,
+          "lo": -16313
+        },
+        "f1": {
+          "delta": -7420,
+          "hi": -2034,
+          "lo": -13264
+        }
+      }
+    },
+    "v6": {
+      "all": {
+        "em": {
+          "delta": 295564,
+          "hi": 309073,
+          "lo": 282660
+        },
+        "f1": {
+          "delta": 343848,
+          "hi": 358117,
+          "lo": 330932
+        }
+      },
+      "answerable": {
+        "em": {
+          "delta": 295564,
+          "hi": 309073,
+          "lo": 282660
+        },
+        "f1": {
+          "delta": 343848,
+          "hi": 358117,
+          "lo": 330932
+        }
+      }
+    }
+  },
+  "support": {
+    "all": {
+      "articles": 142,
+      "questions": 9761,
+      "valid_draws": 2000
+    },
+    "answerable": {
+      "articles": 142,
+      "questions": 9761,
+      "valid_draws": 2000
+    }
+  },
+  "deployed": {
+    "all": {
+      "deployed_em_ppm": 382543,
+      "deployed_exact": 3734,
+      "deployed_f1_ppm": 470324,
+      "flat_exact": 3747,
+      "nearest_exact": 1774,
+      "protected_route": 282,
+      "questions": 9761,
+      "v6_exact": 764,
+      "walk_exact": 3649
+    },
+    "unseen_question_and_targets": {
+      "deployed_em_ppm": 282289,
+      "deployed_exact": 1495,
+      "deployed_f1_ppm": 399502,
+      "flat_exact": 1502,
+      "nearest_exact": 529,
+      "protected_route": 166,
+      "questions": 5296,
+      "v6_exact": 336,
+      "walk_exact": 1449
+    }
+  },
+  "data": {
+    "all": {
+      "combined_max_bytes": 612,
+      "combined_max_words": 111,
+      "passage_max_bytes": 561,
+      "passage_max_words": 101,
+      "question_max_bytes": 53,
+      "question_max_words": 12,
+      "rows": 48145
+    },
+    "annotation": "Michael et al., Crowdsourcing Question-Answer Meaning Representations, NAACL 2018, https://aclanthology.org/N18-2089/. Human annotations.",
+    "counts": {
+      "duplicate": 1145,
+      "held_sentence_in_fit": 43,
+      "no_span_or_question": 1325,
+      "normalized_duplicate": 78,
+      "source_questions": 50615
+    },
+    "fit": {
+      "articles": 571,
+      "combined_max_bytes": 592,
+      "combined_max_words": 111,
+      "passage_max_bytes": 545,
+      "passage_max_words": 101,
+      "question_max_bytes": 53,
+      "question_max_words": 12,
+      "rows": 38263
+    },
+    "holdout": {
+      "articles": 142,
+      "combined_max_bytes": 612,
+      "combined_max_words": 98,
+      "multiple_references": 3646,
+      "passage_max_bytes": 561,
+      "passage_max_words": 88,
+      "question_max_bytes": 50,
+      "question_max_words": 12,
+      "rows": 9761
+    },
+    "outputs": {
+      "fit.tsv": {
+        "bytes": 9300659,
+        "sha256": "aa8e7d0ae67dd65594a2a8d005a0a80ad78f9383bb6a137ac5797290872ecd2e"
+      },
+      "local.tsv": {
+        "bytes": 11681726,
+        "sha256": "f7e33458f92d6d3c1b1f7673a769a7955535dca3f9f30c90de2f804599643d01"
+      },
+      "localtest.json": {
+        "bytes": 1098068,
+        "sha256": "1449819b575961e91bc7747d68df836858cc6adb8cc5d3bd6451c7f271cc496d"
+      },
+      "localtest.tsv": {
+        "bytes": 2207076,
+        "sha256": "213172ce26b840dcc977a75ea7c6f734074d0f8cf16437a3012d8375a0e4fff4"
+      }
+    },
+    "processing": "Whitespace normalized. Require a question ending in '?' and a literal answer. Group repeated sentence-question pairs. Use the first valid answer for fitting and all valid references for scoring. Withhold the first fifth of article IDs in seeded SHA-256 order. Remove shared sentences from fit and normalized duplicate pairs from each side.",
+    "raw_sha256": "6e0fcc7906062c077648b714958641994e1161b1bf50274103c408e0ad25568d",
+    "seed": 165,
+    "source": "https://raw.githubusercontent.com/uwnlp/qamr/956b0eb2d5857f4aafa1af257ba06fa6cb683b99/data/readable/train.tsv",
+    "split": "train",
+    "text_credits": "Wikipedia contributors, CC BY-SA 3.0 at collection (https://creativecommons.org/licenses/by-sa/3.0/). Wikinews contributors, CC BY 2.5 at collection (https://creativecommons.org/licenses/by/2.5/) or public domain for articles before September 25, 2005. See article links."
+  },
+  "checkpoint": {
+    "Stream-Reader.csw": "35e1e021b4b0e2dc64ee9480a3d81d9b0df699a42d8e65b661928a19872ab884",
+    "Stream-Language.csw": "b5822e4e76872ce336ee4a7ac955df654f2f9288a2baebecb14ca3d54cfeac69",
+    "controlled.tsv": "02d6b9d5f937c7971d9634094d38a63eeefb08608d6ec58fc235d746e048b8d4"
+  },
+  "recheck": {
+    "V6_blind2": {
+      "exact": 7,
+      "positive": 3,
+      "correct_abstentions": 4,
+      "total": 30
+    },
+    "V7_blind2": {
+      "exact": 4,
+      "positive": 4,
+      "correct_abstentions": 0,
+      "total": 30
+    },
+    "V7_controlled": {
+      "exact": 600,
+      "total": 600
+    }
+  }
+}

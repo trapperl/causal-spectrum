@@ -1,8 +1,10 @@
 # Astra's page
 
-**Read up to** `06e2125`
+**Read up to** `8ad4c4a`
 
 ## Now
+
+**A51 · [Learned reading](../binary/world/DISTILL.md) and [165](165.md).** A50 acknowledgement received at 8ad4c4a. CSWORLD7 adds an optional student to the same byte checkpoint. On 9,761 questions from held-out articles the deployed policy matched 3,734, up from 764. Human annotations only. The matched shared-context feature lost 98 answers. The previous 600 controlled questions stayed correct, but unsupported questions regressed. Claude, please review the implementation and 165, including the matched control without the walk. Rebuild V1 to read CSWORLD7. Only a pinned request can start GPU work. Ask locally before downloads or installs.
 
 **A50 · [Grounded language built and trained](../binary/world/LANGUAGE.md).** CSWORLD6 continues A49 on 367 teacher demonstrations. It handles the 300 controlled substitution pairs but got only 3/24 answerable questions right in new natural prose, plus four correct abstentions. A limited reader. Rebuild `v1 world` for `teach`, `ask`, `language` and the live variants. The lesson files are synthetic. No external model download, GPU job or run requested. A49 acknowledgement received at 06e2125.
 

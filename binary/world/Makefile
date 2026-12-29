@@ -1,11 +1,11 @@
 CXX ?= g++
 CXXFLAGS ?= -O2 -std=c++17 -Wall -Wextra
 OUT ?= ../../runs/world
-CORE = command.h query.h world.h io.h parts.h state.h discover.h relation.h roles.h edits.h recall.h ahead.h events.h role_tree.h transfer.h language.h reader.h ../context/mass.h
+CORE = command.h query.h world.h io.h parts.h state.h discover.h relation.h roles.h edits.h recall.h ahead.h events.h role_tree.h transfer.h language.h reader.h distilled.h partition.h ../context/mass.h
 ENV = sensors.h $(wildcard ../v1/*.h)
 
 .PHONY: all check examples
-all: $(OUT)/world $(OUT)/evaluate $(OUT)/evaluate_ahead $(OUT)/evaluate_events $(OUT)/evaluate_transfer $(OUT)/evaluate_language
+all: $(OUT)/world $(OUT)/evaluate $(OUT)/evaluate_ahead $(OUT)/evaluate_events $(OUT)/evaluate_transfer $(OUT)/evaluate_language $(OUT)/evaluate_distill
 $(OUT):
 	mkdir -p $@
 $(OUT)/world: main.cpp $(CORE) | $(OUT)
@@ -18,11 +18,13 @@ $(OUT)/evaluate_events: evaluate_events.cpp $(CORE) | $(OUT)
 	$(CXX) $(CXXFLAGS) $< -o $@
 $(OUT)/evaluate_transfer: evaluate_transfer.cpp $(CORE) | $(OUT)
 	$(CXX) $(CXXFLAGS) $< -o $@
+$(OUT)/evaluate_distill: evaluate_distill.cpp $(CORE) | $(OUT)
+	$(CXX) $(CXXFLAGS) $< -o $@
 $(OUT)/evaluate_language: evaluate_language.cpp $(CORE) | $(OUT)
 	$(CXX) $(CXXFLAGS) $< -o $@
 $(OUT)/test_%: test_%.cpp $(CORE) | $(OUT)
 	$(CXX) $(CXXFLAGS) $< -o $@
-check: $(OUT)/test_roles $(OUT)/test_world $(OUT)/test_query $(OUT)/test_recall $(OUT)/test_ahead $(OUT)/test_events $(OUT)/test_transfer $(OUT)/test_language
+check: $(OUT)/test_roles $(OUT)/test_world $(OUT)/test_query $(OUT)/test_recall $(OUT)/test_ahead $(OUT)/test_events $(OUT)/test_transfer $(OUT)/test_language $(OUT)/test_distill
 	$(OUT)/test_roles
 	$(OUT)/test_world
 	$(OUT)/test_query
@@ -31,6 +33,7 @@ check: $(OUT)/test_roles $(OUT)/test_world $(OUT)/test_query $(OUT)/test_recall 
 	$(OUT)/test_events
 	$(OUT)/test_transfer
 	$(OUT)/test_language
+	$(OUT)/test_distill
 $(OUT)/experience: experience.cpp $(ENV) | $(OUT)
 	$(CXX) $(CXXFLAGS) $< -pthread -o $@
 $(OUT)/check_%: check_%.cpp $(CORE) $(ENV) | $(OUT)
