@@ -39,3 +39,16 @@ $(OUT)/experience: experience.cpp $(ENV) | $(OUT)
 $(OUT)/check_%: check_%.cpp $(CORE) $(ENV) | $(OUT)
 	$(CXX) $(CXXFLAGS) $< -pthread -o $@
 examples: all $(OUT)/experience $(OUT)/check_motion $(OUT)/check_stream $(OUT)/check_ahead $(OUT)/check_events $(OUT)/check_symbols
+
+# 166 is a removable decision over the existing reader. No private inputs here.
+.PHONY: evidence-check
+$(OUT)/trace: evidence/trace.cpp evidence/trace.h $(CORE) | $(OUT)
+	$(CXX) $(CXXFLAGS) $< -o $@
+$(OUT)/test_trace: evidence/test_trace.cpp evidence/trace.h $(CORE) | $(OUT)
+	$(CXX) $(CXXFLAGS) $< -o $@
+$(OUT)/forest: evidence/forest.cpp $(CORE) | $(OUT)
+	$(CXX) $(CXXFLAGS) $< -o $@
+evidence-check: $(OUT)/test_distill $(OUT)/trace $(OUT)/test_trace $(OUT)/forest
+	$(OUT)/test_distill
+	$(OUT)/test_trace
+	FOREST_EXE="$(abspath $(OUT))/forest" python3 -B -m unittest discover -s evidence -p 'test_*.py'

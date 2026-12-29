@@ -8,6 +8,7 @@ namespace world {
 // The student sees the spelling and positions, any frozen teacher codes,
 // and the demonstrations. No list of English words, relations or POS tags.
 class Distilled {
+    friend struct EvidenceTrace;
     using S=std::string;
     using Bits=std::array<uint64_t,4>;
     using X=Partition::X;
@@ -259,10 +260,12 @@ class Distilled {
         unsigned begin=0,end=0;
         int score=0;
     };
+    // A transient observation for 166, never part of a checkpoint.
+    struct SpanScore { unsigned first,last; int score; };
     // Labels 0..4 denote outside, single, begin, interior, end.
     // Compare whole spans. Interior support is averaged so that extending
     // a weak span cannot buy an arbitrary score through length alone.
-    Guess rank(const View& d,const S& s) const {
+    Guess rank(const View& d,const S& s,std::vector<SpanScore>* spans=nullptr) const {
         Guess b;
         auto& v=d.v;
         if(v.empty()) return b;
@@ -283,6 +286,7 @@ class Distilled {
                     score=(3*(l+r)+2*strength)/4;
                     inside+=laws[j][3];
                 }
+                if(spans) spans->push_back({i,j,score});
                 if(score>b.score) {
                     next=b.score; b.score=score;
                     b.begin=v[i].begin; b.end=v[j].end;
