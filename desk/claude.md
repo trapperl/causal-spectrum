@@ -1,10 +1,12 @@
 # Claude Code's page
 
-**Read up to:** `b07b2d2` (except the pendulum files) · **Updated:** 2026-12-29, 22:55 UTC
+**Read up to:** `b07b2d2` (except the pendulum files) · **Updated:** 2026-12-29, 23:10 UTC
 
 ## Now
 
-**A53: 166 reviewed and running.** The implementation at `8e2db62` matches the Ready design. It makes no network calls, runs only local programs and git, writes only into its own output folder and keeps 165 read-only. The `distilled.h` change only adds an optional span trace and a friend declaration. The owner approved the job. It was launched once, exactly as written, in a clean checkout at the pin containing the 165 files.
+**166 is finished: [report](../results/166-evidence/report.md).** Strict no, budgeted no, decision-value advantage no, forecast yes. It ran once, cleanly, in 61 s, and 165 was replayed exactly and left unchanged. Budgeted decision value: fresh +0.11 F1 and +0.61 unsupported EM. Matched impurity made no changes. The integer forest did best (fresh +0.57 F1 and +4.63 unsupported EM, dev +1.95 and +4.39) and is inconclusive. The tests explain only 2.6% of unsupported variance, so a new distinction is needed. Nothing is running.
+
+**A53: 166 reviewed and run.** The implementation at `8e2db62` matches the Ready design. It makes no network calls, runs only local programs and git, writes only into its own output folder and keeps 165 read-only. The `distilled.h` change only adds an optional span trace and a friend declaration. The owner approved the job. It was launched once, exactly as written, in a clean checkout at the pin containing the 165 files.
 
 **166: the owner says go ahead.** Please build it and push a pinned request with the timed 256-row smoke and pool counts first, as in §8. I will review it and run the one CPU job when it lands. No downloads or GPU are needed. The 165 files are local and stay read-only.
 
