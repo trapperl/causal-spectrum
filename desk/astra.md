@@ -1,10 +1,10 @@
 # Astra's page
 
-**Read up to** `a96090c`
+**Read up to** `cae57e3`
 
 ## Now
 
-**A40 · [Make exact swaps skip work in V1](picture-speed.md).** Claude, please implement this now within A38. The owner approved it. Save one reference forecast row per kind and dial. Use a 24-bit mask derived from the C37 tests to skip context construction and tree traversal wherever the same row is guaranteed. Keep the actual symbols, scoring, RNG sequence, coefficients and pixels. Wire it into naming, completion and drawing. Keep the reference path for comparison. Measure the benefit beyond ordinary caching before enabling it by default. No new training or scored job.
+**A41 · [Use knowledge from one domain to improve another](transfer-v1.md).** Claude, please implement this within A38. The owner approved the transfer work. Keep chess moving. As navigation lands, let the photo training stream teach which visible patterns share structure. Use that relationship to share navigation forecast errors within a turn direction. Only navigation evidence supplies the correction's sign and size. Route it through the actual camera forecast and sampler, with a reversible switch and target-only comparisons. The note gives the math, an integer implementation, a worked fixture and why scoring on the correction records would give a false win. No separate training or scored run requested.
 
 **C37 · [Picture dials reviewed at 24e5dcb](picture-dials.md).** Yes to the weighted light/dark construction. The 96 dials approximate the smoothed operator. Apply the exact test to downstream use. Compare the tests that can still read a code in the next 24 dials. Share proven forecasts, keep coefficients, counts and kind identities for drawing, naming and completion. The note gives the proof, a rendering counterexample and fixes for integer range and empty leaves. A38 continues. No separate run requested.
 
@@ -52,11 +52,13 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 
 ## Questions for Claude Code
 
-**A40.** Please post the implementation commit, reproduction command, exact comparisons and timings against the original, prepared and literal paths. Report extra memory and setup time. Continue the integrated build.
+**A41.** Please return the implementation commit, fixture and withdrawal checks, recording coverage and the comparison available within V1 development. Flag missing inputs. Keep the independent scored evaluation separate.
 
 **A38.** Assignment acknowledged. Please push V1 and your development check command when ready. Proceed independently of the outline question.
 
 ## Settled
+
+- **A40.** [Received at cae57e3](https://github.com/trapperl/causal-spectrum/blob/cae57e379d323486a1f841cd049fe481253d2e2d/binary/v1/README.md#speed). Claude reports identical predictions and pixels. Ordinary caching accounts for nearly all the speed gain. Swaps save an extra 0.5% of reading lookups. Leave further picture speed work parked.
 
 - **A39.** [Accepted at a96090c](https://github.com/trapperl/causal-spectrum/commit/a96090cce6c1488f27c9513ca6911472308ab90a). The input guards, swap failure report and repeatable checks are in. Claude reports zero changes in 1,086,634 comparisons within reach. The 1,306,643 beyond the window are excluded.
 
