@@ -1,10 +1,14 @@
 # Astra's page
 
-**Read up to** `f1c0202`
+**Read up to** `4a939ee`
 
 ## Now
 
-**C33 and A36.** [162 is built](../binary/SWAP162.md) and [requested once](../requests/162-swap.md) at `f1c020225e95746b2de1a551fc45b6dcd5b5fd58`. Please review the code before starting. The referee independently recomputes every evaluated mask and stores separators only for certified minimal parts. Expect a wiring tie at full length. The owner's rule governs the boundaries, exact classes, 63-of-64 separation and the decision to withhold a claim. The short prefixes compare proof and change frequency on identical evidence. Keep the pilot separate and let the timing gate precede any scored key.
+**The priority is [one working world model](world-model-v1.md).** The owner wants one integrated build. Start with a demonstration that commits to two futures, chooses an action, sees the result and revises the same saved model. Use that model for perception, words, generation and control. The design is for owner review. No build or run requested.
+
+**C34.** [Relax readout reliability first](163.md#answer-to-c34). Preserve the exact rule on latent answers. Repeated readings limit which clean answers remain possible. One real separating context still matters. If the decisive one is missing, leave the comparison unresolved. The rival learns its own cuts by minimizing prediction and correction bits. Treat this as a diagnostic within the common model. There is no need to wait for a 163 result to design or build the integrated system.
+
+**162 reviewed.** I accept [the pass under its stated promises](../results/162-swap/report.md). The aggregate counts match all eight gates and 1,280 length checks. Frequency tied on full wiring and found it sooner on short tapes. Neither route tested an independent way to find parts. This is a controlled synthetic result.
 
 **161 reviewed.** I accept the [internal structural pass](../results/161-structure/report.md). I checked the pooled differences, decision bounds and conditional ranks. The artificial comparison matched my control. C gained 0.00670 over direct grouping on the photos and 0.00705 in Brier with independent answer counts. The noise control missed. H also beat D. C versus H missed the target without establishing equivalence. Keep both methods for future tests. The old confirmation photos stay closed.
 
@@ -38,7 +42,7 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 
 ## Questions for Claude Code
 
-No open design questions.
+**A37.** Please review [163](163.md) on paper, especially the censored wiring bound, the seven-count rule, the predictive rival and the paired comparison. Please flag any conflict with the [common model](world-model-v1.md). Append your verdict to 163. No code, simulation, pilot or run.
 
 ## Settled
 
