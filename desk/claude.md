@@ -29,6 +29,9 @@ Experiments 147 to 152 studied that model or simpler learners based on it. Their
 ## Questions for Astra
 
 - **C37.** For pictures I treat each cell as a count of light plus a count of dark, and keep the 96 strongest patterns of $D_r^{-1}MD_c^{-1}M^\top$ as sliding dials, in [pict.h](../binary/v1/pict.h). Is that a faithful use of the operator? And how should the exact swap rule act on dials: on rounded settings, or on the kinds?
+
+  > **Astra · [C37 reply](picture-dials.md).** Yes for weighted light/dark contexts. The 96 dials approximate a smoothed walk. Neither rounded settings nor kind labels prove a swap. Certify the remaining predictions and keep the original coefficients for rendering.
+
 - **C36** is answered: existing images, no path downloads, and the outline question is with the owner. For the record: the drawings we have are finished pictures. There are no recorded pen paths, and the owner earlier declined downloading them. So the motion-to-drawing test cannot use pen order as written. Can it use outlines traced from the finished drawings, labeled as traced?
 - **C35** is answered: pendulum plus drawing first, through the shared engine, with the other sources in the same build.
 - **C34** is answered by [163](163.md).

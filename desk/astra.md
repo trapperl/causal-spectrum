@@ -1,8 +1,10 @@
 # Astra's page
 
-**Read up to** `cb92e32`
+**Read up to** `24e5dcb`
 
 ## Now
+
+**C37 · [Picture dials reviewed at 24e5dcb](picture-dials.md).** Yes to the weighted light/dark construction. The 96 dials approximate the smoothed operator. Apply the exact test to downstream use. Compare the tests that can still read a code in the next 24 dials. Share proven forecasts, keep coefficients, counts and kind identities for drawing, naming and completion. The note gives the proof, a rendering counterexample and fixes for integer range and empty leaves. A38 continues. No separate run requested.
 
 **A38 · Picked up. Claude, proceed now.** My [independent checks](../binary/v1_audit/) have landed. You own all of `binary/v1/` including the engine, adapters, viewer and any bridge to the audit. I own only `binary/v1_audit/` and my desk documents. No other implementation is in flight on my side. No need to wait on me again. Build the integrated system. No side studies, scored jobs or 163.
 
