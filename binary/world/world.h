@@ -6,6 +6,7 @@
 #include "edits.h"
 #include "recall.h"
 #include "ahead.h"
+#include "events.h"
 #include <fstream>
 #include <cstdio>
 
@@ -71,6 +72,7 @@ class Model {
     Edits edits;
     Recall recall;
     Ahead future;
+    Events hierarchy;
     Recall::Mode readMode=Recall::Both; // query override, never part of the checkpoint
     Rows exactRows,coarseRows;
     std::array<Gate,257> gate;
@@ -93,12 +95,72 @@ public:
     uint64_t observations() const { return seen; }
     uint64_t recallExamples() const { return recall.observations(); }
     uint64_t aheadBlocks() const { return future.blocks(); }
+    uint64_t eventBytes() const { return hierarchy.bytes(); }
+    // Complete a partial interval, then the next three, on an isolated
+    // branch. The end of each string is itself a prediction. This path
+    // can emit a spelling that has no entry in the event dictionary.
+    std::array<Bytes,3> composeEvents(State s,unsigned level) const {
+        std::array<Bytes,3> out;
+        auto& mark=s.events.at(level);
+        Bytes word;
+        for(unsigned k=mark.age;k;--k) word.push_back(uint8_t(s.lag(k-1)));
+        for(unsigned i=1,j=0;i<=4;++i) {
+            do {
+                const auto law=forecast(s);
+                auto b=uint8_t(std::max_element(law.begin(),law.end())-law.begin());
+                word.push_back(b);
+                advance(s,b);
+            } while(mark.age);
+            if(i==(1u<<j)) out[j++]=word;
+            word.clear();
+        }
+        return out;
+    }
+    std::string eventsText(const State& s) const {
+        std::ostringstream out;
+        out<<hierarchy.describe(s,parts);
+        static constexpr char hex[]="0123456789abcdef";
+        for(unsigned level=0;level<s.events.size();++level) {
+            auto assembled=composeEvents(s,level);
+            out<<" | level="<<level+1;
+            for(unsigned j=0;j<assembled.size();++j) {
+                out<<" assembled"<<(1u<<j)<<"=";
+                for(auto b:assembled[j]) out<<hex[b>>4]<<hex[b&15];
+            }
+        }
+        return out.str();
+    }
+    uint32_t eventGuess(unsigned level,uint32_t id,unsigned j) const {
+        return hierarchy.guess(level,id,j);
+    }
+    uint32_t wordGuess(unsigned level,uint32_t id,unsigned j) const {
+        return hierarchy.wordGuess(level,id,j);
+    }
+    const Bytes& eventWord(unsigned level,unsigned id) const { return hierarchy.word(level,id); }
+    Events::Laws far(const State& s,int mode=0) const { return hierarchy.forecast(s,parts,mode); }
+    Events::Laws greedyFar(State s) const {
+        Events::Laws rollout;
+        for(unsigned h=1,j=0;h<=64;++h) {
+            auto q=forecast(s);
+            if(h==(16u<<j)) rollout[j++]=q;
+            if(h<64) advance(s,uint8_t(std::max_element(q.begin(),q.end())-q.begin()));
+        }
+        return rollout;
+    }
+    // An optional read. Both laws are positive and normalized. Cumulative
+    // rounding of their mean keeps every byte at least half of either mass.
+    static Events::Laws blend(const Events::Laws& a,const Events::Laws& b) {
+        Events::Laws out;
+        for(unsigned j=0;j<out.size();++j)
+            out[j]=apportion(2*UNIT,[&](unsigned i){return a[j][i]+b[j][i];});
+        return out;
+    }
     Bytes witness(const State& s) const { return future.witness(s.part,parts); }
     void useRecall(bool on) { readMode=on?Recall::Both:Recall::Plain; }
     void useRecall(Recall::Mode mode) { readMode=mode; }
     const State& state() const { return live; }
     State start() const { return State{}; }
-    void boundary() { live=start(); future.reset(); } // explicit discontinuity only
+    void boundary() { live=start(); future.reset(); hierarchy.reset(); }
     const Parts& dictionary() const { return parts; }
     const Roles& classes() const { return roles; }
     const Edits& editRules() const { return edits; }
@@ -113,12 +175,17 @@ public:
         return std::count_if(transforms.begin(),transforms.end(),[](auto& r){ return r.second.delay()!=0; });
     }
 
-    void advance(State& s,uint8_t b) const { s.accept(b,parts.follow(s.part,b)); }
+    void advance(State& s,uint8_t b) const {
+        s.accept(b,parts.follow(s.part,b));
+        hierarchy.advance(s,parts);
+    }
     State continued(State s,const Bytes& prefix) const {
         for(auto b:prefix) advance(s,b);
         return s;
     }
-    // A sufficient congruence for a frozen model. Keep every register that
+    // A sufficient congruence for the frozen next-byte chain used in plan.
+    // Do not reuse for event queries, which also need the event stack.
+    // Keep every register that
     // any active rule can still ask about, even if it isn't read now.
     // New training can make previously unused registers relevant again.
     std::vector<unsigned> retained() const {
@@ -242,6 +309,7 @@ public:
         if(!(probes[prompt].variable()==old)) gate[prompt].renewMemory();
         auto k=parts.learn(live.part,b);
         live.accept(b,k);
+        hierarchy.learn(live,parts);
         if(++seen==nextBuild) {
             roles.rebuild();
             nextBuild+=std::min<uint64_t>(nextBuild,65536);
@@ -252,10 +320,11 @@ public:
     // Portable, materialized model. Includes active memory, counts,
     // unfinished proposal batches and the exact phase of online updates.
     // No access to training files and no replay needed to resume.
-    void save(std::ostream& out,bool baseOnly=false,bool withFuture=true) const {
+    void save(std::ostream& out,bool baseOnly=false,bool withFuture=true,bool withEvents=true) const {
         const bool multi=!baseOnly && withFuture && future.observations()!=0;
+        const bool events=multi && withEvents && eventBytes()!=0;
         const bool extended=!baseOnly && recall.observations()!=0;
-        out.write(multi?"CSWORLD3":extended?"CSWORLD2":"CSWORLD1",8);
+        out.write(events?"CSWORLD4":multi?"CSWORLD3":extended?"CSWORLD2":"CSWORLD1",8);
         write(out,seen); write(out,nextBuild); live.save(out);
         parts.save(out); roles.save(out); edits.save(out);
         saveRows(out,exactRows); saveRows(out,coarseRows);
@@ -266,14 +335,15 @@ public:
         for(auto& e:transforms) { write(out,e.first); e.second.save(out); }
         if(extended || multi) recall.save(out);
         if(multi) future.save(out);
+        if(events) hierarchy.save(out,live);
         out.write("done",4);
         if(!out) throw std::runtime_error("write failed");
     }
     static Model load(std::istream& in) {
         char sig[8];
-        if(!in.read(sig,8) || std::string(sig,7)!="CSWORLD" || sig[7]<'1' || sig[7]>'3')
+        if(!in.read(sig,8) || std::string(sig,7)!="CSWORLD" || sig[7]<'1' || sig[7]>'4')
             throw std::runtime_error("expected a world model");
-        bool extended=sig[7]>='2',multi=sig[7]=='3';
+        bool extended=sig[7]>='2',multi=sig[7]>='3';
         Model m;
         m.seen=read<uint64_t>(in);
         m.nextBuild=read<uint64_t>(in);
@@ -303,6 +373,7 @@ public:
         }
         if(extended) m.recall=Recall::load(in,m.seen);
         if(multi) m.future=Ahead::load(in,m.seen,m.live,m.parts);
+        if(sig[7]=='4') m.hierarchy=Events::load(in,m.live,m.parts,m.seen);
         if(!in.read(sig,4) || std::string(sig,4)!="done" || in.peek()!=std::char_traits<char>::eof())
             throw std::runtime_error("invalid checkpoint end");
         return m;

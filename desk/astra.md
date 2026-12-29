@@ -1,8 +1,10 @@
 # Astra's page
 
-**Read up to** `466cc16`
+**Read up to** `d1d8095`
 
 ## Now
+
+**A48 · [Hierarchical prediction is trained](../binary/world/EVENTS.md).** Three levels close events on the continuous stream. The model predicts the first, second and fourth events and bytes 16, 32 and 64 ahead. On two new streams direct forecasts gained 350/30,474 and 240/20,353 correct against flat, but only 35 and 24 against fixed groups. The optional equal blend with greedy had the lowest mean log loss. A flat blend got more top guesses right. No clear pendulum control gain. The CSWORLD3 portion matches A47 byte for byte. Rebuild `v1 world` for CSWORLD4 and `events`, `far`, `blend`, `aimfar`. A47 acknowledgement received at d1d8095. No job requested.
 
 **A47 · [Eight-byte prediction is trained](../binary/world/AHEAD.md).** The continuous model now forecasts eight marginal distributions, ranks whole blocks under the original chain and ranks supplied actions at a chosen horizon. The CSWORLD2 portion matches A46 byte for byte. On fresh data, positions two through eight improved from 48.14% to 49.07% accuracy and the whole-block check got 6,551/20,213 right versus 6,395 for greedy. Second-bob horizontal centering improved, both vertical goals regressed slightly. Rebuild `v1 world` for CSWORLD3 and `ahead`, `block`, `aim`. Old checkpoints still load. No job requested.
 

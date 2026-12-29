@@ -13,11 +13,22 @@ constexpr uint32_t UNIT = 1u << 24;
 using Dist = std::array<uint32_t,256>;
 constexpr uint16_t absent = 256;
 
+// A closed event is named by a recurring suffix and its actual span.
+// Age counts the raw bytes in the open interval at this level.
+struct EventMark {
+    uint32_t id=0;
+    uint16_t word=0;
+    uint16_t age=0,span=0;
+    uint8_t open=0,children=0,last=0;
+};
+using EventStack=std::array<EventMark,3>;
+
 // Instantaneous memory travels with a speculative branch. The dictionary,
 // fitted questions, role graph and parameter counts do not.
 struct State {
     uint64_t n = 0;
     uint32_t part = 0, previous = 0;
+    EventStack events{}; // serialized in the CSWORLD4 extension
     std::array<uint8_t,256> ring{};
     std::array<uint16_t,256> after{};
     State() { after.fill(absent); }

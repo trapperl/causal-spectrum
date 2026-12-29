@@ -78,5 +78,28 @@
       "binary/CHESS-REPAIR.md",
       "binary/BOARD.md"
     ]
+  },
+  "events": {
+    "starts": 140,
+    "seed": 74021,
+    "documents": [
+      "binary/PRACTICE-CHESS.md",
+      "binary/WORLD.md",
+      "binary/AV.md",
+      "binary/RAIL.md",
+      "binary/RANK129.md",
+      "binary/HYBRID128.md"
+    ]
+  },
+  "blend": {
+    "starts": 100,
+    "seed": 86051,
+    "documents": [
+      "results/pictures/report.md",
+      "results/play-and-tell/report.md",
+      "results/hangar-selfplay/report.md",
+      "results/145-hangar/report.md",
+      "results/spectrum/repairs.md"
+    ]
   }
 }

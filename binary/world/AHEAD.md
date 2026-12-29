@@ -75,6 +75,8 @@ Across a 1,024-byte continuation on a disposable copy, stopping after 541 bytes 
 
 ## Reproduce
 
+For the original CSWORLD3 file, run this recipe at commit `22e96b79de8e13bada3d2776fba47e7e3be8237f`. The [current build](EVENTS.md) also trains event forecasts and writes CSWORLD4.
+
 Use Linux or WSL with GCC, Make, Python 3 and a Git checkout containing the pinned commits. From the project root use a fresh working directory for the outputs. This also compiles the previous release independently to verify the new learner's original state.
 
 ~~~sh

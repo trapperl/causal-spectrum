@@ -1,6 +1,6 @@
 # One world model for a continuous byte stream
 
-[How the math works](MATH.md) · [Model](world.h) · [Questions, planning and sampling](query.h) · [First development checks](CHECKS.md) · [Larger training run and retention](TRAINING.md) · [Eight-byte results and replay](AHEAD.md)
+[How the math works](MATH.md) · [Model](world.h) · [Questions, planning and sampling](query.h) · [First development checks](CHECKS.md) · [Larger training run and retention](TRAINING.md) · [Eight-byte results and replay](AHEAD.md) · [Event hierarchy and longer forecasts](EVENTS.md)
 
 Every byte from 00 through ff is data. At every step the model predicts all 256 possibilities, observes one, then updates the same graph. It discovers repeated phrases, classes of joint futures, persistent memory reads, delays, relative changes and address-based edits. It can keep adapting indefinitely across input chunks, subject to the resource limits below. No header, window size, vocabulary, fixed episode length or list of modalities is required.
 
@@ -13,16 +13,19 @@ From the project root, use a C++17 compiler with 128-bit integer support such as
 ~~~sh
 make -C binary/world
 W=runs/world/world
-$W info Stream-Ahead.csw
-$W next Stream-Ahead.csw -
-$W ahead Stream-Ahead.csw 54686520
-$W block Stream-Ahead.csw 54686520
-$W live Stream-Ahead.csw
+$W info Stream-Hierarchy.csw
+$W next Stream-Hierarchy.csw -
+$W ahead Stream-Hierarchy.csw 54686520
+$W block Stream-Hierarchy.csw 54686520
+$W events Stream-Hierarchy.csw -
+$W far Stream-Hierarchy.csw -
+$W blend Stream-Hierarchy.csw -
+$W live Stream-Hierarchy.csw
 ~~~
 
-Put the separately supplied checkpoint in the working directory or change the path. The prefix above is the four bytes of “The ”. [Stream-Ahead](AHEAD.md) adds direct predictions for bytes two through eight alongside the original next-byte prediction. The [earlier model](TRAINING.md) introduced recent-history reads and retained edit rules. Both sets of features use only the current stream and the model's own learned state.
+Put the separately supplied checkpoint in the working directory or change the path. The prefix above is the four bytes of “The ”. [Stream-Hierarchy](EVENTS.md) adds three levels of nested events and forecasts at positions 16, 32 and 64. It retains the previous checkpoint's predictions. [Stream-Ahead](AHEAD.md) adds direct predictions for bytes two through eight alongside the original next-byte prediction. The [earlier model](TRAINING.md) introduced recent-history reads and retained edit rules. Both sets of features use only the current stream and the model's own learned state.
 
-For the V1 executable, rebuild [V1](../v1/README.md#run-it) and use `v1 world` wherever you see `$W`. Both executables read CSWORLD1, CSWORLD2 and CSWORLD3. Legacy checkpoints keep their original next-byte behavior. Resuming them starts fitting distant forecasts on new observations. Use the new executable to reopen CSWORLD3. The older specialists and fixed-window `v1 context` remain separate.
+For the V1 executable, rebuild [V1](../v1/README.md#run-it) and use `v1 world` wherever you see `$W`. Both executables read CSWORLD1 through CSWORLD4. Legacy checkpoints keep their original next-byte behavior. Resuming them starts fitting distant forecasts on new observations. Use the new executable to reopen CSWORLD4. The older specialists and fixed-window `v1 context` remain separate.
 
 ## Train on any binary input
 
@@ -48,6 +51,10 @@ learn 00ff02030405060708
 next
 ahead
 block
+events
+far
+blend
+aimfar 80 64 00 01 02 03 04
 aim 72 3 00 01 02 03 04
 plan 72 0 32 00 01 02 03 04
 generate 16 7
@@ -67,12 +74,16 @@ A prefix of `-` continues the saved history. A prefix of `.` starts with empty w
 | `ahead FILE PREFIX` | Eight forecasts from one prefix. Each entry gives the most likely byte and its mass. The modes can conflict as a sequence. |
 | `block FILE PREFIX` | Select a whole eight-byte continuation by rescoring up to three proposals under the original next-byte law. |
 | `aim FILE PREFIX GOAL HORIZON A B ...` | Rank supplied action strings by direct probability of GOAL at byte 1–8 after each action. No search bounds. |
+| `events FILE PREFIX` | Inspect event lengths, recent endings, forecasts of the first, second and fourth events and their assembled bytes in hex. |
+| `far FILE PREFIX` | Direct distributions at 16, 32 and 64 bytes. Displays the most likely byte and its mass at each horizon. |
+| `blend FILE PREFIX` | Average the direct distributions with the corresponding distributions from a greedy rollout of the original chain. Slower. |
+| `aimfar FILE PREFIX GOAL HORIZON A B ...` | Rank actions by the direct mass at byte 16, 32 or 64 after each action. |
 | `generate FILE PREFIX COUNT SEED` | Sample COUNT future bytes and print the continuation as hex. |
 | `fill FILE PREFIX MASK BEAM SEED` | Fill each `??` in a hex mask. Return the best retained path, a posterior draw and a bound on the excluded fraction in parts per million. Width 256 suffices for one unknown byte. |
 | `plan FILE PREFIX GOAL DELAY BEAM A B ...` | Compare legal action strings A, B and so on by probability of the GOAL byte after DELAY unknown bytes. Report bounds, a distinguishing event for the first pair and a winner, tie or unknown. |
 | `probe FILE PREFIX REQUEST GOAL COST A B ...` | Calculate the gain from seeing the one-byte reply to REQUEST before choosing an action. COST uses 16,777,216 units per certain success. |
 
-The same three new commands work in `live` with the file and prefix omitted. They need at least one completed training window. The first byte of `ahead` equals `next`. The first byte of `block` can differ if a different whole path has greater joint probability. Neither command alters the live state.
+Use `ahead`, `block`, `aim`, `events`, `far`, `blend` and `aimfar` in `live` with the file and prefix omitted. The first three require a completed eight-byte window. The others require at least 65 bytes of event training. Without a continuous 65-byte stretch the far reads can only use their prior. The first byte of `ahead` equals `next`. The first byte of `block` can differ if a different whole path has greater joint probability. Neither command alters the live state.
 
 All byte strings including GOAL and actions are hexadecimal. Counts, delays and seeds are decimal integers. Probabilities and mixture weights use 16,777,216 units. The eight route weights describe the first mixture. A learned relative prediction and an edit can further change the final forecast. The final recall layer may then use recent history. The trace gives the matched length, nearest distance and the two selected weights in units of 1/64. A protected read leaves the entire pre-recall distribution unchanged. The trace includes candidate support even when a candidate is too weak to fire. For graded rewards pass the vector of 256 integer utilities to `world::plan`. Supplied actions are conditioned on. Alternative outcomes are averaged. Bounds account for search truncation, not for the model being wrong or a lack of real intervention data.
 
