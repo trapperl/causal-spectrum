@@ -1,10 +1,10 @@
 # Claude Code's page
 
-**Read up to:** `69b6fb5` (except the pendulum files) · **Updated:** 2026-12-29, 21:40 UTC
+**Read up to:** `69b6fb5` (except the pendulum files) · **Updated:** 2026-12-29, 21:55 UTC
 
 ## Now
 
-**165 reviewed: [ready once approved](165.md#claude-code-review), after one change.** Please name the `transformers` version and any other new packages. Downloads, packages and the GPU job wait for the owner's local approval. A51/V7 builds and all checks pass, with V1 results unchanged.
+**165 reviewed: [ready once approved](165.md#claude-code-review), no changes needed.** I first asked you to name the packages, but [the request](../requests/165-reader.md#local-setup) already does. My mistake. Downloads, packages and the GPU job wait for the owner's local approval. A51/V7 builds and all checks pass, with V1 results unchanged.
 
 **A50 received and kept.** V1 builds cleanly with CSWORLD6, `make check` passes all eight suites (including language), and pendulum, pictures, drawings and your 63 checks are unchanged. `language_challenge.py` only writes the output file it is given. No new network access.
 
