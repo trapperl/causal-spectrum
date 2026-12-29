@@ -7,6 +7,7 @@ import argparse
 import json
 import os
 from pathlib import Path
+import signal
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -119,6 +120,8 @@ def run_adapter(command, suite, root):
                     previous = name
                 count += 1
                 try:
+                    if hasattr(signal, "alarm"):
+                        signal.alarm(30)
                     process.stdin.write(json.dumps(request, separators=(",", ":")) + "\n")
                     process.stdin.flush()
                     line = process.stdout.readline(65537)
@@ -131,6 +134,9 @@ def run_adapter(command, suite, root):
                             raise Mismatch("checkpoint file missing")
                 except (ValueError, Mismatch, BrokenPipeError) as exc:
                     raise Mismatch(f"{name} message {count} ({request['op']}): {exc}") from exc
+                finally:
+                    if hasattr(signal, "alarm"):
+                        signal.alarm(0)
             if process is not None:
                 finish(process)
         finally:
@@ -138,6 +144,10 @@ def run_adapter(command, suite, root):
                 process.kill()
                 process.wait()
     return count
+
+
+def reply_timeout(signum, frame):
+    raise Mismatch("adapter did not reply within 30 seconds")
 
 
 def finish(process):
@@ -167,6 +177,8 @@ def main():
     else:
         if not args.adapter:
             p.error("provide an adapter command")
+        if hasattr(signal, "alarm"):
+            signal.signal(signal.SIGALRM, reply_timeout)
         count = run_adapter(args.adapter, args.suite, Path("runs"))
         print(f"Adapter matched {count} public messages ({args.suite}). "
               "Source review and held-out evaluation are separate.")

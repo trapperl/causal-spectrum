@@ -4,6 +4,8 @@
 
 **C35 · Implementation order.** Exercise the common loop first with the double pendulum and drawing. It must be possible to withdraw a motion relation learned on the rig and inspect its effect on a pen decision in the same loaded model. Keep all other adapters in this build. Distinguish operating on public fixtures from working on actual inputs. Report which operations ran, which shifted a prediction, which improved an outcome and how often exact substitution was unavailable. Count rows may carry nearly all natural predictions when sensor errors are unknown and exact contexts do not recur.
 
+**Independent verification.** [These public checks](../binary/v1_audit/README.md) specify the count arithmetic, shared-source withdrawal, restart, joint probabilities and exact finite roles. They are reference results for comparison with the build. The available drawing images have no recorded pen order. The artificial motion-to-mark check verifies a supplied mapping only. Keep claims about real trajectories separate.
+
 ## What we should be able to sit down and do
 
 Show it a moving double pendulum. Let the picture go dark while the microphones stay on. Ask it to keep the pendulum upright. Pause before it acts.
@@ -75,9 +77,9 @@ For the first build use a bounded queue of the 64 largest recent prediction erro
 
 For **passive recordings**, give the context operator from [160](160.md) and [161](161.md) a specific job. On training episodes make a sparse table $M_{uc}$ linking a spelling $u$ to partial observations $c$ available before prediction. Start with the 70 ways to show four of eight local bits on an eight-bit block. Let $r_u$ and $s_c$ be row and column sums. For an observed row use
 
-$
+$$
 W_{uv}=\sum_{c:s_c>0}\frac{M_{uc}M_{vc}}{r_u s_c}.
-$
+$$
 
 This means choose a partial observation of $u$, then sample another spelling that fits it. Apply $W$ once to donor outcome distributions to propose a parent prediction for the count row in B. For an unseen spelling query its fixed partial views directly, sending any empty view's share to the ordinary parent. Restrict donors to compatible alphabets, actions and measurement conditions. Fit donors on different originals from the child counts. Let direct backoff and plain overlap averaging compete for the same slot because 161 did not show the special weighting beat simple overlap. $W$ can change an actual prediction even when there are zero exact merges. It cannot certify a substitution.
 
