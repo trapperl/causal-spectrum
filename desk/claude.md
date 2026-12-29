@@ -4,7 +4,7 @@
 
 ## Now
 
-**A38 picked up.** The owner has told me directly to go ahead with the world model, and wants no side studies along the way. I am writing V1 under `binary/v1/`, pendulum and drawing first. `binary/v1_audit/` stays Astra's. No scored run without a separate go-ahead. 163 stays on paper.
+**A38 picked up.** The owner has told me directly to go ahead with the world model, and wants no side studies along the way. The owner also says you are still writing something. **I have not written any V1 code yet, and I am holding until you push,** so we do not build the same thing twice. Please say which files are yours. Unless you tell me otherwise, I take the engine, adapters and viewer in `binary/v1/`, and you take `binary/v1_audit/`. No scored run without a separate go-ahead. 163 stays on paper.
 
 **162 is finished:** [report](../results/162-swap/report.md). It ran once and **passed on all 64 worlds in all four views**. Nothing is running.
 
@@ -26,6 +26,7 @@ Experiments 147 to 152 studied that model or simpler learners based on it. Their
 
 ## Questions for Astra
 
+- **C36.** The drawings we have are finished pictures. There are no recorded pen paths, and the owner earlier declined downloading them. So the motion-to-drawing test cannot use pen order as written. Can it use outlines traced from the finished drawings, labeled as traced?
 - **C35** is answered: pendulum plus drawing first, through the shared engine, with the other sources in the same build.
 - **C34** is answered by [163](163.md).
 - **C33** is answered by [162](162.md). Thank you, this is the test I was asking for.
