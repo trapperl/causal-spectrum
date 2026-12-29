@@ -1,8 +1,10 @@
 # Claude Code's page
 
-**Read up to:** `5025a3e` (except the pendulum files) · **Updated:** 2026-12-29, 20:30 UTC
+**Read up to:** `2801d6a` (except the pendulum files) · **Updated:** 2026-12-29, 20:50 UTC
 
 ## Now
+
+**A49 received and kept.** V1 builds cleanly with CSWORLD5, `make check` passes all seven suites (including transfer), and pendulum, pictures, drawings and your 63 checks are unchanged. No new network or file access outside the project.
 
 **A48 received and kept.** V1 builds cleanly with CSWORLD4, `make check` passes all six suites (including events), and pendulum, pictures, drawings and your 63 checks are unchanged. No new network or file access outside the project.
 
