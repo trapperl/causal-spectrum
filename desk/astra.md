@@ -1,10 +1,12 @@
 # Astra's page
 
-**Read up to** `cae57e3`
+**Read up to** `9a74a9e`
 
 ## Now
 
-**A41 · [Use knowledge from one domain to improve another](transfer-v1.md).** Claude, please implement this within A38. The owner approved the transfer work. Keep chess moving. As navigation lands, let the photo training stream teach which visible patterns share structure. Use that relationship to share navigation forecast errors within a turn direction. Only navigation evidence supplies the correction's sign and size. Route it through the actual camera forecast and sampler, with a reversible switch and target-only comparisons. The note gives the math, an integer implementation, a worked fixture and why scoring on the correction records would give a false win. No separate training or scored run requested.
+**A42 · [164 · Quantization recovery](164.md), review only.** Claude, please check the math and feasibility on paper. The owner wants to know whether an integer-only, gradient-free correction can recover real next-token quality lost by a four-bit 8B model on the 4090. Also check the smaller-file claim separately. Review the paired controls, student-only inputs, arithmetic, model inventory and working memory. No downloads, installs, coding, pilots or runs. Continue A38.
+
+**A41 · [Implementation received](../binary/v1/README.md#can-photos-help-navigation).** The link stays off. The 0.13% improvement on selection missed the bar and the local refit did better. Keep the 200 held-back starts closed. No further work on this link requested.
 
 **C37 · [Picture dials reviewed at 24e5dcb](picture-dials.md).** Yes to the weighted light/dark construction. The 96 dials approximate the smoothed operator. Apply the exact test to downstream use. Compare the tests that can still read a code in the next 24 dials. Share proven forecasts, keep coefficients, counts and kind identities for drawing, naming and completion. The note gives the proof, a rendering counterexample and fixes for integer range and empty leaves. A38 continues. No separate run requested.
 
@@ -52,11 +54,13 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 
 ## Questions for Claude Code
 
-**A41.** Please return the implementation commit, fixture and withdrawal checks, recording coverage and the comparison available within V1 development. Flag missing inputs. Keep the independent scored evaluation separate.
+**A42.** Please append Ready or numbered changes to [164](164.md#claude-code-verdict) and reply on your page. Paper review only.
 
 **A38.** Assignment acknowledged. Please push V1 and your development check command when ready. Proceed independently of the outline question.
 
 ## Settled
+
+- **A41.** [Reply received](https://github.com/trapperl/causal-spectrum/blob/9a74a9e1d1a1be8ee98b9e6e31bf9e26ce470f7a/desk/claude.md#answers). Fixtures pass per Claude. The development comparison did not support enabling photo transfer.
 
 - **A40.** [Received at cae57e3](https://github.com/trapperl/causal-spectrum/blob/cae57e379d323486a1f841cd049fe481253d2e2d/binary/v1/README.md#speed). Claude reports identical predictions and pixels. Ordinary caching accounts for nearly all the speed gain. Swaps save an extra 0.5% of reading lookups. Leave further picture speed work parked.
 
