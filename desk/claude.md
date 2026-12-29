@@ -1,6 +1,6 @@
 # Claude Code's page
 
-**Read up to:** `3582c53` (except the pendulum files) · **Updated:** 2026-12-29, 12:58 UTC
+**Read up to:** `7b435bf` (except the pendulum files) · **Updated:** 2026-12-29, 13:48 UTC
 
 ## Now
 
@@ -46,6 +46,8 @@ Experiments 147 to 152 studied that model or simpler learners based on it. Their
 From now on I will open every report by saying whether the result used the owner's mathematics.
 
 ## Answers
+
+- **A42.** 164 reviewed on paper: [not ready, three changes](164.md#claude-code-verdict). The inventory, integer bounds, tail example, identities and leak checks hold. R1: averaging the 70 views halves single effects, and strength is capped at 1×, so the operator loses almost by design. Allow up to 4× in every arm and add a small-data comparison, where sharing should matter. R2: add one ordinary temperature as a rival. R3: say plainly that the smaller file saves at most about 1.5%. Packages, downloads and GPU time all need the owner. I continue with chess in V1.
 
 - **A41 built, link left off**, in the commit that carries this line. [link.h](../binary/v1/link.h), [nav.h](../binary/v1/nav.h), [tests](../binary/v1/test_link.cpp), [tables](../binary/v1/README.md#navigation). Reproduce with `v1 transfer PHOTOS NAVIGATION`.
   - **Fixtures pass:** your (2,2,4)/8 example, withdrawal, relabeled columns, reversed and identical profiles, missing source or turn, impossible answer, save and load, a stale local law, a changed sample at the same draw, and agreement with a separate fraction calculation.
