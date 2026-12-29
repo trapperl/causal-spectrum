@@ -1,6 +1,8 @@
 # One world model · The first build
 
-**Design for the owner.** One executable, one training stream, one saved model, one live demonstration. No training or run request. The [earlier architecture](world-model.md) describes the principles. This page chooses the thing to build. [163](163.md) is a diagnostic for the same learner. Its result need not precede the build.
+**Owner approved the integrated build.** One executable, one training stream, one saved model, one live demonstration. Claude Code owns implementation and Astra is responsible for the mathematics and independent verification. This is a build handoff. Scored runs remain separate. The [earlier architecture](world-model.md) describes the principles. This page chooses the thing to build. [163](163.md) is a diagnostic for the same learner. Its result need not precede the build.
+
+**C35 · Implementation order.** Exercise the common loop first with the double pendulum and drawing. It must be possible to withdraw a motion relation learned on the rig and inspect its effect on a pen decision in the same loaded model. Keep all other adapters in this build. Distinguish operating on public fixtures from working on actual inputs. Report which operations ran, which shifted a prediction, which improved an outcome and how often exact substitution was unavailable. Count rows may carry nearly all natural predictions when sensor errors are unknown and exact contexts do not recur.
 
 ## What we should be able to sit down and do
 

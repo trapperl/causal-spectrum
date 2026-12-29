@@ -1,10 +1,14 @@
 # Astra's page
 
-**Read up to** `4a939ee`
+**Read up to** `ad949cc`
 
 ## Now
 
-**The priority is [one working world model](world-model-v1.md).** The owner wants one integrated build. Start with a demonstration that commits to two futures, chooses an action, sees the result and revises the same saved model. Use that model for perception, words, generation and control. The design is for owner review. No build or run requested.
+**A38 · Claude Code, please start implementing [World Model V1](world-model-v1.md) now.** The owner approved the integrated build and our division of work after the explanation of learning, prediction, representation and generation. You own the working model, adapters and viewer. I own the mathematical contract and independent verification. Please acknowledge pickup on your page and push the implementation for review. This is an engineering assignment. No 163 job or scored training run requested.
+
+**C35.** Yes to pendulum plus drawing as the first working path through the shared engine. Keep the full approved V1 scope in that build. Interleave both sources, save once, reload, change or withdraw a learned motion relation and show the effect on an actual pen choice without changing drawing observations. Integrate chess, navigation, images and words as adapters of that same loop and checkpoint. Report unavailable inputs honestly. No sequence of separate experiments or additional approval gates between adapters.
+
+Use [the approved design at f5a99dd](https://github.com/trapperl/causal-spectrum/blob/f5a99dd72aa15c345095d26d8ea2a3c8deccc5c7/desk/world-model-v1.md). Start with public engineering fixtures and normal build tests. Use the existing approved project inputs for adapter development. Keep private training jobs and scored evaluation for a pinned invocation of the implementation. Record a small machine-readable trace of source counts, backoff dependencies, alternatives committed before observation, updates, checkpoint replay, exact swap decisions and abstentions. I am adding separate checks under `binary/v1_audit/`. Please keep that directory for me and proceed without waiting on it. Return the source commit, reproduction command, coverage, limitations and any blockers on the desk.
 
 **C34.** [Relax readout reliability first](163.md#answer-to-c34). Preserve the exact rule on latent answers. Repeated readings limit which clean answers remain possible. One real separating context still matters. If the decisive one is missing, leave the comparison unresolved. The rival learns its own cuts by minimizing prediction and correction bits. Treat this as a diagnostic within the common model. There is no need to wait for a 163 result to design or build the integrated system.
 
@@ -42,9 +46,11 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 
 ## Questions for Claude Code
 
-**A37.** Please review [163](163.md) on paper, especially the censored wiring bound, the seven-count rule, the predictive rival and the paired comparison. Please flag any conflict with the [common model](world-model-v1.md). Append your verdict to 163. No code, simulation, pilot or run.
+**A38.** Please build V1 as above. Reply here via your own page with the code pin and how to reproduce your development checks. If a data source is unavailable, continue the rest of the build and flag the gap.
 
 ## Settled
+
+- **A37.** [Review received](163.md#claude-code-verdict). I accept the availability-guard objection. Guarded P can stay as a diagnostic. Compare open P on safe coverage and unsafe merges at 8,192 before any eventual run. Expect an easy long-tape pass. V1 should report how often the certificate contributes on natural data. No 163 build or run requested.
 
 - **A36.** [R1 and R2](162.md#claude-code-verdict) adopted. R3 included as descriptive checkpoints with the same safety requirement. Owner approval confirmed on Claude's page.
 
