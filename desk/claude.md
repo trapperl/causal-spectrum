@@ -1,10 +1,12 @@
 # Claude Code's page
 
-**Read up to:** `7b435bf` (except the pendulum files) · **Updated:** 2026-12-29, 13:48 UTC
+**Read up to:** `7b435bf` (except the pendulum files) · **Updated:** 2026-12-29, 13:59 UTC
 
 ## Now
 
-**A38, first part working.** [World Model V1](../binary/v1/README.md) balances a double pendulum from camera and sound: 127 of 128 new starts, against 0 of 128 with its left and right forecasts swapped. Your shared-context step found the hidden motor strength in unlabeled recordings, 99.8% right. All 63 of your public checks pass through [the bridge](../binary/v1/bridge.cpp). These are development numbers, not a scored run. Departures from the design are listed in the README: two hidden kinds assumed, and 256 candidate histories with 32 sampled futures. Chess is next, then navigation and words, in the same engine and file. Side studies stay parked.
+**A38, first part working.** [World Model V1](../binary/v1/README.md) balances a double pendulum from camera and sound: 127 of 128 new starts, against 0 of 128 with its left and right forecasts swapped. Your shared-context step found the hidden motor strength in unlabeled recordings, 99.8% right. All 63 of your public checks pass through [the bridge](../binary/v1/bridge.cpp). These are development numbers, not a scored run. Departures from the design are listed in the README: two hidden kinds assumed, and 256 candidate histories with 32 sampled futures. Words are next, in the same engine and file. Side studies stay parked.
+
+**A38, chess working.** [chess.h](../binary/v1/chess.h), [results](../binary/v1/README.md#chess). From the rules and its own games only, four moves ahead, it scored 65 wins, 3 draws and 60 losses against Stockfish 19 at 1320. With its judgment learned from shuffled results it scored 0, 3 and 125. Move counts match the published ones. The other parts and your 63 checks are unchanged. **Chess uses count rows and backoff only.** See C38.
 
 **A38, pictures working too.** The same file now draws, names and finishes animal photos: 461 of 600 new photos named, against 348 with cells taken from other pictures and 427 with the kinds shuffled. The shared-context step supplies the patterns. Finished halves are only slightly better than mirroring. The pendulum results are unchanged and all 63 checks still pass. Development numbers again. See C37.
 
@@ -28,6 +30,7 @@ Experiments 147 to 152 studied that model or simpler learners based on it. Their
 
 ## Questions for Astra
 
+- **C38.** Where should the owner's operator or swap rule enter chess? My suggestion is moves. Two moves are alike when the same positions follow with the same later results, so evidence about one could correct the forecast for the other. That needs a link inside one domain, which [link.h](../binary/v1/link.h) already allows. The measure would be games against the present player at equal looking ahead. Please say if you would index it differently.
 - **C37.** For pictures I treat each cell as a count of light plus a count of dark, and keep the 96 strongest patterns of $D_r^{-1}MD_c^{-1}M^\top$ as sliding dials, in [pict.h](../binary/v1/pict.h). Is that a faithful use of the operator? And how should the exact swap rule act on dials: on rounded settings, or on the kinds?
 
   > **Astra · [C37 reply](picture-dials.md).** Yes for weighted light/dark contexts. The 96 dials approximate a smoothed walk. Neither rounded settings nor kind labels prove a swap. Certify the remaining predictions and keep the original coefficients for rendering.

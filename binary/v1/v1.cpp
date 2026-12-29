@@ -1,11 +1,15 @@
 // World Model V1. One program, one checkpoint.
-//   v1 train FILE [pendulum episodes] [pictures] [navigation]
+//   v1 train FILE [pendulum episodes] [pictures] [navigation] [chess games per round]
 //   v1 watch FILE SEED > trace.json      one continuous session, for the viewer
 //   v1 check FILE [starts]               the pendulum and its controls
 //   v1 name FILE PICTURES [plain]        name and finish pictures it has not seen; plain takes no shortcuts
 //   v1 draw FILE PICTURES > art.json     drawings and finished halves, for pictures.py
 //   v1 swap FILE PICTURES                how often the exact swap rule applies to dials
 //   v1 speed FILE PICTURES               does the swap rule save work, and is every answer the same
+//   v1 chess FILE [games]                chess against random play and a scrambled version of itself
+//   v1 scramble FILE OUT                 a copy whose chess judgment learned shuffled results
+//   v1 look FILE DEPTH MOVE...           a position: its moves, what it expects, likely replies
+//   v1 serve FILE DEPTH                  answer moves on standard input, for the match script
 //   v1 ahead FILE NAVIGATION             what comes into view next, on starts not trained on
 //   v1 transfer PICTURES NAVIGATION [open]  can photos improve the next camera forecast;
 //                                        open also scores the held-back starts, once settings are fixed
@@ -13,6 +17,9 @@
 // A pictures file is one byte of name, then 32 x 32 bytes of light, repeated.
 #include <chrono>
 #include <cstdio>
+#include <iostream>
+#include <sstream>
+#include "chess.h"
 #include "nav.h"
 using namespace v1;
 
@@ -289,6 +296,92 @@ static void speed(const Memory& m, const std::vector<Pict::Page>& p) {
     }
     std::printf("\n");
 }
+static void chess(const Memory& m, int games) {
+    const Law &win = m[Chess::WIN], &played = m[Chess::PLAYED];
+    auto say = [](const char* who, const Chess::Tally& t) { std::printf("%-46s won %4d  drew %4d  lost %4d   score %.1f%%\n", who, t.win, t.draw, t.loss, 100 * t.score()); };
+    auto own = Chess::games(&win, 1, 20000, 424242, 10);  // the same games teach a true and a scrambled copy
+    Law fair = Chess::outcomes(own, 5), bad = Chess::outcomes(own, 5, true);
+    say("one move ahead, against random play", Chess::match(&win, 1, nullptr, 1, games, 1001));
+    say("two moves ahead, against one", Chess::match(&win, 2, &win, 1, games, 1002));
+    say("copy taught true results, against random play", Chess::match(&fair, 1, nullptr, 1, games, 1003));
+    say("copy taught shuffled results, same", Chess::match(&bad, 1, nullptr, 1, games, 1003));
+    say("true copy against shuffled copy", Chess::match(&fair, 1, &bad, 1, games, 1004));
+    // Replies in games never trained on.
+    auto fresh = Chess::games(&win, 1, 2000, 515151, 10);
+    const Rules& r = Rules::get();
+    std::vector<std::array<double,4>> t(fresh.size());
+    parallel(int(fresh.size()), [&](int e) {
+        Board p = r.start();
+        for (size_t k = 0; k < fresh[e].moves.size(); ++k) {
+            if (fresh[e].chosen[k]) {
+                auto q = Chess::expect(played, p, k ? fresh[e].moves[k-1] : -1);
+                size_t at = 0;
+                while (q[at].second != fresh[e].moves[k]) ++at;
+                t[e][0] += 1; t[e][1] += at == 0; t[e][2] += at < 3; t[e][3] += 1.0 / q.size();
+            }
+            p = r.play(p, fresh[e].moves[k]);
+        }
+    });
+    std::array<double,4> a{};
+    for (auto& q : t) for (int j = 0; j < 4; ++j) a[j] += q[j];
+    std::printf("reply forecast on new games: first guess right %.1f%%, in the first three %.1f%%, a blind guess %.1f%% (%.0f moves)\n", 100*a[1]/a[0], 100*a[2]/a[0], 100*a[3]/a[0], a[0]);
+}
+static void look(const Memory& m, int depth, const std::vector<std::string>& moves) {
+    const Rules& r = Rules::get();
+    Board p = r.start();
+    std::vector<std::pair<int,Board>> l;
+    for (auto& s : moves) {
+        r.moves(p, l);
+        auto at = std::find_if(l.begin(), l.end(), [&](auto& q) { return Rules::text(q.first) == s; });
+        if (at == l.end()) throw std::runtime_error("not a legal move here: " + s);
+        p = at->second;
+    }
+    Chess::Player me;
+    me.win = &m[Chess::WIN];
+    me.depth = depth;
+    Rng g(p.key);
+    auto t = me.think(p, g, true);
+    if (t.empty()) { std::printf("the game is over\n"); return; }
+    auto show = [&](const Chess::Player::Thought& q) {
+        std::printf("  %-6s expected result %+.3f, line", Rules::text(q.move).c_str(), q.value / double(UNIT));
+        for (int k : q.line) std::printf(" %s", Rules::text(k).c_str());
+        std::printf("\n");
+    };
+    std::printf("%s to move, %zu legal moves, %lld boards read\n", p.turn > 0 ? "White" : "Black", t.size(), me.looked);
+    for (size_t i = 0; i < std::min<size_t>(3, t.size()); ++i) show(t[i]);
+    Board q = r.play(p, t[0].move);
+    std::printf("likely replies to %s:", Rules::text(t[0].move).c_str());
+    auto e = Chess::expect(m[Chess::PLAYED], q, t[0].move);
+    for (size_t i = 0; i < std::min<size_t>(3, e.size()); ++i) std::printf(" %s %.0f%%", Rules::text(e[i].second).c_str(), 100.0 * e[i].first / UNIT);
+    std::printf("\n");
+}
+// One line in: every move so far. One line out: move, value, runner-up, its value, expected line.
+static void serve(const Memory& m, int depth) {
+    const Rules& r = Rules::get();
+    std::string s;
+    while (std::getline(std::cin, s) && s != "Q") {
+        std::istringstream in(s);
+        Board p = r.start();
+        std::vector<uint64_t> past;
+        std::vector<std::pair<int,Board>> l;
+        for (int k; in >> k;) {
+            r.moves(p, l);
+            auto at = std::find_if(l.begin(), l.end(), [&](auto& q) { return q.first == k; });
+            if (at == l.end()) throw std::runtime_error("illegal move in request");
+            past.push_back(p.key);
+            p = at->second;
+        }
+        Chess::Player me;
+        me.win = &m[Chess::WIN];
+        me.depth = depth;
+        for (auto k : past) if (std::count(past.begin(), past.end(), k) >= 2) me.seen.push_back(k);
+        Rng g(p.key);
+        auto t = me.think(p, g);
+        std::cout << t[0].move << ' ' << t[0].value << ' ' << (t.size() > 1 ? t[1].move : 0) << ' ' << (t.size() > 1 ? t[1].value : 0);
+        for (int k : t[0].line) std::cout << ' ' << k;
+        std::cout << std::endl;
+    }
+}
 static void ahead(const Memory& m, const std::string& nav) {
     auto s = Nav::open(nav);
     auto pool = Nav::pools(s, 41);
@@ -446,6 +539,7 @@ int main(int c, char** v) try {
             m.add(Nav::returns(s, pool, 7));
             m.facts["navigation starts"] = std::count_if(pool.begin(), pool.end(), [](int q) { return q < 2; });
         }
+        if (c > 6) Chess::teach(m, std::atoi(v[6]), 7);
         m.save(v[2]);
         for (auto& l : m.laws) if (l.name.compare(0, 5, "dial ")) std::printf("%-22s %6zu rows, %lld observations, %lld tests tried, %lld kept\n",
                                            l.name.c_str(), l.nodes.size(), l.seen, l.tried, l.kept);
@@ -456,10 +550,19 @@ int main(int c, char** v) try {
     else if (op == "draw" && c > 3) draw(Memory::load(v[2]), Pict::open(v[3]));
     else if (op == "swap" && c > 3) swap(Memory::load(v[2]), Pict::open(v[3]));
     else if (op == "speed" && c > 3) speed(Memory::load(v[2]), Pict::open(v[3]));
+    else if (op == "chess") chess(Memory::load(v[2]), c > 3 ? std::atoi(v[3]) : 400);
+    else if (op == "scramble" && c > 3) {
+        Memory m = Memory::load(v[2]);
+        auto own = Chess::games(&m[Chess::WIN], 1, 40000, 424242, 10);
+        m[Chess::WIN] = Chess::outcomes(own, 5, true);
+        m.save(v[3]);
+    }
+    else if (op == "look" && c > 3) look(Memory::load(v[2]), std::atoi(v[3]), std::vector<std::string>(v + 4, v + c));
+    else if (op == "serve" && c > 3) serve(Memory::load(v[2]), std::atoi(v[3]));
     else if (op == "ahead" && c > 3) ahead(Memory::load(v[2]), v[3]);
     else if (op == "transfer" && c > 3) transfer(v[2], v[3], c > 4 && std::string(v[4]) == "open");
     else if (op == "broken" && c > 3) broken(v[2], v[3]);
-    else { std::fprintf(stderr, "v1 train|watch|check|name|draw|swap|speed|ahead|transfer|broken FILE ...\n"); return 2; }
+    else { std::fprintf(stderr, "v1 train|watch|check|name|draw|swap|speed|chess|scramble|look|serve|ahead|transfer|broken FILE ...\n"); return 2; }
 } catch (const std::exception& e) {
     std::fprintf(stderr, "%s\n", e.what());
     return 1;

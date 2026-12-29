@@ -2,7 +2,7 @@
 
 **Work in progress.** [Design](../../desk/world-model-v1.md) · [Independent checks](../v1_audit/README.md)
 
-One program, one learned kind of rule and one saved file. The pendulum, pictures and a first navigation forecast are working. Chess and words come next, in the same engine and file.
+One program, one learned kind of rule and one saved file. The pendulum, pictures, a first navigation forecast and chess are working. Words come next, in the same engine and file.
 
 ## The pendulum
 
@@ -69,6 +69,30 @@ It learned from 650 starts of experiments 144 and 145. All follow nearly the sam
 
 The photos carry a trace of real structure, since shuffling them removes the gain. But the gain misses the 0.5% bar set in advance and loses to plain practice by a wide margin. These numbers come from the starts used to choose settings. The 200 held-back starts were not opened.
 
+## Chess
+
+Only the rules are supplied, plus a list of things to measure on a board, such as how many rooks each side has. Nothing says what a rook is worth. The model learned from 280,000 games of its own, 120,000 of them random, in about 50 seconds. It forecasts who will go on to win, and which move will be played. It chooses by looking ahead and reading its own forecast.
+
+**Against Stockfish 19 limited to 1320 on its own scale, its weakest rating setting,** 128 games from 64 openings with both colors, 50 ms a move for Stockfish:
+
+| Player | Won | Drew | Lost |
+|---|---:|---:|---:|
+| Model, four moves ahead, about 22 ms a move | 65 | 3 | 60 |
+| Model, three moves ahead, about 7 ms | 47 | 4 | 77 |
+| Four ahead, judgment learned from shuffled results | 0 | 3 | 125 |
+
+So the learned judgment does the work, not the looking ahead alone. A move here is one side's turn, and captures are followed further. Stockfish is only an opponent. None of its moves reached training. Sixteen games ran at once, which can cost Stockfish some thinking time. These are development games, not a rating.
+
+| Other checks, 1,000 games each | Score |
+|---|---:|
+| One move ahead, against random play | 99.8% |
+| Two moves ahead, against one | 86.1% |
+| Copy taught true results against copy taught shuffled results | 88.9% |
+
+On new games of its own, its first guess at the move played is right 27.9% of the time and one of its first three 50.2%, against 9.8% for a blind guess.
+
+**Credit:** chess uses this engine's count rows and backoff. It does not use the shared-context operator or the exact swap rule yet, so it is not evidence for either. The board is shown from the mover's side, a symmetry that is supplied. Many quiet moves get the same forecast, and it then picks among them at random.
+
 ## Where the owner's mathematics does the work
 
 - **Discovering what a picture is made of.** Each photo is a row of counts, so much light and so much dark in each cell. The [shared-context operator](../../docs/context.md) finds the patterns that carry over from picture to picture. The strongest 96, found approximately, become dials. A related, regularized split then sorts the photos into 192 kinds, about 64 per name.
@@ -120,6 +144,13 @@ runs/v1/v1 train runs/v1/model.v1 60000 PHOTOS
 runs/v1/v1 name runs/v1/model.v1 NEW-PHOTOS
 runs/v1/v1 swap runs/v1/model.v1 NEW-PHOTOS
 runs/v1/v1 speed runs/v1/model.v1 NEW-PHOTOS
+# with chess, 40,000 games a round, after the navigation file
+runs/v1/v1 train runs/v1/model.v1 60000 PHOTOS NAVIGATION 40000
+runs/v1/v1 chess runs/v1/model.v1 1000
+runs/v1/v1 look runs/v1/model.v1 4 e2e4 e7e5 g1f3
+runs/v1/v1 scramble runs/v1/model.v1 runs/v1/scrambled.v1
+node binary/chess_stockfish.js runs/v1/v1 runs/v1/model.v1 4 STOCKFISH elo:1320 0 64
+g++ -std=c++17 -O2 -fsanitize=address,undefined binary/v1/test_chess.cpp -o runs/v1/test_chess -pthread && runs/v1/test_chess
 # with navigation: pack the private 144 and 145 trials first
 python3 binary/v1/nav_export.py NAVIGATION 144-FOLDER 145-FOLDER
 runs/v1/v1 train runs/v1/model.v1 60000 PHOTOS NAVIGATION
