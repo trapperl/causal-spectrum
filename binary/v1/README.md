@@ -42,11 +42,25 @@ Photos, drawings and the trained file stay off GitHub.
 ## Where the owner's mathematics does the work
 
 - **Discovering what a picture is made of.** Each photo is a row of counts, so much light and so much dark in each cell. The [shared-context operator](../../docs/context.md) finds the patterns that carry over from picture to picture. The strongest 96, found approximately, become dials. A related, regularized split then sorts the photos into 192 kinds, about 64 per name.
-- **The exact swap rule on dials.** Two settings of a dial are interchangeable for forecasting when every later law that can still read the dial answers all its questions the same way for both. `v1 swap` applies this test. On average the 49 settings of a dial fall into 4 groups. Comparing neighboring development photos, 47,628 of 51,156 differing settings (93.1%) are proven interchangeable. With random continuations, none of 1,086,634 later forecasts that can still read the dial changed. A deliberately broken rule is caught. Much of this is because the later laws ask few questions about earlier dials. It covers the model's own forecasts of later dials only, not light in the drawing, and it is not used to speed anything up yet.
+- **The exact swap rule on dials.** Two settings of a dial are interchangeable for forecasting when every later law that can still read the dial answers all its questions the same way for both. `v1 swap` applies this test. On average the 49 settings of a dial fall into 4 groups. Comparing neighboring development photos, 47,628 of 51,156 differing settings (93.1%) are proven interchangeable. With random continuations, none of 1,086,634 later forecasts that can still read the dial changed. A deliberately broken rule is caught. Much of this is because the later laws ask few questions about earlier dials. It covers the model's own forecasts of later dials only, not light in the drawing. It now also lets reading, finishing and drawing skip work, see [Speed](#speed).
 
 - **Discovering the hidden motor strength.** Two recordings are alike when the same situations lead to the same outcomes in both. One pass of the [shared-context operator](../../docs/context.md), with what ordinary forecasts already explain subtracted, sorts 60,000 unlabeled practice episodes into two kinds. **99.8% match the real motor setting.** On a smaller early version, repeated guess-and-refit from random starts stayed at chance, about 50%, while the operator reached 88%.
 - **Evidence counts and backoff.** Every forecast is $(n+8b)/(N+8)$ down a path of learned tests.
 - **The exact swap rule** is implemented and passes the independent checks. It has not been applied to the pendulum yet, so it earns no credit there.
+
+## Speed
+
+When no earlier dial could change a forecast, the saved row is read directly. Everything stays identical: 600 development photos read and finished, and 600 drawings, compared with the original path down to each row, cost, random number and pixel. Median milliseconds on one thread, seven alternating passes:
+
+| Per picture | Original | Prepared | Literal | Swap rule |
+|---|---:|---:|---:|---:|
+| Read | 0.970 | 0.425 | 0.093 | 0.092 |
+| Finish a half | 6.084 | 3.382 | 1.573 | 1.555 |
+| Draw | 0.013 | 0.014 | 0.013 | 0.013 |
+
+Prepared saves known costs in advance. Literal also skips a lookup when nothing the law reads has moved. A cold run over all 600 photos fell from about 283 to 120 ms.
+
+**Most of the gain is not the swap rule's.** 92.7% of forecasts come from laws that never look back at an earlier dial. Another 1.0% look back and find nothing moved. The swap rule adds 0.5%, and 5.8% are still looked up. Its time is within a few percent of Literal. It is on by default because it is exact and no slower. It costs 1 ms to set up, 186 KB of tables and 113 KB of saved costs.
 
 ## Departures and overlap with known methods
 
@@ -75,6 +89,7 @@ runs/v1/v1 check runs/v1/model.v1 128
 runs/v1/v1 train runs/v1/model.v1 60000 PHOTOS
 runs/v1/v1 name runs/v1/model.v1 NEW-PHOTOS
 runs/v1/v1 swap runs/v1/model.v1 NEW-PHOTOS
+runs/v1/v1 speed runs/v1/model.v1 NEW-PHOTOS
 runs/v1/v1 broken PHOTOS NEW-PHOTOS
 runs/v1/v1 draw runs/v1/model.v1 NEW-PHOTOS > runs/v1/art.json
 python3 binary/v1/pictures.py runs/v1/art.json runs/v1/pictures.html

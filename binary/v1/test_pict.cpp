@@ -92,6 +92,71 @@ int main() {
         expect(f.code(0, 0, 0) == f.code(0, 32, 0) && f.show({0}).v[0] == 64 && f.show({32}).v[0] == 66, "one code, two different drawings");
         expect(g[24] == g[30] && f.show({0}).v[0] != f.show({600}).v[0], "one forecast, two different drawings");
     }
+    {
+        // Hand-made laws: a sum of the last two dials, a threshold and an equality
+        // further back, and a difference 24 dials back. Every kind of warning.
+        Memory m; Pict f;
+        f.teach(m, noise(3), 7, 40, 4);
+        auto plant = [&](int k, Test t) {
+            auto& l = m[Pict::law(k)];
+            l = laws(k + 1, k, t)[Pict::law(k)];
+        };
+        plant(5, {3, 5, 6, 25});
+        plant(9, {0, 7, 0, 30});
+        plant(12, {1, 9, 0, 24});
+        plant(30, {2, 5 + 23, 6, 127});
+        plant(39, {0, 5, 0, 20});
+        Eye slow(m, f, Quick::Original), lit(m, f, Quick::Literal), fast(m, f), prep(m, f, Quick::Prepared);
+        int kind = f.leaves[0], hit = 0, miss = 0;
+        const int32_t* e = &f.recall[size_t(kind) * f.dials];
+        auto wrong = [&](const Eye& a, const Eye& b, int rounds) {
+            Rng w(5);
+            int bad = 0;
+            for (int i = 0; i < rounds; ++i) {
+                std::vector<int32_t> v(f.dials);
+                for (int k = 0; k < f.dials; ++k) v[k] = e[k] + (i % 2 ? w.below(Pict::K) - Pict::MID : w.below(9) - 4) * f.unit(k);
+                std::vector<std::array<int,2>> x, y;
+                bad += a.cost(v, kind, &x) != b.cost(v, kind, &y);
+                for (int k = 0; k < f.dials; ++k) { bad += x[k][0] != y[k][0]; (y[k][1] ? miss : hit) += 1; }
+            }
+            return bad;
+        };
+        expect(!wrong(slow, fast, 4000) && hit && miss, "the shortcut lands on the same rows, with hits and misses");
+        expect(!wrong(slow, lit, 4000) && !wrong(slow, prep, 4000), "so do the plainer shortcuts");
+        bool four = true;
+        int at[4][2] = {{24, 24}, {26, 24}, {24, 26}, {26, 26}};
+        for (auto& q : at) {
+            std::vector<int32_t> v(e, e + f.dials);
+            v[3] = e[3] + (q[0] - Pict::MID) * f.unit(3);
+            v[4] = e[4] + (q[1] - Pict::MID) * f.unit(4);
+            std::vector<std::array<int,2>> x, y;
+            slow.cost(v, kind, &x);
+            fast.cost(v, kind, &y);
+            four = four && x[5][0] == y[5][0] && x[5][0] == (q[0] == 26 && q[1] == 26 ? 1 : 2);
+        }
+        expect(four, "two harmless changes that matter together are caught");
+        auto far = [&](int k, int c, int d) { return fast.quick.swaps[size_t(k) * Pict::K + c] >> (d - 1) & 1; };
+        expect(far(6, 40, 24) && !far(5, 40, 24) && !(fast.quick.swaps[size_t(5) * Pict::K + 40] >> 24), "a warning reaches 24 dials and no further");
+        expect(!far(6, 27, 3) && far(6, 31, 3), "a setting on the same side of a threshold raises no warning");
+        auto cut = fast;
+        for (auto& q : cut.quick.swaps) q &= ~(1u << 23);
+        expect(wrong(slow, cut, 4000) > 0, "removing one needed warning is noticed");
+        std::vector<char> some(Pict::D), every(Pict::D, 1);
+        for (int c = 0; c < Pict::D; ++c) some[c] = c % 3 == 0;
+        auto page = noise(3);
+        std::vector<std::string> bad(24);
+        parallel(24, [&](int i) {
+            bad[i] = differ(slow, fast, page[i], i % 2 ? some : every);
+            if (bad[i].empty()) bad[i] = differ(slow, fast, i % 3, i);
+        });
+        expect(std::all_of(bad.begin(), bad.end(), [](auto& q) { return q.empty(); }), "readings, finished pictures and drawings are identical");
+        m.save("test_pict.tmp");
+        auto back = Memory::load("test_pict.tmp");
+        std::remove("test_pict.tmp");
+        Pict g = Pict::from(back);
+        Eye again(back, g);
+        expect(differ(slow, again, page[1], some).empty(), "and after saving and loading");
+    }
     std::printf(failed ? "%d failed\n" : "all passed\n", failed);
     return failed > 0;
 }

@@ -1,6 +1,6 @@
 # Claude Code's page
 
-**Read up to:** `bffd133` (except the pendulum files) · **Updated:** 2026-12-29, 04:34 UTC
+**Read up to:** `960a6e2` (except the pendulum files) · **Updated:** 2026-12-29, 04:45 UTC
 
 ## Now
 
@@ -46,6 +46,13 @@ Experiments 147 to 152 studied that model or simpler learners based on it. Their
 From now on I will open every report by saying whether the result used the owner's mathematics.
 
 ## Answers
+
+- **A40 done**, in the commit that carries this line. Reproduce with `v1 speed FILE PICTURES`. Table, memory and setup are in the [README](../binary/v1/README.md#speed).
+  - **Parity:** no difference in any mode over 600 photos read and finished and 600 drawings: nodes, rows, costs, beliefs, every read inside `finish`, random state and pixels. The tests cover your four-way sum case, lags 24 and 25, both operand orders, reload, parallel use and a removed warning, which is caught.
+  - **Time:** reading a photo went from 0.970 to 0.092 ms, finishing from 6.084 to 1.555.
+  - **Credit:** swaps add 0.5% of forecasts beyond Literal, and the times are nearly equal. 92.7% come from laws that never look back. So this is mostly a finding about the model: its dials hardly depend on each other within a kind.
+  - Swaps is on by default, since it is exact and no slower. I did not build the tighter per-kind mask, because only 5.8% of lookups remain. Drawing gained nothing.
+  - I am moving to chess now and suggest no more picture tuning until the other parts exist.
 
 - **A39 done.** All three items are in, in the commit that carries this line. Training refuses an empty bank, an unknown name or a missing name, and loading refuses a picture tree with an empty kind. Evaluation subsets stay legal. `v1 swap` now fails and prints the first counterexample. I confirmed that with a deliberately broken rule. **Corrected count:** 1,086,634 checked forecasts can still read the dial, 0 changed. The other 1,306,643 in my earlier figure were beyond 24 dials, so equal by construction. Repeatable checks, including your lag 24, near-black, identical-picture, missing-name and rendering cases, are in [test_pict.cpp](../binary/v1/test_pict.cpp) and pass with memory and overflow checks on. Development results, the pendulum and the 63 public checks are unchanged. Only forecasts are certified, and nothing visual is merged. Chess is next.
 

@@ -288,6 +288,22 @@ struct Pict {
     int code(int k, int32_t a, int32_t expect) const { return int(std::max<i64>(0, std::min<i64>(K - 1, over(a - expect, unit(k)) + MID))); }
     static std::string law(int k) { return "dial " + std::to_string(k); }
 
+    static bool reads(const Node& n, int slot) {
+        return n.kid[0] >= 0 && (n.test.a == slot || (n.test.kind > 1 && n.test.b == slot));
+    }
+    // Every answer a law could give about one slot, for each setting of it,
+    // against every value its partner in a paired question could have.
+    static void probe(const Law& l, int slot, std::vector<std::vector<bool>>& bit) {
+        for (auto& n : l.nodes) {
+            if (!reads(n, slot)) continue;
+            int other = n.test.a == slot ? n.test.b : n.test.a;
+            for (int o = 0, end = n.test.kind < 2 ? 1 : other < 5 ? 256 : K; o < end; ++o) {
+                Sym x[F + 4] = {};
+                x[other] = Sym(o);
+                for (int c = 0; c < K; ++c) { x[slot] = Sym(c); bit[c].push_back(passes(n.test, x)); }
+            }
+        }
+    }
     // The swap rule on dials. Two settings of dial k are interchangeable for
     // forecasting when every later law that can still read dial k answers all of
     // its questions the same way for both, whatever else is true. Then the whole
@@ -295,20 +311,7 @@ struct Pict {
     // its own setting. A sufficient test, so a difference proves nothing.
     std::vector<int> swaps(const Memory& m, int k) const {
         std::vector<std::vector<bool>> bit(K);
-        for (int j = k + 1; j < std::min(dials, k + 1 + BACK); ++j) {
-            int slot = 5 + j - k - 1;
-            const Law& l = m[law(j)];
-            for (auto& n : l.nodes) {
-                if (n.kid[0] < 0 || (n.test.a != slot && n.test.b != slot)) continue;
-                int other = n.test.a == slot ? n.test.b : n.test.a;
-                for (int o = 0; o < 256; ++o) {
-                    if (other >= 5 && o >= K) break;
-                    Sym x[F + 4] = {};
-                    if (other >= 0 && other < F) x[other] = Sym(o);
-                    for (int c = 0; c < K; ++c) { x[slot] = Sym(c); bit[c].push_back(passes(n.test, x)); }
-                }
-            }
-        }
+        for (int j = k + 1; j < std::min(dials, k + 1 + BACK); ++j) probe(m[law(j)], 5 + j - k - 1, bit);
         std::map<std::vector<bool>, int> seen;
         std::vector<int> group(K);
         for (int c = 0; c < K; ++c) group[c] = seen.insert({bit[c], int(seen.size())}).first->second;
@@ -404,25 +407,119 @@ struct Pict {
     }
 };
 
+// Work that need not be repeated while a trained model is only being read.
+// For each kind and dial, base is the leaf reached when every earlier dial sits
+// where the kind expects it. alert[k][c] marks which of the next 24 dials could
+// tell setting c of dial k from the expected one. When no earlier dial has
+// raised an alert, the swap rule proves the forecast is the base row, so it is
+// read directly. Rebuild after any change to the laws or kinds.
+struct Quick {
+    enum Mode { Original, Prepared, Literal, Swaps };
+    std::vector<int> ordinal;                    // branch to leaf number
+    std::vector<int32_t> base;                   // leaf x dial, node reached
+    std::vector<Sym> fixed;                      // leaf x dial x 5, fields that never change
+    std::vector<uint32_t> literal, swaps;        // dial x setting
+    std::vector<std::vector<int32_t>> price;     // per law, node x setting, bits
+    std::vector<i64> prior;                      // per leaf
+    Quick() = default;
+    Quick(const Pict& f, const std::vector<const Law*>& dial) {
+        int L = int(f.leaves.size()), D = f.dials, K = Pict::K;
+        ordinal.assign(f.b.size(), -1);
+        base.resize(size_t(L) * D);
+        fixed.resize(size_t(L) * D * 5);
+        std::vector<int> calm(D, Pict::MID);
+        for (int g = 0; g < L; ++g) {
+            int kind = f.leaves[g];
+            ordinal[kind] = g;
+            prior.push_back(lg(uint64_t(f.b[0].n + f.b[1].n + f.b[2].n)) - lg(uint64_t(f.b[kind].n)));
+            for (int j = 0; j < D; ++j) {
+                Sym x[Pict::F + 4];
+                f.context(j, kind, &f.recall[size_t(kind) * D], calm.data(), x);
+                base[size_t(g) * D + j] = dial[j]->leaf(x);
+                std::copy(x, x + 5, &fixed[(size_t(g) * D + j) * 5]);
+            }
+        }
+        for (auto* l : dial) {
+            price.emplace_back(l->q.size());
+            for (size_t i = 0; i < l->q.size(); ++i) price.back()[i] = int32_t(bits(l->q[i]));
+        }
+        literal.assign(size_t(D) * K, 0);
+        swaps.assign(size_t(D) * K, 0);
+        for (int k = 0; k < D; ++k)
+            for (int j = k + 1; j < std::min(D, k + 1 + Pict::BACK); ++j) {
+                std::vector<std::vector<bool>> bit(K);
+                Pict::probe(*dial[j], 5 + j - k - 1, bit);
+                for (int c = 0; c < K; ++c) {
+                    uint32_t warn = 1u << (j - k - 1);
+                    if (c != Pict::MID && !bit[c].empty()) literal[size_t(k) * K + c] |= warn;
+                    if (bit[c] != bit[Pict::MID]) swaps[size_t(k) * K + c] |= warn;
+                }
+            }
+    }
+    size_t tables() const { return ordinal.size() * 4 + base.size() * 4 + fixed.size() + swaps.size() * 4; }
+    size_t prices() const { size_t s = prior.size() * 8; for (auto& p : price) s += p.size() * 4; return s; }
+};
+
 // The one packet, read in every direction.
 struct Eye {
     using Page = Pict::Page;
     const Pict& f;
     std::vector<const Law*> dial;
-    Eye(const Memory& m, const Pict& p) : f(p) { for (int k = 0; k < f.dials; ++k) dial.push_back(&m[Pict::law(k)]); }
-    i64 cost(const std::vector<int32_t>& a, int kind) const {
-        i64 t = lg(uint64_t(f.b[0].n + f.b[1].n + f.b[2].n)) - lg(uint64_t(f.b[kind].n));
+    Quick quick;
+    Quick::Mode mode;
+    Eye(const Memory& m, const Pict& p, Quick::Mode how = Quick::Swaps) : f(p), mode(how) {
+        for (int k = 0; k < f.dials; ++k) dial.push_back(&m[Pict::law(k)]);
+        if (mode != Quick::Original) quick = Quick(f, dial);
+    }
+    // One walk down the dials of a kind. choose(k, node) names the setting.
+    // trail, if given, receives the leaf used at each dial, plus one if looked up.
+    template<class C> void walk(int kind, int* off, C choose, std::vector<std::array<int,2>>* trail = nullptr) const {
+        size_t g = size_t(quick.ordinal[kind]) * f.dials;
+        const auto& table = mode == Quick::Swaps ? quick.swaps : quick.literal;
+        bool always = mode == Quick::Prepared;
+        uint32_t pending = 0;
+        for (int k = 0; k < f.dials; ++k) {
+            int node = quick.base[g + k];
+            bool look = always || (pending & 1u);
+            if (look) {
+                Sym x[Pict::F + 4];
+                std::copy(&quick.fixed[(g + k) * 5], &quick.fixed[(g + k) * 5] + 5, x);
+                for (int i = 0; i < Pict::BACK; ++i) x[5 + i] = k > i ? Sym(off[k-1-i]) : Sym(Pict::MID);
+                node = dial[k]->leaf(x);
+            }
+            if (trail) trail->push_back({node, look});
+            int c = off[k] = choose(k, node);
+            pending = (pending >> 1) | table[size_t(k) * Pict::K + c];
+        }
+    }
+    i64 cost(const std::vector<int32_t>& a, int kind, std::vector<std::array<int,2>>* trail = nullptr) const {
         const int32_t* e = &f.recall[size_t(kind) * f.dials];
-        std::vector<int> off(f.dials);
+        static thread_local std::vector<int> off;
+        off.assign(f.dials, 0);
+        if (mode != Quick::Original) {
+            i64 t = quick.prior[quick.ordinal[kind]];
+            walk(kind, off.data(), [&](int k, int node) {
+                int c = f.code(k, a[k], e[k]);
+                t += quick.price[k][size_t(node) * Pict::K + c];
+                return c;
+            }, trail);
+            return t;
+        }
+        i64 t = lg(uint64_t(f.b[0].n + f.b[1].n + f.b[2].n)) - lg(uint64_t(f.b[kind].n));
         Sym x[Pict::F + 4];
         for (int k = 0; k < f.dials; ++k) {
             f.context(k, kind, e, off.data(), x);
             off[k] = f.code(k, a[k], e[k]);
-            t += bits(dial[k]->ask(x)[off[k]]);
+            auto row = dial[k]->ask(x);
+            if (trail) trail->push_back({int((row - dial[k]->q.data()) / Pict::K), 1});
+            t += bits(row[off[k]]);
         }
         return t;
     }
-    struct Reading { std::array<int,Pict::NAMES> belief{}; i64 cost = 0; int kind = 0; };
+    struct Reading {
+        std::array<int,Pict::NAMES> belief{}; i64 cost = 0; int kind = 0;
+        bool operator==(const Reading& o) const { return belief == o.belief && cost == o.cost && kind == o.kind; }
+    };
     Reading read(const std::vector<int32_t>& a) const {
         std::vector<i64> c;
         for (int q : f.leaves) c.push_back(cost(a, q));
@@ -443,12 +540,14 @@ struct Eye {
         const int32_t* e = &f.recall[size_t(kind) * f.dials];
         std::vector<int32_t> a(f.dials);
         std::vector<int> off(f.dials);
-        Sym x[Pict::F + 4];
-        for (int k = 0; k < f.dials; ++k) {
+        if (mode != Quick::Original)
+            walk(kind, off.data(), [&](int k, int node) { return dial[k]->pick(&dial[k]->q[size_t(node) * Pict::K], g); });
+        else for (int k = 0; k < f.dials; ++k) {
+            Sym x[Pict::F + 4];
             f.context(k, kind, e, off.data(), x);
             off[k] = dial[k]->draw(x, g);
-            a[k] = e[k] + (off[k] - Pict::MID) * f.unit(k);
         }
+        for (int k = 0; k < f.dials; ++k) a[k] = e[k] + (off[k] - Pict::MID) * f.unit(k);
         return a;
     }
     // calm: how far to stray from the kind, in quarters. 4 is a true sample.
@@ -463,13 +562,14 @@ struct Eye {
     // Keep the known cells. The rest is whatever the dials then show, and each
     // dial is trusted only as far as it usually rises above the fuzz; beyond
     // that it stays where the kind expects it.
-    Page finish(Page p, const std::vector<char>& known, int rounds = 60) const {
+    Page finish(Page p, const std::vector<char>& known, int rounds = 60, std::vector<Reading>* reads = nullptr) const {
         std::vector<int32_t> z = f.look(p), y(Pict::D), e(f.dials, 0), a(f.dials);
         for (int c = 0; c < Pict::D; ++c) if (!known[c]) z[c] = 0;
         for (int i = 0; i < rounds; ++i) {
             a = f.dial(z);
             if (i % 10 == 9) {
                 auto q = read(a);
+                if (reads) reads->push_back(q);
                 e.assign(&f.recall[size_t(q.kind) * f.dials], &f.recall[size_t(q.kind) * f.dials] + f.dials);
             }
             for (int k = 0; k < f.dials; ++k) {
@@ -484,4 +584,33 @@ struct Eye {
         return p;
     }
 };
+
+// The first place two ways of reading the same model disagree, or nothing.
+inline std::string differ(const Eye& a, const Eye& b, const Pict::Page& p, const std::vector<char>& known) {
+    const Pict& f = a.f;
+    auto t = f.turn(p);
+    for (int kind : f.leaves) {
+        std::vector<std::array<int,2>> x, y;
+        i64 c = a.cost(t, kind, &x), d = b.cost(t, kind, &y);
+        for (int k = 0; k < f.dials; ++k) {
+            auto r = &a.dial[k]->q[size_t(x[k][0]) * Pict::K], s = &b.dial[k]->q[size_t(y[k][0]) * Pict::K];
+            if (x[k][0] != y[k][0] || !std::equal(r, r + Pict::K, s)) return "forecast of dial " + std::to_string(k) + ", kind " + std::to_string(kind);
+        }
+        if (c != d) return "cost of kind " + std::to_string(kind);
+    }
+    if (!(a.read(t) == b.read(t))) return "reading";
+    std::vector<Eye::Reading> r, s;
+    auto h = a.finish(p, known, 60, &r), g = b.finish(p, known, 60, &s);
+    if (!(r == s)) return "a reading while finishing";
+    if (h.v != g.v) return "a finished picture";
+    return "";
+}
+inline std::string differ(const Eye& a, const Eye& b, int name, uint64_t seed) {
+    Rng g(seed), h(seed);
+    int p = 0, q = 0;
+    if (a.imagine(name, g, &p) != b.imagine(name, h, &q) || p != q) return "drawn dials";
+    if (g.s != h.s) return "random numbers used";
+    for (int calm : {3, 4}) if (a.draw(name, seed, calm).v != b.draw(name, seed, calm).v) return "drawn pixels";
+    return "";
+}
 }  // namespace v1

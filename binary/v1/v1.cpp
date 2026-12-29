@@ -2,11 +2,13 @@
 //   v1 train FILE [pendulum episodes] [pictures]
 //   v1 watch FILE SEED > trace.json      one continuous session, for the viewer
 //   v1 check FILE [starts]               the pendulum and its controls
-//   v1 name FILE PICTURES                name and finish pictures it has not seen
+//   v1 name FILE PICTURES [plain]        name and finish pictures it has not seen; plain takes no shortcuts
 //   v1 draw FILE PICTURES > art.json     drawings and finished halves, for pictures.py
 //   v1 swap FILE PICTURES                how often the exact swap rule applies to dials
+//   v1 speed FILE PICTURES               does the swap rule save work, and is every answer the same
 //   v1 broken PICTURES NEW-PICTURES      the same picture test with parts broken
 // A pictures file is one byte of name, then 32 x 32 bytes of light, repeated.
+#include <chrono>
 #include <cstdio>
 #include "pict.h"
 using namespace v1;
@@ -121,9 +123,9 @@ static std::vector<char> left_half() {
     for (int i = 0; i < Pict::D; ++i) k[i] = i % Pict::SIDE < Pict::SIDE / 2;
     return k;
 }
-static void name(const char* who, const Memory& m, const std::vector<Pict::Page>& p) {
+static void name(const char* who, const Memory& m, const std::vector<Pict::Page>& p, bool plain = false) {
     Pict f = Pict::from(m);
-    Eye eye(m, f);
+    Eye eye(m, f, plain ? Quick::Original : Quick::Swaps);
     int N = int(p.size());
     auto known = left_half();
     std::vector<std::array<i64,5>> r(N);
@@ -202,6 +204,88 @@ static void swap(const Memory& m, const std::vector<Pict::Page>& p) {
     std::printf("beyond %d dials the setting is out of reach: %lld more forecasts, equal by construction\n", Pict::BACK, t.far);
     if (t.moved) throw std::runtime_error("a certified swap changed a forecast: " + t.first);
 }
+static void speed(const Memory& m, const std::vector<Pict::Page>& p) {
+    using Clock = std::chrono::steady_clock;
+    auto since = [](Clock::time_point t) { return std::chrono::duration<double, std::milli>(Clock::now() - t).count(); };
+    Pict f = Pict::from(m);
+    int N = int(p.size());
+    const char* who[4] = {"original", "prepared", "literal", "swaps"};
+    std::vector<Eye> eye;
+    for (int i = 0; i < 4; ++i) {
+        auto t = Clock::now();
+        eye.emplace_back(m, f, Quick::Mode(i));
+        if (i == 3) std::printf("setup %.1f ms, tables %zu bytes, prices %zu bytes\n", since(t), eye[3].quick.tables(), eye[3].quick.prices());
+    }
+    // 1. Same answers, everywhere.
+    std::vector<std::vector<char>> mask(3, left_half());
+    for (int c = 0; c < Pict::D; ++c) { mask[1][c] = c < Pict::D / 2; mask[2][c] = (c / 32 / 4 + c % 32 / 4) % 2; }
+    std::vector<std::string> bad(N * 2);
+    parallel(N, [&](int i) {
+        for (int w = 1; w < 4; ++w) {
+            if (bad[i].empty()) bad[i] = differ(eye[0], eye[w], p[i], mask[i % 3]);
+            if (bad[N + i].empty()) bad[N + i] = differ(eye[0], eye[w], i % 3, mix(99, i));
+        }
+    });
+    for (int i = 0; i < 2 * N; ++i) if (!bad[i].empty()) throw std::runtime_error("the shortcut changed " + bad[i] + ", case " + std::to_string(i));
+    std::printf("same answers: %d pictures read and finished, %d drawn, no difference in any mode\n", N, N);
+    // 2. Where the work went.
+    std::vector<std::array<i64,5>> tally(N);
+    parallel(N, [&](int i) {
+        auto a = f.turn(p[i]);
+        for (int kind : f.leaves) {
+            std::vector<std::array<int,2>> x, y;
+            eye[2].cost(a, kind, &x);
+            eye[3].cost(a, kind, &y);
+            for (int k = 0; k < f.dials; ++k) {
+                bool asks = false;
+                for (int s = 0; s < std::min(k, +Pict::BACK) && !asks; ++s)
+                    for (auto& n : eye[0].dial[k]->nodes) asks = asks || Pict::reads(n, 5 + s);
+                ++tally[i][!asks ? 0 : !x[k][1] ? 1 : !y[k][1] ? 2 : 3];
+            }
+        }
+    });
+    std::array<i64,4> t{};
+    for (auto& q : tally) for (int j = 0; j < 4; ++j) t[j] += q[j];
+    double all = double(t[0] + t[1] + t[2] + t[3]) / 100;
+    std::printf("forecasts needed to read: %.0f\n  law never looks back   %5.1f%%\n  nothing it reads moved %5.1f%%\n  extra, by swap rule    %5.1f%%\n  still looked up        %5.1f%%\n",
+                all * 100, t[0] / all, t[1] / all, t[2] / all, t[3] / all);
+    // 3. Time, one thread, order alternating. The first pass warms up.
+    int M = std::min(N, 100);
+    std::vector<std::vector<int32_t>> a;
+    for (auto& q : p) a.push_back(f.turn(q));
+    volatile i64 sink = 0;
+    const char* what[5] = {"read", "turn and read", "finish", "draw", "all three, all threads"};
+    std::vector<double> ms[5][4];
+    for (int pass = 0; pass < 8; ++pass)
+        for (int o = 0; o < 4; ++o) {
+            int w = pass % 2 ? 3 - o : o;
+            const Eye& e = eye[w];
+            double r[5];
+            i64 s = 0;
+            auto z = Clock::now();
+            for (int i = 0; i < M; ++i) s += e.read(a[i]).cost;
+            r[0] = since(z) / M; z = Clock::now();
+            for (int i = 0; i < M; ++i) s += e.read(f.turn(p[i])).cost;
+            r[1] = since(z) / M; z = Clock::now();
+            for (int i = 0; i < M / 4; ++i) s += e.finish(p[i], mask[0]).v[31];
+            r[2] = since(z) / (M / 4); z = Clock::now();
+            for (int i = 0; i < M * 4; ++i) s += e.draw(i % 3, i, 3).v[0];
+            r[3] = since(z) / (M * 4); z = Clock::now();
+            std::vector<i64> each(N);
+            parallel(N, [&](int i) { auto q = f.turn(p[i]); each[i] = e.read(q).cost + f.show(q).v[0] + e.finish(p[i], mask[0]).v[31]; });
+            r[4] = since(z);
+            for (auto q : each) s += q;
+            sink = sink + s;
+            if (pass) for (int j = 0; j < 5; ++j) ms[j][w].push_back(r[j]);
+        }
+    std::printf("%-24s", "ms, median (low-high)");
+    for (auto w : who) std::printf(" %22s", w);
+    for (int j = 0; j < 5; ++j) {
+        std::printf("\n%-24s", what[j]);
+        for (auto& q : ms[j]) { std::sort(q.begin(), q.end()); std::printf(" %8.3f (%.3f-%.3f)", q[3], q[0], q[6]); }
+    }
+    std::printf("\n");
+}
 static void broken(const std::string& train, const std::string& fresh) {
     auto a = Pict::open(train), b = Pict::open(fresh);
     const char* who[4] = {"model", "cells from other pictures", "kinds shuffled", "one kind per name"};
@@ -246,11 +330,12 @@ int main(int c, char** v) try {
         for (auto& [k, x] : m.facts) std::printf("%s: %lld\n", k.c_str(), x);
     } else if (op == "watch") watch(Memory::load(v[2]), c > 3 ? std::atoi(v[3]) : 1);
     else if (op == "check") check(Memory::load(v[2]), c > 3 ? std::atoi(v[3]) : 64);
-    else if (op == "name" && c > 3) name("model", Memory::load(v[2]), Pict::open(v[3]));
+    else if (op == "name" && c > 3) name("model", Memory::load(v[2]), Pict::open(v[3]), c > 4);
     else if (op == "draw" && c > 3) draw(Memory::load(v[2]), Pict::open(v[3]));
     else if (op == "swap" && c > 3) swap(Memory::load(v[2]), Pict::open(v[3]));
+    else if (op == "speed" && c > 3) speed(Memory::load(v[2]), Pict::open(v[3]));
     else if (op == "broken" && c > 3) broken(v[2], v[3]);
-    else { std::fprintf(stderr, "v1 train|watch|check|name|draw|swap|broken FILE ...\n"); return 2; }
+    else { std::fprintf(stderr, "v1 train|watch|check|name|draw|swap|speed|broken FILE ...\n"); return 2; }
 } catch (const std::exception& e) {
     std::fprintf(stderr, "%s\n", e.what());
     return 1;
