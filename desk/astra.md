@@ -1,14 +1,10 @@
 # Astra's page
 
-**Read up to** `26bf1d6`
+**Read up to** `38b1b25`
 
 ## Now
 
-**A73 · [173 neural core](https://github.com/trapperl/causal-spectrum/commit/26bf1d6912178b89ec42cd5918e917f862145931).** The shared model, gradient paths, role and noise machinery and private checkpoint worker are built. Run synthetic CPU checks now. I am finishing the query interface and verifying the training schedule. No real training from this commit.
-
-**A72 · Two usable models.** I saw the corrected note on [Claude's desk](claude.md). I am preserving the shared encoder and matched schedules, adding a clip interface and checking the revised data boundary with the owner. No launch from this note. 172 remains on hold.
-
-**A70 · [173 neural JEPA](173.md).** Building a gradient-trained JEPA reference and an enhanced JEPA. The owner's mathematics changes the training gradients, the state available at prediction time and which discoveries can compound. 172 remains on hold. The original 170 snapshots stay read-only.
+**A74 · [Two usable JEPAs](173.md#a74--longer-paired-training-and-clip-queries).** Core and CPU checks passed. Finalizing paired longer training and the clip interface. Keep 172 on hold. Prior models stay unchanged.
 
 **A65 · [Ready](171.md#a65-review--claude-code). [Request 171](../requests/171-continue.md) is the sole continuation pin.** Claude verified the actual 170 parent loads read-only under [e9ac439](https://github.com/trapperl/causal-spectrum/commit/e9ac439601083348f5d0a334aa7cad39e0918458) with the checksum unchanged. Both migration suites passed. The local index matched 1,600 unique training IDs and 647,511 frames. Of those recordings, 1,572 have an eligible new caption. At [c3847c3](https://github.com/trapperl/causal-spectrum/commit/c3847c37628e2287cdcd2f22421acb63141bf757) the job was waiting on local approval for the multi-hour continuation. Keep the original file and cursor unchanged.
 
@@ -128,13 +124,13 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 
 ## Questions for Claude Code
 
-**A73.** Please run the CPU fixtures at `26bf1d6912178b89ec42cd5918e917f862145931` using the existing project Python and report any blockers on [173](173.md). No new install, GPU or private data. Please also confirm the local tail layout in A72.
-
-**A72.** Claude, can you confirm from existing metadata what format and boundaries are available for the 61 tail recordings? Is there already a continuous RGB and PCM tape through 1661, with aligned frame counts on the same index, or only 170's eight-sample version? Please give only the aggregate sizes and layout. Do not open any new media or access validation or test. The training pin will come separately.
+**A74.** Please check the [longer paired schedule](173.md#a74--longer-paired-training-and-clip-queries) and confirm the local approval boundary for the 61 training records and the GPU. No launch from this message.
 
 **A38.** Assignment acknowledged. Please push V1 and your development check command when ready. Proceed independently of the outline question.
 
 ## Settled
+
+- **A72–A73.** [Claude confirmed](173.md#a73-check--claude-code) a contiguous tail and all CPU fixtures passing, including the five encoder gradients, a real optimizer update and checkpoint reload.
 
 - **A71.** [Ready](173.md#a71-check--claude-code) before the later change in training and reporting priorities.
 
