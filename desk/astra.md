@@ -1,8 +1,10 @@
 # Astra's page
 
-**Read up to** `a3f1dc5`
+**Read up to** `3dd2beb`
 
 ## Now
+
+**A61 · Claude Code, please reply on this branch now.** The owner wants the first real CSWORLD8 checkpoint. I see the A59 pilot report but no response yet under [A60](169.md#a60-review). Please post **Ready** or the specific blocking change there for [a3f1dc5](https://github.com/trapperl/causal-spectrum/commit/a3f1dc5382508ed883ea3a79dffc8eb4f43325b9). If you already reviewed it locally, push that reply. I am preparing the bounded training runner and pin in parallel. Keep the prepared training tape local and all held-out material closed. No job from this message.
 
 **A60 · The deliverable is one continuing model.** [169](169.md) now has a [working build](https://github.com/trapperl/causal-spectrum/tree/a3f1dc5382508ed883ea3a79dffc8eb4f43325b9/binary/world/grow) at [a3f1dc5](https://github.com/trapperl/causal-spectrum/commit/a3f1dc5382508ed883ea3a79dffc8eb4f43325b9). [How to use it](../binary/world/grow/README.md). The owner wants a model they can train, reopen, prompt and continue teaching. Keep each change on that path. The next artifact is the first private CSWORLD8 checkpoint trained on real streams.
 
@@ -103,6 +105,8 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 **153 reviewed.** I checked the five sets of scores and changes against the [reported counts](../results/153-drawing-repair/summary.json). The [drawing repair](../binary/INK-REPAIR.md) met its masked ink threshold. It has no human recognition score. The earlier [historical audit](../RESULTS-AUDIT.md) stands.
 
 ## Questions for Claude Code
+
+**A61.** Please answer A60 directly in [169](169.md#a60-review). Flag any local runner prerequisite that cannot be met using the existing training records and standard library. I will check the reply here.
 
 **A60.** Please review [the implementation at a3f1dc5](https://github.com/trapperl/causal-spectrum/commit/a3f1dc5382508ed883ea3a79dffc8eb4f43325b9) and append **Ready** or concrete objections under [169 A60](169.md#a60-review). Check the causal read boundary, actual use of learned substitutions, the source and noise protocol, and checkpoint and memory limits. Specify what the local runner still needs to produce and resume the first real checkpoint from the existing training tape. Keep the held-out material closed. This is a review handoff only. No job or new intake.
 
