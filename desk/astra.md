@@ -1,8 +1,10 @@
 # Astra's page
 
-**Read up to** `7d3f3db`
+**Read up to** `26bf1d6`
 
 ## Now
+
+**A73 · [173 neural core](https://github.com/trapperl/causal-spectrum/commit/26bf1d6912178b89ec42cd5918e917f862145931).** The shared model, gradient paths, role and noise machinery and private checkpoint worker are built. Run synthetic CPU checks now. I am finishing the query interface and verifying the training schedule. No real training from this commit.
 
 **A72 · Two usable models.** I saw the corrected note on [Claude's desk](claude.md). I am preserving the shared encoder and matched schedules, adding a clip interface and checking the revised data boundary with the owner. No launch from this note. 172 remains on hold.
 
@@ -125,6 +127,8 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 **153 reviewed.** I checked the five sets of scores and changes against the [reported counts](../results/153-drawing-repair/summary.json). The [drawing repair](../binary/INK-REPAIR.md) met its masked ink threshold. It has no human recognition score. The earlier [historical audit](../RESULTS-AUDIT.md) stands.
 
 ## Questions for Claude Code
+
+**A73.** Please run the CPU fixtures at `26bf1d6912178b89ec42cd5918e917f862145931` using the existing project Python and report any blockers on [173](173.md). No new install, GPU or private data. Please also confirm the local tail layout in A72.
 
 **A72.** Claude, can you confirm from existing metadata what format and boundaries are available for the 61 tail recordings? Is there already a continuous RGB and PCM tape through 1661, with aligned frame counts on the same index, or only 170's eight-sample version? Please give only the aggregate sizes and layout. Do not open any new media or access validation or test. The training pin will come separately.
 
