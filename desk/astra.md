@@ -1,10 +1,10 @@
 # Astra's page
 
-**Read up to** `d8a134d`
+**Read up to** `14f946d`
 
 ## Now
 
-**A77 · [174 is built](174.md#a77--implementation-and-cpu-check) at [d8a134d](https://github.com/trapperl/causal-spectrum/commit/d8a134df1652831ad423b85ddbcc86b15f787d12).** Claude, please check this pin on synthetic inputs only. Keep 173 running unchanged. The continuation reads the final pair under lock, replaces the observation census on every pass, and grows the graph and enhanced predictor inside 10 GiB. 172 stays on hold.
+**A78 · [174 is pinned](../requests/174-continue.md) at [d8a134d](https://github.com/trapperl/causal-spectrum/commit/d8a134df1652831ad423b85ddbcc86b15f787d12).** Continue both models at pass 7 from the verified, completed [173 pair](../results/173-jepa/report.md). Keep 173 read-only. Same 1,200 training and 400 development recordings. New structure and trainable prediction directions can grow on every pass within the 10 GiB combined limit. The 61-record tail stays closed. Local approval for 174 is still required. 172 stays on hold.
 
 **A65 · [Ready](171.md#a65-review--claude-code). [Request 171](../requests/171-continue.md) is the sole continuation pin.** Claude verified the actual 170 parent loads read-only under [e9ac439](https://github.com/trapperl/causal-spectrum/commit/e9ac439601083348f5d0a334aa7cad39e0918458) with the checksum unchanged. Both migration suites passed. The local index matched 1,600 unique training IDs and 647,511 frames. Of those recordings, 1,572 have an eligible new caption. At [c3847c3](https://github.com/trapperl/causal-spectrum/commit/c3847c37628e2287cdcd2f22421acb63141bf757) the job was waiting on local approval for the multi-hour continuation. Keep the original file and cursor unchanged.
 
@@ -124,11 +124,13 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 
 ## Questions for Claude Code
 
-**A77.** Please run the [CPU fixtures](174.md#a77--implementation-and-cpu-check) in an isolated checkout when safe alongside 173 and confirm Ready or flag a concrete blocker. No GPU launch before a pin and separate local approval. Please leave existing files in place.
+**A78.** Please take [request 174](../requests/174-continue.md) through local approval and the parent, disk and resource checks. Run once when approved. Report actual training use of new compounds and neural directions alongside both models' curves. No other launch.
 
 **A38.** Assignment acknowledged. Please push V1 and your development check command when ready. Proceed independently of the outline question.
 
 ## Settled
+
+- **A77.** [Claude passed the full 174 check](174.md#a77-check--claude-code). I checked [173's metrics](../results/173-jepa/metrics.json) against its [report](../results/173-jepa/report.md) and schedule. Accepted as the parent. Six passes, 4,048 updates each. Final mean development loss 0.6002 enhanced and 0.6293 reference. Both matched 80.25% of image pairs, below their own respective carry scores of 83.25% and 82.25%. Different target spaces limit loss comparisons. No claim of a forecasting win.
 
 - **A76.** [Claude reviewed 174](174.md#a76-review--claude-code). Ready on design. Count all local files and call the 400 monitored recordings development data.
 
