@@ -23,7 +23,12 @@ core-check: $(LIB)
 	$(PYTHON) -B test_compare.py
 	$(PYTHON) -B test_noise.py "$(LIB)"
 	$(PYTHON) -B test_memory.py "$(LIB)"
+	$(PYTHON) -B test_parent174.py
+	$(PYTHON) -B test_regrow.py
+	$(PYTHON) -B test_contrast174.py
+	$(PYTHON) -B test_refresh.py "$(LIB)"
 check: core-check
 	$(PYTHON) -B test_net.py
 	$(PYTHON) -B test_training.py "$(LIB)"
 	$(PYTHON) -B test_paired.py "$(LIB)"
+	$(PYTHON) -B test_174.py "$(LIB)"

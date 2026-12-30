@@ -6,6 +6,14 @@ Both models take the same two seconds of images and audio and predict image, sou
 
 **Reference** uses a shared audiovisual GRU, convolutional sensor encoders and multiplicative gates. AdamW trains the online encoder and predictor. An exponential moving average supplies the stop-gradient targets. **Enhanced** starts from the same parameters and adds the shared-context loss, learned response classes and predictive memory. It sees the same windows. The optimizer states, target encoders and learned memory survive together in each saved generation.
 
+## Continue and query 174
+
+[174](../../../desk/174.md) keeps both 173 models and resumes from the **completed** pass count. Use [continue174.py](continue174.py) only with the reviewed 174 request. It requires the separate, inactive 173 parent and original compiled noise library. The guard verifies the parent again before every child commit. A 174 pause keeps the partial source census and error tensors with both networks. Never pass a 174 checkpoint to the original paired trainer.
+
+Each new pass samples the training prefix again. [Refresh](refresh.py) replaces the previous source census. [Discovery](regrow.py) tests blocks built from the probes and surviving roles on two disjoint training panels. A supported distinction that separates prediction errors can earn a [trainable predictor vector](growing.py). New vectors contribute zero at insertion. Backpropagation trains them on subsequent windows. Contradicted identities lose their vectors and optimizer moments. The 400 monitoring recordings are development data.
+
+For either generation use the query below from the 174 checkout. Point `RUN` at the selected paired directory and `NOISE` at the original 173 library. It restores the correct network including any learned expansion.
+
 ## Ask a model about a clip
 
 Run locally in the pinned checkout. Use the existing project Python. Set `RUN` to the verified paired output directory, `NOISE` to the same compiled `noise.so`, and `DENSE`, `INDEX`, `CAPTIONS` to the same training sources as the job. Keep those values private. Set `CLIP` to a local file with images and sound readable by the installed FFmpeg, or a folder containing `clip.rgb` and `clip.pcm`. Use a fresh private output folder under `runs/`.

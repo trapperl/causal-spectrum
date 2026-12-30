@@ -113,7 +113,7 @@ class _Writer:
 
 class Guard:
     def __init__(self, out, pin, existing_bytes, digest, *, continuation=False,
-                 gpu=False, inputs=()):
+                 gpu=False, inputs=(), preserve=None):
         check(_verified and _verified[0] == pin)
         _, self.begin, self.start_utc = _verified
         self.mark = self.begin
@@ -123,6 +123,8 @@ class Guard:
         self.gpu = bool(gpu)
         self.identity = dict(pin=pin, tape=digest, gpu=self.gpu)
         self.inputs = {Path(file) for file in inputs}
+        self.preserve = dict(preserve or {})
+        self.inputs.update(self.preserve)
         self.peaks = dict(host_bytes=0, gpu_bytes=0, driver_bytes=0, combined_bytes=0,
                           driver_samples=0)
         self.cursor = {}
@@ -208,6 +210,10 @@ class Guard:
     def _slot(self, generation):
         return self.out / f'model-{generation:06d}.pt'
 
+    def _check_preserved(self):
+        for path, digest in self.preserve.items():
+            check(self.out not in path.absolute().parents and _digest(path) == digest)
+
     def __enter__(self):
         check(self.status == 'new' and not self.out.is_symlink() and
               not any(p.is_symlink() for p in self.out.parents) and '..' not in self.out.parts)
@@ -219,6 +225,7 @@ class Guard:
         self.old_alarm = signal.signal(signal.SIGALRM, signal.SIG_DFL)
         try:
             self._arm()
+            self._check_preserved()
             if not self.resume:
                 self.out.mkdir(mode=0o700, exist_ok=False)
             else:
@@ -296,6 +303,7 @@ class Guard:
             result = reader(f)
         check(result is not None and result is not False)
         del result
+        self._check_preserved()
         self.check()
         self._record(status, generation, digest, cursor)
         old = self.path

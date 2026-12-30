@@ -80,6 +80,16 @@ class Arm:
     def tensors(self, batch):
         return tuple(torch.as_tensor(v, device=self.device) for v in batch)
 
+    def correct(self, pred, past, h, mode, available=None):
+        """A continuation can attach trained readouts to supported roles."""
+        return pred
+
+    def record_error(self, pred, target, have):
+        """173 does not need a pass-local residual sample."""
+
+    def new_memory(self, state):
+        return memory.Memory(self.library)
+
     @torch.no_grad()
     def calibrate(self, tape):
         """Copy only the measuring instrument. The EMA keeps learning."""
@@ -123,8 +133,11 @@ class Arm:
                             enabled=x.device.type == 'cuda'):
             pred, aux = self.model(x, s, t, horizon, m, return_aux=True)
         have = t.ne(0).any(1)
+        pred = self.correct(pred, past, h, 'full', have)
         with torch.no_grad():
             target = self.model.target.packets(y, a, t)
+            if collect and self.enhanced:
+                self.record_error(pred, target, have)
         base = self.model.loss(pred, target, have, aux)
         total = base
         if self.enhanced:
@@ -193,9 +206,10 @@ class Arm:
             # Fixed contrast and attenuation with rounding to the input grids.
             x = (x*32).round()/128
             s = (s*8192).round()/32768
-        _, ev = self.evidence(x, s, t, h, mode, False)
+        past, ev = self.evidence(x, s, t, h, mode, False)
         m = objective.memory_tensor(ev, x.device, len(x))
         pred = self.model(x, s, t, horizon, m)
+        pred = self.correct(pred, past, h, mode)
         depth = ev[0]['depth'] if ev else np.zeros(len(x), np.int64)
         return array(pred), np.stack((depth, depth), 1)
 
@@ -251,7 +265,7 @@ class Arm:
             self.anchor = copy.deepcopy(self.model.target).eval().requires_grad_(False)
             self.anchor.load_state_dict(state['anchor'], strict=True)
             self.probes = memory.Probes.restore(state['probes'])
-            self.graph = memory.Memory(self.library)
+            self.graph = self.new_memory(state)
             self.graph.load_state_dict(state['graph'])
             if ((not self.paired and self.graph.end*PER_GROUP != self.step*8) or
                     (self.paired and not WARM <= self.graph.end <= COUNT)):

@@ -21,13 +21,14 @@ PHASES = ('train_reference', 'train_enhanced', 'score_reference', 'score_enhance
 END = (TRAIN, TRAIN, COUNT, COUNT)
 BEGIN = (0, 0, TRAIN, TRAIN)
 FORMAT = 'CSNEURAL173-1'
+GROWING_FORMAT = 'CSNEURAL174-1'
 check = guard.check
 
 
-def load(stream):
+def load(stream, formats=(FORMAT,)):
     # Only project-owned private files after verification against the cursor.
     obj = torch.load(stream, map_location='cpu', weights_only=True)
-    check(obj['format'] == FORMAT and obj['seed'] == SEED and
+    check(obj['format'] in formats and obj['seed'] == SEED and
           len(obj['arms']) == len(obj['tallies']) == 2)
     return obj
 

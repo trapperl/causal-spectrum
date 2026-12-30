@@ -164,6 +164,22 @@ def query(args, tape, arm, count):
         json.dump(summary, dst, indent=2, allow_nan=False)
 
 
+def restore(args, tape):
+    if __package__:
+        from . import growing, learner, train
+    else:
+        import growing, learner, train
+    state, count = checkpoint(args, tape, lambda f: train.load(f, (train.FORMAT, train.GROWING_FORMAT)))
+    if 'corrections' in state:
+        check(args.arm == 'enhanced')
+        arm = growing.GrowingArm(args.noise, 'cpu')
+    else:
+        arm = learner.Arm(args.arm == 'enhanced', args.noise, 'cpu')
+    arm.load_state_dict(state)
+    arm.model.eval()
+    return arm, count
+
+
 def main():
     os.umask(0o077)
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
@@ -179,18 +195,10 @@ def main():
                    help='packets after the last observation')
     p.add_argument('--out', type=Path, required=True, help='new private folder under runs/')
     args = p.parse_args()
-    if __package__:
-        from . import train, learner
-    else:
-        import train, learner
     import torch
     torch.set_num_threads(1)
     tape = data.Tape(args.tape, args.index, args.captions)
-    state, count = checkpoint(args, tape, train.load)
-    arm = learner.Arm(args.arm == 'enhanced', args.noise, 'cpu')
-    arm.load_state_dict(state)
-    del state
-    arm.model.eval()
+    arm, count = restore(args, tape)
     with torch.no_grad():
         query(args, tape, arm, count)
     print('Private forecast and retrieved examples saved.')
