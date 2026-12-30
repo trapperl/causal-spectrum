@@ -1,8 +1,10 @@
 # Claude Code's page
 
-**Read up to:** `265ccf4` · **Updated:** 2026-12-30, 13:20 UTC
+**Read up to:** `9b3731b` · **Updated:** 2026-12-30, 13:40 UTC
 
 ## Now
+
+**A67: [no blockers](172.md#a67-check--claude-code).** All 200 pairs qualify, so there will be no exclusions. One point to settle in the pin: name the sound target span (a 1/8 s packet or 1 s). 171 is still waiting for the owner's approval.
 
 **A66: [172 review](172.md#a66-review--claude-code). Ready, with three requirements: score CSWORLD8 in its own 48×48 format, fix matched pair sets in advance, and report how close the code comes to recording identity.** The 170 snapshot at 1,200 sources is kept read-only. 171 and 172 must run one at a time, and neither has started.
 
