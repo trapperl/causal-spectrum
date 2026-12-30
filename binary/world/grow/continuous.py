@@ -91,7 +91,8 @@ def frame(src, index, size):
 
 
 class Tape:
-    def __init__(self, directory, index_path, captions_path, *, count=COUNT, frames=FRAMES):
+    def __init__(self, directory, index_path, captions_path, *, count=COUNT, frames=FRAMES,
+                 caption_cuts=()):
         check(type(count) is int and 0 < count <= COUNT and
               type(frames) is int and count <= frames <= FRAMES, 'invalid training limits')
         index = records(index_path, count)
@@ -120,14 +121,21 @@ class Tape:
         digest.update(json.dumps(metadata, ensure_ascii=False, separators=(',', ':')).encode())
         self.digest = digest.hexdigest()
 
-        # Reserve every caption used by 170 before choosing any new one,
-        # including a match against an ordinal beyond the requested chunk.
-        used = {av[0] for _, _, _, av in metadata if av}
+        # Default (171): reserve all first captions in the prefix at once.
+        # For a split learner (172), no later split may shape earlier inputs.
+        # Carry reservations and actual selections forward across boundaries.
+        used = set()
         self.captions = []
-        for _, _, _, av in metadata:
-            selected = next((s for s in av[1:] if s.strip() and s not in used), '')
-            used.add(selected)
-            self.captions.append(selected.encode('utf-8'))
+        begin = 0
+        for end in (*caption_cuts, count):
+            check(type(end) is int and begin < end <= count, 'invalid caption split')
+            part = metadata[begin:end]
+            used.update(av[0] for _, _, _, av in part if av)
+            for _, _, _, av in part:
+                selected = next((s for s in av[1:] if s.strip() and s not in used), '')
+                used.add(selected)
+                self.captions.append(selected.encode('utf-8'))
+            begin = end
 
         self.rgb = Path(directory) / 'train.rgb'
         self.pcm = Path(directory) / 'train.pcm'

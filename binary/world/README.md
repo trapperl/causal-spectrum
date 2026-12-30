@@ -1,5 +1,7 @@
 # One world model for a continuous byte stream
 
+**[Forecast shared representations with CSJEPA1](jepa/README.md)** · On Linux, `world jepa` learns a shared encoding of text, images and sound and predicts future or missing features. The byte readout is separate. The continuous byte prediction description below applies to the byte models.
+
 **Multimodal model in development** · [Build and use CSWORLD8](grow/README.md) · [169 architecture and implementation plan](../../desk/169.md). On Linux, use `world grow` for a joint checkpoint over text bytes, RGB pixels, PCM samples and arbitrary bytes. The earlier commands and CSWORLD1–7 files described below stay separate.
 
 [How the math works](MATH.md) · [Model](world.h) · [Questions, planning and sampling](query.h) · [First development checks](CHECKS.md) · [Larger training run and retention](TRAINING.md) · [Eight-byte results and replay](AHEAD.md) · [Event hierarchy and longer forecasts](EVENTS.md) · [Learning transferable roles](TRANSFER.md) · [Grounded language and generalization](LANGUAGE.md) · [Learned reading and teacher distillation](DISTILL.md)

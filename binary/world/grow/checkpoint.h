@@ -101,7 +101,7 @@ struct Output final:std::streambuf {
     Digest digest;
     uint64_t size=0;
     Buffer buf;
-    explicit Output(int n):fd(n) { setp(buf.data(),buf.data()+buf.size()); }
+    explicit Output(int n,const Header& h=header):fd(n),digest(h) { setp(buf.data(),buf.data()+buf.size()); }
     int sync() override {
         const size_t len=size_t(pptr()-pbase());
         if(len>maxBody-size) throw std::length_error("grow checkpoint exceeds 8 GiB");
@@ -146,14 +146,14 @@ inline void verifyTail(int fd,const Digest& d,uint64_t size) {
     if(t!=d.trailer(size) || fileSize(fd)!=header.size()+size+t.size())
         throw std::runtime_error("invalid grow checkpoint trailer");
 }
-inline Header readHeader(int fd) {
+inline Header readHeader(int fd,const Header& expected=header) {
     Header h{};
     readAll(fd,h.data(),h.size());
-    if(h!=header && h!=legacy) throw std::runtime_error("invalid grow checkpoint header");
+    if(h!=expected && !(expected==header && h==legacy)) throw std::runtime_error("invalid checkpoint header");
     return h;
 }
-inline Header verify(int fd,uint64_t size) {
-    const auto h=readHeader(fd);
+inline Header verify(int fd,uint64_t size,const Header& expected=header) {
+    const auto h=readHeader(fd,expected);
     Digest d(h);
     Buffer buf;
     for(uint64_t left=size;left;) {
@@ -169,7 +169,8 @@ inline Header verify(int fd,uint64_t size) {
 
 // Refuse existing names, including dangling symlinks. linkat performs the
 // final no-replace test atomically even if another writer won during emit.
-template<class F> void saveFile(const std::string& path,F emit) {
+template<class F> void saveFile(const std::string& path,F emit,
+                               const checkpoint_detail::Header& format=checkpoint_detail::header) {
     using namespace checkpoint_detail;
     checkPath(path);
     const auto slash=path.find_last_of('/');
@@ -192,8 +193,8 @@ template<class F> void saveFile(const std::string& path,F emit) {
     }
     File file(fd);
     try {
-        writeAll(fd,header.data(),header.size());
-        Output buffer(fd);
+        writeAll(fd,format.data(),format.size());
+        Output buffer(fd,format);
         std::ostream out(&buffer);
         out.exceptions(std::ios::badbit|std::ios::failbit);
         emit(out);
@@ -213,14 +214,15 @@ template<class F> void saveFile(const std::string& path,F emit) {
     dir.sync();
 }
 
-template<class F> void loadFile(const std::string& path,F consume) {
+template<class F> void loadFile(const std::string& path,F consume,
+                               const checkpoint_detail::Header& format=checkpoint_detail::header) {
     using namespace checkpoint_detail;
     checkPath(path);
     File file(::open(path.c_str(),O_RDONLY|O_CLOEXEC|O_NOFOLLOW|O_NONBLOCK|O_NOCTTY));
     const uint64_t size=fileSize(file.fd)-header.size()-trailerSize;
-    const auto h=verify(file.fd,size);
+    const auto h=verify(file.fd,size,format);
     if(::lseek(file.fd,0,SEEK_SET)<0) ioError("rewind grow checkpoint");
-    if(readHeader(file.fd)!=h) throw std::runtime_error("changed grow checkpoint header");
+    if(readHeader(file.fd,format)!=h) throw std::runtime_error("changed checkpoint header");
     Input buffer(file.fd,size,h);
     std::istream in(&buffer);
     in.exceptions(std::ios::badbit);
@@ -229,7 +231,7 @@ template<class F> void loadFile(const std::string& path,F consume) {
     if constexpr(std::is_invocable_v<F&,std::istream&,unsigned>) {
         consume(in,unsigned(h[8]));
     } else {
-        if(h!=header) throw std::runtime_error("legacy grow checkpoint requires revision reader");
+        if(h!=format) throw std::runtime_error("legacy grow checkpoint requires revision reader");
         consume(in);
     }
     if(in.fail() || !buffer.done()) throw std::runtime_error("grow checkpoint payload mismatch");

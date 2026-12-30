@@ -183,9 +183,11 @@ struct Model {
         s.trial=std::make_unique<Trial>();
         s.trial->r=std::move(r);s.trial->waitThrough=source;
     }
-    Plan prepare(unsigned c) const {
+private:
+    Plan plan(unsigned c,bool score) const {
         Plan p{};
-        p.lane=h.lane(c); p.path=paths.find(p.lane,h);
+        p.lane=h.lane(c);
+        if(score) p.path=paths.find(p.lane,h);
         auto prev=h.rings[c].lag(1);
         p.owner[0]=p.lane*257;
         p.owner[1]=prev==missing?contexts:p.owner[0]+prev+1;
@@ -195,15 +197,23 @@ struct Model {
                 if(r.retired) continue;
                 int ix=r.lookup(key(r));
                 p.fires[p.used++]={id,ix};
-                if(ix>=0 && !monitors[id].suspended) {
+                if(score && ix>=0 && !monitors[id].suspended) {
                     p.backup[j]=p.rows[j];
                     p.rows[j]=r.prediction(ix);p.selected[j]=int(id);
                     p.shared[j]=r.shared(ix);
                 }
             }
         }
-        p.law=paths.law(p.lane,p.path,p.rows[0],p.rows[1]);
+        if(score) p.law=paths.law(p.lane,p.path,p.rows[0],p.rows[1]);
         return p;
+    }
+public:
+    Plan prepare(unsigned c) const {return plan(c,true);}
+    // A visible prefix needs exactly the same causal history and signals
+    // as a scored, frozen step. No distribution or loss is needed for it.
+    void condition(unsigned c,u8 b) {
+        ensure(open,"observation outside source");
+        advance(plan(c,false),b,false);
     }
     void choose(Slot& s,unsigned owner,u32 stride) {
         // No corpus vocabulary or modality feature list. Roll a bounded set
@@ -346,6 +356,10 @@ struct Model {
             }
             paths.add(p.path,p.lane,b);
         }
+        advance(p,b,learn);
+    }
+private:
+    void advance(const Plan& p,u8 b,bool learn) {
         // Simultaneous read of old registers, then write new ones. No rule
         // reads a signal caused by the byte it is currently trying to predict.
         for(unsigned k=0;k<p.used;++k) {
@@ -359,8 +373,9 @@ struct Model {
             }
             recent[p.lane]=id+1;
         }
-        h.accept(c,b);
+        h.accept(channel(p.lane),b);
     }
+public:
     void reset() {
         h.clear();recent.fill(0);
         for(auto& r:graph) r.signal=missing;

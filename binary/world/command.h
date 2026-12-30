@@ -2,6 +2,7 @@
 #include "query.h"
 #if defined(__linux__)
 #include "grow/command.h"
+#include "jepa/command.h"
 #endif
 #include <charconv>
 #include <filesystem>
@@ -48,6 +49,7 @@ inline constexpr const char* usage =
     "world live FILE|-\n"
 #if defined(__linux__)
     "world grow COMMAND ...\n"
+    "world jepa COMMAND ...\n"
 #endif
     "INPUT - reads raw stdin. PREFIX - continues saved history. Other prefixes start fresh.\n"
     "Bytes are hex pairs, . is empty, ?? hides a byte in MASK. COST uses 16777216 per unit.\n"
@@ -445,6 +447,8 @@ inline int command(int argc,char** argv) {
 #if defined(__linux__)
     if (argc>=2 && std::string(argv[1])=="grow")
         return ::world::grow::command(argc-2,argv+2);
+    if (argc>=2 && std::string(argv[1])=="jepa")
+        return ::world::jepa::command(argc-2,argv+2);
 #endif
     if (argc<3) throw std::invalid_argument(usage);
     std::string op=argv[1], path=argv[2];

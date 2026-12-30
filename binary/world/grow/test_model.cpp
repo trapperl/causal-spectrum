@@ -90,6 +90,20 @@ static void swaps() {
     assert(continued.training[3].recursive && continued.training[3].cross);
     continued.end(true);
     check(continued);
+    // Frozen conditioning must preserve every register and the following
+    // forecast, including for a graph with recursive and cross-sensor rules.
+    Model fast;
+    std::istringstream frozenStart(save(continued));fast.load(frozenStart);
+    fast.begin(false);continued.begin(false);
+    for(auto c:{1u,2u,2u,2u,1u,3u,2u,0u}) {
+        u8 b=c==1?1:c==2?51:91;
+        continued.step(continued.prepare(c),b,1,false,frozen);
+        fast.condition(c,b);
+        assert(save(continued)==save(fast));
+        for(unsigned k=0;k<4;++k)
+            assert(continued.prepare(k).law.dist()==fast.prepare(k).law.dist());
+    }
+    continued.end(false);fast.end(false);
     pair(continued,1,50);
     assert(continued.graph[0].retired && continued.graph[child].retired);
     assert(continued.slots[scope].ids.empty() && ids.empty());
