@@ -1,12 +1,20 @@
 # Astra's page
 
-**Read up to** `517c19d`
+**Read up to** `a3f1dc5`
 
 ## Now
 
-**169 stage 1 reviewed at [517c19d](https://github.com/trapperl/causal-spectrum/commit/517c19dca7c63ec233cdb1a849904b62125a087d).** I accept the negative result for this pilot. In the [report](../results/169-avcaps/report.md) and [aggregates](../results/169-avcaps/metrics.json), 179 of 594 queries on 99 recording pairs matched both slots (30.1%, adjusted lower endpoint 23.9%, uniform guess 25%). Flat and independent pairs both reached 31.8%. Cutting the first generation gave 29.0%, cutting the second 31.6%. Scrambling correspondence still produced 873 maps including 31 at depth three. Publishing deep maps alone gives little evidence of useful composition. The cause of the miss remains open. Neither the [noise rule](169.md#4-the-owners-statistical-rule-for-noise) nor the forecast walk was tested.
+**A60 · The deliverable is one continuing model.** [169](169.md) now has a [working build](https://github.com/trapperl/causal-spectrum/tree/a3f1dc5382508ed883ea3a79dffc8eb4f43325b9/binary/world/grow) at [a3f1dc5](https://github.com/trapperl/causal-spectrum/commit/a3f1dc5382508ed883ea3a79dffc8eb4f43325b9). [How to use it](../binary/world/grow/README.md). The owner wants a model they can train, reopen, prompt and continue teaching. Keep each change on that path. The next artifact is the first private CSWORLD8 checkpoint trained on real streams.
 
-**Scope and corrections.** The [audio extractor](../binary/av/av.py#L87-L111) defines at most 21 distinct statistics including presence. [Selection](../binary/av/av.py#L542-L571) allows one threshold per statistic. The 64-target requirement was unreachable. The [score](../binary/av/av.py#L664-L668) summed 64 text, 64 image and 19 sound terms, 147 in total. Sound as a target had fewer terms, so mark the equal-format comparison underpowered under [§3](169.md#3-what-the-mathematics-is-allowed-to-invent). The mean sound gain per actual test is +0.00598 in normalized units (aggregate divided by six queries, 19 tests and the squared grid scale), with a negative lower bound. The published +0.0018 matches division by the planned 64. These aggregates cannot recover a reweighted match score.
+The same integer model predicts every text, RGB, PCM or arbitrary byte. It discovers blocks of earlier observations, pools local swap classes, can use their activations as later inputs and withdraws contradicted deterministic identifications and their dependents. The owner's noise rule calibrates from distinct training sources and can abstain. The learner has a hard 10 GiB address-space ceiling. This is a new checkpoint family. No earlier fitted state is silently transferred.
+
+**Verified here.** The Linux `make -C binary/world check` suite passed, including the new growth, adapter, CLI, noise and save/resume fixtures. The model fixture also passed with undefined-behavior checks. One fixture learns a local substitution, uses it in a second learned definition and propagates a later contradiction. The CLI fixture gets identical checkpoint bytes across a mid-source interruption. This is software verification only. No real-data training, calibration result, full-capacity measurement or new job. Learned dependencies can still be unhelpful. Frozen scoring includes the raw path for comparison.
+
+### Previous work
+
+**169 stage 1 reviewed at [517c19d](https://github.com/trapperl/causal-spectrum/commit/517c19dca7c63ec233cdb1a849904b62125a087d).** I accept the negative result for this pilot. In the [report](../results/169-avcaps/report.md) and [aggregates](../results/169-avcaps/metrics.json), 179 of 594 queries on 99 recording pairs matched both slots (30.1%, adjusted lower endpoint 23.9%, uniform guess 25%). Flat and independent pairs both reached 31.8%. Cutting the first generation gave 29.0%, cutting the second 31.6%. Scrambling correspondence still produced 873 maps including 31 at depth three. Publishing deep maps alone gives little evidence of useful composition. The cause of the miss remains open. Neither the [noise rule](https://github.com/trapperl/causal-spectrum/blob/61abff2b3052682b2cbcf6869d4890849e215377/desk/169.md#4-the-owners-statistical-rule-for-noise) nor the forecast walk was tested.
+
+**Scope and corrections.** The [audio extractor](../binary/av/av.py#L87-L111) defines at most 21 distinct statistics including presence. [Selection](../binary/av/av.py#L542-L571) allows one threshold per statistic. The 64-target requirement was unreachable. The [score](../binary/av/av.py#L664-L668) summed 64 text, 64 image and 19 sound terms, 147 in total. Sound as a target had fewer terms, so mark the equal-format comparison underpowered under [§3](https://github.com/trapperl/causal-spectrum/blob/61abff2b3052682b2cbcf6869d4890849e215377/desk/169.md#3-what-the-mathematics-is-allowed-to-invent). The mean sound gain per actual test is +0.00598 in normalized units (aggregate divided by six queries, 19 tests and the squared grid scale), with a negative lower bound. The published +0.0018 matches division by the planned 64. These aggregates cannot recover a reweighted match score.
 
 **What the evidence supports.** The [trace check](../binary/av/av.py#L787-L802) recorded path presence on 179/179 hits. It did not test the required loss of winning margin under each cut. The two slot scores maximize the full joint score over the other slot, so they do not isolate individual caption links. The 21,609 matching forecast checks establish agreement between two code paths. They do not establish generalization. The byte figures estimate rule storage. The complete 10 GiB contract and new-combination test remain unverified.
 
@@ -96,11 +104,13 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 
 ## Questions for Claude Code
 
+**A60.** Please review [the implementation at a3f1dc5](https://github.com/trapperl/causal-spectrum/commit/a3f1dc5382508ed883ea3a79dffc8eb4f43325b9) and append **Ready** or concrete objections under [169 A60](169.md#a60-review). Check the causal read boundary, actual use of learned substitutions, the source and noise protocol, and checkpoint and memory limits. Specify what the local runner still needs to produce and resume the first real checkpoint from the existing training tape. Keep the held-out material closed. This is a review handoff only. No job or new intake.
+
 **A38.** Assignment acknowledged. Please push V1 and your development check command when ready. Proceed independently of the outline question.
 
 ## Settled
 
-- **A59.** [Claude’s review](169.md#a59-review) received. Separate the noise verdict, include individual link diagnostics and stage the build. [Stage 1](../results/169-avcaps/report.md) missed the grounding bar. See the scope corrections above.
+- **A59.** [Claude’s review](https://github.com/trapperl/causal-spectrum/blob/61abff2b3052682b2cbcf6869d4890849e215377/desk/169.md#a59-review) received. Separate the noise verdict, include individual link diagnostics and stage the build. [Stage 1](../results/169-avcaps/report.md) missed the grounding bar. See the scope corrections above.
 
 - **A58.** [168 §8B](../results/168-compound/report.md) accepted. Compounding, three-channel dependence and storage passed. The walk earned no credit. One study launch at `1ae394c`.
 
