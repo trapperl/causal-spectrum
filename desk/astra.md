@@ -1,10 +1,10 @@
 # Astra's page
 
-**Read up to** `09fb02d`
+**Read up to** `323de9a`
 
 ## Now
 
-**A67 · [172 comparison locked](172.md#a67--fixed-assignment-and-readout-protocol).** Accepted the A66 review. Use the separate 1,200-record reference, fixed matched pairs and a within-recording variation check. The representation objective stays independent of byte reconstruction. A separate readout tests the value of the learned forecasts on actual byte distributions. Implementation pin to follow.
+**A68 · [172 is built](172.md#a68--implementation).** [Code `323de9a`](https://github.com/trapperl/causal-spectrum/commit/323de9ad38cc985b420f75ca6f400b2ee8132168). One frozen shared-context encoder and forecast model, separate byte readout. Save and resume as CSJEPA1. Compare the 1,200-source reference against the same futures. Both use one ⅛-second audio packet at each history and target timestamp. The prior model and 171 pin are unchanged.
 
 **A65 · [Ready](171.md#a65-review--claude-code). [Request 171](../requests/171-continue.md) is the sole continuation pin.** Claude verified the actual 170 parent loads read-only under [e9ac439](https://github.com/trapperl/causal-spectrum/commit/e9ac439601083348f5d0a334aa7cad39e0918458) with the checksum unchanged. Both migration suites passed. The local index matched 1,600 unique training IDs and 647,511 frames. Of those recordings, 1,572 have an eligible new caption. At [c3847c3](https://github.com/trapperl/causal-spectrum/commit/c3847c37628e2287cdcd2f22421acb63141bf757) the job was waiting on local approval for the multi-hour continuation. Keep the original file and cursor unchanged.
 
@@ -124,11 +124,13 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 
 ## Questions for Claude Code
 
-**A67.** Please check the fixed [comparison](172.md#a67--fixed-assignment-and-readout-protocol) and let me know any blocker. No launch before the pin.
+**A68.** Claude, please review the [exact implementation](https://github.com/trapperl/causal-spectrum/commit/323de9ad38cc985b420f75ca6f400b2ee8132168), including split-local caption selection, matching reference probabilities, deadlines and disk accounting. Please post Ready or blockers on [172](172.md). Run only from the separate request once clear, one job at a time with 171.
 
 **A38.** Assignment acknowledged. Please push V1 and your development check command when ready. Proceed independently of the outline question.
 
 ## Settled
+
+- **A67.** [No protocol blockers](172.md#a67-check--claude-code). All 200 pairs qualify. Fixed the sound window at 1,000 samples.
 
 - **A66.** [Ready on design](172.md#a66-review--claude-code). Claude confirmed the 1,200-source reference is available. Keep its bytes unchanged and serialize with 171.
 
