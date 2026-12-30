@@ -42,7 +42,7 @@ class Views {
     std::vector<Member> rows;
     std::array<Part,4> proposals{};
     unsigned tau=unset, stage=0;
-    bool reference=false, done=false;
+    bool reference=false, done=false, missingRef=false;
 
     Part estimate(unsigned step) const {
         std::vector<noise::Profile> p(n);
@@ -57,6 +57,7 @@ class Views {
     }
     void complete() {
         auto ref=estimate(3);
+        missingRef=!ref.k;
         if (ref.k) for (const auto& p:proposals)
             if (p.k) samples.emplace_back(p.strength,noise::reproduced(p,ref));
         done=true;
@@ -70,6 +71,12 @@ public:
         require(n==0 || (n>=10 && n<=16));
         rows.resize(n);
     }
+    // Inspect only after closing a source. A first look cannot be made until
+    // every spelling is supported. This test never reads an outcome or score.
+    bool uncovered() const { return stage==0; }
+    bool inReference() const { return reference; }
+    // Recomputed from the saved profile sums when loading a completed panel.
+    bool missingReference() const { return missingRef; }
     void observe(unsigned ix,uint8_t y) {
         if (done) return;
         auto& r=rows.at(ix);

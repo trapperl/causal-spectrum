@@ -1,5 +1,6 @@
 #pragma once
 #include "watch.h"
+#include "monitor.h"
 #include <memory>
 
 namespace world::grow {
@@ -32,15 +33,16 @@ struct Trial {
     // its separate row and require positive support on later sources.
     struct Member { u32 n=0,pooled=0,direct=0; };
     std::array<Member,16> members{};
-    u64 first=0,last=0;
+    u64 first=0,last=0,waitThrough=0;
     bool passes() const {
         u64 gain=0;
         for(auto& h:halves) {
             if(h.next>=h.old || (r.noisy && h.next>h.separate)) return false;
             gain+=h.old-h.next;
         }
+        if(!first || last<=first) return false;
         if(r.noisy) {
-            if(!first || last<=first || r.cells.size()>members.size()) return false;
+            if(r.cells.size()>members.size()) return false;
             for(size_t i=0;i<r.cells.size();++i) {
                 auto& m=members[i];
                 if(!m.n || m.pooled>m.direct) return false;
@@ -51,21 +53,28 @@ struct Trial {
     void save(std::ostream& o) const {
         r.save(o);write(o,n);write(o,hits);
         for(auto& h:halves) {write(o,h.old);write(o,h.next);write(o,h.separate);}
+        write(o,first);write(o,last);write(o,waitThrough);
         if(r.noisy) {
-            write(o,first);write(o,last);
             for(auto& m:members) {write(o,m.n);write(o,m.pooled);write(o,m.direct);}
         }
     }
-    void load(std::istream& in,const std::deque<Rule>& graph) {
+    void load(std::istream& in,const std::deque<Rule>& graph,unsigned rev,u64 source) {
         r=Rule::load(in,graph);
         n=read<u32>(in);hits=read<u32>(in);
         ensure(n<window && hits<=n && !r.retired && r.signal==missing);
         for(auto& h:halves) for(auto p:{&h.old,&h.next,&h.separate}) {
             *p=read<u64>(in);ensure(*p<=u64(window)*(24u<<16));
         }
+        if(rev==2 || r.noisy) {
+            first=read<u64>(in);last=read<u64>(in);
+            ensure(first<=last && last<=source);
+        }
+        if(rev==2) {
+            waitThrough=read<u64>(in);
+            ensure(waitThrough<=source && (first!=0)==(hits!=0));
+        }
         if(r.noisy) {
             ensure(r.cells.size()<=members.size());
-            first=read<u64>(in);last=read<u64>(in);
             u32 seen=0;
             for(auto& m:members) {
                 m.n=read<u32>(in);m.pooled=read<u32>(in);m.direct=read<u32>(in);
@@ -73,6 +82,12 @@ struct Trial {
                 seen+=m.n;
             }
             ensure(seen==hits && first<=last);
+        }
+        if(rev==1) {
+            // Retain the pending definition. Legacy partial losses cannot
+            // establish that the two halves came from separate recordings.
+            n=hits=0;halves[0]=halves[1]={};members={};
+            first=last=0;waitThrough=source;
         }
     }
 };
@@ -87,9 +102,10 @@ struct Plan {
     unsigned lane,owner[2];
     Paths::Path path;
     struct Fire {u32 id; int cell;};
-    std::array<Fire,2*perContext> fires;
+    std::array<Fire,4*perContext> fires;
     unsigned used=0;
     const Row* rows[2]{};
+    const Row* backup[2]{};
     int selected[2]{-1,-1};
     bool shared[2]{};
     Law law;
@@ -107,6 +123,16 @@ struct Model {
     History h;
     Paths paths;
     std::deque<Rule> graph;
+    std::vector<Monitor> monitors;
+    // Additional observation-only slots keep a suspended map's signal
+    // available to its children without taking a forecasting slot.
+    bool room(const Slot& s) const {
+        if(s.ids.size()<perContext) return true;
+        if(s.ids.size()>=2*perContext) return false;
+        unsigned active=0;
+        for(auto i:s.ids) active+=!monitors[i].suspended;
+        return active<perContext;
+    }
     std::vector<Slot> slots=std::vector<Slot>(contexts);
     // Which raw sources support a version, including via other versions.
     std::vector<unsigned> sources;
@@ -114,7 +140,9 @@ struct Model {
     Bank bank;
     u64 charged=0,source=0,rejected=0,retired=0,denied=0;
     bool open=false;
-    std::array<Meter,4> training{};
+    std::array<Meter,4> training{}, sinceUpgrade{}, rawSinceUpgrade{};
+    u64 restarted=0;
+    unsigned revision=2;
     u16 value(Field f) const {
         u16 x=f.source==4?graph[f.index].signal:h.rings[f.source].lag(f.index);
         if(x==missing || !f.op) return x;
@@ -135,24 +163,25 @@ struct Model {
         return !r.retired;
     }
     // Definition numbers never change meaning. Load reconstructs only indexes.
-    void append(Rule r) {
+    void append(Rule r,Monitor m={}) {
         auto& ids=slots[r.owner].ids;
-        ensure((r.retired||ids.size()<perContext) && charged+r.charge()<=graphLimit &&
+        ensure((r.retired||(m.suspended?ids.size()<2*perContext:room(slots[r.owner]))) &&
+               charged+r.charge()<=graphLimit &&
                graph.size()<maxRules);
         unsigned mask=1u<<channel(r.owner/257);
         for(auto& f:r.input) mask|=f.source==4?sources[f.index]:(1u<<f.source);
-        sources.push_back(mask);
+        sources.push_back(mask);monitors.push_back(m);
         charged+=r.charge();
         if(!r.retired) ids.push_back(u32(graph.size()));
         graph.push_back(std::move(r));
     }
     void stage(Rule r) {
         auto& s=slots[r.owner];
-        if(!live(r)||s.ids.size()>=perContext||r.pooled.size()<2) return;
+        if(!live(r)||!room(s)||r.pooled.size()<2) return;
         if(s.trial) bump(rejected);
         s.batch.sites.clear();
         s.trial=std::make_unique<Trial>();
-        s.trial->r=std::move(r);
+        s.trial->r=std::move(r);s.trial->waitThrough=source;
     }
     Plan prepare(unsigned c) const {
         Plan p{};
@@ -166,7 +195,8 @@ struct Model {
                 if(r.retired) continue;
                 int ix=r.lookup(key(r));
                 p.fires[p.used++]={id,ix};
-                if(ix>=0) {
+                if(ix>=0 && !monitors[id].suspended) {
+                    p.backup[j]=p.rows[j];
                     p.rows[j]=r.prediction(ix);p.selected[j]=int(id);
                     p.shared[j]=r.shared(ix);
                 }
@@ -244,11 +274,14 @@ struct Model {
         if(t.r.noisy && ix>=0) {
             auto& m=t.members.at(ix);
             ++m.n;m.pooled+=pooled;m.direct+=separate;
-            if(!t.first) t.first=source;
-            t.last=source;
         }
-        t.hits+=ix>=0;
-        if(++t.n==window) {
+        if(ix>=0) {
+            if(!t.first) t.first=source;
+            t.last=source;++t.hits;
+        }
+        ++t.n;
+        if(t.n==window/2) t.waitThrough=source;
+        if(t.n==window) {
             if(t.passes() && live(t.r)) {
                 if(graph.size()<maxRules && charged+t.r.charge()<=graphLimit) append(std::move(t.r));
                 else bump(denied);
@@ -279,16 +312,30 @@ struct Model {
         }
         meter.record(old,active,deep,cross,p.shared[0]||p.shared[1]);
         if(learn) {
+            auto raw=loss(paths.law(p.lane,p.path,nullptr,nullptr).mass(b));
+            sinceUpgrade[c].record(old,active,deep,cross,p.shared[0]||p.shared[1]);
+            rawSinceUpgrade[c].record(raw,false,false,false,false);
+            // Omit one scope at a time. Never change an operand or let the
+            // target update a row before both forecasts have been measured.
+            for(unsigned j=0;j<2;++j) if(p.selected[j]>=0) {
+                auto other=p.rows[1-j];
+                auto omitted=other?loss(paths.law(p.lane,p.path,other,nullptr).mass(b)):raw;
+                auto fallback=omitted;
+                if(auto prior=p.backup[j])
+                    fallback=loss(paths.law(p.lane,p.path,j?other:prior,j?prior:other).mass(b));
+                monitors[p.selected[j]].observe(source,old,omitted,fallback);
+            }
             bank.observe(p.lane,p.owner[1],b,source,[&](const Rule& r){return key(r);});
             for(unsigned j=0;j<2 && p.owner[j]!=contexts;++j) {
                 auto& s=slots[p.owner[j]];
                 bump(s.visits);
-                if(s.ids.size()==perContext) continue;
+                if(!room(s)) continue;
                 if(s.trial) {
                     auto& r=s.trial->r;
                     if(!live(r) || r.contradicts(r.lookup(key(r)),b)) {
                         bump(rejected);s.trial.reset();continue;
                     }
+                    if(source<=s.trial->waitThrough) continue;
                 }
                 // Only the proposal/confirmation clock thins out. Every byte
                 // has already been predicted and will update its raw path.
@@ -320,7 +367,10 @@ struct Model {
     }
     void end(bool learn) {
         ensure(open,"end outside source");
-        if(learn) bank.finish(source,[&](Rule r){stage(std::move(r));});
+        if(learn) {
+            for(auto& m:monitors) m.close();
+            bank.finish(source,[&](Rule r){stage(std::move(r));});
+        }
         open=false;reset();
     }
     void begin(bool learn) {
@@ -328,26 +378,45 @@ struct Model {
         if(learn) bump(source);
         open=true;
     }
+    // Deliberate boundary between observation series that can share source
+    // identities. Never carry an unfinished panel, proposal or partial vote
+    // into a re-encoding. Keep paths, definitions and completed decisions.
+    void newSeries() {
+        ensure(!open,"new series requires a closed checkpoint");
+        bank.newSeries();
+        for(auto& s:slots) {
+            if(s.trial) {bump(rejected);s.trial.reset();}
+            s.batch.sites.clear();
+        }
+        for(auto& m:monitors) if(!m.suspended)
+            m.hits=m.with=m.without=m.fallback=m.last=m.recordings=0;
+    }
     void save(std::ostream& o) const {
         for(auto v:{source,rejected,retired,denied}) write(o,v);
         write(o,u8(open));
         for(auto& m:training) m.save(o);
         h.save(o);paths.save(o);
-        count(o,graph.size());for(auto& r:graph) r.save(o);
+        count(o,graph.size());
+        for(size_t i=0;i<graph.size();++i) {graph[i].save(o);monitors[i].save(o);}
         for(auto i:recent) write(o,i);
         for(auto& s:slots) {
             write(o,s.visits);s.batch.save(o);write(o,u8(bool(s.trial)));
             if(s.trial) s.trial->save(o);
         }
         bank.save(o);
+        write(o,restarted);
+        for(auto& m:sinceUpgrade) m.save(o);
+        for(auto& m:rawSinceUpgrade) m.save(o);
     }
-    void load(std::istream& in) {
+    void load(std::istream& in,unsigned rev=2) {
+        ensure(rev==1 || rev==2);
+        revision=rev;
         ensure(!source && graph.empty() && paths.nodes.empty());
         for(auto p:{&source,&rejected,&retired,&denied}) *p=read<u64>(in);
         auto flag=[&](){auto x=read<u8>(in);ensure(x<=1);return x!=0;};
         open=flag();ensure(!open||source);
         for(auto& m:training) m.load(in);
-        h.load(in);paths.load(in);
+        h.load(in);paths.load(in,rev);
         if(!open) for(auto& ring:h.rings) ensure(!ring.seen);
         u64 dead=0;
         auto n=sizeOf(in,maxRules);
@@ -356,7 +425,8 @@ struct Model {
             ensure(r.retired? r.signal==missing:live(r));
             ensure(open || r.signal==missing);
             dead+=r.retired;
-            append(std::move(r));
+            auto m=rev==2?Monitor::load(in,source):Monitor{};
+            append(std::move(r),m);
         }
         ensure(dead==retired);
         for(auto& i:recent) {
@@ -368,11 +438,20 @@ struct Model {
             s.visits=read<u64>(in);s.batch.load(in,graph.size());
             if(flag()) {
                 s.trial=std::make_unique<Trial>();
-                s.trial->load(in,graph);
-                ensure(s.trial->r.owner==j && s.ids.size()<perContext && s.batch.sites.empty());
+                s.trial->load(in,graph,rev,source);
+                if(rev==1) bump(restarted);
+                ensure(s.trial->r.owner==j && room(s) && s.batch.sites.empty());
             }
         }
-        bank.load(in,graph,source);
+        bank.load(in,graph,source,rev);
+        if(rev==2) {
+            restarted=read<u64>(in);ensure(restarted<=contexts);
+            for(auto& m:sinceUpgrade) m.load(in);
+            for(auto& m:rawSinceUpgrade) m.load(in);
+            for(unsigned i=0;i<4;++i)
+                ensure(sinceUpgrade[i].n==rawSinceUpgrade[i].n &&
+                       sinceUpgrade[i].n<=training[i].n);
+        }
     }
 };
 } // namespace world::grow

@@ -37,14 +37,19 @@ check: $(OUT)/test_roles $(OUT)/test_world $(OUT)/test_query $(OUT)/test_recall 
 	$(OUT)/test_distill
 
 # The grow command uses Linux checkpoint and resource controls.
-GROW_TESTS = $(addprefix $(OUT)/grow_test_,law checkpoint noise views watch model)
-.PHONY: grow-check
+GROW_TESTS = $(addprefix $(OUT)/grow_test_,law checkpoint noise views watch model paths monitor)
+.PHONY: grow-check migration-check
 $(OUT)/grow_test_%: grow/test_%.cpp $(CORE) | $(OUT)
 	$(CXX) $(CXXFLAGS) $< -o $@
 grow-check: $(OUT)/world $(GROW_TESTS)
 	set -e; for test in $(GROW_TESTS); do "$$test"; done
 	python3 -B grow/test_stream.py
+	python3 -B grow/test_continuous.py
 	python3 -B grow/test_cli.py "$(abspath $(OUT))/world"
+migration-check: $(OUT)/world
+	test -n "$(OLD_WORLD)"
+	python3 -B grow/test_migration.py "$(abspath $(OLD_WORLD))" "$(abspath $(OUT))/world"
+	python3 -B grow/test_continuation.py "$(abspath $(OLD_WORLD))" "$(abspath $(OUT))/world"
 ifeq ($(shell uname -s),Linux)
 check: grow-check
 endif

@@ -108,7 +108,7 @@ static void invention() {
     for(auto& s:d.sites) s.y=s.x[0]^s.x[1];
     assert(d.search().first.mask==3);
     Trial t;
-    t.n=window;t.hits=window;
+    t.n=window;t.hits=window;t.first=1;t.last=2;
     for(auto& h:t.halves){h.old=10000;h.next=1;h.separate=1;}
     assert(t.passes());
     t.r.noisy=true;

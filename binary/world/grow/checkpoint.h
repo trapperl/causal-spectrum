@@ -11,6 +11,7 @@
 #include <stdexcept>
 #include <string>
 #include <system_error>
+#include <type_traits>
 #include <fcntl.h>
 #include <sys/stat.h>
 #include <unistd.h>
@@ -18,7 +19,9 @@
 namespace world::grow {
 namespace checkpoint_detail {
 static_assert(sizeof(off_t)>=8,"grow checkpoints require 64-bit offsets");
-constexpr std::array<char,12> header{'C','S','W','O','R','L','D','8',1,0,0,0};
+using Header=std::array<char,12>;
+constexpr Header legacy{'C','S','W','O','R','L','D','8',1,0,0,0};
+constexpr Header header{'C','S','W','O','R','L','D','8',2,0,0,0};
 constexpr uint64_t maxFile=uint64_t(8)<<30;
 constexpr size_t trailerSize=16;
 constexpr uint64_t maxBody=maxFile-header.size()-trailerSize;
@@ -79,7 +82,7 @@ inline uint64_t fileSize(int fd) {
 }
 struct Digest {
     uint64_t hash=14695981039346656037ull;
-    Digest() { update(header.data(),header.size()); }
+    explicit Digest(const Header& h=header) { update(h.data(),h.size()); }
     void update(const char* p,size_t size) {
         // FNV-1a modulo 2^64 over header and payload.
         for(size_t i=0;i<size;++i) hash=(hash^uint8_t(p[i]))*1099511628211ull;
@@ -122,7 +125,7 @@ struct Input final:std::streambuf {
     uint64_t remaining;
     Digest digest;
     Buffer buf;
-    Input(int n,uint64_t size):fd(n),remaining(size) {
+    Input(int n,uint64_t size,const Header& h):fd(n),remaining(size),digest(h) {
         setg(buf.data(),buf.data(),buf.data());
     }
     int_type underflow() override {
@@ -143,11 +146,15 @@ inline void verifyTail(int fd,const Digest& d,uint64_t size) {
     if(t!=d.trailer(size) || fileSize(fd)!=header.size()+size+t.size())
         throw std::runtime_error("invalid grow checkpoint trailer");
 }
-inline void verify(int fd,uint64_t size) {
-    auto h=header;
+inline Header readHeader(int fd) {
+    Header h{};
     readAll(fd,h.data(),h.size());
-    if(h!=header) throw std::runtime_error("invalid grow checkpoint header");
-    Digest d;
+    if(h!=header && h!=legacy) throw std::runtime_error("invalid grow checkpoint header");
+    return h;
+}
+inline Header verify(int fd,uint64_t size) {
+    const auto h=readHeader(fd);
+    Digest d(h);
     Buffer buf;
     for(uint64_t left=size;left;) {
         const size_t len=size_t(std::min<uint64_t>(left,buf.size()));
@@ -156,6 +163,7 @@ inline void verify(int fd,uint64_t size) {
         left-=len;
     }
     verifyTail(fd,d,size);
+    return h;
 }
 } // namespace checkpoint_detail
 
@@ -210,12 +218,20 @@ template<class F> void loadFile(const std::string& path,F consume) {
     checkPath(path);
     File file(::open(path.c_str(),O_RDONLY|O_CLOEXEC|O_NOFOLLOW|O_NONBLOCK|O_NOCTTY));
     const uint64_t size=fileSize(file.fd)-header.size()-trailerSize;
-    verify(file.fd,size);
-    if(::lseek(file.fd,off_t(header.size()),SEEK_SET)<0) ioError("rewind grow checkpoint");
-    Input buffer(file.fd,size);
+    const auto h=verify(file.fd,size);
+    if(::lseek(file.fd,0,SEEK_SET)<0) ioError("rewind grow checkpoint");
+    if(readHeader(file.fd)!=h) throw std::runtime_error("changed grow checkpoint header");
+    Input buffer(file.fd,size,h);
     std::istream in(&buffer);
     in.exceptions(std::ios::badbit);
-    consume(in);
+    // A model reader must distinguish the two layouts. Only current-format
+    // payloads can be passed to a reader without a revision parameter.
+    if constexpr(std::is_invocable_v<F&,std::istream&,unsigned>) {
+        consume(in,unsigned(h[8]));
+    } else {
+        if(h!=header) throw std::runtime_error("legacy grow checkpoint requires revision reader");
+        consume(in);
+    }
     if(in.fail() || !buffer.done()) throw std::runtime_error("grow checkpoint payload mismatch");
     verifyTail(file.fd,buffer.digest,size);
     file.closeChecked();

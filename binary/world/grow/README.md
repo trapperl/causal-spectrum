@@ -11,7 +11,7 @@ A=binary/world/grow/stream.py
 "$W" grow help
 ```
 
-`make -C binary/world check` also exercises the earlier models. CSWORLD8 revision 1 has its own training state. There is no implicit import of a CSWORLD1–7 model or of the AVCaps pilot.
+`make -C binary/world check` also exercises the earlier models. CSWORLD8 reads revisions 1 and 2. Every new save uses revision 2. There is no implicit import of a CSWORLD1–7 model or of the AVCaps pilot.
 
 ## One source, many senses
 
@@ -51,6 +51,27 @@ python3 "$A" pack --open --image "$RGB" |
 - `score MODEL [PACKETS|-]` prints frozen prediction cost for each channel alongside the same raw path without the learned maps. Mean bits per byte are in Q16, so divide by 65,536. Lower costs are better. Zero observations means no score. This counts all supplied payload bytes, including any prefix bytes.
 - `info MODEL` reports cumulative **before-update** training costs, active maps, noise status, budget charges, refusals and process peak. The cutoff field is zero until calibrated. A map read or dependency is a route through the graph, not proof of a useful contribution.
 - `rule MODEL ID` prints the local spellings, pooled class IDs and discovery counts of one map. IDs start at zero. `T3/0` reads the third most recent text byte. `@3/0` reads the previous firing register of definition 3. Suffixes 1–8 take a bit, 9–15 shift right by 1–7. A class is meaningful only inside its definition. This diagnostic can reveal training data. Keep it private.
+
+## Continue an existing checkpoint
+
+Ordinary `resume` accepts a revision 1 file. Use `grow upgrade IN OUT` for a lossless forecast migration without observing any new data. The old checksum, version, row and dependency checks run before conversion. The input remains unchanged. Existing versions of the executable will reject revision 2. Keep the original file.
+
+```bash
+"$W" grow info "$FIRST"
+"$W" grow upgrade "$FIRST" "$UPGRADED"
+"$W" grow info "$UPGRADED"
+```
+
+- The old combined refusal count stays under `legacy_mixed_refusals`. New suffix refusals, evicted leaves and denied row updates have different counters. Row updates take precedence. The table reserves up to 16 MiB of its existing 4 GiB allowance for growing stored rows. Reuse a slot only after its leaf has been detached. If the table cannot preserve the existing row update, fail the chunk before saving a biased state.
+- Existing learned definitions keep their numbers and counts. Old unfinished confirmation trials keep their candidates but restart confirmation because the old losses lack recording boundaries. New candidates wait until after discovery and require two winning halves on different recordings. Each selected predictor is compared against both omitting its scope and using the preceding matching predictor. Close the window at a source boundary after at least eight uses across at least two recordings. If either alternative costs fewer bits across that window, suspend that readout. Its class signal is still available. Up to 16 active readouts and 32 total signal definitions can remain per scope, subject to the existing global version limit.
+- `info` reports calibration support, shortfalls and missing evidence, including the eligible window reconstructed from revision 1. The v2 model and raw costs count the same observations before updates since migration. Frozen queries never update monitors.
+- `grow resume-series IN OUT PACKETS` is for a deliberate change of sensor representation that may use the same recordings. Start only on a closed source. Keep learned paths, graph and suspended decisions. Drop pending proposals, unfinished monitor evidence, noise panels, previous calibration samples and cutoff. Use this command once per series, then ordinary `resume` between chunks. Do not use packet boundaries as independent sources.
+
+[171](../../../desk/171.md) uses [continuous.py](continuous.py) to read the permitted prefix of the existing synchronized training tapes and [continue_train.py](continue_train.py) to keep an atomic private cursor. The local runner must verify the input names, build pin, existing disk footprint and local authorization. Use only the job request to start training. In addition to `grow-check`, the compatibility fixtures use the old executable built from the [170 code](https://github.com/trapperl/causal-spectrum/commit/a3f1dc5382508ed883ea3a79dffc8eb4f43325b9).
+
+```sh
+make -C binary/world migration-check OLD_WORLD="$OLD_WORLD"
+```
 
 ## Wire and resource contract
 

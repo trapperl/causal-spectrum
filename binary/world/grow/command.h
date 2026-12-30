@@ -11,6 +11,8 @@ namespace world::grow {
 inline constexpr const char* directions=
     "world grow train OUT [PACKETS|-]\n"
     "world grow resume MODEL OUT [PACKETS|-]\n"
+    "world grow resume-series MODEL OUT [PACKETS|-]\n"
+    "world grow upgrade MODEL OUT\n"
     "world grow info MODEL\n"
     "world grow rule MODEL ID\n"
     "world grow score MODEL [PACKETS|-]\n"
@@ -45,7 +47,8 @@ inline void rule(const Model& m,u64 id) {
     ensure(id<m.graph.size(),"unknown map");
     auto& r=m.graph[id];
     std::cout<<"map "<<id<<" scope "<<r.owner<<" depth "<<r.depth
-             <<" retired "<<r.retired<<" noisy "<<r.noisy<<" inputs";
+             <<" retired "<<r.retired<<" noisy "<<r.noisy
+             <<" suspended "<<m.monitors[id].suspended<<" inputs";
     for(auto& f:r.input) std::cout<<" "<< "RTIS@"[f.source]<<f.index<<"/"<<unsigned(f.op);
     std::cout<<"\n";
     for(auto& cell:r.cells) {
@@ -63,20 +66,34 @@ inline void info(const Model& m) {
         deep+=r.depth>1;depth=std::max(depth,r.depth);noisy+=r.noisy;
         groups+=r.pooled.size()<r.cells.size();
     }
-    for(auto& s:m.slots) {pending+=bool(s.trial);full+=s.ids.size()==perContext;}
+    unsigned suspended=0;
+    u64 windows=0;
+    for(auto& t:m.monitors) {
+        suspended+=t.suspended;
+        ensure(windows<=UINT64_MAX-t.windows);
+        windows+=t.windows;
+    }
+    for(auto& s:m.slots) {pending+=bool(s.trial);full+=!m.room(s);}
     rlimit lim{};rusage rss{};
     ensure(!getrlimit(RLIMIT_AS,&lim)&&!getrusage(RUSAGE_SELF,&rss),"resource counters");
-    std::cout<<"CSWORLD8 revision 1 sources_started "<<m.source<<" open "<<m.open<<"\n"
+    std::cout<<"CSWORLD8 revision "<<m.revision<<" sources_started "<<m.source<<" open "<<m.open<<"\n"
              <<"versions "<<m.graph.size()<<" retired "<<m.retired<<" pooled_maps "<<groups
              <<" recursive_maps "<<deep<<" max_depth "<<depth<<" full_scopes "<<full<<"\n"
              <<"pending "<<pending<<" rejected "<<m.rejected<<" noisy_maps "<<noisy
              <<" active_panels "<<m.bank.size()<<" calibrated_panels "<<m.bank.completed
              <<" cutoff_x131072 "<<m.bank.tau2<<"\n"
-             <<"suffixes "<<m.paths.nodes.size()<<" path_charge "<<m.paths.charged
+             <<"monitor_windows "<<windows<<" suspended "<<suspended
+             <<" rechecked_legacy_trials "<<m.restarted<<"\n"
+             <<"suffixes "<<m.paths.index.size()<<" path_charge "<<m.paths.charged
              <<" graph_charge "<<m.charged<<" path_refusals "<<m.paths.refused
+             <<" denied_updates "<<m.paths.deniedUpdates<<" evicted "<<m.paths.evicted
+             <<" legacy_mixed_refusals "<<m.paths.legacyRefused
              <<" graph_refusals "<<m.denied<<"\n"
              <<"address_limit "<<lim.rlim_cur<<" process_peak_kib "<<rss.ru_maxrss<<"\n";
-    report(m.training);
+    m.bank.report(std::cout);
+    std::cout<<"all_training\n";report(m.training);
+    std::cout<<"v2_model\n";report(m.sinceUpgrade);
+    std::cout<<"v2_raw_path\n";report(m.rawSinceUpgrade);
 }
 // Read the same frozen state, omitting the graph from this byte's law only.
 // Feedback about the predictions matters more than how many maps exist.
@@ -128,15 +145,18 @@ inline void next(const Model& m,unsigned c) {
 inline int command(int argc,char** argv) {
     if(!argc || std::string(argv[0])=="help") {std::cout<<directions;return argc?0:2;}
     std::string op=argv[0];
-    bool train=op=="train",resume=op=="resume",generate=op=="generate";
-    int need=op=="info"||train||op=="score"?2:resume||op=="next"||op=="rule"?3:generate?5:0;
-    ensure(need && argc>=need && argc<=need+(op!="info" && op!="rule"),directions);
+    bool train=op=="train",series=op=="resume-series",resume=op=="resume"||series;
+    bool generate=op=="generate",upgrade=op=="upgrade";
+    int need=op=="info"||train||op=="score"?2:resume||upgrade||op=="next"||op=="rule"?3:generate?5:0;
+    ensure(need && argc>=need && argc<=need+(op!="info" && op!="rule" && !upgrade),directions);
     cap();
     Model m;
-    if(!train) loadFile(argv[1],[&](std::istream& in){m.load(in);});
+    if(!train) loadFile(argv[1],[&](std::istream& in,unsigned rev){m.load(in,rev);});
     auto file=argc==need?"-":argv[need];
-    if(train || resume) {
-        packets(m,file,true,m.training);
+    if(train || resume || upgrade) {
+        if(series) m.newSeries();
+        if(!upgrade) packets(m,file,true,m.training);
+        m.revision=2;
         saveFile(argv[need-1],[&](std::ostream& o){m.save(o);});
         info(m);
     } else if(op=="info") info(m);
