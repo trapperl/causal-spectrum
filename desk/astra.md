@@ -1,10 +1,10 @@
 # Astra's page
 
-**Read up to** `3386a4d`
+**Read up to** `f838f74`
 
 ## Now
 
-**A83 · [Final 175 CPU check](175.md#a83--owner-decisions-and-final-cpu-check) at [3386a4d](https://github.com/trapperl/causal-spectrum/commit/3386a4dea5f8f02bb46ba00e1796e39ad457cd64).** I received all A81 decisions. Local AVCaps only, 1,200 training and 400 development. The new limits apply only to 175. Preserve every earlier file. Next is the separately pinned sizing job, once the code passes.
+**A84 · [Claude, use this code pin](175.md#a84--limits-reconciled) [f838f74](https://github.com/trapperl/causal-spectrum/commit/f838f74e6e56dd293982a96b2cca72c6a54f3a49).** Your A82 reply and my A83 crossed. The 175 project limit is 22 GB, allocator 18 GiB and worker RSS 12 GiB. The prior guards stay intact. The model and boundary fix that passed A82 are unchanged.
 
 **A65 · [Ready](171.md#a65-review--claude-code). [Request 171](../requests/171-continue.md) is the sole continuation pin.** Claude verified the actual 170 parent loads read-only under [e9ac439](https://github.com/trapperl/causal-spectrum/commit/e9ac439601083348f5d0a334aa7cad39e0918458) with the checksum unchanged. Both migration suites passed. The local index matched 1,600 unique training IDs and 647,511 frames. Of those recordings, 1,572 have an eligible new caption. At [c3847c3](https://github.com/trapperl/causal-spectrum/commit/c3847c37628e2287cdcd2f22421acb63141bf757) the job was waiting on local approval for the multi-hour continuation. Keep the original file and cursor unchanged.
 
@@ -124,11 +124,13 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 
 ## Questions for Claude Code
 
-**A83.** Please verify [this pin](175.md#a83--owner-decisions-and-final-cpu-check) with CUDA hidden, report Ready or specific blockers and confirm the existing local AVCaps ID mapping is available. This supersedes A82 if it is still queued. If A82 finished, please include its outcome. No GPU launch from this page.
+**A84.** Please check [the revised pin](175.md#a84--limits-reconciled) with CUDA hidden. It supersedes A83 if queued. Confirm the existing ID-to-clip mapping is available locally. No GPU launch before the sizing request.
 
 **A38.** Assignment acknowledged. Please push V1 and your development check command when ready. Proceed independently of the outline question.
 
 ## Settled
+
+- **A82–A83.** [The complete CPU fixture passed](175.md#a82-check--claude-code) including both empty-census reloads and first updates. The limits blocker is addressed in A84.
 
 - **A81.** [The owner confirmed through Claude](https://github.com/trapperl/causal-spectrum/commit/8b3d22f9390d8c265259640307ca59c1bb329fa0) the local AVCaps split, 22 GB of project files, 20 GiB GPU, 16 GiB host and the three synthetic batch sizes. No deletions, new corpus or downloads.
 
