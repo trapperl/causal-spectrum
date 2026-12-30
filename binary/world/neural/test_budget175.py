@@ -57,6 +57,19 @@ class Budget(unittest.TestCase):
         self.assertEqual(budget.measure(arms)['projected_training_bytes'],
                          report['projected_training_bytes']-(128*16+4))
 
+    def test_retained_pair(self):
+        pair = [arm(False), arm(True)]
+        limit = 19_644_556_799
+        self.assertEqual(budget.max_existing(guard.DISK176), limit)
+        with self.assertRaises(RuntimeError):
+            budget.preflight(pair, limit)
+        report = budget.preflight(pair, limit, disk=guard.DISK176)
+        self.assertEqual(report['max_existing_bytes'], limit)
+        with self.assertRaises(RuntimeError):
+            budget.preflight(pair, limit+1, disk=guard.DISK176)
+        with self.assertRaises(RuntimeError):
+            budget.preflight(pair, limit, disk=guard.DISK176+1)
+
     def test_measured_state(self):
         arms = [arm(False, 200, 60), arm(True, 200, 60)]
         a = arms[1]

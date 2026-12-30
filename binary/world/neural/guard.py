@@ -25,6 +25,9 @@ LARGE_SLOT = 1536*MIB
 # 175 has a separate locally confirmed allocation. The original guard
 # keeps the previous contract for every 173/174 invocation.
 DISK175 = 22_000_000_000
+# Optional 176 limit for retaining the stopped pair. Requires separate
+# local approval. Existing jobs and the large-pair default stay unchanged.
+DISK176 = 23_000_000_000
 ALLOC175 = 18*GIB
 GPU175 = 20*GIB
 HOST175 = 12*GIB  # retain 4 GiB of the 16 GiB host budget for decoder and OS
@@ -154,7 +157,7 @@ class _Writer:
 
 class Guard:
     def __init__(self, out, pin, existing_bytes, digest, *, continuation=False,
-                 gpu=False, inputs=(), preserve=None, slot=None):
+                 gpu=False, inputs=(), preserve=None, slot=None, disk=None):
         check(_verified and _verified[0] == pin)
         _, self.begin, self.start_utc = _verified
         self.mark = self.begin
@@ -164,10 +167,16 @@ class Guard:
         self.gpu = bool(gpu)
         self.slot = _slot_limit(slot)
         self.disk = DISK175 if self.slot == LARGE_SLOT else DISK
+        if disk is not None and disk != self.disk:
+            check(self.slot == LARGE_SLOT and disk == DISK176
+                  and self.out.name == '176-paired')
+            self.disk = DISK176
         self.allocator = ALLOC175 if self.slot == LARGE_SLOT else 4*GIB
         self.identity = dict(pin=pin, tape=digest, gpu=self.gpu)
         if self.slot == LARGE_SLOT:
             self.identity['slot_bytes'] = self.slot
+        if self.disk == DISK176:
+            self.identity['disk_bytes'] = self.disk
         self.inputs = {Path(file) for file in inputs}
         self.preserve = dict(preserve or {})
         self.inputs.update(self.preserve)

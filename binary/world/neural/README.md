@@ -24,6 +24,8 @@ Each round records actual read counts for new compounds, how many previous addit
 
 **Resource limits.** For 175 only the [locally confirmed limits](https://github.com/trapperl/causal-spectrum/commit/8b3d22f9390d8c265259640307ca59c1bb329fa0) are 22 GB of project files, 20 GiB GPU, 16 GiB host and 36 GiB combined. Reserve room for the driver and decoding by capping the allocator at 18 GiB and worker RSS at 12 GiB. Charge the full 20 GiB for the device when telemetry is missing. The previous jobs keep their original limits. A synthetic sizing invocation exercises one batch size and counts serialized model bytes without saving synthetic weights. Treat projections separately from peak measurements. Real training requires two 1,536 MiB slots and 128 MiB reserve inside the total file budget. The first calibrated save, first training group, subsequent timed saves and each round boundary are verified before rotation.
 
+**[176](../../../desk/176.md) after the 175 stop.** The decoder keeps only complete synchronized ticks inside the requested window. Extra resampled audio is discarded, and too little audio still stops decoding. Scan all 1,600 approved rows with the corrected decoder before training. Preserve the stopped checkpoint and use a separate `runs/176-paired` directory. The default file limit stays at 22 GB. Only an explicit `--disk-gb 23` for that output with local owner approval allows 23 GB. The chosen ceiling must also match on continuation after an intentional pause. No automatic retries.
+
 **Private forecasts.** Use a verified inactive 175 generation, its noise library, original manifest and a local two-second clip. Choose either `reference` or `enhanced`. The output directory must be new.
 
 ```bash

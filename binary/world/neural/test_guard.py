@@ -164,6 +164,34 @@ class Safety(unittest.TestCase):
             g.save(writer, reader, {}, status='complete')
         self.assertEqual(self.base.read_bytes(), b'original')
 
+    def test_retained_pair_disk_scope(self):
+        out = self.root/'176-paired'
+        limit = guard.DISK176 - 2*guard.LARGE_SLOT - guard.RESERVE
+
+        def large(existing=8, resume=False, disk=guard.DISK176, folder=out):
+            return guard.Guard(folder, PIN, existing, 'data', slot=guard.LARGE_SLOT,
+                               inputs=[self.base], continuation=resume, disk=disk)
+
+        with self.assertRaises(RuntimeError):
+            large(folder=self.root/'175-paired')
+        with self.assertRaises(RuntimeError):
+            large(disk=guard.DISK176+1)
+        with self.assertRaises(RuntimeError):
+            guard.Guard(out, PIN, 8, 'data', disk=guard.DISK176)
+        with self.assertRaises(RuntimeError), large(limit-1, disk=guard.DISK175):
+            self.fail()
+        with self.assertRaises(RuntimeError), large(limit):
+            self.fail()
+        with large(limit-1) as g:
+            self.assertEqual(g.identity['disk_bytes'], 23_000_000_000)
+            g.save(writer, reader, {}, status='paused')
+        with self.assertRaises(RuntimeError), large(resume=True, disk=guard.DISK175):
+            self.fail()
+        with large(limit-1, resume=True) as g:
+            self.assertEqual(g.load(reader), b'model-1')
+            g.save(writer, reader, {}, status='complete')
+        self.assertEqual(self.base.read_bytes(), b'original')
+
     def test_scoped_limits(self):
         large = guard.Guard(self.out, PIN, 1, 'data', gpu=True, slot=guard.LARGE_SLOT)
         prior = guard.Guard(self.out, PIN, 1, 'data', gpu=True)

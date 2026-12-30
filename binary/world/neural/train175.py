@@ -113,7 +113,7 @@ def checkpoint(g, obj, arms, stage, exe, status, reason, peak=0):
     cursor = {k: obj[k] for k in ('epoch', 'group', 'batch', 'train_count', 'curve',
                                   'captions_seen', 'versions', 'projected_s', 'progress')}
     cursor.update(reason=reason, updates=[a.step for a in arms], elapsed_s=g.elapsed,
-                  costs=budget175.measure(arms, peak_allocated=peak,
+                  costs=budget175.measure(arms, disk=g.disk, peak_allocated=peak,
                                           peak_reserved=g.peaks['gpu_bytes']))
     path = g.save(write, verify, cursor, status=status)
     print(status, reason, 'rounds', epoch, 'groups', group, 'steps_each', arms[0].step,
@@ -250,10 +250,10 @@ def run(args, tape, g):
                                                    'digest', 'train_count')))
         check((obj['epoch'], obj['group']) == (g.cursor['epoch'], g.cursor['group']))
         arms, stage = restore(obj, args.noise, args.device)
-        budget175.preflight(arms, args.existing_bytes)
+        budget175.preflight(arms, args.existing_bytes, disk=g.disk)
     else:
         arms = [arm(i, args.noise, args.device) for i in range(2)]
-        estimate = budget175.preflight(arms, args.existing_bytes)
+        estimate = budget175.preflight(arms, args.existing_bytes, disk=g.disk)
         check(all(estimate[k]['trainable_parameters'] == net175.TRAINABLE for k in NAMES))
         obj = fresh(args.pin, tape, args.batch, False)
         stage = continue174.Stage(0)
@@ -328,6 +328,8 @@ def main():
     p.add_argument('--archive', type=Path, help='approved original ZIP, read-only')
     p.add_argument('--project-root', type=Path, help='common local project root for read-only inputs')
     p.add_argument('--existing-bytes', type=int, required=True)
+    p.add_argument('--disk-gb', type=int, choices=(22, 23), default=22,
+                   help='23 requires local approval for 176 and a separate output')
     p.add_argument('--batch', type=int, required=True, choices=(8, 16, 32))
     p.add_argument('--device', required=True, choices=('cuda',))
     p.add_argument('--continue', dest='continuation', action='store_true')
@@ -335,8 +337,11 @@ def main():
     args = p.parse_args()
     guard.preflight(args.pin)
     guard.stage('inputs')
-    check(0 <= args.existing_bytes <= budget175.MAX_EXISTING and args.pause_after >= 0)
-    check(args.out.absolute().parent == guard.RUNS and args.out.name.startswith('175-pair'))
+    disk = args.disk_gb * 1_000_000_000
+    check(0 <= args.existing_bytes <= budget175.max_existing(disk) and args.pause_after >= 0)
+    check(args.out.absolute().parent == guard.RUNS and
+          (args.out.name == '176-paired' or
+           (disk == guard.DISK175 and args.out.name.startswith('175-pair'))))
     check(guard.RUNS in args.noise.absolute().parents and '..' not in args.noise.parts)
     tape = data175.Tape(args.manifest, archive=args.archive, project_root=args.project_root)
     check(tape.train_count >= plan.N and tape.media_bytes+guard._ordinary(tape.manifest)
@@ -344,7 +349,7 @@ def main():
     noise_digest = guard._digest(args.noise)
     identity = tape.digest+':'+noise_digest
     with guard.Guard(args.out, args.pin, args.existing_bytes, identity,
-                     continuation=args.continuation, gpu=True, slot=budget175.SLOT,
+                     continuation=args.continuation, gpu=True, slot=budget175.SLOT, disk=disk,
                      inputs=[tape.manifest], preserve={args.noise: noise_digest}) as g:
         return run(args, tape, g)
 

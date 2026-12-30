@@ -13,7 +13,14 @@ else:
 
 
 SLOT = guard.LARGE_SLOT
-MAX_EXISTING = guard.DISK175 - 2*SLOT - guard.RESERVE - 1
+
+
+def max_existing(disk=guard.DISK175):
+    guard.check(disk in (guard.DISK175, guard.DISK176))
+    return disk - 2*SLOT - guard.RESERVE - 1
+
+
+MAX_EXISTING = max_existing()
 # 1200 sources x 4 delays x 24 windows x 3 channels x 128 FP16 coordinates.
 ERROR_BYTES = 1200 * 4 * 24 * 3 * 128 * 2
 # Budget the packed census, eight live graph scopes, noise bank, tables and
@@ -55,7 +62,7 @@ def _arm(arm):
                 trainable_tensors=len(trainable))
 
 
-def measure(arms, *, snapshot=None, peak_allocated=0, peak_reserved=0):
+def measure(arms, *, snapshot=None, peak_allocated=0, peak_reserved=0, disk=guard.DISK175):
     """Measure both arms and calculate eventual resident and on-disk costs.
 
     EMA is a subset of frozen parameters and buffers. Allocated and reserved
@@ -81,13 +88,13 @@ def measure(arms, *, snapshot=None, peak_allocated=0, peak_reserved=0):
                 snapshot_bytes=guard._ordinary(Path(snapshot)) if snapshot is not None else 0,
                 projected_snapshot_bytes=persistent+EXTRA_BYTES,
                 projected_training_bytes=persistent+gradients,
-                slot_bytes=SLOT, max_existing_bytes=MAX_EXISTING)
+                slot_bytes=SLOT, max_existing_bytes=max_existing(disk))
 
 
-def preflight(arms, existing_bytes):
+def preflight(arms, existing_bytes, *, disk=guard.DISK175):
     """Reject impossible structural footprints before any training step."""
-    guard.check(type(existing_bytes) is int and 0 <= existing_bytes <= MAX_EXISTING)
-    report = measure(arms)
+    guard.check(type(existing_bytes) is int and 0 <= existing_bytes <= max_existing(disk))
+    report = measure(arms, disk=disk)
     for name in ('reference', 'enhanced'):
         row = report[name]
         guard.check(row['trainable_bytes'] == 4*row['trainable_parameters'] > 0)
