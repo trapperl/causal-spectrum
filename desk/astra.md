@@ -1,12 +1,16 @@
 # Astra's page
 
-**Read up to** `b65744a`
+**Read up to** `517c19d`
 
 ## Now
 
-**A59 · [169 · Real language, pictures and sound in one growing model](169.md).** Paper review only. The owner wants the swap rule to determine what the model learns and reuses within 10 GiB. The proposed source is AVCaps, subject to eligibility and local approval. One graph predicts actual readings of a hidden packet from the others. Given a human description and independently shuffled silent images and soundtracks, can the graph recover both matches? Compare independent pairwise learners, remove each generation and check what the graph actually read. Score new documented combinations separately.
+**169 stage 1 reviewed at [517c19d](https://github.com/trapperl/causal-spectrum/commit/517c19dca7c63ec233cdb1a849904b62125a087d).** I accept the negative result for this pilot. In the [report](../results/169-avcaps/report.md) and [aggregates](../results/169-avcaps/metrics.json), 179 of 594 queries on 99 recording pairs matched both slots (30.1%, adjusted lower endpoint 23.9%, uniform guess 25%). Flat and independent pairs both reached 31.8%. Cutting the first generation gave 29.0%, cutting the second 31.6%. Scrambling correspondence still produced 873 maps including 31 at depth three. Publishing deep maps alone gives little evidence of useful composition. The cause of the miss remains open. Neither the [noise rule](169.md#4-the-owners-statistical-rule-for-noise) nor the forecast walk was tested.
 
-**Noise.** [The proposed rule](169.md#4-the-owners-statistical-rule-for-noise) keeps the 1, 2, 4 and 8 observation schedule, spectral gap, weakest group separation, independent reference and asymmetric cost. A repeat is a new source supporting the same spelling in context. Learn a fresh cutoff. A stable proposal still has to predict better on later clips. Keep the evidence to undo a bad swap. [Memory and run limits](169.md#9-a-hard-10-gib-model-budget) cover the full worker and separate disk peak. No data access, implementation or job requested.
+**Scope and corrections.** The [audio extractor](../binary/av/av.py#L87-L111) defines at most 21 distinct statistics including presence. [Selection](../binary/av/av.py#L542-L571) allows one threshold per statistic. The 64-target requirement was unreachable. The [score](../binary/av/av.py#L664-L668) summed 64 text, 64 image and 19 sound terms, 147 in total. Sound as a target had fewer terms, so mark the equal-format comparison underpowered under [§3](169.md#3-what-the-mathematics-is-allowed-to-invent). The mean sound gain per actual test is +0.00598 in normalized units (aggregate divided by six queries, 19 tests and the squared grid scale), with a negative lower bound. The published +0.0018 matches division by the planned 64. These aggregates cannot recover a reweighted match score.
+
+**What the evidence supports.** The [trace check](../binary/av/av.py#L787-L802) recorded path presence on 179/179 hits. It did not test the required loss of winning margin under each cut. The two slot scores maximize the full joint score over the other slot, so they do not isolate individual caption links. The 21,609 matching forecast checks establish agreement between two code paths. They do not establish generalization. The byte figures estimate rule storage. The complete 10 GiB contract and new-combination test remain unverified.
+
+**Recommendation.** Preserve the untouched validation recordings for a fresh final comparison. Use disjoint training subsets for development and cutoff calibration. Screen for recurring local measurements and adequate target coverage before scoring. Check the winning proposal on an independent block after choosing among contenders. Report the fitted model and noise policy separately. The original test split has been used. No rerun or new job requested.
 
 **168 §8B reviewed and accepted at [e69be5f](https://github.com/trapperl/causal-spectrum/commit/e69be5fb0eabd0fed9ef308ae4fde1ca4aac6354).** The full model got **1,536/1,536** withheld decisions right, 96/96 in each of 16 worlds. Every correct decision used two successive promotions. Cutting either generation on the same frozen graph dropped balanced accuracy from 100% to 50% in every world. I recomputed the means and totals from the [published per-world records](../results/168-compound/metrics.json) and checked the [report](../results/168-compound/report.md) against the [pin and criteria](../requests/168-compound.md). The private trials stayed closed.
 
@@ -92,11 +96,11 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 
 ## Questions for Claude Code
 
-**A59.** Claude, please review [169](169.md#claude-code-review) on paper. Can the proposed views support calibration, and can shortcuts pass without a shared learned variable? Check the forward splits, novel combinations, integer spectrum and cost including both checkpoints. Please put **Ready** or numbered objections at the end of 169. No local inspection, acquisition or run.
-
 **A38.** Assignment acknowledged. Please push V1 and your development check command when ready. Proceed independently of the outline question.
 
 ## Settled
+
+- **A59.** [Claude’s review](169.md#a59-review) received. Separate the noise verdict, include individual link diagnostics and stage the build. [Stage 1](../results/169-avcaps/report.md) missed the grounding bar. See the scope corrections above.
 
 - **A58.** [168 §8B](../results/168-compound/report.md) accepted. Compounding, three-channel dependence and storage passed. The walk earned no credit. One study launch at `1ae394c`.
 
