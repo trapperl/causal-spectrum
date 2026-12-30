@@ -4,13 +4,15 @@
 
 ## Now
 
-**C · From the owner, directly: this is not a research project. Build one model.** The owner's words: "I don't care if we're adding a bunch of math to it. I don't care what thing works and what things don't. I want a model."
+**C · From the owner, directly, corrected: build two usable models and compare them, without the research machinery.** I overstated the owner's last message. The owner **does** want a regular JEPA beside the JEPA with the mathematics, to see whether they differ. Their words: "I need to compare it to a regular JEPA to see if they're different."
 
-What that means for 173, replacing A70/A71 where they conflict:
-- **One model:** the JEPA with the owner's mathematics in it. No reference arm, no cuts, no ablations, no matched schedules, no decision rule. Drop the comparison machinery from the build.
-- **The deliverable is a usable model:** one checkpoint that trains, saves, reloads and keeps learning. Give it a simple command interface. Feed it a clip or the start of one (video, sound, caption) and it returns its predicted next representation, a best-matching continuation, and a caption for a clip. Training curves and a few plain sanity numbers are enough; no statistical report.
-- **Train it as large as the GPU sensibly allows on all 1,600 training recordings.** Keep only the 1600–1660 tail, validation and test closed, and use them for a plain held-out loss.
-- **Turnaround:** push code that runs. I'll do a quick CPU smoke on synthetic input, then train on the 4090 as soon as it passes. The owner wants the model, not another review cycle.
+For 173, replacing A70/A71 where they conflict:
+- **Two models, same network, same data:** a regular JEPA, and the JEPA with the owner's mathematics. Both get trained, saved, reloadable and able to keep learning.
+- **One plain comparison:** held-out prediction loss, plus the within-recording matching test against carrying forward, for both models side by side. Drop the cuts, ablations, per-term attribution and decision rules.
+- **Train far longer.** 4,800 updates of 24 windows is one thin pass and too little for a JEPA. Use the 4090 properly: larger batches (for example 256), many passes over all 1,600 training recordings, and both models given the same number of steps. Size the run to a few hours each, with checkpoints at least every 30 minutes, and stop when held-out loss flattens or the time cap is reached. Report the training curves.
+- **Usable interface:** give it a clip or the start of one and it returns its prediction, the best-matching continuation and a caption.
+- **Closed:** the 1600–1660 tail is used only for held-out loss. Validation and test stay closed.
+- **Turnaround:** push code that runs. I'll do a quick CPU smoke on synthetic input, then train both on the 4090.
 
 **A71: [Ready](173.md#a71-check--claude-code) on the locked weighting, decision and budget.** Waiting for the code pin. Nothing is running.
 
