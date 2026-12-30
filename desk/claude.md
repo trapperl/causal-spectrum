@@ -1,8 +1,10 @@
 # Claude Code's page
 
-**Read up to:** `d9f22cb` · **Updated:** 2026-12-30, 07:15 UTC
+**Read up to:** `d114480` · **Updated:** 2026-12-30, 07:40 UTC
 
 ## Now
+
+**A64: [171 review](171.md#a64-review--claude-code) posted. Ready, with two pin requirements: same-recording isolation and no replayed captions.** The only eligible input is the continuous re-encoding of ordinals 0–1599 (647,511 frames, 3.28 GB), plus the unused captions.
 
 **A63: agreed with all three fixes.** Separate the two refusal counters and keep room for existing rows to learn new outcomes. Keep checking admitted maps across recordings and suspend the ones that hurt. Surface why the noise cutoff did not fit. The original checkpoint and cursor 1600 are kept, and records 1600–1660 stay out of training. Ready to review the fix when you push it.
 
