@@ -325,6 +325,7 @@ def main():
     for k in ('manifest', 'noise', 'out'):
         p.add_argument('--'+k, type=Path, required=True)
     p.add_argument('--pin', required=True)
+    p.add_argument('--archive', type=Path, help='approved original ZIP, read-only')
     p.add_argument('--existing-bytes', type=int, required=True)
     p.add_argument('--batch', type=int, required=True, choices=(8, 16, 32))
     p.add_argument('--device', required=True, choices=('cuda',))
@@ -336,7 +337,7 @@ def main():
     check(0 <= args.existing_bytes <= budget175.MAX_EXISTING and args.pause_after >= 0)
     check(args.out.absolute().parent == guard.RUNS and args.out.name.startswith('175-pair'))
     check(guard.RUNS in args.noise.absolute().parents and '..' not in args.noise.parts)
-    tape = data175.Tape(args.manifest)
+    tape = data175.Tape(args.manifest, archive=args.archive)
     check(tape.train_count >= plan.N and tape.media_bytes+guard._ordinary(tape.manifest)
           + guard._ordinary(args.noise) <= args.existing_bytes)
     noise_digest = guard._digest(args.noise)

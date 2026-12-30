@@ -163,13 +163,14 @@ def main():
     for key in ('run', 'noise', 'manifest', 'clip', 'out'):
         parser.add_argument('--'+key, type=Path, required=True)
     parser.add_argument('--arm', choices=ARMS, default='enhanced')
+    parser.add_argument('--archive', type=Path, help='same source ZIP as training')
     parser.add_argument('--horizon', type=int, choices=data175.HORIZONS, default=8)
     parser.add_argument('--retrieve', action='store_true',
                         help='search only the last completed round of training recordings')
     args = parser.parse_args()
     import torch
     torch.set_num_threads(1)
-    tape = data175.Tape(args.manifest)
+    tape = data175.Tape(args.manifest, archive=args.archive)
     arm, meta = restore(args, tape)
     with torch.no_grad():
         query(args, tape, arm, meta)

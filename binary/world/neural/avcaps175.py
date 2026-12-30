@@ -1,8 +1,9 @@
 """Prepare a private 175 recording list from the exact 173 AVCaps prefix.
 
 --files is a separate, locally approved JSONL map of exactly 1,600 {id,file}
-objects in the original index order. File names are relative to --out's
-directory under runs/. The mapping attests which original file owns each ID.
+objects in the original index order. File names are exact ZIP member names
+with --archive, otherwise paths relative to the output directory under runs/.
+The mapping attests which original file owns each ID.
 This stage reads metadata only. The training reader checks decoded length.
 """
 import argparse
@@ -74,21 +75,21 @@ def _rows(tape, index, captions, files, parent):
     return b''.join(lines), {s[:2] for s in stamps}
 
 
-def _validate(path, expected, forbidden):
+def _validate(path, expected, forbidden, archive=None):
     stamp = data175._identity(path.stat(follow_symlinks=False))
     check(stamp[:2] not in forbidden and stamp[2] == len(expected)
           and path.stat().st_mode & 0o077 == 0)
     with data.continuous.ordinary(path) as src:
         check(src.read(len(expected)) == expected)
     # The actual reader checks every file, unique ID, inode, split and path.
-    tape = data175.Tape(path)
+    tape = data175.Tape(path, archive=archive)
     check(tape.train_count == TRAIN and len(tape) == COUNT)
     check(all(meta[:2] not in forbidden for _, meta, _, _ in tape._rows))
     check(stamp == data175._identity(path.stat(follow_symlinks=False)))
     return tape
 
 
-def prepare(tape, index, captions, files, out, parent=None):
+def prepare(tape, index, captions, files, out, parent=None, archive=None):
     """Publish a validated new manifest without replacing any private file."""
     path = data175._path(out, guard.RUNS)
     check(not path.exists() and path.parent.is_dir())
@@ -97,16 +98,17 @@ def prepare(tape, index, captions, files, out, parent=None):
         check(tmp.write(expected) == len(expected))
         tmp.flush()
         os.fsync(tmp.fileno())
-        validated = _validate(Path(tmp.name), expected, forbidden)
+        validated = _validate(Path(tmp.name), expected, forbidden, archive)
         os.link(tmp.name, path, follow_symlinks=False)
-    result = _validate(path, expected, forbidden)
+    result = _validate(path, expected, forbidden, archive)
     check(result.digest == validated.digest)
     return result
 
 
-def verify(tape, index, captions, files, out, parent=None):
+def verify(tape, index, captions, files, out, parent=None, archive=None):
     """Reconstruct the expected list and return the validated training view."""
-    return _validate(data175._path(out, guard.RUNS), *_rows(tape, index, captions, files, parent))
+    return _validate(data175._path(out, guard.RUNS), *_rows(tape, index, captions, files, parent),
+                     archive=archive)
 
 
 def main():
@@ -115,6 +117,7 @@ def main():
     for key in ('tape', 'index', 'captions', 'files', 'out'):
         p.add_argument('--'+key, required=True, type=Path)
     p.add_argument('--parent', type=Path, help='bind the original 173 current.json tape identity')
+    p.add_argument('--archive', type=Path, help='approved original ZIP, read-only')
     p.add_argument('--verify', action='store_true', help='check an existing manifest read-only')
     args = vars(p.parse_args())
     load = verify if args.pop('verify') else prepare

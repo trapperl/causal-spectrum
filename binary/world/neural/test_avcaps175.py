@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import tempfile
 import unittest
+import zipfile
 from unittest.mock import patch
 
 if __package__:
@@ -88,6 +89,21 @@ class Manifest(unittest.TestCase):
         os.utime(self.root/'train.rgb', ns=(stamp.st_atime_ns, stamp.st_mtime_ns+1000000000))
         with self.assertRaises(RuntimeError):
             av.verify(*self.args)
+
+    def test_archive_manifest_does_not_read_payloads(self):
+        archive = self.root/'source.zip'
+        with zipfile.ZipFile(archive, 'x', compression=zipfile.ZIP_DEFLATED) as z:
+            for item in self.files:
+                z.writestr(item['file'], b'clip')
+            z.writestr('closed.mp4', b'closed')
+        previous = set(self.root.iterdir())
+        with patch.object(zipfile.ZipFile, 'open', side_effect=AssertionError):
+            t = av.prepare(*self.args, archive=archive)
+            self.assertEqual(av.verify(*self.args, archive=archive).digest, t.digest)
+            self.assertEqual(t.media_bytes, archive.stat().st_size)
+            self.assertEqual(t.train_count, 1200)
+            self.assertEqual(len(t), 1600)
+            self.assertEqual(set(self.root.iterdir()) - previous, {self.out})
 
     def test_identity_and_short_source(self):
         first = self.files[0]

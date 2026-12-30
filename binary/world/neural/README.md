@@ -14,7 +14,7 @@ The new pair starts with 51,942,112 trainable parameters per model and a frozen 
 
 **Input contract.** Provide a private UTF-8 JSONL manifest under `runs/` with one approved source per line. Required fields are a unique `id`, a relative `file` under the manifest directory, and `split` equal to `train` or `dev`. Order training rows first. Optional `caption` is eligible free text only. Omit it when unavailable. Optional `start` and `ticks` select a permitted range in eighths of a second, default 0 and 80, maximum 480 ticks. Each clip needs aligned video and audio, with at least 55 complete training ticks or 48 development ticks. The reader streams local files using existing FFmpeg. No URL, class label or hidden answer is an input. For earlier data, keep the same approved split and text exclusions. This code does not select or authorize a dataset.
 
-For the approved local AVCaps run, [avcaps175.py](avcaps175.py) reconstructs the manifest from the original 173 prefix and a locally verified JSONL map of 1,600 matching `id` and `file` entries in that order. Bind the complete 173 cursor via `--parent`. Keep both metadata files private. Only the existing 1,200 training sources and 400 development sources are eligible. No tail, validation set, test, category labels or external data.
+For the approved local AVCaps run, [avcaps175.py](avcaps175.py) reconstructs the manifest from the original 173 prefix and a locally verified JSONL map of 1,600 matching `id` and `file` entries in that order. With `--archive`, `file` is the exact member name in the original training ZIP. Pass the same `--archive` to the manifest builder, verification, trainer and query. Only the approved member for a requested recording is inflated into a bounded anonymous memory file. FFmpeg seeks within that file. The archive is counted once and remains intact. Bind the complete 173 cursor via `--parent`. Keep both metadata files private. Only the existing 1,200 training sources and 400 development sources are eligible. No tail, validation set, test, category labels or external data.
 
 Use at least 1,200 distinct training recordings and a separate development set. One round comprises 1,200 distinct sources. A seeded permutation assigns each source to one slot with a fixed confirmation fold. Each slot cycles over its assigned records. With an uneven count some slots repeat sooner. After 512 calibration steps, each round contains 115,200 window predictions per arm, packed in matched batches of 8, 16 or 32. The training command pins one size. Score at most the first 400 development recordings without augmentation. The training objective also contains spread penalties, so its absolute value differs from monitoring cosine loss.
 
@@ -26,7 +26,7 @@ Each round records actual read counts for new compounds, how many previous addit
 
 ```bash
 "$PYTHON" -B binary/world/neural/query175.py \
-  --run "$RUN" --noise "$NOISE" --manifest "$MANIFEST" --arm enhanced \
+  --run "$RUN" --noise "$NOISE" --manifest "$MANIFEST" --archive "$ARCHIVE" --arm enhanced \
   --clip "$CLIP" --horizon 8 --out "$PWD/runs/175-forecast"
 ```
 

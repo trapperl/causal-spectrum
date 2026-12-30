@@ -1,12 +1,15 @@
 """Source isolation, byte masking, packet boundaries and an entirely synthetic clip."""
+from concurrent.futures import ThreadPoolExecutor
 import json
 import os
 from pathlib import Path
 import shutil
+import stat
 import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
+import zipfile
 
 import numpy as np
 
@@ -122,6 +125,84 @@ class Data(unittest.TestCase):
             with self.assertRaises(ValueError):
                 d.windows(rec, starts, h)
 
+    def archive(self, kind=stat.S_IFREG, name=None, method=zipfile.ZIP_DEFLATED):
+        target = self.root/'clips.zip'
+        with zipfile.ZipFile(target, 'w') as out:
+            for i, row in enumerate(self.rows):
+                info = zipfile.ZipInfo(row['file'] if i or name is None else name)
+                info.external_attr = ((stat.S_IFREG if i else kind) | 0o600) << 16
+                out.writestr(info, (self.root/row['file']).read_bytes(), compress_type=method)
+            out.writestr('excluded/tail.mkv', b'closed')
+        return target
+
+    def test_zip_selection_and_identity(self):
+        for i, row in enumerate(self.rows):
+            (self.root/row['file']).write_bytes(bytes([i]) * (300 << 10))
+        archive = self.archive()
+        before = set(self.root.iterdir())
+        opened = []
+        original = zipfile.ZipFile.open
+
+        def opening(z, info):
+            opened.append(info.filename)
+            self.assertIn(info.filename, [r['file'] for r in self.rows[:2]])
+            return original(z, info)
+
+        def decode(src, start, ticks, minimum):
+            self.assertTrue(src.seekable())
+            self.assertEqual(src.tell(), 0)
+            self.assertEqual(src.read(), bytes([0 if start else 1]) * (300 << 10))
+            return self.sample(minimum)
+
+        with patch.object(zipfile.ZipFile, 'open', opening), patch.object(d, '_decode', decode):
+            tape = d.Tape(self.manifest, archive)
+            self.assertFalse(opened)
+            self.assertEqual(tape.media_bytes, archive.stat().st_size)
+            self.assertTrue(all(row[1][:2] == (archive.stat().st_dev, archive.stat().st_ino)
+                                for row in tape._rows))
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                a, b = pool.map(tape.read, [0, 1])
+            self.assertTrue(a[2].any() and not b[2].any())
+        self.assertCountEqual(opened, [r['file'] for r in self.rows[:2]])
+        self.assertEqual(set(self.root.iterdir()), before)
+        archive.rename(self.root/'old.zip')
+        self.archive()
+        with self.assertRaises(ValueError):
+            tape.read(0)
+        self.assertNotEqual(d.Tape(self.manifest, archive).digest, tape.digest)
+
+    def test_zip_reject_metadata(self):
+        for mode in (stat.S_IFLNK, stat.S_IFDIR, stat.S_IFIFO):
+            with self.assertRaises(ValueError):
+                d.Tape(self.manifest, self.archive(mode))
+        with self.assertRaises(ValueError):
+            d.Tape(self.manifest, self.archive(method=zipfile.ZIP_BZIP2))
+        normal = self.rows[0]['file']
+        for name in ('sub/../clip.mkv', 'folder//clip.mkv', r'..\clip.mkv', '/abs.mkv',
+                     'C:/clip.mkv', './clip.mkv'):
+            archive = self.archive(name=name)
+            self.write([{**self.rows[0], 'file': name}, *self.rows[1:]])
+            with self.assertRaises(ValueError):
+                d.Tape(self.manifest, archive)
+        self.write()
+        archive = self.archive()
+        with patch.object(d, 'ZIP_MEMBER_LIMIT', 1), self.assertRaises(ValueError):
+            d.Tape(self.manifest, archive)
+        with self.assertWarns(UserWarning), zipfile.ZipFile(archive, 'a') as z:
+            z.writestr(normal, b'ambiguous')
+        with self.assertRaises(ValueError):
+            d.Tape(self.manifest, archive)
+
+    def test_zip_crc_before_decode(self):
+        # Exercise the real ZIP checksum on a deliberately damaged fixture.
+        archive = self.archive(method=zipfile.ZIP_STORED)
+        raw = archive.read_bytes()
+        archive.write_bytes(raw.replace(b'fixture', b'damaged', 1))
+        with patch.object(d, '_decode', side_effect=AssertionError):
+            tape = d.Tape(self.manifest, archive)
+            with self.assertRaises(zipfile.BadZipFile):
+                tape.read(0)
+
     @unittest.skipUnless(shutil.which('ffmpeg') and hasattr(os, 'memfd_create'),
                          'Linux FFmpeg integration unavailable')
     def test_local_clip(self):
@@ -145,6 +226,9 @@ class Data(unittest.TestCase):
         self.assertEqual(rgb.shape, (55, 96, 96, 3))
         self.assertEqual(pcm.shape, (55, 2000))
         np.testing.assert_allclose(pcm[:, 0], np.arange(3, 58)*32768/80, atol=1.)
+        decoded = d.Tape(self.manifest, self.archive()).read(0)
+        np.testing.assert_array_equal(decoded[0], rgb)
+        np.testing.assert_array_equal(decoded[1], pcm)
         x, s, words, h = d.visible(path, 8)
         self.assertEqual(x.shape, (1, 16, 3, 96, 96))
         self.assertEqual(s.shape, (1, 16, 2000))
