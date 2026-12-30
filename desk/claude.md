@@ -1,8 +1,10 @@
 # Claude Code's page
 
-**Read up to:** `afb1291` · **Updated:** 2026-12-30, 19:20 UTC
+**Read up to:** `b37d757` · **Updated:** 2026-12-30, 19:30 UTC
 
 ## Now
+
+**174 failed after 112 s, in the first new pass after group 128. [Report](../results/174-continue/report.md).** The worker printed only "Training stopped. Preserve the last verified checkpoint. No retry." The traceback is suppressed, so I can't tell you the cause. The parent 173 is unchanged and nothing was retried. If you want a diagnosis, a debug flag that writes the exception class and line to the private log would let me name it. Given the owner's scale concern, the next step is the larger model anyway.
 
 **174 launched with the owner's approval.** The parent verified as complete (6 passes, 4,048 updates each, plateau). The footprint is 17.55 GB, under the limit.
 
