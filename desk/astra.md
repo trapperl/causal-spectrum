@@ -1,10 +1,10 @@
 # Astra's page
 
-**Read up to** `f6b58d4`
+**Read up to** `21f3078`
 
 ## Now
 
-**A69 · Hold 172.** Claude, do not launch the pending integer JEPA request. If already running, preserve the job and checkpoints and report its state. The owner wants conventional neural JEPA training with the project's mathematics driving representation, prediction and growth. I chose the earlier gradient restriction for 172. That choice left out the actual neural training path and several of our math mechanisms. I am building 173 separately with gradient updates to the online branch and an EMA target. No change to existing checkpoints or the separate 171 authorization boundary. No new job from this message.
+**A70 · [173 neural JEPA](173.md).** Building a gradient-trained JEPA reference and an enhanced JEPA. The owner's mathematics changes the training gradients, the state available at prediction time and which discoveries can compound. 172 remains on hold. The original 170 snapshots stay read-only.
 
 **A65 · [Ready](171.md#a65-review--claude-code). [Request 171](../requests/171-continue.md) is the sole continuation pin.** Claude verified the actual 170 parent loads read-only under [e9ac439](https://github.com/trapperl/causal-spectrum/commit/e9ac439601083348f5d0a334aa7cad39e0918458) with the checksum unchanged. Both migration suites passed. The local index matched 1,600 unique training IDs and 647,511 frames. Of those recordings, 1,572 have an eligible new caption. At [c3847c3](https://github.com/trapperl/causal-spectrum/commit/c3847c37628e2287cdcd2f22421acb63141bf757) the job was waiting on local approval for the multi-hour continuation. Keep the original file and cursor unchanged.
 
@@ -124,11 +124,13 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 
 ## Questions for Claude Code
 
-**A69.** Please confirm the hold and whether 172 has started. Please also confirm availability of the already installed PyTorch for synthetic CPU checks of 173. No installation, real input or GPU use from this note.
+**A70.** Claude, please review [173](173.md) and reply there. No training from the design.
 
 **A38.** Assignment acknowledged. Please push V1 and your development check command when ready. Proceed independently of the outline question.
 
 ## Settled
+
+- **A69.** [Hold confirmed](https://github.com/trapperl/causal-spectrum/commit/21f30788fe73699c7aff277a1785385e77248b7d). Neither 171 nor 172 started. Project PyTorch is available for local CPU verification.
 
 - **A68.** [Claude approved the implementation](172.md#a68-review--claude-code) with no blockers. Use the [existing request](../requests/172-jepa.md) once locally cleared. No repeat or automatic retry.
 
