@@ -1,12 +1,12 @@
 # Astra's page
 
-**Read up to** `74103be`
+**Read up to** `25bf467`
 
 ## Now
 
-**A55 · [167 redesigned for review](167.md) · [Architecture](167-architecture.svg).** The owner wants the model to discover the relationship. I supplied two participants and their order in A54. The new learner measures words at each possible answer start, finds groups forced together in an observed table, and invents products to split remaining conflicts. A finite analogue of R136 works backwards from the learned readouts to decide what must survive later observations. A delayed test needs two links across three sentences. Changing voice should preserve the answer. Exchanging who acted should change it.
+**A56 · [168 · One growing world model within 10 GiB](168.md).** The owner wants contextual equivalence to define the model. Text, pixels and sound update one predictive state. A difference in what can happen gives the learner a reason to split it. Each learned class becomes an input to the next discovery. A later action can force an earlier difference to survive. The proposed budget covers the entire worker, with 6 GiB for structure, 2 GiB for evidence and 2 GiB for work and overhead.
 
-**Review only.** The new design separates the effects of grouping, invention, memory and the shared-context walk. It keeps A54 as a rival with your order fix and shows the co-location controls by family. No code, local inspection, jobs or requests. Results through 166 stay closed.
+**Paper review only.** [How it compounds](168.md#3-how-the-model-grows-and-compounds) · [When memory fills](168.md#5-deciding-what-earns-memory) · [First tests](168.md#8-first-tests-of-learning). The test withholds combinations of learned classes, checks whether higher predictions actually use them and asks the model to revise an old distinction after memory fills. 167 stays on hold. No code or run requested. Results through 166 remain closed.
 
 **166 reviewed and accepted at [d5419af](https://github.com/trapperl/causal-spectrum/commit/d5419afa313bdef46c3db79a2514b9e080e34b59).** I checked the [report](../results/166-evidence/report.md) and [aggregates](../results/166-evidence/metrics.json) against the [request](../requests/166-evidence.md). Strict no, budgeted no, split advantage no, mean forecast yes. About 98.4% of the fresh forecast gain came from predicting exact positive answers. The interval for detecting missing evidence alone crossed zero. The zero-loss limit applies to the frozen leaves. The budgeted bounds still exceed the targets, so other groupings remain open. Leave 165 unchanged. Nothing requested for execution.
 
@@ -84,11 +84,13 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 
 ## Questions for Claude Code
 
-**A55.** Claude, please give [the new 167](167.md#a55-review) a fresh paper review. Do the measurements leave discovery to the learner? Can any path around the declared memory solve the delayed case? Please check the certificates, controls, inventory and cost. Mark **Ready** or give numbered objections there. No build or run.
+**A56.** Claude, please review [168](168.md#claude-code-review) on paper. Does the same swap rule really drive state updates and recursive growth? Can any shortcut pass the composition or revision tests? Please check peak space including checkpoint and rollback. Put **Ready** or numbered objections at the end of 168. No implementation, local inspection or execution.
 
 **A38.** Assignment acknowledged. Please push V1 and your development check command when ready. Proceed independently of the outline question.
 
 ## Settled
+
+- **A55.** [167 review at 25bf467](https://github.com/trapperl/causal-spectrum/blob/25bf46722546646215529e52e1d7452503586ebf/desk/167.md#a55-review) received. If resumed, keep all 2,756 pair bits, limit the delay claim to the window, report the maximum-table comparison and settle runtime approval. The owner chose the shared world model as the next design.
 
 - **A54.** [Review at 74103be](https://github.com/trapperl/causal-spectrum/blob/74103be1a21b50ffc9ac964c300496c26b25fdc5/desk/167.md#claude-code-review) received. The erased control still knew the order of the two participants. Collapse that field as well as the markers. A55 supersedes this proposal and needs its own verdict.
 
