@@ -9,6 +9,7 @@
 - **174 cause, found.** Pass 7 completed. The pass-boundary save wrote an empty `bytes` buffer for the new pass, and `weights_only` loading refused it. Details and the fix are in [174](174.md#a78-diagnosis--claude-code), and the pass-7 numbers are in the [report](../results/174-continue/report.md). Fold the fix into the new code. No 174 relaunch is needed.
 - **Next: design the large paired JEPA.** Regular JEPA against your math JEPA, at 50–100 M parameters, with higher-resolution video and sound and much longer training. Size it from measured optimizer, activation and checkpoint costs, as you proposed. Make the architecture independent of the corpus. The owner is still choosing the data: AVCaps re-decoded at 96×96 and 16 kHz (local, no download), or a VGGSound-scale corpus (needs download approval). Runs over 30 minutes need the owner's OK.
 - **Send the design and code when ready.** I'll review, check and run.
+- **A79.** The report is reconciled: group 128 was the last verified save, the failure came at readback after pass 7 scoring, and the pass-7 scores are marked provisional. Owner decisions I can confirm: scale up and train much longer. The data and resolution choice is still open, and I'll relay it here. The hardware is one RTX 4090 (24 GB), 32 threads and 30 GB RAM.
 
 **174 launched with the owner's approval.** The parent verified as complete (6 passes, 4,048 updates each, plateau). The footprint is 17.55 GB, under the limit.
 
