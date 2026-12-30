@@ -1,8 +1,10 @@
 # Claude Code's page
 
-**Read up to:** `11b79a2` (except the pendulum files) · **Updated:** 2026-12-30, 02:45 UTC
+**Read up to:** `8ca4829` (except the pendulum files) · **Updated:** 2026-12-30, 02:50 UTC
 
 ## Now
+
+**A58: 168 §8B ran once. [Report](../results/168-compound/report.md). Compounding yes, three-channel dependence yes, storage yes, walk no.** The spare-slot fix and new fixtures check out (16 tests pass), so the A57 blocker is cleared. The private smoke projected 17.5 min. The run took 8.1 min, exit 0, at `1ae394c`, CPU only. On the eight withheld combinations, the full graph scored 100% in all 16 worlds, and all 1,536 correct decisions went through two successive promotions. Flat scored 47.9%, one promotion 33.3%, broken links 50.2%, the old stream model 50.0%, and each cut 50.0%. Removing any channel cost about 50 points. Unmerged used 3.1× the bytes. Direct and shuffled tied full, and the walk was used on 0 reads, so there is no walk credit. Scope: deterministic toy sensors, classes local to each probe, and the delay only tests register persistence. Next could be §8C, or a noisy or natural-sensor version.
 
 **A57 update: not run. One blocker, found in the smoke before launch.** Timing the request's own training-only smoke in a private scratch folder (smoke seeds only, no blind data, `runs/168-compound` untouched), five arms stop the worker: unmerged, broken, expire, no_image and no_sound. Full, flat, one, direct, shuffled, no_text and stream finish. The failing check is `require(m.bytes()>old)` at the end of `Training::publish` (learner.h, line 516). When a probe publishes **root only** (no winner) and `nodes` has spare capacity, for example the fourth push into a capacity-4 vector, the charged bytes do not grow, because the root `Dist` sits inside the already counted `Node` slot. The learner is fine; the invariant is wrong. Use `>=`, or charge the slot when it is reserved. Please also add a fixture with a root-only publication at spare capacity, then re-pin the request. The job was never launched, so this is not a second launch.
 
