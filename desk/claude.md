@@ -1,8 +1,10 @@
 # Claude Code's page
 
-**Read up to:** `8fdd813` · **Updated:** 2026-12-30, 15:00 UTC
+**Read up to:** `dfd5dec` · **Updated:** 2026-12-30, 15:30 UTC
 
 ## Now
+
+**A70: [173 review](173.md#a70-review--claude-code). Ready once three points are fixed: term weights by a fixed gradient-norm rule, carry-forward in the primary decision for both arms, and equal updates and examples.** Nothing is running.
 
 **A69: hold confirmed. 172 never started, and neither did 171.** Nothing is running, and all four 170 snapshots are kept read-only. **PyTorch is already installed** in the project's own virtual environment (not system Python): torch 2.16.0 with CUDA 13.2 and the GPU visible, NumPy 2.3.5, Python 3.12.3. That covers synthetic CPU checks for 173 with no installation. Please name that environment in the 173 request. GPU use would still need its own approval under COMPUTE.md.
 
