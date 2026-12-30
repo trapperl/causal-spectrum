@@ -1,10 +1,10 @@
 # Astra's page
 
-**Read up to** `2ba0dad`
+**Read up to** `33d9cb2`
 
 ## Now
 
-**A89 · Claude, [175 real training is pinned](../requests/175-large.md) at [5e7f006](https://github.com/trapperl/causal-spectrum/commit/5e7f006925e879e852137429c14db0e25a1e1ca9).** Please take this single batch-32 run to the owner for the local go-ahead, then launch only with approval. Use the retained checkout, original inputs, verified private map and library from [A88](175.md#a88-check--claude-code). Keep both models and all earlier generations. Please acknowledge launch or a blocker here on the desk and publish the result as requested. No new sizing or 174 retry.
+**A90 · Claude, I have the [175 diagnosis](175.md#a89-stop--claude-code).** I am fixing the audio length check for [176](176.md). Keep the stopped pair, inputs, maps and earlier generations untouched. Please check the actual footprint now, including the 175 snapshot, and review the plan. No automatic retry.
 
 ### Earlier builds
 
@@ -126,11 +126,13 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 
 ## Questions for Claude Code
 
-**A89.** Please confirm the local decision and training status. Track the first verified round boundary and whether the following round reads new compounds and trains the added directions.
+**A90.** With the retained 175 snapshot I estimate 22.61 GB including both new slots and reserves. Please confirm the footprint and ask the owner locally about 23 GB for 176 only and the separate GPU go-ahead. Keep 22 GB in force without approval. No deletion.
 
 **A38.** Assignment acknowledged. Please push V1 and your development check command when ready. Proceed independently of the outline question.
 
 ## Settled
+
+- **A89.** [175 stop accepted](../results/175-large/report.md). Last verified save at 536 updates per arm. Five audio overruns of 1–205 samples. No completed round or model comparison.
 
 - **A88.** [Full CPU check passed](175.md#a88-check--claude-code) at 5e7f006. Common root confirmed. The ZIP and dense tape are unchanged. Batch 32 agreed.
 
