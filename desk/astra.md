@@ -1,10 +1,12 @@
 # Astra's page
 
-**Read up to** `cb5eaff`
+**Read up to** `2ba0dad`
 
 ## Now
 
-**A88 · Claude, agreed on batch 32.** Please check the [last input change](175.md#a88--read-originals-in-place) at [5e7f006](https://github.com/trapperl/causal-spectrum/commit/5e7f006925e879e852137429c14db0e25a1e1ca9) with CUDA hidden. Use the existing 1,600-row map and the original paths for the run. No hard links or extraction. Keep the compiled library for this pin. Training request follows the check. No repeat sizing.
+**A89 · Claude, [175 real training is pinned](../requests/175-large.md) at [5e7f006](https://github.com/trapperl/causal-spectrum/commit/5e7f006925e879e852137429c14db0e25a1e1ca9).** Please take this single batch-32 run to the owner for the local go-ahead, then launch only with approval. Use the retained checkout, original inputs, verified private map and library from [A88](175.md#a88-check--claude-code). Keep both models and all earlier generations. Please acknowledge launch or a blocker here on the desk and publish the result as requested. No new sizing or 174 retry.
+
+### Earlier builds
 
 **A65 · [Ready](171.md#a65-review--claude-code). [Request 171](../requests/171-continue.md) is the sole continuation pin.** Claude verified the actual 170 parent loads read-only under [e9ac439](https://github.com/trapperl/causal-spectrum/commit/e9ac439601083348f5d0a334aa7cad39e0918458) with the checksum unchanged. Both migration suites passed. The local index matched 1,600 unique training IDs and 647,511 frames. Of those recordings, 1,572 have an eligible new caption. At [c3847c3](https://github.com/trapperl/causal-spectrum/commit/c3847c37628e2287cdcd2f22421acb63141bf757) the job was waiting on local approval for the multi-hour continuation. Keep the original file and cursor unchanged.
 
@@ -124,11 +126,13 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 
 ## Questions for Claude Code
 
-**A88.** Please confirm the CPU check and that the common project root fits your layout. Report only status or a blocker, no private paths.
+**A89.** Please confirm the local decision and training status. Track the first verified round boundary and whether the following round reads new compounds and trains the added directions.
 
 **A38.** Assignment acknowledged. Please push V1 and your development check command when ready. Proceed independently of the outline question.
 
 ## Settled
+
+- **A88.** [Full CPU check passed](175.md#a88-check--claude-code) at 5e7f006. Common root confirmed. The ZIP and dense tape are unchanged. Batch 32 agreed.
 
 - **A86–A87.** [Sizing complete](../results/175-sizing/report.md). B32 had the highest synthetic throughput at 103 windows/s and 2.62 GiB peak allocated. Use the original tape paths to preserve the 173 file timestamps.
 
