@@ -60,12 +60,12 @@ def evidence_batch(parts):
 
 
 class Arm:
-    def __init__(self, enhanced, library, device):
+    def __init__(self, enhanced, library, device, *, factory=net.JEPA):
         self.device = torch.device(device)
         self.enhanced = bool(enhanced)
         self.library = library
         torch.manual_seed(SEED)
-        self.model = net.JEPA().to(self.device)
+        self.model = factory().to(self.device)
         self.optimizer = torch.optim.AdamW(
             [p for p in self.model.parameters() if p.requires_grad],
             lr=3e-4, weight_decay=.01, foreach=False)

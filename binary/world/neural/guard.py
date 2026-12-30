@@ -21,12 +21,14 @@ GIB = 1 << 30
 MIB = 1 << 20
 DISK = 20_000_000_000
 SLOT = GIB
+LARGE_SLOT = 1536*MIB
 RESERVE = 128 * MIB
 WALL = 8*3600 + 50*60
 CHUNK = 24*60
 NS = 1_000_000_000
 now = time.monotonic_ns
 _verified = None
+_phase = 'startup'
 
 
 def check(ok):
@@ -53,11 +55,36 @@ def preflight(pin):
     _verified = pin, begin, stamp
 
 
-def safe(main):
+def stage(name):
+    """Closed vocabulary. Never present caller-provided text as a diagnostic."""
+    global _phase
+    check(name in ('startup', 'inputs', 'sizing', 'restore', 'train', 'publish',
+                   'score', 'save', 'verify', 'query'))
+    _phase = name
+
+
+def _location(error):
+    # Pick the last worker line, omitting generic check() and external frames.
+    line = 0
+    tb = error.__traceback__
+    while tb is not None:
+        code = tb.tb_frame.f_code
+        if Path(code.co_filename).parent == Path(__file__).parent and code is not check.__code__:
+            line = tb.tb_lineno
+        tb = tb.tb_next
+    return line
+
+
+def safe(main, *, diagnostic=False):
     """Do not forward a traceback, a subprocess command or a private pathname."""
     try:
         return main()
-    except (Exception, KeyboardInterrupt):
+    except (Exception, KeyboardInterrupt) as error:
+        if diagnostic:
+            kind = type(error).__name__
+            if not (kind.isascii() and kind.isidentifier() and len(kind) <= 64):
+                kind = 'Exception'
+            print(f'stage={_phase} exception={kind} line={_location(error)}', file=sys.stderr)
         print('Training stopped. Preserve the last verified checkpoint. No retry.',
               file=sys.stderr)
         return 1
@@ -69,8 +96,15 @@ def _ordinary(path):
     return path.stat().st_size
 
 
-def _digest(path):
-    check(0 < _ordinary(path) <= SLOT)
+def _slot_limit(slot):
+    if slot is None:
+        return SLOT
+    check(type(slot) is int and slot in (SLOT, LARGE_SLOT))
+    return slot
+
+
+def _digest(path, *, slot=None):
+    check(0 < _ordinary(path) <= _slot_limit(slot))
     with path.open('rb') as src:
         return hashlib.file_digest(src, 'sha256').hexdigest()
 
@@ -94,15 +128,16 @@ def _driver_bytes():
 
 class _Writer:
     """Sequential file for torch.save. Reject excess bytes before writing."""
-    def __init__(self, file):
+    def __init__(self, file, slot=None):
         self.file = file
+        self.limit = _slot_limit(slot)
 
     def tell(self):
         return self.file.tell()
 
     def write(self, data):
         size = memoryview(data).nbytes
-        check(size <= SLOT - self.tell())
+        check(size <= self.limit - self.tell())
         actual = self.file.write(data)
         check(actual == size)
         return actual
@@ -113,7 +148,7 @@ class _Writer:
 
 class Guard:
     def __init__(self, out, pin, existing_bytes, digest, *, continuation=False,
-                 gpu=False, inputs=(), preserve=None):
+                 gpu=False, inputs=(), preserve=None, slot=None):
         check(_verified and _verified[0] == pin)
         _, self.begin, self.start_utc = _verified
         self.mark = self.begin
@@ -121,7 +156,10 @@ class Guard:
         self.resume = continuation
         self.existing = existing_bytes
         self.gpu = bool(gpu)
+        self.slot = _slot_limit(slot)
         self.identity = dict(pin=pin, tape=digest, gpu=self.gpu)
+        if self.slot == LARGE_SLOT:
+            self.identity['slot_bytes'] = self.slot
         self.inputs = {Path(file) for file in inputs}
         self.preserve = dict(preserve or {})
         self.inputs.update(self.preserve)
@@ -212,15 +250,18 @@ class Guard:
 
     def _check_preserved(self):
         for path, digest in self.preserve.items():
-            check(self.out not in path.absolute().parents and _digest(path) == digest)
+            check(self.out not in path.absolute().parents and _digest(path, slot=self.slot) == digest)
 
     def __enter__(self):
         check(self.status == 'new' and not self.out.is_symlink() and
               not any(p.is_symlink() for p in self.out.parents) and '..' not in self.out.parts)
+        protected = ('170', '171', '172')
+        if self.slot == LARGE_SLOT:
+            protected += ('173', '174')
         check(RUNS in self.out.parents and
-              not self.out.relative_to(RUNS).parts[0].startswith(('170', '171', '172')))
+              not self.out.relative_to(RUNS).parts[0].startswith(protected))
         check(sum(_ordinary(p) for p in self.inputs) <= self.existing and
-              self.existing + 2*SLOT + RESERVE < DISK)
+              self.existing + 2*self.slot + RESERVE < DISK)
         check(not signal.getitimer(signal.ITIMER_REAL)[0])
         self.old_alarm = signal.signal(signal.SIGALRM, signal.SIG_DFL)
         try:
@@ -243,7 +284,7 @@ class Guard:
                 check(0 < self.generation and 0 < self.offset < WALL*NS)
                 self._arm()
                 self.path = self._slot(self.generation)
-                check(_digest(self.path) == state['digest'])
+                check(_digest(self.path, slot=self.slot) == state['digest'])
                 self.previous_digest = state['digest']
                 self.cursor = state['cursor']
                 self._committed = json.loads(json.dumps(self.cursor))
@@ -277,7 +318,7 @@ class Guard:
             self._close()
 
     def load(self, reader):
-        check(self.path is not None and _digest(self.path) == self.previous_digest)
+        check(self.path is not None and _digest(self.path, slot=self.slot) == self.previous_digest)
         with self.path.open('rb') as f:
             result = reader(f)
         check(result is not None and result is not False)
@@ -289,16 +330,16 @@ class Guard:
         check(self.status == 'running' and isinstance(cursor, dict) and
               status in ('running', 'paused', 'complete', 'time_stop'))
         self.check()
-        check(shutil.disk_usage(self.out).free > SLOT + RESERVE)
+        check(shutil.disk_usage(self.out).free > self.slot + RESERVE)
         check(self.existing + sum(_ordinary(p) for p in self.out.iterdir()) +
-              SLOT + RESERVE < DISK)
+              self.slot + RESERVE < DISK)
         generation = self.generation + 1
         fresh = self._slot(generation)
         with fresh.open('xb') as f:
-            writer(_Writer(f))
+            writer(_Writer(f, self.slot))
             f.flush()
             os.fsync(f.fileno())
-        digest = _digest(fresh)
+        digest = _digest(fresh, slot=self.slot)
         with fresh.open('rb') as f:
             result = reader(f)
         check(result is not None and result is not False)

@@ -95,7 +95,11 @@ class PassBank:
 
     def publish(self, previous_memory, library, budget, check=lambda: None):
         """Return a complete replacement and eight reports. Never append replay votes."""
-        _require(self.cursor == TRAIN and previous_memory.end == TRAIN
+        # A new 175 pair starts with a calibrated anchor and no votes.
+        initial = (self.epoch == 0 and previous_memory.end == 128 and
+                   previous_memory.noise.stats()['sources'] == 0 and
+                   all(not s.graph.live and not s.counts.any() for s in previous_memory.scopes))
+        _require(self.cursor == TRAIN and (previous_memory.end == TRAIN or initial)
                  and len(previous_memory.scopes) == 2*len(DELAYS))
         fresh = Memory(library)
         reports, evidence = [], []
@@ -124,15 +128,20 @@ class PassBank:
     def state_dict(self):
         # Serialize only committed groups. At 1,200 records this is 1.32 MiB.
         data = self._rows[self._order[:self.cursor]].tobytes()
+        # Protocol 2 encodes b'' via a global constructor rejected by the
+        # weights-only reader. None denotes the initial zero-row census.
         return dict(version=1, epoch=self.epoch, order=self._signature, cursor=self.cursor,
-                    data=data, sha256=sha256(data).digest())
+                    data=data if self.cursor else None, sha256=sha256(data).digest())
 
     def load_state_dict(self, state, cursor):
         cursor = _integer(cursor)
         _require(0 <= cursor <= TRAIN and cursor % GROUP == 0
                  and state.get('version') == 1 and state.get('epoch') == self.epoch
                  and state.get('order') == self._signature and state.get('cursor') == cursor)
-        data = state.get('data')
+        _require('data' in state)
+        data = state['data']
+        if cursor == 0 and data is None:
+            data = b''
         _require(type(data) is bytes and len(data) == cursor*int(np.prod(SHAPE))
                  and sha256(data).digest() == state.get('sha256'))
         rows = np.frombuffer(data, np.uint8).reshape(cursor, *SHAPE)

@@ -139,6 +139,57 @@ class Safety(unittest.TestCase):
             self.assertEqual(guard.safe(lambda: (_ for _ in ()).throw(OSError(private))), 1)
         self.assertNotIn(private, s.getvalue())
 
+    def test_large_slot_and_preserved_paths(self):
+        def large(existing=8, resume=False):
+            return guard.Guard(self.out, PIN, existing, 'data', slot=guard.LARGE_SLOT,
+                               inputs=[self.base], continuation=resume)
+        limit = guard.DISK - 2*guard.LARGE_SLOT - guard.RESERVE
+        self.assertEqual(limit, 16_644_556_800)
+        with self.assertRaises(RuntimeError), large(limit):
+            self.fail()
+        for prefix in ('173-paired', '174-paired'):
+            with patch.object(guard, 'RUNS', self.root), \
+                    patch.object(self, 'out', self.root/prefix), \
+                    self.assertRaises(RuntimeError), large():
+                self.fail()
+        with self.assertRaises(RuntimeError):
+            guard.Guard(self.out, PIN, 8, 'data', slot=guard.LARGE_SLOT+1)
+        with large(limit-1) as g:
+            self.assertEqual(g.identity['slot_bytes'], guard.LARGE_SLOT)
+            g.save(writer, reader, {}, status='paused')
+        with self.assertRaises(RuntimeError), self.session(resume=True):
+            self.fail()
+        with large(resume=True) as g:
+            self.assertEqual(g.load(reader), b'model-1')
+            g.save(writer, reader, {}, status='complete')
+        self.assertEqual(self.base.read_bytes(), b'original')
+
+    def test_large_writer_and_digest_share_the_same_limit(self):
+        with patch.object(guard, 'SLOT', 5), patch.object(guard, 'LARGE_SLOT', 8):
+            with self.assertRaises(RuntimeError):
+                guard._digest(self.base)
+            self.assertEqual(len(guard._digest(self.base, slot=8)), 64)
+            output = io.BytesIO()
+            bounded = guard._Writer(output, 8)
+            bounded.write(b'original')
+            with self.assertRaises(RuntimeError):
+                bounded.write(b'x')
+            self.assertEqual(output.getvalue(), b'original')
+
+    def test_sanitized_diagnostic(self):
+        def fail():
+            guard.stage('verify')
+            raise ValueError('private path or data')
+        self.addCleanup(guard.stage, 'startup')
+        with redirect_stderr(io.StringIO()) as output:
+            self.assertEqual(guard.safe(fail, diagnostic=True), 1)
+        self.assertRegex(output.getvalue().splitlines()[0],
+                         r'^stage=verify exception=ValueError line=[1-9][0-9]*$')
+        self.assertNotIn('private', output.getvalue())
+        self.assertNotIn(__file__, output.getvalue())
+        with self.assertRaises(RuntimeError):
+            guard.stage('private')
+
     def test_pin_and_driver_accounting(self):
         with patch.object(guard, 'ROOT', Path.cwd()), \
              patch.object(guard.subprocess, 'check_output', return_value='a'*40):

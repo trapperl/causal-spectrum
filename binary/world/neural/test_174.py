@@ -56,6 +56,30 @@ def fixture(tape, exe):
     return parent174._read(buf, exe, tape, cursor), role
 
 
+def boundary(obj, arms, tape, exe, stats):
+    """Commit group zero with empty evidence and untrained new directions."""
+    stage = job.Stage(2)
+    obj['curve'].append({'pass': 2, 'growth': stats})
+    obj.update(epoch=2, group=0, stage=stage.state_dict(), arms=[a.state_dict() for a in arms])
+    assert obj['stage']['error'].numel() == 0
+    identity = DIGEST+':'+tape.digest+':'+guard._digest(Path(exe))
+    guard.RUNS.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=guard.RUNS) as tmp, \
+            patch.object(guard, '_verified', (PIN, guard.now(), guard.utc())):
+        with guard.Guard(Path(tmp)/'pair', PIN, 1, identity) as g:
+            g.save(lambda f: torch.save(obj, f),
+                   lambda f: job.verify(f, exe, DIGEST, PIN, tape.digest, 2, 0),
+                   dict(updates=[a.step for a in arms], passes=2, group=0), status='complete')
+            saved = g.load(job.load)
+    loaded, fresh = job.restore(saved, exe, 'cpu', DIGEST, PIN, tape.digest)
+    assert fresh.bank.cursor == 0 and fresh.bank.state_dict() == stage.bank.state_dict()
+    assert loaded[1].centers == arms[1].centers and saved['curve'] == obj['curve']
+    assert loaded[1].graph.state_dict() == arms[1].graph.state_dict()
+    for p in loaded[1].model.corrections.values():
+        assert p not in loaded[1].optimizer.state and torch.count_nonzero(p).item() == 0
+    return saved, loaded, fresh
+
+
 def test(exe):
     torch.set_num_threads(1)
     tape = Tape()
@@ -89,11 +113,13 @@ def test(exe):
     assert torch.equal(pred, enhanced.correct(pred, past, 1, 'full'))
     assert torch.equal(pred, enhanced.correct(pred, past, 1, 'no_memory'))
 
-    # The next actual gradient must reach the readout, not just a counter.
+    # Train the next group from the verified pass-boundary checkpoint.
     for arm in arms:
         arm.step = paired.steps(2, 0, 1200)
-    stage = job.Stage(2)
+    obj, arms, stage = boundary(obj, arms, tape, exe, stats)
+    enhanced = arms[1]
     stage.group(arms, tape, lambda: None)
+    assert stage.bank.cursor == 8 and all(a.step == paired.steps(2, 1, 1200) for a in arms)
     param = enhanced.model.corrections[key]
     assert param.abs().max().item() > 0
     assert enhanced.optimizer.state[param]['step'].item() == 1
@@ -102,7 +128,6 @@ def test(exe):
     assert torch.equal(pred[:, 2], enhanced.correct(pred, past, 1, 'full')[:, 2])
     assert not stage.errors[stage.order[:8]][stage.order[:8] % 8 == 0, :, :, 2].any()
     obj.update(epoch=2, group=1, stage=stage.state_dict(), arms=[a.state_dict() for a in arms])
-    obj['curve'].append({'pass': 2, 'growth': stats})
     identity = DIGEST+':'+tape.digest+':'+guard._digest(Path(exe))
     guard.RUNS.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(dir=guard.RUNS) as tmp, \
@@ -137,4 +162,4 @@ def test(exe):
 
 if __name__ == '__main__':
     test(sys.argv[1])
-    print('174 parent, growth, neural update, pause, restore, both forecasts and retirement passed')
+    print('174 pass-boundary reload, first gradient, pause, both forecasts and retirement passed')

@@ -35,11 +35,12 @@ def eligible(graph):
 
 
 class GrowingArm(learner.Arm):
-    def __init__(self, library, device):
-        super().__init__(True, library, device)
+    def __init__(self, library, device, *, factory=learner.net.JEPA):
+        super().__init__(True, library, device, factory=factory)
         self.model.corrections = torch.nn.ParameterDict()
         self.centers = {}
         self.last_error = None
+        self.reads.update(compound_reads_174=0, child_of_174_reads=0, correction_reads=0)
 
     def new_memory(self, state):
         graph = memory.Memory(self.library)

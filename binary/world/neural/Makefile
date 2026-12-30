@@ -27,8 +27,14 @@ core-check: $(LIB)
 	$(PYTHON) -B test_regrow.py
 	$(PYTHON) -B test_contrast174.py
 	$(PYTHON) -B test_refresh.py "$(LIB)"
+	$(PYTHON) -B test_budget175.py
+	$(PYTHON) -B test_data175.py
+	$(PYTHON) -B test_schedule175.py
+	$(PYTHON) -B test_stream175.py
 check: core-check
 	$(PYTHON) -B test_net.py
 	$(PYTHON) -B test_training.py "$(LIB)"
 	$(PYTHON) -B test_paired.py "$(LIB)"
 	$(PYTHON) -B test_174.py "$(LIB)"
+	$(PYTHON) -B test_net175.py
+	$(PYTHON) -B test_175.py "$(LIB)"

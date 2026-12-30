@@ -6,6 +6,30 @@ Both models take the same two seconds of images and audio and predict image, sou
 
 **Reference** uses a shared audiovisual GRU, convolutional sensor encoders and multiplicative gates. AdamW trains the online encoder and predictor. An exponential moving average supplies the stop-gradient targets. **Enhanced** starts from the same parameters and adds the shared-context loss, learned response classes and predictive memory. It sees the same windows. The optimizer states, target encoders and learned memory survive together in each saved generation.
 
+## Large paired JEPA (175)
+
+[Design and review](../../../desk/175.md) · [Architecture](net175.py) · [Training](train175.py) · [Resource measurements](profile175.py) · [Private query](query175.py)
+
+The new pair starts with 51,942,112 trainable parameters per model and a frozen 8,804,256-parameter EMA copy in each. The enhanced arm also uses the measurement anchor and the five mathematical learning signals. The input format changes, so keep previous generations separate. A new architecture needs its own request and owner approval. No previous run is resumed by this guide.
+
+**Input contract.** Provide a private UTF-8 JSONL manifest under `runs/` with one approved source per line. Required fields are a unique `id`, a relative `file` under the manifest directory, and `split` equal to `train` or `dev`. Order training rows first. Optional `caption` is eligible free text only. Omit it when unavailable. Optional `start` and `ticks` select a permitted range in eighths of a second, default 0 and 80, maximum 480 ticks. Each clip needs aligned video and audio, with at least 55 complete training ticks or 48 development ticks. The reader streams local files using existing FFmpeg. No URL, class label or hidden answer is an input. For earlier data, keep the same approved split and text exclusions. This code does not select or authorize a dataset.
+
+Use at least 1,200 distinct training recordings and a separate development set. One round comprises 1,200 distinct sources. A seeded permutation assigns each source to one slot with a fixed confirmation fold. Each slot cycles over its assigned records. With an uneven count some slots repeat sooner. After 512 calibration steps, each round contains 115,200 window predictions per arm, packed in matched batches of 8, 16 or 32. The training command pins one size. Score at most the first 400 development recordings without augmentation. The training objective also contains spread penalties, so its absolute value differs from monitoring cosine loss.
+
+Each round records actual read counts for new compounds, how many previous additions received an optimizer step and how many moved away from zero, noise decisions and the two models' curves. Growth and scoring precede the next empty census. The empty payload is represented by an explicit null and retains its length and digest checks. Every checkpoint is read with `weights_only=True`. The verified snapshot contains both models, anchors, optimizer states, learned directions, evidence and a deterministic sampler cursor. Keep the associated manifest, recordings and noise library unchanged. An intentional pause can be continued at the same pin and configuration. No automatic retries.
+
+**Resource limits.** The 10 GiB combined ceiling includes both arms. The guard caps CUDA allocation at 4 GiB and worker RSS at 5 GiB, and checks available driver telemetry. A synthetic sizing invocation exercises one batch size and counts serialized model bytes without saving synthetic weights. Treat projections separately from peak measurements. Real training requires two 1,536 MiB slots and 128 MiB reserve inside the total file budget. The first calibrated save, first training group, subsequent timed saves and each round boundary are verified before rotation.
+
+**Private forecasts.** Use a verified inactive 175 generation, its noise library, original manifest and a local two-second clip. Choose either `reference` or `enhanced`. The output directory must be new.
+
+```bash
+"$PYTHON" -B binary/world/neural/query175.py \
+  --run "$RUN" --noise "$NOISE" --manifest "$MANIFEST" --arm enhanced \
+  --clip "$CLIP" --horizon 8 --out "$PWD/runs/175-forecast"
+```
+
+The forecast contains three 128-dimensional vectors. The caption row is marked unavailable and zeroed when the arm saw no caption targets. Optional `--retrieve` searches only the most recent complete training round. Its preview and caption are retrieved training examples. Do not publish them.
+
 ## Continue and query 174
 
 [174](../../../desk/174.md) keeps both 173 models and resumes from the **completed** pass count. Use [continue174.py](continue174.py) only with the reviewed 174 request. It requires the separate, inactive 173 parent and original compiled noise library. The guard verifies the parent again before every child commit. A 174 pause keeps the partial source census and error tensors with both networks. Never pass a 174 checkpoint to the original paired trainer.

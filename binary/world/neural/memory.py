@@ -18,7 +18,7 @@ def encode(bits):
 
 class Probes:
     """Fixed observations of a training-only copy of the EMA. No moving code IDs."""
-    def __init__(self, points):
+    def __init__(self, points, *, allow_no_text=False):
         # One [I,S,T] triplet per training recording. Never use the withheld
         # caption at inference to choose probes, history features or thresholds.
         self.indices, self.cuts = [], []
@@ -26,6 +26,11 @@ class Probes:
             rows = points[:, k]
             if k == 2:
                 rows = rows[(rows != 0).any(1)]
+                if allow_no_text and not len(rows):
+                    # No caption targets or input bits can vote on this corpus.
+                    self.indices.append(list(range(8)))
+                    self.cuts.append([0.] * 8)
+                    continue
             if not len(rows):
                 raise ValueError('no calibration samples')
             order = np.argsort(-rows.var(axis=0), kind='stable')[:8]

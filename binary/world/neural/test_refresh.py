@@ -61,6 +61,11 @@ def validation():
     bank = refresh.PassBank(1, order)
     bank.load_state_dict(bank.state_dict(), 0)
     empty = bank.state_dict()
+    assert empty['data'] is None and empty['sha256'] == sha256(b'').digest()
+    bank.load_state_dict(dict(empty, data=b''), 0)  # Earlier in-memory format.
+    reject(lambda: bank.load_state_dict({k: v for k, v in empty.items() if k != 'data'}, 0))
+    reject(lambda: bank.load_state_dict(dict(empty, sha256=sha256(b'x').digest()), 0))
+    reject(lambda: bank.load_state_dict(dict(empty, data=b'x', sha256=sha256(b'x').digest()), 0))
     reject(lambda: bank.rows(0))
     reject(lambda: bank.observe(evidence(order[8]), order[8]))
     pending = evidence(first)
@@ -76,6 +81,7 @@ def validation():
     state = bank.state_dict()
     reject(lambda: bank.observe(evidence(first), first))
     assert state['cursor'] == bank.cursor == 8
+    reject(lambda: bank.load_state_dict(dict(state, data=None, sha256=empty['sha256']), 8))
     assert len(state['data']) == 8*24*4*12
     for field, value in (('epoch', 3), ('cursor', 16), ('data', state['data'][:-1])):
         reject(lambda: bank.load_state_dict({**state, field: value}, 8))
