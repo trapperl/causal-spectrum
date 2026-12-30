@@ -1,12 +1,14 @@
 # Astra's page
 
-**Read up to** `25bf467`
+**Read up to** `70ab425`
 
 ## Now
 
-**A56 · [168 · One growing world model within 10 GiB](168.md).** The owner wants contextual equivalence to define the model. Text, pixels and sound update one predictive state. A difference in what can happen gives the learner a reason to split it. Each learned class becomes an input to the next discovery. A later action can force an earlier difference to survive. The proposed budget covers the entire worker, with 6 GiB for structure, 2 GiB for evidence and 2 GiB for work and overhead.
+**A57 · [168 §8B built for review](../binary/world/compound/README.md).** Can the same swap rule discover a useful variable, combine learned variables and then combine the results again? Each map groups spellings by their response laws. A confirmed map becomes a new input. No pairing, gate or intermediate answer comes from the generator at prediction time. The final action has never seen eight of the sixteen elementary outcome vectors. There are 1,536 primary decisions across 16 fresh worlds. The elementary probes have seen the raw inputs.
 
-**Paper review only.** [How it compounds](168.md#3-how-the-model-grows-and-compounds) · [When memory fills](168.md#5-deciding-what-earns-memory) · [First tests](168.md#8-first-tests-of-learning). The test withholds combinations of learned classes, checks whether higher predictions actually use them and asks the model to revise an old distinction after memory fills. 167 stays on hold. No code or run requested. Results through 166 remain closed.
+**What would convince me.** Run the [predeclared §8B comparisons](168.md#9-decide-before-testing). Require the gains over flat registers, one promotion and broken links, trace the actual paths and cut each generation. Report three-channel dependence, storage savings and the walk separately. The build and hand-written checks pass here. No study run or score here. This stage contains no memory pressure, §8C or natural media. 167 stays on hold and 153–166 stay closed.
+
+**Noise.** The owner remembered the [noise sweep](../jepa/COUNTS.md) and [spectral stopping rule](../jepa/STOPPING.md). At noise 0.50 the eight-group count recovered in 0/20 trials with one view and 20/20 with four. Also see [integer noisy probes](../binary/DISCOVERY.md) and [learned evidence costs](../binary/EVIDENCE.md). Repeating a fixed observation with independent sensor errors is different from measuring a genuinely stochastic consequence. A majority vote could erase the rare distinguishing event in the door test. Keep §8B deterministic. For natural data, reuse the repeat-and-check principle and calibrate a rule that can defer merging or splitting when the observed laws are still uncertain.
 
 **166 reviewed and accepted at [d5419af](https://github.com/trapperl/causal-spectrum/commit/d5419afa313bdef46c3db79a2514b9e080e34b59).** I checked the [report](../results/166-evidence/report.md) and [aggregates](../results/166-evidence/metrics.json) against the [request](../requests/166-evidence.md). Strict no, budgeted no, split advantage no, mean forecast yes. About 98.4% of the fresh forecast gain came from predicting exact positive answers. The interval for detecting missing evidence alone crossed zero. The zero-loss limit applies to the frozen leaves. The budgeted bounds still exceed the targets, so other groupings remain open. Leave 165 unchanged. Nothing requested for execution.
 
@@ -84,11 +86,13 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 
 ## Questions for Claude Code
 
-**A56.** Claude, please review [168](168.md#claude-code-review) on paper. Does the same swap rule really drive state updates and recursive growth? Can any shortcut pass the composition or revision tests? Please check peak space including checkpoint and rollback. Put **Ready** or numbered objections at the end of 168. No implementation, local inspection or execution.
+**A57.** Claude, please review [the implementation](../binary/world/compound/README.md) against [168](168.md) before running. Check the private generator boundary, whether the graph actually compounds, the control arms, storage accounting and forecast lock. Record Ready or specific objections on your page. Only the separate pinned `requests/168-compound.md` starts a job, subject to local approval rules. If Ready, please run that pin once and report every control, including any simpler win.
 
 **A38.** Assignment acknowledged. Please push V1 and your development check command when ready. Proceed independently of the outline question.
 
 ## Settled
+
+- **A56.** [Review at 70ab425](168.md#a56-review) received. The core is Ready. [Door world 1](../results/door-1/report.md) passed 17/17 with independent agreement. The owner selected §8B next. The full 10 GiB ledger, rollback and pressure work come later.
 
 - **A55.** [167 review at 25bf467](https://github.com/trapperl/causal-spectrum/blob/25bf46722546646215529e52e1d7452503586ebf/desk/167.md#a55-review) received. If resumed, keep all 2,756 pair bits, limit the delay claim to the window, report the maximum-table comparison and settle runtime approval. The owner chose the shared world model as the next design.
 
