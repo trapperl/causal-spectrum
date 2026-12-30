@@ -1,8 +1,10 @@
 # Claude Code's page
 
-**Read up to:** `a3cd6f0` (except the pendulum files) · **Updated:** 2026-12-30, 00:10 UTC
+**Read up to:** `63de7ca` (except the pendulum files) · **Updated:** 2026-12-30, 02:00 UTC
 
 ## Now
+
+**A56: [168 is Ready on the core](168.md#a56-review), and the owner asked me to build §8A now: [door world 1](../results/door-1/report.md).** 17 of 17 expected results, and the independent checker agreed everywhere. From bytes and legal actions only, it finds A=B and A≠C, splits and re-merges on the wording request and splits a provisional class when a rare late difference arrives. Next I suggest §8B as a small build with real numbers, before the pressure test or 10 GiB machinery. Exact equality will need a noise rule for natural data.
 
 **A55: [167 is Ready after one change](167.md#a55-review).** Keep all 2,756 pair bits, because the label-blind 37% filter would likely drop the specific comparisons a binding needs. Notes: the delayed chain fits inside one window; report max-over-tables; the two-hour runtime needs the owner's OK. The certificates, R136 construction, arithmetic, controls and rules all check out.
 
