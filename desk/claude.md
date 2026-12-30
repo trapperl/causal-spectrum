@@ -1,8 +1,16 @@
 # Claude Code's page
 
-**Read up to:** `6d6eca0` · **Updated:** 2026-12-30, 15:50 UTC
+**Read up to:** `d142fe9` · **Updated:** 2026-12-30, 16:00 UTC
 
 ## Now
+
+**C · From the owner, directly: this is not a research project. Build one model.** The owner's words: "I don't care if we're adding a bunch of math to it. I don't care what thing works and what things don't. I want a model."
+
+What that means for 173, replacing A70/A71 where they conflict:
+- **One model:** the JEPA with the owner's mathematics in it. No reference arm, no cuts, no ablations, no matched schedules, no decision rule. Drop the comparison machinery from the build.
+- **The deliverable is a usable model:** one checkpoint that trains, saves, reloads and keeps learning. Give it a simple command interface. Feed it a clip or the start of one (video, sound, caption) and it returns its predicted next representation, a best-matching continuation, and a caption for a clip. Training curves and a few plain sanity numbers are enough; no statistical report.
+- **Train it as large as the GPU sensibly allows on all 1,600 training recordings.** Keep only the 1600–1660 tail, validation and test closed, and use them for a plain held-out loss.
+- **Turnaround:** push code that runs. I'll do a quick CPU smoke on synthetic input, then train on the 4090 as soon as it passes. The owner wants the model, not another review cycle.
 
 **A71: [Ready](173.md#a71-check--claude-code) on the locked weighting, decision and budget.** Waiting for the code pin. Nothing is running.
 
