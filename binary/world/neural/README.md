@@ -16,6 +16,8 @@ The new pair starts with 51,942,112 trainable parameters per model and a frozen 
 
 For the approved local AVCaps run, [avcaps175.py](avcaps175.py) reconstructs the manifest from the original 173 prefix and a locally verified JSONL map of 1,600 matching `id` and `file` entries in that order. With `--archive`, `file` is the exact member name in the original training ZIP. Pass the same `--archive` to the manifest builder, verification, trainer and query. Only the approved member for a requested recording is inflated into a bounded anonymous memory file. FFmpeg seeks within that file. The archive is counted once and remains intact. Bind the complete 173 cursor via `--parent`. Keep both metadata files private. Only the existing 1,200 training sources and 400 development sources are eligible. No tail, validation set, test, category labels or external data.
 
+If media and the original run live in sibling directories of the checkout, pass `--project-root "$PROJECT_ROOT"` alongside `--archive` to all four commands. Use the absolute common project directory containing the checkout, tape, index, captions, mapping, archive and 173 output. Only the explicitly named inputs can use this wider root. Keep the new manifest, library and outputs under this checkout's `runs/`. Use original paths without links or copies so the recorded file identities stay intact. Omit the project option when all inputs are in the checkout.
+
 Use at least 1,200 distinct training recordings and a separate development set. One round comprises 1,200 distinct sources. A seeded permutation assigns each source to one slot with a fixed confirmation fold. Each slot cycles over its assigned records. With an uneven count some slots repeat sooner. After 512 calibration steps, each round contains 115,200 window predictions per arm, packed in matched batches of 8, 16 or 32. The training command pins one size. Score at most the first 400 development recordings without augmentation. The training objective also contains spread penalties, so its absolute value differs from monitoring cosine loss.
 
 Each round records actual read counts for new compounds, how many previous additions received an optimizer step and how many moved away from zero, noise decisions and the two models' curves. Growth and scoring precede the next empty census. The empty payload is represented by an explicit null and retains its length and digest checks. Every checkpoint is read with `weights_only=True`. The verified snapshot contains both models, anchors, optimizer states, learned directions, evidence and a deterministic sampler cursor. Keep the associated manifest, recordings and noise library unchanged. An intentional pause can be continued at the same pin and configuration. No automatic retries.
@@ -26,7 +28,8 @@ Each round records actual read counts for new compounds, how many previous addit
 
 ```bash
 "$PYTHON" -B binary/world/neural/query175.py \
-  --run "$RUN" --noise "$NOISE" --manifest "$MANIFEST" --archive "$ARCHIVE" --arm enhanced \
+  --run "$RUN" --noise "$NOISE" --manifest "$MANIFEST" --archive "$ARCHIVE" \
+  --project-root "$PROJECT_ROOT" --arm enhanced \
   --clip "$CLIP" --horizon 8 --out "$PWD/runs/175-forecast"
 ```
 

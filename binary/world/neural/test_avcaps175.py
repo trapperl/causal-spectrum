@@ -18,7 +18,9 @@ class Manifest(unittest.TestCase):
         av.guard.RUNS.mkdir(exist_ok=True)
         tmp = tempfile.TemporaryDirectory(dir=av.guard.RUNS)
         self.addCleanup(tmp.cleanup)
-        root = self.root = Path(tmp.name)
+        self.project = Path(tmp.name)
+        root = self.root = self.project/'data'
+        root.mkdir()
         self.index, self.words = root/'index', root/'captions'
         self.map, self.out = root/'approved', root/'manifest'
         self.parent = root/'parent'
@@ -104,6 +106,36 @@ class Manifest(unittest.TestCase):
             self.assertEqual(t.train_count, 1200)
             self.assertEqual(len(t), 1600)
             self.assertEqual(set(self.root.iterdir()) - previous, {self.out})
+
+    def test_sibling_media_without_links_or_writes(self):
+        checkout = self.project/'worktrees'/'large'
+        local = checkout/'runs'
+        local.mkdir(parents=True)
+        archive = self.root/'train.zip'
+        with zipfile.ZipFile(archive, 'x', compression=zipfile.ZIP_DEFLATED) as z:
+            for item in self.files:
+                z.writestr(item['file'], b'clip')
+        originals = (archive, self.root/'train.rgb', self.root/'train.pcm',
+                     self.index, self.words, self.map, self.parent/'current.json')
+
+        def stamps():
+            return [(p.stat().st_ino, p.stat().st_nlink, p.stat().st_ctime_ns) for p in originals]
+
+        before = stamps()
+        args = [*self.args[:4], local/'manifest', self.parent]
+        with patch.object(av.guard, 'ROOT', checkout), patch.object(av.guard, 'RUNS', local):
+            with self.assertRaises(ValueError):
+                av.prepare(*args, archive=archive)
+            for root in (self.root/'parent', Path('/'), Path('relative')):
+                with self.assertRaises(ValueError):
+                    av.prepare(*args, archive=archive, project_root=root)
+            with self.assertRaises(ValueError):
+                av.prepare(*self.args, archive=archive, project_root=self.project)
+            tape = av.prepare(*args, archive=archive, project_root=self.project)
+            after = av.verify(*args, archive=archive, project_root=self.project)
+            self.assertEqual(tape.digest, after.digest)
+            self.assertEqual(tape.media_bytes, archive.stat().st_size)
+            self.assertEqual(stamps(), before)
 
     def test_identity_and_short_source(self):
         first = self.files[0]

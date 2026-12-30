@@ -27,10 +27,10 @@ class ShortSource(ValueError):
     pass
 
 
-def _bind(parent, digest):
+def _bind(parent, digest, root):
     # Require the same private 173 source digest (including dense tape
     # timestamps), without opening weights or exposing the private digest.
-    current = data175._path(parent, guard.RUNS)/'current.json'
+    current = data175._path(parent, root)/'current.json'
     check(guard._ordinary(current) <= guard.MIB)
     with data.continuous.ordinary(current) as src:
         record = json.load(src)
@@ -40,9 +40,11 @@ def _bind(parent, digest):
           and cursor['train_count'] == TRAIN and cursor['group'] == 0)
 
 
-def _rows(tape, index, captions, files, parent):
-    tape, index, captions = [data175._path(p, guard.ROOT) for p in (tape, index, captions)]
-    files = data175._path(files, guard.RUNS)
+def _rows(tape, index, captions, files, parent, project_root):
+    root = data175.input_root(project_root)
+    private = guard.RUNS if project_root is None else root
+    tape, index, captions = [data175._path(p, root) for p in (tape, index, captions)]
+    files = data175._path(files, private)
     inputs = (index, captions, tape/'train.rgb', tape/'train.pcm', files)
     stamps = [data175._identity(p.stat(follow_symlinks=False)) for p in inputs]
     check(len(set(s[:2] for s in stamps)) == len(inputs))
@@ -50,7 +52,7 @@ def _rows(tape, index, captions, files, parent):
     prefix = data.Tape(tape, index, captions)
     check(len(prefix) == COUNT and prefix.ends[-1] == 647511 and data.CUTS == (128, TRAIN))
     if parent is not None:
-        _bind(parent, prefix.digest)
+        _bind(parent, prefix.digest, private)
     entries = data.continuous.records(index, COUNT)
     lines = []
     with data.continuous.ordinary(files) as src:
@@ -75,40 +77,40 @@ def _rows(tape, index, captions, files, parent):
     return b''.join(lines), {s[:2] for s in stamps}
 
 
-def _validate(path, expected, forbidden, archive=None):
+def _validate(path, expected, forbidden, archive, project_root):
     stamp = data175._identity(path.stat(follow_symlinks=False))
     check(stamp[:2] not in forbidden and stamp[2] == len(expected)
           and path.stat().st_mode & 0o077 == 0)
     with data.continuous.ordinary(path) as src:
         check(src.read(len(expected)) == expected)
     # The actual reader checks every file, unique ID, inode, split and path.
-    tape = data175.Tape(path, archive=archive)
+    tape = data175.Tape(path, archive=archive, project_root=project_root)
     check(tape.train_count == TRAIN and len(tape) == COUNT)
     check(all(meta[:2] not in forbidden for _, meta, _, _ in tape._rows))
     check(stamp == data175._identity(path.stat(follow_symlinks=False)))
     return tape
 
 
-def prepare(tape, index, captions, files, out, parent=None, archive=None):
+def prepare(tape, index, captions, files, out, parent=None, archive=None, project_root=None):
     """Publish a validated new manifest without replacing any private file."""
     path = data175._path(out, guard.RUNS)
     check(not path.exists() and path.parent.is_dir())
-    expected, forbidden = _rows(tape, index, captions, files, parent)
+    expected, forbidden = _rows(tape, index, captions, files, parent, project_root)
     with tempfile.NamedTemporaryFile(dir=path.parent) as tmp:
         check(tmp.write(expected) == len(expected))
         tmp.flush()
         os.fsync(tmp.fileno())
-        validated = _validate(Path(tmp.name), expected, forbidden, archive)
+        validated = _validate(Path(tmp.name), expected, forbidden, archive, project_root)
         os.link(tmp.name, path, follow_symlinks=False)
-    result = _validate(path, expected, forbidden, archive)
+    result = _validate(path, expected, forbidden, archive, project_root)
     check(result.digest == validated.digest)
     return result
 
 
-def verify(tape, index, captions, files, out, parent=None, archive=None):
+def verify(tape, index, captions, files, out, parent=None, archive=None, project_root=None):
     """Reconstruct the expected list and return the validated training view."""
-    return _validate(data175._path(out, guard.RUNS), *_rows(tape, index, captions, files, parent),
-                     archive=archive)
+    expected, forbidden = _rows(tape, index, captions, files, parent, project_root)
+    return _validate(data175._path(out, guard.RUNS), expected, forbidden, archive, project_root)
 
 
 def main():
@@ -118,6 +120,7 @@ def main():
         p.add_argument('--'+key, required=True, type=Path)
     p.add_argument('--parent', type=Path, help='bind the original 173 current.json tape identity')
     p.add_argument('--archive', type=Path, help='approved original ZIP, read-only')
+    p.add_argument('--project-root', type=Path, help='common local project root for read-only inputs')
     p.add_argument('--verify', action='store_true', help='check an existing manifest read-only')
     args = vars(p.parse_args())
     load = verify if args.pop('verify') else prepare

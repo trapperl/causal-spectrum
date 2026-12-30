@@ -62,6 +62,22 @@ def _path(value, root):
     return path
 
 
+def input_root(project_root=None):
+    """Optional common project directory for sibling data and worktrees.
+
+    This applies only to explicit read-only inputs. Output and checkpoint
+    directories are always confined to this checkout's private runs folder.
+    """
+    if project_root is None:
+        return guard.ROOT
+    root = Path(project_root)
+    _check(root.is_absolute() and root.is_dir() and root != Path(root.anchor)
+           and root != Path.home() and '..' not in root.parts
+           and (root == guard.ROOT or root in guard.ROOT.parents)
+           and not any(p.is_symlink() for p in (root, *root.parents)))
+    return root
+
+
 class _Archive:
     """One index, shared read-only. The ZIP reader serializes descriptor seeks."""
     def __init__(self, path):
@@ -149,9 +165,10 @@ def _decode(src, start, ticks, minimum):
 
 class Tape:
     """Index metadata only. Recheck file identity around each actual decode."""
-    def __init__(self, manifest, archive=None):
+    def __init__(self, manifest, archive=None, project_root=None):
         self.manifest = path = _path(manifest, guard.RUNS)
-        self.archive = None if archive is None else _path(archive, guard.ROOT)
+        source_root = input_root(project_root)
+        self.archive = None if archive is None else _path(archive, source_root)
         self._zip = None if self.archive is None else _Archive(self.archive)
         self._rows = []
         self.train_count = self.media_bytes = 0
