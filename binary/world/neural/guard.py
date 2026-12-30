@@ -22,6 +22,12 @@ MIB = 1 << 20
 DISK = 20_000_000_000
 SLOT = GIB
 LARGE_SLOT = 1536*MIB
+# 175 has a separate locally confirmed allocation. The original guard
+# keeps the previous contract for every 173/174 invocation.
+DISK175 = 22_000_000_000
+ALLOC175 = 16*GIB
+GPU175 = 20*GIB
+HOST175 = 14*GIB  # retain 2 GiB of the 16 GiB host budget for decoder and OS
 RESERVE = 128 * MIB
 WALL = 8*3600 + 50*60
 CHUNK = 24*60
@@ -157,6 +163,8 @@ class Guard:
         self.existing = existing_bytes
         self.gpu = bool(gpu)
         self.slot = _slot_limit(slot)
+        self.disk = DISK175 if self.slot == LARGE_SLOT else DISK
+        self.allocator = ALLOC175 if self.slot == LARGE_SLOT else 4*GIB
         self.identity = dict(pin=pin, tape=digest, gpu=self.gpu)
         if self.slot == LARGE_SLOT:
             self.identity['slot_bytes'] = self.slot
@@ -195,7 +203,7 @@ class Guard:
         signal.setitimer(signal.ITIMER_REAL, left / NS)
 
     def _measure(self, reserved=0, driver=None):
-        check(0 <= reserved <= 4*GIB and (self.gpu or not reserved))
+        check(0 <= reserved <= self.allocator and (self.gpu or not reserved))
         host = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024
         with self._mutex:
             p = self.peaks
@@ -204,11 +212,16 @@ class Guard:
             if driver is not None:
                 p['driver_samples'] += 1
                 p['driver_bytes'] = max(p['driver_bytes'], driver)
-            # Reserve the full 4 GiB allocator cap on GPU even on drivers
-            # without per-process reporting. Account for driver overhead too.
-            device = max(p['driver_bytes'], 4*GIB if self.gpu else 0)
-            p['combined_bytes'] = p['host_bytes'] + device
-            check(p['host_bytes'] <= 5*GIB and p['combined_bytes'] <= 10*GIB)
+            large = self.slot == LARGE_SLOT
+            # Charge the whole device allowance when 175 lacks telemetry.
+            floor = GPU175 if large and not p['driver_samples'] else self.allocator
+            device = max(p['driver_bytes'], floor if self.gpu else 0)
+            p['combined_bytes'] = max(p['combined_bytes'], p['host_bytes'] + device)
+            if large:
+                check(p['host_bytes'] <= HOST175 and device <= GPU175
+                      and p['combined_bytes'] <= 36*GIB)
+            else:
+                check(p['host_bytes'] <= 5*GIB and p['combined_bytes'] <= 10*GIB)
         check(self.elapsed < WALL and self.since_save < CHUNK)
 
     def check(self, gpu_bytes=0):
@@ -261,7 +274,7 @@ class Guard:
         check(RUNS in self.out.parents and
               not self.out.relative_to(RUNS).parts[0].startswith(protected))
         check(sum(_ordinary(p) for p in self.inputs) <= self.existing and
-              self.existing + 2*self.slot + RESERVE < DISK)
+              self.existing + 2*self.slot + RESERVE < self.disk)
         check(not signal.getitimer(signal.ITIMER_REAL)[0])
         self.old_alarm = signal.signal(signal.SIGALRM, signal.SIG_DFL)
         try:
@@ -332,7 +345,7 @@ class Guard:
         self.check()
         check(shutil.disk_usage(self.out).free > self.slot + RESERVE)
         check(self.existing + sum(_ordinary(p) for p in self.out.iterdir()) +
-              self.slot + RESERVE < DISK)
+              self.slot + RESERVE < self.disk)
         generation = self.generation + 1
         fresh = self._slot(generation)
         with fresh.open('xb') as f:

@@ -37,10 +37,10 @@ def watcher(args):
           and not any(p.is_symlink() for p in (out, *out.parents))
           and guard.RUNS in noise.parents and '..' not in noise.parts
           and 0 < guard._ordinary(noise) <= args.existing_bytes
-          and args.existing_bytes + OUTPUT + guard.RESERVE < guard.DISK
+          and args.existing_bytes + OUTPUT + guard.RESERVE < guard.DISK175
           and shutil.disk_usage(guard.RUNS).free > OUTPUT + guard.RESERVE)
     digest = guard._digest(noise)
-    g = guard.Guard(out, args.pin, args.existing_bytes, digest, gpu=True)
+    g = guard.Guard(out, args.pin, args.existing_bytes, digest, gpu=True, slot=budget175.SLOT)
     left = SECONDS - (guard.now()-g.begin)/guard.NS
     check(left > 0 and not signal.getitimer(signal.ITIMER_REAL)[0])
     old = signal.signal(signal.SIGALRM, signal.SIG_DFL)
@@ -135,8 +135,8 @@ def run(args, g):
     torch.set_num_threads(1)
     cuda = torch.cuda
     props = cuda.get_device_properties(0)
-    check(props.total_memory >= 4*guard.GIB and cuda.is_bf16_supported())
-    cuda.set_per_process_memory_fraction(4*guard.GIB/props.total_memory, 0)
+    check(props.total_memory >= guard.GPU175 and cuda.is_bf16_supported())
+    cuda.set_per_process_memory_fraction(guard.ALLOC175/props.total_memory, 0)
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.backends.cudnn.benchmark = False
     torch.backends.cudnn.deterministic = True
@@ -201,7 +201,7 @@ def run(args, g):
                 model_seed=torch.initial_seed(), batch=args.batch, horizon=H,
                 visible_ticks=16, side=net175.PIXELS, samples_per_tick=net175.SAMPLES,
                 caption_bytes=256, online_dtype='bfloat16', learning_rate=config['lr'],
-                weight_decay=config['weight_decay'], allocator_limit_bytes=4*guard.GIB,
+                weight_decay=config['weight_decay'], allocator_limit_bytes=guard.ALLOC175,
                 updates_per_arm=2, base_trainable_parameters=net175.TRAINABLE,
                 recalibrate_gradient_weights=True, mathematical_terms=len(objective.NAMES),
                 updates=updates, measured=report, arm_archive_bytes=sink.total,

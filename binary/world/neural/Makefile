@@ -29,6 +29,7 @@ core-check: $(LIB)
 	$(PYTHON) -B test_refresh.py "$(LIB)"
 	$(PYTHON) -B test_budget175.py
 	$(PYTHON) -B test_data175.py
+	$(PYTHON) -B test_avcaps175.py
 	$(PYTHON) -B test_schedule175.py
 	$(PYTHON) -B test_stream175.py
 check: core-check

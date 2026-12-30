@@ -41,7 +41,7 @@ class Budget(unittest.TestCase):
     def test_pair_and_forecast(self):
         arms = [arm(False), arm(True)]
         report = budget.preflight(arms, budget.MAX_EXISTING)
-        self.assertEqual(report['max_existing_bytes'], 16_644_556_799)
+        self.assertEqual(report['max_existing_bytes'], 18_644_556_799)
         self.assertEqual(report['slot_bytes'], 1536*guard.MIB)
         self.assertEqual(report['enhanced']['optimizer_bytes'], 0)
         self.assertEqual(report['reference']['ema_bytes'], 4*8_804_256)
@@ -79,7 +79,8 @@ class Budget(unittest.TestCase):
 
     def test_limits(self):
         pair = [arm(False), arm(True)]
-        for value in (-1, budget.MAX_EXISTING+1, 17_550_000_000):
+        budget.preflight(pair, 17_760_000_000)
+        for value in (-1, budget.MAX_EXISTING+1, 20_000_000_000):
             with self.assertRaises(RuntimeError):
                 budget.preflight(pair, value)
         with self.assertRaises(RuntimeError):

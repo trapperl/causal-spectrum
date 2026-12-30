@@ -13,7 +13,7 @@ else:
 
 
 SLOT = guard.LARGE_SLOT
-MAX_EXISTING = guard.DISK - 2*SLOT - guard.RESERVE - 1
+MAX_EXISTING = guard.DISK175 - 2*SLOT - guard.RESERVE - 1
 # 1200 sources x 4 delays x 24 windows x 3 channels x 128 FP16 coordinates.
 ERROR_BYTES = 1200 * 4 * 24 * 3 * 128 * 2
 # Budget the packed census, eight live graph scopes, noise bank, tables and
@@ -92,5 +92,5 @@ def preflight(arms, existing_bytes):
         row = report[name]
         guard.check(row['trainable_bytes'] == 4*row['trainable_parameters'] > 0)
     guard.check(report['projected_snapshot_bytes'] <= SLOT and
-                report['projected_training_bytes'] < 4*guard.GIB)
+                report['projected_training_bytes'] < guard.ALLOC175)
     return report

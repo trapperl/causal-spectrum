@@ -143,8 +143,8 @@ class Safety(unittest.TestCase):
         def large(existing=8, resume=False):
             return guard.Guard(self.out, PIN, existing, 'data', slot=guard.LARGE_SLOT,
                                inputs=[self.base], continuation=resume)
-        limit = guard.DISK - 2*guard.LARGE_SLOT - guard.RESERVE
-        self.assertEqual(limit, 16_644_556_800)
+        limit = guard.DISK175 - 2*guard.LARGE_SLOT - guard.RESERVE
+        self.assertEqual(limit, 18_644_556_800)
         with self.assertRaises(RuntimeError), large(limit):
             self.fail()
         for prefix in ('173-paired', '174-paired'):
@@ -163,6 +163,20 @@ class Safety(unittest.TestCase):
             self.assertEqual(g.load(reader), b'model-1')
             g.save(writer, reader, {}, status='complete')
         self.assertEqual(self.base.read_bytes(), b'original')
+
+    def test_scoped_limits(self):
+        large = guard.Guard(self.out, PIN, 1, 'data', gpu=True, slot=guard.LARGE_SLOT)
+        prior = guard.Guard(self.out, PIN, 1, 'data', gpu=True)
+        self.assertEqual(prior.disk, 20_000_000_000)
+        self.assertEqual(large.disk, 22_000_000_000)
+        with self.assertRaises(RuntimeError):
+            prior.check(5*guard.GIB)
+        large.check(16*guard.GIB)
+        self.assertGreaterEqual(large.peaks['combined_bytes'], 20*guard.GIB)
+        with self.assertRaises(RuntimeError):
+            large.check(16*guard.GIB+1)
+        with self.assertRaises(RuntimeError):
+            large._measure(driver=20*guard.GIB+1)
 
     def test_large_writer_and_digest_share_the_same_limit(self):
         with patch.object(guard, 'SLOT', 5), patch.object(guard, 'LARGE_SLOT', 8):

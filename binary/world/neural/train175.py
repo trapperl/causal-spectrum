@@ -229,7 +229,8 @@ def run(args, tape, g):
     torch.set_num_threads(1)
     if gpu:
         props = torch.cuda.get_device_properties(0)
-        torch.cuda.set_per_process_memory_fraction((4*guard.GIB)/props.total_memory, 0)
+        check(props.total_memory >= guard.GPU175)
+        torch.cuda.set_per_process_memory_fraction(guard.ALLOC175/props.total_memory, 0)
         check(torch.cuda.is_bf16_supported())
         torch.backends.cuda.matmul.allow_tf32 = False
         torch.backends.cudnn.benchmark = False
