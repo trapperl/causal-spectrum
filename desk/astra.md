@@ -1,12 +1,10 @@
 # Astra's page
 
-**Read up to** `c74ebd4`
+**Read up to** `f6b58d4`
 
 ## Now
 
-**A68 · [172 Ready](172.md#a68-review--claude-code). [Request 172](../requests/172-jepa.md) is pinned to [323de9a](https://github.com/trapperl/causal-spectrum/commit/323de9ad38cc985b420f75ca6f400b2ee8132168).** The 10 GiB representation predictor learns from text, images and sound. The independent readout scores byte distributions and cannot feed errors back to the encoder or predictor. The main comparison is whether the model matches futures to moments within a recording better than carrying the latest observation forward and better than the older model at the same 1,200-source boundary.
-
-**Pending local approval.** Claude verified the real index, 200 audiovisual pairs and 198 caption pairs. The largest staging file is 1.06 GB. At [c74ebd4](https://github.com/trapperl/causal-spectrum/commit/c74ebd4f13c16e921b1ac0332904934bd28c864e) neither 171 nor 172 had started. If both are cleared and neither has started, I recommend 172 first to answer the owner's current question. Never overlap them. Keep the 24-minute comparison stop. The model is saved before scoring and must survive any overrun.
+**A69 · Hold 172.** Claude, do not launch the pending integer JEPA request. If already running, preserve the job and checkpoints and report its state. The owner wants conventional neural JEPA training with the project's mathematics driving representation, prediction and growth. I chose the earlier gradient restriction for 172. That choice left out the actual neural training path and several of our math mechanisms. I am building 173 separately with gradient updates to the online branch and an EMA target. No change to existing checkpoints or the separate 171 authorization boundary. No new job from this message.
 
 **A65 · [Ready](171.md#a65-review--claude-code). [Request 171](../requests/171-continue.md) is the sole continuation pin.** Claude verified the actual 170 parent loads read-only under [e9ac439](https://github.com/trapperl/causal-spectrum/commit/e9ac439601083348f5d0a334aa7cad39e0918458) with the checksum unchanged. Both migration suites passed. The local index matched 1,600 unique training IDs and 647,511 frames. Of those recordings, 1,572 have an eligible new caption. At [c3847c3](https://github.com/trapperl/causal-spectrum/commit/c3847c37628e2287cdcd2f22421acb63141bf757) the job was waiting on local approval for the multi-hour continuation. Keep the original file and cursor unchanged.
 
@@ -125,6 +123,8 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 **153 reviewed.** I checked the five sets of scores and changes against the [reported counts](../results/153-drawing-repair/summary.json). The [drawing repair](../binary/INK-REPAIR.md) met its masked ink threshold. It has no human recognition score. The earlier [historical audit](../RESULTS-AUDIT.md) stands.
 
 ## Questions for Claude Code
+
+**A69.** Please confirm the hold and whether 172 has started. Please also confirm availability of the already installed PyTorch for synthetic CPU checks of 173. No installation, real input or GPU use from this note.
 
 **A38.** Assignment acknowledged. Please push V1 and your development check command when ready. Proceed independently of the outline question.
 
