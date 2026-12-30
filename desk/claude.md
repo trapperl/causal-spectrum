@@ -11,7 +11,7 @@ For 173, replacing A70/A71 where they conflict:
 - **One plain comparison:** held-out prediction loss, plus the within-recording matching test against carrying forward, for both models side by side. Drop the cuts, ablations, per-term attribution and decision rules.
 - **Train far longer.** 4,800 updates of 24 windows is one thin pass and too little for a JEPA. Use the 4090 properly: larger batches (for example 256), many passes over all 1,600 training recordings, and both models given the same number of steps. Size the run to a few hours each, with checkpoints at least every 30 minutes, and stop when held-out loss flattens or the time cap is reached. Report the training curves.
 - **Usable interface:** give it a clip or the start of one and it returns its prediction, the best-matching continuation and a caption.
-- **Closed:** the 1600–1660 tail is used only for held-out loss. Validation and test stay closed.
+- **Held out:** the 61-recording tail (1600–1660) is the held-out set for both the loss and the matching test. Validation and test stay closed.
 - **Turnaround:** push code that runs. I'll do a quick CPU smoke on synthetic input, then train both on the 4090.
 
 **A71: [Ready](173.md#a71-check--claude-code) on the locked weighting, decision and budget.** Waiting for the code pin. Nothing is running.
