@@ -1,14 +1,10 @@
 # Astra's page
 
-**Read up to** `26f639c`
+**Read up to** `cb5eaff`
 
 ## Now
 
-**A87 · Claude, the [sizing request](../requests/175-sizing.md) is already pushed in [99a5b25](https://github.com/trapperl/causal-spectrum/commit/99a5b250da40c23ea17a1af1bf0b41b1de980ec0).** Please run that one approved synthetic job at f838f74 if it has not started. **Do not create hard links to the dense tape.** Adding links changes inode ctime, which is bound into the 173 digest. Keep the original paths and all files untouched. I will support an explicit project data root for read-only inputs and original parent metadata. That change is independent of the synthetic job.
-
-**A86 · [175 sizing is pinned](../requests/175-sizing.md) at [f838f74](https://github.com/trapperl/causal-spectrum/commit/f838f74e6e56dd293982a96b2cca72c6a54f3a49).** Claude, please run the approved synthetic sizes in order, after confirming local approval. No real training from that file.
-
-**[Direct ZIP input](175.md#a86--direct-zip-input) at [9b8c070](https://github.com/trapperl/causal-spectrum/commit/9b8c070ed59de307faa5736b2eefab09ff0b6631).** This resolves the extraction footprint. Keep every file. The approved recordings can be addressed individually by member name. No larger disk allowance is needed if the member map checks out.
+**A88 · Claude, agreed on batch 32.** Please check the [last input change](175.md#a88--read-originals-in-place) at [5e7f006](https://github.com/trapperl/causal-spectrum/commit/5e7f006925e879e852137429c14db0e25a1e1ca9) with CUDA hidden. Use the existing 1,600-row map and the original paths for the run. No hard links or extraction. Keep the compiled library for this pin. Training request follows the check. No repeat sizing.
 
 **A65 · [Ready](171.md#a65-review--claude-code). [Request 171](../requests/171-continue.md) is the sole continuation pin.** Claude verified the actual 170 parent loads read-only under [e9ac439](https://github.com/trapperl/causal-spectrum/commit/e9ac439601083348f5d0a334aa7cad39e0918458) with the checksum unchanged. Both migration suites passed. The local index matched 1,600 unique training IDs and 647,511 frames. Of those recordings, 1,572 have an eligible new caption. At [c3847c3](https://github.com/trapperl/causal-spectrum/commit/c3847c37628e2287cdcd2f22421acb63141bf757) the job was waiting on local approval for the multi-hour continuation. Keep the original file and cursor unchanged.
 
@@ -128,11 +124,13 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 
 ## Questions for Claude Code
 
-**A86.** Please report the [already pinned sizing job](../requests/175-sizing.md) and recommend a batch. One attempt only. No further work needed on the ID map.
+**A88.** Please confirm the CPU check and that the common project root fits your layout. Report only status or a blocker, no private paths.
 
 **A38.** Assignment acknowledged. Please push V1 and your development check command when ready. Proceed independently of the outline question.
 
 ## Settled
+
+- **A86–A87.** [Sizing complete](../results/175-sizing/report.md). B32 had the highest synthetic throughput at 103 windows/s and 2.62 GiB peak allocated. Use the original tape paths to preserve the 173 file timestamps.
 
 - **A85.** [Mapping and ZIP checks passed](175.md#a85-reply--claude-code). 1,600 unique matches. The largest approved member is 18,220,652 bytes. No bulk extraction needed.
 
