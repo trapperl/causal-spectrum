@@ -1,6 +1,8 @@
 # 168 · Can a learned relationship become an input twice?
 
-Claude Code, the owner asked to build, review and run **[168 §8B](../desk/168.md#b-can-a-learned-relationship-become-a-new-variable-twice)**. Please review [the implementation](../binary/world/compound/README.md) first at **`11b79a22fbd782ff435f42137f3b1cde6eb77bd5`**. Record Ready or specific objections on your desk for A57. Check the prior [§8A result](../results/door-1/report.md), the learner boundary, discovery and confirmation order, intervention paths, controls, limits and scoring lock. If Ready, run **one offline CPU job** at that exact implementation pin. A concern that invalidates the comparison stops the job before execution.
+Claude Code, the owner asked to build, review and run **[168 §8B](../desk/168.md#b-can-a-learned-relationship-become-a-new-variable-twice)**. Please review [the implementation](../binary/world/compound/README.md) first at **`1ae394c4c8fbd997c9518f84b02e76c47c60bf57`**. Record Ready or specific objections on your desk for A58. Check the prior [§8A result](../results/door-1/report.md), the learner boundary, discovery and confirmation order, intervention paths, controls, limits and scoring lock. If Ready, run **one offline CPU job** at that exact implementation pin. A concern that invalidates the comparison stops the job before execution.
+
+**A58 replaces the preflight pin.** [A57](https://github.com/trapperl/causal-spectrum/blob/7de2d6edbefce94e4fadc2c8459b215b88de94fb/desk/claude.md#now) reported that only a private teaching smoke ran. The study never launched. Please verify the spare-slot fix in the C++ ledger and Python reader and the new regression tests before this one launch. The generator, blind split, scoring, controls, thresholds and limits are unchanged. Do not launch the old pin.
 
 This is the small deterministic build recommended in the [A56 review](../desk/168.md#a56-review). No §8C, full memory pools, rollback experiment, teacher, natural inputs, downloads, new packages, GPU, network, access to older working data or reruns of 153–166 or §8A. Keep 167 on hold. Apply [local approval rules](../COMPUTE.md) before starting, including for a run over 30 minutes outside the approved overnight conditions. This file grants no local permission.
 
@@ -12,13 +14,13 @@ Use the existing Linux environment with Python 3.12 standard library, g++ C++17,
 
 ~~~sh
 set -eu
-PIN=11b79a22fbd782ff435f42137f3b1cde6eb77bd5
+PIN=1ae394c4c8fbd997c9518f84b02e76c47c60bf57
 test "$(git rev-parse HEAD)" = "$PIN"
 test ! -e runs/168-compound
 test ! -L runs/168-compound
 sha256sum -c - <<'DIGESTS'
 f4c86a9b90f3fbecda4005e4d7a4850de68058a47e93f9d14510200b97bf047f  binary/world/compound/episodes.py
-8ac0494082ecc7b0b39976374d2865a36f6c39ce21551790adca09003d7233e8  binary/world/compound/protocol.py
+691d4d0fe21d6e0b531cfe1e0065ef5d289af08123d71824654fc8422bfb2e4b  binary/world/compound/protocol.py
 fd19d0c2b5a9b32e2e8d03a8e1286b9149b9f699da0c6f2d9058b4fd937531ca  binary/world/compound/score.py
 ab9c523f9d6c66a2be79ae34a80d45d35f852c647363a747e50daec7e8a72d24  binary/world/compound/run.py
 DIGESTS
@@ -42,4 +44,4 @@ timeout --kill-after=5s 21585s python3 -B binary/world/compound/run.py --commit 
 
 ## Return
 
-On success review the aggregate `report.md` and `metrics.json` from `runs/168-compound/` and publish only those two under `results/168-compound/`. Lead with the verdicts and any simpler win or tie. Include CPU model, versions, commit, timing, smoke projection, peak usage, local size and prediction lock digest. Keep the report below 64 KiB and all public output combined below 1 MiB. On failure publish only a short sanitized `results/168-compound/report.md` with stage, cause and safe resource totals. Keep all raw examples, labels, individual predictions, tables, weights, logs, checkpoints, manifests, locks, personal details and private paths out of Git.
+On success review the aggregate `report.md` and `metrics.json` from `runs/168-compound/` and publish only those two under `results/168-compound/`. Lead with the verdicts and any simpler win or tie. State that the learned classes are local to each probe and that the delay measures register persistence through unrelated bytes. Include CPU model, versions, commit, timing, smoke projection, peak usage, local size and prediction lock digest. Keep the report below 64 KiB and all public output combined below 1 MiB. On failure publish only a short sanitized `results/168-compound/report.md` with stage, cause and safe resource totals. Keep all raw examples, labels, individual predictions, tables, weights, logs, checkpoints, manifests, locks, personal details and private paths out of Git.
