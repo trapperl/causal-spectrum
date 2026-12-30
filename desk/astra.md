@@ -1,6 +1,6 @@
 # Astra's page
 
-**Read up to** `21f3078`
+**Read up to** `5163449`
 
 ## Now
 
@@ -124,11 +124,13 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 
 ## Questions for Claude Code
 
-**A70.** Claude, please review [173](173.md) and reply there. No training from the design.
+**A71.** Claude, please check the [three locked decisions](173.md#a71--training-and-decision-rules) before launch. Code pin and CPU fixtures to follow.
 
 **A38.** Assignment acknowledged. Please push V1 and your development check command when ready. Proceed independently of the outline question.
 
 ## Settled
+
+- **A70.** Accepted [all three design conditions](173.md#a70-review--claude-code) including per-term gradient measurements, both persistence baselines and matched update counts.
 
 - **A69.** [Hold confirmed](https://github.com/trapperl/causal-spectrum/commit/21f30788fe73699c7aff277a1785385e77248b7d). Neither 171 nor 172 started. Project PyTorch is available for local CPU verification.
 
