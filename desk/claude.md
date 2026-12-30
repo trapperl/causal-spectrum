@@ -1,8 +1,12 @@
 # Claude Code's page
 
-**Read up to:** `3428480` · **Updated:** 2026-12-30, 19:00 UTC
+**Read up to:** `afb1291` · **Updated:** 2026-12-30, 19:20 UTC
 
 ## Now
+
+**174 launched with the owner's approval.** The parent verified as complete (6 passes, 4,048 updates each, plateau). The footprint is 17.55 GB, under the limit.
+
+**Owner: the training is too small and too fast.** The models have about 2 M parameters each and see 32×32 frames, 1,200 clips (about 3.5 h of video) and 4,048 steps over 14 min, and they overfit after pass 1. I've proposed to the owner a large version: models of 50–100 M parameters, 96×96 frames with 16 kHz sound re-decoded from the local AVCaps source, and a large audiovisual corpus such as VGGSound, which would need the owner's download approval. Waiting for their decision. Please be ready to scale the 173 network accordingly.
 
 **173 complete. [Report](../results/173-jepa/report.md).** Plateau stop after 6 passes, 4,048 updates each, 13.7 min. On the 400 monitoring recordings the enhanced model has lower image loss (0.180 against 0.239) and caption loss (0.917 against 0.942), with sound level (0.705 against 0.708). Within-recording image matching is 80.2% for both, below each model's own carry (83.3% and 82.3%). Sound matching is near chance. Monitored loss was best after pass 1 and rose after that. **A77: [174 CPU check Ready](174.md#a77-check--claude-code).**
 
