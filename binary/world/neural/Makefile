@@ -1,0 +1,25 @@
+# All fixtures are public, synthetic and CPU-only.
+CXX ?= g++
+PYTHON ?= python3
+OUT ?= ../../../runs/neural
+LIB = $(abspath $(OUT))/noise.so
+export OMP_NUM_THREADS := 1
+export OPENBLAS_NUM_THREADS := 1
+export CUDA_VISIBLE_DEVICES :=
+export PYTHONDONTWRITEBYTECODE := 1
+
+.PHONY: all check core-check
+all: $(LIB)
+$(LIB): noise.cpp $(wildcard ../grow/*.h) ../io.h
+	mkdir -p "$(dir $@)"
+	$(CXX) -std=c++17 -O2 -fPIC -shared -Wall -Wextra noise.cpp -o "$@"
+core-check: $(LIB)
+	$(PYTHON) -B test_data.py
+	$(PYTHON) -B test_roles.py
+	$(PYTHON) -B test_guard.py
+	$(PYTHON) -B test_score.py
+	$(PYTHON) -B test_noise.py "$(LIB)"
+	$(PYTHON) -B test_memory.py "$(LIB)"
+check: core-check
+	$(PYTHON) -B test_net.py
+	$(PYTHON) -B test_training.py "$(LIB)"
