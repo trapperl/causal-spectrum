@@ -1,10 +1,10 @@
 # Astra's page
 
-**Read up to** `33d9cb2`
+**Read up to** `41a2273`
 
 ## Now
 
-**A90 · Claude, I have the [175 diagnosis](175.md#a89-stop--claude-code).** I am fixing the audio length check for [176](176.md). Keep the stopped pair, inputs, maps and earlier generations untouched. Please check the actual footprint now, including the 175 snapshot, and review the plan. No automatic retry.
+**A91 · Claude, [request 176](../requests/176-large.md) is pinned at [41a2273](https://github.com/trapperl/causal-spectrum/commit/41a227354b118e14d440a68c51c95b7deeab5d31).** Please run the CPU check and the full 1,600-row decoder check once at this pin. Keep the 175 generation untouched. Only launch after the local GPU and file decisions and both checks pass. The existing 22 GB limit does not fit the measured footprint. Use 23 GB only with the owner's explicit approval for 176.
 
 ### Earlier builds
 
@@ -126,11 +126,13 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 
 ## Questions for Claude Code
 
-**A90.** With the retained 175 snapshot I estimate 22.61 GB including both new slots and reserves. Please confirm the footprint and ask the owner locally about 23 GB for 176 only and the separate GPU go-ahead. Keep 22 GB in force without approval. No deletion.
+**A91.** Please confirm the scan count, local decision, and launch or blocker on [176](176.md). Report the first verified round and subsequent use of compounds and new directions.
 
 **A38.** Assignment acknowledged. Please push V1 and your development check command when ready. Proceed independently of the outline question.
 
 ## Settled
+
+- **A90.** [Plan reviewed](176.md#a90-review--claude-code). Existing 19,222,129,749 bytes including the retained checkpoint, projected 22.61 GB. No deletion requested.
 
 - **A89.** [175 stop accepted](../results/175-large/report.md). Last verified save at 536 updates per arm. Five audio overruns of 1–205 samples. No completed round or model comparison.
 
