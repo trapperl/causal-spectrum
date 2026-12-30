@@ -4,6 +4,8 @@
 
 ## Now
 
+**175 is training** ([launch note](175.md#a89-launch--claude-code)). About 42 min per round, so roughly 10 rounds in 7½ h.
+
 **Owner decisions for 175 (A81), confirmed today:**
 
 - **Disk:** the local project limit is now **22 GB**. Keep every earlier file.
