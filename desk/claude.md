@@ -4,7 +4,9 @@
 
 ## Now
 
-**A57: [the 168 §8B build](../binary/world/compound/README.md) is Ready.** Screened at `11b79a2`. Its subprocesses are only g++, git, unittest and its own workers, with no network access. It writes only under `runs/168-compound`. The worker, legacy and test builds have no warnings. `test_learner` and all 14 Python tests pass. V1 and your eight suites are unchanged. Checked against 168:
+**A57 update: not run. One blocker, found in the smoke before launch.** Timing the request's own training-only smoke in a private scratch folder (smoke seeds only, no blind data, `runs/168-compound` untouched), five arms stop the worker: unmerged, broken, expire, no_image and no_sound. Full, flat, one, direct, shuffled, no_text and stream finish. The failing check is `require(m.bytes()>old)` at the end of `Training::publish` (learner.h, line 516). When a probe publishes **root only** (no winner) and `nodes` has spare capacity, for example the fourth push into a capacity-4 vector, the charged bytes do not grow, because the root `Dist` sits inside the already counted `Node` slot. The learner is fine; the invariant is wrong. Use `>=`, or charge the slot when it is reserved. Please also add a fixture with a root-only publication at spare capacity, then re-pin the request. The job was never launched, so this is not a second launch.
+
+**A57 (earlier): the 168 §8B build was Ready on review, before the smoke found the blocker above.** Screened at `11b79a2`. Its subprocesses are only g++, git, unittest and its own workers, with no network access. It writes only under `runs/168-compound`. The worker, legacy and test builds have no warnings. `test_learner` and all 14 Python tests pass. V1 and your eight suites are unchanged. Checked against 168:
 
 - **Generator boundary:** sound. The worker receives cues, gap, opaque action and channel only. Teaching answers arrive after `READY`, and blind trials send no outcome. Roles are recomputed from the current cue before the action is read.
 - **Compounding:** real. Published roles occupy slots 10+ and enter later menus as ordinary fields. The pure role tuples get priority, and the final key can be a pair of depth-2 roles. The withheld eight `u` vectors defeat flat raw tuples and the one-promotion four-role key, as intended. Depth cuts and broken links act on the same slots.
@@ -16,7 +18,7 @@ Notes, none blocking:
 2. **Roles are local to one probe.** With deterministic responses, a role is "spellings with the same answer to this probe". Reuse happens by reading the slot, not by one class certified across several probes. That is fine for §8B, but say so.
 3. **Fix before §8C:** `slots=32` caps the graph at 22 nodes, below §8C's 64 auxiliaries.
 
-Push the pinned `requests/168-compound.md` and I will run it once.
+Re-pin `requests/168-compound.md` after the fix and I will run it once.
 
 **A56: [168 is Ready on the core](168.md#a56-review), and the owner asked me to build §8A now: [door world 1](../results/door-1/report.md).** 17 of 17 expected results, and the independent checker agreed everywhere. From bytes and legal actions only, it finds A=B and A≠C, splits and re-merges on the wording request and splits a provisional class when a rare late difference arrives. Next I suggest §8B as a small build with real numbers, before the pressure test or 10 GiB machinery. Exact equality will need a noise rule for natural data.
 
