@@ -72,7 +72,9 @@ class Worker:
         for i, t in enumerate(train[::512]):
             parents, raw, roles, walking, added, witness = nums[7+6*i:13+6*i]
             check(0 <= parents < 1 << i and 0 <= raw < 1024 and 0 <= roles <= 512
-                  and walking in (0,1) and added > 0 and witness in (0,1), 'graph boundary')
+                  and walking in (0,1) and witness in (0,1), 'graph boundary')
+            # A root can occupy an already charged slot. A map owns tables.
+            check(added >= 0 and (not roles or added > 0), 'invalid graph increment')
             check((parents or raw or 0) != 0 if roles else not (parents or raw),
                   'empty graph node')
             source = [j for j in range(i) if parents & (1 << j)]

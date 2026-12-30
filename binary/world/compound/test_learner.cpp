@@ -71,6 +71,37 @@ static void publication() {
     try { Training invalid(m,55,9,stats); } catch(const std::logic_error&) { failed=true; }
     require(failed);
 }
+static void reservedRoots() {
+    Model m(Mode::Full);
+    Stats stats;
+    m.nodes.reserve(4);
+    const auto prepaid=m.bytes();
+    Rows x;
+    Labels y;
+    for(unsigned i=0;i<block;++i) {
+        x.push_back(point(i&1,(i>>1)&1));
+        y.push_back(uint8_t(i&1));
+    }
+    // A fitted map still pays for its tables in a preallocated Node.
+    Training fitFirst(m,20,1,stats);
+    fitFirst.discover(x,y);
+    fitFirst.commit(x);
+    fitFirst.publish(x,y);
+    const auto afterMap=m.bytes();
+    require(afterMap>prepaid && stats.added.at(0)==afterMap-prepaid);
+    for(unsigned i=1;i<4;++i) {
+        Labels constant(block,uint8_t(40+i));
+        Training t(m,20+i,1,stats);
+        t.discover(x,constant);
+        t.commit(x);
+        t.publish(x,constant);
+        require(m.nodes.size()==i+1 && m.nodes.back().rule.fields.empty());
+        require(m.bytes()==afterMap && stats.added.at(i)==0);
+        auto p=m.predict(m.observe({}),20+i);
+        require(p.depth==0 && p.q[40+i]>p.q[0]);
+    }
+    require(prepaid+std::accumulate(stats.added.begin(),stats.added.end(),u64(0))==m.bytes());
+}
 static void edges() {
     // Hand-wired three-node identity chain checks version edges and cuts.
     Model m(Mode::Full);
@@ -117,6 +148,6 @@ static void edges() {
     }
 }
 int main() {
-    arithmetic(); publication(); edges();
+    arithmetic(); publication(); reservedRoots(); edges();
     std::cout<<"compound learner fixtures passed\n";
 }

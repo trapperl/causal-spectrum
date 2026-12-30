@@ -512,10 +512,16 @@ struct Training {
             ++stats.promoted;
             stats.merges+=unsigned(r.spell.size()-r.roles.size());
         }
-        auto old=m.bytes();
+        // Node slots (including their inline roots) are charged at reserve
+        // time. A root in a spare slot can cost zero additional bytes.
+        const auto old=m.bytes();
+        const auto capacity=m.nodes.capacity();
+        const auto tables=n.rule.bytes()-sizeof(Rule);
+        require(n.rule.fields.empty() || tables>0);
         m.nodes.push_back(std::move(n));
-        require(m.bytes()>old);
-        stats.added.push_back(m.bytes()-old);
+        const auto added=(m.nodes.capacity()-capacity)*sizeof(Node)+tables;
+        require(m.bytes()==old+added);
+        stats.added.push_back(added);
     }
 };
 } // namespace compound

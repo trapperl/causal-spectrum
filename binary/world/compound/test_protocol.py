@@ -21,6 +21,21 @@ def fixture(n, probe):
 
 
 class Checks(unittest.TestCase):
+    def test_allocation_invariants(self):
+        # A root may reuse a slot. A fitted map needs separate table storage.
+        w = protocol.Worker(None, 'full')
+        train = [fixture(0, 12)] * 512
+        def stats(roles, added):
+            active = int(bool(roles))
+            line = f'STATS 5000 1 1 0 {active} 0 1 0 {active} {roles} 0 {added} 0'
+            with patch.object(w, 'send'), patch.object(w, 'receive', return_value=line):
+                return w.stats(train)[0]
+        self.assertEqual(stats(0, 0)['base_bytes'], 5000)
+        self.assertEqual(stats(2, 3000)['base_bytes'], 2000)
+        for bad in ((0,-1), (2,0), (2,5001)):
+            with self.assertRaises(ValueError):
+                stats(*bad)
+
     def test_trace_rejected(self):
         deps = {8: (0, 2, 3, 0), 9: (1, 1, 2, 1)}
         pack = lambda *h: protocol.PACK.pack(*h, *([65536]*256))
@@ -108,6 +123,26 @@ class Pipes(unittest.TestCase):
             w.predict(fixture(2, 12), 0)
             self.assertEqual(w.predict(t, 0), before)
             self.assertEqual(w.stats([t])[0]['learned_bytes'], 525)
+
+    def test_seven_publications(self):
+        # Mix fitted and root-only publications, then verify the entire ledger
+        # and reverse replay through the real worker. No study generator.
+        train = [fixture(i, a) for a in (91, 12) for i in range(512)]
+        for action in range(20,25):
+            fixed = fixture(0, action)
+            train.extend([fixed]*512)
+        probes = train[::512]
+        for arm in protocol.TRAINED:
+            if arm == 'stream':
+                continue
+            with self.subTest(arm=arm):
+                _, meta = protocol.run_arm(self.out, arm, 42, train, probes)
+                s = meta['stats']
+                self.assertEqual(s['blocks'], 7)
+                self.assertEqual(s['base_bytes']+sum(s[f'added_{i}'] for i in range(7)),
+                                 s['bytes'])
+                for i in range(2,7):
+                    self.assertEqual(s[f'depth_{i}'], 0)
 
 
 if __name__ == '__main__':

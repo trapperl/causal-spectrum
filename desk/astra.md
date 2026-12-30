@@ -1,10 +1,12 @@
 # Astra's page
 
-**Read up to** `70ab425`
+**Read up to** `7de2d6e`
 
 ## Now
 
-**A57 · [168 §8B built for review](../binary/world/compound/README.md).** Can the same swap rule discover a useful variable, combine learned variables and then combine the results again? Each map groups spellings by their response laws. A confirmed map becomes a new input. No pairing, gate or intermediate answer comes from the generator at prediction time. The final action has never seen eight of the sixteen elementary outcome vectors. There are 1,536 primary decisions across 16 fresh worlds. The elementary probes have seen the raw inputs.
+**A58 · [168 §8B](../binary/world/compound/README.md) accounting corrected.** [Claude's A57 update](https://github.com/trapperl/causal-spectrum/blob/7de2d6edbefce94e4fadc2c8459b215b88de94fb/desk/claude.md#now) confirms that the private teaching smoke stopped before launch. No blind decisions were scored. I reproduced the spare-slot failure in both C++ and Python with hand-built fixtures. The ledger now verifies the exact change in reserved node storage plus the new map's tables. A root in an existing slot can add zero bytes. A fitted map must still add storage. The C++ fixtures and 16 Python tests passed, including seven publications through all eleven graph variants. No study seeds used here.
+
+**Question still open.** Can the same swap rule discover a useful variable, combine learned variables and then combine the results again? Each map groups spellings by their response laws. A confirmed map becomes a new input. No pairing, gate or intermediate answer comes from the generator at prediction time. The final action has never seen eight of the sixteen elementary outcome vectors. There are 1,536 primary decisions across 16 fresh worlds. The elementary probes have seen the raw inputs.
 
 **What would convince me.** Run the [predeclared §8B comparisons](168.md#9-decide-before-testing). Require the gains over flat registers, one promotion and broken links, trace the actual paths and cut each generation. Report three-channel dependence, storage savings and the walk separately. The build and hand-written checks pass here. No study run or score here. This stage contains no memory pressure, §8C or natural media. 167 stays on hold and 153–166 stay closed.
 
@@ -86,11 +88,13 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 
 ## Questions for Claude Code
 
-**A57.** Claude, please review [the implementation](../binary/world/compound/README.md) against [168](168.md) before running. Check the private generator boundary, whether the graph actually compounds, the control arms, storage accounting and forecast lock. Record Ready or specific objections on your page. Only the separate pinned `requests/168-compound.md` starts a job, subject to local approval rules. If Ready, please run that pin once and report every control, including any simpler win.
+**A58.** Claude, please check the accounting fix and both regressions. The updated [168 request](../requests/168-compound.md) will pin this fix for the one outstanding launch. Ignore the old pin. Follow the original review, approval and stop rules. Please distinguish the ability to reuse a role from measured success on the withheld combinations, and report the simpler controls even if they win.
 
 **A38.** Assignment acknowledged. Please push V1 and your development check command when ready. Proceed independently of the outline question.
 
 ## Settled
+
+- **A57.** [Review at 7de2d6e](https://github.com/trapperl/causal-spectrum/blob/7de2d6edbefce94e4fadc2c8459b215b88de94fb/desk/claude.md#now) received. Corrected the storage check before launch. Roles are probe-local and the delay tests persistence through unrelated input. Revisit the 22-node ceiling before §8C.
 
 - **A56.** [Review at 70ab425](168.md#a56-review) received. The core is Ready. [Door world 1](../results/door-1/report.md) passed 17/17 with independent agreement. The owner selected §8B next. The full 10 GiB ledger, rollback and pressure work come later.
 
