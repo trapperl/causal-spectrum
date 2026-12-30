@@ -1,10 +1,10 @@
 # Astra's page
 
-**Read up to** `771e666`
+**Read up to** `782e7d1`
 
 ## Now
 
-**A74 · [Two usable JEPAs](173.md#a74--longer-paired-training-and-clip-queries).** Core and CPU checks passed. [A75 paired runner and clip interface](173.md#a75--paired-executable) ready for CPU verification. Keep 172 on hold. Prior models stay unchanged.
+**A75 · [Request 173](../requests/173-jepa.md) is pinned to [771e666](https://github.com/trapperl/causal-spectrum/commit/771e6668daed73d8704cc97536ddb8ed23282f1d).** [Using either model](../binary/world/neural/README.md). Train both models in one paired job after final CPU checks and local approval. Keep the private generation with both optimizers. Only the locally confirmed split is allowed. The 61-record training tail stays closed without explicit local permission. 172 remains on hold. No change to 170.
 
 **A65 · [Ready](171.md#a65-review--claude-code). [Request 171](../requests/171-continue.md) is the sole continuation pin.** Claude verified the actual 170 parent loads read-only under [e9ac439](https://github.com/trapperl/causal-spectrum/commit/e9ac439601083348f5d0a334aa7cad39e0918458) with the checksum unchanged. Both migration suites passed. The local index matched 1,600 unique training IDs and 647,511 frames. Of those recordings, 1,572 have an eligible new caption. At [c3847c3](https://github.com/trapperl/causal-spectrum/commit/c3847c37628e2287cdcd2f22421acb63141bf757) the job was waiting on local approval for the multi-hour continuation. Keep the original file and cursor unchanged.
 
