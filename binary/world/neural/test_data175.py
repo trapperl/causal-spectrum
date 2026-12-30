@@ -203,6 +203,41 @@ class Data(unittest.TestCase):
             with self.assertRaises(zipfile.BadZipFile):
                 tape.read(0)
 
+    @unittest.skipUnless(hasattr(os, 'memfd_create'), 'Linux memfd unavailable')
+    def test_audio_boundary(self):
+        # Write through FFmpeg's real PCM output descriptor. Simulate resampler
+        # rounding deterministically, independent of the installed FFmpeg build.
+        ticks = d.MIN_TRAIN
+        video = bytes(ticks * d.FRAME)
+        audio = np.arange(ticks * d.SAMPLES, dtype='<i2').tobytes()
+
+        def decode(raw, frames=video, minimum=ticks):
+            def run(cmd, *, pass_fds, **kwargs):
+                self.assertEqual(cmd[-1], f'pipe:{pass_fds[0]}')
+                self.assertEqual(os.write(pass_fds[0], raw), len(raw))
+                return subprocess.CompletedProcess(cmd, 0, stdout=frames)
+
+            with patch.object(d.subprocess, 'run', run):
+                return d._decode(None, 0, ticks, minimum)
+
+        for extra in (0, 1, 205, d.SAMPLES):
+            with self.subTest(extra=extra):
+                frames, sound = decode(audio + b'\\xff\\x7f' * extra)
+                self.assertEqual(len(frames), ticks)
+                self.assertEqual(sound.shape, (ticks, d.SAMPLES))
+                self.assertEqual(sound.astype('<i2', copy=False).tobytes(), audio)
+
+        # A short stream still limits the result. Never round up or pad.
+        for raw, frames in ((audio[:-2], video), (audio, video[:-d.FRAME])):
+            with self.assertRaises(ValueError):
+                decode(raw, frames)
+            rgb, pcm = decode(raw, frames, ticks-1)
+            self.assertEqual((len(rgb), len(pcm)), (ticks-1, ticks-1))
+        for raw, frames in ((audio+b'x', video), (audio, video[:-1]),
+                            (audio, video+bytes(d.FRAME))):
+            with self.assertRaises(ValueError):
+                decode(raw, frames)
+
     @unittest.skipUnless(shutil.which('ffmpeg') and hasattr(os, 'memfd_create'),
                          'Linux FFmpeg integration unavailable')
     def test_local_clip(self):

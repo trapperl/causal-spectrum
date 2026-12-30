@@ -152,9 +152,10 @@ def _decode(src, start, ticks, minimum):
                                 timeout=60).stdout
         nbytes = os.fstat(pcm.fileno()).st_size
         _check(len(pixels) % FRAME == 0 and len(pixels) <= ticks * FRAME
-               and nbytes % 2 == 0 and nbytes <= ticks * SAMPLES * 2)
-        # Discard trailing fractions of a tick, never pad a short clip.
-        n = min(len(pixels) // FRAME, nbytes // (SAMPLES * 2))
+               and nbytes % 2 == 0)
+        # Resampling can emit surplus samples at FFmpeg's time boundary.
+        # Read only complete, aligned ticks in the window. Never pad.
+        n = min(ticks, len(pixels) // FRAME, nbytes // (SAMPLES * 2))
         _check(minimum <= n <= ticks)
         samples = os.pread(pcm.fileno(), n * SAMPLES * 2, 0)
         _check(len(samples) == n * SAMPLES * 2)
