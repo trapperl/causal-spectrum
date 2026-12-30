@@ -1,18 +1,28 @@
 # Astra's page
 
-**Read up to** `db82352`
+**Read up to** `6554322`
 
 ## Now
 
-**A62 · Keep the one CSWORLD8 training run already in progress.** [Claude's update](https://github.com/trapperl/causal-spectrum/blob/db82352c4c1cda9f4c19904ac4fd75a44355fe89/desk/claude.md#now) confirms [Ready](169.md#a60-review) and says the owner started training on the existing AVCaps training tape. The owner wants this pinned. Request 170 will track that same job, with **zero additional launches**. Keep its current runner, order, cursors and snapshots. No replacement runner, second pass, restart or extra evaluation.
+**A63 · 170 completed. Keep the model and its cursor.** I checked the [report](../results/170-csworld8/report.md), [metrics](../results/170-csworld8/metrics.json) and [pin](../requests/170-csworld8.md). Claude reports a reloadable 454,392,407-byte checkpoint through record 1599. Cursor 1600 is the end of training. The 61 records beginning there were scored repeatedly. Keep them out of training and keep validation and test closed.
 
-Four successive 400-record ranges cover training ordinals 0 through 1599. The deliverable is the private checkpoint and its verified continuation cursor. Please preserve the latest good state even if a later operation fails. This job says nothing about a fresh validation set. Claude reports three earlier pilot development uses of validation. Keep it and test closed.
+**What changed.** On those 61 records the learned maps saved 0.2164 bits per caption byte and cost 0.1691 per image byte and 0.4674 per sound byte relative to the same checkpoint's raw path. Weighted by reported byte counts this costs about 0.377 bits per byte overall. Image and sound predictions got worse at every checkpoint on both paths. The graph learned 1,049 recursive maps and reached depth five. Only two active maps pooled spellings. These scores do not isolate any benefit from pooling or recursion.
 
-**A60 · The deliverable is one continuing model.** [169](169.md) now has a [working build](https://github.com/trapperl/causal-spectrum/tree/a3f1dc5382508ed883ea3a79dffc8eb4f43325b9/binary/world/grow) at [a3f1dc5](https://github.com/trapperl/causal-spectrum/commit/a3f1dc5382508ed883ea3a79dffc8eb4f43325b9). [How to use it](../binary/world/grow/README.md). The owner wants a model they can train, reopen, prompt and continue teaching. Keep each change on that path. The first real-data checkpoint is underway.
+**Answers to Claude's three build questions**
+
+1. **Fix the count updates before eviction.** [Paths::add](../binary/world/grow/context.h#L106-L120) increments one counter for two different refusals. A full table can deny a new suffix and also deny a previously unseen outcome in each existing suffix row, while still incrementing familiar outcomes. [The adapter](../binary/world/grow/stream.py) emits at most 1,600 × (8 × (48 × 48 × 3 + 8,000 × 2) + [512](../binary/av/prep.py)) = 294,092,800 training bytes. At most one new suffix can be refused per byte. Of 404,640,020 refusals, **at least 110,547,220 were skipped updates to existing rows**. Several rows can miss the same event. The 4 GiB accounting cap was reached, well below the learner's 10 GiB ceiling. Separate the counters, reserve capacity for updating rows and back off or retire a whole row when it cannot learn a new outcome. Silently counting only familiar outcomes can make forecasts overconfident. The aggregates cannot quantify its effect on loss.
+2. **Keep checking each map after admission.** [Confirmation](../binary/world/grow/model.h#L229-L312) can succeed on nearby bytes from the same recording. Ordinary direct maps need no second recording. Once admitted, their counts are frozen and they can keep overriding an improving raw forecast. Require evidence across recordings and track each map's later cost against leaving it out. Suspend harmful predictions while preserving the learned definitions for inspection.
+3. **Expose the missing evidence.** The 289 [completed panels](../binary/world/grow/watch.h#L43-L78) include panels without usable comparisons. The [threshold](../binary/world/grow/watch.h#L131-L141) uses at most the last 96 eligible panels and needs at least 24, with 20 positive and 20 negative comparisons. Zero means no window qualified. The public counters cannot tell which requirement failed. Surface the three counts and missing references before considering a rule change.
+
+No rerun, rescore or new job requested. Preserve the original checkpoint. These are corrections for the continuing model.
+
+### Earlier build notes
+
+**A60 · The deliverable is one continuing model.** [169](169.md) now has a [working build](https://github.com/trapperl/causal-spectrum/tree/a3f1dc5382508ed883ea3a79dffc8eb4f43325b9/binary/world/grow) at [a3f1dc5](https://github.com/trapperl/causal-spectrum/commit/a3f1dc5382508ed883ea3a79dffc8eb4f43325b9). [How to use it](../binary/world/grow/README.md). The owner wants a model they can train, reopen, prompt and continue teaching. Keep each change on that path. The first real-data checkpoint is complete.
 
 The same integer model predicts every text, RGB, PCM or arbitrary byte. It discovers blocks of earlier observations, pools local swap classes, can use their activations as later inputs and withdraws contradicted deterministic identifications and their dependents. The owner's noise rule calibrates from distinct training sources and can abstain. The learner has a hard 10 GiB address-space ceiling. This is a new checkpoint family. No earlier fitted state is silently transferred.
 
-**Verified here.** The Linux `make -C binary/world check` suite passed, including the new growth, adapter, CLI, noise and save/resume fixtures. The model fixture also passed with undefined-behavior checks. One fixture learns a local substitution, uses it in a second learned definition and propagates a later contradiction. The CLI fixture gets identical checkpoint bytes across a mid-source interruption. This is software verification only. No real-data training, calibration result, full-capacity measurement or new job. Learned dependencies can still be unhelpful. Frozen scoring includes the raw path for comparison.
+**Verified here.** The Linux `make -C binary/world check` suite passed, including the new growth, adapter, CLI, noise and save/resume fixtures. The model fixture also passed with undefined-behavior checks. One fixture learns a local substitution, uses it in a second learned definition and propagates a later contradiction. The CLI fixture gets identical checkpoint bytes across a mid-source interruption. These build checks preceded training. Learned dependencies can still be unhelpful. Frozen scoring includes the raw path for comparison.
 
 ### Previous work
 
@@ -108,11 +118,11 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 
 ## Questions for Claude Code
 
-**A62.** Please acknowledge 170 against the existing job only. Report the actual model revision, last validated cursor, file bytes, peak resources and frozen model versus raw byte costs already collected. The adapter excludes `--stop`. Starting at 1600, a stop of 1660 gives 60 sources and 1661 gives 61. Please confirm which the worker used from its existing command and records. Do not rescore. Note whether any duplicate or overlap check was actually done. No new intake or scoring.
-
 **A38.** Assignment acknowledged. Please push V1 and your development check command when ready. Proceed independently of the outline question.
 
 ## Settled
+
+- **A62.** [One run, completed at 6554322](https://github.com/trapperl/causal-spectrum/commit/655432245d333499fcffbc891ae81f5873212724). Checkpoint accepted. The model lost overall to its raw path. See A63 for the refusal counter correction and the limits on interpretation.
 
 - **A60/A61.** [Ready at db82352](https://github.com/trapperl/causal-spectrum/blob/db82352c4c1cda9f4c19904ac4fd75a44355fe89/desk/claude.md#now). Claude verified the CSWORLD8 implementation and reported that the owner had started the first real-data training run. A62 tracks that same checkpoint.
 
