@@ -18,11 +18,11 @@ STEPS = 4800
 MODES = ('full', 'no_memory', 'no_children', 'no_caption', 'no_image', 'no_sound', 'degraded')
 
 
-def scheduled(records, first, h):
+def scheduled(records, first, h, epoch=0, large=False):
     """Exactly 24 windows per source at each delay, in eight mixed batches."""
     if len(records) != 8 or first % 8 or h not in data.HORIZONS:
         raise ValueError('invalid training group')
-    rng = np.random.default_rng([SEED, first, h])
+    rng = np.random.default_rng([SEED, first, h, epoch])
     parts = []
     for record in records:
         size = len(record[0])-15-h
@@ -30,8 +30,9 @@ def scheduled(records, first, h):
             raise ValueError('insufficient training frames')
         starts = rng.choice(size, size=24, replace=False)
         parts.append(data.windows(record, starts, np.full(24, h)))
-    for j in range(0, 24, 3):
-        yield tuple(np.concatenate([v[j:j+3] for v in column]) for column in zip(*parts))
+    stride = 24 if large else 3
+    for j in range(0, 24, stride):
+        yield tuple(np.concatenate([v[j:j+stride] for v in column]) for column in zip(*parts))
 
 
 def cpu(x):
@@ -71,6 +72,7 @@ class Arm:
         self.balance = objective.Balance()
         self.anchor = self.probes = self.graph = None
         self.step = 0
+        self.paired = False
         self.reads = dict(history=0, memory=0, recursive=0, ordered_revisits=0)
         self.losses = dict(base=0., combined=0.)
         self.checks = {}
@@ -109,7 +111,7 @@ class Arm:
         evidence = self.graph.read(h, binary, mode, training=training)
         return binary, evidence
 
-    def update(self, batch, first, h):
+    def update(self, batch, first, h, collect=True):
         x, s, t, horizon, y, a = self.tensors(batch)
         self.model.train()
         self.optimizer.zero_grad(set_to_none=True)
@@ -146,9 +148,11 @@ class Arm:
                 self.reads['recursive'] += int((e['depth'][eligible] >= 2).sum())
                 self.reads['ordered_revisits'] += min(int((e['priority'][eligible] > 1e-9).sum()),
                                                       max(1, n//4))
+            if not collect:
+                return None
             with torch.no_grad():
                 future = self.probes.outcomes(array(self.anchor.packets(y, a, t)))
-            return past, future, np.repeat(np.arange(first, first+8, dtype=np.int64), 3), have.cpu().numpy()
+            return past, future, np.repeat(np.arange(first, first+8, dtype=np.int64), len(x)//8), have.cpu().numpy()
 
     def group(self, records, first, tape, check=lambda: None):
         if first * PER_GROUP != self.step * 8 or len(records) != 8:
@@ -227,15 +231,16 @@ class Arm:
 
     def state_dict(self):
         anchor = self.anchor.state_dict() if self.anchor is not None else None
-        return cpu(dict(net=self.model.state_dict(), optimizer=self.optimizer.state_dict(),
+        return cpu(dict(net=self.model.state_dict(), optimizer=self.optimizer.state_dict(), paired=self.paired,
                         anchor=anchor, probes=self.probes.state_dict() if self.probes else None,
                         graph=self.graph.state_dict() if self.graph else None, stats=self.stats()))
 
     def load_state_dict(self, state):
         stats = state['stats']
         self.step = stats['updates']
-        if (stats['enhanced'] != self.enhanced or self.step % PER_GROUP or
-                not 0 <= self.step <= STEPS or (self.enhanced and self.step >= 512) !=
+        self.paired = state.get('paired', False)
+        if (stats['enhanced'] != self.enhanced or self.step % (4 if self.paired else PER_GROUP) or
+                not 0 <= self.step <= (1 << 30 if self.paired else STEPS) or (self.enhanced and self.step >= 512) !=
                 (state['graph'] is not None)):
             raise ValueError('unexpected training state')
         self.model.load_state_dict(state['net'], strict=True)
@@ -248,5 +253,6 @@ class Arm:
             self.probes = memory.Probes.restore(state['probes'])
             self.graph = memory.Memory(self.library)
             self.graph.load_state_dict(state['graph'])
-            if self.graph.end*PER_GROUP != self.step*8:
+            if ((not self.paired and self.graph.end*PER_GROUP != self.step*8) or
+                    (self.paired and not WARM <= self.graph.end <= COUNT)):
                 raise ValueError('inconsistent memory cursor')

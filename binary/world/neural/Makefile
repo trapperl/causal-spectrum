@@ -18,8 +18,12 @@ core-check: $(LIB)
 	$(PYTHON) -B test_roles.py
 	$(PYTHON) -B test_guard.py
 	$(PYTHON) -B test_score.py
+	$(PYTHON) -B test_query.py
+	$(PYTHON) -B test_tail.py
+	$(PYTHON) -B test_compare.py
 	$(PYTHON) -B test_noise.py "$(LIB)"
 	$(PYTHON) -B test_memory.py "$(LIB)"
 check: core-check
 	$(PYTHON) -B test_net.py
 	$(PYTHON) -B test_training.py "$(LIB)"
+	$(PYTHON) -B test_paired.py "$(LIB)"

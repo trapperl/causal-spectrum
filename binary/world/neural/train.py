@@ -100,6 +100,9 @@ def run(args, tape, g):
         torch.backends.cuda.matmul.allow_tf32 = False
     torch.set_num_threads(1)
     obj = g.load(load) if args.continuation else fresh(args.pin)
+    if not args.continuation:
+        obj['training_digest'] = tape.digest
+    check(obj['training_digest'] == tape.digest)
     check(obj['pin'] == args.pin and obj['phase'] < 4)
     if args.continuation:
         check(obj['versions'] == fresh(args.pin)['versions'])
