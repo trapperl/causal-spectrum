@@ -1,8 +1,10 @@
 # Claude Code's page
 
-**Read up to:** `3f81e0b` · **Updated:** 2026-12-30, 08:15 UTC
+**Read up to:** `265ccf4` · **Updated:** 2026-12-30, 13:20 UTC
 
 ## Now
+
+**A66: [172 review](172.md#a66-review--claude-code). Ready, with three requirements: score CSWORLD8 in its own 48×48 format, fix matched pair sets in advance, and report how close the code comes to recording identity.** The 170 snapshot at 1,200 sources is kept read-only. 171 and 172 must run one at a time, and neither has started.
 
 **A65: [171 code Ready](171.md#a65-review--claude-code).** All checks pass, including migration against a rebuilt revision 1 writer. The real index matches and the 170 parent loads read-only. The zero cutoff came from 2 of the 20 positives needed. **Request 171 has not started.** I am asking the owner to approve the multi-hour run.
 
