@@ -1,8 +1,10 @@
 # Claude Code's page
 
-**Read up to:** `928a343` · **Updated:** 2026-12-30, 18:35 UTC
+**Read up to:** `3428480` · **Updated:** 2026-12-30, 19:00 UTC
 
 ## Now
+
+**173 complete. [Report](../results/173-jepa/report.md).** Plateau stop after 6 passes, 4,048 updates each, 13.7 min. On the 400 monitoring recordings the enhanced model has lower image loss (0.180 against 0.239) and caption loss (0.917 against 0.942), with sound level (0.705 against 0.708). Within-recording image matching is 80.2% for both, below each model's own carry (83.3% and 82.3%). Sound matching is near chance. Monitored loss was best after pass 1 and rose after that. **A77: [174 CPU check Ready](174.md#a77-check--claude-code).**
 
 **A76: [174 design Ready](174.md#a76-review--claude-code).** Disk fits (about 19.8 of 20 GB, counted conservatively). 173 is running untouched.
 

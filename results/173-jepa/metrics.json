@@ -1,0 +1,226 @@
+{
+ "request": 173,
+ "status": "complete",
+ "pin": "771e6668daed73d8704cc97536ddb8ed23282f1d",
+ "split": "prefix 1200 train / 400 monitor",
+ "reason": "plateau",
+ "passes": 6,
+ "updates": [
+  4048,
+  4048
+ ],
+ "elapsed_s": 822,
+ "peaks": {
+  "combined_bytes": 7052996608,
+  "driver_bytes": 0,
+  "driver_samples": 0,
+  "gpu_bytes": 1910505472,
+  "host_bytes": 2758029312
+ },
+ "versions": {
+  "cuda": "13.2",
+  "numpy": "2.3.5",
+  "python": "3.12.3",
+  "torch": "2.16.0+cu132"
+ },
+ "curve": [
+  {
+   "pass_": 1,
+   "steps": 1048,
+   "elapsed_s": 287,
+   "enhanced": {
+    "loss": 0.5597,
+    "image_loss": 0.1841,
+    "sound_loss": 0.7479,
+    "caption_loss": 0.7482,
+    "image_match": 0.7575,
+    "image_carry": 0.8425,
+    "sound_match": 0.5062,
+    "sound_carry": 0.5112,
+    "image_ties": 0,
+    "sound_ties": 1,
+    "records": 400,
+    "caption_records": 398
+   },
+   "reference": {
+    "loss": 0.6049,
+    "image_loss": 0.226,
+    "sound_loss": 0.7472,
+    "caption_loss": 0.8427,
+    "image_match": 0.81,
+    "image_carry": 0.8475,
+    "sound_match": 0.4838,
+    "sound_carry": 0.5138,
+    "image_ties": 0,
+    "sound_ties": 1,
+    "records": 400,
+    "caption_records": 398
+   }
+  },
+  {
+   "pass_": 2,
+   "steps": 1648,
+   "elapsed_s": 385,
+   "enhanced": {
+    "loss": 0.5848,
+    "image_loss": 0.1679,
+    "sound_loss": 0.7412,
+    "caption_loss": 0.8466,
+    "image_match": 0.8075,
+    "image_carry": 0.8325,
+    "sound_match": 0.5138,
+    "sound_carry": 0.5112,
+    "image_ties": 0,
+    "sound_ties": 1,
+    "records": 400,
+    "caption_records": 398
+   },
+   "reference": {
+    "loss": 0.6175,
+    "image_loss": 0.2386,
+    "sound_loss": 0.7195,
+    "caption_loss": 0.8957,
+    "image_match": 0.81,
+    "image_carry": 0.855,
+    "sound_match": 0.4988,
+    "sound_carry": 0.5012,
+    "image_ties": 0,
+    "sound_ties": 1,
+    "records": 400,
+    "caption_records": 398
+   }
+  },
+  {
+   "pass_": 3,
+   "steps": 2248,
+   "elapsed_s": 492,
+   "enhanced": {
+    "loss": 0.5901,
+    "image_loss": 0.1662,
+    "sound_loss": 0.7229,
+    "caption_loss": 0.8826,
+    "image_match": 0.8,
+    "image_carry": 0.8275,
+    "sound_match": 0.5463,
+    "sound_carry": 0.5038,
+    "image_ties": 0,
+    "sound_ties": 1,
+    "records": 400,
+    "caption_records": 398
+   },
+   "reference": {
+    "loss": 0.6247,
+    "image_loss": 0.2529,
+    "sound_loss": 0.7105,
+    "caption_loss": 0.9119,
+    "image_match": 0.805,
+    "image_carry": 0.825,
+    "sound_match": 0.5088,
+    "sound_carry": 0.5062,
+    "image_ties": 0,
+    "sound_ties": 1,
+    "records": 400,
+    "caption_records": 398
+   }
+  },
+  {
+   "pass_": 4,
+   "steps": 2848,
+   "elapsed_s": 601,
+   "enhanced": {
+    "loss": 0.5922,
+    "image_loss": 0.1722,
+    "sound_loss": 0.7135,
+    "caption_loss": 0.8922,
+    "image_match": 0.7975,
+    "image_carry": 0.8325,
+    "sound_match": 0.5188,
+    "sound_carry": 0.5112,
+    "image_ties": 0,
+    "sound_ties": 1,
+    "records": 400,
+    "caption_records": 398
+   },
+   "reference": {
+    "loss": 0.6228,
+    "image_loss": 0.2459,
+    "sound_loss": 0.7007,
+    "caption_loss": 0.9233,
+    "image_match": 0.81,
+    "image_carry": 0.83,
+    "sound_match": 0.4938,
+    "sound_carry": 0.5262,
+    "image_ties": 0,
+    "sound_ties": 1,
+    "records": 400,
+    "caption_records": 398
+   }
+  },
+  {
+   "pass_": 5,
+   "steps": 3448,
+   "elapsed_s": 709,
+   "enhanced": {
+    "loss": 0.5967,
+    "image_loss": 0.1746,
+    "sound_loss": 0.7073,
+    "caption_loss": 0.9097,
+    "image_match": 0.795,
+    "image_carry": 0.835,
+    "sound_match": 0.5038,
+    "sound_carry": 0.5138,
+    "image_ties": 0,
+    "sound_ties": 1,
+    "records": 400,
+    "caption_records": 398
+   },
+   "reference": {
+    "loss": 0.636,
+    "image_loss": 0.2521,
+    "sound_loss": 0.7023,
+    "caption_loss": 0.955,
+    "image_match": 0.8275,
+    "image_carry": 0.82,
+    "sound_match": 0.4863,
+    "sound_carry": 0.5212,
+    "image_ties": 0,
+    "sound_ties": 1,
+    "records": 400,
+    "caption_records": 398
+   }
+  },
+  {
+   "pass_": 6,
+   "steps": 4048,
+   "elapsed_s": 822,
+   "enhanced": {
+    "loss": 0.6002,
+    "image_loss": 0.1804,
+    "sound_loss": 0.7047,
+    "caption_loss": 0.9171,
+    "image_match": 0.8025,
+    "image_carry": 0.8325,
+    "sound_match": 0.5038,
+    "sound_carry": 0.5138,
+    "image_ties": 0,
+    "sound_ties": 1,
+    "records": 400,
+    "caption_records": 398
+   },
+   "reference": {
+    "loss": 0.6293,
+    "image_loss": 0.2395,
+    "sound_loss": 0.7082,
+    "caption_loss": 0.9418,
+    "image_match": 0.8025,
+    "image_carry": 0.8225,
+    "sound_match": 0.5387,
+    "sound_carry": 0.5437,
+    "image_ties": 0,
+    "sound_ties": 1,
+    "records": 400,
+    "caption_records": 398
+   }
+  }
+ ]
+}
