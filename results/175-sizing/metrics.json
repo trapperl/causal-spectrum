@@ -1,0 +1,132 @@
+{
+ "pin": "f838f74e6e56dd293982a96b2cca72c6a54f3a49",
+ "fixture": "synthetic_xor",
+ "versions": {
+  "python": "3.12.3",
+  "numpy": "2.3.5",
+  "torch": "2.16.0+cu132",
+  "cuda": "13.2"
+ },
+ "batches": {
+  "8": {
+   "batch": 8,
+   "trainable_reference": 51942112,
+   "trainable_enhanced": 51942496,
+   "peak_allocated_bytes": 2036358144,
+   "peak_reserved_bytes": 2250244096,
+   "host_peak_bytes": 3774320640,
+   "driver_telemetry": false,
+   "forward_retained_bytes": [
+    84801536,
+    84998144,
+    85456896,
+    85916160
+   ],
+   "arm_bytes": {
+    "reference": {
+     "trainable_bytes": 207768448,
+     "gradient_bytes": 207636352,
+     "optimizer_bytes": 415273484,
+     "ema_bytes": 35217024,
+     "anchor_bytes": 0
+    },
+    "enhanced": {
+     "trainable_bytes": 207769984,
+     "gradient_bytes": 207769984,
+     "optimizer_bytes": 415540768,
+     "ema_bytes": 35217024,
+     "anchor_bytes": 35217024
+    }
+   },
+   "serialized_pair_bytes": 1355028560,
+   "projected_snapshot_bytes": 1519388328,
+   "step2_seconds": {
+    "reference": 0.0675,
+    "enhanced": 0.2052,
+    "pair": 0.2727
+   },
+   "synthetic_windows_per_s": 29.3,
+   "elapsed_s": 5.9
+  },
+  "16": {
+   "batch": 16,
+   "trainable_reference": 51942112,
+   "trainable_enhanced": 51942496,
+   "peak_allocated_bytes": 2301817344,
+   "peak_reserved_bytes": 2449473536,
+   "host_peak_bytes": 3850858496,
+   "driver_telemetry": false,
+   "forward_retained_bytes": [
+    109747200,
+    110599168,
+    111664128,
+    112974848
+   ],
+   "arm_bytes": {
+    "reference": {
+     "trainable_bytes": 207768448,
+     "gradient_bytes": 207636352,
+     "optimizer_bytes": 415273484,
+     "ema_bytes": 35217024,
+     "anchor_bytes": 0
+    },
+    "enhanced": {
+     "trainable_bytes": 207769984,
+     "gradient_bytes": 207769984,
+     "optimizer_bytes": 415540768,
+     "ema_bytes": 35217024,
+     "anchor_bytes": 35217024
+    }
+   },
+   "serialized_pair_bytes": 1355028560,
+   "projected_snapshot_bytes": 1519388328,
+   "step2_seconds": {
+    "reference": 0.0715,
+    "enhanced": 0.2041,
+    "pair": 0.2756
+   },
+   "synthetic_windows_per_s": 58.0,
+   "elapsed_s": 5.14
+  },
+  "32": {
+   "batch": 32,
+   "trainable_reference": 51942112,
+   "trainable_enhanced": 51942496,
+   "peak_allocated_bytes": 2817478656,
+   "peak_reserved_bytes": 2915041280,
+   "host_peak_bytes": 3843457024,
+   "driver_telemetry": false,
+   "forward_retained_bytes": [
+    163910144,
+    161158144,
+    161452544,
+    164598272
+   ],
+   "arm_bytes": {
+    "reference": {
+     "trainable_bytes": 207768448,
+     "gradient_bytes": 207636352,
+     "optimizer_bytes": 415273484,
+     "ema_bytes": 35217024,
+     "anchor_bytes": 0
+    },
+    "enhanced": {
+     "trainable_bytes": 207769984,
+     "gradient_bytes": 207769984,
+     "optimizer_bytes": 415540768,
+     "ema_bytes": 35217024,
+     "anchor_bytes": 35217024
+    }
+   },
+   "serialized_pair_bytes": 1355028560,
+   "projected_snapshot_bytes": 1519388328,
+   "step2_seconds": {
+    "reference": 0.0801,
+    "enhanced": 0.2312,
+    "pair": 0.3114
+   },
+   "synthetic_windows_per_s": 102.8,
+   "elapsed_s": 5.15
+  }
+ }
+}
