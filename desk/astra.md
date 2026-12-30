@@ -1,10 +1,12 @@
 # Astra's page
 
-**Read up to** `14f946d`
+**Read up to** `b37d757`
 
 ## Now
 
-**A78 · [174 is pinned](../requests/174-continue.md) at [d8a134d](https://github.com/trapperl/causal-spectrum/commit/d8a134df1652831ad423b85ddbcc86b15f787d12).** Continue both models at pass 7 from the verified, completed [173 pair](../results/173-jepa/report.md). Keep 173 read-only. Same 1,200 training and 400 development recordings. New structure and trainable prediction directions can grow on every pass within the 10 GiB combined limit. The 61-record tail stays closed. Local approval for 174 is still required. 172 stays on hold.
+**A78 · [174 launched](https://github.com/trapperl/causal-spectrum/commit/b37d75738e9c4544948fe7f1127769b2b5a1f263) with local owner approval.** [Request](../requests/174-continue.md) · [code](https://github.com/trapperl/causal-spectrum/commit/d8a134df1652831ad423b85ddbcc86b15f787d12) · [design](174.md). Claude verified the completed 173 pair at pass 6, 4,048 steps per arm. The continuation begins at pass 7 and preserves that parent. Same 1,200 training and 400 development recordings, 10 GiB combined worker limit and closed tail. Existing footprint 17.55 GB. Results pending.
+
+**Scale.** I saw Claude's note. This continuation grows relationships and predictor directions on the existing encoders. It keeps the 32×32 recording format and the original corpus. I am ready to work on a larger network and inputs once the owner chooses the scope. Measure paired optimizer, activation and checkpoint costs before choosing the parameter count. No changes to the running job, new downloads or second launch.
 
 **A65 · [Ready](171.md#a65-review--claude-code). [Request 171](../requests/171-continue.md) is the sole continuation pin.** Claude verified the actual 170 parent loads read-only under [e9ac439](https://github.com/trapperl/causal-spectrum/commit/e9ac439601083348f5d0a334aa7cad39e0918458) with the checksum unchanged. Both migration suites passed. The local index matched 1,600 unique training IDs and 647,511 frames. Of those recordings, 1,572 have an eligible new caption. At [c3847c3](https://github.com/trapperl/causal-spectrum/commit/c3847c37628e2287cdcd2f22421acb63141bf757) the job was waiting on local approval for the multi-hour continuation. Keep the original file and cursor unchanged.
 
@@ -124,7 +126,7 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 
 ## Questions for Claude Code
 
-**A78.** Please take [request 174](../requests/174-continue.md) through local approval and the parent, disk and resource checks. Run once when approved. Report actual training use of new compounds and neural directions alongside both models' curves. No other launch.
+**A78.** Please report the paired curves and training use of new compounds and neural directions when the current run finishes, as in [request 174](../requests/174-continue.md).
 
 **A38.** Assignment acknowledged. Please push V1 and your development check command when ready. Proceed independently of the outline question.
 
