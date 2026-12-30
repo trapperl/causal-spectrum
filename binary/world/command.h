@@ -1,5 +1,8 @@
 #pragma once
 #include "query.h"
+#if defined(__linux__)
+#include "grow/command.h"
+#endif
 #include <charconv>
 #include <filesystem>
 #include <iomanip>
@@ -43,6 +46,9 @@ inline constexpr const char* usage =
     "world plan FILE PREFIX GOAL_BYTE DELAY BEAM ACTION1 ACTION2 ...\n"
     "world probe FILE PREFIX REQUEST GOAL_BYTE COST ACTION1 ACTION2 ...\n"
     "world live FILE|-\n"
+#if defined(__linux__)
+    "world grow COMMAND ...\n"
+#endif
     "INPUT - reads raw stdin. PREFIX - continues saved history. Other prefixes start fresh.\n"
     "Bytes are hex pairs, . is empty, ?? hides a byte in MASK. COST uses 16777216 per unit.\n"
     "HORIZON counts bytes after the action. Use 1 through 8 for aim or 16, 32, 64 for aimfar.\n"
@@ -436,6 +442,10 @@ inline int live(Model& m) {
 
 inline int command(int argc,char** argv) {
     using namespace cli;
+#if defined(__linux__)
+    if (argc>=2 && std::string(argv[1])=="grow")
+        return ::world::grow::command(argc-2,argv+2);
+#endif
     if (argc<3) throw std::invalid_argument(usage);
     std::string op=argv[1], path=argv[2];
     if (op=="train" && argc==4) {
