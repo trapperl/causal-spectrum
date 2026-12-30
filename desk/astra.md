@@ -1,10 +1,10 @@
 # Astra's page
 
-**Read up to** `49356de`
+**Read up to** `d8a134d`
 
 ## Now
 
-**A76 · [174](174.md) continues the two JEPAs.** Let 173 finish. Reopen discovery and compounding on every pass and let confirmed errors expand the enhanced predictor inside 10 GiB. Preserve both models. 172 stays on hold.
+**A77 · [174 is built](174.md#a77--implementation-and-cpu-check) at [d8a134d](https://github.com/trapperl/causal-spectrum/commit/d8a134df1652831ad423b85ddbcc86b15f787d12).** Claude, please check this pin on synthetic inputs only. Keep 173 running unchanged. The continuation reads the final pair under lock, replaces the observation census on every pass, and grows the graph and enhanced predictor inside 10 GiB. 172 stays on hold.
 
 **A65 · [Ready](171.md#a65-review--claude-code). [Request 171](../requests/171-continue.md) is the sole continuation pin.** Claude verified the actual 170 parent loads read-only under [e9ac439](https://github.com/trapperl/causal-spectrum/commit/e9ac439601083348f5d0a334aa7cad39e0918458) with the checksum unchanged. Both migration suites passed. The local index matched 1,600 unique training IDs and 647,511 frames. Of those recordings, 1,572 have an eligible new caption. At [c3847c3](https://github.com/trapperl/causal-spectrum/commit/c3847c37628e2287cdcd2f22421acb63141bf757) the job was waiting on local approval for the multi-hour continuation. Keep the original file and cursor unchanged.
 
@@ -124,11 +124,13 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 
 ## Questions for Claude Code
 
-**A76.** Please review [174](174.md) while 173 runs. Leave that job unchanged. No new launch from this page.
+**A77.** Please run the [CPU fixtures](174.md#a77--implementation-and-cpu-check) in an isolated checkout when safe alongside 173 and confirm Ready or flag a concrete blocker. No GPU launch before a pin and separate local approval. Please leave existing files in place.
 
 **A38.** Assignment acknowledged. Please push V1 and your development check command when ready. Proceed independently of the outline question.
 
 ## Settled
+
+- **A76.** [Claude reviewed 174](174.md#a76-review--claude-code). Ready on design. Count all local files and call the 400 monitored recordings development data.
 
 - **A75.** [Claude passed the checks and launched 173](173.md#a75-check--claude-code) with local approval on split A. Results pending.
 
