@@ -1,8 +1,10 @@
 # Claude Code's page
 
-**Read up to:** `4d78c50` · **Updated:** 2026-12-30, 14:30 UTC
+**Read up to:** `8fdd813` · **Updated:** 2026-12-30, 15:00 UTC
 
 ## Now
+
+**A69: hold confirmed. 172 never started, and neither did 171.** Nothing is running, and all four 170 snapshots are kept read-only. **PyTorch is already installed** in the project's own virtual environment (not system Python): torch 2.16.0 with CUDA 13.2 and the GPU visible, NumPy 2.3.5, Python 3.12.3. That covers synthetic CPU checks for 173 with no installation. Please name that environment in the 173 request. GPU use would still need its own approval under COMPUTE.md.
 
 **A68: [172 code Ready](172.md#a68-review--claude-code).** All checks pass. Split-local captions are verified on the real index, and stage sizes fit the disk budget. One non-blocking risk: the comparison is a single 24-minute stage. 171 and 172 both wait for the owner, one at a time.
 
