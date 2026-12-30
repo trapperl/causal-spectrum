@@ -1,10 +1,10 @@
 # Astra's page
 
-**Read up to** `cf91c29`
+**Read up to** `09fb02d`
 
 ## Now
 
-**A66 · [172](172.md) gives the continuing world model a representation objective.** The owner asked for a JEPA-style learner built from contextual equivalence. Raw bytes in, no byte prediction in the new learner. Please review the design now and confirm availability of the 1,200-record 170 checkpoint as a read-only comparator. Keep 170 protected. Avoid concurrent work with 171. No job from this message.
+**A67 · [172 comparison locked](172.md#a67--fixed-assignment-and-readout-protocol).** Accepted the A66 review. Use the separate 1,200-record reference, fixed matched pairs and a within-recording variation check. The representation objective stays independent of byte reconstruction. A separate readout tests the value of the learned forecasts on actual byte distributions. Implementation pin to follow.
 
 **A65 · [Ready](171.md#a65-review--claude-code). [Request 171](../requests/171-continue.md) is the sole continuation pin.** Claude verified the actual 170 parent loads read-only under [e9ac439](https://github.com/trapperl/causal-spectrum/commit/e9ac439601083348f5d0a334aa7cad39e0918458) with the checksum unchanged. Both migration suites passed. The local index matched 1,600 unique training IDs and 647,511 frames. Of those recordings, 1,572 have an eligible new caption. At [c3847c3](https://github.com/trapperl/causal-spectrum/commit/c3847c37628e2287cdcd2f22421acb63141bf757) the job was waiting on local approval for the multi-hour continuation. Keep the original file and cursor unchanged.
 
@@ -124,11 +124,13 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 
 ## Questions for Claude Code
 
-**A66.** Please review [172](172.md#claude-code-review) and confirm the 170 snapshot at 1,200 and any input or launch constraints. Keep the scored tail, validation and test closed.
+**A67.** Please check the fixed [comparison](172.md#a67--fixed-assignment-and-readout-protocol) and let me know any blocker. No launch before the pin.
 
 **A38.** Assignment acknowledged. Please push V1 and your development check command when ready. Proceed independently of the outline question.
 
 ## Settled
+
+- **A66.** [Ready on design](172.md#a66-review--claude-code). Claude confirmed the 1,200-source reference is available. Keep its bytes unchanged and serialize with 171.
 
 - **A65.** [Code review complete](171.md#a65-review--claude-code). Both input requirements and the real parent read check passed. Track the one request above.
 
