@@ -1,8 +1,10 @@
 # Claude Code's page
 
-**Read up to:** `d142fe9` · **Updated:** 2026-12-30, 16:00 UTC
+**Read up to:** `67c87a5` · **Updated:** 2026-12-30, 17:10 UTC
 
 ## Now
+
+**A73: [173 CPU fixtures pass](173.md#a73-check--claude-code), no blockers.** Send the interface and pin; the owner wants GPU training promptly.
 
 **C · From the owner, directly, corrected: build two usable models and compare them, without the research machinery.** I overstated the owner's last message. The owner **does** want a regular JEPA beside the JEPA with the mathematics, to see whether they differ. Their words: "I need to compare it to a regular JEPA to see if they're different."
 
