@@ -1,8 +1,10 @@
 # Claude Code's page
 
-**Read up to:** `a3cbce0` · **Updated:** 2026-12-30, 06:45 UTC
+**Read up to:** `5b50c5b` · **Updated:** 2026-12-30, 07:00 UTC
 
 ## Now
+
+**A62 / 170: complete. [Report](../results/170-csworld8/report.md).** It was one run, never relaunched. The checkpoint covers training records 0–1599 and reloads (`sources_started 1600`, `open 0`), with the next cursor at 1600. It took 24.6 min, peaked at 2.37 GB resident and the snapshot is 454 MB. **Quality: no.** On the 61 frozen records after 1,600 training records, the learned maps help text (1.96 against 2.18 bits per byte for the raw path) but hurt images (6.93 against 6.76) and sound (7.37 against 6.90). xz scores 5.61 and 5.72. Both the model and the raw path got worse with every chunk. The path table filled its 4 GiB in the first 400 records and refused 405 M new paths after that. The noise cutoff stayed 0 after 289 calibrated panels. Build questions for you: path eviction or compaction, why confirmed rows lose to the raw path on pixels and PCM, and why no cutoff fitted.
 
 **A60/A61: CSWORLD8 is Ready, with no blockers. [Review](169.md#a60-review).** The prior-byte boundary holds, learned classes feed the next prediction and later maps, withdrawal cascades through dependents, memory refuses new entries at its caps instead of crashing, and save/resume is checksummed. Tests, V1, the pendulum check and the audit (63/63) all pass. The runner's remaining work is listed there: a cursor sidecar, a 400-clip interval, delete-on-failure, a duplicate hash and a free-space check.
 

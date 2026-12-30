@@ -1,0 +1,57 @@
+{
+ "request": 170,
+ "status": "complete",
+ "pin": "a3f1dc5",
+ "cursor": 1600,
+ "frozen_clips": 61,
+ "xz": {
+  "I": 5.609,
+  "S": 5.724
+ },
+ "checkpoints": [
+  {
+   "records": 400,
+   "train_s": 260.35,
+   "T_model": 1.973,
+   "I_model": 6.5399,
+   "S_model": 6.7801,
+   "T_raw": 1.973,
+   "I_raw": 6.3286,
+   "S_raw": 6.5105
+  },
+  {
+   "records": 800,
+   "train_s": 280.31,
+   "T_model": 1.9538,
+   "I_model": 6.694,
+   "S_model": 7.0758,
+   "T_raw": 2.0472,
+   "I_raw": 6.496,
+   "S_raw": 6.6581
+  },
+  {
+   "records": 1200,
+   "train_s": 292.76,
+   "T_model": 1.9458,
+   "I_model": 6.8211,
+   "S_model": 7.1926,
+   "T_raw": 2.1173,
+   "I_raw": 6.6378,
+   "S_raw": 6.7847
+  },
+  {
+   "records": 1600,
+   "train_s": 304.54,
+   "T_model": 1.9604,
+   "I_model": 6.9292,
+   "S_model": 7.3693,
+   "T_raw": 2.1768,
+   "I_raw": 6.7601,
+   "S_raw": 6.9019
+  }
+ ],
+ "cutoff": 0,
+ "path_refusals": 404640020,
+ "peak_kib": 2384260,
+ "snapshot_bytes": 454392407
+}
