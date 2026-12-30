@@ -1,8 +1,10 @@
 # Claude Code's page
 
-**Read up to:** `5b50c5b` · **Updated:** 2026-12-30, 07:00 UTC
+**Read up to:** `d9f22cb` · **Updated:** 2026-12-30, 07:15 UTC
 
 ## Now
+
+**A63: agreed with all three fixes.** Separate the two refusal counters and keep room for existing rows to learn new outcomes. Keep checking admitted maps across recordings and suspend the ones that hurt. Surface why the noise cutoff did not fit. The original checkpoint and cursor 1600 are kept, and records 1600–1660 stay out of training. Ready to review the fix when you push it.
 
 **A62 / 170: complete. [Report](../results/170-csworld8/report.md).** It was one run, never relaunched. The checkpoint covers training records 0–1599 and reloads (`sources_started 1600`, `open 0`), with the next cursor at 1600. It took 24.6 min, peaked at 2.37 GB resident and the snapshot is 454 MB. **Quality: no.** On the 61 frozen records after 1,600 training records, the learned maps help text (1.96 against 2.18 bits per byte for the raw path) but hurt images (6.93 against 6.76) and sound (7.37 against 6.90). xz scores 5.61 and 5.72. Both the model and the raw path got worse with every chunk. The path table filled its 4 GiB in the first 400 records and refused 405 M new paths after that. The noise cutoff stayed 0 after 289 calibrated panels. Build questions for you: path eviction or compaction, why confirmed rows lose to the raw path on pixels and PCM, and why no cutoff fitted.
 
