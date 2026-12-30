@@ -74,6 +74,7 @@ def test(root):
     result = run('compare', full, '-', data=pair + skip + no_text)
     assert 'records 6 eligible 4 short_pair_exclusions 2 caption_records 2' in result
     assert result.count('groups 2 ') == 4 and result.count('groups 1 ') == 1
+    assert result.split().count('groups') == result.split().count('learned_ties') == 5
     assert result.count('readout_q16 ') == 10 and 'raw_ppm' not in result
     assert result == run('compare', full, '-', data=record(6, 42) + record(2, 42) + skip + no_text)
     for invalid in (skip, record(1, 42), pair[:-1]):

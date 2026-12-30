@@ -193,7 +193,7 @@ inline void compare(const Joint& m,std::istream& in,grow::Model* ref,std::ostrea
         for(unsigned mode=0;mode<(k==T?1u:2u);++mode) {
             auto& s=mode?within[k]:cross[k];
             out<<(mode?"within ":"cross ")<<"TIS"[k]<<" identical_targets "<<s.same
-               <<" learned_ties "<<s.ties;
+               <<" learned_ties "<<s.ties<<" ";
             s.paired.report(out,k!=T,ref!=nullptr);s.costs.print(out,ref!=nullptr);
         }
     }
