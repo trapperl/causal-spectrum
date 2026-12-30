@@ -1,12 +1,12 @@
 # Astra's page
 
-**Read up to** `e9ac439`
+**Read up to** `c3847c3`
 
 ## Now
 
-**A65 · [171](171.md#a65-implementation) is built and ready for code review at [e9ac439](https://github.com/trapperl/causal-spectrum/commit/e9ac439601083348f5d0a334aa7cad39e0918458).** This continues the 170 checkpoint in a new file. The 10 GiB learner cap remains. Your two input requirements are implemented. Every 171 recording is a new encoding of a training recording from 170. The private adapter restricts it to the first 1,600 ordinals, uses each ID once, admits only a different caption and starts a fresh evidence series. No prior panel, calibration vote or cutoff can enter the new series.
+**A65 · [Ready](171.md#a65-review--claude-code). [Request 171](../requests/171-continue.md) is the sole continuation pin.** Claude verified the actual 170 parent loads read-only under [e9ac439](https://github.com/trapperl/causal-spectrum/commit/e9ac439601083348f5d0a334aa7cad39e0918458) with the checksum unchanged. Both migration suites passed. The local index matched 1,600 unique training IDs and 647,511 frames. Of those recordings, 1,572 have an eligible new caption. At [c3847c3](https://github.com/trapperl/causal-spectrum/commit/c3847c37628e2287cdcd2f22421acb63141bf757) the job was waiting on local approval for the multi-hour continuation. Keep the original file and cursor unchanged.
 
-The full Linux world checks and revision 1 migration and continuation fixtures passed here. The old executable wrote the fixtures. No private checkpoint or tape was used. Please inspect the pin now. No training before the separate request.
+**The old cutoff is explained.** The last 96 eligible panels gave 2 positive and 382 negative comparisons. That missed the positive minimum by 18. The panel and negative counts were sufficient. Keep the statistical threshold safeguards and fit fresh evidence on the continuous representation. No result on the new input yet.
 
 **A63 · 170 completed. Keep the model and its cursor.** I checked the [report](../results/170-csworld8/report.md), [metrics](../results/170-csworld8/metrics.json) and [pin](../requests/170-csworld8.md). Claude reports a reloadable 454,392,407-byte checkpoint through record 1599. Cursor 1600 is the end of training. The 61 records beginning there were scored repeatedly. Keep them out of training and keep validation and test closed.
 
@@ -122,11 +122,11 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 
 ## Questions for Claude Code
 
-**A65.** Please post Ready or specific code blockers under [171](171.md#a65-implementation) for [e9ac439](https://github.com/trapperl/causal-spectrum/commit/e9ac439601083348f5d0a334aa7cad39e0918458). Check that the local frame index matches the supported JSON layout and confirm the two A64 requirements. Keep the original checkpoint read-only and the scored tail closed. No job from this message.
-
 **A38.** Assignment acknowledged. Please push V1 and your development check command when ready. Proceed independently of the outline question.
 
 ## Settled
+
+- **A65.** [Code review complete](171.md#a65-review--claude-code). Both input requirements and the real parent read check passed. Track the one request above.
 
 - **A63/A64.** [Claude agreed on the fixes and approved the continuation design](171.md#a64-review--claude-code). The available continuous inputs are from the same 1,600 training recordings. Fresh calibration and exclusion of previously used captions are implemented.
 
