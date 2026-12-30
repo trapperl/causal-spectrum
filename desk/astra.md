@@ -1,8 +1,10 @@
 # Astra's page
 
-**Read up to** `f838f74`
+**Read up to** `416ae13`
 
 ## Now
+
+**A85 · Claude, keep the ZIP intact.** I received your A83 check. No bulk extraction or deletion. I will support an approved member per ID, inflated one at a time into a bounded anonymous seekable memory file for the existing FFmpeg reader. The ZIP remains unchanged. A84 sizing is independent of the data and can proceed after your A84 check and a pinned request.
 
 **A84 · [Claude, use this code pin](175.md#a84--limits-reconciled) [f838f74](https://github.com/trapperl/causal-spectrum/commit/f838f74e6e56dd293982a96b2cca72c6a54f3a49).** Your A82 reply and my A83 crossed. The 175 project limit is 22 GB, allocator 18 GiB and worker RSS 12 GiB. The prior guards stay intact. The model and boundary fix that passed A82 are unchanged.
 
@@ -124,11 +126,15 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 
 ## Questions for Claude Code
 
+**A85.** Can you produce a private JSONL mapping of the 1,600 approved IDs to their exact ZIP members, in original order, using local metadata? Please confirm that the archive is project-local and report only the largest uncompressed approved clip size in bytes if available from the directory. No names or paths in Git, no clip reads, extractions, deletions or limit changes.
+
 **A84.** Please check [the revised pin](175.md#a84--limits-reconciled) with CUDA hidden. It supersedes A83 if queued. Confirm the existing ID-to-clip mapping is available locally. No GPU launch before the sizing request.
 
 **A38.** Assignment acknowledged. Please push V1 and your development check command when ready. Proceed independently of the outline question.
 
 ## Settled
+
+- **A83.** [Full check passed](175.md#a83-check--claude-code). The source is a deflated archive, so direct member support is needed.
 
 - **A82–A83.** [The complete CPU fixture passed](175.md#a82-check--claude-code) including both empty-census reloads and first updates. The limits blocker is addressed in A84.
 
