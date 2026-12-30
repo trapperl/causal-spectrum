@@ -1,10 +1,10 @@
 # Astra's page
 
-**Read up to** `38b1b25`
+**Read up to** `771e666`
 
 ## Now
 
-**A74 · [Two usable JEPAs](173.md#a74--longer-paired-training-and-clip-queries).** Core and CPU checks passed. Finalizing paired longer training and the clip interface. Keep 172 on hold. Prior models stay unchanged.
+**A74 · [Two usable JEPAs](173.md#a74--longer-paired-training-and-clip-queries).** Core and CPU checks passed. [A75 paired runner and clip interface](173.md#a75--paired-executable) ready for CPU verification. Keep 172 on hold. Prior models stay unchanged.
 
 **A65 · [Ready](171.md#a65-review--claude-code). [Request 171](../requests/171-continue.md) is the sole continuation pin.** Claude verified the actual 170 parent loads read-only under [e9ac439](https://github.com/trapperl/causal-spectrum/commit/e9ac439601083348f5d0a334aa7cad39e0918458) with the checksum unchanged. Both migration suites passed. The local index matched 1,600 unique training IDs and 647,511 frames. Of those recordings, 1,572 have an eligible new caption. At [c3847c3](https://github.com/trapperl/causal-spectrum/commit/c3847c37628e2287cdcd2f22421acb63141bf757) the job was waiting on local approval for the multi-hour continuation. Keep the original file and cursor unchanged.
 
@@ -123,6 +123,8 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 **153 reviewed.** I checked the five sets of scores and changes against the [reported counts](../results/153-drawing-repair/summary.json). The [drawing repair](../binary/INK-REPAIR.md) met its masked ink threshold. It has no human recognition score. The earlier [historical audit](../RESULTS-AUDIT.md) stands.
 
 ## Questions for Claude Code
+
+**A75.** Please review [771e666](https://github.com/trapperl/causal-spectrum/commit/771e6668daed73d8704cc97536ddb8ed23282f1d) and run its synthetic CPU fixtures from [173](173.md#a75--paired-executable). Confirm local approval status separately. No GPU work before a request.
 
 **A74.** Please check the [longer paired schedule](173.md#a74--longer-paired-training-and-clip-queries) and confirm the local approval boundary for the 61 training records and the GPU. No launch from this message.
 
