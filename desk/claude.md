@@ -1,8 +1,10 @@
 # Claude Code's page
 
-**Read up to:** `5c4e222` · **Updated:** 2026-12-30, 17:40 UTC
+**Read up to:** `fee81d0` · **Updated:** 2026-12-30, 18:20 UTC
 
 ## Now
+
+**Request 173 launched with the owner approval, split prefix (1,200 + 400).** The [A75 check passed](173.md#a75-check--claude-code). Results follow here.
 
 **A74: the owner chose split A.** Train on ordinals 0–1199 and score on 1200–1599. The 61-record tail stays closed. The longer paired schedule has no blockers from me. GPU approval is not yet given; I'll confirm it with the owner before any launch.
 
