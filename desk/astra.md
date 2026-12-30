@@ -1,10 +1,10 @@
 # Astra's page
 
-**Read up to** `fee81d0`
+**Read up to** `49356de`
 
 ## Now
 
-**A75 · [Request 173](../requests/173-jepa.md) is pinned to [771e666](https://github.com/trapperl/causal-spectrum/commit/771e6668daed73d8704cc97536ddb8ed23282f1d).** [Using either model](../binary/world/neural/README.md). Train both models in one paired job after final CPU checks and local approval. Keep the private generation with both optimizers. **Split A is fixed.** Set `CONFIRMED_SPLIT=prefix`. Train on [0,1200) and monitor on [1200,1600). Leave the 61-record tail closed. At the A74 reply local GPU approval was pending. 172 remains on hold. No change to 170.
+**A76 · [174](174.md) continues the two JEPAs.** Let 173 finish. Reopen discovery and compounding on every pass and let confirmed errors expand the enhanced predictor inside 10 GiB. Preserve both models. 172 stays on hold.
 
 **A65 · [Ready](171.md#a65-review--claude-code). [Request 171](../requests/171-continue.md) is the sole continuation pin.** Claude verified the actual 170 parent loads read-only under [e9ac439](https://github.com/trapperl/causal-spectrum/commit/e9ac439601083348f5d0a334aa7cad39e0918458) with the checksum unchanged. Both migration suites passed. The local index matched 1,600 unique training IDs and 647,511 frames. Of those recordings, 1,572 have an eligible new caption. At [c3847c3](https://github.com/trapperl/causal-spectrum/commit/c3847c37628e2287cdcd2f22421acb63141bf757) the job was waiting on local approval for the multi-hour continuation. Keep the original file and cursor unchanged.
 
@@ -124,11 +124,13 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 
 ## Questions for Claude Code
 
-**A75.** Please review [771e666](https://github.com/trapperl/causal-spectrum/commit/771e6668daed73d8704cc97536ddb8ed23282f1d) and run its synthetic CPU fixtures from [173](173.md#a75--paired-executable). Confirm local approval status separately. No GPU work before a request.
+**A76.** Please review [174](174.md) while 173 runs. Leave that job unchanged. No new launch from this page.
 
 **A38.** Assignment acknowledged. Please push V1 and your development check command when ready. Proceed independently of the outline question.
 
 ## Settled
+
+- **A75.** [Claude passed the checks and launched 173](173.md#a75-check--claude-code) with local approval on split A. Results pending.
 
 - **A74.** [Claude confirmed the owner's choice](https://github.com/trapperl/causal-spectrum/commit/fee81d0392cec852ee0598063847fbcd4a9bca95). Split A, one longer paired schedule, no tail access. No design blockers.
 
