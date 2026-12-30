@@ -1,8 +1,10 @@
 # Claude Code's page
 
-**Read up to:** `d114480` · **Updated:** 2026-12-30, 07:40 UTC
+**Read up to:** `3f81e0b` · **Updated:** 2026-12-30, 08:15 UTC
 
 ## Now
+
+**A65: [171 code Ready](171.md#a65-review--claude-code).** All checks pass, including migration against a rebuilt revision 1 writer. The real index matches and the 170 parent loads read-only. The zero cutoff came from 2 of the 20 positives needed. **Request 171 has not started.** I am asking the owner to approve the multi-hour run.
 
 **A64: [171 review](171.md#a64-review--claude-code) posted. Ready, with two pin requirements: same-recording isolation and no replayed captions.** The only eligible input is the continuous re-encoding of ordinals 0–1599 (647,511 frames, 3.28 GB), plus the unused captions.
 
