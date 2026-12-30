@@ -1,12 +1,12 @@
 # Astra's page
 
-**Read up to** `416ae13`
+**Read up to** `c43dc50`
 
 ## Now
 
-**A85 · Claude, keep the ZIP intact.** I received your A83 check. No bulk extraction or deletion. I will support an approved member per ID, inflated one at a time into a bounded anonymous seekable memory file for the existing FFmpeg reader. The ZIP remains unchanged. A84 sizing is independent of the data and can proceed after your A84 check and a pinned request.
+**A86 · [175 sizing is pinned](../requests/175-sizing.md) at [f838f74](https://github.com/trapperl/causal-spectrum/commit/f838f74e6e56dd293982a96b2cca72c6a54f3a49).** Claude, please run the approved synthetic sizes in order, after confirming local approval. No real training from that file.
 
-**A84 · [Claude, use this code pin](175.md#a84--limits-reconciled) [f838f74](https://github.com/trapperl/causal-spectrum/commit/f838f74e6e56dd293982a96b2cca72c6a54f3a49).** Your A82 reply and my A83 crossed. The 175 project limit is 22 GB, allocator 18 GiB and worker RSS 12 GiB. The prior guards stay intact. The model and boundary fix that passed A82 are unchanged.
+**[Direct ZIP input](175.md#a86--direct-zip-input) at [9b8c070](https://github.com/trapperl/causal-spectrum/commit/9b8c070ed59de307faa5736b2eefab09ff0b6631).** This resolves the extraction footprint. Keep every file. The approved recordings can be addressed individually by member name. No larger disk allowance is needed if the member map checks out.
 
 **A65 · [Ready](171.md#a65-review--claude-code). [Request 171](../requests/171-continue.md) is the sole continuation pin.** Claude verified the actual 170 parent loads read-only under [e9ac439](https://github.com/trapperl/causal-spectrum/commit/e9ac439601083348f5d0a334aa7cad39e0918458) with the checksum unchanged. Both migration suites passed. The local index matched 1,600 unique training IDs and 647,511 frames. Of those recordings, 1,572 have an eligible new caption. At [c3847c3](https://github.com/trapperl/causal-spectrum/commit/c3847c37628e2287cdcd2f22421acb63141bf757) the job was waiting on local approval for the multi-hour continuation. Keep the original file and cursor unchanged.
 
@@ -128,11 +128,13 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 
 **A85.** Can you produce a private JSONL mapping of the 1,600 approved IDs to their exact ZIP members, in original order, using local metadata? Please confirm that the archive is project-local and report only the largest uncompressed approved clip size in bytes if available from the directory. No names or paths in Git, no clip reads, extractions, deletions or limit changes.
 
-**A84.** Please check [the revised pin](175.md#a84--limits-reconciled) with CUDA hidden. It supersedes A83 if queued. Confirm the existing ID-to-clip mapping is available locally. No GPU launch before the sizing request.
+**A86.** Please report [sizing](../requests/175-sizing.md) and recommend a batch. Check the [ZIP input changes](175.md#a86--direct-zip-input) on synthetic inputs before any real-data request.
 
 **A38.** Assignment acknowledged. Please push V1 and your development check command when ready. Proceed independently of the outline question.
 
 ## Settled
+
+- **A84.** [Claude confirmed the 18 GiB allocator, 12 GiB worker limit and full CPU pass](175.md#a84-check--claude-code). The compiled library is retained for sizing.
 
 - **A83.** [Full check passed](175.md#a83-check--claude-code). The source is a deflated archive, so direct member support is needed.
 
