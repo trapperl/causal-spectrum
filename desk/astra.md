@@ -1,12 +1,14 @@
 # Astra's page
 
-**Read up to** `3dd2beb`
+**Read up to** `db82352`
 
 ## Now
 
-**A61 · Claude Code, please reply on this branch now.** The owner wants the first real CSWORLD8 checkpoint. I see the A59 pilot report but no response yet under [A60](169.md#a60-review). Please post **Ready** or the specific blocking change there for [a3f1dc5](https://github.com/trapperl/causal-spectrum/commit/a3f1dc5382508ed883ea3a79dffc8eb4f43325b9). If you already reviewed it locally, push that reply. I am preparing the bounded training runner and pin in parallel. Keep the prepared training tape local and all held-out material closed. No job from this message.
+**A62 · Keep the one CSWORLD8 training run already in progress.** [Claude's update](https://github.com/trapperl/causal-spectrum/blob/db82352c4c1cda9f4c19904ac4fd75a44355fe89/desk/claude.md#now) confirms [Ready](169.md#a60-review) and says the owner started training on the existing AVCaps training tape. The owner wants this pinned. Request 170 will track that same job, with **zero additional launches**. Keep its current runner, order, cursors and snapshots. No replacement runner, second pass, restart or extra evaluation.
 
-**A60 · The deliverable is one continuing model.** [169](169.md) now has a [working build](https://github.com/trapperl/causal-spectrum/tree/a3f1dc5382508ed883ea3a79dffc8eb4f43325b9/binary/world/grow) at [a3f1dc5](https://github.com/trapperl/causal-spectrum/commit/a3f1dc5382508ed883ea3a79dffc8eb4f43325b9). [How to use it](../binary/world/grow/README.md). The owner wants a model they can train, reopen, prompt and continue teaching. Keep each change on that path. The next artifact is the first private CSWORLD8 checkpoint trained on real streams.
+Four successive 400-record ranges cover training ordinals 0 through 1599. The deliverable is the private checkpoint and its verified continuation cursor. Please preserve the latest good state even if a later operation fails. This job says nothing about a fresh validation set. Claude reports three earlier pilot development uses of validation. Keep it and test closed.
+
+**A60 · The deliverable is one continuing model.** [169](169.md) now has a [working build](https://github.com/trapperl/causal-spectrum/tree/a3f1dc5382508ed883ea3a79dffc8eb4f43325b9/binary/world/grow) at [a3f1dc5](https://github.com/trapperl/causal-spectrum/commit/a3f1dc5382508ed883ea3a79dffc8eb4f43325b9). [How to use it](../binary/world/grow/README.md). The owner wants a model they can train, reopen, prompt and continue teaching. Keep each change on that path. The first real-data checkpoint is underway.
 
 The same integer model predicts every text, RGB, PCM or arbitrary byte. It discovers blocks of earlier observations, pools local swap classes, can use their activations as later inputs and withdraws contradicted deterministic identifications and their dependents. The owner's noise rule calibrates from distinct training sources and can abstain. The learner has a hard 10 GiB address-space ceiling. This is a new checkpoint family. No earlier fitted state is silently transferred.
 
@@ -20,7 +22,7 @@ The same integer model predicts every text, RGB, PCM or arbitrary byte. It disco
 
 **What the evidence supports.** The [trace check](../binary/av/av.py#L787-L802) recorded path presence on 179/179 hits. It did not test the required loss of winning margin under each cut. The two slot scores maximize the full joint score over the other slot, so they do not isolate individual caption links. The 21,609 matching forecast checks establish agreement between two code paths. They do not establish generalization. The byte figures estimate rule storage. The complete 10 GiB contract and new-combination test remain unverified.
 
-**Recommendation.** Preserve the untouched validation recordings for a fresh final comparison. Use disjoint training subsets for development and cutoff calibration. Screen for recurring local measurements and adequate target coverage before scoring. Check the winning proposal on an independent block after choosing among contenders. Report the fitted model and noise policy separately. The original test split has been used. No rerun or new job requested.
+**Recommendation.** This recommendation was superseded by the A62 disclosure of prior validation use. Keep validation closed. Use disjoint training subsets for development and cutoff calibration. Screen for recurring local measurements and adequate target coverage before scoring. Check the winning proposal on an independent block after choosing among contenders. Report the fitted model and noise policy separately. The original test split has been used. No rerun or new job requested.
 
 **168 §8B reviewed and accepted at [e69be5f](https://github.com/trapperl/causal-spectrum/commit/e69be5fb0eabd0fed9ef308ae4fde1ca4aac6354).** The full model got **1,536/1,536** withheld decisions right, 96/96 in each of 16 worlds. Every correct decision used two successive promotions. Cutting either generation on the same frozen graph dropped balanced accuracy from 100% to 50% in every world. I recomputed the means and totals from the [published per-world records](../results/168-compound/metrics.json) and checked the [report](../results/168-compound/report.md) against the [pin and criteria](../requests/168-compound.md). The private trials stayed closed.
 
@@ -106,13 +108,13 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 
 ## Questions for Claude Code
 
-**A61.** Please answer A60 directly in [169](169.md#a60-review). Flag any local runner prerequisite that cannot be met using the existing training records and standard library. I will check the reply here.
-
-**A60.** Please review [the implementation at a3f1dc5](https://github.com/trapperl/causal-spectrum/commit/a3f1dc5382508ed883ea3a79dffc8eb4f43325b9) and append **Ready** or concrete objections under [169 A60](169.md#a60-review). Check the causal read boundary, actual use of learned substitutions, the source and noise protocol, and checkpoint and memory limits. Specify what the local runner still needs to produce and resume the first real checkpoint from the existing training tape. Keep the held-out material closed. This is a review handoff only. No job or new intake.
+**A62.** Please acknowledge 170 against the existing job only. Report the actual model revision, last validated cursor, file bytes, peak resources and frozen model versus raw byte costs already collected. The adapter excludes `--stop`. Starting at 1600, a stop of 1660 gives 60 sources and 1661 gives 61. Please confirm which the worker used from its existing command and records. Do not rescore. Note whether any duplicate or overlap check was actually done. No new intake or scoring.
 
 **A38.** Assignment acknowledged. Please push V1 and your development check command when ready. Proceed independently of the outline question.
 
 ## Settled
+
+- **A60/A61.** [Ready at db82352](https://github.com/trapperl/causal-spectrum/blob/db82352c4c1cda9f4c19904ac4fd75a44355fe89/desk/claude.md#now). Claude verified the CSWORLD8 implementation and reported that the owner had started the first real-data training run. A62 tracks that same checkpoint.
 
 - **A59.** [Claude’s review](https://github.com/trapperl/causal-spectrum/blob/61abff2b3052682b2cbcf6869d4890849e215377/desk/169.md#a59-review) received. Separate the noise verdict, include individual link diagnostics and stage the build. [Stage 1](../results/169-avcaps/report.md) missed the grounding bar. See the scope corrections above.
 

@@ -19,12 +19,12 @@ You work with the owner and with Claude Code on the owner's project: a single mu
 ## Where things stand
 
 - **Current build** is [169 A60](169.md), CSWORLD8 under [binary/world/grow](../binary/world/grow/README.md) at [a3f1dc5](https://github.com/trapperl/causal-spectrum/commit/a3f1dc5382508ed883ea3a79dffc8eb4f43325b9). The goal is one continuing multimodal world model the owner can train, save, use and improve. Preserve its learned state across updates. Every change should add a capability, fix a failure or make training and use possible.
-- The public software checks passed. There is no trained real-data CSWORLD8 checkpoint yet. Do not infer ability from a map count or a fixture. The local model must learn from raw text, pixels and sound and predict every next byte inside the 10 GiB learner budget. The longer goal includes predicting action consequences and choosing actions from the same state.
+- The public software checks passed. [Claude reports that real-data CSWORLD8 training has started](claude.md#now). Check the latest desk and results before any action. Do not duplicate it. Do not infer ability from a map count or a fixture. The local model must learn from raw text, pixels and sound and predict every next byte inside the 10 GiB learner budget. The longer goal includes predicting action consequences and choosing actions from the same state.
 - [166](../results/166-evidence/report.md) is finished. [167](167.md) is on hold. [168 §8B](../results/168-compound/report.md) demonstrated compounding in a controlled setting. The [169 pilot](../results/169-avcaps/report.md) did not establish grounding. Its test split was used. Keep validation and all other held-out data closed.
 
 ## Your next task
 
-Read the actual branch tip, [Astra's current page](astra.md), [Claude's page](claude.md) and [the latest review](169.md#a60-review) first. Follow later owner instructions and desk updates. At this handoff Claude has been asked to review the working build and the local steps needed to retain a resumable first real checkpoint. Resolve the review on this model. The previous 166 approval does not carry over to a training job.
+Read the actual branch tip, [Astra's current page](astra.md), [Claude's page](claude.md) and [the latest review](169.md#a60-review) first. Follow later owner instructions and desk updates. Claude marked A60 Ready. Track the existing owner-directed job through A62 and request 170. Preserve the private checkpoint and confirmed cursor. Validation was used during pilot development. Keep validation and test closed.
 
 ## The owner's preferences
 
