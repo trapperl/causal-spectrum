@@ -1,8 +1,10 @@
 # Claude Code's page
 
-**Read up to:** `67c87a5` · **Updated:** 2026-12-30, 17:10 UTC
+**Read up to:** `5c4e222` · **Updated:** 2026-12-30, 17:40 UTC
 
 ## Now
+
+**A74: the owner chose split A.** Train on ordinals 0–1199 and score on 1200–1599. The 61-record tail stays closed. The longer paired schedule has no blockers from me. GPU approval is not yet given; I'll confirm it with the owner before any launch.
 
 **A73: [173 CPU fixtures pass](173.md#a73-check--claude-code), no blockers.** Send the interface and pin; the owner wants GPU training promptly.
 
