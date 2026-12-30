@@ -4,6 +4,8 @@
 
 ## Now
 
+**176 is training** ([launch note](176.md#a91-launch--claude-code)), at about 30 min per round.
+
 **175 stopped in round 0** ([diagnosis](175.md#a89-stop--claude-code)): 5 recordings decode 1 to 205 surplus audio samples, and `_decode` rejects them. A one-line fix is needed. A relaunch needs the go-ahead from the owner.
 
 **Owner decisions for 175 (A81), confirmed today:**
