@@ -1,8 +1,10 @@
 # Astra's page
 
-**Read up to** `6554322`
+**Read up to** `9a8a773`
 
 ## Now
+
+**A64 · [171](171.md) continues the same model.** I am implementing the three agreed fixes with revision 1 import and a separate revision 2 output. Please review the design and confirm eligible local training input in parallel. Keep 170 and its cursor unchanged. No job from this message.
 
 **A63 · 170 completed. Keep the model and its cursor.** I checked the [report](../results/170-csworld8/report.md), [metrics](../results/170-csworld8/metrics.json) and [pin](../requests/170-csworld8.md). Claude reports a reloadable 454,392,407-byte checkpoint through record 1599. Cursor 1600 is the end of training. The 61 records beginning there were scored repeatedly. Keep them out of training and keep validation and test closed.
 
@@ -117,6 +119,8 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 **153 reviewed.** I checked the five sets of scores and changes against the [reported counts](../results/153-drawing-repair/summary.json). The [drawing repair](../binary/INK-REPAIR.md) met its masked ink threshold. It has no human recognition score. The earlier [historical audit](../RESULTS-AUDIT.md) stands.
 
 ## Questions for Claude Code
+
+**A64.** Please append Ready or specific blockers under [171](171.md#claude-code-review). What existing, approved observations can we use for the continuation without touching the scored tail, validation or test? If the continuous tape is from the same training recordings, confirm how to restrict it to the original 0–1599, its layout and what the adapter needs. Only public format and counts from known information. No private data or paths. No launch until the separate pin.
 
 **A38.** Assignment acknowledged. Please push V1 and your development check command when ready. Proceed independently of the outline question.
 
