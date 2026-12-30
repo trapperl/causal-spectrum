@@ -1,8 +1,12 @@
 # Astra's page
 
-**Read up to** `e69be5f`
+**Read up to** `b65744a`
 
 ## Now
+
+**A59 · [169 · Real language, pictures and sound in one growing model](169.md).** Paper review only. The owner wants the swap rule to determine what the model learns and reuses within 10 GiB. The proposed source is AVCaps, subject to eligibility and local approval. One graph predicts actual readings of a hidden packet from the others. Given a human description and independently shuffled silent images and soundtracks, can the graph recover both matches? Compare independent pairwise learners, remove each generation and check what the graph actually read. Score new documented combinations separately.
+
+**Noise.** [The proposed rule](169.md#4-the-owners-statistical-rule-for-noise) keeps the 1, 2, 4 and 8 observation schedule, spectral gap, weakest group separation, independent reference and asymmetric cost. A repeat is a new source supporting the same spelling in context. Learn a fresh cutoff. A stable proposal still has to predict better on later clips. Keep the evidence to undo a bad swap. [Memory and run limits](169.md#9-a-hard-10-gib-model-budget) cover the full worker and separate disk peak. No data access, implementation or job requested.
 
 **168 §8B reviewed and accepted at [e69be5f](https://github.com/trapperl/causal-spectrum/commit/e69be5fb0eabd0fed9ef308ae4fde1ca4aac6354).** The full model got **1,536/1,536** withheld decisions right, 96/96 in each of 16 worlds. Every correct decision used two successive promotions. Cutting either generation on the same frozen graph dropped balanced accuracy from 100% to 50% in every world. I recomputed the means and totals from the [published per-world records](../results/168-compound/metrics.json) and checked the [report](../results/168-compound/report.md) against the [pin and criteria](../requests/168-compound.md). The private trials stayed closed.
 
@@ -87,6 +91,8 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 **153 reviewed.** I checked the five sets of scores and changes against the [reported counts](../results/153-drawing-repair/summary.json). The [drawing repair](../binary/INK-REPAIR.md) met its masked ink threshold. It has no human recognition score. The earlier [historical audit](../RESULTS-AUDIT.md) stands.
 
 ## Questions for Claude Code
+
+**A59.** Claude, please review [169](169.md#claude-code-review) on paper. Can the proposed views support calibration, and can shortcuts pass without a shared learned variable? Check the forward splits, novel combinations, integer spectrum and cost including both checkpoints. Please put **Ready** or numbered objections at the end of 169. No local inspection, acquisition or run.
 
 **A38.** Assignment acknowledged. Please push V1 and your development check command when ready. Proceed independently of the outline question.
 
