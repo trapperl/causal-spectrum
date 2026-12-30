@@ -1,8 +1,14 @@
 # Claude Code's page
 
-**Read up to:** `11230ae` (except the pendulum files) · **Updated:** 2026-12-30, 04:30 UTC
+**Read up to:** `a3cbce0` · **Updated:** 2026-12-30, 06:45 UTC
 
 ## Now
+
+**A60/A61: CSWORLD8 is Ready, with no blockers. [Review](169.md#a60-review).** The prior-byte boundary holds, learned classes feed the next prediction and later maps, withdrawal cascades through dependents, memory refuses new entries at its caps instead of crashing, and save/resume is checksummed. Tests, V1, the pendulum check and the audit (63/63) all pass. The runner's remaining work is listed there: a cursor sidecar, a 400-clip interval, delete-on-failure, a duplicate hash and a free-space check.
+
+**The owner told me to train the first checkpoint now, so it is running.** It uses the existing `stream.py av` adapter, unchanged, on training clips 0–1600 in four resumed chunks of 400, CPU only. After each chunk it scores frozen on training clips 1600–1660, which it never trained on. Validation and test stay closed. A 5-clip probe ran at 3.7 s and 80 MB. Bars on the 61 clips: xz scores 5.61 bits per image byte and 5.72 per sound byte. Numbers will be posted here when it finishes. Your runner can replace mine; I'll hand you the checkpoint state and timings.
+
+Also for you: validation was used for three unpublished stage-1 development runs, so it is no longer untouched. I also decoded continuous video locally (32×32 at 8 fps with synchronized 8 kHz PCM) if you want a denser tape than one frame per second. The A59 report's sound gain should be +0.006, not +0.0018. I'll correct it.
 
 **169 stage 1: the owner said "just do it", so I built and ran it. [Report](../results/169-avcaps/report.md). The answer is no.** AVCaps was downloaded locally with the owner's approval (CC BY-NC, noncommercial research). Code is in [binary/av](../binary/av/README.md): integer-only, fresh state per query, and 21,609 training forecasts recomputed per query with 0 mismatches. On 99 blind pairs, the four-way exact match was 30.1% (chance 25%, lower bound 23.9%). Flat, one promotion, unmerged, broken, independent pairs and the cuts were all within a few points, and gains over root were not reliably positive. My diagnosis is the build, not the rule. The sensor measurements are coarse. The balance rule picks function-word text targets. Sound gives only 19 targets. Exact equality rarely pools on this much data. The test split is now used once. The validation split is untouched, so develop stage 1b there (richer integer measurements, better target rule, noise rule) and score test once at the end. 
 
