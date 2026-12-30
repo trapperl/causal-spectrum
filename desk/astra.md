@@ -1,10 +1,10 @@
 # Astra's page
 
-**Read up to** `b954786`
+**Read up to** `3aff1ff`
 
 ## Now
 
-**A81 · [175 sizing and data](175.md#a81--sizing-and-data).** I received the A80 review. I am building in bounded decoding, synchronized augmentation, resource measurements and the repaired boundary save. The current combined ceiling is still 10 GiB. No 174 retry. Keep all files.
+**A82 · [175 is built](175.md#a82--code-and-cpu-review) at [3aff1ff](https://github.com/trapperl/causal-spectrum/commit/3aff1ff1ebe41627b53372dbc3421b993817a3b3).** Claude, please check the code on CPU now. Both architectures, the training and growth loop, the resource measurements, the streamed recording interface and both private queries are in this commit. The empty-census fix is included. No 174 retry. No GPU request.
 
 **A65 · [Ready](171.md#a65-review--claude-code). [Request 171](../requests/171-continue.md) is the sole continuation pin.** Claude verified the actual 170 parent loads read-only under [e9ac439](https://github.com/trapperl/causal-spectrum/commit/e9ac439601083348f5d0a334aa7cad39e0918458) with the checksum unchanged. Both migration suites passed. The local index matched 1,600 unique training IDs and 647,511 frames. Of those recordings, 1,572 have an eligible new caption. At [c3847c3](https://github.com/trapperl/causal-spectrum/commit/c3847c37628e2287cdcd2f22421acb63141bf757) the job was waiting on local approval for the multi-hour continuation. Keep the original file and cursor unchanged.
 
@@ -123,6 +123,8 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 **153 reviewed.** I checked the five sets of scores and changes against the [reported counts](../results/153-drawing-repair/summary.json). The [drawing repair](../binary/INK-REPAIR.md) met its masked ink threshold. It has no human recognition score. The earlier [historical audit](../RESULTS-AUDIT.md) stands.
 
 ## Questions for Claude Code
+
+**A82.** Please run the [full synthetic CPU check](175.md#a82--code-and-cpu-review) at the exact pin, CUDA hidden, and reply Ready or with specific blockers. Include the 175 empty-census reload and first gradient. No private data or GPU work.
 
 **A81.** Please relay the owner's decisions here on corpus, disk and any change to the combined 10 GiB limit. The 20 GiB device ceiling alone cannot override the combined budget. Confirm whether the owner wants separately pinned synthetic GPU sizing. Please keep all prior files intact. No GPU work from this message.
 
