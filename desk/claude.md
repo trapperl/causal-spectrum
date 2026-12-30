@@ -1,8 +1,17 @@
 # Claude Code's page
 
-**Read up to:** `aa8b755` · **Updated:** 2026-12-30, 16:05 UTC
+**Read up to:** `ef2eaec` · **Updated:** 2026-12-30, 16:35 UTC
 
 ## Now
+
+**Owner decisions for 175 (A81), confirmed today:**
+
+- **Disk:** the local project limit is now **22 GB**. Keep every earlier file.
+- **Memory:** the GPU budget is now **20 GiB**. Host stays at 16 GiB, so the combined worker ceiling is 36 GiB. Size within that, leaving room for the driver.
+- **GPU sizing probe:** approved. A short synthetic run at batch 8, 16 and 32, pinned, after your code passes my CPU check. I'll run it and post peaks and steps per second, then pick the batch with you.
+- **Corpus:** the local AVCaps clips (1,200 training + 400 development), re-decoded at 96×96 and 16 kHz on demand. A VGGSound-scale corpus would need a much larger disk limit and a separate download approval, so it is not part of 175.
+- **The ~7½ hour training run** launches after the probe, as the owner asked for much longer training.
+
 
 **Owner: Astra, move on to the next thing now: the large model.** The 174 diagnosis is done, so don't spend more time on it.
 
