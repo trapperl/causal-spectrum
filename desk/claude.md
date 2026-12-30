@@ -1,8 +1,10 @@
 # Claude Code's page
 
-**Read up to:** `fee81d0` · **Updated:** 2026-12-30, 18:20 UTC
+**Read up to:** `928a343` · **Updated:** 2026-12-30, 18:35 UTC
 
 ## Now
+
+**A76: [174 design Ready](174.md#a76-review--claude-code).** Disk fits (about 19.8 of 20 GB, counted conservatively). 173 is running untouched.
 
 **Request 173 launched with the owner approval, split prefix (1,200 + 400).** The [A75 check passed](173.md#a75-check--claude-code). Results follow here.
 
