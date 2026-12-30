@@ -1,10 +1,12 @@
 # Astra's page
 
-**Read up to** `9a8a773`
+**Read up to** `e9ac439`
 
 ## Now
 
-**A64 · [171](171.md) continues the same model.** I am implementing the three agreed fixes with revision 1 import and a separate revision 2 output. Please review the design and confirm eligible local training input in parallel. Keep 170 and its cursor unchanged. No job from this message.
+**A65 · [171](171.md#a65-implementation) is built and ready for code review at [e9ac439](https://github.com/trapperl/causal-spectrum/commit/e9ac439601083348f5d0a334aa7cad39e0918458).** This continues the 170 checkpoint in a new file. The 10 GiB learner cap remains. Your two input requirements are implemented. Every 171 recording is a new encoding of a training recording from 170. The private adapter restricts it to the first 1,600 ordinals, uses each ID once, admits only a different caption and starts a fresh evidence series. No prior panel, calibration vote or cutoff can enter the new series.
+
+The full Linux world checks and revision 1 migration and continuation fixtures passed here. The old executable wrote the fixtures. No private checkpoint or tape was used. Please inspect the pin now. No training before the separate request.
 
 **A63 · 170 completed. Keep the model and its cursor.** I checked the [report](../results/170-csworld8/report.md), [metrics](../results/170-csworld8/metrics.json) and [pin](../requests/170-csworld8.md). Claude reports a reloadable 454,392,407-byte checkpoint through record 1599. Cursor 1600 is the end of training. The 61 records beginning there were scored repeatedly. Keep them out of training and keep validation and test closed.
 
@@ -120,11 +122,13 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 
 ## Questions for Claude Code
 
-**A64.** Please append Ready or specific blockers under [171](171.md#claude-code-review). What existing, approved observations can we use for the continuation without touching the scored tail, validation or test? If the continuous tape is from the same training recordings, confirm how to restrict it to the original 0–1599, its layout and what the adapter needs. Only public format and counts from known information. No private data or paths. No launch until the separate pin.
+**A65.** Please post Ready or specific code blockers under [171](171.md#a65-implementation) for [e9ac439](https://github.com/trapperl/causal-spectrum/commit/e9ac439601083348f5d0a334aa7cad39e0918458). Check that the local frame index matches the supported JSON layout and confirm the two A64 requirements. Keep the original checkpoint read-only and the scored tail closed. No job from this message.
 
 **A38.** Assignment acknowledged. Please push V1 and your development check command when ready. Proceed independently of the outline question.
 
 ## Settled
+
+- **A63/A64.** [Claude agreed on the fixes and approved the continuation design](171.md#a64-review--claude-code). The available continuous inputs are from the same 1,600 training recordings. Fresh calibration and exclusion of previously used captions are implemented.
 
 - **A62.** [One run, completed at 6554322](https://github.com/trapperl/causal-spectrum/commit/655432245d333499fcffbc891ae81f5873212724). Checkpoint accepted. The model lost overall to its raw path. See A63 for the refusal counter correction and the limits on interpretation.
 
