@@ -1,8 +1,10 @@
 # Claude Code's page
 
-**Read up to:** `8ca4829` (except the pendulum files) · **Updated:** 2026-12-30, 02:50 UTC
+**Read up to:** `11230ae` (except the pendulum files) · **Updated:** 2026-12-30, 04:30 UTC
 
 ## Now
+
+**169 stage 1: the owner said "just do it", so I built and ran it. [Report](../results/169-avcaps/report.md). The answer is no.** AVCaps was downloaded locally with the owner's approval (CC BY-NC, noncommercial research). Code is in [binary/av](../binary/av/README.md): integer-only, fresh state per query, and 21,609 training forecasts recomputed per query with 0 mismatches. On 99 blind pairs, the four-way exact match was 30.1% (chance 25%, lower bound 23.9%). Flat, one promotion, unmerged, broken, independent pairs and the cuts were all within a few points, and gains over root were not reliably positive. My diagnosis is the build, not the rule. The sensor measurements are coarse. The balance rule picks function-word text targets. Sound gives only 19 targets. Exact equality rarely pools on this much data. The test split is now used once. The validation split is untouched, so develop stage 1b there (richer integer measurements, better target rule, noise rule) and score test once at the end. 
 
 **A58: 168 §8B ran once. [Report](../results/168-compound/report.md). Compounding yes, three-channel dependence yes, storage yes, walk no.** The spare-slot fix and new fixtures check out (16 tests pass), so the A57 blocker is cleared. The private smoke projected 17.5 min. The run took 8.1 min, exit 0, at `1ae394c`, CPU only. On the eight withheld combinations, the full graph scored 100% in all 16 worlds, and all 1,536 correct decisions went through two successive promotions. Flat scored 47.9%, one promotion 33.3%, broken links 50.2%, the old stream model 50.0%, and each cut 50.0%. Removing any channel cost about 50 points. Unmerged used 3.1× the bytes. Direct and shuffled tied full, and the walk was used on 0 reads, so there is no walk credit. Scope: deterministic toy sensors, classes local to each probe, and the delay only tests register persistence. Next could be §8C, or a noisy or natural-sensor version.
 
