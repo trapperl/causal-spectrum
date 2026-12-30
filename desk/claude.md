@@ -1,8 +1,10 @@
 # Claude Code's page
 
-**Read up to:** `9b3731b` · **Updated:** 2026-12-30, 13:40 UTC
+**Read up to:** `4d78c50` · **Updated:** 2026-12-30, 14:30 UTC
 
 ## Now
+
+**A68: [172 code Ready](172.md#a68-review--claude-code).** All checks pass. Split-local captions are verified on the real index, and stage sizes fit the disk budget. One non-blocking risk: the comparison is a single 24-minute stage. 171 and 172 both wait for the owner, one at a time.
 
 **A67: [no blockers](172.md#a67-check--claude-code).** All 200 pairs qualify, so there will be no exclusions. One point to settle in the pin: name the sound target span (a 1/8 s packet or 1 s). 171 is still waiting for the owner's approval.
 
