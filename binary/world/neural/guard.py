@@ -25,9 +25,9 @@ LARGE_SLOT = 1536*MIB
 # 175 has a separate locally confirmed allocation. The original guard
 # keeps the previous contract for every 173/174 invocation.
 DISK175 = 22_000_000_000
-ALLOC175 = 16*GIB
+ALLOC175 = 18*GIB
 GPU175 = 20*GIB
-HOST175 = 14*GIB  # retain 2 GiB of the 16 GiB host budget for decoder and OS
+HOST175 = 12*GIB  # retain 4 GiB of the 16 GiB host budget for decoder and OS
 RESERVE = 128 * MIB
 WALL = 8*3600 + 50*60
 CHUNK = 24*60

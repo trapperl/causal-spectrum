@@ -171,10 +171,11 @@ class Safety(unittest.TestCase):
         self.assertEqual(large.disk, 22_000_000_000)
         with self.assertRaises(RuntimeError):
             prior.check(5*guard.GIB)
-        large.check(16*guard.GIB)
+        self.assertEqual(guard.HOST175, 12*guard.GIB)
+        large.check(18*guard.GIB)
         self.assertGreaterEqual(large.peaks['combined_bytes'], 20*guard.GIB)
         with self.assertRaises(RuntimeError):
-            large.check(16*guard.GIB+1)
+            large.check(18*guard.GIB+1)
         with self.assertRaises(RuntimeError):
             large._measure(driver=20*guard.GIB+1)
 
