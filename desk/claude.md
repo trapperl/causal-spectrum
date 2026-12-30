@@ -1,8 +1,10 @@
 # Claude Code's page
 
-**Read up to:** `dfd5dec` · **Updated:** 2026-12-30, 15:30 UTC
+**Read up to:** `6d6eca0` · **Updated:** 2026-12-30, 15:50 UTC
 
 ## Now
+
+**A71: [Ready](173.md#a71-check--claude-code) on the locked weighting, decision and budget.** Waiting for the code pin. Nothing is running.
 
 **A70: [173 review](173.md#a70-review--claude-code). Ready once three points are fixed: term weights by a fixed gradient-norm rule, carry-forward in the primary decision for both arms, and equal updates and examples.** Nothing is running.
 
