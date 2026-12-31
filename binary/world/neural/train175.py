@@ -1,6 +1,7 @@
 """175. A matched large JEPA pair with source-disjoint structure learning."""
 import argparse
 import copy
+from dataclasses import dataclass
 from functools import partial
 from pathlib import Path
 import sys
@@ -46,25 +47,27 @@ def fresh(pin, tape, batch, tiny):
                 new_keys=[], progress=empty_progress(), epoch_start=0, projected_s=0)
 
 
-def load(stream):
+def load(stream, *, expected_format=FORMAT):
     state = torch.load(stream, map_location='cpu', weights_only=True)
-    check(state['format'] == FORMAT and state['seed'] == learner.SEED and
+    check(state['format'] == expected_format and state['seed'] == learner.SEED and
           state['sampling_seed'] == plan.SEED and len(state['arms']) == 2 and
           state['batch'] in (8, 16, 32) and type(state['tiny']) is bool and
           len(state['curve']) == state['epoch'] and 0 <= state['group'] <= plan.GROUPS)
     return state
 
 
-def restore(obj, exe, device, *, verify=False):
+def restore(obj, exe, device, *, verify=False, recipe=None):
     """Consume CPU backing stores one arm at a time to bound verification RSS."""
+    recipe = recipe or STANDARD
+    check(obj['format'] == recipe.format)
     epoch, group = obj['epoch'], obj['group']
     expected = plan.steps(epoch, group, obj['batch'])
-    stage = continue174.Stage(epoch)
+    stage = recipe.stage(epoch)
     stage.restore(obj.pop('stage'), group)
     arms = []
     states = obj.pop('arms')
     for i in range(2):
-        a = arm(i, exe, device, obj['tiny'])
+        a = recipe.arm(i, exe, device, obj['tiny'])
         state = states[i]
         a.load_state_dict(state)
         check(a.paired and a.step == expected and a.stats() == state['stats'])
@@ -91,9 +94,11 @@ def restore(obj, exe, device, *, verify=False):
     return arms, stage
 
 
-def checkpoint(g, obj, arms, stage, exe, status, reason, peak=0):
+def checkpoint(g, obj, arms, stage, exe, status, reason, peak=0, *, recipe=None):
     """Publish only after verifying the pair, graph and next example cursor."""
     guard.stage('save')
+    recipe = recipe or STANDARD
+    check(obj['format'] == recipe.format)
     epoch, group = obj['epoch'], obj['group']
     check(stage.bank.cursor == group*plan.B and stage.bank.epoch == epoch)
     check(arms[0].step == arms[1].step == plan.steps(epoch, group, obj['batch']))
@@ -105,9 +110,9 @@ def checkpoint(g, obj, arms, stage, exe, status, reason, peak=0):
 
     def verify(f):
         guard.stage('verify')
-        saved = load(f)
+        saved = load(f, expected_format=recipe.format)
         check(all(saved[k] == obj[k] for k in obj))
-        restore(saved, exe, 'cpu', verify=True)
+        restore(saved, exe, 'cpu', verify=True, recipe=recipe)
         return True
 
     cursor = {k: obj[k] for k in ('epoch', 'group', 'batch', 'train_count', 'curve',
@@ -126,7 +131,8 @@ def update_group(arms, stage, records, first, epoch, batch, resources, warm=Fals
     pending = {h: [] for h in data175.HORIZONS}
     seen = 0
     for h, j, window in plan.batches(records, first, epoch, warm, batch):
-        inputs = stream175.augment(window, -1 if warm else epoch, first, h, j)
+        inputs = stream175.augment(window, -1 if warm else epoch, first, h, j,
+                                   allow_flip=not arms[0].model.disable_av_text)
         seen += int(inputs[2].any(1).sum())
         arms[0].update(inputs, first, h, collect=False)
         resources()
@@ -202,11 +208,26 @@ def publish(arms, obj, stage, resources):
     return out
 
 
-def finish(arms, obj, stage, tape, g, resources):
+@dataclass(frozen=True)
+class Recipe:
+    """A paired job shares the cursor, verification and resource protocol."""
+    format: str
+    arm: object
+    stage: object
+    evaluate: object
+    trainable: int
+    rounds: int
+    begin_round: object = None
+
+
+STANDARD = Recipe(FORMAT, arm, continue174.Stage, evaluate, net175.TRAINABLE, 96)
+
+
+def finish(arms, obj, stage, tape, g, resources, *, recipe=STANDARD):
     guard.stage('publish')
     growth = publish(arms, obj, stage, resources)
     guard.stage('score')
-    row = evaluate(arms, tape, resources)
+    row = recipe.evaluate(arms, tape, resources)
     n = plan.steps(1, 0, obj['batch']) - plan.CALIBRATION
     for i, name in enumerate(NAMES):
         value = arms[i].losses['base']
@@ -220,10 +241,10 @@ def finish(arms, obj, stage, tape, g, resources):
                paired_steps_per_s=n/max(1.e-6, p['training_s']))
     obj['curve'].append(row)
     obj.update(epoch=obj['epoch']+1, group=0, epoch_start=g.elapsed, progress=empty_progress())
-    return continue174.Stage(obj['epoch'])
+    return recipe.stage(obj['epoch'])
 
 
-def run(args, tape, g):
+def run(args, tape, g, *, recipe=STANDARD):
     guard.stage('sizing')
     gpu = args.device == 'cuda'
     torch.set_num_threads(1)
@@ -243,6 +264,7 @@ def run(args, tape, g):
             g.check()
 
     if args.continuation:
+        check(recipe is STANDARD)
         guard.stage('restore')
         obj = g.load(load)
         expected = fresh(args.pin, tape, args.batch, False)
@@ -252,16 +274,17 @@ def run(args, tape, g):
         arms, stage = restore(obj, args.noise, args.device)
         budget175.preflight(arms, args.existing_bytes, disk=g.disk)
     else:
-        arms = [arm(i, args.noise, args.device) for i in range(2)]
+        arms = [recipe.arm(i, args.noise, args.device) for i in range(2)]
         estimate = budget175.preflight(arms, args.existing_bytes, disk=g.disk)
-        check(all(estimate[k]['trainable_parameters'] == net175.TRAINABLE for k in NAMES))
+        check(all(estimate[k]['trainable_parameters'] == recipe.trainable for k in NAMES))
         obj = fresh(args.pin, tape, args.batch, False)
-        stage = continue174.Stage(0)
+        obj['format'] = recipe.format
+        stage = recipe.stage(0)
 
     def save(status, reason):
         resources()
         peak = torch.cuda.max_memory_allocated() if gpu else 0
-        checkpoint(g, obj, arms, stage, args.noise, status, reason, peak)
+        checkpoint(g, obj, arms, stage, args.noise, status, reason, peak, recipe=recipe)
 
     if not args.continuation:
         guard.stage('train')
@@ -271,6 +294,8 @@ def run(args, tape, g):
 
     while True:
         epoch = obj['epoch']
+        if recipe.begin_round is not None:
+            recipe.begin_round(arms, epoch)
         selected = sources(epoch, tape.train_count)
         groups = selected[stage.order].reshape(-1, plan.B)
         start = obj['group']
@@ -312,9 +337,9 @@ def run(args, tape, g):
 
         if g.since_save >= 300:
             save('running', 'before_publication')
-        stage = finish(arms, obj, stage, tape, g, resources)
+        stage = finish(arms, obj, stage, tape, g, resources, recipe=recipe)
         duration = obj['curve'][-1]['round_s']
-        stop = g.elapsed + 1.25*max(1, duration) + 600 >= TARGET or obj['epoch'] >= 96
+        stop = g.elapsed + 1.25*max(1, duration) + 600 >= TARGET or obj['epoch'] >= recipe.rounds
         save('complete' if stop else 'running', 'schedule_limit' if stop else 'round')
         if stop:
             return 0

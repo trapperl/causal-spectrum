@@ -35,6 +35,8 @@ def eligible(graph):
 
 
 class GrowingArm(learner.Arm):
+    readout_bytes = READOUT_BYTES
+
     def __init__(self, library, device, *, factory=learner.net.JEPA):
         super().__init__(True, library, device, factory=factory)
         self.model.corrections = torch.nn.ParameterDict()
@@ -50,7 +52,7 @@ class GrowingArm(learner.Arm):
 
     def _add(self, key, center):
         check(key not in self.centers and type(center) is float and 0 < center < 1 and
-              (len(self.centers)+1)*CHARGE <= READOUT_BYTES)
+              (len(self.centers)+1)*CHARGE <= self.readout_bytes)
         p = torch.nn.Parameter(torch.zeros(D, device=self.device))
         self.model.corrections[key] = p
         self.centers[key] = center
@@ -155,7 +157,7 @@ class GrowingArm(learner.Arm):
                         gain, center = result
                         offers.append((-gain, key, center))
                 resources()
-        room = READOUT_BYTES//CHARGE - len(self.centers)
+        room = self.readout_bytes//CHARGE - len(self.centers)
         for _, key, center in sorted(offers)[:room]:
             self._add(key, center)
         self.graph = graph

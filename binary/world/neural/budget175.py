@@ -16,8 +16,9 @@ SLOT = guard.LARGE_SLOT
 
 
 def max_existing(disk=guard.DISK175):
-    guard.check(disk in (guard.DISK175, guard.DISK176))
-    return disk - 2*SLOT - guard.RESERVE - 1
+    guard.check(disk in (guard.DISK175, guard.DISK176, guard.DISK183))
+    metadata = 32*guard.MIB if disk == guard.DISK183 else 0
+    return disk - 2*SLOT - guard.RESERVE - metadata - 1
 
 
 MAX_EXISTING = max_existing()
@@ -29,6 +30,7 @@ EXTRA_BYTES = ERROR_BYTES + (4 + 8*4 + 16 + 4 + 16)*guard.MIB
 # At most 32 MiB charged in growing.py at 16 KiB per direction. Only the
 # correction weights, their moments and step counter require tensor storage.
 MAX_DIRECTIONS = 2048
+MAX_DIRECTIONS183 = 9216
 WIDTH = 128
 
 
@@ -79,14 +81,17 @@ def measure(arms, *, snapshot=None, peak_allocated=0, peak_reserved=0, disk=guar
         gradients += max(weights, row['gradient_bytes'])
     # The enhanced measurement anchor is materialized after warm-up.
     persistent += reference['anchor_bytes'] + max(enhanced['anchor_bytes'], enhanced['ema_bytes'])
-    remaining = MAX_DIRECTIONS - len(getattr(arms[1].model, 'corrections', ()))
+    capacity = MAX_DIRECTIONS183 if disk == guard.DISK183 else MAX_DIRECTIONS
+    remaining = capacity - len(getattr(arms[1].model, 'corrections', ()))
     guard.check(remaining >= 0)
     persistent += remaining * (WIDTH*12 + 4)
     gradients += remaining * WIDTH*4
+    # Thousands of small tensor descriptors in addition to the raw bytes.
+    overhead = 2048*capacity if disk == guard.DISK183 else 0
     return dict(reference=reference, enhanced=enhanced,
                 peak_allocated_bytes=int(peak_allocated), peak_reserved_bytes=int(peak_reserved),
                 snapshot_bytes=guard._ordinary(Path(snapshot)) if snapshot is not None else 0,
-                projected_snapshot_bytes=persistent+EXTRA_BYTES,
+                projected_snapshot_bytes=persistent+EXTRA_BYTES+overhead,
                 projected_training_bytes=persistent+gradients,
                 slot_bytes=SLOT, max_existing_bytes=max_existing(disk))
 

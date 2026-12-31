@@ -14,6 +14,8 @@ $(LIB): noise.cpp $(wildcard ../grow/*.h) ../io.h
 	mkdir -p "$(dir $@)"
 	$(CXX) -std=c++17 -O2 -fPIC -shared -Wall -Wextra noise.cpp -o "$@"
 core-check: $(LIB)
+	$(PYTHON) -B test_metrics183.py
+	$(PYTHON) -B test_protocol183.py
 	$(PYTHON) -B test_data.py
 	$(PYTHON) -B test_roles.py
 	$(PYTHON) -B test_guard.py
@@ -39,3 +41,5 @@ check: core-check
 	$(PYTHON) -B test_174.py "$(LIB)"
 	$(PYTHON) -B test_net175.py
 	$(PYTHON) -B test_175.py "$(LIB)"
+	$(PYTHON) -B test_signal183.py
+	$(PYTHON) -B test_183.py "$(LIB)"

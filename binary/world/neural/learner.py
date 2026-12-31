@@ -138,6 +138,10 @@ class Arm:
             target = self.model.target.packets(y, a, t)
             if collect and self.enhanced:
                 self.record_error(pred, target, have)
+        # Only the loss sees the future packet, after prediction and
+        # correction. Models before 183 ignore the optional fixed targets.
+        if hasattr(self.model, 'forecast_signal'):
+            aux['signal'] = x[:, -1], s[:, -1], y, a
         base = self.model.loss(pred, target, have, aux)
         total = base
         if self.enhanced:

@@ -116,6 +116,8 @@ class Head(net.Head):
 
 class JEPA(net.JEPA):
     """Matched architecture for both learners. tiny is for synthetic CI only."""
+    disable_av_text = False
+
     def __init__(self, tiny=False):
         nn.Module.__init__(self)
         hidden, head, delay = (64, 64, 16) if tiny else (1024, 768, 64)
@@ -151,7 +153,10 @@ class JEPA(net.JEPA):
             _, hidden = self.history(history)
         av = torch.cat((hidden[-1], history[:, -1], self.horizon(horizon.long())), dim=-1)
         text = self.online.text(t)
-        full = torch.cat((av, text), dim=-1)
+        # A whole-record caption is privileged information for 183. Keep
+        # its online representation for the spread loss, outside AV inputs.
+        conditioning = torch.zeros_like(text) if self.disable_av_text else text
+        full = torch.cat((av, conditioning), dim=-1)
         features = torch.stack((self.context[0](full), self.context[1](full),
                                 self.context[2](av)), dim=1)
         pred = torch.stack([head(features[:, k], memory[:, k])

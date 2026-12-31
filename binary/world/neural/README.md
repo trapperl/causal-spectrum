@@ -88,3 +88,15 @@ make -C binary/world/neural OUT="$PWD/runs/173-check" PYTHON="$PYTHON" check
 ```
 
 No labels, network or GPU are required for the fixtures. Real training needs the owner's local GPU approval. Report mean future cosine loss and within-recording matching against each model's own persistence prediction. Target geometries can differ. Matching is the same observable decision for both models.
+
+## 183 · Predict change in common observable units
+
+[Design and review](../../../desk/183.md) · [Fresh worker](train183.py) · [Observable predictions](signal183.py) · [Scores](metrics183.py) · [Schedule and census](protocol183.py)
+
+Both models predict a two-second history's future at delays of 1, 4, 8 and 16 ticks. The AV input contains neither a whole-record caption nor its presence flag. Eligible text remains a target. The two extra heads predict changes from the final tick in a fixed space, with an initial output exactly equal to carry. The five enhanced objectives, graph and role-channel corrections act before these heads. Each arm starts with 51,971,008 learned parameters. The enhanced arm can add up to 9,216 vectors. The earlier workers retain their original limit.
+
+The fixed development comparison at one second uses two windows per recording. Report `observable` separately from the latent diagnostics. Only 400 development recordings at 32,912 paired updates produce a decision. A time stop or an earlier round is descriptive. The schedule tapers AdamW from 0.0003 to 0.00003 over nine rounds. A distinct checkpoint format and private directory protect the prior pair. No continuation option is provided for 183.
+
+For CPU review on synthetic inputs use the existing `make check` target with a fresh private output directory. `make core-check` covers the non-Torch checks. Real training needs the separate reviewed request and local approvals.
+
+For a private query after a verified run, follow the 175 query procedure with the 183 artifacts and add `--model 183`. In addition to the three embeddings, it writes a direct RGB tile prediction in `forecast.ppm` and 32 predicted band powers in `forecast_db.npy`. The latter cover (0, 250] Hz through (7750, 8000] Hz, in dB relative to unit mean square, floored at −90. Optional retrieval remains a separate preview of a training example. Keep all outputs private.

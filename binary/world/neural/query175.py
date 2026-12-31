@@ -34,9 +34,9 @@ def _trainer():
     return train175
 
 
-def restore(args, tape):
+def restore(args, tape, *, trainer=None):
     """Verify the inactive paired generation and load one arm without writes."""
-    trainer = _trainer()
+    trainer = trainer or _trainer()
     folder = _private(args.run)
     ordinary = data.continuous.ordinary
     check(folder.is_dir() and folder.stat().st_mode & 0o077 == 0)
@@ -127,7 +127,8 @@ def query(args, tape, arm, meta):
     out = _private(args.out)
     check(not out.exists() and out.parent.is_dir() and _private(args.run) not in out.parents)
     check(not args.retrieve or meta['epoch'] > 0)
-    pred, depth = arm.forecast(data175.visible(args.clip, args.horizon))
+    visible = data175.visible(args.clip, args.horizon)
+    pred, depth = arm.forecast(visible)
     pred = np.asarray(pred, np.float32).copy()
     check(pred.shape == (1, 3, 128) and np.isfinite(pred).all())
     caption_available = meta['captions_seen'] > 0
@@ -145,7 +146,23 @@ def query(args, tape, arm, meta):
         rgb, pcm, caption, retrieval = retrieve(tape, meta, args.horizon, pred, encode)
         summary.update(retrieval, retrieved=True, caption_retrieved=caption is not None,
                        preview='Nearest training example. Caption ranked separately when available.')
+    signals = None
+    if hasattr(arm.model, 'forecast_signal'):
+        # Observable forecasts do not involve a candidate pool.
+        x, s, codes = arm.tensors((visible[0][:, -1], visible[1][:, -1], pred))
+        image, sound = arm.model.forecast_signal(codes, x, s)
+        grid = image.detach().cpu().numpy().reshape(3, 8, 8).transpose(1, 2, 0)
+        db = 45.*(sound.detach().cpu().numpy().reshape(32)-1.)
+        check(np.isfinite(grid).all() and np.isfinite(db).all())
+        signals = np.rint((grid+1.)*127.5).astype(np.uint8), db
+        summary.update(image_grid=[8, 8, 3], band_width_hz=250, bands=32,
+                       signal_units='RGB bytes and dB relative to unit mean square')
     out.mkdir(mode=0o700)
+    if signals is not None:
+        with (out/'forecast.ppm').open('xb') as f:
+            f.write(b'P6\n8 8\n255\n' + signals[0].tobytes())
+        with (out/'forecast_db.npy').open('xb') as f:
+            np.save(f, signals[1], allow_pickle=False)
     with (out/'prediction.npy').open('xb') as f:
         np.save(f, pred[0], allow_pickle=False)
     if args.retrieve:
@@ -162,6 +179,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     for key in ('run', 'noise', 'manifest', 'clip', 'out'):
         parser.add_argument('--'+key, type=Path, required=True)
+    parser.add_argument('--model', choices=('175', '183'), default='175')
     parser.add_argument('--arm', choices=ARMS, default='enhanced')
     parser.add_argument('--archive', type=Path, help='same source ZIP as training')
     parser.add_argument('--project-root', type=Path, help='common local project root for read-only inputs')
@@ -172,14 +190,21 @@ def main():
     import torch
     torch.set_num_threads(1)
     tape = data175.Tape(args.manifest, archive=args.archive, project_root=args.project_root)
-    arm, meta = restore(args, tape)
+    trainer = None
+    if args.model == '183':
+        if __package__:
+            from . import train183 as trainer
+        else:
+            import train183 as trainer
+        check(args.run.absolute() == guard.RUNS/'183-paired')
+    arm, meta = restore(args, tape, trainer=trainer)
     with torch.no_grad():
         query(args, tape, arm, meta)
-    print('Private 175 forecast saved.')
+    print('Private', args.model, 'forecast saved.')
 
 
 if __name__ == '__main__':
     try:
         main()
     except (Exception, KeyboardInterrupt):
-        sys.exit('Query stopped. Check the private 175 checkpoint, approved inputs and output folder.')
+        sys.exit('Query stopped. Check the private paired checkpoint, approved inputs and output folder.')

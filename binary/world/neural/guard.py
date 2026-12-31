@@ -28,6 +28,8 @@ DISK175 = 22_000_000_000
 # Optional 176 limit for retaining the stopped pair. Requires separate
 # local approval. Existing jobs and the large-pair default stay unchanged.
 DISK176 = 23_000_000_000
+# Separate, fresh output only. This limit still requires owner approval.
+DISK183 = 25_000_000_000
 ALLOC175 = 18*GIB
 GPU175 = 20*GIB
 HOST175 = 12*GIB  # retain 4 GiB of the 16 GiB host budget for decoder and OS
@@ -168,14 +170,15 @@ class Guard:
         self.slot = _slot_limit(slot)
         self.disk = DISK175 if self.slot == LARGE_SLOT else DISK
         if disk is not None and disk != self.disk:
-            check(self.slot == LARGE_SLOT and disk == DISK176
-                  and self.out.name == '176-paired')
-            self.disk = DISK176
+            check(self.slot == LARGE_SLOT and (
+                (disk == DISK176 and self.out.name == '176-paired') or
+                (disk == DISK183 and self.out == RUNS/'183-paired' and not continuation)))
+            self.disk = disk
         self.allocator = ALLOC175 if self.slot == LARGE_SLOT else 4*GIB
         self.identity = dict(pin=pin, tape=digest, gpu=self.gpu)
         if self.slot == LARGE_SLOT:
             self.identity['slot_bytes'] = self.slot
-        if self.disk == DISK176:
+        if self.disk in (DISK176, DISK183):
             self.identity['disk_bytes'] = self.disk
         self.inputs = {Path(file) for file in inputs}
         self.preserve = dict(preserve or {})

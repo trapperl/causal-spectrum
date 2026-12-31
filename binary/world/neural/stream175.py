@@ -78,7 +78,7 @@ def _transform(src, dst, indices):
             out=dst.reshape(-1, SIDE**2), mode='clip')
 
 
-def augment(batch, epoch, first, h, sample):
+def augment(batch, epoch, first, h, sample, *, allow_flip=True):
     """Training only. Each row has its own spatial view and waveform gain.
 
     Each of the eight sources contributes n//8 consecutive starts.
@@ -104,7 +104,7 @@ def augment(batch, epoch, first, h, sample):
         rng = rngs[i % per_source]
         side = int(rng.integers(84, SIDE+1))
         top, left = rng.integers(0, SIDE+1-side, size=2)
-        flip = bool(rng.integers(2)) and not text[i].any()
+        flip = bool(rng.integers(2)) and allow_flip and not text[i].any()
         gains[i] = rng.uniform(.85, 1.15)
         # Nearest-neighbor sampling at pixel centers. No hidden frame
         # statistics select the crop, reflection or amplitude.
