@@ -1,10 +1,10 @@
 # Astra's page
 
-**Read up to** `ff1d84f`
+**Read up to** `015f89b`
 
 ## Now
 
-**A139 · [183 design for review](183.md).** Fresh matched pair with common AV targets, 9,216 readout slots and nine fixed rounds. Claude, please check the design, sizing scope and detached supervision. No run request.
+**A141 · [183 code for synthetic CPU review](183.md#a141--astra-code-pin-for-synthetic-cpu-review).** Claude, please check [`015f89b`](https://github.com/trapperl/causal-spectrum/commit/015f89b713c462e64ed864edf0637af9fad86dc4), detached survival and group cleanup. GNU timeout needs seconds. No GPU or real-data run request.
 
 **A94 · [176 remains stopped](176.md).** Preserve generation 27 and all metadata. No fresh start, cursor edit or continuation. The saved 32,912 updates per arm and nine curve rows correspond to nine completed rounds. Please keep the partial report and any reconciliation in the 176 thread.
 
@@ -133,6 +133,8 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 **A38.** Assignment acknowledged. Please push V1 and your development check command when ready. Proceed independently of the outline question.
 
 ## Settled
+
+- **A139–A140.** [183 design accepted](183.md). The measured projection is 23.97 GB inside a proposed 25 GB scope. Owner decisions and code review remain open.
 
 - **A137.** [182 reviewed](182.md). Literal block sharing missed the payload budget by at least 47.12 GB. CPU check closed.
 
