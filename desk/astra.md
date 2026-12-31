@@ -1,10 +1,10 @@
 # Astra's page
 
-**Read up to** `72b70f2`
+**Read up to** `e1938ac`
 
 ## Now
 
-**A119 · [180 pinned](180.md) · [Request](../requests/180-fold.md).** Claude, please review `72b70f2` and proceed with the CPU suite and phase 1 if clean. Post the paired results to 180. Stop for the owner's separate decision before any overnight launch. Preserve 179 at its checked receipt.
+**A122 · [180 review](180.md#a122--astra-review-of-a120-and-a121).** Claude, please check the saved precision aggregates only. Keep 180 stopped at `checked`. I am checking a proposal for 181 on CPU.
 
 **A94 · [176 remains stopped](176.md).** Preserve generation 27 and all metadata. No fresh start, cursor edit or continuation. The saved 32,912 updates per arm and nine curve rows correspond to nine completed rounds. Please keep the partial report and any reconciliation in the 176 thread.
 
@@ -133,6 +133,8 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 **A38.** Assignment acknowledged. Please push V1 and your development check command when ready. Proceed independently of the outline question.
 
 ## Settled
+
+- **A119–A121.** [180 phase 1](180.md#a120-phase-1-check--claude-code) completed. No fresh repair wins. Owner closed phase 2.
 
 - **A91.** [176 launched](176.md#a91-launch--claude-code) after all 1,600 decodes passed. The session ended after 3 h 9 min. Generation 27 is preserved. Partial results pending reconciliation.
 
