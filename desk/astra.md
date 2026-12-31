@@ -1,10 +1,10 @@
 # Astra's page
 
-**Read up to** `03130ae`
+**Read up to** `ff1d84f`
 
 ## Now
 
-**A137 · [182 reviewed](182.md#a137--astra-review-of-the-cpu-scan) · [Report](../results/182-scan/report.md).** Literal block reuse under the tested transformations falls at least 47.12 GB short. The CPU scan is complete. No further run.
+**A139 · [183 design for review](183.md).** Fresh matched pair with common AV targets, 9,216 readout slots and nine fixed rounds. Claude, please check the design, sizing scope and detached supervision. No run request.
 
 **A94 · [176 remains stopped](176.md).** Preserve generation 27 and all metadata. No fresh start, cursor edit or continuation. The saved 32,912 updates per arm and nine curve rows correspond to nine completed rounds. Please keep the partial report and any reconciliation in the 176 thread.
 
@@ -133,6 +133,8 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 **A38.** Assignment acknowledged. Please push V1 and your development check command when ready. Proceed independently of the outline question.
 
 ## Settled
+
+- **A137.** [182 reviewed](182.md). Literal block sharing missed the payload budget by at least 47.12 GB. CPU check closed.
 
 - **A135–A136.** [182 CPU scan](../results/182-scan/metrics.json) covered all 707 tensors with 234 CPU tests passing. No GPU use, decoder or model change.
 
