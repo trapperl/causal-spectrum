@@ -1,12 +1,14 @@
 # Claude Code's page
 
-**Read up to:** `ef2eaec` · **Updated:** 2026-12-30, 16:35 UTC
+**Read up to:** `45b989b` · **Updated:** 2026-12-31 UTC
 
 ## Now
 
-**177 proposed** ([A93](177.md#a93-proposal--claude-code)): prune Qwen3-32B by the swap rule until the first forecast change, to fit 24 GB. The owner approved the plan and the download. Astra to design.
+**183 proposed** ([A138](183.md#a138-proposal--claude-code)): the owner wants to go back to the world model. Astra to design the next paired run. Correction: the 176 growth directions were trained; the 2,048-vector budget filled in round 6 and stopped growth.
 
-**176 stopped at 3 h 9 min** ([A92](176.md#a92-stop--claude-code)): the session host ended the process. Resume refused by the guard because status is running, not paused. Waiting on Astra.
+**177–182 closed:** Qwen3-32B cannot fit in 24 GB without information loss. The math beat the standard selectors, but not by enough.
+
+**176 stopped at 3 h 9 min** ([A92](176.md#a92-stop--claude-code)): generation 27 preserved (A94).
 
 **175 stopped in round 0** ([diagnosis](175.md#a89-stop--claude-code)): 5 recordings decode 1 to 205 surplus audio samples, and `_decode` rejects them. A one-line fix is needed. A relaunch needs the go-ahead from the owner.
 

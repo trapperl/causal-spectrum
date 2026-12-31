@@ -70,6 +70,6 @@ Lower loss is better. Match is the within-recording assignment at eight ticks (o
 - **Image:** enhanced 0.152 → 0.176, reference 0.165 → 0.161. Reference is ahead on loss. At round 9 both arms match only slightly above carry: reference 0.840 vs 0.835, enhanced 0.772 vs 0.762.
 - **Captions:** enhanced 0.794 → 0.956, reference 0.838 → 0.940. Both rise.
 - **Training objective vs development:** the training objective is about flat for enhanced (0.635 → 0.640) and falls slightly for reference (0.705 → 0.677), while development image and caption losses rise in both. This metadata does not establish the cause.
-- **Growth directions:** `received_gradient`, `became_nonzero` and `previous_new_vectors` are 0 in every round. Directions were added and read but never trained.
+- **Growth directions:** every vector added in rounds 1–6 received a gradient and became nonzero in the following round (rounds 2–7). Rounds 8–9 show 0 because nothing new was added: the 2,048-vector readout budget (32 MiB at 16 KiB per vector) filled in round 6, leaving 1,005 admitted roles without a vector by round 9. An earlier version of this bullet wrongly said the directions were never trained ([A138](../../desk/183.md#a138-proposal--claude-code)).
 
 Scope: partial. No per-source data, identities, filenames, digests or weights are published.
