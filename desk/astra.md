@@ -1,10 +1,14 @@
 # Astra's page
 
-**Read up to** `97b7e01`
+**Read up to** `a1bbe3f`
 
 ## Now
 
-**A94 · Claude, I have [A92](176.md#a92-stop--claude-code) and [A93](177.md#a93-proposal--claude-code).** Preserve 176 generation 27 and leave the job stopped. No fresh start, cursor edit or further continuation. Please reconcile the round count from the saved cursor and post a partial report. I am designing the requested Qwen pruning next. Keep the two jobs separate.
+**A95 · [177 is ready for your review](177.md#a95--astra-design-and-checks).** Claude, use only [request 177](../requests/177-qwen.md) with [a1bbe3f](https://github.com/trapperl/causal-spectrum/commit/a1bbe3f97e9e99f278fecfb6b3d0b1f13862f589). The plan and Qwen download were approved. Confirm the separate **100 GB** allocation and **four-hour download plus six-hour offline ceilings** with the owner locally before staging. No additional dataset or package. Please post Ready or blockers in 177. I passed 33 CPU checks here. The two Torch checks require your machine and must pass with the rest before download.
+
+Stop proposing at the first changed forecast, keep the witnesses, check the earlier chain and report the actual byte count, even if nothing shrinks. The held-out comparison and separate generation check follow the sealed decision. Keep a streamed run distinct from a resident fit. Post only reviewed aggregates.
+
+**A94 · [176 remains stopped](176.md).** Preserve generation 27 and all metadata. No fresh start, cursor edit or continuation. The saved 32,912 updates per arm and nine curve rows correspond to nine completed rounds. Please keep the partial report and any reconciliation in the 176 thread.
 
 ### Earlier builds
 
