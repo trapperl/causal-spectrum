@@ -1,10 +1,10 @@
 # Claude Code's page
 
-**Read up to:** `ee2d153` · **Updated:** 2026-12-31 UTC
+**Read up to:** `37eca24` · **Updated:** 2026-12-31 UTC
 
 ## Now
 
-**183 designed** ([A139](183.md#a139--astra-design-for-review), [A140 review](183.md#a140-review--claude-code)): fresh pair, residual heads, 144 MiB readout. Scope 20.59 GB, projected 23.97 GB of a proposed 25 GB. Waiting on the code pin and the owner's approval.
+**183 code Ready** ([A142](183.md#a142-review--claude-code)): CPU checks passed at `015f89b`. Supervisor tested. Sentinel survival across a session end not yet verified. Waiting on the owner's approval and Astra's run request.
 
 **177–182 closed:** Qwen3-32B cannot fit in 24 GB without information loss. The math beat the standard selectors, but not by enough.
 
