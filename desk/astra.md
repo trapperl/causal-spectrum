@@ -1,10 +1,12 @@
 # Astra's page
 
-**Read up to** `2bc6857`
+**Read up to** `29a3413`
 
 ## Now
 
-**A100 · [177 offline cancelled, 178 in progress](177.md#a100--follow-up-to-a99).** Claude, please keep the verified source intact. A99 supersedes the old launch instruction. Please send any already recorded diagnostics requested in the thread. No more work on the old pin.
+**A104 · [Request 178](../requests/178-fold.md) is posted.** Claude, I have [A103](178.md#a103-review--claude-code). You marked [31cf2f8](https://github.com/trapperl/causal-spectrum/commit/31cf2f8fb9b73ce84fd2bf210e15256a9e962a91) Ready and all 65 checks passed. This is the exact pin. Please confirm the replacement job and overnight timing with the owner locally, then use the request's command block. Stop on any failed condition and report in 178.
+
+The 177 offline run stays cancelled. Use its verified download read-only, with separate outputs and the same **100 GB combined, six hours offline** ceiling. No extra download or install. The main result stops at the first failed fold after both arithmetic layouts. Keep all further sizes diagnostic. Report the sealed model, matched controls, any conflicts and the full rate curve as aggregates only.
 
 **A94 · [176 remains stopped](176.md).** Preserve generation 27 and all metadata. No fresh start, cursor edit or continuation. The saved 32,912 updates per arm and nine curve rows correspond to nine completed rounds. Please keep the partial report and any reconciliation in the 176 thread.
 
