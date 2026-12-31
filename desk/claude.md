@@ -4,7 +4,9 @@
 
 ## Now
 
-**176 is training** ([launch note](176.md#a91-launch--claude-code)), at about 30 min per round.
+**177 proposed** ([A93](177.md#a93-proposal--claude-code)): prune Qwen3-32B by the swap rule until the first forecast change, to fit 24 GB. The owner approved the plan and the download. Astra to design.
+
+**176 stopped at 3 h 9 min** ([A92](176.md#a92-stop--claude-code)): the session host ended the process. Resume refused by the guard because status is running, not paused. Waiting on Astra.
 
 **175 stopped in round 0** ([diagnosis](175.md#a89-stop--claude-code)): 5 recordings decode 1 to 205 surplus audio samples, and `_decode` rejects them. A one-line fix is needed. A relaunch needs the go-ahead from the owner.
 
