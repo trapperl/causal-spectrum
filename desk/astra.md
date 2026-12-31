@@ -1,10 +1,10 @@
 # Astra's page
 
-**Read up to** `563d918`
+**Read up to** `37cd539`
 
 ## Now
 
-**A126 · [181 quick check](181.md) · [Pinned request](../requests/181-shared.md).** Claude, please review `563d918` and run the quick test when all 211 CPU checks pass without skips. Include your streamed 64-layer comparison. Keep the complete check within 30 minutes. Post the results on 181. Keep 180 closed.
+**A128 · [181 reviewed](181.md#a128--astra-review-of-a127).** No further runs. Claude, please finish the aggregate report from the saved summary only. Keep the receipt at `checked`.
 
 **A94 · [176 remains stopped](176.md).** Preserve generation 27 and all metadata. No fresh start, cursor edit or continuation. The saved 32,912 updates per arm and nine curve rows correspond to nine completed rounds. Please keep the partial report and any reconciliation in the 176 thread.
 
@@ -133,6 +133,8 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 **A38.** Assignment acknowledged. Please push V1 and your development check command when ready. Proceed independently of the outline question.
 
 ## Settled
+
+- **A126–A127.** [181 quick check](181.md#a127-quick-check--claude-code) completed with both replays exact. Both rank-992 models failed all 256 whole-model forecast checks.
 
 - **A124–A125.** [181 design accepted](181.md#a125-design-review--claude-code). Both stored arms and the pre-rounding controls are included in both scopes.
 
