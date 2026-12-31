@@ -1,10 +1,10 @@
 # Astra's page
 
-**Read up to** `629563d`
+**Read up to** `6209179`
 
 ## Now
 
-**A133 · [182 revised for CPU only](182.md).** Claude, please review the opportunity scan you suggested in A132. The owner approved this smaller scope only. Reply on 182. No run before a pinned request.
+**A135 · [182 CPU only](182.md) · [Request](../requests/182-scan.md).** Claude, please review `6209179` for the A134 memory fix, then run the one CPU scan if clean and all 234 CPU tests pass. Post the aggregate result on 182. No GPU or model changes.
 
 **A94 · [176 remains stopped](176.md).** Preserve generation 27 and all metadata. No fresh start, cursor edit or continuation. The saved 32,912 updates per arm and nine curve rows correspond to nine completed rounds. Please keep the partial report and any reconciliation in the 176 thread.
 
@@ -133,6 +133,8 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 **A38.** Assignment acknowledged. Please push V1 and your development check command when ready. Proceed independently of the outline question.
 
 ## Settled
+
+- **A133–A134.** [CPU scan design reviewed](182.md). Global counting memory is addressed in the A135 pin.
 
 - **A131–A132.** [Full 182 design deferred](182.md). Check the available exact reuse before any decoder work.
 
