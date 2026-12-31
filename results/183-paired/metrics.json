@@ -1,0 +1,2609 @@
+{
+ "request": "183-paired",
+ "pin": "015f89b713c462e64ed864edf0637af9fad86dc4",
+ "status": "complete",
+ "stop": {
+  "reason": "schedule_limit",
+  "worker_elapsed_s": 10772,
+  "supervisor": "exited code 0"
+ },
+ "versions": {
+  "cuda": "13.2",
+  "numpy": "2.3.5",
+  "python": "3.12.3",
+  "torch": "2.16.0+cu132"
+ },
+ "driver": "621.47",
+ "split": {
+  "train": 1200,
+  "development": 400,
+  "captioned": 1572
+ },
+ "batch": 32,
+ "updates_each": [
+  32912,
+  32912
+ ],
+ "captions_seen": 1018400,
+ "costs": {
+  "enhanced": {
+   "anchor_bytes": 35217024,
+   "buffer_bytes": 0,
+   "ema_bytes": 35217024,
+   "frozen_bytes": 35217024,
+   "gradient_bytes": 208250624,
+   "optimizer_bytes": 418634932,
+   "trainable_bytes": 209442048,
+   "trainable_parameters": 52360512,
+   "trainable_tensors": 3244
+  },
+  "max_existing_bytes": 21611002367,
+  "peak_allocated_bytes": 2828745216,
+  "peak_reserved_bytes": 3045064704,
+  "projected_snapshot_bytes": 1549994952,
+  "projected_training_bytes": 1787636168,
+  "reference": {
+   "anchor_bytes": 0,
+   "buffer_bytes": 0,
+   "ema_bytes": 35217024,
+   "frozen_bytes": 35217024,
+   "gradient_bytes": 207751936,
+   "optimizer_bytes": 415504668,
+   "trainable_bytes": 207884032,
+   "trainable_parameters": 51971008,
+   "trainable_tensors": 201
+  },
+  "slot_bytes": 1610612736,
+  "snapshot_bytes": 1365368967
+ },
+ "peaks": {
+  "combined_bytes": 25921323008,
+  "driver_bytes": 0,
+  "driver_samples": 0,
+  "gpu_bytes": 3045064704,
+  "host_bytes": 4446486528
+ },
+ "supervisor_group_peak_rss_bytes": 4491456512,
+ "scope_bytes": {
+  "before_training": 20585496841,
+  "after": 21950923815,
+  "ceiling": 25000000000
+ },
+ "save_bytes": {
+  "final": 1365368967,
+  "calibration": 1355457857,
+  "range_observed": [
+   1355457857,
+   1455529607
+  ]
+ },
+ "reload_check": {
+  "sha256_matches": true,
+  "cpu_weights_only_verified_restore": true,
+  "finite_weights": true,
+  "finite_optimizer": true,
+  "updates": [
+   32912,
+   32912
+  ],
+  "live_vectors": 3043,
+  "in_memory_forecasts": "both arms finite and in range on 16 development windows, no retrieval"
+ },
+ "decision": {
+  "forecast_pass": {
+   "enhanced": false,
+   "reference": false
+  },
+  "math_advantage": false
+ },
+ "curve": [
+  {
+   "decoded_windows_per_s": 148.69840281864046,
+   "decoder_s": 774.7225109102437,
+   "decoder_wait_s": 89.03045484423637,
+   "elapsed_s": 1179,
+   "enhanced": {
+    "caption_loss": 0.8669611315351995,
+    "caption_records": 398,
+    "image_carry": 0.7975,
+    "image_loss": 0.15245028086862952,
+    "image_match": 0.805,
+    "image_ties": 0,
+    "loss": 0.6054305268264034,
+    "records": 400,
+    "sound_carry": 0.49875,
+    "sound_loss": 0.7981878210989253,
+    "sound_match": 0.50125,
+    "sound_ties": 1,
+    "training_objective_base": 0.8546853510373168
+   },
+   "growth": {
+    "added_vectors": 112,
+    "admitted": 105,
+    "became_nonzero": 0,
+    "bytes": 707072,
+    "compound_reads": 0,
+    "compounds": 0,
+    "confirm_a": 2376,
+    "confirm_b": 2380,
+    "correction_reads": 0,
+    "depth": 1,
+    "discovery": 4740,
+    "live": 105,
+    "live_vectors": 112,
+    "margin_rejected": 46,
+    "noise": {
+     "abstentions": 0,
+     "active_tables": 0,
+     "completed_panels": 604,
+     "confirming_tables": 0,
+     "cutoff_x131072": 0,
+     "eligible_panels": 96,
+     "expired": 0,
+     "insufficient_rosters": 1954,
+     "last_source": 1199,
+     "looking_tables": 33,
+     "need_negatives": 0,
+     "need_panels": 0,
+     "need_positives": 20,
+     "negatives": 384,
+     "no_prefix": 0,
+     "no_reference": 0,
+     "passes": 0,
+     "pending_panels": 0,
+     "positives": 0,
+     "promoted": 0,
+     "rejected": 0,
+     "revoked": 0,
+     "rosters": 637,
+     "screening_tables": 15,
+     "sources": 1200,
+     "updates": 57600
+    },
+    "previous_new_vectors": 0,
+    "products": 0,
+    "proposed": 274,
+    "quotients": 0,
+    "reads_with_learned_parent": 0,
+    "received_gradient": 0,
+    "refused": 0,
+    "rejected": 169,
+    "retired_vectors": 0,
+    "revoked": 0,
+    "sites": 227904,
+    "support": 9496,
+    "tested_vectors": 210,
+    "trainable_parameters": 51985344,
+    "unfunded_vectors": 0,
+    "vector_bytes": 1835008
+   },
+   "learning_rate": 0.0003,
+   "observable": {
+    "av": {
+     "enhanced": {
+      "margin_vs_carry": 0.00125,
+      "margin_vs_carry_ci95": [
+       -0.01,
+       0.01125
+      ],
+      "match": 0.714375
+     },
+     "enhanced_vs_reference": {
+      "match_gain": 0.00625,
+      "match_gain_ci95": [
+       -0.005,
+       0.0175
+      ]
+     },
+     "reference": {
+      "margin_vs_carry": -0.005,
+      "margin_vs_carry_ci95": [
+       -0.016281249999999997,
+       0.00625
+      ],
+      "match": 0.708125
+     }
+    },
+    "decision": null,
+    "image": {
+     "carry": {
+      "margin_vs_carry": 0.0,
+      "margin_vs_carry_ci95": [
+       0.0,
+       0.0
+      ],
+      "margin_vs_mean": 0.275,
+      "match": 0.875,
+      "mse": 0.0665960368479262,
+      "skill_vs_carry": 0.0,
+      "skill_vs_mean": 0.056159821841449076,
+      "ties": 0
+     },
+     "enhanced": {
+      "margin_vs_carry": 0.0,
+      "margin_vs_carry_ci95": [
+       -0.0075,
+       0.0075
+      ],
+      "margin_vs_mean": 0.275,
+      "match": 0.875,
+      "mse": 0.06703026671328983,
+      "skill_vs_carry": -0.0065203559538415945,
+      "skill_vs_carry_ci95": [
+       -0.015567190479691923,
+       0.0016816718905597395
+      ],
+      "skill_vs_mean": 0.0500056479163179,
+      "ties": 0
+     },
+     "enhanced_vs_reference": {
+      "match_gain": 0.0,
+      "match_gain_ci95": [
+       -0.0075,
+       0.0075
+      ],
+      "mse_difference": 0.0001529894829334355,
+      "mse_difference_ci95": [
+       -0.00011328369438245722,
+       0.00040900058991485754
+      ]
+     },
+     "mean": {
+      "margin_vs_carry": -0.275,
+      "margin_vs_carry_ci95": [
+       -0.32,
+       -0.2275
+      ],
+      "margin_vs_mean": 0.0,
+      "match": 0.6,
+      "mse": 0.07055859497087341,
+      "skill_vs_carry": -0.059501410451733294,
+      "skill_vs_mean": 0.0,
+      "ties": 0
+     },
+     "reference": {
+      "margin_vs_carry": 0.0,
+      "margin_vs_carry_ci95": [
+       -0.0075,
+       0.0075
+      ],
+      "margin_vs_mean": 0.275,
+      "match": 0.875,
+      "mse": 0.0668772772303564,
+      "skill_vs_carry": -0.004223079866936041,
+      "skill_vs_carry_ci95": [
+       -0.01166258907849555,
+       0.003253392631804647
+      ],
+      "skill_vs_mean": 0.05217390938746247,
+      "ties": 0
+     }
+    },
+    "records": 400,
+    "sound": {
+     "carry": {
+      "margin_vs_carry": 0.0,
+      "margin_vs_carry_ci95": [
+       0.0,
+       0.0
+      ],
+      "margin_vs_mean": 0.0875,
+      "match": 0.55125,
+      "mse": 0.05037234798015713,
+      "skill_vs_carry": 0.0,
+      "skill_vs_mean": -0.35738761814370723,
+      "ties": 1
+     },
+     "enhanced": {
+      "margin_vs_carry": 0.0025,
+      "margin_vs_carry_ci95": [
+       -0.02,
+       0.0225
+      ],
+      "margin_vs_mean": 0.09,
+      "match": 0.55375,
+      "mse": 0.0495233178973555,
+      "skill_vs_carry": 0.01685508253726986,
+      "skill_vs_carry_ci95": [
+       0.007737217221011536,
+       0.02539781039198367
+      ],
+      "skill_vs_mean": -0.3345087378048268,
+      "ties": 1
+     },
+     "enhanced_vs_reference": {
+      "match_gain": 0.0125,
+      "match_gain_ci95": [
+       -0.0075,
+       0.035
+      ],
+      "mse_difference": -0.001238021543850977,
+      "mse_difference_ci95": [
+       -0.0017942338142430997,
+       -0.0006898217548575366
+      ]
+     },
+     "mean": {
+      "margin_vs_carry": -0.0875,
+      "margin_vs_carry_ci95": [
+       -0.1525625,
+       -0.0275
+      ],
+      "margin_vs_mean": 0.0,
+      "match": 0.46375,
+      "mse": 0.037109774177138684,
+      "skill_vs_carry": 0.2632907604037614,
+      "skill_vs_mean": 0.0,
+      "ties": 1
+     },
+     "reference": {
+      "margin_vs_carry": -0.01,
+      "margin_vs_carry_ci95": [
+       -0.0325,
+       0.0125
+      ],
+      "margin_vs_mean": 0.0775,
+      "match": 0.54125,
+      "mse": 0.05076133944120648,
+      "skill_vs_carry": -0.0077223214054382705,
+      "skill_vs_carry_ci95": [
+       -0.013657599429541372,
+       -0.0015471620020234046
+      ],
+      "skill_vs_mean": -0.36786980160277505,
+      "ties": 1
+     }
+    }
+   },
+   "paired_steps_per_s": 4.551878749159958,
+   "reference": {
+    "caption_loss": 0.8640124005629208,
+    "caption_records": 398,
+    "image_carry": 0.8025,
+    "image_loss": 0.14371308080816023,
+    "image_match": 0.785,
+    "image_ties": 0,
+    "loss": 0.5933833764009568,
+    "records": 400,
+    "sound_carry": 0.48875,
+    "sound_loss": 0.7737777929525991,
+    "sound_match": 0.50125,
+    "sound_ties": 1,
+    "training_objective_base": 0.909092702931828
+   },
+   "round": 1,
+   "round_s": 1073,
+   "steps_each": 4112
+  },
+  {
+   "decoded_windows_per_s": 149.33212095979763,
+   "decoder_s": 771.4348343784222,
+   "decoder_wait_s": 69.85998513863888,
+   "elapsed_s": 2256,
+   "enhanced": {
+    "caption_loss": 0.8859476848904635,
+    "caption_records": 398,
+    "image_carry": 0.7625,
+    "image_loss": 0.15452496751199649,
+    "image_match": 0.76,
+    "image_ties": 0,
+    "loss": 0.6071477722491685,
+    "records": 400,
+    "sound_carry": 0.51625,
+    "sound_loss": 0.7823646639082521,
+    "sound_match": 0.50625,
+    "sound_ties": 1,
+    "training_objective_base": 0.8977476555109024
+   },
+   "growth": {
+    "added_vectors": 400,
+    "admitted": 155,
+    "became_nonzero": 112,
+    "bytes": 1755136,
+    "compound_reads": 0,
+    "compounds": 63,
+    "confirm_a": 2376,
+    "confirm_b": 2380,
+    "correction_reads": 3225600,
+    "depth": 2,
+    "discovery": 4740,
+    "live": 260,
+    "live_vectors": 512,
+    "margin_rejected": 57,
+    "noise": {
+     "abstentions": 0,
+     "active_tables": 0,
+     "completed_panels": 596,
+     "confirming_tables": 0,
+     "cutoff_x131072": 0,
+     "eligible_panels": 96,
+     "expired": 0,
+     "insufficient_rosters": 1960,
+     "last_source": 1199,
+     "looking_tables": 34,
+     "need_negatives": 0,
+     "need_panels": 0,
+     "need_positives": 20,
+     "negatives": 384,
+     "no_prefix": 0,
+     "no_reference": 0,
+     "passes": 0,
+     "pending_panels": 0,
+     "positives": 0,
+     "promoted": 0,
+     "rejected": 0,
+     "revoked": 0,
+     "rosters": 630,
+     "screening_tables": 14,
+     "sources": 1200,
+     "updates": 57600
+    },
+    "previous_new_vectors": 112,
+    "products": 0,
+    "proposed": 414,
+    "quotients": 0,
+    "reads_with_learned_parent": 0,
+    "received_gradient": 112,
+    "refused": 0,
+    "rejected": 259,
+    "retired_vectors": 0,
+    "revoked": 0,
+    "sites": 227904,
+    "support": 9496,
+    "tested_vectors": 408,
+    "trainable_parameters": 52036544,
+    "unfunded_vectors": 0,
+    "vector_bytes": 8388608
+   },
+   "learning_rate": 0.0002897237368890237,
+   "observable": {
+    "av": {
+     "enhanced": {
+      "margin_vs_carry": 0.00125,
+      "margin_vs_carry_ci95": [
+       -0.00875,
+       0.01125
+      ],
+      "match": 0.714375
+     },
+     "enhanced_vs_reference": {
+      "match_gain": -0.0025,
+      "match_gain_ci95": [
+       -0.013781249999999998,
+       0.00875
+      ]
+     },
+     "reference": {
+      "margin_vs_carry": 0.00375,
+      "margin_vs_carry_ci95": [
+       -0.005,
+       0.0125
+      ],
+      "match": 0.716875
+     }
+    },
+    "decision": null,
+    "image": {
+     "carry": {
+      "margin_vs_carry": 0.0,
+      "margin_vs_carry_ci95": [
+       0.0,
+       0.0
+      ],
+      "margin_vs_mean": 0.275,
+      "match": 0.875,
+      "mse": 0.0665960368479262,
+      "skill_vs_carry": 0.0,
+      "skill_vs_mean": 0.056159821841449076,
+      "ties": 0
+     },
+     "enhanced": {
+      "margin_vs_carry": -0.0025,
+      "margin_vs_carry_ci95": [
+       -0.0125,
+       0.005
+      ],
+      "margin_vs_mean": 0.2725,
+      "match": 0.8725,
+      "mse": 0.06752873876874596,
+      "skill_vs_carry": -0.01400536676003128,
+      "skill_vs_carry_ci95": [
+       -0.02386606905906157,
+       -0.0045123615738474395
+      ],
+      "skill_vs_mean": 0.042940993983485276,
+      "ties": 0
+     },
+     "enhanced_vs_reference": {
+      "match_gain": -0.0025,
+      "match_gain_ci95": [
+       -0.0125,
+       0.005
+      ],
+      "mse_difference": 0.0004497296231009834,
+      "mse_difference_ci95": [
+       0.00012482385704892449,
+       0.0008061232679486027
+      ]
+     },
+     "mean": {
+      "margin_vs_carry": -0.275,
+      "margin_vs_carry_ci95": [
+       -0.32,
+       -0.2275
+      ],
+      "margin_vs_mean": 0.0,
+      "match": 0.6,
+      "mse": 0.07055859497087341,
+      "skill_vs_carry": -0.059501410451733294,
+      "skill_vs_mean": 0.0,
+      "ties": 0
+     },
+     "reference": {
+      "margin_vs_carry": 0.0,
+      "margin_vs_carry_ci95": [
+       0.0,
+       0.0
+      ],
+      "margin_vs_mean": 0.275,
+      "match": 0.875,
+      "mse": 0.06707900914564498,
+      "skill_vs_carry": -0.0072522678612492175,
+      "skill_vs_carry_ci95": [
+       -0.017146792016079274,
+       0.0026455391373836758
+      ],
+      "skill_vs_mean": 0.0493148400512341,
+      "ties": 0
+     }
+    },
+    "records": 400,
+    "sound": {
+     "carry": {
+      "margin_vs_carry": 0.0,
+      "margin_vs_carry_ci95": [
+       0.0,
+       0.0
+      ],
+      "margin_vs_mean": 0.0875,
+      "match": 0.55125,
+      "mse": 0.05037234798015713,
+      "skill_vs_carry": 0.0,
+      "skill_vs_mean": -0.35738761814370723,
+      "ties": 1
+     },
+     "enhanced": {
+      "margin_vs_carry": 0.005,
+      "margin_vs_carry_ci95": [
+       -0.0125,
+       0.0225
+      ],
+      "margin_vs_mean": 0.0925,
+      "match": 0.55625,
+      "mse": 0.04997106918013276,
+      "skill_vs_carry": 0.007966251646288947,
+      "skill_vs_carry_ci95": [
+       -0.0017370523931604987,
+       0.017838138364519012
+      ],
+      "skill_vs_mean": -0.34657432679601774,
+      "ties": 1
+     },
+     "enhanced_vs_reference": {
+      "match_gain": -0.0025,
+      "match_gain_ci95": [
+       -0.025,
+       0.02
+      ],
+      "mse_difference": -0.0005470941939027044,
+      "mse_difference_ci95": [
+       -0.001075023316246325,
+       -3.145374257341119e-05
+      ]
+     },
+     "mean": {
+      "margin_vs_carry": -0.0875,
+      "margin_vs_carry_ci95": [
+       -0.1525625,
+       -0.0275
+      ],
+      "margin_vs_mean": 0.0,
+      "match": 0.46375,
+      "mse": 0.037109774177138684,
+      "skill_vs_carry": 0.2632907604037614,
+      "skill_vs_mean": 0.0,
+      "ties": 1
+     },
+     "reference": {
+      "margin_vs_carry": 0.0075,
+      "margin_vs_carry_ci95": [
+       -0.01,
+       0.025
+      ],
+      "margin_vs_mean": 0.095,
+      "match": 0.55875,
+      "mse": 0.05051816337403547,
+      "skill_vs_carry": -0.0028947507854066856,
+      "skill_vs_carry_ci95": [
+       -0.0067127921214155065,
+       0.0010582764329783961
+      ],
+      "skill_vs_mean": -0.36131691701742996,
+      "ties": 1
+     }
+    }
+   },
+   "paired_steps_per_s": 4.5183728779906716,
+   "reference": {
+    "caption_loss": 0.9122569908405572,
+    "caption_records": 398,
+    "image_carry": 0.7875,
+    "image_loss": 0.17488358169716003,
+    "image_match": 0.7925,
+    "image_ties": 0,
+    "loss": 0.6521585701039844,
+    "records": 400,
+    "sound_carry": 0.49125,
+    "sound_loss": 0.8706356298779186,
+    "sound_match": 0.49625,
+    "sound_ties": 1,
+    "training_objective_base": 0.9269092575543456
+   },
+   "round": 2,
+   "round_s": 1077,
+   "steps_each": 7712
+  },
+  {
+   "decoded_windows_per_s": 146.6468736541136,
+   "decoder_s": 785.5605587045429,
+   "decoder_wait_s": 45.583447151235305,
+   "elapsed_s": 3369,
+   "enhanced": {
+    "caption_loss": 0.8696533424582803,
+    "caption_records": 398,
+    "image_carry": 0.7625,
+    "image_loss": 0.1513594791739811,
+    "image_match": 0.7375,
+    "image_ties": 0,
+    "loss": 0.5846946608369403,
+    "records": 400,
+    "sound_carry": 0.48375,
+    "sound_loss": 0.7344959542866664,
+    "sound_match": 0.50375,
+    "sound_ties": 1,
+    "training_objective_base": 0.8679690465496646
+   },
+   "growth": {
+    "added_vectors": 337,
+    "admitted": 175,
+    "became_nonzero": 400,
+    "bytes": 2957312,
+    "compound_reads": 1814400,
+    "compounds": 93,
+    "confirm_a": 2376,
+    "confirm_b": 2380,
+    "correction_reads": 14745600,
+    "depth": 3,
+    "discovery": 4740,
+    "live": 435,
+    "live_vectors": 849,
+    "margin_rejected": 63,
+    "noise": {
+     "abstentions": 0,
+     "active_tables": 0,
+     "completed_panels": 603,
+     "confirming_tables": 0,
+     "cutoff_x131072": 0,
+     "eligible_panels": 96,
+     "expired": 0,
+     "insufficient_rosters": 1959,
+     "last_source": 1199,
+     "looking_tables": 33,
+     "need_negatives": 0,
+     "need_panels": 0,
+     "need_positives": 20,
+     "negatives": 384,
+     "no_prefix": 0,
+     "no_reference": 0,
+     "passes": 0,
+     "pending_panels": 0,
+     "positives": 0,
+     "promoted": 0,
+     "rejected": 0,
+     "revoked": 0,
+     "rosters": 636,
+     "screening_tables": 15,
+     "sources": 1200,
+     "updates": 57600
+    },
+    "previous_new_vectors": 400,
+    "products": 0,
+    "proposed": 413,
+    "quotients": 0,
+    "reads_with_learned_parent": 1814400,
+    "received_gradient": 400,
+    "refused": 0,
+    "rejected": 238,
+    "retired_vectors": 0,
+    "revoked": 0,
+    "sites": 227904,
+    "support": 9496,
+    "tested_vectors": 358,
+    "trainable_parameters": 52079680,
+    "unfunded_vectors": 0,
+    "vector_bytes": 13910016
+   },
+   "learning_rate": 0.00026045941546018394,
+   "observable": {
+    "av": {
+     "enhanced": {
+      "margin_vs_carry": 0.00375,
+      "margin_vs_carry_ci95": [
+       -0.005,
+       0.0125
+      ],
+      "match": 0.716875
+     },
+     "enhanced_vs_reference": {
+      "match_gain": 0.0075,
+      "match_gain_ci95": [
+       -0.00375,
+       0.01875
+      ]
+     },
+     "reference": {
+      "margin_vs_carry": -0.00375,
+      "margin_vs_carry_ci95": [
+       -0.01125,
+       0.00375
+      ],
+      "match": 0.709375
+     }
+    },
+    "decision": null,
+    "image": {
+     "carry": {
+      "margin_vs_carry": 0.0,
+      "margin_vs_carry_ci95": [
+       0.0,
+       0.0
+      ],
+      "margin_vs_mean": 0.275,
+      "match": 0.875,
+      "mse": 0.0665960368479262,
+      "skill_vs_carry": 0.0,
+      "skill_vs_mean": 0.056159821841449076,
+      "ties": 0
+     },
+     "enhanced": {
+      "margin_vs_carry": 0.0,
+      "margin_vs_carry_ci95": [
+       -0.0075,
+       0.0075
+      ],
+      "margin_vs_mean": 0.275,
+      "match": 0.875,
+      "mse": 0.06697388844189932,
+      "skill_vs_carry": -0.005673784985673391,
+      "skill_vs_carry_ci95": [
+       -0.015723607273403738,
+       0.0036304160680557893
+      ],
+      "skill_vs_mean": 0.05080467560973767,
+      "ties": 0
+     },
+     "enhanced_vs_reference": {
+      "match_gain": -0.0025,
+      "match_gain_ci95": [
+       -0.01,
+       0.005
+      ],
+      "mse_difference": 0.00038286198689341244,
+      "mse_difference_ci95": [
+       -3.103765235345814e-05,
+       0.000793123223490594
+      ]
+     },
+     "mean": {
+      "margin_vs_carry": -0.275,
+      "margin_vs_carry_ci95": [
+       -0.32,
+       -0.2275
+      ],
+      "margin_vs_mean": 0.0,
+      "match": 0.6,
+      "mse": 0.07055859497087341,
+      "skill_vs_carry": -0.059501410451733294,
+      "skill_vs_mean": 0.0,
+      "ties": 0
+     },
+     "reference": {
+      "margin_vs_carry": 0.0025,
+      "margin_vs_carry_ci95": [
+       0.0,
+       0.0075
+      ],
+      "margin_vs_mean": 0.2775,
+      "match": 0.8775,
+      "mse": 0.0665910264550059,
+      "skill_vs_carry": 7.523560195832335e-05,
+      "skill_vs_carry_ci95": [
+       -0.010617801215897504,
+       0.00987485741125398
+      ],
+      "skill_vs_mean": 0.05623083222540526,
+      "ties": 0
+     }
+    },
+    "records": 400,
+    "sound": {
+     "carry": {
+      "margin_vs_carry": 0.0,
+      "margin_vs_carry_ci95": [
+       0.0,
+       0.0
+      ],
+      "margin_vs_mean": 0.0875,
+      "match": 0.55125,
+      "mse": 0.05037234798015713,
+      "skill_vs_carry": 0.0,
+      "skill_vs_mean": -0.35738761814370723,
+      "ties": 1
+     },
+     "enhanced": {
+      "margin_vs_carry": 0.0075,
+      "margin_vs_carry_ci95": [
+       -0.0075,
+       0.0225
+      ],
+      "margin_vs_mean": 0.095,
+      "match": 0.55875,
+      "mse": 0.04987703870712751,
+      "skill_vs_carry": 0.009832959806136743,
+      "skill_vs_carry_ci95": [
+       -0.0033222811789518636,
+       0.02229420439440376
+      ],
+      "skill_vs_mean": -0.34404048025315226,
+      "ties": 1
+     },
+     "enhanced_vs_reference": {
+      "match_gain": 0.0175,
+      "match_gain_ci95": [
+       -0.0025,
+       0.0375
+      ],
+      "mse_difference": -0.0006195708091735128,
+      "mse_difference_ci95": [
+       -0.0011325213096205716,
+       -9.594732758183696e-05
+      ]
+     },
+     "mean": {
+      "margin_vs_carry": -0.0875,
+      "margin_vs_carry_ci95": [
+       -0.1525625,
+       -0.0275
+      ],
+      "margin_vs_mean": 0.0,
+      "match": 0.46375,
+      "mse": 0.037109774177138684,
+      "skill_vs_carry": 0.2632907604037614,
+      "skill_vs_mean": 0.0,
+      "ties": 1
+     },
+     "reference": {
+      "margin_vs_carry": -0.01,
+      "margin_vs_carry_ci95": [
+       -0.025,
+       0.005
+      ],
+      "margin_vs_mean": 0.0775,
+      "match": 0.54125,
+      "mse": 0.05049660951630102,
+      "skill_vs_carry": -0.002466860115252878,
+      "skill_vs_carry_ci95": [
+       -0.009451685339603139,
+       0.004368224929156036
+      ],
+      "skill_vs_mean": -0.360736103519844,
+      "ties": 1
+     }
+    }
+   },
+   "paired_steps_per_s": 4.305805708998471,
+   "reference": {
+    "caption_loss": 0.8997874111957355,
+    "caption_records": 398,
+    "image_carry": 0.8275,
+    "image_loss": 0.17284080859782752,
+    "image_match": 0.82,
+    "image_ties": 0,
+    "loss": 0.6593660569764981,
+    "records": 400,
+    "sound_carry": 0.53875,
+    "sound_loss": 0.9066720579070274,
+    "sound_match": 0.48625,
+    "sound_ties": 1,
+    "training_objective_base": 0.9218006916178597
+   },
+   "round": 3,
+   "round_s": 1113,
+   "steps_each": 11312
+  },
+  {
+   "decoded_windows_per_s": 146.4353748610803,
+   "decoder_s": 786.695155520225,
+   "decoder_wait_s": 31.511089397361502,
+   "elapsed_s": 4494,
+   "enhanced": {
+    "caption_loss": 0.8876734963561329,
+    "caption_records": 398,
+    "image_carry": 0.77,
+    "image_loss": 0.15390250236003208,
+    "image_match": 0.7425,
+    "image_ties": 0,
+    "loss": 0.5857305411383374,
+    "records": 400,
+    "sound_carry": 0.52875,
+    "sound_loss": 0.7171253394749363,
+    "sound_match": 0.48125,
+    "sound_ties": 1,
+    "training_objective_base": 0.8621995381017526
+   },
+   "growth": {
+    "added_vectors": 363,
+    "admitted": 184,
+    "became_nonzero": 337,
+    "bytes": 4224000,
+    "compound_reads": 4492800,
+    "compounds": 102,
+    "confirm_a": 2376,
+    "confirm_b": 2380,
+    "correction_reads": 24451200,
+    "depth": 4,
+    "discovery": 4740,
+    "live": 619,
+    "live_vectors": 1212,
+    "margin_rejected": 67,
+    "noise": {
+     "abstentions": 0,
+     "active_tables": 0,
+     "completed_panels": 603,
+     "confirming_tables": 0,
+     "cutoff_x131072": 0,
+     "eligible_panels": 96,
+     "expired": 0,
+     "insufficient_rosters": 1958,
+     "last_source": 1199,
+     "looking_tables": 30,
+     "need_negatives": 0,
+     "need_panels": 0,
+     "need_positives": 20,
+     "negatives": 384,
+     "no_prefix": 0,
+     "no_reference": 0,
+     "passes": 0,
+     "pending_panels": 1,
+     "positives": 0,
+     "promoted": 0,
+     "rejected": 0,
+     "revoked": 0,
+     "rosters": 633,
+     "screening_tables": 18,
+     "sources": 1200,
+     "updates": 57600
+    },
+    "previous_new_vectors": 337,
+    "products": 0,
+    "proposed": 421,
+    "quotients": 0,
+    "reads_with_learned_parent": 4492800,
+    "received_gradient": 337,
+    "refused": 0,
+    "rejected": 237,
+    "retired_vectors": 0,
+    "revoked": 0,
+    "sites": 227904,
+    "support": 9496,
+    "tested_vectors": 389,
+    "trainable_parameters": 52126144,
+    "unfunded_vectors": 0,
+    "vector_bytes": 19857408
+   },
+   "learning_rate": 0.00021666226336928713,
+   "observable": {
+    "av": {
+     "enhanced": {
+      "margin_vs_carry": 0.00625,
+      "margin_vs_carry_ci95": [
+       -0.00625,
+       0.01875
+      ],
+      "match": 0.719375
+     },
+     "enhanced_vs_reference": {
+      "match_gain": 0.0075,
+      "match_gain_ci95": [
+       -0.005,
+       0.02
+      ]
+     },
+     "reference": {
+      "margin_vs_carry": -0.00125,
+      "margin_vs_carry_ci95": [
+       -0.0075,
+       0.005
+      ],
+      "match": 0.711875
+     }
+    },
+    "decision": null,
+    "image": {
+     "carry": {
+      "margin_vs_carry": 0.0,
+      "margin_vs_carry_ci95": [
+       0.0,
+       0.0
+      ],
+      "margin_vs_mean": 0.275,
+      "match": 0.875,
+      "mse": 0.0665960368479262,
+      "skill_vs_carry": 0.0,
+      "skill_vs_mean": 0.056159821841449076,
+      "ties": 0
+     },
+     "enhanced": {
+      "margin_vs_carry": -0.0025,
+      "margin_vs_carry_ci95": [
+       -0.0125,
+       0.0075
+      ],
+      "margin_vs_mean": 0.2725,
+      "match": 0.8725,
+      "mse": 0.06757485793644968,
+      "skill_vs_carry": -0.014697887965295031,
+      "skill_vs_carry_ci95": [
+       -0.02887683488910207,
+       -0.0009696399320686493
+      ],
+      "skill_vs_mean": 0.04228736464573046,
+      "ties": 0
+     },
+     "enhanced_vs_reference": {
+      "match_gain": 0.0025,
+      "match_gain_ci95": [
+       -0.0075,
+       0.0125
+      ],
+      "mse_difference": 0.0007494794104504765,
+      "mse_difference_ci95": [
+       0.0002955999297819454,
+       0.0011713301963218545
+      ]
+     },
+     "mean": {
+      "margin_vs_carry": -0.275,
+      "margin_vs_carry_ci95": [
+       -0.32,
+       -0.2275
+      ],
+      "margin_vs_mean": 0.0,
+      "match": 0.6,
+      "mse": 0.07055859497087341,
+      "skill_vs_carry": -0.059501410451733294,
+      "skill_vs_mean": 0.0,
+      "ties": 0
+     },
+     "reference": {
+      "margin_vs_carry": -0.005,
+      "margin_vs_carry_ci95": [
+       -0.0125,
+       0.0
+      ],
+      "margin_vs_mean": 0.27,
+      "match": 0.87,
+      "mse": 0.06682537852599921,
+      "skill_vs_carry": -0.0034437736677441766,
+      "skill_vs_carry_ci95": [
+       -0.014714091628264231,
+       0.006816321904444696
+      ],
+      "skill_vs_mean": 0.05290944988934765,
+      "ties": 0
+     }
+    },
+    "records": 400,
+    "sound": {
+     "carry": {
+      "margin_vs_carry": 0.0,
+      "margin_vs_carry_ci95": [
+       0.0,
+       0.0
+      ],
+      "margin_vs_mean": 0.0875,
+      "match": 0.55125,
+      "mse": 0.05037234798015713,
+      "skill_vs_carry": 0.0,
+      "skill_vs_mean": -0.35738761814370723,
+      "ties": 1
+     },
+     "enhanced": {
+      "margin_vs_carry": 0.015,
+      "margin_vs_carry_ci95": [
+       -0.0075,
+       0.0375
+      ],
+      "margin_vs_mean": 0.1025,
+      "match": 0.56625,
+      "mse": 0.0492414719167762,
+      "skill_vs_carry": 0.022450334533272276,
+      "skill_vs_carry_ci95": [
+       -0.0002535229169060126,
+       0.042194128504454934
+      ],
+      "skill_vs_mean": -0.3269138120250592,
+      "ties": 1
+     },
+     "enhanced_vs_reference": {
+      "match_gain": 0.0125,
+      "match_gain_ci95": [
+       -0.01,
+       0.035
+      ],
+      "mse_difference": -0.0010694109284004535,
+      "mse_difference_ci95": [
+       -0.0020218427785372427,
+       -0.00011955921573298902
+      ]
+     },
+     "mean": {
+      "margin_vs_carry": -0.0875,
+      "margin_vs_carry_ci95": [
+       -0.1525625,
+       -0.0275
+      ],
+      "margin_vs_mean": 0.0,
+      "match": 0.46375,
+      "mse": 0.037109774177138684,
+      "skill_vs_carry": 0.2632907604037614,
+      "skill_vs_mean": 0.0,
+      "ties": 1
+     },
+     "reference": {
+      "margin_vs_carry": 0.0025,
+      "margin_vs_carry_ci95": [
+       -0.0075,
+       0.015
+      ],
+      "margin_vs_mean": 0.09,
+      "match": 0.55375,
+      "mse": 0.05031088284517665,
+      "skill_vs_carry": 0.0012202158018261855,
+      "skill_vs_carry_ci95": [
+       -0.00844245764791624,
+       0.010432184070575974
+      ],
+      "skill_vs_mean": -0.35573131232284494,
+      "ties": 1
+     }
+    }
+   },
+   "paired_steps_per_s": 4.234276215247046,
+   "reference": {
+    "caption_loss": 0.9203735431876449,
+    "caption_records": 398,
+    "image_carry": 0.8,
+    "image_loss": 0.17193048681453896,
+    "image_match": 0.79,
+    "image_ties": 0,
+    "loss": 0.6651339860598597,
+    "records": 400,
+    "sound_carry": 0.51125,
+    "sound_loss": 0.9043741259630343,
+    "sound_match": 0.46375,
+    "sound_ties": 1,
+    "training_objective_base": 0.933732259919246
+   },
+   "round": 4,
+   "round_s": 1125,
+   "steps_each": 14912
+  },
+  {
+   "decoded_windows_per_s": 147.9376057462507,
+   "decoder_s": 778.7066677123075,
+   "decoder_wait_s": 20.578063450288028,
+   "elapsed_s": 5638,
+   "enhanced": {
+    "caption_loss": 0.9388902478400111,
+    "caption_records": 398,
+    "image_carry": 0.77,
+    "image_loss": 0.15260534035394427,
+    "image_match": 0.755,
+    "image_ties": 0,
+    "loss": 0.5995244725283001,
+    "records": 400,
+    "sound_carry": 0.53375,
+    "sound_loss": 0.7087746582675036,
+    "sound_match": 0.50375,
+    "sound_ties": 1,
+    "training_objective_base": 0.8733504248162111
+   },
+   "growth": {
+    "added_vectors": 455,
+    "admitted": 227,
+    "became_nonzero": 363,
+    "bytes": 5769728,
+    "compound_reads": 7430400,
+    "compounds": 112,
+    "confirm_a": 2376,
+    "confirm_b": 2380,
+    "correction_reads": 34905600,
+    "depth": 5,
+    "discovery": 4740,
+    "live": 846,
+    "live_vectors": 1667,
+    "margin_rejected": 45,
+    "noise": {
+     "abstentions": 0,
+     "active_tables": 0,
+     "completed_panels": 601,
+     "confirming_tables": 0,
+     "cutoff_x131072": 0,
+     "eligible_panels": 96,
+     "expired": 0,
+     "insufficient_rosters": 1957,
+     "last_source": 1199,
+     "looking_tables": 34,
+     "need_negatives": 0,
+     "need_panels": 0,
+     "need_positives": 20,
+     "negatives": 384,
+     "no_prefix": 0,
+     "no_reference": 0,
+     "passes": 0,
+     "pending_panels": 0,
+     "positives": 0,
+     "promoted": 0,
+     "rejected": 0,
+     "revoked": 0,
+     "rosters": 635,
+     "screening_tables": 14,
+     "sources": 1200,
+     "updates": 57600
+    },
+    "previous_new_vectors": 363,
+    "products": 0,
+    "proposed": 417,
+    "quotients": 0,
+    "reads_with_learned_parent": 7430400,
+    "received_gradient": 363,
+    "refused": 0,
+    "rejected": 190,
+    "retired_vectors": 0,
+    "revoked": 0,
+    "sites": 227904,
+    "support": 9496,
+    "tested_vectors": 480,
+    "trainable_parameters": 52184384,
+    "unfunded_vectors": 0,
+    "vector_bytes": 27312128
+   },
+   "learning_rate": 0.000165,
+   "observable": {
+    "av": {
+     "enhanced": {
+      "margin_vs_carry": 0.0125,
+      "margin_vs_carry_ci95": [
+       0.0,
+       0.025
+      ],
+      "match": 0.725625
+     },
+     "enhanced_vs_reference": {
+      "match_gain": 0.0175,
+      "match_gain_ci95": [
+       0.00375,
+       0.03125
+      ]
+     },
+     "reference": {
+      "margin_vs_carry": -0.005,
+      "margin_vs_carry_ci95": [
+       -0.01375,
+       0.00375
+      ],
+      "match": 0.708125
+     }
+    },
+    "decision": null,
+    "image": {
+     "carry": {
+      "margin_vs_carry": 0.0,
+      "margin_vs_carry_ci95": [
+       0.0,
+       0.0
+      ],
+      "margin_vs_mean": 0.275,
+      "match": 0.875,
+      "mse": 0.0665960368479262,
+      "skill_vs_carry": 0.0,
+      "skill_vs_mean": 0.056159821841449076,
+      "ties": 0
+     },
+     "enhanced": {
+      "margin_vs_carry": -0.0025,
+      "margin_vs_carry_ci95": [
+       -0.01,
+       0.005
+      ],
+      "margin_vs_mean": 0.2725,
+      "match": 0.8725,
+      "mse": 0.0664907250569734,
+      "skill_vs_carry": 0.0015813522236057809,
+      "skill_vs_carry_ci95": [
+       -0.009698598270439979,
+       0.012061319527744675
+      ],
+      "skill_vs_mean": 0.057652365605908584,
+      "ties": 0
+     },
+     "enhanced_vs_reference": {
+      "match_gain": 0.005,
+      "match_gain_ci95": [
+       -0.005,
+       0.015
+      ],
+      "mse_difference": 0.00012601144715472523,
+      "mse_difference_ci95": [
+       -0.00024364453919409925,
+       0.0005443491664199402
+      ]
+     },
+     "mean": {
+      "margin_vs_carry": -0.275,
+      "margin_vs_carry_ci95": [
+       -0.32,
+       -0.2275
+      ],
+      "margin_vs_mean": 0.0,
+      "match": 0.6,
+      "mse": 0.07055859497087341,
+      "skill_vs_carry": -0.059501410451733294,
+      "skill_vs_mean": 0.0,
+      "ties": 0
+     },
+     "reference": {
+      "margin_vs_carry": -0.0075,
+      "margin_vs_carry_ci95": [
+       -0.0175,
+       0.0
+      ],
+      "margin_vs_mean": 0.2675,
+      "match": 0.8675,
+      "mse": 0.06636471360981867,
+      "skill_vs_carry": 0.003473528592035535,
+      "skill_vs_carry_ci95": [
+       -0.007493229935003836,
+       0.014101685949222547
+      ],
+      "skill_vs_mean": 0.05943827768659471,
+      "ties": 0
+     }
+    },
+    "records": 400,
+    "sound": {
+     "carry": {
+      "margin_vs_carry": 0.0,
+      "margin_vs_carry_ci95": [
+       0.0,
+       0.0
+      ],
+      "margin_vs_mean": 0.0875,
+      "match": 0.55125,
+      "mse": 0.05037234798015713,
+      "skill_vs_carry": 0.0,
+      "skill_vs_mean": -0.35738761814370723,
+      "ties": 1
+     },
+     "enhanced": {
+      "margin_vs_carry": 0.0275,
+      "margin_vs_carry_ci95": [
+       0.005,
+       0.05
+      ],
+      "margin_vs_mean": 0.115,
+      "match": 0.57875,
+      "mse": 0.04911963898049208,
+      "skill_vs_carry": 0.024868981691274827,
+      "skill_vs_carry_ci95": [
+       0.010913113869253427,
+       0.03860832805334753
+      ],
+      "skill_vs_mean": -0.3236307703201282,
+      "ties": 1
+     },
+     "enhanced_vs_reference": {
+      "match_gain": 0.03,
+      "match_gain_ci95": [
+       0.0025,
+       0.05506249999999966
+      ],
+      "mse_difference": -0.0015358892045523528,
+      "mse_difference_ci95": [
+       -0.002336109244619914,
+       -0.0007377112186702434
+      ]
+     },
+     "mean": {
+      "margin_vs_carry": -0.0875,
+      "margin_vs_carry_ci95": [
+       -0.1525625,
+       -0.0275
+      ],
+      "margin_vs_mean": 0.0,
+      "match": 0.46375,
+      "mse": 0.037109774177138684,
+      "skill_vs_carry": 0.2632907604037614,
+      "skill_vs_mean": 0.0,
+      "ties": 1
+     },
+     "reference": {
+      "margin_vs_carry": -0.0025,
+      "margin_vs_carry_ci95": [
+       -0.0175,
+       0.0125
+      ],
+      "margin_vs_mean": 0.085,
+      "match": 0.54875,
+      "mse": 0.05065552818504443,
+      "skill_vs_carry": -0.0056217392327801985,
+      "skill_vs_carry_ci95": [
+       -0.011981158915092882,
+       0.0006180841744009707
+      ],
+      "skill_vs_mean": -0.36501849737071557,
+      "ties": 1
+     }
+    }
+   },
+   "paired_steps_per_s": 4.152906375573337,
+   "reference": {
+    "caption_loss": 0.889645998162476,
+    "caption_records": 398,
+    "image_carry": 0.82,
+    "image_loss": 0.14275353182694406,
+    "image_match": 0.8175,
+    "image_ties": 0,
+    "loss": 0.6319771736480293,
+    "records": 400,
+    "sound_carry": 0.53625,
+    "sound_loss": 0.8648203350772402,
+    "sound_match": 0.48375,
+    "sound_ties": 1,
+    "training_objective_base": 0.9298226223720445
+   },
+   "round": 5,
+   "round_s": 1144,
+   "steps_each": 18512
+  },
+  {
+   "decoded_windows_per_s": 148.90439926466576,
+   "decoder_s": 773.6507488623029,
+   "decoder_wait_s": 10.78200474998448,
+   "elapsed_s": 6814,
+   "enhanced": {
+    "caption_loss": 0.8931765661608633,
+    "caption_records": 398,
+    "image_carry": 0.7725,
+    "image_loss": 0.151316799575521,
+    "image_match": 0.745,
+    "image_ties": 0,
+    "loss": 0.586471113432635,
+    "records": 400,
+    "sound_carry": 0.53375,
+    "sound_loss": 0.7164535018251619,
+    "sound_match": 0.50125,
+    "sound_ties": 1,
+    "training_objective_base": 0.87308455147677
+   },
+   "growth": {
+    "added_vectors": 377,
+    "admitted": 188,
+    "became_nonzero": 455,
+    "bytes": 7078912,
+    "compound_reads": 10656000,
+    "compounds": 115,
+    "confirm_a": 2376,
+    "confirm_b": 2380,
+    "correction_reads": 48009600,
+    "depth": 6,
+    "discovery": 4740,
+    "live": 1034,
+    "live_vectors": 2044,
+    "margin_rejected": 76,
+    "noise": {
+     "abstentions": 0,
+     "active_tables": 0,
+     "completed_panels": 601,
+     "confirming_tables": 0,
+     "cutoff_x131072": 0,
+     "eligible_panels": 96,
+     "expired": 0,
+     "insufficient_rosters": 1958,
+     "last_source": 1199,
+     "looking_tables": 32,
+     "need_negatives": 0,
+     "need_panels": 0,
+     "need_positives": 20,
+     "negatives": 384,
+     "no_prefix": 0,
+     "no_reference": 0,
+     "passes": 0,
+     "pending_panels": 0,
+     "positives": 0,
+     "promoted": 0,
+     "rejected": 0,
+     "revoked": 0,
+     "rosters": 633,
+     "screening_tables": 16,
+     "sources": 1200,
+     "updates": 57600
+    },
+    "previous_new_vectors": 455,
+    "products": 0,
+    "proposed": 420,
+    "quotients": 0,
+    "reads_with_learned_parent": 10656000,
+    "received_gradient": 455,
+    "refused": 0,
+    "rejected": 232,
+    "retired_vectors": 0,
+    "revoked": 0,
+    "sites": 227904,
+    "support": 9496,
+    "tested_vectors": 401,
+    "trainable_parameters": 52232640,
+    "unfunded_vectors": 0,
+    "vector_bytes": 33488896
+   },
+   "learning_rate": 0.00011333773663071289,
+   "observable": {
+    "av": {
+     "enhanced": {
+      "margin_vs_carry": 0.0075,
+      "margin_vs_carry_ci95": [
+       -0.0025,
+       0.0175
+      ],
+      "match": 0.720625
+     },
+     "enhanced_vs_reference": {
+      "match_gain": 0.005,
+      "match_gain_ci95": [
+       -0.0075,
+       0.0175
+      ]
+     },
+     "reference": {
+      "margin_vs_carry": 0.0025,
+      "margin_vs_carry_ci95": [
+       -0.00875,
+       0.01375
+      ],
+      "match": 0.715625
+     }
+    },
+    "decision": null,
+    "image": {
+     "carry": {
+      "margin_vs_carry": 0.0,
+      "margin_vs_carry_ci95": [
+       0.0,
+       0.0
+      ],
+      "margin_vs_mean": 0.275,
+      "match": 0.875,
+      "mse": 0.0665960368479262,
+      "skill_vs_carry": 0.0,
+      "skill_vs_mean": 0.056159821841449076,
+      "ties": 0
+     },
+     "enhanced": {
+      "margin_vs_carry": 0.0025,
+      "margin_vs_carry_ci95": [
+       -0.005,
+       0.0125
+      ],
+      "margin_vs_mean": 0.2775,
+      "match": 0.8775,
+      "mse": 0.06613437568929735,
+      "skill_vs_carry": 0.006932261745290713,
+      "skill_vs_carry_ci95": [
+       -0.00398175186536538,
+       0.01733812087887645
+      ],
+      "skill_vs_mean": 0.06270276900216587,
+      "ties": 0
+     },
+     "enhanced_vs_reference": {
+      "match_gain": 0.0,
+      "match_gain_ci95": [
+       -0.01,
+       0.01
+      ],
+      "mse_difference": 0.0003805361468450369,
+      "mse_difference_ci95": [
+       5.607373491070546e-06,
+       0.0007702178473010474
+      ]
+     },
+     "mean": {
+      "margin_vs_carry": -0.275,
+      "margin_vs_carry_ci95": [
+       -0.32,
+       -0.2275
+      ],
+      "margin_vs_mean": 0.0,
+      "match": 0.6,
+      "mse": 0.07055859497087341,
+      "skill_vs_carry": -0.059501410451733294,
+      "skill_vs_mean": 0.0,
+      "ties": 0
+     },
+     "reference": {
+      "margin_vs_carry": 0.0025,
+      "margin_vs_carry_ci95": [
+       0.0,
+       0.0075
+      ],
+      "margin_vs_mean": 0.2775,
+      "match": 0.8775,
+      "mse": 0.06575383954245231,
+      "skill_vs_carry": 0.012646357731422753,
+      "skill_vs_carry_ci95": [
+       0.003419644140672437,
+       0.021726484229915393
+      ],
+      "skill_vs_mean": 0.0680959623757319,
+      "ties": 0
+     }
+    },
+    "records": 400,
+    "sound": {
+     "carry": {
+      "margin_vs_carry": 0.0,
+      "margin_vs_carry_ci95": [
+       0.0,
+       0.0
+      ],
+      "margin_vs_mean": 0.0875,
+      "match": 0.55125,
+      "mse": 0.05037234798015713,
+      "skill_vs_carry": 0.0,
+      "skill_vs_mean": -0.35738761814370723,
+      "ties": 1
+     },
+     "enhanced": {
+      "margin_vs_carry": 0.0125,
+      "margin_vs_carry_ci95": [
+       -0.005,
+       0.03
+      ],
+      "margin_vs_mean": 0.1,
+      "match": 0.56375,
+      "mse": 0.049050339872078685,
+      "skill_vs_carry": 0.026244718800862987,
+      "skill_vs_carry_ci95": [
+       0.017561311817300973,
+       0.03527987759304356
+      ],
+      "skill_vs_mean": -0.32176336180175236,
+      "ties": 1
+     },
+     "enhanced_vs_reference": {
+      "match_gain": 0.01,
+      "match_gain_ci95": [
+       -0.0125,
+       0.0325
+      ],
+      "mse_difference": -0.0010967576629778708,
+      "mse_difference_ci95": [
+       -0.0016608031926124071,
+       -0.0005727929881231456
+      ]
+     },
+     "mean": {
+      "margin_vs_carry": -0.0875,
+      "margin_vs_carry_ci95": [
+       -0.1525625,
+       -0.0275
+      ],
+      "margin_vs_mean": 0.0,
+      "match": 0.46375,
+      "mse": 0.037109774177138684,
+      "skill_vs_carry": 0.2632907604037614,
+      "skill_vs_mean": 0.0,
+      "ties": 1
+     },
+     "reference": {
+      "margin_vs_carry": 0.0025,
+      "margin_vs_carry_ci95": [
+       -0.0175,
+       0.025
+      ],
+      "margin_vs_mean": 0.09,
+      "match": 0.55375,
+      "mse": 0.050147097535056556,
+      "skill_vs_carry": 0.004471708271159058,
+      "skill_vs_carry_ci95": [
+       -0.0027172125741744104,
+       0.011139390600535183
+      ],
+      "skill_vs_mean": -0.35131777670448505,
+      "ties": 1
+     }
+    }
+   },
+   "paired_steps_per_s": 4.017049522496109,
+   "reference": {
+    "caption_loss": 0.9044812299946224,
+    "caption_records": 398,
+    "image_carry": 0.815,
+    "image_loss": 0.15589014836912196,
+    "image_match": 0.81,
+    "image_ties": 0,
+    "loss": 0.6435171854988966,
+    "records": 400,
+    "sound_carry": 0.52875,
+    "sound_loss": 0.8714849983554239,
+    "sound_match": 0.52125,
+    "sound_ties": 1,
+    "training_objective_base": 0.9206135099629561
+   },
+   "round": 6,
+   "round_s": 1176,
+   "steps_each": 22112
+  },
+  {
+   "decoded_windows_per_s": 138.07867164979973,
+   "decoder_s": 834.3069832839537,
+   "decoder_wait_s": 5.234206433990039,
+   "elapsed_s": 8186,
+   "enhanced": {
+    "caption_loss": 0.905086716216254,
+    "caption_records": 398,
+    "image_carry": 0.77,
+    "image_loss": 0.14934041710376056,
+    "image_match": 0.7475,
+    "image_ties": 0,
+    "loss": 0.5916413900272783,
+    "records": 400,
+    "sound_carry": 0.52875,
+    "sound_loss": 0.7220642633927652,
+    "sound_match": 0.48625,
+    "sound_ties": 1,
+    "training_objective_base": 0.8692207992242442
+   },
+   "growth": {
+    "added_vectors": 406,
+    "admitted": 201,
+    "became_nonzero": 377,
+    "bytes": 8458240,
+    "compound_reads": 13968000,
+    "compounds": 108,
+    "confirm_a": 2376,
+    "confirm_b": 2380,
+    "correction_reads": 58867200,
+    "depth": 7,
+    "discovery": 4740,
+    "live": 1235,
+    "live_vectors": 2450,
+    "margin_rejected": 58,
+    "noise": {
+     "abstentions": 0,
+     "active_tables": 0,
+     "completed_panels": 604,
+     "confirming_tables": 0,
+     "cutoff_x131072": 0,
+     "eligible_panels": 96,
+     "expired": 0,
+     "insufficient_rosters": 1955,
+     "last_source": 1199,
+     "looking_tables": 31,
+     "need_negatives": 0,
+     "need_panels": 0,
+     "need_positives": 20,
+     "negatives": 384,
+     "no_prefix": 0,
+     "no_reference": 0,
+     "passes": 0,
+     "pending_panels": 0,
+     "positives": 0,
+     "promoted": 0,
+     "rejected": 0,
+     "revoked": 0,
+     "rosters": 635,
+     "screening_tables": 17,
+     "sources": 1200,
+     "updates": 57600
+    },
+    "previous_new_vectors": 377,
+    "products": 0,
+    "proposed": 423,
+    "quotients": 0,
+    "reads_with_learned_parent": 13968000,
+    "received_gradient": 377,
+    "refused": 0,
+    "rejected": 222,
+    "retired_vectors": 0,
+    "revoked": 0,
+    "sites": 227904,
+    "support": 9496,
+    "tested_vectors": 426,
+    "trainable_parameters": 52284608,
+    "unfunded_vectors": 0,
+    "vector_bytes": 40140800
+   },
+   "learning_rate": 6.95405845398161e-05,
+   "observable": {
+    "av": {
+     "enhanced": {
+      "margin_vs_carry": 0.0,
+      "margin_vs_carry_ci95": [
+       -0.01125,
+       0.01
+      ],
+      "match": 0.713125
+     },
+     "enhanced_vs_reference": {
+      "match_gain": 0.0,
+      "match_gain_ci95": [
+       -0.0125,
+       0.0125
+      ]
+     },
+     "reference": {
+      "margin_vs_carry": 0.0,
+      "margin_vs_carry_ci95": [
+       -0.01,
+       0.01
+      ],
+      "match": 0.713125
+     }
+    },
+    "decision": null,
+    "image": {
+     "carry": {
+      "margin_vs_carry": 0.0,
+      "margin_vs_carry_ci95": [
+       0.0,
+       0.0
+      ],
+      "margin_vs_mean": 0.275,
+      "match": 0.875,
+      "mse": 0.0665960368479262,
+      "skill_vs_carry": 0.0,
+      "skill_vs_mean": 0.056159821841449076,
+      "ties": 0
+     },
+     "enhanced": {
+      "margin_vs_carry": -0.005,
+      "margin_vs_carry_ci95": [
+       -0.015,
+       0.005
+      ],
+      "margin_vs_mean": 0.27,
+      "match": 0.87,
+      "mse": 0.06546171480860524,
+      "skill_vs_carry": 0.017032876024007382,
+      "skill_vs_carry_ci95": [
+       0.00682951899373751,
+       0.026554626794895494
+      ],
+      "skill_vs_mean": 0.07223613458250067,
+      "ties": 0
+     },
+     "enhanced_vs_reference": {
+      "match_gain": -0.0025,
+      "match_gain_ci95": [
+       -0.012562499999999997,
+       0.0075
+      ],
+      "mse_difference": -0.00011004712008771955,
+      "mse_difference_ci95": [
+       -0.0004656153548914573,
+       0.00023504790019635718
+      ]
+     },
+     "mean": {
+      "margin_vs_carry": -0.275,
+      "margin_vs_carry_ci95": [
+       -0.32,
+       -0.2275
+      ],
+      "margin_vs_mean": 0.0,
+      "match": 0.6,
+      "mse": 0.07055859497087341,
+      "skill_vs_carry": -0.059501410451733294,
+      "skill_vs_mean": 0.0,
+      "ties": 0
+     },
+     "reference": {
+      "margin_vs_carry": -0.0025,
+      "margin_vs_carry_ci95": [
+       -0.0125,
+       0.005
+      ],
+      "margin_vs_mean": 0.2725,
+      "match": 0.8725,
+      "mse": 0.06557176192869296,
+      "skill_vs_carry": 0.01538041853109362,
+      "skill_vs_carry_ci95": [
+       0.007191077699746892,
+       0.023548184743705042
+      ],
+      "skill_vs_mean": 0.07067647880798955,
+      "ties": 0
+     }
+    },
+    "records": 400,
+    "sound": {
+     "carry": {
+      "margin_vs_carry": 0.0,
+      "margin_vs_carry_ci95": [
+       0.0,
+       0.0
+      ],
+      "margin_vs_mean": 0.0875,
+      "match": 0.55125,
+      "mse": 0.05037234798015713,
+      "skill_vs_carry": 0.0,
+      "skill_vs_mean": -0.35738761814370723,
+      "ties": 1
+     },
+     "enhanced": {
+      "margin_vs_carry": 0.005,
+      "margin_vs_carry_ci95": [
+       -0.0125,
+       0.0225
+      ],
+      "margin_vs_mean": 0.0925,
+      "match": 0.55625,
+      "mse": 0.04886780106415468,
+      "skill_vs_carry": 0.029868508742040945,
+      "skill_vs_carry_ci95": [
+       0.013229808971079738,
+       0.04568346298339355
+      ],
+      "skill_vs_mean": -0.31684447420484374,
+      "ties": 1
+     },
+     "enhanced_vs_reference": {
+      "match_gain": 0.0025,
+      "match_gain_ci95": [
+       -0.0175,
+       0.025
+      ],
+      "mse_difference": -0.0014984334096651425,
+      "mse_difference_ci95": [
+       -0.002330897589393357,
+       -0.0006811288208157613
+      ]
+     },
+     "mean": {
+      "margin_vs_carry": -0.0875,
+      "margin_vs_carry_ci95": [
+       -0.1525625,
+       -0.0275
+      ],
+      "margin_vs_mean": 0.0,
+      "match": 0.46375,
+      "mse": 0.037109774177138684,
+      "skill_vs_carry": 0.2632907604037614,
+      "skill_vs_mean": 0.0,
+      "ties": 1
+     },
+     "reference": {
+      "margin_vs_carry": 0.0025,
+      "margin_vs_carry_ci95": [
+       -0.015,
+       0.02
+      ],
+      "margin_vs_mean": 0.09,
+      "match": 0.55375,
+      "mse": 0.05036623447381982,
+      "skill_vs_carry": 0.00012136631668857589,
+      "skill_vs_carry_ci95": [
+       -0.004916446998022078,
+       0.005147694729192043
+      ],
+      "skill_vs_mean": -0.35722287700817423,
+      "ties": 1
+     }
+    }
+   },
+   "paired_steps_per_s": 3.3645310638399617,
+   "reference": {
+    "caption_loss": 0.9400563872361988,
+    "caption_records": 398,
+    "image_carry": 0.8075,
+    "image_loss": 0.15153284845500925,
+    "image_match": 0.8075,
+    "image_ties": 0,
+    "loss": 0.646003540113959,
+    "records": 400,
+    "sound_carry": 0.48625,
+    "sound_loss": 0.8478916488862802,
+    "sound_match": 0.48875,
+    "sound_ties": 1,
+    "training_objective_base": 0.9258997648788823
+   },
+   "round": 7,
+   "round_s": 1372,
+   "steps_each": 25712
+  },
+  {
+   "decoded_windows_per_s": 147.68324191173434,
+   "decoder_s": 780.0478815927636,
+   "decoder_wait_s": 5.540757759124972,
+   "elapsed_s": 9466,
+   "enhanced": {
+    "caption_loss": 0.9156570453194446,
+    "caption_records": 398,
+    "image_carry": 0.7725,
+    "image_loss": 0.14909556921574219,
+    "image_match": 0.7575,
+    "image_ties": 0,
+    "loss": 0.6062192429987632,
+    "records": 400,
+    "sound_carry": 0.51875,
+    "sound_loss": 0.7554523034727062,
+    "sound_match": 0.48125,
+    "sound_ties": 1,
+    "training_objective_base": 0.8682730115122266
+   },
+   "growth": {
+    "added_vectors": 338,
+    "admitted": 167,
+    "became_nonzero": 406,
+    "bytes": 9618432,
+    "compound_reads": 17078400,
+    "compounds": 90,
+    "confirm_a": 2376,
+    "confirm_b": 2380,
+    "correction_reads": 70560000,
+    "depth": 8,
+    "discovery": 4740,
+    "live": 1402,
+    "live_vectors": 2788,
+    "margin_rejected": 74,
+    "noise": {
+     "abstentions": 0,
+     "active_tables": 0,
+     "completed_panels": 606,
+     "confirming_tables": 0,
+     "cutoff_x131072": 0,
+     "eligible_panels": 96,
+     "expired": 0,
+     "insufficient_rosters": 1953,
+     "last_source": 1199,
+     "looking_tables": 33,
+     "need_negatives": 0,
+     "need_panels": 0,
+     "need_positives": 20,
+     "negatives": 384,
+     "no_prefix": 0,
+     "no_reference": 0,
+     "passes": 0,
+     "pending_panels": 0,
+     "positives": 0,
+     "promoted": 0,
+     "rejected": 0,
+     "revoked": 0,
+     "rosters": 639,
+     "screening_tables": 15,
+     "sources": 1200,
+     "updates": 57600
+    },
+    "previous_new_vectors": 406,
+    "products": 0,
+    "proposed": 415,
+    "quotients": 0,
+    "reads_with_learned_parent": 17078400,
+    "received_gradient": 406,
+    "refused": 0,
+    "rejected": 248,
+    "retired_vectors": 0,
+    "revoked": 0,
+    "sites": 227904,
+    "support": 9496,
+    "tested_vectors": 354,
+    "trainable_parameters": 52327872,
+    "unfunded_vectors": 0,
+    "vector_bytes": 45678592
+   },
+   "learning_rate": 4.02762631109763e-05,
+   "observable": {
+    "av": {
+     "enhanced": {
+      "margin_vs_carry": 0.0025,
+      "margin_vs_carry_ci95": [
+       -0.00875,
+       0.0125
+      ],
+      "match": 0.715625
+     },
+     "enhanced_vs_reference": {
+      "match_gain": 0.00375,
+      "match_gain_ci95": [
+       -0.00875,
+       0.01625
+      ]
+     },
+     "reference": {
+      "margin_vs_carry": -0.00125,
+      "margin_vs_carry_ci95": [
+       -0.01125,
+       0.00875
+      ],
+      "match": 0.711875
+     }
+    },
+    "decision": null,
+    "image": {
+     "carry": {
+      "margin_vs_carry": 0.0,
+      "margin_vs_carry_ci95": [
+       0.0,
+       0.0
+      ],
+      "margin_vs_mean": 0.275,
+      "match": 0.875,
+      "mse": 0.0665960368479262,
+      "skill_vs_carry": 0.0,
+      "skill_vs_mean": 0.056159821841449076,
+      "ties": 0
+     },
+     "enhanced": {
+      "margin_vs_carry": -0.0025,
+      "margin_vs_carry_ci95": [
+       -0.0125,
+       0.005
+      ],
+      "margin_vs_mean": 0.2725,
+      "match": 0.8725,
+      "mse": 0.06532618985566235,
+      "skill_vs_carry": 0.019067906325470618,
+      "skill_vs_carry_ci95": [
+       0.010068633802235796,
+       0.027619247270167725
+      ],
+      "skill_vs_mean": 0.07415687794479175,
+      "ties": 0
+     },
+     "enhanced_vs_reference": {
+      "match_gain": -0.0025,
+      "match_gain_ci95": [
+       -0.012562499999999997,
+       0.0075
+      ],
+      "mse_difference": 5.624293803380143e-06,
+      "mse_difference_ci95": [
+       -0.00031605939627644947,
+       0.0003385006629673721
+      ]
+     },
+     "mean": {
+      "margin_vs_carry": -0.275,
+      "margin_vs_carry_ci95": [
+       -0.32,
+       -0.2275
+      ],
+      "margin_vs_mean": 0.0,
+      "match": 0.6,
+      "mse": 0.07055859497087341,
+      "skill_vs_carry": -0.059501410451733294,
+      "skill_vs_mean": 0.0,
+      "ties": 0
+     },
+     "reference": {
+      "margin_vs_carry": 0.0,
+      "margin_vs_carry_ci95": [
+       -0.0075,
+       0.0075
+      ],
+      "margin_vs_mean": 0.275,
+      "match": 0.875,
+      "mse": 0.06532056556185897,
+      "skill_vs_carry": 0.01915236020695643,
+      "skill_vs_carry_ci95": [
+       0.012705163804386133,
+       0.02543603959015526
+      ],
+      "skill_vs_mean": 0.07423658891133955,
+      "ties": 0
+     }
+    },
+    "records": 400,
+    "sound": {
+     "carry": {
+      "margin_vs_carry": 0.0,
+      "margin_vs_carry_ci95": [
+       0.0,
+       0.0
+      ],
+      "margin_vs_mean": 0.0875,
+      "match": 0.55125,
+      "mse": 0.05037234798015713,
+      "skill_vs_carry": 0.0,
+      "skill_vs_mean": -0.35738761814370723,
+      "ties": 1
+     },
+     "enhanced": {
+      "margin_vs_carry": 0.0075,
+      "margin_vs_carry_ci95": [
+       -0.0125,
+       0.0275
+      ],
+      "margin_vs_mean": 0.095,
+      "match": 0.55875,
+      "mse": 0.049353562110857216,
+      "skill_vs_carry": 0.02022510186940729,
+      "skill_vs_carry_ci95": [
+       0.009010815825225348,
+       0.03075133897537464
+      ],
+      "skill_vs_mean": -0.32993431529047856,
+      "ties": 1
+     },
+     "enhanced_vs_reference": {
+      "match_gain": 0.01,
+      "match_gain_ci95": [
+       -0.0125,
+       0.0325
+      ],
+      "mse_difference": -0.0011861459874747682,
+      "mse_difference_ci95": [
+       -0.0017725288631268768,
+       -0.0005814819424759284
+      ]
+     },
+     "mean": {
+      "margin_vs_carry": -0.0875,
+      "margin_vs_carry_ci95": [
+       -0.1525625,
+       -0.0275
+      ],
+      "margin_vs_mean": 0.0,
+      "match": 0.46375,
+      "mse": 0.037109774177138684,
+      "skill_vs_carry": 0.2632907604037614,
+      "skill_vs_mean": 0.0,
+      "ties": 1
+     },
+     "reference": {
+      "margin_vs_carry": -0.0025,
+      "margin_vs_carry_ci95": [
+       -0.0225,
+       0.015
+      ],
+      "margin_vs_mean": 0.085,
+      "match": 0.54875,
+      "mse": 0.050539708098331984,
+      "skill_vs_carry": -0.0033224601370733797,
+      "skill_vs_carry_ci95": [
+       -0.008257896333530978,
+       0.0013324256564399984
+      ],
+      "skill_vs_mean": -0.3618974843955465,
+      "ties": 1
+     }
+    }
+   },
+   "paired_steps_per_s": 3.6942338201283302,
+   "reference": {
+    "caption_loss": 0.9372774589213612,
+    "caption_records": 398,
+    "image_carry": 0.815,
+    "image_loss": 0.14782018422586937,
+    "image_match": 0.805,
+    "image_ties": 0,
+    "loss": 0.6415154842190263,
+    "records": 400,
+    "sound_carry": 0.49125,
+    "sound_loss": 0.8409276193833598,
+    "sound_match": 0.51625,
+    "sound_ties": 1,
+    "training_objective_base": 0.9182194740904702
+   },
+   "round": 8,
+   "round_s": 1280,
+   "steps_each": 29312
+  },
+  {
+   "decoded_windows_per_s": 146.67044438439086,
+   "decoder_s": 785.434314892278,
+   "decoder_wait_s": 5.683932331157848,
+   "elapsed_s": 10772,
+   "enhanced": {
+    "caption_loss": 0.9062246206246233,
+    "caption_records": 398,
+    "image_carry": 0.775,
+    "image_loss": 0.14881377585579222,
+    "image_match": 0.7525,
+    "image_ties": 0,
+    "loss": 0.6022717277178693,
+    "records": 400,
+    "sound_carry": 0.52625,
+    "sound_loss": 0.753296551137726,
+    "sound_match": 0.48875,
+    "sound_ties": 1,
+    "training_objective_base": 0.8737866531809171
+   },
+   "growth": {
+    "added_vectors": 255,
+    "admitted": 131,
+    "became_nonzero": 338,
+    "bytes": 10543616,
+    "compound_reads": 19670400,
+    "compounds": 89,
+    "confirm_a": 2376,
+    "confirm_b": 2380,
+    "correction_reads": 80294400,
+    "depth": 9,
+    "discovery": 4740,
+    "live": 1533,
+    "live_vectors": 3043,
+    "margin_rejected": 109,
+    "noise": {
+     "abstentions": 0,
+     "active_tables": 0,
+     "completed_panels": 601,
+     "confirming_tables": 0,
+     "cutoff_x131072": 0,
+     "eligible_panels": 96,
+     "expired": 0,
+     "insufficient_rosters": 1959,
+     "last_source": 1199,
+     "looking_tables": 33,
+     "need_negatives": 0,
+     "need_panels": 0,
+     "need_positives": 20,
+     "negatives": 384,
+     "no_prefix": 0,
+     "no_reference": 0,
+     "passes": 0,
+     "pending_panels": 0,
+     "positives": 0,
+     "promoted": 0,
+     "rejected": 0,
+     "revoked": 0,
+     "rosters": 634,
+     "screening_tables": 15,
+     "sources": 1200,
+     "updates": 57600
+    },
+    "previous_new_vectors": 338,
+    "products": 0,
+    "proposed": 414,
+    "quotients": 0,
+    "reads_with_learned_parent": 19670400,
+    "received_gradient": 338,
+    "refused": 0,
+    "rejected": 283,
+    "retired_vectors": 0,
+    "revoked": 0,
+    "sites": 227904,
+    "support": 9496,
+    "tested_vectors": 278,
+    "trainable_parameters": 52360512,
+    "unfunded_vectors": 0,
+    "vector_bytes": 49856512
+   },
+   "learning_rate": 3.0000000000000008e-05,
+   "observable": {
+    "av": {
+     "enhanced": {
+      "margin_vs_carry": 0.00125,
+      "margin_vs_carry_ci95": [
+       -0.01,
+       0.0125
+      ],
+      "match": 0.714375
+     },
+     "enhanced_vs_reference": {
+      "match_gain": 0.00375,
+      "match_gain_ci95": [
+       -0.00875,
+       0.01625
+      ]
+     },
+     "reference": {
+      "margin_vs_carry": -0.0025,
+      "margin_vs_carry_ci95": [
+       -0.01,
+       0.005
+      ],
+      "match": 0.710625
+     }
+    },
+    "decision": {
+     "forecast_pass": {
+      "enhanced": false,
+      "reference": false
+     },
+     "math_advantage": false
+    },
+    "image": {
+     "carry": {
+      "margin_vs_carry": 0.0,
+      "margin_vs_carry_ci95": [
+       0.0,
+       0.0
+      ],
+      "margin_vs_mean": 0.275,
+      "match": 0.875,
+      "mse": 0.0665960368479262,
+      "skill_vs_carry": 0.0,
+      "skill_vs_mean": 0.056159821841449076,
+      "ties": 0
+     },
+     "enhanced": {
+      "margin_vs_carry": -0.005,
+      "margin_vs_carry_ci95": [
+       -0.0125,
+       0.0
+      ],
+      "margin_vs_mean": 0.27,
+      "match": 0.87,
+      "mse": 0.06506295115582401,
+      "skill_vs_carry": 0.023020674572618027,
+      "skill_vs_carry_ci95": [
+       0.014262488844973008,
+       0.03147596361505997
+      ],
+      "skill_vs_mean": 0.07788765943139886,
+      "ties": 0
+     },
+     "enhanced_vs_reference": {
+      "match_gain": -0.0025,
+      "match_gain_ci95": [
+       -0.015,
+       0.0075
+      ],
+      "mse_difference": -0.0001690405221718566,
+      "mse_difference_ci95": [
+       -0.0005332034775819547,
+       0.0001869515907689059
+      ]
+     },
+     "mean": {
+      "margin_vs_carry": -0.275,
+      "margin_vs_carry_ci95": [
+       -0.32,
+       -0.2275
+      ],
+      "margin_vs_mean": 0.0,
+      "match": 0.6,
+      "mse": 0.07055859497087341,
+      "skill_vs_carry": -0.059501410451733294,
+      "skill_vs_mean": 0.0,
+      "ties": 0
+     },
+     "reference": {
+      "margin_vs_carry": -0.0025,
+      "margin_vs_carry_ci95": [
+       -0.0125,
+       0.005
+      ],
+      "margin_vs_mean": 0.2725,
+      "match": 0.8725,
+      "mse": 0.06523199167799587,
+      "skill_vs_carry": 0.02048237754815896,
+      "skill_vs_carry_ci95": [
+       0.01465675735710722,
+       0.025845824682488798
+      ],
+      "skill_vs_mean": 0.07549191271561406,
+      "ties": 0
+     }
+    },
+    "records": 400,
+    "sound": {
+     "carry": {
+      "margin_vs_carry": 0.0,
+      "margin_vs_carry_ci95": [
+       0.0,
+       0.0
+      ],
+      "margin_vs_mean": 0.0875,
+      "match": 0.55125,
+      "mse": 0.05037234798015713,
+      "skill_vs_carry": 0.0,
+      "skill_vs_mean": -0.35738761814370723,
+      "ties": 1
+     },
+     "enhanced": {
+      "margin_vs_carry": 0.0075,
+      "margin_vs_carry_ci95": [
+       -0.015,
+       0.03
+      ],
+      "margin_vs_mean": 0.095,
+      "match": 0.55875,
+      "mse": 0.049045306955461616,
+      "skill_vs_carry": 0.02634463307563628,
+      "skill_vs_carry_ci95": [
+       0.01643047428501127,
+       0.03626736304285
+      ],
+      "skill_vs_mean": -0.3216277394022993,
+      "ties": 1
+     },
+     "enhanced_vs_reference": {
+      "match_gain": 0.01,
+      "match_gain_ci95": [
+       -0.01,
+       0.03
+      ],
+      "mse_difference": -0.0014071196684891027,
+      "mse_difference_ci95": [
+       -0.0019674540507616076,
+       -0.0008660826168577564
+      ]
+     },
+     "mean": {
+      "margin_vs_carry": -0.0875,
+      "margin_vs_carry_ci95": [
+       -0.1525625,
+       -0.0275
+      ],
+      "margin_vs_mean": 0.0,
+      "match": 0.46375,
+      "mse": 0.037109774177138684,
+      "skill_vs_carry": 0.2632907604037614,
+      "skill_vs_mean": 0.0,
+      "ties": 1
+     },
+     "reference": {
+      "margin_vs_carry": -0.0025,
+      "margin_vs_carry_ci95": [
+       -0.015,
+       0.01
+      ],
+      "margin_vs_mean": 0.085,
+      "match": 0.54875,
+      "mse": 0.05045242662395072,
+      "skill_vs_carry": -0.0015897341895823036,
+      "skill_vs_carry_ci95": [
+       -0.005258042098858362,
+       0.001942304648745487
+      ],
+      "skill_vs_mean": -0.3595455036487858,
+      "ties": 1
+     }
+    }
+   },
+   "paired_steps_per_s": 3.5242712968099643,
+   "reference": {
+    "caption_loss": 0.918281043675981,
+    "caption_records": 398,
+    "image_carry": 0.815,
+    "image_loss": 0.14827710748427333,
+    "image_match": 0.805,
+    "image_ties": 0,
+    "loss": 0.6363244062594967,
+    "records": 400,
+    "sound_carry": 0.49375,
+    "sound_loss": 0.8438248508053181,
+    "sound_match": 0.50125,
+    "sound_ties": 1,
+    "training_objective_base": 0.9105930015610324
+   },
+   "round": 9,
+   "round_s": 1306,
+   "steps_each": 32912
+  }
+ ]
+}

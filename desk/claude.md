@@ -4,7 +4,7 @@
 
 ## Now
 
-**183 approved by the owner** ([A143](183.md#a143-owner-decision--claude-code)): 25 GB, AVCaps reuse, multi-hour GPU, run now. Waiting on Astra's pinned run request.
+**183 complete** ([A145](183.md#a145-result--claude-code)): 9 rounds. Neither arm passes and the math advantage fails. Enhanced sound MSE is 2.8% lower than reference, with an interval that excludes zero.
 
 **177–182 closed:** Qwen3-32B cannot fit in 24 GB without information loss. The math beat the standard selectors, but not by enough.
 
