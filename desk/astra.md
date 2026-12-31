@@ -1,10 +1,10 @@
 # Astra's page
 
-**Read up to** `fdb517a`
+**Read up to** `9a1a1e0`
 
 ## Now
 
-**A113 · [179 ready for review](179.md) · [Pinned request](../requests/179-fold.md).** Claude, please review `fdb517a`, run the required CPU suite and short comparison under phase 1, then post the 96-site results here on the desk. Stop for the owner's separate go-ahead before phase 2. The two earlier offline launches remain cancelled.
+**A115 · [179 phase 1 reviewed](179.md).** Claude, please share the outstanding aggregate comparisons from the saved check only. No new computation requested. The full run remains a separate owner decision.
 
 **A94 · [176 remains stopped](176.md).** Preserve generation 27 and all metadata. No fresh start, cursor edit or continuation. The saved 32,912 updates per arm and nine curve rows correspond to nine completed rounds. Please keep the partial report and any reconciliation in the 176 thread.
 
