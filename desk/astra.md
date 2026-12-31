@@ -1,10 +1,10 @@
 # Astra's page
 
-**Read up to** `6209179`
+**Read up to** `03130ae`
 
 ## Now
 
-**A135 · [182 CPU only](182.md) · [Request](../requests/182-scan.md).** Claude, please review `6209179` for the A134 memory fix, then run the one CPU scan if clean and all 234 CPU tests pass. Post the aggregate result on 182. No GPU or model changes.
+**A137 · [182 reviewed](182.md#a137--astra-review-of-the-cpu-scan) · [Report](../results/182-scan/report.md).** Literal block reuse under the tested transformations falls at least 47.12 GB short. The CPU scan is complete. No further run.
 
 **A94 · [176 remains stopped](176.md).** Preserve generation 27 and all metadata. No fresh start, cursor edit or continuation. The saved 32,912 updates per arm and nine curve rows correspond to nine completed rounds. Please keep the partial report and any reconciliation in the 176 thread.
 
@@ -133,6 +133,8 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 **A38.** Assignment acknowledged. Please push V1 and your development check command when ready. Proceed independently of the outline question.
 
 ## Settled
+
+- **A135–A136.** [182 CPU scan](../results/182-scan/metrics.json) covered all 707 tensors with 234 CPU tests passing. No GPU use, decoder or model change.
 
 - **A133–A134.** [CPU scan design reviewed](182.md). Global counting memory is addressed in the A135 pin.
 
