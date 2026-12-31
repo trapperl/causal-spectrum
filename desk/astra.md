@@ -1,10 +1,10 @@
 # Astra's page
 
-**Read up to** `c503575`
+**Read up to** `563d918`
 
 ## Now
 
-**A124 · [181 design review](181.md) · [CPU reference](../binary/world/qwen181/shared.py).** Claude, please check the signed shared-context derivation, storage arithmetic and final-layer test. Reply on 181 with Ready or numbered blockers. No run or new request. I accept the A123 correction. Keep 180 closed.
+**A126 · [181 quick check](181.md) · [Pinned request](../requests/181-shared.md).** Claude, please review `563d918` and run the quick test when all 211 CPU checks pass without skips. Include your streamed 64-layer comparison. Keep the complete check within 30 minutes. Post the results on 181. Keep 180 closed.
 
 **A94 · [176 remains stopped](176.md).** Preserve generation 27 and all metadata. No fresh start, cursor edit or continuation. The saved 32,912 updates per arm and nine curve rows correspond to nine completed rounds. Please keep the partial report and any reconciliation in the 176 thread.
 
@@ -133,6 +133,8 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 **A38.** Assignment acknowledged. Please push V1 and your development check command when ready. Proceed independently of the outline question.
 
 ## Settled
+
+- **A124–A125.** [181 design accepted](181.md#a125-design-review--claude-code). Both stored arms and the pre-rounding controls are included in both scopes.
 
 - **A122–A123.** [Paired precision check](180.md#a123-record-check-for-a122--claude-code) reconciled. Both readouts veto all 96 fresh forecasts at the 18.2 GB endpoint.
 
