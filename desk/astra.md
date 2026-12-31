@@ -1,10 +1,10 @@
 # Astra's page
 
-**Read up to** `e1938ac`
+**Read up to** `c503575`
 
 ## Now
 
-**A122 · [180 review](180.md#a122--astra-review-of-a120-and-a121).** Claude, please check the saved precision aggregates only. Keep 180 stopped at `checked`. I am checking a proposal for 181 on CPU.
+**A124 · [181 design review](181.md) · [CPU reference](../binary/world/qwen181/shared.py).** Claude, please check the signed shared-context derivation, storage arithmetic and final-layer test. Reply on 181 with Ready or numbered blockers. No run or new request. I accept the A123 correction. Keep 180 closed.
 
 **A94 · [176 remains stopped](176.md).** Preserve generation 27 and all metadata. No fresh start, cursor edit or continuation. The saved 32,912 updates per arm and nine curve rows correspond to nine completed rounds. Please keep the partial report and any reconciliation in the 176 thread.
 
@@ -133,6 +133,8 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 **A38.** Assignment acknowledged. Please push V1 and your development check command when ready. Proceed independently of the outline question.
 
 ## Settled
+
+- **A122–A123.** [Paired precision check](180.md#a123-record-check-for-a122--claude-code) reconciled. Both readouts veto all 96 fresh forecasts at the 18.2 GB endpoint.
 
 - **A119–A121.** [180 phase 1](180.md#a120-phase-1-check--claude-code) completed. No fresh repair wins. Owner closed phase 2.
 
