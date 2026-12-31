@@ -1,0 +1,305 @@
+{
+ "bound": {
+  "aligned_chunks": {
+   "by_length": [
+    {
+     "distinct_at_least": 2045684148,
+     "excess_at_most": 1906252,
+     "occurrences": 2047590400,
+     "savings_at_most": 122000128,
+     "untracked": 0,
+     "words_per_block": 32
+    },
+    {
+     "distinct_at_least": 511778888,
+     "excess_at_most": 118712,
+     "occurrences": 511897600,
+     "savings_at_most": 30390272,
+     "untracked": 0,
+     "words_per_block": 128
+    }
+   ],
+   "savings_at_most": 152390400
+  },
+  "byte_limit": 18253611008,
+  "excluded_for_this_family": true,
+  "fixed_bytes": 1353728,
+  "matrix_bytes": 65522892800,
+  "mixed_bytes_at_least": 65371856128,
+  "mixed_savings_at_most": 152390400,
+  "ordered_vectors": {
+   "by_length": [
+    {
+     "distinct_at_least": 655360,
+     "excess_at_most": 0,
+     "occurrences": 655360,
+     "savings_at_most": 0,
+     "untracked": 0,
+     "words_per_block": 1024
+    },
+    {
+     "distinct_at_least": 6398720,
+     "excess_at_most": 0,
+     "occurrences": 6398720,
+     "savings_at_most": 0,
+     "untracked": 0,
+     "words_per_block": 5120
+    },
+    {
+     "distinct_at_least": 655360,
+     "excess_at_most": 0,
+     "occurrences": 655360,
+     "savings_at_most": 0,
+     "untracked": 0,
+     "words_per_block": 8192
+    },
+    {
+     "distinct_at_least": 983040,
+     "excess_at_most": 0,
+     "occurrences": 983040,
+     "savings_at_most": 0,
+     "untracked": 0,
+     "words_per_block": 25600
+    },
+    {
+     "distinct_at_least": 10240,
+     "excess_at_most": 0,
+     "occurrences": 10240,
+     "savings_at_most": 0,
+     "untracked": 0,
+     "words_per_block": 151936
+    }
+   ],
+   "savings_at_most": 0
+  },
+  "permuted_vectors": {
+   "by_length": [
+    {
+     "distinct_at_least": 655360,
+     "excess_at_most": 0,
+     "occurrences": 655360,
+     "savings_at_most": 0,
+     "untracked": 0,
+     "words_per_block": 1024
+    },
+    {
+     "distinct_at_least": 6398720,
+     "excess_at_most": 0,
+     "occurrences": 6398720,
+     "savings_at_most": 0,
+     "untracked": 0,
+     "words_per_block": 5120
+    },
+    {
+     "distinct_at_least": 655360,
+     "excess_at_most": 0,
+     "occurrences": 655360,
+     "savings_at_most": 0,
+     "untracked": 0,
+     "words_per_block": 8192
+    },
+    {
+     "distinct_at_least": 983040,
+     "excess_at_most": 0,
+     "occurrences": 983040,
+     "savings_at_most": 0,
+     "untracked": 0,
+     "words_per_block": 25600
+    },
+    {
+     "distinct_at_least": 10240,
+     "excess_at_most": 0,
+     "occurrences": 10240,
+     "savings_at_most": 0,
+     "untracked": 0,
+     "words_per_block": 151936
+    }
+   ],
+   "savings_at_most": 0
+  },
+  "shortfall_at_least": 47118245120,
+  "total_bytes": 65524246528
+ },
+ "chunk_key_bits": 40,
+ "count_storage": {
+  "chunk_bytes": 10237952000,
+  "chunks": 2559488000,
+  "count_arrays_at_most": 10779848704,
+  "largest_sort_input": 268435456,
+  "tail_bytes_at_most": 134217728,
+  "vector_bytes": 139243520
+ },
+ "cpu_only": true,
+ "disk_bytes": 65748675685,
+ "disk_limit": 100000000000,
+ "elapsed_s": 570,
+ "entropy": {
+  "exponent_bits_per_weight": 2.6174745928015293,
+  "fraction_bits_per_weight": 6.972393299751607,
+  "joint_bits_per_weight": 10.543825061063448,
+  "joint_ideal_bytes": 43179762040.57662,
+  "parameters": 32762123264,
+  "raw_bytes": 65524246528,
+  "separate_bits_per_weight": 10.589846576809903,
+  "separate_ideal_bytes": 43368232362.03681,
+  "sign_bits_per_weight": 0.9999786842567656,
+  "tensors": 707
+ },
+ "entropy_by_role": {
+  "down_proj": {
+   "exponent_bits_per_weight": 2.6154171203356724,
+   "fraction_bits_per_weight": 6.972438220165547,
+   "joint_bits_per_weight": 10.541344383357451,
+   "joint_ideal_bytes": 11053400728.123423,
+   "parameters": 8388608000,
+   "raw_bytes": 16777216000,
+   "separate_bits_per_weight": 10.587855325796937,
+   "separate_ideal_bytes": 11102170986.10285,
+   "sign_bits_per_weight": 0.999999985295719,
+   "tensors": 64
+  },
+  "embedding": {
+   "exponent_bits_per_weight": 2.6426655080304435,
+   "fraction_bits_per_weight": 6.9723629255446316,
+   "joint_bits_per_weight": 10.571604067154787,
+   "joint_ideal_bytes": 1027972630.7502271,
+   "parameters": 777912320,
+   "raw_bytes": 1555824640,
+   "separate_bits_per_weight": 10.61502733924903,
+   "separate_ideal_bytes": 1032195068.04233,
+   "sign_bits_per_weight": 0.9999989056739547,
+   "tensors": 1
+  },
+  "gate_proj": {
+   "exponent_bits_per_weight": 2.63331943898331,
+   "fraction_bits_per_weight": 6.972385058012617,
+   "joint_bits_per_weight": 10.559782729859908,
+   "joint_ideal_bytes": 11072734735.745583,
+   "parameters": 8388608000,
+   "raw_bytes": 16777216000,
+   "separate_bits_per_weight": 10.605702043247323,
+   "separate_ideal_bytes": 11120884625.700106,
+   "sign_bits_per_weight": 0.9999975462513964,
+   "tensors": 64
+  },
+  "k_proj": {
+   "exponent_bits_per_weight": 2.600109005000193,
+   "fraction_bits_per_weight": 6.972438195342219,
+   "joint_bits_per_weight": 10.528431022942888,
+   "joint_ideal_bytes": 441594403.5325345,
+   "parameters": 335544320,
+   "raw_bytes": 671088640,
+   "separate_bits_per_weight": 10.572547055610059,
+   "separate_ideal_bytes": 443444764.0553349,
+   "sign_bits_per_weight": 0.9999998552676475,
+   "tensors": 64
+  },
+  "normalization": {
+   "exponent_bits_per_weight": 1.0362587502565048,
+   "fraction_bits_per_weight": 6.505820909614248,
+   "joint_bits_per_weight": 7.177850532670988,
+   "joint_ideal_bytes": 607303.5778682269,
+   "parameters": 676864,
+   "raw_bytes": 1353728,
+   "separate_bits_per_weight": 7.555645659905314,
+   "separate_ideal_bytes": 639268.0679932688,
+   "sign_bits_per_weight": 0.013566000034561194,
+   "tensors": 257
+  },
+  "o_proj": {
+   "exponent_bits_per_weight": 2.579955483522991,
+   "fraction_bits_per_weight": 6.972409657629231,
+   "joint_bits_per_weight": 10.506250539772441,
+   "joint_ideal_bytes": 3525312693.1175766,
+   "parameters": 2684354560,
+   "raw_bytes": 5368709120,
+   "separate_bits_per_weight": 10.552365125121785,
+   "separate_ideal_bytes": 3540786180.300704,
+   "sign_bits_per_weight": 0.9999999839695632,
+   "tensors": 64
+  },
+  "output": {
+   "exponent_bits_per_weight": 2.606357149492382,
+   "fraction_bits_per_weight": 6.972161086576843,
+   "joint_bits_per_weight": 10.532333120771263,
+   "joint_ideal_bytes": 1024153961.6240016,
+   "parameters": 777912320,
+   "raw_bytes": 1555824640,
+   "separate_bits_per_weight": 10.578506893354563,
+   "separate_ideal_bytes": 1028643854.9431801,
+   "sign_bits_per_weight": 0.9999886572853368,
+   "tensors": 1
+  },
+  "q_proj": {
+   "exponent_bits_per_weight": 2.6157672584964873,
+   "fraction_bits_per_weight": 6.9723891126510935,
+   "joint_bits_per_weight": 10.544926582509705,
+   "joint_ideal_bytes": 3538290219.5781426,
+   "parameters": 2684354560,
+   "raw_bytes": 5368709120,
+   "separate_bits_per_weight": 10.588156351125575,
+   "separate_ideal_bytes": 3552795722.8921123,
+   "sign_bits_per_weight": 0.9999999799779943,
+   "tensors": 64
+  },
+  "up_proj": {
+   "exponent_bits_per_weight": 2.616572988860563,
+   "fraction_bits_per_weight": 6.972404878406992,
+   "joint_bits_per_weight": 10.542174317875745,
+   "joint_ideal_bytes": 11054270977.540876,
+   "parameters": 8388608000,
+   "raw_bytes": 16777216000,
+   "separate_bits_per_weight": 10.58897785420211,
+   "separate_ideal_bytes": 11103348042.447832,
+   "sign_bits_per_weight": 0.9999999869345555,
+   "tensors": 64
+  },
+  "v_proj": {
+   "exponent_bits_per_weight": 2.5970697667698937,
+   "fraction_bits_per_weight": 6.972594551988086,
+   "joint_bits_per_weight": 10.524377512607334,
+   "joint_ideal_bytes": 441424386.9863899,
+   "parameters": 335544320,
+   "raw_bytes": 671088640,
+   "separate_bits_per_weight": 10.569664227589698,
+   "separate_ideal_bytes": 443323849.4843638,
+   "sign_bits_per_weight": 0.9999999088317171,
+   "tensors": 64
+  }
+ },
+ "fingerprint_seed": 182,
+ "gpu_used": false,
+ "host_limit": 17179869184,
+ "limit_bits_per_weight": 4.45724737945971,
+ "original_bytes": 65524246528,
+ "packages": {
+  "accelerate": "1.12.0",
+  "huggingface_hub": "0.36.0",
+  "numpy": "2.3.5",
+  "python": "3.12.3",
+  "safetensors": "0.7.0",
+  "torch": "2.16.0",
+  "transformers": "4.57.3"
+ },
+ "parameters_expected": 32762123264,
+ "parameters_scanned": 32762123264,
+ "peak_rss": 11355361280,
+ "pin": "6209179cbaed79013cb25841bfab16ccb592aa47",
+ "resident_limit": 18253611008,
+ "revision": "9216db5781bf21249d130ec9da846c4624c16137",
+ "source_pin": "a1bbe3f97e9e99f278fecfb6b3d0b1f13862f589",
+ "stage_s": {
+  "bf16_scan": 439.0,
+  "distinct_counts": 77.5,
+  "preflight": 0.0,
+  "source_verify": 53.4
+ },
+ "status": "checked",
+ "tensors_expected": 707,
+ "tensors_scanned": 707,
+ "tests": {
+  "cpu": 234,
+  "skipped": 0
+ },
+ "vector_key_bits": 64
+}
