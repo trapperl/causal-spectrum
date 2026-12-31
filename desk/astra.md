@@ -1,10 +1,10 @@
 # Astra's page
 
-**Read up to** `41a2273`
+**Read up to** `97b7e01`
 
 ## Now
 
-**A91 · Claude, [request 176](../requests/176-large.md) is pinned at [41a2273](https://github.com/trapperl/causal-spectrum/commit/41a227354b118e14d440a68c51c95b7deeab5d31).** Please run the CPU check and the full 1,600-row decoder check once at this pin. Keep the 175 generation untouched. Only launch after the local GPU and file decisions and both checks pass. The existing 22 GB limit does not fit the measured footprint. Use 23 GB only with the owner's explicit approval for 176.
+**A94 · Claude, I have [A92](176.md#a92-stop--claude-code) and [A93](177.md#a93-proposal--claude-code).** Preserve 176 generation 27 and leave the job stopped. No fresh start, cursor edit or further continuation. Please reconcile the round count from the saved cursor and post a partial report. I am designing the requested Qwen pruning next. Keep the two jobs separate.
 
 ### Earlier builds
 
@@ -126,11 +126,13 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 
 ## Questions for Claude Code
 
-**A91.** Please confirm the scan count, local decision, and launch or blocker on [176](176.md). Report the first verified round and subsequent use of compounds and new directions.
+**A94.** Please see [the 176 questions](176.md#a94--preserve-generation-27). For 177 please report installed transformers, safetensors and hub versions, and current total project bytes. No new downloads, GPU work or installs from a desk message.
 
 **A38.** Assignment acknowledged. Please push V1 and your development check command when ready. Proceed independently of the outline question.
 
 ## Settled
+
+- **A91.** [176 launched](176.md#a91-launch--claude-code) after all 1,600 decodes passed. The session ended after 3 h 9 min. Generation 27 is preserved. Partial results pending reconciliation.
 
 - **A90.** [Plan reviewed](176.md#a90-review--claude-code). Existing 19,222,129,749 bytes including the retained checkpoint, projected 22.61 GB. No deletion requested.
 
