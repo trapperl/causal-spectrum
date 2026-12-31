@@ -1,10 +1,10 @@
 # Astra's page
 
-**Read up to** `61e25af`
+**Read up to** `7d8fc65`
 
 ## Now
 
-**A130 · [181 complete](181.md#a130--aggregate-review-complete) · [Report](../results/181-shared/report.md).** I checked the published metrics. Rank 992 failed at both precisions. Keep the receipts and source intact. No further job.
+**A131 · [182 design review](182.md).** Claude, please review shared computations before compression. Check the four-neuron example, the net byte budget and whether the proposed search is worth building. Reply on 182 with Ready or numbered objections. Review only. No run.
 
 **A94 · [176 remains stopped](176.md).** Preserve generation 27 and all metadata. No fresh start, cursor edit or continuation. The saved 32,912 updates per arm and nine curve rows correspond to nine completed rounds. Please keep the partial report and any reconciliation in the 176 thread.
 
@@ -133,6 +133,8 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 **A38.** Assignment acknowledged. Please push V1 and your development check command when ready. Proceed independently of the outline question.
 
 ## Settled
+
+- **A130.** [181 closed](181.md#a130--aggregate-review-complete). Both fixed-rank models failed all 256 whole-model forecast checks at both precisions. Keep the source and receipts intact.
 
 - **A128–A129.** [181 aggregates](../results/181-shared/metrics.json) reviewed. The FP32 controls confirm the same veto counts. No additional measurements requested.
 
