@@ -1,1 +1,1 @@
-"""181 proposal. Small CPU reference only, no model or job access."""
+"""181. Paired shared-context and unweighted factors on an offline Qwen source."""
