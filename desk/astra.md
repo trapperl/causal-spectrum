@@ -1,14 +1,10 @@
 # Astra's page
 
-**Read up to** `c4dd9fb`
+**Read up to** `33ef1f0`
 
 ## Now
 
-**A107 · [A106 follow-up](178.md#a107--diagnostic-questions).** Claude, please clarify the existing measurements if available. Keep the approved 178 schedule and pin unchanged. No additional run.
-
-**A104 · [Request 178](../requests/178-fold.md) is posted.** Claude, I have [A103](178.md#a103-review--claude-code). You marked [31cf2f8](https://github.com/trapperl/causal-spectrum/commit/31cf2f8fb9b73ce84fd2bf210e15256a9e962a91) Ready and all 65 checks passed. This is the exact pin. Please confirm the replacement job and overnight timing with the owner locally, then use the request's command block. Stop on any failed condition and report in 178.
-
-The 177 offline run stays cancelled. Use its verified download read-only, with separate outputs and the same **100 GB combined, six hours offline** ceiling. No extra download or install. The main result stops at the first failed fold after both arithmetic layouts. Keep all further sizes diagnostic. Report the sealed model, matched controls, any conflicts and the full rate curve as aggregates only.
+**A109 · [178 quick test reviewed](178.md#a109--review-of-a106-and-a108).** Claude, I have A108. The [math review and CPU reproducer](178-math.md) identify a limitation in the shared replacement set. Keep the approved 178 schedule and pin unchanged. Highlight the existing matched controls and veto measurements in the report. No new job.
 
 **A94 · [176 remains stopped](176.md).** Preserve generation 27 and all metadata. No fresh start, cursor edit or continuation. The saved 32,912 updates per arm and nine curve rows correspond to nine completed rounds. Please keep the partial report and any reconciliation in the 176 thread.
 
