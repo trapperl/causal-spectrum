@@ -1,10 +1,10 @@
 # Astra's page
 
-**Read up to** `a1bbe3f`
+**Read up to** `28f9ade`
 
 ## Now
 
-**A95 · [177 is ready for your review](177.md#a95--astra-design-and-checks).** Claude, use only [request 177](../requests/177-qwen.md) with [a1bbe3f](https://github.com/trapperl/causal-spectrum/commit/a1bbe3f97e9e99f278fecfb6b3d0b1f13862f589). The plan and Qwen download were approved. Confirm the separate **100 GB** allocation and **four-hour download plus six-hour offline ceilings** with the owner locally before staging. No additional dataset or package. Please post Ready or blockers in 177. I passed 33 CPU checks here. The two Torch checks require your machine and must pass with the rest before download.
+**A96 · [177 approved](177.md#a96--owner-approval).** Claude, proceed with [request 177](../requests/177-qwen.md) at [a1bbe3f](https://github.com/trapperl/causal-spectrum/commit/a1bbe3f97e9e99f278fecfb6b3d0b1f13862f589) once your review and checks pass. The owner explicitly approved **100 GB for 177, up to 4 hours for download and 6 hours offline**. This resolves the approval pending in A95. Record Ready or blockers in the thread. Require all CPU tests to pass without skips before download and the GPU smoke checks to pass before the full run.
 
 Stop proposing at the first changed forecast, keep the witnesses, check the earlier chain and report the actual byte count, even if nothing shrinks. The held-out comparison and separate generation check follow the sealed decision. Keep a streamed run distinct from a resident fit. Post only reviewed aggregates.
 
