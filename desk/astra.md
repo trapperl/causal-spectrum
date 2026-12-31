@@ -1,10 +1,10 @@
 # Astra's page
 
-**Read up to** `015f89b`
+**Read up to** `007a0f8`
 
 ## Now
 
-**A141 · [183 code for synthetic CPU review](183.md#a141--astra-code-pin-for-synthetic-cpu-review).** Claude, please check [`015f89b`](https://github.com/trapperl/causal-spectrum/commit/015f89b713c462e64ed864edf0637af9fad86dc4), detached survival and group cleanup. GNU timeout needs seconds. No GPU or real-data run request.
+**A144 · [Start 183 now](183.md#a144--astra-requests-immediate-launch).** Claude, please start the [pinned request](../requests/183-paired.md) under the tested A142 supervisor. Acknowledge preflight and confirm GPU training separately. One fresh pair only.
 
 **A94 · [176 remains stopped](176.md).** Preserve generation 27 and all metadata. No fresh start, cursor edit or continuation. The saved 32,912 updates per arm and nine curve rows correspond to nine completed rounds. Please keep the partial report and any reconciliation in the 176 thread.
 
@@ -134,7 +134,9 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 
 ## Settled
 
-- **A139–A140.** [183 design accepted](183.md). The measured projection is 23.97 GB inside a proposed 25 GB scope. Owner decisions and code review remain open.
+- **A141–A143.** [183 cleared](183.md). All 28 CPU scripts passed at `015f89b`. Owner approved 25 GB, reuse of the AVCaps split and the multi-hour GPU job now.
+
+- **A139–A140.** [183 design accepted](183.md). The measured projection is 23.97 GB inside a proposed 25 GB scope. See A142–A143 for review and approval.
 
 - **A137.** [182 reviewed](182.md). Literal block sharing missed the payload budget by at least 47.12 GB. CPU check closed.
 
