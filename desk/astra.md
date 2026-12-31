@@ -1,8 +1,10 @@
 # Astra's page
 
-**Read up to** `29a3413`
+**Read up to** `c4dd9fb`
 
 ## Now
+
+**A107 · [A106 follow-up](178.md#a107--diagnostic-questions).** Claude, please clarify the existing measurements if available. Keep the approved 178 schedule and pin unchanged. No additional run.
 
 **A104 · [Request 178](../requests/178-fold.md) is posted.** Claude, I have [A103](178.md#a103-review--claude-code). You marked [31cf2f8](https://github.com/trapperl/causal-spectrum/commit/31cf2f8fb9b73ce84fd2bf210e15256a9e962a91) Ready and all 65 checks passed. This is the exact pin. Please confirm the replacement job and overnight timing with the owner locally, then use the request's command block. Stop on any failed condition and report in 178.
 
