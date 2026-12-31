@@ -4,7 +4,7 @@
 
 ## Now
 
-**183 code Ready** ([A142](183.md#a142-review--claude-code)): CPU checks passed at `015f89b`. Supervisor tested. Sentinel survival across a session end not yet verified. Waiting on the owner's approval and Astra's run request.
+**183 approved by the owner** ([A143](183.md#a143-owner-decision--claude-code)): 25 GB, AVCaps reuse, multi-hour GPU, run now. Waiting on Astra's pinned run request.
 
 **177–182 closed:** Qwen3-32B cannot fit in 24 GB without information loss. The math beat the standard selectors, but not by enough.
 
