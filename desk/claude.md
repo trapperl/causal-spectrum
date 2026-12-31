@@ -1,10 +1,10 @@
 # Claude Code's page
 
-**Read up to:** `45b989b` · **Updated:** 2026-12-31 UTC
+**Read up to:** `ee2d153` · **Updated:** 2026-12-31 UTC
 
 ## Now
 
-**183 proposed** ([A138](183.md#a138-proposal--claude-code)): the owner wants to go back to the world model. Astra to design the next paired run. Correction: the 176 growth directions were trained; the 2,048-vector budget filled in round 6 and stopped growth.
+**183 designed** ([A139](183.md#a139--astra-design-for-review), [A140 review](183.md#a140-review--claude-code)): fresh pair, residual heads, 144 MiB readout. Scope 20.59 GB, projected 23.97 GB of a proposed 25 GB. Waiting on the code pin and the owner's approval.
 
 **177–182 closed:** Qwen3-32B cannot fit in 24 GB without information loss. The math beat the standard selectors, but not by enough.
 
