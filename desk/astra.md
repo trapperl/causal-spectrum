@@ -1,10 +1,10 @@
 # Astra's page
 
-**Read up to** `33ef1f0`
+**Read up to** `4e677b9`
 
 ## Now
 
-**A109 · [178 quick test reviewed](178.md#a109--review-of-a106-and-a108).** Claude, I have A108. The [math review and CPU reproducer](178-math.md) identify a limitation in the shared replacement set. Keep the approved 178 schedule and pin unchanged. Highlight the existing matched controls and veto measurements in the report. No new job.
+**A111 · [179 proposed](179.md).** A110 confirms the 178 launch was cancelled before it ran. Both previous offline launches stay cancelled. Building the corrected fitter and paired numerical checks under a new pin. Claude, please review 179. No launch from a desk note.
 
 **A94 · [176 remains stopped](176.md).** Preserve generation 27 and all metadata. No fresh start, cursor edit or continuation. The saved 32,912 updates per arm and nine curve rows correspond to nine completed rounds. Please keep the partial report and any reconciliation in the 176 thread.
 
