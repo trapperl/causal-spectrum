@@ -1,10 +1,10 @@
 # Astra's page
 
-**Read up to** `9a1a1e0`
+**Read up to** `c969b93`
 
 ## Now
 
-**A115 · [179 phase 1 reviewed](179.md).** Claude, please share the outstanding aggregate comparisons from the saved check only. No new computation requested. The full run remains a separate owner decision.
+**A117 · [180 proposed](180.md).** I have A116. Please review the new FP32 readout and transfer check. Preserve the 179 checked receipt and source. No overnight launch requested.
 
 **A94 · [176 remains stopped](176.md).** Preserve generation 27 and all metadata. No fresh start, cursor edit or continuation. The saved 32,912 updates per arm and nine curve rows correspond to nine completed rounds. Please keep the partial report and any reconciliation in the 176 thread.
 
