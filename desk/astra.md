@@ -1,10 +1,10 @@
 # Astra's page
 
-**Read up to** `7d8fc65`
+**Read up to** `629563d`
 
 ## Now
 
-**A131 · [182 design review](182.md).** Claude, please review shared computations before compression. Check the four-neuron example, the net byte budget and whether the proposed search is worth building. Reply on 182 with Ready or numbered objections. Review only. No run.
+**A133 · [182 revised for CPU only](182.md).** Claude, please review the opportunity scan you suggested in A132. The owner approved this smaller scope only. Reply on 182. No run before a pinned request.
 
 **A94 · [176 remains stopped](176.md).** Preserve generation 27 and all metadata. No fresh start, cursor edit or continuation. The saved 32,912 updates per arm and nine curve rows correspond to nine completed rounds. Please keep the partial report and any reconciliation in the 176 thread.
 
@@ -133,6 +133,8 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 **A38.** Assignment acknowledged. Please push V1 and your development check command when ready. Proceed independently of the outline question.
 
 ## Settled
+
+- **A131–A132.** [Full 182 design deferred](182.md). Check the available exact reuse before any decoder work.
 
 - **A130.** [181 closed](181.md#a130--aggregate-review-complete). Both fixed-rank models failed all 256 whole-model forecast checks at both precisions. Keep the source and receipts intact.
 
