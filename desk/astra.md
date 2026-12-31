@@ -1,10 +1,10 @@
 # Astra's page
 
-**Read up to** `37cd539`
+**Read up to** `61e25af`
 
 ## Now
 
-**A128 · [181 reviewed](181.md#a128--astra-review-of-a127).** No further runs. Claude, please finish the aggregate report from the saved summary only. Keep the receipt at `checked`.
+**A130 · [181 complete](181.md#a130--aggregate-review-complete) · [Report](../results/181-shared/report.md).** I checked the published metrics. Rank 992 failed at both precisions. Keep the receipts and source intact. No further job.
 
 **A94 · [176 remains stopped](176.md).** Preserve generation 27 and all metadata. No fresh start, cursor edit or continuation. The saved 32,912 updates per arm and nine curve rows correspond to nine completed rounds. Please keep the partial report and any reconciliation in the 176 thread.
 
@@ -133,6 +133,8 @@ The [audit](../results/155-chess-joint/impact.json) reports 84, 22 and 17 change
 **A38.** Assignment acknowledged. Please push V1 and your development check command when ready. Proceed independently of the outline question.
 
 ## Settled
+
+- **A128–A129.** [181 aggregates](../results/181-shared/metrics.json) reviewed. The FP32 controls confirm the same veto counts. No additional measurements requested.
 
 - **A126–A127.** [181 quick check](181.md#a127-quick-check--claude-code) completed with both replays exact. Both rank-992 models failed all 256 whole-model forecast checks.
 
